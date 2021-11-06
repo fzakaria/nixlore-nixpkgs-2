@@ -1,12 +1,12 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libopenshot-audio: 0.2.0 -> 0.2.2
-Date: Sat, 06 Nov 2021 16:53:40 +0000
-Message-ID: <144903.patch.cdddc286a269@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] openshot: refactor
+Date: Sat, 06 Nov 2021 16:53:41 +0000
+Message-ID: <144903.patch.4d5d34495fd0@nixpkgs.nixlore.dev>
 In-Reply-To: <144903@nixpkgs.nixlore.dev>
 References: <144903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144903/commits/cdddc286a269502fef895c4f455b27e33765a738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144903/commits/4d5d34495fd08345f2064c875224b48a684f89e9
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,85 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 Many thanks to @jonringer!
 ---
- .../video/openshot-qt/libopenshot-audio.nix   | 56 +++++++++++++------
- 1 file changed, 40 insertions(+), 16 deletions(-)
+ .../video/openshot-qt/default.nix             | 38 +++++++++++++++----
+ 1 file changed, 31 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
-index c3bcc09cd3fb..c5a33af44377 100644
---- a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
-+++ b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
-@@ -1,34 +1,58 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, doxygen
--, alsa-lib, libX11, libXft, libXrandr, libXinerama, libXext, libXcursor
--, zlib, AGL, Cocoa, Foundation
+diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
+index ac396f4be80a..bb6bfa637cec 100644
+--- a/pkgs/applications/video/openshot-qt/default.nix
++++ b/pkgs/applications/video/openshot-qt/default.nix
+@@ -1,7 +1,14 @@
+-{ lib, stdenv, mkDerivationWith, fetchFromGitHub, fetchpatch
+-, doxygen, python3Packages, libopenshot
+-, wrapGAppsHook, gtk3
+-, qtsvg }:
 +{ lib
 +, stdenv
++, mkDerivationWith
 +, fetchFromGitHub
-+, alsa-lib
-+, cmake
 +, doxygen
-+, libX11
-+, libXcursor
-+, libXext
-+, libXft
-+, libXinerama
-+, libXrandr
-+, pkg-config
-+, zlib
-+, AGL
-+, Cocoa
-+, Foundation
- }:
++, gtk3
++, libopenshot
++, python3Packages
++, qtsvg
++, wrapGAppsHook
++}:
  
--with lib;
- stdenv.mkDerivation rec {
-   pname = "libopenshot-audio";
--  version = "0.2.0";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "OpenShot";
-     repo = "libopenshot-audio";
-     rev = "v${version}";
--    sha256 = "13if0m5mvlqly8gmbhschzb9papkgp3yqivklhb949dhy16m8zgf";
-+    sha256 = "sha256-XtwTZsj/L/sw/28E7Qr5UyghGlBFFXvbmZLGXBB8vg0=";
+ mkDerivationWith python3Packages.buildPythonApplication rec {
+   pname = "openshot-qt";
+@@ -14,11 +21,23 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     sha256 = "0pa8iwl217503bjlqg2zlrw5lxyq5hvxrf5apxrh3843hj1w1myv";
    };
  
--  nativeBuildInputs =
--  [ pkg-config cmake doxygen ];
+-  nativeBuildInputs = [ doxygen wrapGAppsHook ];
 +  nativeBuildInputs = [
-+    cmake
 +    doxygen
-+    pkg-config
++    wrapGAppsHook
 +  ];
  
--  buildInputs =
--    optionals stdenv.isLinux [ alsa-lib ]
--    ++ (if stdenv.isDarwin then
--          [ zlib AGL Cocoa Foundation ]
--        else
--          [ libX11 libXft libXrandr libXinerama libXext libXcursor ])
--  ;
-+  buildInputs = lib.optionals stdenv.isLinux [
-+    alsa-lib
-+  ] ++ (if stdenv.isDarwin then [
-+      AGL
-+      Cocoa
-+      Foundation
-+      zlib
-+    ] else [
-+      libX11
-+      libXcursor
-+      libXext
-+      libXft
-+      libXinerama
-+      libXrandr
-+    ]);
+-  buildInputs = [ gtk3 ];
++  buildInputs = [
++    gtk3
++  ];
  
-   doCheck = false;
+-  propagatedBuildInputs = with python3Packages; [ libopenshot pyqt5_with_qtwebkit requests sip_4 httplib2 pyzmq ];
++  propagatedBuildInputs = with python3Packages; [
++    httplib2
++    libopenshot
++    pyqt5_with_qtwebkit
++    pyzmq
++    requests
++    sip_4
++  ];
  
--  meta = {
-+  meta = with lib; {
-     homepage = "http://openshot.org/";
-     description = "High-quality sound editing library";
-     longDescription = ''
+   dontWrapGApps = true;
+   dontWrapQtApps = true;
+@@ -56,4 +75,9 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = with platforms; unix;
+   };
++
++  passthru = {
++    inherit libopenshot;
++    inherit (libopenshot) libopenshot-audio;
++  };
+ }
