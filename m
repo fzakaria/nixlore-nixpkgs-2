@@ -1,40 +1,53 @@
-From: "lostnet" <lostnet@users.noreply.github.com>
+From: "Will Young" <lost.networking@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] couchdb3: 3.2.0 -> 3.2.1
-Date: Sat, 06 Nov 2021 22:08:53 +0000
-Message-ID: <144937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] couchdb3: 3.2.0 -> 3.2.1
+Date: Sat, 06 Nov 2021 22:08:54 +0000
+Message-ID: <144937.patch.6f9c94258561@nixpkgs.nixlore.dev>
+In-Reply-To: <144937@nixpkgs.nixlore.dev>
+References: <144937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144937/commits/6f9c942585613f3dd4e7662ae906d20911d9b49a
 X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update resolves regressions introduced in 3.2.0 that could affect some queries or configurations and has some other minor fixes and performance improvements.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144937
-base-commit: c94c8d0a5a72a57fbd73c5ef2514b4a94ad55e86
+ pkgs/servers/http/couchdb/3.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/http/couchdb/3.nix b/pkgs/servers/http/couchdb/3.nix
+index 50d4012297fc..4a7144a8e185 100644
+--- a/pkgs/servers/http/couchdb/3.nix
++++ b/pkgs/servers/http/couchdb/3.nix
+@@ -1,16 +1,16 @@
+ { lib, stdenv, fetchurl, erlang, icu, openssl, spidermonkey_78
+-, coreutils, bash, makeWrapper, python3 }:
++, coreutils, bash, makeWrapper, python3, nixosTests }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "couchdb";
+-  version = "3.2.0";
++  version = "3.2.1";
+ 
+ 
+   # when updating this, please consider bumping the erlang/OTP version
+   # in all-packages.nix
+   src = fetchurl {
+     url = "mirror://apache/couchdb/source/${version}/apache-${pname}-${version}.tar.gz";
+-    sha256 = "035hy76399yy32rxl536gv7nh8ijihqxhhh5cxn95c3bm97mgslb";
++    sha256 = "1y5cfic88drlr9qiwyj2p8xc9m9hcbvw77j5lwbp0cav78f2vphi";
+   };
+ 
+   buildInputs = [ erlang icu openssl spidermonkey_78 (python3.withPackages(ps: with ps; [ requests ]))];
+@@ -28,6 +28,10 @@ stdenv.mkDerivation rec {
+     cp -r rel/couchdb/* $out
+   '';
+ 
++  passthru.tests = {
++    inherit (nixosTests) couchdb;
++  };
++
+   meta = with lib; {
+     description = "A database that uses JSON for documents, JavaScript for MapReduce queries, and regular HTTP for an API";
+     homepage = "http://couchdb.apache.org";
