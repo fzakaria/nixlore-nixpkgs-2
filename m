@@ -1,17 +1,22 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.slackclient: disable tests on darwin
-Date: Sat, 06 Nov 2021 15:59:39 +0000
-Message-ID: <144840.c962471906@nixpkgs.nixlore.dev>
-In-Reply-To: <144840@nixpkgs.nixlore.dev>
-References: <144840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.ansible-runner: 2.0.2 -> 2.0.3
+Date: Sat, 06 Nov 2021 16:00:33 +0000
+Message-ID: <144841.c962472031@nixpkgs.nixlore.dev>
+In-Reply-To: <144841@nixpkgs.nixlore.dev>
+References: <144841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144840#issuecomment-962471906
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144841#issuecomment-962472031
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I still get webhook tests failing on macos 10.15, e.g. `TestWebhook.test_send_attachments`:
+> Error log for Python 3.8: http://ix.io/3EcN
+> Error log for Python 3.9: http://ix.io/3EcO
 
-Yeah, they all seem flaky on darwin. Disabled tests entirely.
+Thanks @thiagokokada, the logs are super useful.
+
+> Still failing on macos.
+
+It turns out I had to disable `test/unit/config/test__base.py` in addition to `test/integration` on darwin. Let's hope this does the trick :crossed_fingers:
