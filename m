@@ -1,38 +1,39 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_coconut:_1.5.0_=E2=86=92_1.6.0?=
-Date: Sat, 06 Nov 2021 15:01:15 +0000
-Message-ID: <144887@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_cpyparsing:_2.4.5.0.1.2_=E2=86=92_2.4.7.1.0.0?=
+Date: Sat, 06 Nov 2021 15:01:16 +0000
+Message-ID: <144887.patch.e978251cfb8d@nixpkgs.nixlore.dev>
+In-Reply-To: <144887@nixpkgs.nixlore.dev>
+References: <144887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144887/commits/e978251cfb8dd231851349c1a154fd054fb8bed7
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144887
-base-commit: f91fcf89a9c188b32c47bd5efffec69414787f33
+ pkgs/development/python-modules/cpyparsing/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cpyparsing/default.nix b/pkgs/development/python-modules/cpyparsing/default.nix
+index 2cba79b4886e..638824a87ee9 100644
+--- a/pkgs/development/python-modules/cpyparsing/default.nix
++++ b/pkgs/development/python-modules/cpyparsing/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "cpyparsing";
+-  version = "2.4.5.0.1.2";
++  version = "2.4.7.1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "evhub";
+     repo = pname;
+-    rev = "38f2b323b99cee9a080106ae9951ffc5752599f0"; # No tags on repo
+-    sha256 = "0wrm6vzwp968z7s0qhr23v39ivyxzvav3mv9i2n0iv9zl041kypv";
++    rev = "09073751d92cb40fb71c927c006baddc082df1db"; # No tags on repo
++    sha256 = "O9IdHipAxxbFcDFYNvmczue/wT4AF9Xb5uc3ZTAlTlo=";
+   };
+ 
+   nativeBuildInputs = [ cython ];
