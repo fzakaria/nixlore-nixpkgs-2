@@ -1,32 +1,19 @@
-From: "Dmitry Bogatov" <github-v1@kaction.cc>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update pkgs/servers/gpm/default.nix
-Date: Sat, 06 Nov 2021 17:09:32 +0000
-Message-ID: <144909.patch.fc3db96f2bc2@nixpkgs.nixlore.dev>
-In-Reply-To: <144909@nixpkgs.nixlore.dev>
-References: <144909@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_goverlay:_0.6.3_=E2=86=92_0.6.4?=
+Date: Sat, 06 Nov 2021 17:11:05 +0000
+Message-ID: <144907.c962481252@nixpkgs.nixlore.dev>
+In-Reply-To: <144907@nixpkgs.nixlore.dev>
+References: <144907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144909/commits/fc3db96f2bc285130906f23442b9e7e068652ce8
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144907#issuecomment-962481252
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/servers/gpm/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Result of `nixpkgs-review pr 144907` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/gpm/default.nix b/pkgs/servers/gpm/default.nix
-index fd745da0f140..f132f98344a9 100644
---- a/pkgs/servers/gpm/default.nix
-+++ b/pkgs/servers/gpm/default.nix
-@@ -1,7 +1,5 @@
- { lib, stdenv, fetchFromGitHub, automake, autoconf, libtool, flex, bison, texinfo, fetchpatch, pkgsStatic
--
--# Optional Dependencies
--, ncurses ? null
-+, withNcurses ? true, ncurses
- }:
- 
- stdenv.mkDerivation rec {
+  1 package built:
+
+- goverlay
