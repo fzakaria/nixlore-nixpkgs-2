@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msmtp: 1.8.18 -> 1.8.19
-Date: Sun, 07 Nov 2021 00:03:53 +0000
-Message-ID: <144952.c962526593@nixpkgs.nixlore.dev>
-In-Reply-To: <144952@nixpkgs.nixlore.dev>
-References: <144952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/applications: rename name to pname&version part 1
+Date: Sun, 07 Nov 2021 00:05:19 +0000
+Message-ID: <144949.rc744182400@nixpkgs.nixlore.dev>
+In-Reply-To: <144949.patch.fa5e6836400e@nixpkgs.nixlore.dev>
+References: <144949@nixpkgs.nixlore.dev> <144949.patch.fa5e6836400e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144952#issuecomment-962526593
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144949#discussion_r744182400
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144952` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/adobe-reader/default.nix b/pkgs/applications/misc/adobe-reader/default.nix
+> @@ -1,17 +1,29 @@
+> [...]
+>  
+> -let version = "9.5.5"; in
+> -
+> -stdenv.mkDerivation {
+> -  name = "adobe-reader-${version}-1";
+> +stdenv.mkDerivation rec {
+> +  pname = "adobe-reader";
+> +  baseVersion = "9.5.5";
 
-  1 package built:
-
-- msmtp
+should this be in a `let in` instead?
