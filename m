@@ -1,31 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh: set enableParallelChecking = false
-Date: Sun, 07 Nov 2021 14:55:31 +0000
-Message-ID: <144986.patch.a79a2949017d@nixpkgs.nixlore.dev>
-In-Reply-To: <144986@nixpkgs.nixlore.dev>
-References: <144986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] indent: fix static build
+Date: Sun, 07 Nov 2021 14:57:45 +0000
+Message-ID: <144957.rc744270878@nixpkgs.nixlore.dev>
+In-Reply-To: <144957.rc744193966@nixpkgs.nixlore.dev>
+References: <144957@nixpkgs.nixlore.dev> <144957.rc744193966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144986/commits/a79a2949017d6b2715995d743a89d50fc05ab55e
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144957#discussion_r744270878
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should hopefully make the tests more reliable
----
- pkgs/tools/networking/openssh/common.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/tools/misc/indent/default.nix b/pkgs/development/tools/misc/indent/default.nix
+> @@ -10,14 +13,23 @@ stdenv.mkDerivation rec {
+> [...]
+>    patches = [ ./darwin.patch ];
+> +  postPatch = ''
+> +    sed -i 's/AC_AIX/AM_PROG_AR/' configure.ac
+> +  '';
+>  
+> -  buildInputs = [ texinfo ];
+> +  preConfigure = ''
+> +    sed -i 's/AR = ar/AR = @AR@/' intl/Makefile.in
 
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index ad807c915979..9d5e89980fe3 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -103,6 +103,7 @@ stdenv.mkDerivation rec {
-   hardeningEnable = [ "pie" ];
- 
-   doCheck = true;
-+  enableParallelChecking = false;
-   checkInputs = optional (!stdenv.isDarwin) hostname;
-   preCheck = ''
-     # construct a dummy HOME
+Thanks. I keep forgetting about cc.targetPrefix and keep reinventing the wheel.
