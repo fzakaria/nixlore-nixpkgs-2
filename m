@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: 94.0 -> 94.0.1
-Date: Sun, 07 Nov 2021 20:40:47 +0000
-Message-ID: <145005.merged.1636317647@nixpkgs.nixlore.dev>
-In-Reply-To: <145005@nixpkgs.nixlore.dev>
-References: <145005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoconf: pull upstream fix for autoreconf race
+Date: Sun, 07 Nov 2021 20:45:09 +0000
+Message-ID: <144998.c962677739@nixpkgs.nixlore.dev>
+In-Reply-To: <144998@nixpkgs.nixlore.dev>
+References: <144998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145005
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144998#issuecomment-962677739
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ef9b92d910985b60874059aa6de98c9f7f1f66c.
+Is this patch breaking the coreutils tests?
