@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morgen: init at 2.3.2
-Date: Sun, 07 Nov 2021 03:57:49 +0000
-Message-ID: <142697.c962548081@nixpkgs.nixlore.dev>
-In-Reply-To: <142697@nixpkgs.nixlore.dev>
-References: <142697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs: switch from 14.x to 16.x to keep up with the lts release
+Date: Sun, 07 Nov 2021 07:21:32 +0000
+Message-ID: <142915.c962563895@nixpkgs.nixlore.dev>
+In-Reply-To: <142915@nixpkgs.nixlore.dev>
+References: <142915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142697#issuecomment-962548081
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142915#issuecomment-962563895
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+It's been fixed for node2nix: https://github.com/svanderburg/node2nix/commit/e73c616408b753c386301e1d21ac634c959a4b6f
