@@ -1,38 +1,65 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "Ingolf Wagner" <contact@ingolf-wagner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terranix: 2.4.0 -> 2.5.0
-Date: Sun, 07 Nov 2021 09:45:46 +0000
-Message-ID: <144970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terranix: 2.4.0 -> 2.5.0
+Date: Sun, 07 Nov 2021 09:45:47 +0000
+Message-ID: <144970.patch.6cc22b4d4a14@nixpkgs.nixlore.dev>
+In-Reply-To: <144970@nixpkgs.nixlore.dev>
+References: <144970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144970/commits/6cc22b4d4a140e06402f81a18202bab44112b0c4
 X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144970
-base-commit: c69c6533c820c55c3f1d924b399d8f6925a1e41a
+ .../networking/cluster/terranix/default.nix   | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terranix/default.nix b/pkgs/applications/networking/cluster/terranix/default.nix
+index d06393718a4b..4338dddb49f9 100644
+--- a/pkgs/applications/networking/cluster/terranix/default.nix
++++ b/pkgs/applications/networking/cluster/terranix/default.nix
+@@ -1,26 +1,37 @@
+-{ lib, stdenv, fetchFromGitHub, ... }:
++{ stdenv, lib, fetchFromGitHub, jq, nix, ... }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "terranix";
+-  version = "2.4.0";
++  version = "2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mrVanDalo";
+     repo = "terranix";
+     rev = version;
+-    sha256 = "sha256-3N4a5VhZqIgJW11w8oJKJ9T8mhfwEM33kEwV/zZkCs8=";
++    sha256 = "sha256-HDiyJGgyDUoLnpL8N+wDm3cM/vEfYYc/p4N1kKH/kLk=";
+   };
+ 
+   installPhase = ''
+-    mkdir -p $out
++    mkdir -p $out/{bin,core,modules,lib}
+     mv bin core modules lib $out/
++
++    mv $out/bin/terranix-doc-json $out/bin/.wrapper_terranix-doc-json
++
++    # manual wrapper because makeWrapper expectes executables
++    wrapper=$out/bin/terranix-doc-json
++    cat <<EOF>$wrapper
++    #!/usr/bin/env bash
++    export PATH=$PATH:${jq}/bin:${nix}/bin
++    $out/bin/.wrapper_terranix-doc-json "\$@"
++    EOF
++    chmod +x $wrapper
+   '';
+ 
+   meta = with lib; {
+     description = "A NixOS like terraform-json generator";
+     homepage = "https://terranix.org";
+     license = licenses.gpl3;
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ mrVanDalo ];
+   };
+ 
