@@ -1,46 +1,40 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alexmgit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] apycula: 0.0.1a11 -> 0.0.1a12
-Date: Sun, 07 Nov 2021 17:17:12 +0000
-Message-ID: <144994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nextpnr: 2021.09.27 -> 2021.11.07
+Date: Sun, 07 Nov 2021 17:17:13 +0000
+Message-ID: <144994.patch.89438c87060c@nixpkgs.nixlore.dev>
+In-Reply-To: <144994@nixpkgs.nixlore.dev>
+References: <144994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144994/commits/89438c87060c5d868c17cc75f6fbb3c3c288047f
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update apycula to 0.0.1a12.
-
-Changes: https://github.com/YosysHQ/apicula/compare/0.0.1a11...0.0.1a12
-
-This requires a nextpnr update, per https://github.com/YosysHQ/apicula/issues/59#issuecomment-962568529
-
-Tested with a SiSpeed tang nano.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144994
-base-commit: 9c1dbfdd9c8242d9c339d88e01352a21a8e83019
+ pkgs/development/compilers/nextpnr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+index 07d301187a8e..a04562a0fe4f 100644
+--- a/pkgs/development/compilers/nextpnr/default.nix
++++ b/pkgs/development/compilers/nextpnr/default.nix
+@@ -14,14 +14,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "nextpnr";
+-  version = "2021.09.27";
++  version = "2021.11.07";
+ 
+   srcs = [
+     (fetchFromGitHub {
+       owner  = "YosysHQ";
+       repo   = "nextpnr";
+-      rev    = "9d8d3bdbc48133ff7758c9c5293e5904bc6e5ba7";
+-      sha256 = "sha256-5Axo8qX2+ATqQ170QqfhRwYfCRQLCKBW1kc89x9XljE=";
++      rev    = "b7207b088539e7b5f34ebbd9f53f9fa14bef6e62";
++      sha256 = "0glfjhsjca2hp5yd47hmcvq9fxbl28gxn1aqlx06aybbq57g4227";
+       name   = "nextpnr";
+     })
+     (fetchFromGitHub {
