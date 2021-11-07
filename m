@@ -1,38 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zydis: fix upgrade
-Date: Sun, 07 Nov 2021 17:34:50 +0000
-Message-ID: <144995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zydis: fix upgrade
+Date: Sun, 07 Nov 2021 17:34:51 +0000
+Message-ID: <144995.patch.6d6fe2447e87@nixpkgs.nixlore.dev>
+In-Reply-To: <144995@nixpkgs.nixlore.dev>
+References: <144995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144995/commits/6d6fe2447e8766c3e6efbdedf32a54446809b888
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144995
-base-commit: ea5437f80c60bb7a8c5ca258dd443aa96c5e763f
+ pkgs/development/libraries/zydis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/zydis/default.nix b/pkgs/development/libraries/zydis/default.nix
+index 9e6a8ba83e05..20f403eb8666 100644
+--- a/pkgs/development/libraries/zydis/default.nix
++++ b/pkgs/development/libraries/zydis/default.nix
+@@ -7,9 +7,9 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "zyantific";
+     repo = "zydis";
+-    rev = "bfee99f49274a0eec3ffea16ede3a5bda9cda88f";
+-    sha256 = "sha256-y+zPeQyHBLQpJv5pHSAvpIy3mafi9pbj/6BZPwa7VHQ=";
++    rev = "v${version}";
+     fetchSubmodules = true;
++    sha256 = "sha256-1XGELwMuFlIt6Z3+kfD6VAgDZOwhhCSG42dkYh7WLf8=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
