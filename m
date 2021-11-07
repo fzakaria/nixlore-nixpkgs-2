@@ -1,40 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.commoncode: disable test_searchable_paths on darwin
-Date: Sun, 07 Nov 2021 16:54:30 +0000
-Message-ID: <144993.patch.cfb91f812b79@nixpkgs.nixlore.dev>
-In-Reply-To: <144993@nixpkgs.nixlore.dev>
-References: <144993@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pngout:_20150319_=E2=86=92_20200115?=
+Date: Sun, 07 Nov 2021 17:03:16 +0000
+Message-ID: <144958.rc744287477@nixpkgs.nixlore.dev>
+In-Reply-To: <144958.patch.4dcf909d0437@nixpkgs.nixlore.dev>
+References: <144958@nixpkgs.nixlore.dev> <144958.patch.4dcf909d0437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144993/commits/cfb91f812b79cdf923f63e2cbb6dd5f09c03122c
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144958#discussion_r744287477
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/commoncode/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/tools/graphics/pngout/default.nix b/pkgs/tools/graphics/pngout/default.nix
+> @@ -1,34 +1,49 @@
+> [...]
+> +    aarch64-linux = { folder = "aarch64"; ld-linux = "ld-linux-aarch64.so.1"; };
+> +    armv7l-linux = { folder = "armv7"; ld-linux = "ld-linux-armhf.so.3"; };
+> +    i686-linux = { folder = "i686"; ld-linux = "ld-linux.so.2"; };
+> +    x86_64-darwin = { folder = "."; };
+> +    x86_64-linux = { folder = "amd64"; ld-linux = "ld-linux-x86-64.so.2"; };
+> +  };
+> +  platform = platforms."${stdenv.hostPlatform.system}"
+> +    or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 
-diff --git a/pkgs/development/python-modules/commoncode/default.nix b/pkgs/development/python-modules/commoncode/default.nix
-index 04921a618c25..142245221312 100644
---- a/pkgs/development/python-modules/commoncode/default.nix
-+++ b/pkgs/development/python-modules/commoncode/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , attrs
- , beautifulsoup4
- , buildPythonPackage
-@@ -48,6 +49,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-     pytest-xdist
-   ];
-+  disabledTests = lib.optionals stdenv.isDarwin [
-+    # expected result is tailored towards the quirks of upstream's
-+    # CI environment on darwin
-+    "test_searchable_paths"
-+  ];
- 
-   pythonImportsCheck = [
-     "commoncode"
+Those two things can be combined into one.
