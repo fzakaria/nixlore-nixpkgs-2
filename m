@@ -1,38 +1,98 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] srain: init at 1.3.0
-Date: Sun, 07 Nov 2021 16:39:17 +0000
-Message-ID: <144992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] srain: init at 1.3.0
+Date: Sun, 07 Nov 2021 16:39:18 +0000
+Message-ID: <144992.patch.74c2e14eba8c@nixpkgs.nixlore.dev>
+In-Reply-To: <144992@nixpkgs.nixlore.dev>
+References: <144992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144992/commits/74c2e14eba8c5be35a234271959abd9107258f75
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144992
-base-commit: c9acf4782f2a830da29c18b77ec564cb73e22946
+ maintainers/maintainer-list.nix               |  6 +++
+ .../networking/irc/srain/default.nix          | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 49 insertions(+)
+ create mode 100644 pkgs/applications/networking/irc/srain/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6459c81087cb..97b81d503c8c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9560,6 +9560,12 @@
+     githubId = 165283;
+     name = "Alexey Kutepov";
+   };
++  rewine = {
++    email = "lhongxu@outlook.com";
++    github = "wineee";
++    githubId = 22803888;
++    name = "Lu Hongxu";
++  };
+   rgrunbla = {
+     email = "remy@grunblatt.org";
+     github = "rgrunbla";
+diff --git a/pkgs/applications/networking/irc/srain/default.nix b/pkgs/applications/networking/irc/srain/default.nix
+new file mode 100644
+index 000000000000..92c74e76ffc2
+--- /dev/null
++++ b/pkgs/applications/networking/irc/srain/default.nix
+@@ -0,0 +1,41 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, gtk3
++, libconfig, libsoup, libsecret, openssl, gettext
++, glib, glib-networking, appstream-glib, dbus-glib, gnome
++, python3, python3Packages # sphinx-build
++, meson, ninja, makeWrapper, wrapGAppsHook
++}:
++
++stdenv.mkDerivation rec {
++  pname = "srain";
++  version = "1.3.0";
++
++  src = fetchFromGitHub {
++    owner = "SrainApp";
++    repo = "srain";
++    rev = version;
++    sha256 = "14s0h5wgvlkdylnjis2fa7m835142jzw0d0yqjnir1wqnwmq1rld";
++  };
++
++  nativeBuildInputs = [ 
++    meson ninja pkg-config 
++    gettext appstream-glib 
++    makeWrapper wrapGAppsHook
++    python3Packages.sphinx   
++  ];
++
++  buildInputs = [
++    gtk3 glib glib-networking dbus-glib
++    libconfig libsoup libsecret openssl
++    gnome.adwaita-icon-theme
++  ];
++
++  mesonBuildType = "release";
++
++  meta = with lib; {
++    description = "Modern IRC client written in GTK.";
++    homepage = "https://srain.im";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ "rewine" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca55821a01eb..49a261c97cbe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25636,6 +25636,8 @@ with pkgs;
+     withPortAudio = stdenv.isDarwin;
+   };
+ 
++  srain = callPackage ../applications/networking/irc/srain { };
++
+   super-productivity = callPackage ../applications/office/super-productivity { };
+ 
+   wlroots = callPackage ../development/libraries/wlroots {
