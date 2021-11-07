@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] build-support/rust: Organize
-Date: Sun, 07 Nov 2021 19:52:55 +0000
-Message-ID: <144193.c962670389@nixpkgs.nixlore.dev>
+Date: Sun, 07 Nov 2021 19:54:53 +0000
+Message-ID: <144193.c962670667@nixpkgs.nixlore.dev>
 In-Reply-To: <144193@nixpkgs.nixlore.dev>
 References: <144193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144193#issuecomment-962670389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144193#issuecomment-962670667
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
