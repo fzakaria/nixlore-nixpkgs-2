@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Fri, 05 Nov 2021 14:49:41 +0000
-Message-ID: <135789.merged.1636123781@nixpkgs.nixlore.dev>
-In-Reply-To: <135789@nixpkgs.nixlore.dev>
-References: <135789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygame: 2.0.1 -> 2.1.0
+Date: Sun, 07 Nov 2021 02:36:46 +0000
+Message-ID: <136009.c962542003@nixpkgs.nixlore.dev>
+In-Reply-To: <136009@nixpkgs.nixlore.dev>
+References: <136009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136009#issuecomment-962542003
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c0e13349f4927dcc45b32086291ca4de4521dd8.
+I've updated this to the latest release. An SDL2_mixer update added timidity as a dependency so I added darwin support for that.
