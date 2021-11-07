@@ -1,80 +1,98 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] sharedown: use yarnSetupHook
-Date: Sun, 07 Nov 2021 19:58:15 +0000
-Message-ID: <145004.patch.ed3ba5cd43fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] emscripten: use yarnSetupHook
+Date: Sun, 07 Nov 2021 19:58:16 +0000
+Message-ID: <145004.patch.c5e9a656941a@nixpkgs.nixlore.dev>
 In-Reply-To: <145004@nixpkgs.nixlore.dev>
 References: <145004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004/commits/ed3ba5cd43fbbf63d708570b2700ac3469547ff4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004/commits/c5e9a656941a6bd94c0e79c796a0f2e791b4ed7a
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/sharedown/default.nix | 23 ++++++++++-------------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+ .../compilers/emscripten/default.nix          | 27 ++++++++-----------
+ 1 file changed, 11 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/tools/misc/sharedown/default.nix b/pkgs/tools/misc/sharedown/default.nix
-index 0dd4c230566c..ba51b440762a 100644
---- a/pkgs/tools/misc/sharedown/default.nix
-+++ b/pkgs/tools/misc/sharedown/default.nix
-@@ -7,6 +7,7 @@
- , makeWrapper
- , makeDesktopItem
- , copyDesktopItems
-+, yarnSetupHook
- , yarn2nix-moretea
- , chromium
+diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
+index c514b86a6c42..efcd8ff84c4c 100644
+--- a/pkgs/development/compilers/emscripten/default.nix
++++ b/pkgs/development/compilers/emscripten/default.nix
+@@ -2,7 +2,7 @@
+ , jre, binaryen
+ , llvmPackages
+ , symlinkJoin, makeWrapper, substituteAll
+-, mkYarnModules
++, yarnSetupHook, yarn2nix-moretea
  }:
-@@ -25,6 +26,7 @@ stdenvNoCC.mkDerivation rec {
-   nativeBuildInputs = [
-     copyDesktopItems
-     makeWrapper
-+    yarnSetupHook
+ 
+ stdenv.mkDerivation rec {
+@@ -14,15 +14,6 @@ stdenv.mkDerivation rec {
+     paths = with llvmPackages; [ clang-unwrapped clang-unwrapped.lib lld llvm ];
+   };
+ 
+-  nodeModules = mkYarnModules {
+-    name = "emscripten-node-modules-${version}";
+-    inherit pname version;
+-    # it is vitally important the the package.json has name and version fields
+-    packageJSON = ./package.json;
+-    yarnLock = ./yarn.lock;
+-    yarnNix = ./yarn.nix;
+-  };
+-
+   src = fetchFromGitHub {
+     owner = "emscripten-core";
+     repo = "emscripten";
+@@ -30,7 +21,7 @@ stdenv.mkDerivation rec {
+     rev = version;
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper yarnSetupHook ];
+   buildInputs = [ nodejs python3 ];
+ 
+   patches = [
+@@ -40,6 +31,13 @@ stdenv.mkDerivation rec {
+     })
    ];
- 
-   desktopItems = [
-@@ -40,6 +42,13 @@ stdenvNoCC.mkDerivation rec {
- 
-   dontBuild = true;
  
 +  prePatch = ''
 +    cp ${./yarn.lock} ./yarn.lock
 +    chmod u+w yarn.lock
 +  '';
-+  offlineCache = yarn2nix-moretea.importOfflineCache ./yarndeps.nix;
-+  yarnFlags = yarnSetupHook.defaultYarnFlags ++ [ "--production" ];
++  offlineCache = yarn2nix-moretea.importOfflineCache ./yarn.nix;
++  yarnFlags = yarnSetupHook.defaultYarnFlags;
 +
-   installPhase =
-     let
-       binPath = lib.makeBinPath ([
-@@ -47,18 +56,6 @@ stdenvNoCC.mkDerivation rec {
-         yt-dlp
-       ]);
+   buildPhase = ''
+     runHook preBuild
  
--      modules = yarn2nix-moretea.mkYarnModules {
--        name = "${pname}-modules-${version}";
--        inherit pname version;
+@@ -52,9 +50,6 @@ stdenv.mkDerivation rec {
+     sed -i '/^def/!s/root_is_writable()/True/' tools/config.py
+     sed -i "/^def check_sanity/a\\  return" tools/shared.py
+ 
+-    # required for wasm2c
+-    ln -s ${nodeModules}/node_modules .
 -
--        yarnFlags = yarn2nix-moretea.defaultYarnFlags ++ [
--          "--production"
--        ];
--
--        packageJSON = "${src}/package.json";
--        yarnLock = ./yarn.lock;
--        yarnNix = ./yarndeps.nix;
--      };
-     in
-     ''
-       runHook preInstall
-@@ -66,7 +63,7 @@ stdenvNoCC.mkDerivation rec {
-       mkdir -p "$out/bin" "$out/share/Sharedown" "$out/share/applications" "$out/share/icons/hicolor/512x512/apps"
+     echo "EMSCRIPTEN_ROOT = '$out/share/emscripten'" > .emscripten
+     echo "LLVM_ROOT = '${llvmEnv}/bin'" >> .emscripten
+     echo "NODE_JS = '${nodejs}/bin/node'" >> .emscripten
+@@ -85,7 +80,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/bin
+     for b in em++ em-config emar embuilder.py emcc emcmake emconfigure emmake emranlib emrun emscons emsize; do
+       makeWrapper $appdir/$b $out/bin/$b \
+-        --set NODE_PATH ${nodeModules}/node_modules \
++        --set NODE_PATH $appdir/node_modules \
+         --set EM_EXCLUSIVE_CACHE_ACCESS 1 \
+         --set PYTHON ${python3}/bin/python
+     done
+@@ -108,7 +103,7 @@ stdenv.mkDerivation rec {
+     popd
  
-       # Electron app
--      cp -r *.js *.json sharedownlogo.png sharedown "${modules}/node_modules" "$out/share/Sharedown"
-+      cp -r *.js *.json sharedownlogo.png sharedown node_modules "$out/share/Sharedown"
- 
-       # Desktop Launcher
-       cp build/icon.png "$out/share/icons/hicolor/512x512/apps/Sharedown.png"
+     export PYTHON=${python3}/bin/python
+-    export NODE_PATH=${nodeModules}/node_modules
++    export NODE_PATH=$appdir/node_modules
+     pushd $appdir
+     python tests/runner.py test_hello_world
+     popd
