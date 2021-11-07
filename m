@@ -1,37 +1,27 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpmd: Fix meta.broken
-Date: Sun, 07 Nov 2021 17:50:55 +0000
-Message-ID: <144997.patch.b06550ed1fea@nixpkgs.nixlore.dev>
-In-Reply-To: <144997@nixpkgs.nixlore.dev>
-References: <144997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus: remove services.prometheus.environmentFile
+Date: Sun, 07 Nov 2021 17:51:34 +0000
+Message-ID: <144984.rc744293191@nixpkgs.nixlore.dev>
+In-Reply-To: <144984.patch.7f7780daa55e@nixpkgs.nixlore.dev>
+References: <144984@nixpkgs.nixlore.dev> <144984.patch.7f7780daa55e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144997/commits/b06550ed1feaf4f538b44001645052e0de87286e
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144984#discussion_r744293191
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In commit e76ccc6b279 ("php.extensions: Add missing meta info",
-2021-06-08), Nix expressions for PHP packages were refactored and in
-case of phpmd, the value of meta.broken was negated (likely by
-mistake). The result was that phpmd is marked as broken, but it seems
-to work well, at least for my use case.
+> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+> @@ -1830,40 +1778,26 @@ in
+> [...]
+>        serviceConfig = {
+>          ExecStart = "${cfg.package}/bin/prometheus" +
+>            optionalString (length cmdlineArgs != 0) (" \\\n  " +
+>              concatStringsSep " \\\n  " cmdlineArgs);
+>          ExecReload = mkIf cfg.enableReload "+${reload}/bin/reload-prometheus";
+>          User = "prometheus";
+>          Restart = "always";
+> -        EnvironmentFile = mkIf (cfg.environmentFile != null && !cfg.enableReload) [ cfg.environmentFile ];
 
-Here, we correct the mentioned commit by negating meta.broken again.
----
- pkgs/development/php-packages/phpmd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/php-packages/phpmd/default.nix b/pkgs/development/php-packages/phpmd/default.nix
-index 764d56475c42..763fd857c357 100644
---- a/pkgs/development/php-packages/phpmd/default.nix
-+++ b/pkgs/development/php-packages/phpmd/default.nix
-@@ -27,6 +27,6 @@ mkDerivation {
-     license = licenses.bsd3;
-     homepage = "https://phpmd.org/";
-     maintainers = teams.php.members;
--    broken = versionAtLeast php.version "7.4";
-+    broken = versionOlder php.version "7.4";
-   };
- }
+Should there maybe a deprecation phase with a warning?
