@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/applications: rename name to pname&version part 1
-Date: Sun, 07 Nov 2021 14:31:59 +0000
-Message-ID: <144949.rc744267491@nixpkgs.nixlore.dev>
-In-Reply-To: <144949.patch.801d9162a29f@nixpkgs.nixlore.dev>
-References: <144949@nixpkgs.nixlore.dev> <144949.patch.801d9162a29f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
+Date: Sun, 07 Nov 2021 14:33:46 +0000
+Message-ID: <144955.c962621532@nixpkgs.nixlore.dev>
+In-Reply-To: <144955@nixpkgs.nixlore.dev>
+References: <144955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144949#discussion_r744267491
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#issuecomment-962621532
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/pinta/default.nix b/pkgs/applications/graphics/pinta/default.nix
-> @@ -1,14 +1,18 @@
-> [...]
->  
->  let
->    mono-addins = dotnetPackages.MonoAddins;
->  in
->  buildDotnetPackage rec {
-> -  name = "pinta-1.6";
-> -
->    baseName = "Pinta";
-
-Is this exposed to the package? Shouldn't this in `let ... in` instead?
+That said, I don't know if it'll _work_, because it might use python mechanisms to interact with the packages etc., possibly needing matched python versions etc. that you don't get from an application. Don't know.
