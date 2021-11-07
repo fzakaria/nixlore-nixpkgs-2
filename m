@@ -1,40 +1,84 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "Tristan Gosselin-Hane" <starcraft66@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiocron: init at 1.7
-Date: Sun, 07 Nov 2021 19:04:20 +0000
-Message-ID: <145003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiocron: init at 1.7
+Date: Sun, 07 Nov 2021 19:04:21 +0000
+Message-ID: <145003.patch.f2ee944cc11b@nixpkgs.nixlore.dev>
+In-Reply-To: <145003@nixpkgs.nixlore.dev>
+References: <145003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145003/commits/f2ee944cc11b86876855adbd4f7231778683d0cd
 X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add aiocron
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145003
-base-commit: 61772e2043c704ed6078063021efb7ba4f460f40
+ .../python-modules/aiocron/default.nix        | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiocron/default.nix
+
+diff --git a/pkgs/development/python-modules/aiocron/default.nix b/pkgs/development/python-modules/aiocron/default.nix
+new file mode 100644
+index 000000000000..3e6f33a23e57
+--- /dev/null
++++ b/pkgs/development/python-modules/aiocron/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, python
++, croniter
++, tzlocal
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "aiocron";
++  version = "1.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-rX07m9iIl5NP/RiTf/I1q5+wE1goD9QOAUYf1fdjSL0=";
++  };
++
++  propagatedBuildInputs = [
++    croniter
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    tzlocal
++  ];
++
++  postPatch = ''
++    sed -i "/--cov/d" setup.cfg
++    sed -i "/--ignore/d" setup.cfg
++  '';
++
++  postInstall = ''
++    rm -rf $out/${python.sitePackages}/tests
++  '';
++
++  pythonImportsCheck = [ "aiocron" ];
++
++  meta = with lib; {
++    description = "Crontabs for asyncio";
++    homepage = "https://github.com/gawel/aiocron/";
++    license = licenses.mit;
++    maintainers = [ maintainers.starcraft66 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ff164908e448..84895a0cf42b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -247,6 +247,8 @@ in {
+ 
+   aioapns = callPackage ../development/python-modules/aioapns { };
+ 
++  aiocron = callPackage ../development/python-modules/aiocron { };
++
+   ailment = callPackage ../development/python-modules/ailment { };
+ 
+   aioamqp = callPackage ../development/python-modules/aioamqp { };
