@@ -1,20 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2021.09.30-15.28.01 -> 2021.11.02-15.24.47
-Date: Sun, 07 Nov 2021 04:55:05 +0000
-Message-ID: <144481.c962552040@nixpkgs.nixlore.dev>
-In-Reply-To: <144481@nixpkgs.nixlore.dev>
-References: <144481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: fix --install-bootloader
+Date: Sun, 07 Nov 2021 04:58:38 +0000
+Message-ID: <144429.rc744202816@nixpkgs.nixlore.dev>
+In-Reply-To: <144429.rc744113716@nixpkgs.nixlore.dev>
+References: <144429@nixpkgs.nixlore.dev> <144429.rc744113716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144481#issuecomment-962552040
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144429#discussion_r744202816
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -100,7 +100,7 @@ while [ "$#" -gt 0 ]; do
+>          shift 1
+>          ;;
+>        --use-remote-sudo)
+> -        maybeSudo=(sudo --)
+> +        maybeSudo=(sudo --preserve-env=NIXOS_INSTALL_BOOTLOADER --)
 
-  2 packages built:
-
-- clojure-lsp
-- vscode-extensions.betterthantomorrow.calva
+Done. As an aside passing state via envvars through nixos-rebuild -> switch-to-configuration -> systemd-boot-builder seems a bit error prone. Is there a better way to fix the way these three scripts are coordinating for this feature? With some direction I'd be happy to tackle a change like that as a separate PR.
