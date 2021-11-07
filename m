@@ -1,19 +1,15 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hpe-ltfs: fix build
-Date: Sun, 07 Nov 2021 17:25:50 +0000
-Message-ID: <144855.c962649633@nixpkgs.nixlore.dev>
-In-Reply-To: <144855@nixpkgs.nixlore.dev>
-References: <144855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio{,demo,headless}: 1.1.42 -> 1.1.46
+Date: Sun, 07 Nov 2021 17:26:22 +0000
+Message-ID: <144985.merged.1636305982@nixpkgs.nixlore.dev>
+In-Reply-To: <144985@nixpkgs.nixlore.dev>
+References: <144985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144855#issuecomment-962649633
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144985
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Confirmed builds, nixos x86_64.
-> 
-> Wonder if it would be better to switch it to an apple-only definition to make it easier for someone who _does_ want to try enabling this for darwin.
-
-If someone wants to build this for darwin the patch can be extended to also remove the sysctl calls. Afaik the sysctl calls are only used to determine the kernel version. That can be mocked, or replaced by a proper kernel version check. Or maybe the sys/sysctl header file _is_ present on darwin?
+Merged into master as a2f2e10e9e84e39e04f7b11e1f1417127bb8df0e.
