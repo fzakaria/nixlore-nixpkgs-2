@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.61.2 -> 1.62.0
-Date: Sun, 07 Nov 2021 09:17:41 +0000
-Message-ID: <144873.c962576804@nixpkgs.nixlore.dev>
-In-Reply-To: <144873@nixpkgs.nixlore.dev>
-References: <144873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freesweep: pull pending upstream inclusion fix for ncurses-6.3
+Date: Sun, 07 Nov 2021 09:22:09 +0000
+Message-ID: <144969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144873#issuecomment-962576804
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144969
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`vscodium` and `vscodium-fhs` basic functionality looks fine on x86_64 NixOS.
+Without the fix build on ncurses-6.3 fails as:
+
+    gpl.c:416:25: error: format not a string literal and no format arguments [-Werror=format-security]
+      416 |                         mvwprintw(GPLWin,CurrentY++,2,Messages[CurrentLine++]);
+          |                         ^~~~~~~~~
+
+While at it also pull fix for tool chains that default to -fno-common.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144969
+base-commit: c69c6533c820c55c3f1d924b399d8f6925a1e41a
