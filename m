@@ -1,17 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/build-support: Redirect to standard error rather than file "2"
-Date: Sun, 07 Nov 2021 09:46:07 +0000
-Message-ID: <144839.c962580191@nixpkgs.nixlore.dev>
-In-Reply-To: <144839@nixpkgs.nixlore.dev>
-References: <144839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafana: 8.1.6 -> 8.2.3, fix CVE-2021-41174, enable `buildGo117Module`
+Date: Sun, 07 Nov 2021 09:50:17 +0000
+Message-ID: <144588.r799517278@nixpkgs.nixlore.dev>
+In-Reply-To: <144588@nixpkgs.nixlore.dev>
+References: <144588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144839#issuecomment-962580191
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144588#pullrequestreview-799517278
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This and your other PR causing mass rebuilds should target staging: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-branch
+Approved.
 
-Done - I guess the numbers on the tags refer to the number of packages which need rebuilding?
+Reviewed-by: urbas <urbas@users.noreply.github.com>
