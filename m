@@ -1,41 +1,40 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moarvm: fix build for darwin
-Date: Sun, 07 Nov 2021 23:05:25 +0000
-Message-ID: <145020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moarvm: fix build for darwin
+Date: Sun, 07 Nov 2021 23:05:26 +0000
+Message-ID: <145020.patch.b0f20dad5720@nixpkgs.nixlore.dev>
+In-Reply-To: <145020@nixpkgs.nixlore.dev>
+References: <145020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145020/commits/b0f20dad57200c86f6b13b7780eedf6196884d42
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #144627
-
-@NixOS/nixos-release-managers
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145020
-base-commit: f2c9cf39e5cd7f7e85f35685f4f96b4c9fd5b9f4
+ pkgs/development/interpreters/rakudo/moarvm.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
+index e4c070107bde..b8ed60c69a99 100644
+--- a/pkgs/development/interpreters/rakudo/moarvm.nix
++++ b/pkgs/development/interpreters/rakudo/moarvm.nix
+@@ -10,6 +10,17 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-fzSHpw6Ld74OTi8SsUxJ9qAdA3jglAyGlYyQFsSVrXU=";
+    };
+ 
++  postPatch = ''
++    patchShebangs .
++  '' + lib.optionalString stdenv.isDarwin ''
++    substituteInPlace Configure.pl \
++      --replace '`/usr/bin/arch`' '"${stdenv.hostPlatform.darwinArch}"' \
++      --replace '/usr/bin/arch' "$(type -P true)" \
++      --replace '/usr/' '/nope/'
++    substituteInPlace 3rdparty/dyncall/configure \
++      --replace '`sw_vers -productVersion`' '"$MACOSX_DEPLOYMENT_TARGET"'
++  '';
++
+   buildInputs = [ perl ] ++ lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ];
+   doCheck = false; # MoarVM does not come with its own test suite
+ 
