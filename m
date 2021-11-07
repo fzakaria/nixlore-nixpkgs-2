@@ -1,48 +1,40 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Improve makeWrapper's wrapped program naming
-Date: Sun, 07 Nov 2021 12:23:58 +0000
-Message-ID: <144981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jsonschema: 3.2.0 -> 4.2.1
+Date: Sun, 07 Nov 2021 12:26:36 +0000
+Message-ID: <144982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144981
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144982
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Wrapped programs have a cryptic `.progname-wrapped` name which some applications like to display as their name in the application window and other places.
+Bump jsonschema from 3.2.0 to 4.2.1
 
-It'd be much better if the executable file kept its real name and was moved somewhere else like `$out/bin/wrapped/progname`.
+###### Things done
 
-The big problem here is how to handle more than one wrapping (which happens sometimes). A trivial implementation would be to just created nested `/wrapped` subdirs and a quick implementation of that in https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh like
-```bash
-# Syntax: wrapProgram <PROGRAM> <MAKE-WRAPPER FLAGS...>
-wrapProgram() {
-    local prog="$1"
-    local hidden
-
-    assertExecutable "$prog"
-
-    hidden="$(dirname "$prog")/wrapped/"
-    while [ -e "$hidden" ]; do
-      hidden="$hidden/wrapped"
-    done
-    mkdir -p "$hidden"
-    mv "$prog" "$hidden"/"$(basename $prog)"
-    # Silence warning about unexpanded $0:
-    # shellcheck disable=SC2016
-    makeWrapper "$hidden"/"$(basename $prog)" "$prog" --argv0 '$0' "${@:2}"
-}
-```
-keeps the app name but unfortunately won't quite work:
-* A second wrapping moves the first wrapper instead of the wrapped program
-* Moving a wrapper like this would require editing its content because it now has to point one level deeper.
-
-Another idea I've had is to create `.wrapped{,_,__,___,...}` dirs to keep the wrappers in instead of filenames which I'll explore now but that doesn't sound very clean either.
-
-What are your thoughts on how to do this?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/144981
+GitHub: https://github.com/NixOS/nixpkgs/pull/144982
+base-commit: a1a665ffc227e7af16e61c18e1358a3e62e1ea73
