@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] doc: add systemd chapter
-Date: Sun, 07 Nov 2021 19:17:38 +0000
-Message-ID: <142282.rc744303266@nixpkgs.nixlore.dev>
-In-Reply-To: <142282.patch.f871c0428256@nixpkgs.nixlore.dev>
-References: <142282@nixpkgs.nixlore.dev> <142282.patch.f871c0428256@nixpkgs.nixlore.dev>
+Date: Sun, 07 Nov 2021 20:32:46 +0000
+Message-ID: <142282.rc744312364@nixpkgs.nixlore.dev>
+In-Reply-To: <142282.rc744303266@nixpkgs.nixlore.dev>
+References: <142282@nixpkgs.nixlore.dev> <142282.rc744303266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142282#discussion_r744303266
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142282#discussion_r744312364
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +The load credential attribute takes an id a colon and a file path
 > +let's have a look at an [example](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L182)
 
-Maybe a permalink like this `https://github.com/NixOS/nixpkgs/blob/3b0bff383f8e894b1ee7a30b62c8b727a68511df/nixos/modules/services/web-apps/lemmy.nix#L182` is better?
+Thinking about those, I thought it would be better to just include the code-snippet rather than a link.
+My next iteration will just have the relevant snippets just copied.
