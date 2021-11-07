@@ -1,35 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: 94.0 -> 94.0.1
-Date: Sun, 07 Nov 2021 20:00:32 +0000
-Message-ID: <145005.patch.8f499b97ad9c@nixpkgs.nixlore.dev>
-In-Reply-To: <145005@nixpkgs.nixlore.dev>
-References: <145005@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pngout:_20150319_=E2=86=92_20200115?=
+Date: Sun, 07 Nov 2021 20:01:42 +0000
+Message-ID: <144958.rc744308654@nixpkgs.nixlore.dev>
+In-Reply-To: <144958.rc744287477@nixpkgs.nixlore.dev>
+References: <144958@nixpkgs.nixlore.dev> <144958.rc744287477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145005/commits/8f499b97ad9c9d7fad6423fa4d334db11a860494
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144958#discussion_r744308654
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/graphics/pngout/default.nix b/pkgs/tools/graphics/pngout/default.nix
+> @@ -1,34 +1,49 @@
+> [...]
+> +    aarch64-linux = { folder = "aarch64"; ld-linux = "ld-linux-aarch64.so.1"; };
+> +    armv7l-linux = { folder = "armv7"; ld-linux = "ld-linux-armhf.so.3"; };
+> +    i686-linux = { folder = "i686"; ld-linux = "ld-linux.so.2"; };
+> +    x86_64-darwin = { folder = "."; };
+> +    x86_64-linux = { folder = "amd64"; ld-linux = "ld-linux-x86-64.so.2"; };
+> +  };
+> +  platform = platforms."${stdenv.hostPlatform.system}"
+> +    or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index d1cbe5d44732..689ef8c59154 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    version = "94.0";
-+    version = "94.0.1";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "5eb65450a0f1842d28d73235f3ef95fa1dbf8cf1467c354f13df51313bd227aaf5a48b741ee49b13378aaaf054bff52004c1dd5a274eddef4a3cf1b913ef7071";
-+      sha512 = "634665ed64f2ef205fad03ba023bc915df110c0d4b0a5e36aa470627808fbb3bce5418ea607f909d4e1eaf7d90c5dcacf398b8a434e26906dcfa366292a18b66";
-     };
- 
-     meta = {
+Looks like the PR’s already been merged, but `platforms` is also used later in the definition of `meta.platforms`.
