@@ -1,21 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
-Date: Sun, 07 Nov 2021 14:24:40 +0000
-Message-ID: <144955.c962619978@nixpkgs.nixlore.dev>
-In-Reply-To: <144955@nixpkgs.nixlore.dev>
-References: <144955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: fix ceph library path
+Date: Sun, 07 Nov 2021 14:28:08 +0000
+Message-ID: <144961.r799546793@nixpkgs.nixlore.dev>
+In-Reply-To: <144961@nixpkgs.nixlore.dev>
+References: <144961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#issuecomment-962619978
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144961#pullrequestreview-799546793
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The policy says that this isn't allowed for python libraries.
+Changes requested.
 
-I think this makes sense, since this would make packages using `click` and `click_7` impossible to combine.
-
-> Since this doesn't have any reverse dependencies and it appears to be designed to be principally called as a cli tool, would converting this to be an application be an option?
-
-Seems to be the way to go.
+I think lib.getDev would be perfectly suited for this use case in case the ceph package changes in the future
