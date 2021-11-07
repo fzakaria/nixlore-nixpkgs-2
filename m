@@ -1,21 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: fix --install-bootloader
-Date: Sun, 07 Nov 2021 15:45:23 +0000
-Message-ID: <144429.c962633613@nixpkgs.nixlore.dev>
-In-Reply-To: <144429@nixpkgs.nixlore.dev>
-References: <144429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Sun, 07 Nov 2021 16:49:18 +0000
+Message-ID: <144197.c962643878@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144429#issuecomment-962633613
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-962643878
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With #144422 merged to staging should this PR also be shifted to target staging? 
+> This seems to be a proper regression. I've reported it as a Nix issue [NixOS/nix#5495](https://github.com/NixOS/nix/issues/5495)
+> 
+> Tbh, I think we're pretty far along and only one regression for 2 years of development would be pretty good.
 
-does this pr depend on that? i dont think so since grub can use this too.
+There's also https://github.com/NixOS/nix/issues/5509, do you think it could be the same underlying issue or another regression? (either way, it's a great result if these are the only ones :) )
 
-> (how long until staging merges back into master?)
-
-not sure
+btw. the issue I linked impacts at least one package in Nixpkgs (bloop).
