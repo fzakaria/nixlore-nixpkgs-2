@@ -1,21 +1,20 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-language-server: 2021-05-20 -> 2021-09-08, use buildDotnetModule
-Date: Sun, 07 Nov 2021 03:57:48 +0000
-Message-ID: <144165.c962548080@nixpkgs.nixlore.dev>
-In-Reply-To: <144165@nixpkgs.nixlore.dev>
-References: <144165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2021.09.30-15.28.01 -> 2021.11.02-15.24.47
+Date: Sun, 07 Nov 2021 04:55:05 +0000
+Message-ID: <144481.c962552040@nixpkgs.nixlore.dev>
+In-Reply-To: <144481@nixpkgs.nixlore.dev>
+References: <144481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144165#issuecomment-962548080
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144481#issuecomment-962552040
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Result of `nixpkgs-review pr 144481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+  2 packages built:
 
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+- clojure-lsp
+- vscode-extensions.betterthantomorrow.calva
