@@ -1,20 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pngout:_20150319_=E2=86=92_20200115?=
-Date: Sun, 07 Nov 2021 02:30:18 +0000
-Message-ID: <144958.c962541525@nixpkgs.nixlore.dev>
-In-Reply-To: <144958@nixpkgs.nixlore.dev>
-References: <144958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-tui: 0.4.1 -> 0.4.2
+Date: Sun, 07 Nov 2021 02:39:47 +0000
+Message-ID: <144959.r799491577@nixpkgs.nixlore.dev>
+In-Reply-To: <144959@nixpkgs.nixlore.dev>
+References: <144959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144958#issuecomment-962541525
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144959#pullrequestreview-799491577
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144958` run on i686-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+built on both x86_64-linux and x86_64-darwin
 
-- image_optim
-- pngout
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
