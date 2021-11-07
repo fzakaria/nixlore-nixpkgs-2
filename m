@@ -1,20 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pngout:_20150319_=E2=86=92_20200115?=
-Date: Sun, 07 Nov 2021 14:05:53 +0000
-Message-ID: <144958.c962616761@nixpkgs.nixlore.dev>
-In-Reply-To: <144958@nixpkgs.nixlore.dev>
-References: <144958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
+Date: Sun, 07 Nov 2021 14:12:16 +0000
+Message-ID: <144955.c962617846@nixpkgs.nixlore.dev>
+In-Reply-To: <144955@nixpkgs.nixlore.dev>
+References: <144955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144958#issuecomment-962616761
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#issuecomment-962617846
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144958` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The policy says that this isn't allowed for python libraries.
 
-  2 packages built:
-
-- image_optim
-- pngout
+Since this doesn't have any reverse dependencies and it appears to be designed to be principally called as a cli tool, would converting this to be an application be an option?
