@@ -1,27 +1,21 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pngout:_20150319_=E2=86=92_20200115?=
-Date: Sun, 07 Nov 2021 03:03:52 +0000
-Message-ID: <144958.rc744194772@nixpkgs.nixlore.dev>
-In-Reply-To: <144958.rc744193995@nixpkgs.nixlore.dev>
-References: <144958@nixpkgs.nixlore.dev> <144958.rc744193995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 0.9.8 -> 0.9.9
+Date: Sun, 07 Nov 2021 03:04:19 +0000
+Message-ID: <144926.c962544072@nixpkgs.nixlore.dev>
+In-Reply-To: <144926@nixpkgs.nixlore.dev>
+References: <144926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144958#discussion_r744194772
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144926#issuecomment-962544072
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/pngout/default.nix b/pkgs/tools/graphics/pngout/default.nix
-> @@ -1,34 +1,49 @@
-> [...]
->  let
-> -  folder = if stdenv.hostPlatform.system == "i686-linux" then "i686"
-> -  else if stdenv.hostPlatform.system == "x86_64-linux" then "x86_64"
-> -  else throw "Unsupported system: ${stdenv.hostPlatform.system}";
-> +  platforms = {
-> +    aarch64-linux = { folder = "aarch64"; ld-linux = "ld-linux-aarch64.so.1"; };
-> +    armv7l-linux = { folder = "armv7"; ld-linux = "ld-linux-armhf.so.3"; };
-> +    "i686-linux" = { folder = "i686"; ld-linux = "ld-linux.so.2"; };
+Result of `nixpkgs-review pr 144926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks, fixed.
+  1 package built:
+
+- fheroes2
+
+Tested with the [demo version](https://github.com/ihhub/fheroes2/blob/2daacebbd238dba9fc50eaa6ebe004610514c69c/script/demo/download_demo_version.sh), looks good to me.
