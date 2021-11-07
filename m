@@ -1,34 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zydis: fix upgrade
-Date: Sun, 07 Nov 2021 17:34:51 +0000
-Message-ID: <144995.patch.6d6fe2447e87@nixpkgs.nixlore.dev>
-In-Reply-To: <144995@nixpkgs.nixlore.dev>
-References: <144995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfprint-tod: 1.90.7+git20210222+tod1 -> 1.94.1+tod1
+Date: Sun, 07 Nov 2021 17:36:06 +0000
+Message-ID: <144843.c962651072@nixpkgs.nixlore.dev>
+In-Reply-To: <144843@nixpkgs.nixlore.dev>
+References: <144843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144995/commits/6d6fe2447e8766c3e6efbdedf32a54446809b888
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144843#issuecomment-962651072
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/zydis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> On nixos x86_64 this appears to break `libfprint-2-tod1-vfs0090`:
+> 
+> ```
+> builder for '/nix/store/4gf9dfjxnxxqlfhy57ychxzmck72m00r-libfprint-2-tod1-vfs0090-0.8.5.drv' failed with exit code 1; last 10 log lines:
+>   ../vfs0090.c: In function 'reactivate_ssm':
+>   ../vfs0090.c:2955:7: error: too many arguments to function 'fpi_ssm_next_state_delayed'
+>    2955 |       fpi_ssm_next_state_delayed (ssm, 100, NULL);
+>         |       ^~~~~~~~~~~~~~~~~~~~~~~~~~
+>   In file included from /nix/store/46wwwiw7vl62kkc2f7d3lfj9b5134zsn-libfprint-tod-1.94.1+tod1/include/libfprint-2/tod-1/drivers_api.h:33,
+>                    from ../vfs0090.c:23:
+>   /nix/store/46wwwiw7vl62kkc2f7d3lfj9b5134zsn-libfprint-tod-1.94.1+tod1/include/libfprint-2/tod-1/fpi-ssm.h:79:6: note: declared here
+>      79 | void fpi_ssm_next_state_delayed (FpiSsm *machine,
+>         |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+>   ninja: build stopped: subcommand failed.
+> ```
 
-diff --git a/pkgs/development/libraries/zydis/default.nix b/pkgs/development/libraries/zydis/default.nix
-index 9e6a8ba83e05..20f403eb8666 100644
---- a/pkgs/development/libraries/zydis/default.nix
-+++ b/pkgs/development/libraries/zydis/default.nix
-@@ -7,9 +7,9 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "zyantific";
-     repo = "zydis";
--    rev = "bfee99f49274a0eec3ffea16ede3a5bda9cda88f";
--    sha256 = "sha256-y+zPeQyHBLQpJv5pHSAvpIy3mafi9pbj/6BZPwa7VHQ=";
-+    rev = "v${version}";
-     fetchSubmodules = true;
-+    sha256 = "sha256-1XGELwMuFlIt6Z3+kfD6VAgDZOwhhCSG42dkYh7WLf8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Ah that's too bad. I guess we have to wait until a new version of https://gitlab.freedesktop.org/3v1n0/libfprint-tod-vfs0090 comes out that supports the new libfprint-tod library.
