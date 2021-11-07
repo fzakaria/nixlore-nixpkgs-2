@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-esr-78-unwrapped: 78.14.0esr -> 91.1.0esr
-Date: Sat, 06 Nov 2021 19:43:41 +0000
-Message-ID: <137402.closed.1636227821@nixpkgs.nixlore.dev>
-In-Reply-To: <137402@nixpkgs.nixlore.dev>
-References: <137402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] update cudatoolkit (11.3/11.4), cuddn and cutensor
+Date: Sun, 07 Nov 2021 00:16:28 +0000
+Message-ID: <137553.r799485589@nixpkgs.nixlore.dev>
+In-Reply-To: <137553@nixpkgs.nixlore.dev>
+References: <137553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137402
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137553#pullrequestreview-799485589
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Okay, this should be pretty low-impact since our default `cudatoolkit` is still 10.x. The new 11.x toolkits are functional, and the few packages that opt in to cudatoolkit_11 such as jaxlib and terra seem to be working as intended. Thanks for your patience :)
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
