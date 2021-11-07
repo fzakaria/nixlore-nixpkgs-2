@@ -1,41 +1,49 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] devilutionx: minor cleanup after review
-Date: Sun, 07 Nov 2021 18:17:52 +0000
-Message-ID: <144999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] devilutionx: pass static version of SDL2 into derivation
+Date: Sun, 07 Nov 2021 18:17:53 +0000
+Message-ID: <144999.patch.f7b51c1dcf8c@nixpkgs.nixlore.dev>
+In-Reply-To: <144999@nixpkgs.nixlore.dev>
+References: <144999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144999/commits/f7b51c1dcf8c4e952ac54c462c8950b57dcf4bc5
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-thank you very much @SuperSandro2000 for your suggestions in https://github.com/NixOS/nixpkgs/pull/144569!
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-ping @karolchmist
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144999
-base-commit: 51ac8edff381b07fa5b9e7edc7d700331ef5d121
+ pkgs/games/devilutionx/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix    | 6 +++++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/devilutionx/default.nix b/pkgs/games/devilutionx/default.nix
+index 04559d656281..7a6dc2808805 100644
+--- a/pkgs/games/devilutionx/default.nix
++++ b/pkgs/games/devilutionx/default.nix
+@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     fmt
+     libpng
+-    (SDL2.override { withStatic = true; })
++    SDL2
+     SDL2_image
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6016444b239e..bdde20f51bed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29814,7 +29814,11 @@ with pkgs;
+ 
+   ddnet = callPackage ../games/ddnet { };
+ 
+-  devilutionx = callPackage ../games/devilutionx {};
++  devilutionx = callPackage ../games/devilutionx {
++    SDL2 = SDL2.override {
++      withStatic = true;
++    };
++  };
+ 
+   dhewm3 = callPackage ../games/dhewm3 {};
+ 
