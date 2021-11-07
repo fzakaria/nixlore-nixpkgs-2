@@ -1,33 +1,31 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] hedgedoc: use new possibility to have patches for yarn.lock
-Date: Sun, 07 Nov 2021 19:58:18 +0000
-Message-ID: <145004.patch.40795b11ee2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] element-desktop: fix build after mkYarnPackage changes
+Date: Sun, 07 Nov 2021 19:58:19 +0000
+Message-ID: <145004.patch.a6cf600fa739@nixpkgs.nixlore.dev>
 In-Reply-To: <145004@nixpkgs.nixlore.dev>
 References: <145004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004/commits/40795b11ee2cfd91d804a22819cbbc5cee80f25c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004/commits/a6cf600fa739cc6fd5e92f1a554ea5d8f656f877
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/hedgedoc/default.nix    |    22 +-
- .../web-apps/hedgedoc/lockfile-fix.diff       |    16 +
- pkgs/servers/web-apps/hedgedoc/pin.json       |     2 +-
- pkgs/servers/web-apps/hedgedoc/update.sh      |     3 +-
- pkgs/servers/web-apps/hedgedoc/yarn.lock      | 11615 ----------------
- 5 files changed, 26 insertions(+), 11632 deletions(-)
- create mode 100644 pkgs/servers/web-apps/hedgedoc/lockfile-fix.diff
- delete mode 100644 pkgs/servers/web-apps/hedgedoc/yarn.lock
+ .../networking/instant-messengers/element/element-desktop.nix   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[nixlore: this patch is 514466 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
-diff --git a/pkgs/servers/web-apps/hedgedoc/lockfile-fix.diff b/pkgs/servers/web-apps/hedgedoc/lockfile-fix.diff
-diff --git a/pkgs/servers/web-apps/hedgedoc/pin.json b/pkgs/servers/web-apps/hedgedoc/pin.json
-diff --git a/pkgs/servers/web-apps/hedgedoc/update.sh b/pkgs/servers/web-apps/hedgedoc/update.sh
-diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.lock b/pkgs/servers/web-apps/hedgedoc/yarn.lock
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/40795b11ee2cfd91d804a22819cbbc5cee80f25c.patch
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+index bce13052e5ac..191c7e8a152e 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+@@ -62,7 +62,7 @@ mkYarnPackage rec {
+     ln -s '${element-web}' "$out/share/element/webapp"
+     cp -r './deps/element-desktop' "$out/share/element/electron"
+     cp -r './deps/element-desktop/res/img' "$out/share/element"
+-    rm "$out/share/element/electron/node_modules"
++    rm -rf "$out/share/element/electron/node_modules"
+     cp -r './node_modules' "$out/share/element/electron"
+     cp $out/share/element/electron/lib/i18n/strings/en_EN.json $out/share/element/electron/lib/i18n/strings/en-us.json
+     ln -s $out/share/element/electron/lib/i18n/strings/en{-us,}.json
