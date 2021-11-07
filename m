@@ -1,30 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pngout:_20150319_=E2=86=92_20200115?=
-Date: Sun, 07 Nov 2021 02:54:00 +0000
-Message-ID: <144958.rc744193995@nixpkgs.nixlore.dev>
-In-Reply-To: <144958.patch.4dcf909d0437@nixpkgs.nixlore.dev>
-References: <144958@nixpkgs.nixlore.dev> <144958.patch.4dcf909d0437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] indent: fix static build
+Date: Sun, 07 Nov 2021 02:54:16 +0000
+Message-ID: <144957.rc744194017@nixpkgs.nixlore.dev>
+In-Reply-To: <144957.patch.4802e8085d2f@nixpkgs.nixlore.dev>
+References: <144957@nixpkgs.nixlore.dev> <144957.patch.4802e8085d2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144958#discussion_r744193995
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144957#discussion_r744194017
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/pngout/default.nix b/pkgs/tools/graphics/pngout/default.nix
-> @@ -1,34 +1,49 @@
+> diff --git a/pkgs/development/tools/misc/indent/default.nix b/pkgs/development/tools/misc/indent/default.nix
+> @@ -10,14 +13,23 @@ stdenv.mkDerivation rec {
 > [...]
->  let
-> -  folder = if stdenv.hostPlatform.system == "i686-linux" then "i686"
-> -  else if stdenv.hostPlatform.system == "x86_64-linux" then "x86_64"
-> -  else throw "Unsupported system: ${stdenv.hostPlatform.system}";
-> +  platforms = {
-> +    aarch64-linux = { folder = "aarch64"; ld-linux = "ld-linux-aarch64.so.1"; };
-> +    armv7l-linux = { folder = "armv7"; ld-linux = "ld-linux-armhf.so.3"; };
-> +    "i686-linux" = { folder = "i686"; ld-linux = "ld-linux.so.2"; };
+> +    sed -i 's/AC_AIX/AM_PROG_AR/' configure.ac
+> +  '';
+>  
+> -  buildInputs = [ texinfo ];
+> +  preConfigure = ''
+> +    sed -i 's/AR = ar/AR = @AR@/' intl/Makefile.in
+> +  '';
+> +  CC_FOR_BUILD = "${cross}cc";
 
-For consistency.
 ```suggestion
-    i686-linux = { folder = "i686"; ld-linux = "ld-linux.so.2"; };
+  pkgsBuildBuild = [ buildPackages.stdenv.cc ];
 ```
