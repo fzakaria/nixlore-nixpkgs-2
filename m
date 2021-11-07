@@ -1,97 +1,89 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] yarnSetupHook: init
-Date: Sun, 07 Nov 2021 19:58:11 +0000
-Message-ID: <145004.patch.b32e99c6298f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] gitlab: use yarnSetupHook
+Date: Sun, 07 Nov 2021 19:58:12 +0000
+Message-ID: <145004.patch.e5fe2347eb7b@nixpkgs.nixlore.dev>
 In-Reply-To: <145004@nixpkgs.nixlore.dev>
 References: <145004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004/commits/b32e99c6298f344b23e2935cc3bcdb782cf78558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004/commits/e5fe2347eb7b89dfef20f2306cb11bad4bd32863
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../node/yarn-setup-hook/default.nix          | 15 ++++++++
- .../node/yarn-setup-hook/yarn-setup-hook.sh   | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 52 insertions(+)
- create mode 100644 pkgs/build-support/node/yarn-setup-hook/default.nix
- create mode 100644 pkgs/build-support/node/yarn-setup-hook/yarn-setup-hook.sh
+ .../version-management/gitlab/default.nix     | 33 +++++--------------
+ 1 file changed, 9 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/build-support/node/yarn-setup-hook/default.nix b/pkgs/build-support/node/yarn-setup-hook/default.nix
-new file mode 100644
-index 000000000000..f0090fa5f6cb
---- /dev/null
-+++ b/pkgs/build-support/node/yarn-setup-hook/default.nix
-@@ -0,0 +1,15 @@
-+{ makeSetupHook, yarn, nodejs, fixup_yarn_lock }:
-+
-+(makeSetupHook {
-+  name = "yarn-setup-hook.sh";
-+  deps = [ yarn nodejs fixup_yarn_lock ];
-+} ./yarn-setup-hook.sh) // {
-+  defaultYarnFlags = [
-+    "--offline"
-+    "--frozen-lockfile"
-+    "--ignore-engines"
-+    "--ignore-scripts"
-+    "--no-progress"
-+    "--non-interactive"
-+  ];
-+}
-diff --git a/pkgs/build-support/node/yarn-setup-hook/yarn-setup-hook.sh b/pkgs/build-support/node/yarn-setup-hook/yarn-setup-hook.sh
-new file mode 100644
-index 000000000000..abcd69dcfef0
---- /dev/null
-+++ b/pkgs/build-support/node/yarn-setup-hook/yarn-setup-hook.sh
-@@ -0,0 +1,35 @@
-+yarnSetupPostPatchHook() {
-+  echo "Executing yarnSetupPostPatchHook"
-+
-+  if ! [ -e "$NIX_BUILD_TOP/$sourceRoot/$yarnRoot/yarn.lock" ]; then
-+    echo "\"$NIX_BUILD_TOP/$sourceRoot/$yarnRoot/yarn.lock\" does not exist, exiting"
-+    exit 1
-+  fi
-+
-+  if [ -e "$offlineCache/yarn.lock" ]; then
-+    echo "Validating consistency between $NIX_BUILD_TOP/$sourceRoot/$yarnRoot/yarn.lock and $offlineCache/yarn.lock"
-+    if ! cmp -s "$NIX_BUILD_TOP/$sourceRoot/$yarnRoot/yarn.lock" "$offlineCache/yarn.lock"; then
-+      echo "yarn.lock changed, you need to update the fetchYarnDeps hash"
-+      exit 1
-+    fi
-+  fi
-+
-+  (
-+    cd "$NIX_BUILD_TOP/$sourceRoot/$yarnRoot"
-+    (
-+      export HOME=$(mktemp -d)
-+      set -x
-+
-+      yarn config --offline set yarn-offline-mirror $offlineCache
-+
-+      # Do not look up in the registry, but in the offline cache.
-+      fixup_yarn_lock yarn.lock
-+
-+      yarn install $yarnFlags
-+    )
-+
-+    patchShebangs node_modules
-+  )
-+}
-+
-+postPatchHooks+=(yarnSetupPostPatchHook)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb255be8b71f..7ec07a486557 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -487,6 +487,8 @@ with pkgs;
-     prefetch-yarn-deps
-     fetchYarnDeps;
+diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+index 347151b1a7f9..9af7bec085b8 100644
+--- a/pkgs/applications/version-management/gitlab/default.nix
++++ b/pkgs/applications/version-management/gitlab/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchurl, fetchpatch, fetchFromGitLab, bundlerEnv
+ , ruby, tzdata, git, nettools, nixosTests, nodejs, openssl
+ , gitlabEnterprise ? false, callPackage, yarn
+-, fixup_yarn_lock, replace, file, cacert, fetchYarnDeps
++, replace, file, cacert, fetchYarnDeps, yarnSetupHook,
+ }:
  
-+  yarnSetupHook = callPackage ../build-support/node/yarn-setup-hook { };
-+
-   find-cursor = callPackage ../tools/X11/find-cursor { };
+ let
+@@ -54,16 +54,11 @@ let
+     ignoreCollisions = true;
+   };
  
-   flare-floss = callPackage ../tools/security/flare-floss { };
+-  yarnOfflineCache = fetchYarnDeps {
+-    yarnLock = src + "/yarn.lock";
+-    sha256 = data.yarn_hash;
+-  };
+-
+   assets = stdenv.mkDerivation {
+     pname = "gitlab-assets";
+     inherit version src;
+ 
+-    nativeBuildInputs = [ rubyEnv.wrappedRuby rubyEnv.bundler nodejs yarn git cacert ];
++    nativeBuildInputs = [ rubyEnv.wrappedRuby rubyEnv.bundler git cacert yarnSetupHook ];
+ 
+     # Since version 12.6.0, the rake tasks need the location of git,
+     # so we have to apply the location patches here too.
+@@ -73,32 +68,22 @@ let
+     GITLAB_LOG_PATH = "log";
+     FOSS_ONLY = !gitlabEnterprise;
+ 
+-    configurePhase = ''
+-      runHook preConfigure
++    offlineCache = fetchYarnDeps {
++      yarnLock = src + "/yarn.lock";
++      sha256 = data.yarn_hash;
++    };
+ 
++    postPatch = ''
+       # Some rake tasks try to run yarn automatically, which won't work
+       rm lib/tasks/yarn.rake
+ 
+       # The rake tasks won't run without a basic configuration in place
+       mv config/database.yml.env config/database.yml
+       mv config/gitlab.yml.example config/gitlab.yml
+-
+-      # Yarn and bundler wants a real home directory to write cache, config, etc to
+-      export HOME=$NIX_BUILD_TOP/fake_home
+-
+-      # Make yarn install packages from our offline cache, not the registry
+-      yarn config --offline set yarn-offline-mirror ${yarnOfflineCache}
+-
+-      # Fixup "resolved"-entries in yarn.lock to match our offline cache
+-      ${fixup_yarn_lock}/bin/fixup_yarn_lock yarn.lock
+-
+-      yarn install --offline --frozen-lockfile --ignore-scripts --no-progress --non-interactive
+-
+-      patchShebangs node_modules/
+-
+-      runHook postConfigure
+     '';
+ 
++    yarnFlags = yarnSetupHook.defaultYarnFlags;
++
+     buildPhase = ''
+       runHook preBuild
+ 
