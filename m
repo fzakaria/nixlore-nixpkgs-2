@@ -1,17 +1,21 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shogun fails to build on master
-Date: Sun, 07 Nov 2021 00:50:42 +0000
-Message-ID: <142811.c962531407@nixpkgs.nixlore.dev>
-In-Reply-To: <142811@nixpkgs.nixlore.dev>
-References: <142811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: init at 2.3.2
+Date: Sun, 07 Nov 2021 03:57:49 +0000
+Message-ID: <142697.c962548081@nixpkgs.nixlore.dev>
+In-Reply-To: <142697@nixpkgs.nixlore.dev>
+References: <142697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142811#issuecomment-962531407
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142697#issuecomment-962548081
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@smancill, I think you were the last one to modify this package, so please speak up if you need it. Also pinging @edwtjo
+**Reminder: Please review!**
 
-Last call - if no one responds within the next week, I'll open a PR to remove this package.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
