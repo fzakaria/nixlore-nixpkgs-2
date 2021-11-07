@@ -1,38 +1,25 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gitea module creates system user and group without reproducible UID/GID
-Date: Sun, 07 Nov 2021 21:21:16 +0000
-Message-ID: <145014@nixpkgs.nixlore.dev>
+Subject: Package Request: nix-autobahn
+Date: Sun, 07 Nov 2021 21:22:09 +0000
+Message-ID: <145015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145014
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145015
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Gitea module creates system user and group without reproducible UID/GID.
+**Project description**
 
-### Expected behavior
-Every user and group should be created with a statically defined UID/GID.
+Nix-autobahn helps with automatically finding dependencies for and running some non-nixified dynamically linked packages.  Might be useful in some edge cases [like this](https://www.reddit.com/r/NixOS/comments/qoiuu6/running_non_nixified_packages_on_nixos/hjnj98k/).
 
-### Additional context
-Unfortunately, defining a value now would result in a breaking change. What would be the best way to handle this?
+**Metadata**
 
-### Notify maintainers
-
-@srhb @ma27 @disassembler @bjornfor
-
-### Metadata
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-  - services.gitea
-```
+* homepage URL:  https://github.com/wucke13/nix-autobahn
+* source URL:  https://github.com/wucke13/nix-autobahn
+* license:  https://github.com/wucke13/nix-autobahn/blob/master/LICENSE
+* platforms:  linux
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/145014
+GitHub: https://github.com/NixOS/nixpkgs/issues/145015
