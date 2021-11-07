@@ -1,15 +1,27 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam doesn't launch anymore: libGL errors
-Date: Sat, 23 Oct 2021 19:37:38 +0000
-Message-ID: <130861.c950202535@nixpkgs.nixlore.dev>
-In-Reply-To: <130861@nixpkgs.nixlore.dev>
-References: <130861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-testing: default to latest if it is newer
+Date: Sun, 07 Nov 2021 10:49:40 +0000
+Message-ID: <130872.rc744238594@nixpkgs.nixlore.dev>
+In-Reply-To: <130872.rc679331795@nixpkgs.nixlore.dev>
+References: <130872@nixpkgs.nixlore.dev> <130872.rc679331795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130861#issuecomment-950202535
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130872#discussion_r744238594
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed this issue by using `program.steam.enable = true;` in my `configuration.nix` instead of having `steam` as a home/system package.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20982,12 +20982,17 @@ in
+> [...]
+> +        kernelPatches = [
+> +          kernelPatches.bridge_stp_helper
+> +          kernelPatches.request_key_helper
+> +        ];
+> +      };
+> +    in if linux_latest.kernelAtLeast linux_testing.version
+> +    then linux_latest
+> +    else linux_testing;
+
+Looking into it again, I just realised that what I said is stupid: You need to reference _testing in the version check and therefore can't inline it.
