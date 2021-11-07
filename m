@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn: 1.22.15 -> 1.22.17
-Date: Sun, 07 Nov 2021 10:16:31 +0000
-Message-ID: <144974.merged.1636280191@nixpkgs.nixlore.dev>
-In-Reply-To: <144974@nixpkgs.nixlore.dev>
-References: <144974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultimate-oldschool-pc-font-pack: 2.0 -> 2.2
+Date: Sun, 07 Nov 2021 10:18:26 +0000
+Message-ID: <144712.c962584345@nixpkgs.nixlore.dev>
+In-Reply-To: <144712@nixpkgs.nixlore.dev>
+References: <144712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144974
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144712#issuecomment-962584345
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 024f518e65ffbe64f0f044b194ad15ec2e973788.
+Result of `nixpkgs-review pr 144712` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ultimate-oldschool-pc-font-pack
