@@ -1,36 +1,39 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] smpq: replace hardcoded version string with ${version}
-Date: Sun, 07 Nov 2021 18:17:54 +0000
-Message-ID: <144999.patch.6c2190f3980a@nixpkgs.nixlore.dev>
-In-Reply-To: <144999@nixpkgs.nixlore.dev>
-References: <144999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.time-invariance-thesis-for-L: init
+Date: Sun, 07 Nov 2021 18:18:04 +0000
+Message-ID: <145000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144999/commits/6c2190f3980a1597cf5562e1ccf01cc1573276d5
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145000
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/smpq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add mechanization of the time invariance thesis for the weak call-by-value λ-calculus. This also adds `smpl` and `metacoq`.  At the moment metacoq doesn't build, however: http://ix.io/3Ekd
 
-diff --git a/pkgs/applications/misc/smpq/default.nix b/pkgs/applications/misc/smpq/default.nix
-index 02275055c406..fd6b5937b8e5 100644
---- a/pkgs/applications/misc/smpq/default.nix
-+++ b/pkgs/applications/misc/smpq/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, cmake, StormLib }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "smpq";
-   version = "1.6";
- 
-   src = fetchurl {
--    url = "https://launchpad.net/smpq/trunk/1.6/+download/smpq_1.6.orig.tar.gz";
-+    url = "https://launchpad.net/smpq/trunk/${version}/+download/${pname}_${version}.orig.tar.gz";
-     sha256 = "1jqq5x3b17jy66x3kkf5hs5l322dx2v14djxxrqrnqp8bn5drlmm";
-   };
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145000
+base-commit: 1715c13faa2632c0157435babda955fbc3e27cd7
