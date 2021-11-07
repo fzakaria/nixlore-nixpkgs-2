@@ -1,15 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python39Packages.nbval fails build/test:
-Date: Sun, 07 Nov 2021 13:22:23 +0000
-Message-ID: <138338.c962609863@nixpkgs.nixlore.dev>
-In-Reply-To: <138338@nixpkgs.nixlore.dev>
-References: <138338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruby: remove build references from cross compiles
+Date: Sun, 07 Nov 2021 16:33:54 +0000
+Message-ID: <138368.c962641700@nixpkgs.nixlore.dev>
+In-Reply-To: <138368@nixpkgs.nixlore.dev>
+References: <138368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138338#issuecomment-962609863
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138368#issuecomment-962641700
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi Still broken, why INVALID...?
+(not really sure if this is what requested but I added a commit to simplify/generalize the baseRuby handling. will target staging since this causes massive rebuilds now)
