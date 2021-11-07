@@ -1,34 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloog: enable parallel building, explicitly disable parallel testing
-Date: Sun, 07 Nov 2021 15:44:01 +0000
-Message-ID: <144989.patch.eca554435e6a@nixpkgs.nixlore.dev>
-In-Reply-To: <144989@nixpkgs.nixlore.dev>
-References: <144989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin.rewrite-tbd: only build on darwin
+Date: Sun, 07 Nov 2021 15:45:20 +0000
+Message-ID: <144990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144989/commits/eca554435e6acdc412825f2fb0683ccd423ea6bb
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144990
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cloog/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Ignore buliding on linux to fix build failure on [Hydra](https://hydra.nixos.org/build/156933198/log).
+It is ok to ignore since it is under os-specific/darwin.
 
-diff --git a/pkgs/development/libraries/cloog/default.nix b/pkgs/development/libraries/cloog/default.nix
-index 02a91050e7ba..bfca886e03d5 100644
---- a/pkgs/development/libraries/cloog/default.nix
-+++ b/pkgs/development/libraries/cloog/default.nix
-@@ -15,8 +15,9 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--with-isl=system" ];
- 
--  # Breaks the test cases
--  #enableParallelBuilding = true;
-+  enableParallelBuilding = true;
-+  # Breaks the test cases as it reuses 'cloog_temp' file name for different tests.
-+  enableParallelChecking = false;
- 
-   doCheck = true;
- 
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux (as in successfully ignored)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144990
+base-commit: ba99162e34a2762c17427defcfbd5e0b7b8feee4
