@@ -1,22 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] arrow-cpp: add GCS feature flag
-Date: Sun, 07 Nov 2021 12:13:58 +0000
-Message-ID: <144610.rc744248576@nixpkgs.nixlore.dev>
-In-Reply-To: <144610.rc744202604@nixpkgs.nixlore.dev>
-References: <144610@nixpkgs.nixlore.dev> <144610.rc744202604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clisp: explicitly disable build parallelism due to missing depends
+Date: Sun, 07 Nov 2021 12:15:11 +0000
+Message-ID: <144980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144610#discussion_r744248576
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144980
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -34,6 +39,7 @@
->  , enableShared ? !stdenv.hostPlatform.isStatic
->  , enableFlight ? !stdenv.isDarwin # libnsl is not supported on darwin
->  , enableS3 ? true
-> +, enableGcs ? true
-
-Is this because of the transitive `libnsl` dependency (through `grpc`)?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144980
+base-commit: 2de888a972be0747c29a23de73a092fd0e558677
