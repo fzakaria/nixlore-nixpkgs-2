@@ -1,40 +1,38 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update rspamd to 3.1 and add lewo as co-maintainer
-Date: Sun, 07 Nov 2021 11:23:51 +0000
-Message-ID: <144978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rpsamd: 3.0 -> 3.1
+Date: Sun, 07 Nov 2021 11:23:52 +0000
+Message-ID: <144978.patch.db20747d364a@nixpkgs.nixlore.dev>
+In-Reply-To: <144978@nixpkgs.nixlore.dev>
+References: <144978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144978/commits/db20747d364aad0f3e474873152155295ec3aa4a
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I added myself as rspamd comaintainer because I'm maintaining nixos-mailserver which relies on rpsamd.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144978
-base-commit: d1a8806e3910ed32d1d702c21b9375297292305e
+ pkgs/servers/mail/rspamd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
+index 3b65b413a480..e6aeb1b8820c 100644
+--- a/pkgs/servers/mail/rspamd/default.nix
++++ b/pkgs/servers/mail/rspamd/default.nix
+@@ -11,13 +11,13 @@ assert withHyperscan -> stdenv.isx86_64;
+ 
+ stdenv.mkDerivation rec {
+   pname = "rspamd";
+-  version = "3.0";
++  version = "3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "rspamd";
+     repo = "rspamd";
+     rev = version;
+-    sha256 = "sha256-MXnaQhTDV6ji5634TXA5vvXBlA/SilwM0YYL8DjQL9s=";
++    sha256 = "sha256-w3pvjU6b4IAl27QvY16UdBi1v1iJnnkLRUC54eXdH9I=";
+   };
+ 
+   hardeningEnable = [ "pie" ];
