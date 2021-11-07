@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pngout:_20150319_=E2=86=92_20200115?=
-Date: Sun, 07 Nov 2021 17:03:16 +0000
-Message-ID: <144958.rc744287477@nixpkgs.nixlore.dev>
-In-Reply-To: <144958.patch.4dcf909d0437@nixpkgs.nixlore.dev>
-References: <144958@nixpkgs.nixlore.dev> <144958.patch.4dcf909d0437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devilutionx: 1.2.1 -> 1.3.0
+Date: Sun, 07 Nov 2021 17:04:06 +0000
+Message-ID: <144569.rc744287570@nixpkgs.nixlore.dev>
+In-Reply-To: <144569.patch.102fe1074562@nixpkgs.nixlore.dev>
+References: <144569@nixpkgs.nixlore.dev> <144569.patch.102fe1074562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144958#discussion_r744287477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144569#discussion_r744287570
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/pngout/default.nix b/pkgs/tools/graphics/pngout/default.nix
-> @@ -1,34 +1,49 @@
+> diff --git a/pkgs/games/devilutionx/default.nix b/pkgs/games/devilutionx/default.nix
+> @@ -1,32 +1,87 @@
 > [...]
-> +    aarch64-linux = { folder = "aarch64"; ld-linux = "ld-linux-aarch64.so.1"; };
-> +    armv7l-linux = { folder = "armv7"; ld-linux = "ld-linux-armhf.so.3"; };
-> +    i686-linux = { folder = "i686"; ld-linux = "ld-linux.so.2"; };
-> +    x86_64-darwin = { folder = "."; };
-> +    x86_64-linux = { folder = "amd64"; ld-linux = "ld-linux-x86-64.so.2"; };
-> +  };
-> +  platform = platforms."${stdenv.hostPlatform.system}"
-> +    or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+> +    gettext
+> +    smpq # used to build devilutionx.mpq
+> +  ];
+> +
+> +  buildInputs = [
+> +    fmt
+> +    libpng
+> +    (SDL2.override { withStatic = true; })
 
-Those two things can be combined into one.
+This should be done in top-level so that every SDL2 used in the package is the same.
