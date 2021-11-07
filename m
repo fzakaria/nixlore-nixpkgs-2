@@ -1,42 +1,19 @@
-From: "Vo Anh Duy" <vo@anhduy.io>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lima: 0.7.2 -> 0.7.3
-Date: Sun, 07 Nov 2021 15:01:21 +0000
-Message-ID: <144987.patch.a2149a2ee213@nixpkgs.nixlore.dev>
-In-Reply-To: <144987@nixpkgs.nixlore.dev>
-References: <144987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/applications: rename name to pname&version part 1
+Date: Sun, 07 Nov 2021 15:02:17 +0000
+Message-ID: <144949.c962626230@nixpkgs.nixlore.dev>
+In-Reply-To: <144949@nixpkgs.nixlore.dev>
+References: <144949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144987/commits/a2149a2ee2134efcbc398e6129f65903dd466f9b
-X-GitHub-Login: voanhduy1512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144949#issuecomment-962626230
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/lima/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No offense taken. Surely there are a lot of opinions here. But i am open for discussion.
 
-diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
-index 9b6c412fa211..cb45f5b7a827 100644
---- a/pkgs/applications/virtualization/lima/default.nix
-+++ b/pkgs/applications/virtualization/lima/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "lima";
--  version = "0.7.2";
-+  version = "0.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "lima-vm";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-XJZg3uX++gU65bO1uqJblXXcVPzFXROCWFTn/gfkea0=";
-+    sha256 = "sha256-HVWZ0XF1oBUHhkOQHELlZ/pxXUsUo2cVo6EhZl6S0W4=";
-   };
- 
--  vendorSha256 = "sha256-+fx/Iy78gmhxRjXPkHYdixpaMkOwEANUsZA+KSdQkWU=";
-+  vendorSha256 = "sha256-LhmZRa7vDylA4DRTfKFRs3lQMnwNfzF1H6ki1/zdpUg=";
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
+- `staging` is a good idea. I will try to exclude the packages (causing the massive rebuilds) into separate `staging`-PRs. And try to get the remaining packages merged into `master`.
+- "treewide" is sounds good. Should i remove the "part 1"? i submitted few months ago a similar part 1.
+- about formatting: i simply ran `nixpkgs-fmt` and if the diff is _minor_ applied it. I think this is something that is wanted for future PRs.
