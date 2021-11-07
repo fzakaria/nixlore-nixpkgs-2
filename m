@@ -1,21 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: Add routes from interfaces to [Route] section of .network file
-Date: Sun, 07 Nov 2021 19:30:57 +0000
-Message-ID: <144590.c962667429@nixpkgs.nixlore.dev>
-In-Reply-To: <144590@nixpkgs.nixlore.dev>
-References: <144590@nixpkgs.nixlore.dev>
+Subject: Re: Linux 5.15 is not building
+Date: Sun, 07 Nov 2021 19:32:17 +0000
+Message-ID: <144894.c962667620@nixpkgs.nixlore.dev>
+In-Reply-To: <144894@nixpkgs.nixlore.dev>
+References: <144894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144590#issuecomment-962667429
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144894#issuecomment-962667620
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In any case, the description needs to be reworded
+> #include <net/ipx.h>
 
-I can't think of a good description. Do you have a suggestion?
-
-> Uhm, I'm not sure how to deal with this. Should we pick and enforce the same default or leave it ambiguous? Either way, it should be documented.
-
-I think we should leave it ambiguous for now. Where would be a good place to document this?
+IPX was removed from 5.15 - https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/include/net?id=6c9b40844751ea30c72f7a2f92f4d704bc6b2927
