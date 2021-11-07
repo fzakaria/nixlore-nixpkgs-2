@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "maydayv7" <maydayv7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: Fix Darwin SDK module
-Date: Sat, 30 Oct 2021 17:09:31 +0000
-Message-ID: <118781.c955498315@nixpkgs.nixlore.dev>
-In-Reply-To: <118781@nixpkgs.nixlore.dev>
-References: <118781@nixpkgs.nixlore.dev>
+Subject: Re: fetchzip does not work correctly with unicode file names
+Date: Sun, 07 Nov 2021 13:21:56 +0000
+Message-ID: <118612.c962609793@nixpkgs.nixlore.dev>
+In-Reply-To: <118612@nixpkgs.nixlore.dev>
+References: <118612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118781#issuecomment-955498315
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118612#issuecomment-962609793
+X-GitHub-Login: maydayv7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+(Bumping issue, as am affected)
