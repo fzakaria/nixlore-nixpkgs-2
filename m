@@ -1,40 +1,55 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
-Date: Sun, 07 Nov 2021 00:33:57 +0000
-Message-ID: <144955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
+Date: Sun, 07 Nov 2021 00:33:58 +0000
+Message-ID: <144955.patch.c3ddce527dea@nixpkgs.nixlore.dev>
+In-Reply-To: <144955@nixpkgs.nixlore.dev>
+References: <144955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955/commits/c3ddce527dea2490f6bfbb83a977f9ba8b2d9d9d
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #144627
-Unforunately click<8.0 is a hard requirement, and although maintainer promised to work, no progress has been made: https://github.com/alanhamlett/pip-update-requirements/issues/38
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144955
-base-commit: 1d30bfc9f13e31d5cb849bbbeddbb00ab9e06d65
+ .../development/python-modules/pur/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pur/default.nix b/pkgs/development/python-modules/pur/default.nix
+index d2bc7d5824dc..2334630c24cf 100644
+--- a/pkgs/development/python-modules/pur/default.nix
++++ b/pkgs/development/python-modules/pur/default.nix
+@@ -1,19 +1,27 @@
+ { lib
+-, buildPythonPackage
+-, click
++, python3
+ , fetchFromGitHub
+-, pytestCheckHook
+ }:
+ 
++let
++  py = python3.override {
++    packageOverrides = self: super: {
++      # newest version doesn't support click >8.0 https://github.com/alanhamlett/pip-update-requirements/issues/38
++      click = self.callPackage ../../../development/python-modules/click/7.nix { };
++    };
++  };
++in
++with py.pkgs;
++
+ buildPythonPackage rec {
+   pname = "pur";
+-  version = "5.4.1";
++  version = "5.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "alanhamlett";
+     repo = "pip-update-requirements";
+     rev = version;
+-    sha256 = "sha256-a2wViLJW+UXgHcURxr4irFVkH8STH84AVcwQIkvH+Fg=";
++    sha256 = "sha256-coJO9AYm0Qx0arMf/e+pZFG/VxK6bnxxXRgw7x7V2hY=";
+   };
+ 
+   propagatedBuildInputs = [
