@@ -1,15 +1,21 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update rspamd to 3.1 and add lewo as co-maintainer
-Date: Sun, 07 Nov 2021 18:24:39 +0000
-Message-ID: <144978.merged.1636309479@nixpkgs.nixlore.dev>
-In-Reply-To: <144978@nixpkgs.nixlore.dev>
-References: <144978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devilutionx: minor cleanup after review
+Date: Sun, 07 Nov 2021 18:27:53 +0000
+Message-ID: <144999.r799570649@nixpkgs.nixlore.dev>
+In-Reply-To: <144999@nixpkgs.nixlore.dev>
+References: <144999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144978
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144999#pullrequestreview-799570649
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c601d83c5a12cd00f9191b6ce26c7777d6f90ba.
+Approved.
+
+Result of `nixpkgs-review pr 144999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+No-op, good signal.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
