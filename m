@@ -1,19 +1,19 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update rspamd to 3.1 and add lewo as co-maintainer
-Date: Sun, 07 Nov 2021 12:47:07 +0000
-Message-ID: <144978.r799535131@nixpkgs.nixlore.dev>
-In-Reply-To: <144978@nixpkgs.nixlore.dev>
-References: <144978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devilutionx: 1.2.1 -> 1.3.0
+Date: Sun, 07 Nov 2021 12:51:07 +0000
+Message-ID: <144569.rc744253724@nixpkgs.nixlore.dev>
+In-Reply-To: <144569.rc744202909@nixpkgs.nixlore.dev>
+References: <144569@nixpkgs.nixlore.dev> <144569.rc744202909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144978#pullrequestreview-799535131
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144569#discussion_r744253724
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/smpq/default.nix b/pkgs/applications/misc/smpq/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, stdenv, fetchurl, cmake, StormLib, libtomcrypt, bzip2, zlib }:
 
-Looks good, upgrading guide doesn't mention anything about this release
-
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+Good catch! Thanks!
