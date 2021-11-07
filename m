@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: enable tests
-Date: Sun, 07 Nov 2021 13:34:49 +0000
-Message-ID: <140317.c962611661@nixpkgs.nixlore.dev>
-In-Reply-To: <140317@nixpkgs.nixlore.dev>
-References: <140317@nixpkgs.nixlore.dev>
+Subject: Re: texlab 3.2.0 build failed
+Date: Sun, 07 Nov 2021 14:20:30 +0000
+Message-ID: <140369.c962619248@nixpkgs.nixlore.dev>
+In-Reply-To: <140369@nixpkgs.nixlore.dev>
+References: <140369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140317#issuecomment-962611661
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140369#issuecomment-962619248
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha I think I have it. I can't reproduce it unless I use a `cores` setting of 16 like yours, so I think it might be a matter of setting `enableParallelChecking = false`
+> So the issue i can't continue test, sorry! :disappointed:
+
+Oh no problem! At least I can reproduce the issue now, but I find it really odd that I wasn't able to before. It almost seems like there's some kind of build impurity, and something changed to cause this problem after updating my Mac :confused:
