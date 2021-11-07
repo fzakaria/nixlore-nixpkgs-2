@@ -1,25 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlab 3.2.0 build failed
-Date: Sun, 07 Nov 2021 03:04:02 +0000
-Message-ID: <140369.c962544042@nixpkgs.nixlore.dev>
-In-Reply-To: <140369@nixpkgs.nixlore.dev>
-References: <140369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: enable tests
+Date: Sun, 07 Nov 2021 09:37:20 +0000
+Message-ID: <140317.c962571782@nixpkgs.nixlore.dev>
+In-Reply-To: <140317@nixpkgs.nixlore.dev>
+References: <140317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140369#issuecomment-962544042
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140317#issuecomment-962571782
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure why, but I wasn't having this problem before and I'm able to reproduce it now. I tried running the failing command and got this:
-> 
-> ```
-> rustc(24428,0x700009741000) malloc: *** error for object 0x600002b81000: pointer being freed was not allocated
-> rustc(24428,0x700009741000) malloc: *** set a breakpoint in malloc_error_break to debug
-> ```
-> 
-> This seems like a bug in the Rust compiler 😞 (or maybe a bug in the way malloc is implemented on macOS?)
+Tests don't work for me as is on `staging` branch, bisected down to this commit. Failure looks like:
 
-Maybe rustc bug, some rust package not work, not only telab, but aarch64-darwin haven't the bug, i don't know why, i just change my system darwin to nixos.
-So the issue i can't continue test, sorry! 😞
+```
+$ nix build -f. openssh -L
+...
+openssh> .SKIPPED: putty interop tests not enabled
+openssh> make[1]: *** [Makefile:234: t-exec-interop] Error 1
+openssh> make[1]: Leaving directory '/build/openssh-8.8p1/regress'
+openssh> make: *** [Makefile:721: interop-tests] Error 2
+openssh> make: *** Waiting for unfinished jobs....
+openssh> /build/openssh-8.8p1/regress/ssh-rsa already exists.
+openssh> Overwrite (y/n)? ssh-keygen for ssh-rsa failed
+openssh> failed simple connect
+openssh> make[1]: *** [Makefile:219: t-exec] Error 1
+openssh> make[1]: Leaving directory '/build/openssh-8.8p1/regress'
+openssh> make: *** [Makefile:721: t-exec] Error 2
+openssh> .... 103 tests ok
+```
+
+Not clear what is failing. Full log: [openssh-8.8p1.txt](https://github.com/NixOS/nixpkgs/files/7491961/openssh-8.8p1.txt)
