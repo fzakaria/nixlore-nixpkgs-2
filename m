@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pngout:_20150319_=E2=86=92_20200115?=
-Date: Sun, 07 Nov 2021 03:05:40 +0000
-Message-ID: <144958.r799492754@nixpkgs.nixlore.dev>
-In-Reply-To: <144958@nixpkgs.nixlore.dev>
-References: <144958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 0.9.8 -> 0.9.9
+Date: Sun, 07 Nov 2021 03:05:56 +0000
+Message-ID: <144926.merged.1636254356@nixpkgs.nixlore.dev>
+In-Reply-To: <144926@nixpkgs.nixlore.dev>
+References: <144926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144958#pullrequestreview-799492754
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144926
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix the commit message:
-
-From:
-
-```
-pngout: 20150319 → 20200115 
-```
-
-To:
-
-```
-pngout: 20150319 -> 20200115 
-```
+Merged into master as 81d15682625635d93ba66def75fd13fd16c0515b.
