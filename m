@@ -1,15 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 21.11
-Date: Sun, 07 Nov 2021 04:40:18 +0000
-Message-ID: <144627.c962551037@nixpkgs.nixlore.dev>
-In-Reply-To: <144627@nixpkgs.nixlore.dev>
-References: <144627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next: 21.11 iteration 1
+Date: Sun, 07 Nov 2021 04:42:55 +0000
+Message-ID: <144730.c962551207@nixpkgs.nixlore.dev>
+In-Reply-To: <144730@nixpkgs.nixlore.dev>
+References: <144730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144627#issuecomment-962551037
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730#issuecomment-962551207
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the future, is there a way to sign up for emails when a package I maintain fails to build in hydra?
+Just switched my darwin system to this branch and couldn't find any regressions so far. Of course it doesn't prove anything, but it's a good sign I think.
