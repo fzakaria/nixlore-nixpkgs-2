@@ -1,40 +1,65 @@
-From: "0xbe7a" <0xbe7a@users.noreply.github.com>
+From: "be7a" <git@be7a.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.valentjn.vscode-ltex: init at 13.0.0
-Date: Sun, 07 Nov 2021 18:31:44 +0000
-Message-ID: <145001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.valentjn.vscode-ltex: init at 13.0.0
+Date: Sun, 07 Nov 2021 18:31:45 +0000
+Message-ID: <145001.patch.2f0284563d16@nixpkgs.nixlore.dev>
+In-Reply-To: <145001@nixpkgs.nixlore.dev>
+References: <145001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145001/commits/2f0284563d16a4d3e1edafe5ec8d9fb9be883398
 X-GitHub-Login: 0xbe7a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The marketplace version fetches files from GitHub including a bundled JDK
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145001
-base-commit: 9c601d83c5a12cd00f9191b6ce26c7777d6f90ba
+ pkgs/misc/vscode-extensions/default.nix | 29 +++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 714d53cc290f..daf3db00c37e 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -1,6 +1,7 @@
+ { config
+ , lib
+ , buildEnv
++, fetchurl
+ , callPackage
+ , vscode-utils
+ , asciidoctor
+@@ -1597,6 +1598,34 @@ let
+ 
+       vadimcn.vscode-lldb = callPackage ./vscode-lldb { };
+ 
++      valentjn.vscode-ltex = vscode-utils.buildVscodeMarketplaceExtension rec {
++        mktplcRef = {
++          name = "vscode-ltex";
++          publisher = "valentjn";
++          version = "13.0.0";
++        };
++
++        buildInputs = [ jdk ];
++
++        vsix = fetchurl {
++           name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
++           url = "https://github.com/valentjn/vscode-ltex/releases/download/${mktplcRef.version}/vscode-ltex-${mktplcRef.version}-offline-linux-x64.vsix";
++           sha256 = "6db4846dee4e394f7bcfb7e29520d45d6bc1534482ba73cf40cd5edf3f6ec266";
++        };
++
++        nativeBuildInputs = [ jq moreutils ];
++
++        postInstall = ''
++          cd "$out/$installPrefix"
++          jq '.contributes.configuration.properties."ltex.java.path".default = "${jdk}"' package.json | sponge package.json
++        '';
++
++        meta = with lib; {
++          license = licenses.mpl20;
++          maintainers = [ maintainers._0xbe7a ];
++        };
++      };
++
+       viktorqvarfordt.vscode-pitch-black-theme = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "vscode-pitch-black-theme";
