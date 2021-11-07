@@ -1,21 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[staging-next]_kexec-tools:_2.0.22_=E2=86=92_2.?= =?utf-8?q?0.23?=
-Date: Sun, 07 Nov 2021 22:04:16 +0000
-Message-ID: <144823.r799590077@nixpkgs.nixlore.dev>
-In-Reply-To: <144823@nixpkgs.nixlore.dev>
-References: <144823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spdlog: 1.8.5 -> 1.9.2
+Date: Sun, 07 Nov 2021 22:04:28 +0000
+Message-ID: <145006.merged.1636322668@nixpkgs.nixlore.dev>
+In-Reply-To: <145006@nixpkgs.nixlore.dev>
+References: <145006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144823#pullrequestreview-799590077
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145006
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fixes pkgsi686Linux.kexec-tools, and kexec-tools still builds on x86_64
-
-Haven't looked thoroughly at the upstream diff but the changelog looks reasonable
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Merged into master as f2c9cf39e5cd7f7e85f35685f4f96b4c9fd5b9f4.
