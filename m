@@ -1,19 +1,40 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nassl: improve overridden openssl versions
-Date: Sun, 07 Nov 2021 00:33:20 +0000
-Message-ID: <144939.c962530033@nixpkgs.nixlore.dev>
-In-Reply-To: <144939@nixpkgs.nixlore.dev>
-References: <144939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
+Date: Sun, 07 Nov 2021 00:33:57 +0000
+Message-ID: <144955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144939#issuecomment-962530033
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @thiagokokada What macos version is this? Does it build from master on this machine?
+###### Motivation for this change
+ZHF: #144627
+Unforunately click<8.0 is a hard requirement, and although maintainer promised to work, no progress has been made: https://github.com/alanhamlett/pip-update-requirements/issues/38
 
-10.15.
+###### Things done
 
-`master` fails while trying to apply a patch (I assume on `openssl`). Error log: http://ix.io/3Efp.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144955
+base-commit: 1d30bfc9f13e31d5cb849bbbeddbb00ab9e06d65
