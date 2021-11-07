@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devilutionx: 1.2.1 -> 1.3.0
-Date: Sun, 07 Nov 2021 17:04:55 +0000
-Message-ID: <144569.rc744287688@nixpkgs.nixlore.dev>
-In-Reply-To: <144569.patch.573849ce89f5@nixpkgs.nixlore.dev>
-References: <144569@nixpkgs.nixlore.dev> <144569.patch.573849ce89f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
+Date: Sun, 07 Nov 2021 17:07:34 +0000
+Message-ID: <144955.rc744287984@nixpkgs.nixlore.dev>
+In-Reply-To: <144955.rc744189830@nixpkgs.nixlore.dev>
+References: <144955@nixpkgs.nixlore.dev> <144955.rc744189830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144569#discussion_r744287688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#discussion_r744287984
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/smpq/default.nix b/pkgs/applications/misc/smpq/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib, stdenv, fetchurl, cmake, StormLib }:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "smpq";
-> +  version = "1.6";
-> +
-> +  src = fetchurl {
-> +    url = "https://launchpad.net/smpq/trunk/1.6/+download/smpq_1.6.orig.tar.gz";
+> diff --git a/pkgs/development/python-modules/pur/default.nix b/pkgs/development/python-modules/pur/default.nix
+> @@ -1,19 +1,26 @@
+> [...]
+> +let
+> +  py = python3.override {
+> +    packageOverrides = self: super: {
+> +      click = self.callPackage ../../../development/python-modules/click/7.nix { };
+> +    };
+> +  };
+> +in
+> +with py.pkgs;
 
-The version number should be substituted.
+This is not allowed in pythonPackages because python cannot mix multiple versions of the same package and things break in really strange ways when it happens.
