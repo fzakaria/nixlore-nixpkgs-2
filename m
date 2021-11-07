@@ -1,17 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
-Date: Sun, 07 Nov 2021 14:12:16 +0000
-Message-ID: <144955.c962617846@nixpkgs.nixlore.dev>
-In-Reply-To: <144955@nixpkgs.nixlore.dev>
-References: <144955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devilutionx: 1.2.1 -> 1.3.0
+Date: Sun, 07 Nov 2021 14:21:12 +0000
+Message-ID: <144569.c962619390@nixpkgs.nixlore.dev>
+In-Reply-To: <144569@nixpkgs.nixlore.dev>
+References: <144569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#issuecomment-962617846
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144569#issuecomment-962619390
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The policy says that this isn't allowed for python libraries.
+Result of `nixpkgs-review pr 144569` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Since this doesn't have any reverse dependencies and it appears to be designed to be principally called as a cli tool, would converting this to be an application be an option?
+  3 packages built:
+
+- StormLib
+- devilutionx
+- smpq
