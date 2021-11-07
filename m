@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustc 1.55.0 intermittently crashes with SIGABRT while compiling the bitfield crate on macOs Monterey
-Date: Sun, 07 Nov 2021 22:46:21 +0000
-Message-ID: <144704.c962694902@nixpkgs.nixlore.dev>
-In-Reply-To: <144704@nixpkgs.nixlore.dev>
-References: <144704@nixpkgs.nixlore.dev>
+Subject: Re: Gitea module creates system user and group without reproducible UID/GID
+Date: Sun, 07 Nov 2021 22:51:13 +0000
+Message-ID: <145014.c962695608@nixpkgs.nixlore.dev>
+In-Reply-To: <145014@nixpkgs.nixlore.dev>
+References: <145014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144704#issuecomment-962694902
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145014#issuecomment-962695608
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also happens with `maplit` https://github.com/NixOS/nixpkgs/pull/144692#issuecomment-961752487 and `bitvec` https://github.com/NixOS/nixpkgs/pull/144685#issuecomment-962255708 on Monterey (12.0.1) for me.
+We only declare UIDs/GIDs statically if we have a reason to. Please elaborate why this is the case here.
