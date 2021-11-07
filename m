@@ -1,18 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pass-secret-service doesn't build
-Date: Sun, 07 Nov 2021 02:03:13 +0000
-Message-ID: <144745.c962539089@nixpkgs.nixlore.dev>
-In-Reply-To: <144745@nixpkgs.nixlore.dev>
-References: <144745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
+Date: Sun, 07 Nov 2021 02:16:24 +0000
+Message-ID: <144955.rc744191459@nixpkgs.nixlore.dev>
+In-Reply-To: <144955.rc744189497@nixpkgs.nixlore.dev>
+References: <144955@nixpkgs.nixlore.dev> <144955.rc744189497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144745#issuecomment-962539089
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#discussion_r744191459
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pass-secret-service is not a dependency to any package so it shouldn't be causing issues with other packages
+> diff --git a/pkgs/development/python-modules/pur/default.nix b/pkgs/development/python-modules/pur/default.nix
+> @@ -1,19 +1,26 @@
+> [...]
+> +let
+> +  py = python3.override {
+> +    packageOverrides = self: super: {
+> +      click = self.callPackage ../../../development/python-modules/click/7.nix { };
+> +    };
+> +  };
+> +in
+> +with py.pkgs;
 
-You must have pass-secret-service in your config and that's why it's freezing
-EDIT: it freezes because the tests don't quit by themselves
+Is it better now?
