@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "kmicklas" <kmicklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/systemd-boot: Fix installed version regexp
-Date: Sat, 06 Nov 2021 11:34:43 +0000
-Message-ID: <140046.c962438251@nixpkgs.nixlore.dev>
-In-Reply-To: <140046@nixpkgs.nixlore.dev>
-References: <140046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvacious: 0.14 -> 0.15
+Date: Sun, 07 Nov 2021 20:31:09 +0000
+Message-ID: <139795.c962675965@nixpkgs.nixlore.dev>
+In-Reply-To: <139795@nixpkgs.nixlore.dev>
+References: <139795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140046#issuecomment-962438251
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139795#issuecomment-962675965
+X-GitHub-Login: kmicklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those should now both end in the staging-next cycle after https://github.com/NixOS/nixpkgs/pull/144730.
+I reverted the change suggested by @zakame to make Wayland/X11 each optional. @SuperSandro2000 can you take another look? I'd like to get this in before the release cutoff so that Wayland will be supported.
