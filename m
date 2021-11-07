@@ -1,123 +1,193 @@
 From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gnash: build with newer ffmpeg
-Date: Sun, 07 Nov 2021 06:26:28 +0000
-Message-ID: <144962.patch.1777da08a3ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] stepmania: build with newer ffmpeg
+Date: Sun, 07 Nov 2021 06:26:29 +0000
+Message-ID: <144962.patch.1d177d5a70ad@nixpkgs.nixlore.dev>
 In-Reply-To: <144962@nixpkgs.nixlore.dev>
 References: <144962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144962/commits/1777da08a3edef2f6afd9f248dab77a71ed0dd6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144962/commits/1d177d5a70ad0f52a70f68196e69369bf73c8256
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnash/0001-fix-build-with-ffmepg-4.patch  | 57 +++++++++++++++++++
- pkgs/misc/gnash/default.nix                   |  8 ++-
- 2 files changed, 62 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/misc/gnash/0001-fix-build-with-ffmepg-4.patch
+ .../0001-fix-build-with-ffmpeg-4.patch        | 136 ++++++++++++++++++
+ pkgs/games/stepmania/default.nix              |   4 +
+ pkgs/top-level/all-packages.nix               |   4 +-
+ 3 files changed, 141 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/games/stepmania/0001-fix-build-with-ffmpeg-4.patch
 
-diff --git a/pkgs/misc/gnash/0001-fix-build-with-ffmepg-4.patch b/pkgs/misc/gnash/0001-fix-build-with-ffmepg-4.patch
+diff --git a/pkgs/games/stepmania/0001-fix-build-with-ffmpeg-4.patch b/pkgs/games/stepmania/0001-fix-build-with-ffmpeg-4.patch
 new file mode 100644
-index 000000000000..f6316ae972fd
+index 000000000000..65686f5546c4
 --- /dev/null
-+++ b/pkgs/misc/gnash/0001-fix-build-with-ffmepg-4.patch
-@@ -0,0 +1,57 @@
-+From cb13c20332526a4db99e7fd0818b9a75829affad Mon Sep 17 00:00:00 2001
++++ b/pkgs/games/stepmania/0001-fix-build-with-ffmpeg-4.patch
+@@ -0,0 +1,136 @@
++From 33d928c54f4b35f8877cacd1e2c77b68b4dddc06 Mon Sep 17 00:00:00 2001
 +From: Zane van Iperen <zane@zanevaniperen.com>
-+Date: Sun, 7 Nov 2021 15:36:02 +1000
-+Subject: [PATCH] fix build with ffmepg 4
++Date: Sun, 7 Nov 2021 15:46:37 +1000
++Subject: [PATCH] fix build with ffmpeg 4
 +
 +---
-+ libmedia/ffmpeg/MediaHandlerFfmpeg.cpp | 2 +-
-+ libmedia/ffmpeg/MediaParserFfmpeg.cpp  | 6 +++---
-+ 2 files changed, 4 insertions(+), 4 deletions(-)
++ src/arch/MovieTexture/MovieTexture_FFMpeg.cpp |  5 +----
++ src/arch/MovieTexture/MovieTexture_FFMpeg.h   | 22 +++++++++----------
++ 2 files changed, 12 insertions(+), 15 deletions(-)
 +
-+diff --git a/libmedia/ffmpeg/MediaHandlerFfmpeg.cpp b/libmedia/ffmpeg/MediaHandlerFfmpeg.cpp
-+index 127aaaa..216d96b 100644
-+--- a/libmedia/ffmpeg/MediaHandlerFfmpeg.cpp
-++++ b/libmedia/ffmpeg/MediaHandlerFfmpeg.cpp
-+@@ -149,7 +149,7 @@ MediaHandlerFfmpeg::cameraNames(std::vector<std::string>& /*names*/) const
-+ size_t
-+ MediaHandlerFfmpeg::getInputPaddingSize() const
++diff --git a/src/arch/MovieTexture/MovieTexture_FFMpeg.cpp b/src/arch/MovieTexture/MovieTexture_FFMpeg.cpp
++index bdf2356..f79fea2 100644
++--- a/src/arch/MovieTexture/MovieTexture_FFMpeg.cpp
+++++ b/src/arch/MovieTexture/MovieTexture_FFMpeg.cpp
++@@ -445,7 +445,7 @@ RString MovieDecoder_FFMpeg::Open( RString sFile )
++ 		return "Couldn't find any video streams";
++ 	m_pStream = m_fctx->streams[stream_idx];
++ 
++-	if( m_pStream->codec->codec_id == avcodec::CODEC_ID_NONE )
+++	if( m_pStream->codec->codec_id == avcodec::AV_CODEC_ID_NONE )
++ 		return ssprintf( "Unsupported codec %08x", m_pStream->codec->codec_tag );
++ 
++ 	RString sError = OpenCodec();
++@@ -474,9 +474,6 @@ RString MovieDecoder_FFMpeg::OpenCodec()
++ 	m_pStream->codec->idct_algo         = FF_IDCT_AUTO;
++ 	m_pStream->codec->error_concealment = 3;
++ 
++-	if( pCodec->capabilities & CODEC_CAP_DR1 )
++-		m_pStream->codec->flags |= CODEC_FLAG_EMU_EDGE;
++-
++ 	LOG->Trace("Opening codec %s", pCodec->name );
++ 
++ 	int ret = avcodec::avcodec_open2( m_pStream->codec, pCodec, NULL );
++diff --git a/src/arch/MovieTexture/MovieTexture_FFMpeg.h b/src/arch/MovieTexture/MovieTexture_FFMpeg.h
++index f4d25ef..32564e5 100644
++--- a/src/arch/MovieTexture/MovieTexture_FFMpeg.h
+++++ b/src/arch/MovieTexture/MovieTexture_FFMpeg.h
++@@ -64,7 +64,7 @@ private:
++ 
++ 	avcodec::AVStream *m_pStream;
++ 	avcodec::AVFrame *m_Frame;
++-	avcodec::PixelFormat m_AVTexfmt; /* PixelFormat of output surface */
+++	avcodec::AVPixelFormat m_AVTexfmt; /* PixelFormat of output surface */
++ 	avcodec::SwsContext *m_swsctx;
++ 
++ 	avcodec::AVFormatContext *m_fctx;
++@@ -90,7 +90,7 @@ static struct AVPixelFormat_t
 + {
-+-    return FF_INPUT_BUFFER_PADDING_SIZE;
-++    return AV_INPUT_BUFFER_PADDING_SIZE;
-+ }
++ 	int bpp;
++ 	uint32_t masks[4];
++-	avcodec::PixelFormat pf;
+++	avcodec::AVPixelFormat pf;
++ 	bool bHighColor;
++ 	bool bByteSwapOnLittleEndian;
++ 	MovieDecoderPixelFormatYCbCr YUV;
++@@ -101,7 +101,7 @@ static struct AVPixelFormat_t
++ 		  0x00FF0000,
++ 		  0x0000FF00,
++ 		  0x000000FF },
++-		avcodec::PIX_FMT_YUYV422,
+++		avcodec::AV_PIX_FMT_YUYV422,
++ 		false, /* N/A */
++ 		true,
++ 		PixelFormatYCbCr_YUYV422,
++@@ -112,7 +112,7 @@ static struct AVPixelFormat_t
++ 		  0x00FF0000,
++ 		  0xFF000000,
++ 		  0x000000FF },
++-		avcodec::PIX_FMT_BGRA,
+++		avcodec::AV_PIX_FMT_BGRA,
++ 		true,
++ 		true,
++ 		PixelFormatYCbCr_Invalid,
++@@ -123,7 +123,7 @@ static struct AVPixelFormat_t
++ 		  0x0000FF00,
++ 		  0x000000FF,
++ 		  0xFF000000 },
++-		avcodec::PIX_FMT_ARGB,
+++		avcodec::AV_PIX_FMT_ARGB,
++ 		true,
++ 		true,
++ 		PixelFormatYCbCr_Invalid,
++@@ -135,7 +135,7 @@ static struct AVPixelFormat_t
++ 		  0x0000FF00,
++ 		  0x00FF0000,
++ 		  0xFF000000 },
++-		avcodec::PIX_FMT_ABGR,
+++		avcodec::AV_PIX_FMT_ABGR,
++ 		true,
++ 		true,
++ 		PixelFormatYCbCr_Invalid,
++@@ -146,7 +146,7 @@ static struct AVPixelFormat_t
++ 		  0x00FF0000,
++ 		  0x0000FF00,
++ 		  0x000000FF },
++-		avcodec::PIX_FMT_RGBA,
+++		avcodec::AV_PIX_FMT_RGBA,
++ 		true,
++ 		true,
++ 		PixelFormatYCbCr_Invalid,
++@@ -157,7 +157,7 @@ static struct AVPixelFormat_t
++ 		  0x00FF00,
++ 		  0x0000FF,
++ 		  0x000000 },
++-		avcodec::PIX_FMT_RGB24,
+++		avcodec::AV_PIX_FMT_RGB24,
++ 		true,
++ 		true,
++ 		PixelFormatYCbCr_Invalid,
++@@ -168,7 +168,7 @@ static struct AVPixelFormat_t
++ 		  0x00FF00,
++ 		  0xFF0000,
++ 		  0x000000 },
++-		avcodec::PIX_FMT_BGR24,
+++		avcodec::AV_PIX_FMT_BGR24,
++ 		true,
++ 		true,
++ 		PixelFormatYCbCr_Invalid,
++@@ -179,12 +179,12 @@ static struct AVPixelFormat_t
++ 		  0x03E0,
++ 		  0x001F,
++ 		  0x0000 },
++-		avcodec::PIX_FMT_RGB555,
+++		avcodec::AV_PIX_FMT_RGB555,
++ 		false,
++ 		false,
++ 		PixelFormatYCbCr_Invalid,
++ 	},
++-	{ 0, { 0,0,0,0 }, avcodec::PIX_FMT_NB, true, false, PixelFormatYCbCr_Invalid }
+++	{ 0, { 0,0,0,0 }, avcodec::AV_PIX_FMT_NB, true, false, PixelFormatYCbCr_Invalid }
++ };
 + 
-+ } // gnash.media.ffmpeg namespace 
-+diff --git a/libmedia/ffmpeg/MediaParserFfmpeg.cpp b/libmedia/ffmpeg/MediaParserFfmpeg.cpp
-+index 9ceb8b0..a27ca56 100644
-+--- a/libmedia/ffmpeg/MediaParserFfmpeg.cpp
-++++ b/libmedia/ffmpeg/MediaParserFfmpeg.cpp
-+@@ -64,7 +64,7 @@ AVInputFormat*
-+ MediaParserFfmpeg::probeStream()
-+ {
-+     const size_t probeSize = 4096;
-+-    const size_t bufSize = probeSize + FF_INPUT_BUFFER_PADDING_SIZE;
-++    const size_t bufSize = probeSize + AV_INPUT_BUFFER_PADDING_SIZE;
-+ 
-+ 	std::unique_ptr<std::uint8_t[]> buffer(new std::uint8_t[bufSize]);
-+ 
-+@@ -173,7 +173,7 @@ MediaParserFfmpeg::parseVideoFrame(AVPacket& packet)
-+ 
-+ 	// TODO: We might avoid the copy as a whole by making EncodedVideoFrame
-+ 	//       virtual.
-+-	size_t allocSize = packet.size + FF_INPUT_BUFFER_PADDING_SIZE;
-++	size_t allocSize = packet.size + AV_INPUT_BUFFER_PADDING_SIZE;
-+ 	std::uint8_t* data = new std::uint8_t[allocSize];
-+ 	std::copy(packet.data, packet.data+packet.size, data);
-+ 	std::unique_ptr<EncodedVideoFrame> frame(new EncodedVideoFrame(data, packet.size, 0, timestamp));
-+@@ -221,7 +221,7 @@ MediaParserFfmpeg::parseAudioFrame(AVPacket& packet)
-+ 
-+ 	// TODO: We might avoid the copy as a whole by making EncodedAudioFrame
-+ 	//       virtual.
-+-	size_t allocSize = packet.size + FF_INPUT_BUFFER_PADDING_SIZE;
-++	size_t allocSize = packet.size + AV_INPUT_BUFFER_PADDING_SIZE;
-+ 	std::uint8_t* data = new std::uint8_t[allocSize];
-+ 	std::copy(packet.data, packet.data+packet.size, data);
-+ 
++ #endif
 +-- 
 +2.31.1
 +
-diff --git a/pkgs/misc/gnash/default.nix b/pkgs/misc/gnash/default.nix
-index 9f5f022b8538..fc7148b40489 100644
---- a/pkgs/misc/gnash/default.nix
-+++ b/pkgs/misc/gnash/default.nix
-@@ -16,7 +16,7 @@
- , enableQt  ? false, qt4  ? null
+diff --git a/pkgs/games/stepmania/default.nix b/pkgs/games/stepmania/default.nix
+index 70e1acb1f34f..c7f8f0d7a27f 100644
+--- a/pkgs/games/stepmania/default.nix
++++ b/pkgs/games/stepmania/default.nix
+@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0a7y9l7xm510vgnpmj1is7p9m6d6yd0fcaxrjcickz295k5w3rdn";
+   };
  
- # media
--, enableFFmpeg   ? true, ffmpeg_2 ? null
-+, enableFFmpeg   ? true, ffmpeg ? null
- 
- # misc
- , enableJemalloc ? true, jemalloc ? null
-@@ -55,7 +55,7 @@ assert enableSDL -> available SDL;
- assert enableQt  -> available qt4;
- 
- # media libraries
--assert enableFFmpeg    -> available ffmpeg_2 ;
-+assert enableFFmpeg    -> available ffmpeg ;
- 
- # misc
- assert enableJemalloc -> available jemalloc;
-@@ -88,7 +88,7 @@ stdenv.mkDerivation {
-   ] ++ optional  enableAGG       agg
-     ++ optional  enableCairo     cairo
-     ++ optional  enableQt        qt4
--    ++ optional  enableFFmpeg    ffmpeg_2
-+    ++ optional  enableFFmpeg    ffmpeg
-     ++ optional  enableJemalloc  jemalloc
-     ++ optional  enableHwAccel   [ libGL libGLU ]
-     ++ optionals enableOpenGL    [ libGL libGLU ]
-@@ -107,6 +107,8 @@ stdenv.mkDerivation {
-       url = "https://savannah.gnu.org/file/0001-Do-not-depend-on-pangox.patch?file_id=48366";
-       sha256 = "02x7sl5zwd1ld2n4b6bp16c5gk91qsap0spfbb5iwpglq3galv2l";
-     })
++  patches = [
++    ./0001-fix-build-with-ffmpeg-4.patch
++  ];
 +
-+    ./0001-fix-build-with-ffmepg-4.patch
-   ];
+   nativeBuildInputs = [ cmake nasm ];
  
-   configureFlags = with lib; [
+   buildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4cd74a12fe5c..d952fc72e92e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30466,9 +30466,7 @@ with pkgs;
+ 
+   sdlpop = callPackage ../games/sdlpop { };
+ 
+-  stepmania = callPackage ../games/stepmania {
+-    ffmpeg = ffmpeg_2;
+-  };
++  stepmania = callPackage ../games/stepmania { };
+ 
+   streamlit = python3Packages.callPackage ../applications/science/machine-learning/streamlit { };
+ 
