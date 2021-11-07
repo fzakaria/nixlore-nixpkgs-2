@@ -1,123 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyspnego: 0.3.0 -> 0.3.1
-Date: Sun, 07 Nov 2021 18:14:24 +0000
-Message-ID: <144662.c962657071@nixpkgs.nixlore.dev>
-In-Reply-To: <144662@nixpkgs.nixlore.dev>
-References: <144662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] devilutionx: minor cleanup after review
+Date: Sun, 07 Nov 2021 18:17:52 +0000
+Message-ID: <144999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144662#issuecomment-962657071
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144999
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+thank you very much @SuperSandro2000 for your suggestions in https://github.com/NixOS/nixpkgs/pull/144569!
 
-  4 packages marked as broken and skipped:
+###### Things done
 
-- python38Packages.dask-xgboost
-- python38Packages.rl-coach
-- python39Packages.dask-xgboost
-- python39Packages.rl-coach
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  4 packages failed to build:
+ping @karolchmist
 
-- python38Packages.spectral-cube
-- python39Packages.glymur
-- python39Packages.spectral-cube
-- python39Packages.sunpy
-
-  91 packages built:
-
-- intensity-normalization (python39Packages.intensity-normalization)
-- python38Packages.aplpy
-- python38Packages.asdf
-- python38Packages.batchgenerators
-- python38Packages.caffe
-- python38Packages.clifford
-- python38Packages.dask
-- python38Packages.dask-gateway
-- python38Packages.dask-glm
-- python38Packages.dask-image
-- python38Packages.dask-jobqueue
-- python38Packages.dask-ml
-- python38Packages.dask-mpi
-- python38Packages.datasets
-- python38Packages.datashader
-- python38Packages.distributed
-- python38Packages.fastparquet
-- python38Packages.fsspec
-- python38Packages.gcsfs
-- python38Packages.glymur
-- python38Packages.image-match
-- python38Packages.imagecorruptions
-- python38Packages.imgaug
-- python38Packages.intake
-- python38Packages.intake-parquet
-- python38Packages.intensity-normalization
-- python38Packages.mask-rcnn
-- python38Packages.pims
-- python38Packages.pyfftw
-- python38Packages.pyregion
-- python38Packages.pyspnego
-- python38Packages.pytest-astropy
-- python38Packages.pytest-astropy-header
-- python38Packages.reproject
-- python38Packages.s3fs
-- python38Packages.scikitimage
-- python38Packages.slicedimage
-- python38Packages.smbprotocol
-- python38Packages.spacy-transformers
-- python38Packages.sparse
-- python38Packages.streamz
-- python38Packages.stumpy
-- python38Packages.stytra
-- python38Packages.sunpy
-- python38Packages.tensorly
-- python38Packages.tokenizers
-- python38Packages.transformers
-- python39Packages.aplpy
-- python39Packages.asdf
-- python39Packages.batchgenerators
-- python39Packages.caffe
-- python39Packages.clifford
-- python39Packages.dask
-- python39Packages.dask-gateway
-- python39Packages.dask-glm
-- python39Packages.dask-image
-- python39Packages.dask-jobqueue
-- python39Packages.dask-ml
-- python39Packages.dask-mpi
-- python39Packages.datasets
-- python39Packages.datashader
-- python39Packages.distributed
-- python39Packages.fastparquet
-- python39Packages.fsspec
-- python39Packages.gcsfs
-- python39Packages.image-match
-- python39Packages.imagecorruptions
-- python39Packages.imgaug
-- python39Packages.intake
-- python39Packages.intake-parquet
-- python39Packages.mask-rcnn
-- python39Packages.pims
-- python39Packages.pyfftw
-- python39Packages.pyregion
-- python39Packages.pyspnego
-- python39Packages.pytest-astropy
-- python39Packages.pytest-astropy-header
-- python39Packages.reproject
-- python39Packages.s3fs
-- python39Packages.scikitimage
-- python39Packages.slicedimage
-- python39Packages.smbprotocol
-- python39Packages.spacy-transformers
-- python39Packages.sparse
-- python39Packages.streamz
-- python39Packages.stumpy
-- python39Packages.stytra
-- python39Packages.tensorly
-- python39Packages.tokenizers
-- python39Packages.transformers
-- tts
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144999
+base-commit: 51ac8edff381b07fa5b9e7edc7d700331ef5d121
