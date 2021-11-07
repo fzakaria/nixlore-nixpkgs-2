@@ -1,17 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
-Date: Sun, 07 Nov 2021 17:09:35 +0000
-Message-ID: <144955.c962647084@nixpkgs.nixlore.dev>
-In-Reply-To: <144955@nixpkgs.nixlore.dev>
-References: <144955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.rewrite-tbd: only build on darwin
+Date: Sun, 07 Nov 2021 17:10:55 +0000
+Message-ID: <144990.rc744288391@nixpkgs.nixlore.dev>
+In-Reply-To: <144990.patch.ae4666c41591@nixpkgs.nixlore.dev>
+References: <144990@nixpkgs.nixlore.dev> <144990.patch.ae4666c41591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#issuecomment-962647084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144990#discussion_r744288391
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That said, I don't know if it'll _work_, because it might use python mechanisms to interact with the packages etc., possibly needing matched python versions etc. that you don't get from an application. Don't know.
+> diff --git a/pkgs/os-specific/darwin/rewrite-tbd/default.nix b/pkgs/os-specific/darwin/rewrite-tbd/default.nix
+> @@ -13,4 +13,8 @@ stdenv.mkDerivation {
+>  
+>    nativeBuildInputs = [ cmake pkg-config ];
+>    buildInputs = [ libyaml ];
+> +
+> +  meta = with lib; {
+> +    platform = platforms.darwin;
 
-As it only parses the requirements.txt it should be fine to be on python3.
+Can we add some more meta attributes while we change this?
