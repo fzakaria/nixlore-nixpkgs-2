@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nix_2_4: 2.4pre-rc1 -> 2.4
-Date: Sun, 07 Nov 2021 00:46:41 +0000
-Message-ID: <144831.c962531094@nixpkgs.nixlore.dev>
-In-Reply-To: <144831@nixpkgs.nixlore.dev>
-References: <144831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nassl: improve overridden openssl versions
+Date: Sun, 07 Nov 2021 00:47:24 +0000
+Message-ID: <144939.c962531149@nixpkgs.nixlore.dev>
+In-Reply-To: <144939@nixpkgs.nixlore.dev>
+References: <144939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144831#issuecomment-962531094
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144939#issuecomment-962531149
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just saw this commit: https://github.com/Mic92/nixpkgs-review/commit/65107fd4548914ef77618e29e4517d88ce8ce721
+Oh of course that's the bug I'm trying to fix.
 
-So the `nixos-install-tools` failure should be fine.
+Could it have been the "trying to build the python 3.8 and 3.9 versions at the same time and colliding on ports" darwin problem?
