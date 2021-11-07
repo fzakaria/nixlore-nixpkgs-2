@@ -1,25 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nassl: improve overridden openssl versions
-Date: Sun, 07 Nov 2021 13:56:37 +0000
-Message-ID: <144939.rc744262305@nixpkgs.nixlore.dev>
-In-Reply-To: <144939.rc744187284@nixpkgs.nixlore.dev>
-References: <144939@nixpkgs.nixlore.dev> <144939.rc744187284@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pngout:_20150319_=E2=86=92_20200115?=
+Date: Sun, 07 Nov 2021 14:05:53 +0000
+Message-ID: <144958.c962616761@nixpkgs.nixlore.dev>
+In-Reply-To: <144958@nixpkgs.nixlore.dev>
+References: <144958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144939#discussion_r744262305
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144958#issuecomment-962616761
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nassl/default.nix b/pkgs/development/python-modules/nassl/default.nix
-> @@ -36,7 +37,7 @@ let
->      "enable-mdc2"
->      "-fPIC"
->    ];
-> -  opensslStatic = (openssl.override nasslOpensslArgs).overrideAttrs (
-> +  opensslStatic = (openssl_1_1.override nasslOpensslArgs).overrideAttrs (
->      oldAttrs: rec {
->        name = "openssl-${version}";
+Result of `nixpkgs-review pr 144958` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Nope, it needs `name` to fill out the download url.
+  2 packages built:
+
+- image_optim
+- pngout
