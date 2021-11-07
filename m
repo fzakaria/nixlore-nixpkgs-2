@@ -1,32 +1,38 @@
-From: "Valentin Gagarin" <valentin.gagarin@tweag.io>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update nixos/doc/manual/configuration/customizing-packages.section.md
-Date: Sun, 07 Nov 2021 20:54:32 +0000
-Message-ID: <145011.patch.b049dd2bb29d@nixpkgs.nixlore.dev>
-In-Reply-To: <145011@nixpkgs.nixlore.dev>
-References: <145011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoconf: pull upstream fix for autoreconf race
+Date: Sun, 07 Nov 2021 20:56:54 +0000
+Message-ID: <144998.c962679387@nixpkgs.nixlore.dev>
+In-Reply-To: <144998@nixpkgs.nixlore.dev>
+References: <144998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145011/commits/b049dd2bb29d8a553106dde783eabfb8bd775728
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144998#issuecomment-962679387
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/configuration/customizing-packages.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+For me all `coreutils` tests pass. Looking at the test failure it looks like it's expected to measure blocks used by test files. I suspect these tests are flaky if ran on filesystems with non-trivial block mapping (say, `zfs` or `btrfs`). I personally run all builds and tests on `tmpfs`.
 
-diff --git a/nixos/doc/manual/configuration/customizing-packages.section.md b/nixos/doc/manual/configuration/customizing-packages.section.md
-index fe1238e4d4bd..709a07b09cea 100644
---- a/nixos/doc/manual/configuration/customizing-packages.section.md
-+++ b/nixos/doc/manual/configuration/customizing-packages.section.md
-@@ -15,8 +15,8 @@ configuration options.
- ::: {.note}
- Alternatively, many packages come with extensions one might add.
- Examples include:
--- [`python310Packages.requests`](https://search.nixos.org/packages/query=python310Packages.requests)
- - [`passExtensions.pass-otp`](https://search.nixos.org/packages/query=passExtensions.pass-otp)
-+- [`python310Packages.requests`](https://search.nixos.org/packages/query=python310Packages.requests)
- 
- You can use them like this:
- ```nix
+```
+FAIL: tests/du/basic
+====================
+
+--- exp 2021-11-07 19:04:41.459786270 +0000
++++ out 2021-11-07 19:04:41.426786205 +0000
+@@ -1,7 +1,7 @@
+-9      d/sub/2
+-10     d/sub
+-9      d/1
+-20     d
++1      d/sub/2
++2      d/sub
++1      d/1
++4      d
+ ===
+-10     d/sub
+-10     d
++2      d/sub
++2      d
+FAIL tests/du/basic.sh (exit status: 1)
+```
