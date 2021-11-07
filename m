@@ -1,27 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.time-invariance-thesis-for-L: init
-Date: Sun, 07 Nov 2021 19:46:54 +0000
-Message-ID: <145000.rc744306860@nixpkgs.nixlore.dev>
-In-Reply-To: <145000.rc744303898@nixpkgs.nixlore.dev>
-References: <145000@nixpkgs.nixlore.dev> <145000.rc744303898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] indent: fix static build
+Date: Sun, 07 Nov 2021 19:51:48 +0000
+Message-ID: <144957.r799578085@nixpkgs.nixlore.dev>
+In-Reply-To: <144957@nixpkgs.nixlore.dev>
+References: <144957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145000#discussion_r744306860
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144957#pullrequestreview-799578085
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/metacoq/default.nix b/pkgs/development/coq-modules/metacoq/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  owner = "MetaCoq";
-> +
-> +  release."8.13".rev = "v1.0-beta2-8.13";
-> +  release."8.13".sha256 = "sha256-IC56/lEDaAylUbMCfG/3cqOBZniEQk8jmI053DBO5l8=";
-> +
-> +  inherit version;
-> +  defaultVersion = with versions; switch coq.version [
-> +    { case = range "8.11" "8.13"; out = "8.13"; }
+Approved.
 
-I'm not sure about this yet because I haven't gotten metacoq to build
+Builds on x86_64-linux and x86_64-darwin. Targeting staging due to quantity of darwin rebuilds. Thanks!
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
