@@ -1,12 +1,12 @@
 From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
-Date: Sun, 07 Nov 2021 02:16:24 +0000
-Message-ID: <144955.rc744191459@nixpkgs.nixlore.dev>
-In-Reply-To: <144955.rc744189497@nixpkgs.nixlore.dev>
-References: <144955@nixpkgs.nixlore.dev> <144955.rc744189497@nixpkgs.nixlore.dev>
+Date: Sun, 07 Nov 2021 02:26:34 +0000
+Message-ID: <144955.rc744192060@nixpkgs.nixlore.dev>
+In-Reply-To: <144955.rc744189830@nixpkgs.nixlore.dev>
+References: <144955@nixpkgs.nixlore.dev> <144955.rc744189830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#discussion_r744191459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#discussion_r744192060
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +with py.pkgs;
 
-Is it better now?
+We just add a new line that points to 7.nix instead of default? This patch (apply ontop of this PR) https://0x0.st/-5jW.txt does that, builds fine and results in different hashes for the two python versions.
