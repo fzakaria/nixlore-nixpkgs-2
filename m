@@ -1,15 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ayu-theme-gtk: init @ unstable-2017-05-12
-Date: Sun, 07 Nov 2021 23:28:40 +0000
-Message-ID: <144829.merged.1636327720@nixpkgs.nixlore.dev>
-In-Reply-To: <144829@nixpkgs.nixlore.dev>
-References: <144829@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: nix-autobahn
+Date: Sun, 07 Nov 2021 23:31:46 +0000
+Message-ID: <145015.c962702521@nixpkgs.nixlore.dev>
+In-Reply-To: <145015@nixpkgs.nixlore.dev>
+References: <145015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144829
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145015#issuecomment-962702521
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8de2aec8535965bfd86eee0be38713141282013.
+> There is a license: https://github.com/wucke13/nix-autobahn/blob/master/LICENSE
+> 
+> Also, just FYI: the lack of a license does not mean public domain -- it means all rights reserved (which would be `unfree` in Nixpkgs, I believe).
+
+Thanks, updated!  Don't know how I missed it.
