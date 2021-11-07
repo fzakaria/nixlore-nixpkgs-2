@@ -1,27 +1,21 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/applications: rename name to pname&version part 1
-Date: Sun, 07 Nov 2021 00:01:33 +0000
-Message-ID: <144949.rc744182053@nixpkgs.nixlore.dev>
-In-Reply-To: <144949.patch.fa5e6836400e@nixpkgs.nixlore.dev>
-References: <144949@nixpkgs.nixlore.dev> <144949.patch.fa5e6836400e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winetricks: remove wine dependency
+Date: Sun, 07 Nov 2021 00:01:58 +0000
+Message-ID: <144881.rc744182100@nixpkgs.nixlore.dev>
+In-Reply-To: <144881.rc744165880@nixpkgs.nixlore.dev>
+References: <144881@nixpkgs.nixlore.dev> <144881.rc744165880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144949#discussion_r744182053
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144881#discussion_r744182100
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/slade/git.nix b/pkgs/applications/misc/slade/git.nix
-> @@ -15,7 +17,8 @@
->  }:
->  
->  stdenv.mkDerivation {
-> -  name = "slade-git-3.2.0.2021.05.13";
-> +  pname = "slade-git";
-> +  version = "3.2.0.2021.05.13";
+> diff --git a/pkgs/misc/emulators/wine/winetricks.nix b/pkgs/misc/emulators/wine/winetricks.nix
+> @@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+>    # coreutils is for sha1sum
+>    pathAdd = lib.concatMapStringsSep ":" (x: x + "/bin")
+>      (lib.filter (x: x != null)
 
-```suggestion
-  pname = "slade";
-  version = "git-3.2.0.2021.05.13";
-```
+Good point, have changed to `lib.makeBinPath`.
