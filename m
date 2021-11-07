@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/applications: rename name to pname&version part 1
-Date: Sun, 07 Nov 2021 15:33:33 +0000
-Message-ID: <144949.r799554021@nixpkgs.nixlore.dev>
-In-Reply-To: <144949@nixpkgs.nixlore.dev>
-References: <144949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-11-05 -> 2021-11-06
+Date: Sun, 07 Nov 2021 15:34:13 +0000
+Message-ID: <144988.c962631792@nixpkgs.nixlore.dev>
+In-Reply-To: <144988@nixpkgs.nixlore.dev>
+References: <144988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144949#pullrequestreview-799554021
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144988#issuecomment-962631792
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 144988` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, going to do a follow up PR which cleans up more code smell I saw.
+  1 package built:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+- exploitdb
