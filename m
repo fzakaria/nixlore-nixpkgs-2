@@ -1,15 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hubstaff: 1.6.2-328c666b -> 1.6.3-b75e2da6
-Date: Sun, 07 Nov 2021 01:56:02 +0000
-Message-ID: <144206.c962538530@nixpkgs.nixlore.dev>
-In-Reply-To: <144206@nixpkgs.nixlore.dev>
-References: <144206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-language-server: 2021-05-20 -> 2021-09-08, use buildDotnetModule
+Date: Sun, 07 Nov 2021 03:57:48 +0000
+Message-ID: <144165.c962548080@nixpkgs.nixlore.dev>
+In-Reply-To: <144165@nixpkgs.nixlore.dev>
+References: <144165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144206#issuecomment-962538530
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144165#issuecomment-962548080
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait... this wrongly goes to staging...🤦
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
