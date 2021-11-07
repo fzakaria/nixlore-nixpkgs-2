@@ -1,15 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] snappy: fix build on x86_64-darwin
-Date: Sun, 07 Nov 2021 21:15:35 +0000
-Message-ID: <144941.merged.1636319735@nixpkgs.nixlore.dev>
-In-Reply-To: <144941@nixpkgs.nixlore.dev>
-References: <144941@nixpkgs.nixlore.dev>
+Subject: Gitea module creates system user and group without reproducible UID/GID
+Date: Sun, 07 Nov 2021 21:21:16 +0000
+Message-ID: <145014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144941
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145014
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 84c1377599c450b92c0b77b792a0b4804c64f26c.
+### Describe the bug
+Gitea module creates system user and group without reproducible UID/GID.
+
+### Expected behavior
+Every user and group should be created with a statically defined UID/GID.
+
+### Additional context
+Unfortunately, defining a value now would result in a breaking change. What would be the best way to handle this?
+
+### Notify maintainers
+
+@srhb @ma27 @disassembler @bjornfor
+
+### Metadata
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+  - services.gitea
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/145014
