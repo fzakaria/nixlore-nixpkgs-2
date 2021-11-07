@@ -1,15 +1,17 @@
-From: "skogsbrus" <skogsbrus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ActivityWatch
-Date: Wed, 03 Nov 2021 21:43:56 +0000
-Message-ID: <97379.c960144549@nixpkgs.nixlore.dev>
-In-Reply-To: <97379@nixpkgs.nixlore.dev>
-References: <97379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir-ls: init at 0.5.0
+Date: Sun, 07 Nov 2021 11:43:09 +0000
+Message-ID: <97245.c962595448@nixpkgs.nixlore.dev>
+In-Reply-To: <97245@nixpkgs.nixlore.dev>
+References: <97245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97379#issuecomment-960144549
-X-GitHub-Login: skogsbrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97245#issuecomment-962595448
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@meain helped me solve the above issue. Now I'm just trying to get the static folder that is built by `aw-webui` to be installed in the same folder as the `aw_server` site package, since it's looking for a `static` folder in the same path as `server.py`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/whats-the-current-best-in-class-approach-to-packaging-elixir-erlang-beam-applications-using-nix-releases-as-of-july-2020/8205/11
