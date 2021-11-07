@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] arrow-cpp: add GCS feature flag
-Date: Sun, 07 Nov 2021 03:46:28 +0000
-Message-ID: <144610.rc744197796@nixpkgs.nixlore.dev>
+Date: Sun, 07 Nov 2021 03:53:04 +0000
+Message-ID: <144610.rc744198272@nixpkgs.nixlore.dev>
 In-Reply-To: <144610.rc744197599@nixpkgs.nixlore.dev>
 References: <144610@nixpkgs.nixlore.dev> <144610.rc744197599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144610#discussion_r744197796
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144610#discussion_r744198272
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      ctest -L unittest -V \
 > +      ctest -L unittest \
 
-Looking at OfBorg logs, they are still very long. I'm not sure what is the effect here.
+Locally the logs are much shorter. Verbosity is unchanged for failures.
