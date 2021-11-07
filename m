@@ -1,17 +1,22 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x42-avldrums: 0.4.1 -> 0.4.2
-Date: Sun, 07 Nov 2021 22:32:20 +0000
-Message-ID: <143313.r799593221@nixpkgs.nixlore.dev>
-In-Reply-To: <143313@nixpkgs.nixlore.dev>
-References: <143313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch-bin: 1.9.1 -> 1.10.0
+Date: Sun, 07 Nov 2021 22:35:28 +0000
+Message-ID: <143525.rc744327244@nixpkgs.nixlore.dev>
+In-Reply-To: <143525.rc739290436@nixpkgs.nixlore.dev>
+References: <143525@nixpkgs.nixlore.dev> <143525.rc739290436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143313#pullrequestreview-799593221
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525#discussion_r744327244
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
+> @@ -36,6 +36,8 @@ in buildPythonPackage {
+>      pytorch-bin
+>    ];
+>  
+> +  dontStrip = true;
 
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+In that case, could you add a short comment to that effect in both locations?
