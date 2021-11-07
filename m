@@ -1,15 +1,46 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] srain: init at 1.3.0
-Date: Sun, 07 Nov 2021 17:16:35 +0000
-Message-ID: <144992.c962648185@nixpkgs.nixlore.dev>
-In-Reply-To: <144992@nixpkgs.nixlore.dev>
-References: <144992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] apycula: 0.0.1a11 -> 0.0.1a12
+Date: Sun, 07 Nov 2021 17:17:12 +0000
+Message-ID: <144994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144992#issuecomment-962648185
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144994
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Known issues：GtkEmojiChooser is only available in GTK4，Srain 2.0 will move to GTK4，https://github.com/SrainApp/srain/issues/279
+###### Motivation for this change
+
+Update apycula to 0.0.1a12.
+
+Changes: https://github.com/YosysHQ/apicula/compare/0.0.1a11...0.0.1a12
+
+This requires a nextpnr update, per https://github.com/YosysHQ/apicula/issues/59#issuecomment-962568529
+
+Tested with a SiSpeed tang nano.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144994
+base-commit: 9c1dbfdd9c8242d9c339d88e01352a21a8e83019
