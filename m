@@ -1,59 +1,136 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] replace mkYarnModules with yarnSetupHook
-Date: Sun, 07 Nov 2021 19:58:09 +0000
-Message-ID: <145004@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] fetchYarnDeps: support more url types
+Date: Sun, 07 Nov 2021 19:58:10 +0000
+Message-ID: <145004.patch.9fef8fa73e40@nixpkgs.nixlore.dev>
+In-Reply-To: <145004@nixpkgs.nixlore.dev>
+References: <145004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004/commits/9fef8fa73e40f01aeb59f6eec1314652ee3448e9
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The initial aim was to get rid of the big `yarn.lock` files that we still have to vendor because upstream has inconsistent lockfiles checked in, for example in hedgedoc. I would much rather have only a patch than the whole lockfile.
-
-While looking into how we could inherit `src` and `patches` to `mkYarnModules`, I noticed that `mkYarnModules` doesn't have a `src` parameter at all, so using patches with it would be difficult.
-
-I also noticed that that a dozend packages don't use mkYarnPackage, but instead run `yarn install` in the main derivation.
-All of this inspired me to create a setup hook that uses an offlineCache produced by either yarn2nix or fetchYarnDeps to run `yarn install` and create a node_modules folder in the main derivation. This has many advantages:
-- eliminates one intermediate derivation, saving store space
-- allows for much better support for patching `yarn.lock`
-- better support for `path:` dependencies when they are included in src
-- makes the node_modules folder writable, removing the need to create a writable copy in the working directory
-- Can remove duplicated code in GitLab, schildichat-*, etc. by using the setup hook
-- This gets rid of a lot of complicated logic like `pkgConfig`, which we only use twice in nixpkgs and which can easily be replaced
-
-Potential disadvantages:
-- `yarn install` is run each time the package changes, even if the lock file stays the same => I don't think this is a big disadvantage, because yarn install is quite fast
-- Some of the advanced features of yarn2nix might not work properly without the complicated logic => I don't think that many people used it, or that it would be hard to replace with custom postConfigure hooks
-
-All packages currently using mkYarnModules (not mkYarnPackage, I count 4 packages) would have to switch to the new yarnSetupHook.
-
-Please tell me what you think about this direction in general.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145004
-base-commit: f5a78628ac672126b0473ba86d4be35463cf87fd
+ .../node/fetch-yarn-deps/default.nix          | 14 +++++--
+ .../node/fetch-yarn-deps/index.js             | 42 +++++++++++++------
+ 2 files changed, 39 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+index 6d67b87915ac..f97954be3dee 100644
+--- a/pkgs/build-support/node/fetch-yarn-deps/default.nix
++++ b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+@@ -42,7 +42,9 @@ in {
+   fetchYarnDeps = let
+     f = {
+       name ? "offline",
+-      yarnLock,
++      src ? null,
++      patches ? [],
++      yarnLock ? "yarn.lock",
+       hash ? "",
+       sha256 ? "",
+     }: let
+@@ -50,10 +52,14 @@ in {
+         if hash != "" then { outputHashAlgo = null; outputHash = hash; }
+         else if sha256 != "" then { outputHashAlgo = "sha256"; outputHash = sha256; }
+         else { outputHashAlgo = "sha256"; outputHash = lib.fakeSha256; };
++      yarnLock_ =
++        if src != null then "$NIX_BUILD_TOP/$sourceRoot/${yarnLock}"
++        else if lib.hasPrefix "/" yarnLock then yarnLock
++        else throw "fetchYarnDeps needs either src or yarnLock";
+     in stdenv.mkDerivation {
+-      inherit name;
++      inherit name src patches;
+ 
+-      dontUnpack = true;
++      dontUnpack = src == null;
+       dontInstall = true;
+ 
+       nativeBuildInputs = [ prefetch-yarn-deps ];
+@@ -61,7 +67,7 @@ in {
+ 
+       buildPhase = ''
+         mkdir -p $out
+-        (cd $out; prefetch-yarn-deps --verbose --builder ${yarnLock})
++        (cd $out; prefetch-yarn-deps --verbose --builder "${yarnLock_}")
+       '';
+ 
+       outputHashMode = "recursive";
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
+index e728ad89e1c4..b1e8a7ef595a 100755
+--- a/pkgs/build-support/node/fetch-yarn-deps/index.js
++++ b/pkgs/build-support/node/fetch-yarn-deps/index.js
+@@ -9,6 +9,7 @@ const child_process = require('child_process')
+ const path = require('path')
+ const lockfile = require('./yarnpkg-lockfile.js')
+ const { promisify } = require('util')
++const url = require('url')
+ 
+ const execFile = promisify(child_process.execFile)
+ 
+@@ -21,15 +22,15 @@ const exec = async (...args) => {
+ // This has to match the logic in pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/urlToName.js
+ // so that fixup_yarn_lock produces the same paths
+ const urlToName = url => {
+-  const isCodeloadGitTarballUrl = url.startsWith('https://codeload.github.com/') && url.includes('/tar.gz/')
+-
+-  if (url.startsWith('git+') || isCodeloadGitTarballUrl) {
+-    return path.basename(url)
+-  } else {
+-    return url
+-      .replace(/https:\/\/(.)*(.com)\//g, '') // prevents having long directory names
+-      .replace(/[@/%:-]/g, '_') // replace @ and : and - and % characters with underscore
+-  }
++	const isCodeloadGitTarballUrl = url.startsWith('https://codeload.github.com/') && url.includes('/tar.gz/')
++
++	if (url.startsWith('git+') || isCodeloadGitTarballUrl) {
++		return path.basename(url)
++	} else {
++		return url
++			.replace(/https:\/\/(.)*(.com)\//g, '') // prevents having long directory names
++			.replace(/[@/%:-]/g, '_') // replace @ and : and - and % characters with underscore
++	}
+ }
+ 
+ const downloadFileHttps = (fileName, url, expectedHash) => {
+@@ -72,6 +73,23 @@ const downloadGit = async (fileName, url, rev) => {
+ 	await exec('rm', [ '-rf', fileName + '.tmp', ])
+ }
+ 
++const isGitUrl = pattern => {
++	// https://github.com/yarnpkg/yarn/blob/3119382885ea373d3c13d6a846de743eca8c914b/src/resolvers/exotics/git-resolver.js#L31
++	const GIT_HOSTS = ['github.com', 'gitlab.com', 'bitbucket.com', 'bitbucket.org']
++	const GIT_PATTERN_MATCHERS = [/^git:/, /^git\+.+:/, /^ssh:/, /^https?:.+\.git$/, /^https?:.+\.git#.+/]
++
++	for (const matcher of GIT_PATTERN_MATCHERS) if (matcher.test(pattern)) return true
++
++	const {hostname, path} = url.parse(pattern)
++	if (hostname && path && GIT_HOSTS.indexOf(hostname) >= 0
++		// only if dependency is pointing to a git repo,
++		// e.g. facebook/flow and not file in a git repo facebook/flow/archive/v1.0.0.tar.gz
++		&& path.split('/').filter(p => !!p).length === 2
++	) return true
++
++	return false
++}
++
+ const downloadPkg = (pkg, verbose) => {
+ 	const [ url, hash ] = pkg.resolved.split('#')
+ 	if (verbose) console.log('downloading ' + url)
+@@ -79,12 +97,10 @@ const downloadPkg = (pkg, verbose) => {
+ 	if (url.startsWith('https://codeload.github.com/') && url.includes('/tar.gz/')) {
+ 		const s = url.split('/')
+ 		downloadGit(fileName, `https://github.com/${s[3]}/${s[4]}.git`, s[6])
++	} else if (isGitUrl(url)) {
++		return downloadGit(fileName, url.replace(/^git\+/, ''), hash)
+ 	} else if (url.startsWith('https://')) {
+ 		return downloadFileHttps(fileName, url, hash)
+-	} else if (url.startsWith('git:')) {
+-		return downloadGit(fileName, url.replace(/^git\+/, ''), hash)
+-	} else if (url.startsWith('git+')) {
+-		return downloadGit(fileName, url.replace(/^git\+/, ''), hash)
+ 	} else if (url.startsWith('file:')) {
+ 		console.warn(`ignoring unsupported file:path url "${url}"`)
+ 	} else {
