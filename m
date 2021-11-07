@@ -1,98 +1,267 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] emscripten: use yarnSetupHook
-Date: Sun, 07 Nov 2021 19:58:16 +0000
-Message-ID: <145004.patch.c5e9a656941a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] mkYarnPackage: use yarnSetupHook
+Date: Sun, 07 Nov 2021 19:58:17 +0000
+Message-ID: <145004.patch.58a041ef1388@nixpkgs.nixlore.dev>
 In-Reply-To: <145004@nixpkgs.nixlore.dev>
 References: <145004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004/commits/c5e9a656941a6bd94c0e79c796a0f2e791b4ed7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004/commits/58a041ef1388c0d3af7763d84f9f89bdf084e51b
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/emscripten/default.nix          | 27 ++++++++-----------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+ .../yarn2nix-moretea/yarn2nix/default.nix     | 156 +++---------------
+ pkgs/top-level/all-packages.nix               |   1 -
+ 2 files changed, 25 insertions(+), 132 deletions(-)
 
-diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index c514b86a6c42..efcd8ff84c4c 100644
---- a/pkgs/development/compilers/emscripten/default.nix
-+++ b/pkgs/development/compilers/emscripten/default.nix
-@@ -2,7 +2,7 @@
- , jre, binaryen
- , llvmPackages
- , symlinkJoin, makeWrapper, substituteAll
--, mkYarnModules
-+, yarnSetupHook, yarn2nix-moretea
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+index eadb34062f3e..4931ef65d886 100644
+--- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
++++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+@@ -4,7 +4,7 @@
  }:
  
- stdenv.mkDerivation rec {
-@@ -14,15 +14,6 @@ stdenv.mkDerivation rec {
-     paths = with llvmPackages; [ clang-unwrapped clang-unwrapped.lib lld llvm ];
-   };
+ let
+-  inherit (pkgs) stdenv lib fetchurl linkFarm callPackage git rsync makeWrapper runCommandLocal;
++  inherit (pkgs) stdenv lib fetchurl linkFarm callPackage git rsync makeWrapper runCommandLocal yarnSetupHook;
  
--  nodeModules = mkYarnModules {
--    name = "emscripten-node-modules-${version}";
--    inherit pname version;
--    # it is vitally important the the package.json has name and version fields
--    packageJSON = ./package.json;
--    yarnLock = ./yarn.lock;
--    yarnNix = ./yarn.nix;
--  };
+   compose = f: g: x: f (g x);
+   id = x: x;
+@@ -54,110 +54,6 @@ in rec {
+     in
+       pkg.offline_cache;
+ 
+-  defaultYarnFlags = [
+-    "--offline"
+-    "--frozen-lockfile"
+-    "--ignore-engines"
+-    "--ignore-scripts"
+-  ];
 -
-   src = fetchFromGitHub {
-     owner = "emscripten-core";
-     repo = "emscripten";
-@@ -30,7 +21,7 @@ stdenv.mkDerivation rec {
-     rev = version;
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper yarnSetupHook ];
-   buildInputs = [ nodejs python3 ];
- 
-   patches = [
-@@ -40,6 +31,13 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  prePatch = ''
-+    cp ${./yarn.lock} ./yarn.lock
-+    chmod u+w yarn.lock
-+  '';
-+  offlineCache = yarn2nix-moretea.importOfflineCache ./yarn.nix;
-+  yarnFlags = yarnSetupHook.defaultYarnFlags;
-+
-   buildPhase = ''
-     runHook preBuild
- 
-@@ -52,9 +50,6 @@ stdenv.mkDerivation rec {
-     sed -i '/^def/!s/root_is_writable()/True/' tools/config.py
-     sed -i "/^def check_sanity/a\\  return" tools/shared.py
- 
--    # required for wasm2c
--    ln -s ${nodeModules}/node_modules .
+-  mkYarnModules = {
+-    name ? "${pname}-${version}", # safe name and version, e.g. testcompany-one-modules-1.0.0
+-    pname, # original name, e.g @testcompany/one
+-    version,
+-    packageJSON,
+-    yarnLock,
+-    yarnNix ? mkYarnNix { inherit yarnLock; },
+-    offlineCache ? importOfflineCache yarnNix,
+-    yarnFlags ? defaultYarnFlags,
+-    pkgConfig ? {},
+-    preBuild ? "",
+-    postBuild ? "",
+-    workspaceDependencies ? [], # List of yarn packages
+-  }:
+-    let
+-      extraBuildInputs = (lib.flatten (builtins.map (key:
+-        pkgConfig.${key}.buildInputs or []
+-      ) (builtins.attrNames pkgConfig)));
 -
-     echo "EMSCRIPTEN_ROOT = '$out/share/emscripten'" > .emscripten
-     echo "LLVM_ROOT = '${llvmEnv}/bin'" >> .emscripten
-     echo "NODE_JS = '${nodejs}/bin/node'" >> .emscripten
-@@ -85,7 +80,7 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-     for b in em++ em-config emar embuilder.py emcc emcmake emconfigure emmake emranlib emrun emscons emsize; do
-       makeWrapper $appdir/$b $out/bin/$b \
--        --set NODE_PATH ${nodeModules}/node_modules \
-+        --set NODE_PATH $appdir/node_modules \
-         --set EM_EXCLUSIVE_CACHE_ACCESS 1 \
-         --set PYTHON ${python3}/bin/python
-     done
-@@ -108,7 +103,7 @@ stdenv.mkDerivation rec {
-     popd
+-      postInstall = (builtins.map (key:
+-        if (pkgConfig.${key} ? postInstall) then
+-          ''
+-            for f in $(find -L -path '*/node_modules/${key}' -type d); do
+-              (cd "$f" && (${pkgConfig.${key}.postInstall}))
+-            done
+-          ''
+-        else
+-          ""
+-      ) (builtins.attrNames pkgConfig));
+-
+-      workspaceJSON = pkgs.writeText
+-        "${name}-workspace-package.json"
+-        (builtins.toJSON { private = true; workspaces = ["deps/**"]; }); # scoped packages need second splat
+-
+-      workspaceDependencyLinks = lib.concatMapStringsSep "\n"
+-        (dep: ''
+-          mkdir -p "deps/${dep.pname}"
+-          ln -sf ${dep.packageJSON} "deps/${dep.pname}/package.json"
+-        '')
+-        workspaceDependencies;
+-
+-    in stdenv.mkDerivation {
+-      inherit preBuild postBuild name;
+-      dontUnpack = true;
+-      dontInstall = true;
+-      buildInputs = [ yarn nodejs git ] ++ extraBuildInputs;
+-
+-      configurePhase = lib.optionalString (offlineCache ? outputHash) ''
+-        if ! cmp -s ${yarnLock} ${offlineCache}/yarn.lock; then
+-          echo "yarn.lock changed, you need to update the fetchYarnDeps hash"
+-          exit 1
+-        fi
+-      '' + ''
+-        # Yarn writes cache directories etc to $HOME.
+-        export HOME=$PWD/yarn_home
+-      '';
+-
+-      buildPhase = ''
+-        runHook preBuild
+-
+-        mkdir -p "deps/${pname}"
+-        cp ${packageJSON} "deps/${pname}/package.json"
+-        cp ${workspaceJSON} ./package.json
+-        cp ${yarnLock} ./yarn.lock
+-        chmod +w ./yarn.lock
+-
+-        yarn config --offline set yarn-offline-mirror ${offlineCache}
+-
+-        # Do not look up in the registry, but in the offline cache.
+-        ${fixup_yarn_lock}/bin/fixup_yarn_lock yarn.lock
+-
+-        ${workspaceDependencyLinks}
+-
+-        yarn install ${lib.escapeShellArgs yarnFlags}
+-
+-        ${lib.concatStringsSep "\n" postInstall}
+-
+-        mkdir $out
+-        mv node_modules $out/
+-        mv deps $out/
+-        patchShebangs $out
+-
+-        runHook postBuild
+-      '';
+-    };
+-
+-  # This can be used as a shellHook in mkYarnPackage. It brings the built node_modules into
+-  # the shell-hook environment.
+-  linkNodeModulesHook = ''
+-    if [[ -d node_modules || -L node_modules ]]; then
+-      echo "./node_modules is present. Replacing."
+-      rm -rf node_modules
+-    fi
+-
+-    ln -s "$node_modules" node_modules
+-  '';
+-
+   mkYarnWorkspace = {
+     src,
+     packageJSON ? src + "/package.json",
+@@ -232,11 +128,10 @@ in rec {
+     yarnLock ? src + "/yarn.lock",
+     yarnNix ? mkYarnNix { inherit yarnLock; },
+     offlineCache ? importOfflineCache yarnNix,
+-    yarnFlags ? defaultYarnFlags,
+-    yarnPreBuild ? "",
+-    yarnPostBuild ? "",
+-    pkgConfig ? {},
+-    extraBuildInputs ? [],
++    yarnFlags ? yarnSetupHook.defaultYarnFlags,
++    nativeBuildInputs ? [],
++    buildInputs ? [],
++    extraBuildInputs ? [], # for compatibility
+     publishBinsFor ? null,
+     workspaceDependencies ? [], # List of yarnPackages
+     ...
+@@ -253,14 +148,6 @@ in rec {
+         ++ workspaceDependencies
+       );
  
-     export PYTHON=${python3}/bin/python
--    export NODE_PATH=${nodeModules}/node_modules
-+    export NODE_PATH=$appdir/node_modules
-     pushd $appdir
-     python tests/runner.py test_hello_world
-     popd
+-      deps = mkYarnModules {
+-        name = "${safeName}-modules-${version}";
+-        preBuild = yarnPreBuild;
+-        postBuild = yarnPostBuild;
+-        workspaceDependencies = workspaceDependenciesTransitive;
+-        inherit packageJSON pname version yarnLock offlineCache yarnFlags pkgConfig;
+-      };
+-
+       publishBinsFor_ = unlessNull publishBinsFor [pname];
+ 
+       linkDirFunction = ''
+@@ -287,24 +174,29 @@ in rec {
+           mkdir -p "deps/${dep.pname}"
+           tar -xf "${dep}/tarballs/${dep.name}.tgz" --directory "deps/${dep.pname}" --strip-components=1
+           if [ ! -e "deps/${dep.pname}/node_modules" ]; then
+-            ln -s "${deps}/deps/${dep.pname}/node_modules" "deps/${dep.pname}/node_modules"
++            ln -s "$PWD/node_modules" "deps/${dep.pname}/node_modules"
+           fi
+         '')
+         workspaceDependenciesTransitive;
+ 
+-    in stdenv.mkDerivation (builtins.removeAttrs attrs ["yarnNix" "pkgConfig" "workspaceDependencies"] // {
+-      inherit src pname;
++    in stdenv.mkDerivation (builtins.removeAttrs attrs ["yarnNix" "workspaceDependencies"] // {
++      inherit src pname offlineCache yarnFlags;
+ 
+       name = baseName;
+ 
+-      buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
++      nativeBuildInputs = [ yarn nodejs rsync yarnSetupHook ] ++ nativeBuildInputs;
++      buildInputs = buildInputs ++ extraBuildInputs;
+ 
+-      node_modules = deps + "/node_modules";
++      prePatch = (attrs.prePatch or "") + ''
++        cp ${yarnLock} ./yarn.lock
++        cp ${packageJSON} ./package.json
++        chmod u+w ./yarn.lock
++      '';
+ 
+       configurePhase = attrs.configurePhase or ''
+         runHook preConfigure
+ 
+-        for localDir in npm-packages-offline-cache node_modules; do
++        for localDir in npm-packages-offline-cache; do
+           if [[ -d $localDir || -L $localDir ]]; then
+             echo "$localDir dir present. Removing."
+             rm -rf $localDir
+@@ -314,19 +206,21 @@ in rec {
+         # move convent of . to ./deps/${pname}
+         mv $PWD $NIX_BUILD_TOP/temp
+         mkdir -p "$PWD/deps/${pname}"
++        mv $NIX_BUILD_TOP/temp/node_modules $PWD/node_modules
+         rm -fd "$PWD/deps/${pname}"
+         mv $NIX_BUILD_TOP/temp "$PWD/deps/${pname}"
+         cd $PWD
+ 
+-        ln -s ${deps}/deps/${pname}/node_modules "deps/${pname}/node_modules"
+-
+-        cp -r $node_modules node_modules
+-        chmod -R +w node_modules
++        pushd "deps/${pname}"
++        ln -s "../../node_modules" "./node_modules"
++        popd
+ 
+         ${linkDirFunction}
+ 
+         linkDirToDirLinks "$(dirname node_modules/${pname})"
+-        ln -s "deps/${pname}" "node_modules/${pname}"
++        pushd node_modules
++        ln -s "../deps/${pname}" "${pname}"
++        popd
+ 
+         ${workspaceDependencyCopy}
+ 
+@@ -360,7 +254,7 @@ in rec {
+       '';
+ 
+       passthru = {
+-        inherit pname package packageJSON deps;
++        inherit pname package packageJSON;
+         workspaceDependencies = workspaceDependenciesTransitive;
+       } // (attrs.passthru or {});
+ 
+@@ -403,7 +297,7 @@ in rec {
+     # we import package.json from the unfiltered source
+     packageJSON = ./package.json;
+ 
+-    yarnFlags = defaultYarnFlags ++ ["--production=true"];
++    yarnFlags = yarnSetupHook.defaultYarnFlags ++ ["--production=true"];
+ 
+     nativeBuildInputs = [ pkgs.makeWrapper ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ec07a486557..03a55a1ae42e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10915,7 +10915,6 @@ with pkgs;
+   inherit (yarn2nix-moretea)
+     yarn2nix
+     mkYarnPackage
+-    mkYarnModules
+     fixup_yarn_lock;
+ 
+   yascreen = callPackage ../development/libraries/yascreen { };
