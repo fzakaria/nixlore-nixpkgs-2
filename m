@@ -1,22 +1,43 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mypy-boto3-s3: 1.19.12 -> 1.20.0
-Date: Mon, 08 Nov 2021 23:36:06 +0000
-Message-ID: <145136.c963673711@nixpkgs.nixlore.dev>
-In-Reply-To: <145136@nixpkgs.nixlore.dev>
-References: <145136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiomusiccast: 0.12.0 -> 0.13.1
+Date: Mon, 08 Nov 2021 23:37:53 +0000
+Message-ID: <145142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145136#issuecomment-963673711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145142
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 145136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.13.1
 
-  4 packages built:
+Change log:
+- https://github.com/vigonotion/aiomusiccast/releases/tag/0.13.1
+- https://github.com/vigonotion/aiomusiccast/releases/tag/0.13.0
 
-- python38Packages.dependency-injector
-- python38Packages.mypy-boto3-s3
-- python39Packages.dependency-injector
-- python39Packages.mypy-boto3-s3
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145142
+base-commit: 00c34f0af6f025c67fcfc0fe59962301263755a5
