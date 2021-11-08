@@ -1,28 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jwm: 1685 -> 2.4.0
-Date: Mon, 08 Nov 2021 21:22:17 +0000
-Message-ID: <145024.rc745102197@nixpkgs.nixlore.dev>
-In-Reply-To: <145024.rc745047656@nixpkgs.nixlore.dev>
-References: <145024@nixpkgs.nixlore.dev> <145024.rc745047656@nixpkgs.nixlore.dev>
+Date: Mon, 08 Nov 2021 21:24:52 +0000
+Message-ID: <145024.c963588754@nixpkgs.nixlore.dev>
+In-Reply-To: <145024@nixpkgs.nixlore.dev>
+References: <145024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145024#discussion_r745102197
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145024#issuecomment-963588754
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
-> @@ -38,12 +36,10 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  preConfigure = "./autogen.sh";
-> -
->    meta = {
->      homepage = "http://joewing.net/projects/jwm/";
->      description = "Joe's Window Manager is a light-weight X11 window manager";
-> -    license = lib.licenses.gpl2;
-> +    license = lib.licenses.gpl2Plus;
+Result of `nixpkgs-review pr 145024` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for pointing it out.
-Fixed.
+  1 package built:
+
+- jwm
