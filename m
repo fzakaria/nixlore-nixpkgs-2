@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: add package-info-nvim and SchemaStore-nvim
-Date: Mon, 08 Nov 2021 21:32:53 +0000
-Message-ID: <145110.merged.1636407173@nixpkgs.nixlore.dev>
-In-Reply-To: <145110@nixpkgs.nixlore.dev>
-References: <145110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.lapack-ffi: remove from broken.yaml
+Date: Mon, 08 Nov 2021 21:34:45 +0000
+Message-ID: <145112.c963595954@nixpkgs.nixlore.dev>
+In-Reply-To: <145112@nixpkgs.nixlore.dev>
+References: <145112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145112#issuecomment-963595954
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d083ae6247661365d77c1e8b4633b02662ec7b14.
+Ugh. I had noticed the latter but not the former.
