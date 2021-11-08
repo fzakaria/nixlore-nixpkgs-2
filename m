@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild: fix --install-bootloader
-Date: Mon, 08 Nov 2021 16:02:21 +0000
-Message-ID: <144429.rc744868593@nixpkgs.nixlore.dev>
+Date: Mon, 08 Nov 2021 16:04:58 +0000
+Message-ID: <144429.rc744870973@nixpkgs.nixlore.dev>
 In-Reply-To: <144429.rc744825758@nixpkgs.nixlore.dev>
 References: <144429@nixpkgs.nixlore.dev> <144429.rc744825758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144429#discussion_r744868593
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144429#discussion_r744870973
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -    maybeSudo=(sudo --)
 > +if [[ -n "$SUDO_USER" || -n $remoteSudo ]]; then
 
-There is no advantage of being posix compatible except that we easier create bugs and can't use convenience features of bash. Nixpkgs stdenv and commands can alway run in bash thanks to how nix works and heavily rely on that. Making everything posix compatible will be hard, it is most likely easier to boostrap bash on a new platform and IMO not a very good use of time.
+That's fair enough, thank you for enlightening me! I thought NixOS's default of `sh` was [ash](https://linux.die.net/man/1/ash), not `bash` you see =)
+
+Feel free to ignore my suggestion!
