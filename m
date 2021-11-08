@@ -1,17 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synergy: 1.13.1.41 -> 1.14.1.32
-Date: Mon, 08 Nov 2021 15:00:29 +0000
-Message-ID: <144267.c963244095@nixpkgs.nixlore.dev>
-In-Reply-To: <144267@nixpkgs.nixlore.dev>
-References: <144267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mackerel-agent: 0.72.2 -> 0.72.3
+Date: Mon, 08 Nov 2021 15:06:07 +0000
+Message-ID: <144445.r800239535@nixpkgs.nixlore.dev>
+In-Reply-To: <144445@nixpkgs.nixlore.dev>
+References: <144445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144267#issuecomment-963244095
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144445#pullrequestreview-800239535
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#145066 was merged
+Approved.
 
-Thanks @5A4B48 for your contribution :)
+Tested locally on NixOS.
+
+Reviewed-by: midchildan <midchildan@users.noreply.github.com>
