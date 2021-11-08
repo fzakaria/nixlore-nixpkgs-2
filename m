@@ -1,26 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/swap: add option allowDiscards
-Date: Mon, 08 Nov 2021 14:45:59 +0000
-Message-ID: <145050.rc744793391@nixpkgs.nixlore.dev>
-In-Reply-To: <145050.patch.8a3a429da6c1@nixpkgs.nixlore.dev>
-References: <145050@nixpkgs.nixlore.dev> <145050.patch.8a3a429da6c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
+Date: Mon, 08 Nov 2021 14:46:30 +0000
+Message-ID: <144955.c963231573@nixpkgs.nixlore.dev>
+In-Reply-To: <144955@nixpkgs.nixlore.dev>
+References: <144955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145050#discussion_r744793391
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#issuecomment-963231573
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-> @@ -224,7 +234,7 @@ in
->                    fi
->                  ''}
->                  ${optionalString sw.randomEncryption.enable ''
-> -                  cryptsetup plainOpen -c ${sw.randomEncryption.cipher} -d ${sw.randomEncryption.source} ${optionalString (sw.discardPolicy != null) "--allow-discards"} ${sw.device} ${sw.deviceName}
-> +                  cryptsetup plainOpen -c ${sw.randomEncryption.cipher} -d ${sw.randomEncryption.source} ${optionalString sw.randomEncryption.allowDiscards "--allow-discards"} ${sw.device} ${sw.deviceName}
+Result of `nixpkgs-review pr 144955` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-                  cryptsetup plainOpen -c ${sw.randomEncryption.cipher} -d ${sw.randomEncryption.source} \
-                    ${optionalString sw.randomEncryption.allowDiscards "--allow-discards"} ${sw.device} ${sw.deviceName}
-```
+  1 package built:
+
+- pur
