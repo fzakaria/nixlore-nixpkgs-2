@@ -1,31 +1,15 @@
-From: "Lara" <lara@uwu.is>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab: add yayayayaka to the list of maintainers
-Date: Mon, 08 Nov 2021 16:46:13 +0000
-Message-ID: <145088.patch.86cfedf3e846@nixpkgs.nixlore.dev>
-In-Reply-To: <145088@nixpkgs.nixlore.dev>
-References: <145088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skytemple-rust: unstable-2021-05-30 -> unstable-2021-08-11
+Date: Mon, 08 Nov 2021 16:46:42 +0000
+Message-ID: <145082.merged.1636390002@nixpkgs.nixlore.dev>
+In-Reply-To: <145082@nixpkgs.nixlore.dev>
+References: <145082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145088/commits/86cfedf3e84646b5d1f80e00554118a1421595d5
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145082
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitlab/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index 347151b1a7f9..c386add243e2 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -198,7 +198,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     homepage = "http://www.gitlab.com/";
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ fpletz globin krav talyz yuka ];
-+    maintainers = with maintainers; [ fpletz globin krav talyz yayayayaka yuka ];
-   } // (if gitlabEnterprise then
-     {
-       license = licenses.unfreeRedistributable; # https://gitlab.com/gitlab-org/gitlab-ee/raw/master/LICENSE
+Merged into master as 6bc675314ebac864232019f54ea2b8c375b620ab.
