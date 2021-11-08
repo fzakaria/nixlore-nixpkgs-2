@@ -1,40 +1,67 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fastnlo_toolkit: fix on darwin
-Date: Mon, 08 Nov 2021 19:04:05 +0000
-Message-ID: <145096.patch.7e2a123acb70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fastnlo_toolkit: 2.5.0pre-2823 -> 2.5.0-2826
+Date: Mon, 08 Nov 2021 19:04:06 +0000
+Message-ID: <145096.patch.14bbc387a9ff@nixpkgs.nixlore.dev>
 In-Reply-To: <145096@nixpkgs.nixlore.dev>
 References: <145096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145096/commits/7e2a123acb70a34b0cd5399324c8f0b701b0e40f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145096/commits/14bbc387a9fffe6e58515119168d6d3f0453c141
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since this comes with pre-generated files, this fixes the python
+extension.
 ---
- .../libraries/physics/fastnlo_toolkit/default.nix            | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../physics/fastnlo_toolkit/default.nix       | 27 +++++--------------
+ 1 file changed, 6 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/development/libraries/physics/fastnlo_toolkit/default.nix b/pkgs/development/libraries/physics/fastnlo_toolkit/default.nix
-index fae2ff5a0f22..ce6ea561e271 100644
+index ce6ea561e271..d9e88c4293ac 100644
 --- a/pkgs/development/libraries/physics/fastnlo_toolkit/default.nix
 +++ b/pkgs/development/libraries/physics/fastnlo_toolkit/default.nix
-@@ -53,6 +53,10 @@ stdenv.mkDerivation rec {
-   preConfigure = ''
-     substituteInPlace ./fastnlotoolkit/Makefile.in \
-       --replace "-fext-numeric-literals" ""
-+
-+    # disable test that fails due to strict floating-point number comparison
-+    echo "#!/usr/bin/env perl" > check/fnlo-tk-stattest.pl.in
-+    chmod +x check/fnlo-tk-stattest.pl.in
-   '';
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+-, fetchFromGitLab
+-, autoreconfHook
++, fetchurl
+ , boost
+ , gfortran
+ , lhapdf
+@@ -14,28 +13,14 @@
+ , withPython ? false
+ }:
  
-   configureFlags = [
-@@ -88,6 +92,5 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ veprbl ];
-     platforms = platforms.unix;
--    broken = stdenv.isAarch64; # failing test "fnlo-tk-stattest.pl"
-   };
- }
+-let
+-  tag = "2823";
+-in
+-
+ stdenv.mkDerivation rec {
+   pname = "fastnlo_toolkit";
+-  version = "2.5.0pre-${tag}";
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.etp.kit.edu";
+-    owner = "qcd-public";
+-    repo = "fastNLO";
+-    rev = tag;
+-    hash = "sha256-FEKnEnK90tT4BJJ6MLva9lCl3aYzO1YGdx/8Ol2vM7M=";
+-  } + /v2.5/toolkit;
++  version = "2.5.0-2826";
+ 
+-  postPatch = ''
+-    # remove duplicate macro, to fix for autoconf 2.70
+-    sed -e '0,/AC_CONFIG_MACRO_DIR\([m4]\)/{/AC_CONFIG_MACRO_DIR/d}' -i configure.ac
+-  '';
+-
+-  nativeBuildInputs = [ autoreconfHook ];
++  src = fetchurl {
++    url = "https://fastnlo.hepforge.org/code/v25/fastnlo_toolkit-${version}.tar.gz";
++    sha256 = "sha256-7aIMYCOkHC/17CHYiEfrxvtSJxTDivrS7BQ32cGiEy0=";
++  };
+ 
+   buildInputs = [
+     boost
