@@ -1,23 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tqdm: allow disabling Pandas
-Date: Mon, 08 Nov 2021 14:55:11 +0000
-Message-ID: <144917.rc744802505@nixpkgs.nixlore.dev>
-In-Reply-To: <144917.rc744339879@nixpkgs.nixlore.dev>
-References: <144917@nixpkgs.nixlore.dev> <144917.rc744339879@nixpkgs.nixlore.dev>
+Subject: Re: [staging] firefox fails to build (seemingly after rust-1.56 update)
+Date: Mon, 08 Nov 2021 14:57:32 +0000
+Message-ID: <144670.c963241517@nixpkgs.nixlore.dev>
+In-Reply-To: <144670@nixpkgs.nixlore.dev>
+References: <144670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144917#discussion_r744802505
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144670#issuecomment-963241517
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4631,7 +4631,7 @@ in {
->  
->    matchpy = callPackage ../development/python-modules/matchpy { };
->  
-> -  mathlibtools = callPackage ../development/python-modules/mathlibtools { };
-> +  mathlibtools = callPackage ../development/python-modules/mathlibtools { tqdm = callPackage ../development/python-modules/tqdm { usePandas = false; }; };
+Great, thanks — let's see if we get anything there.
 
-I was only showing how we generally do those kinda of overrides, I was not going to approve the PR anyway thanks to the other issue.
+If not, and this becomes the last blocker for a staging merge or something, I think the best way forward would be to just re-introduce Rust 1.55 and use it only for building Firefox(/Thunderbird?) until FF can build with LLVM 13.
