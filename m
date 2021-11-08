@@ -1,19 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spice: fix cross
-Date: Mon, 08 Nov 2021 07:04:06 +0000
-Message-ID: <144093.r799746108@nixpkgs.nixlore.dev>
-In-Reply-To: <144093@nixpkgs.nixlore.dev>
-References: <144093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nco: 5.0.1 -> 5.0.3
+Date: Mon, 08 Nov 2021 08:51:36 +0000
+Message-ID: <144480.r799831280@nixpkgs.nixlore.dev>
+In-Reply-To: <144480@nixpkgs.nixlore.dev>
+References: <144480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144093#pullrequestreview-799746108
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144480#pullrequestreview-799831280
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested spice and pkgsCross.aarch64-multiplatform.spice on x86_64-linux
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Reviewed-by: bzizou <bzizou@users.noreply.github.com>
