@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust: 2.30.5 -> 2.33.1
-Date: Sun, 07 Nov 2021 22:57:00 +0000
-Message-ID: <136763.closed.1636325820@nixpkgs.nixlore.dev>
-In-Reply-To: <136763@nixpkgs.nixlore.dev>
-References: <136763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: add option to support 'alert_relabel_configs'
+Date: Mon, 08 Nov 2021 19:42:07 +0000
+Message-ID: <136672.c963509494@nixpkgs.nixlore.dev>
+In-Reply-To: <136672@nixpkgs.nixlore.dev>
+References: <136672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136763
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136672#issuecomment-963509494
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@schmidc-bevuta  Could you please check if this can be closed in favor of #142654?
