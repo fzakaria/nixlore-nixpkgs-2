@@ -1,23 +1,24 @@
-From: "osintowl" <osintowl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synergy: 1.13.1.41 -> 1.14.1.32
-Date: Mon, 08 Nov 2021 15:59:00 +0000
-Message-ID: <144267.rc744865268@nixpkgs.nixlore.dev>
-In-Reply-To: <144267.rc743238785@nixpkgs.nixlore.dev>
-References: <144267@nixpkgs.nixlore.dev> <144267.rc743238785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: fix --install-bootloader
+Date: Mon, 08 Nov 2021 16:02:21 +0000
+Message-ID: <144429.rc744868593@nixpkgs.nixlore.dev>
+In-Reply-To: <144429.rc744825758@nixpkgs.nixlore.dev>
+References: <144429@nixpkgs.nixlore.dev> <144429.rc744825758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144267#discussion_r744865268
-X-GitHub-Login: osintowl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144429#discussion_r744868593
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
-> @@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -126,8 +130,8 @@ while [ "$#" -gt 0 ]; do
+>      esac
+>  done
 >  
->    cmakeFlags = lib.optional (!withGUI) "-DSYNERGY_BUILD_LEGACY_GUI=OFF";
->  
-> -  nativeBuildInputs = [ cmake ] ++ lib.optional withGUI wrapQtAppsHook;
-> +  nativeBuildInputs = [ cmake pkg-config ] ++ lib.optional withGUI wrapQtAppsHook;
+> -if [ -n "$SUDO_USER" ]; then
+> -    maybeSudo=(sudo --)
+> +if [[ -n "$SUDO_USER" || -n $remoteSudo ]]; then
 
-Thank you!
+There is no advantage of being posix compatible except that we easier create bugs and can't use convenience features of bash. Nixpkgs stdenv and commands can alway run in bash thanks to how nix works and heavily rely on that. Making everything posix compatible will be hard, it is most likely easier to boostrap bash on a new platform and IMO not a very good use of time.
