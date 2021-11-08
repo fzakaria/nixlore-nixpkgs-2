@@ -1,16 +1,24 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: skip failing test
-Date: Mon, 08 Nov 2021 19:21:00 +0000
-Message-ID: <145097.c963494917@nixpkgs.nixlore.dev>
-In-Reply-To: <145097@nixpkgs.nixlore.dev>
-References: <145097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] doc: add ocaml end user doc to nixpkgs manual
+Date: Mon, 08 Nov 2021 19:22:12 +0000
+Message-ID: <145100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145097#issuecomment-963494917
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145100
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's probably correct there since the builders are running ZFS. I'm actually trying to re-enable some tests where I can't see why they are disabled in #144061.
-You could move it down into a platform-specific block but from what you told here it seems like it's unrelated to a specific platform.
+Currently the ocaml section of the manual only explains how to package new stuff, but not how to use the existing packages.
+
+Rendered
+
+![image](https://user-images.githubusercontent.com/12595971/140804284-beb4afa7-68db-4a06-9636-729af7ed2501.png)
+
+
+c @vbgl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145100
+base-commit: 0a5f365446e220a3b21e51149ea20ea1c8dc9bba
