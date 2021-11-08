@@ -1,41 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-cases: 3.6.4 -> 3.6.5
-Date: Mon, 08 Nov 2021 23:20:52 +0000
-Message-ID: <145138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-cases: 3.6.4 -> 3.6.5
+Date: Mon, 08 Nov 2021 23:20:53 +0000
+Message-ID: <145138.patch.89be9c0340ec@nixpkgs.nixlore.dev>
+In-Reply-To: <145138@nixpkgs.nixlore.dev>
+References: <145138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145138/commits/89be9c0340ec6268e044c43a36f3a7ea96cc224e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.6.5
-
-Change log: https://github.com/smarie/python-pytest-cases/releases/tag/3.6.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145138
-base-commit: 00c34f0af6f025c67fcfc0fe59962301263755a5
+ .../python-modules/pytest-cases/default.nix         | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-cases/default.nix b/pkgs/development/python-modules/pytest-cases/default.nix
+index b8c1ab527220..47f5bbb1fd0b 100644
+--- a/pkgs/development/python-modules/pytest-cases/default.nix
++++ b/pkgs/development/python-modules/pytest-cases/default.nix
+@@ -10,12 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-cases";
+-  version = "3.6.4";
++  version = "3.6.5";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-m2oxE7q46TWadhZgpwTAHKep5ZN9LG1VNCRJkPz5W1E=";
++    sha256 = "sha256-JZfQI6dgYFHWUbCMuHD78eBi9svoV5zkX887V9xFLNw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -32,7 +34,8 @@ buildPythonPackage rec {
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace setup.cfg --replace "pytest-runner" ""
++    substituteInPlace setup.cfg \
++      --replace "pytest-runner" ""
+   '';
+ 
+   # Tests have dependencies (pytest-harvest, pytest-steps) which
+@@ -40,7 +43,9 @@ buildPythonPackage rec {
+   # makefun, pytest-*) have circular dependecies.
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "pytest_cases" ];
++  pythonImportsCheck = [
++    "pytest_cases"
++  ];
+ 
+   meta = with lib; {
+     description = "Separate test code from test cases in pytest";
