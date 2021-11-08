@@ -1,40 +1,70 @@
-From: "welteki" <welteki@users.noreply.github.com>
+From: "Han Verstraete" <welteki@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faas-cli: 0.13.13 -> 0.13.15
-Date: Mon, 08 Nov 2021 15:37:52 +0000
-Message-ID: <145080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faas-cli: 0.13.13 -> 0.13.15
+Date: Mon, 08 Nov 2021 15:37:53 +0000
+Message-ID: <145080.patch.f3784bc57c4a@nixpkgs.nixlore.dev>
+In-Reply-To: <145080@nixpkgs.nixlore.dev>
+References: <145080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145080/commits/f3784bc57c4abc035ad7c0a2c08c648926eec27c
 X-GitHub-Login: welteki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/openfaas/faas-cli/releases/tag/0.13.15
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145080
-base-commit: 594fa6aea6019fab70647c84b502d3cf8361c5ee
+ pkgs/development/tools/faas-cli/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
+index d74e9b35a2b6..425d79219c8d 100644
+--- a/pkgs/development/tools/faas-cli/default.nix
++++ b/pkgs/development/tools/faas-cli/default.nix
+@@ -4,20 +4,20 @@ let
+     let cpuName = platform.parsed.cpu.name; in {
+       "aarch64" = "arm64";
+       "armv7l" = "armhf";
++      "armv6l" = "armhf";
+     }.${cpuName} or cpuName;
+ in
+ buildGoModule rec {
+   pname = "faas-cli";
+   # When updating version change rev.
+-  version = "0.13.13";
+-  rev = "72816d486cf76c3089b915dfb0b66b85cf096634";
+-  platform = faasPlatform stdenv.targetPlatform;
++  version = "0.13.15";
++  rev = "b562392b12a78a11bcff9c6fca5a47146ea2ba0a";
+ 
+   src = fetchFromGitHub {
+     owner = "openfaas";
+     repo = "faas-cli";
+     rev = version;
+-    sha256 = "0mmrakyy2qmkldld7pxf5bx6whdadq2r52b68f9p9z7yqrdimix8";
++    sha256 = "15kjxn0p8nz8147vsm9q5q6wr2w5ssybvn247kynj2n7139iva2f";
+   };
+ 
+   CGO_ENABLED = 0;
+@@ -30,7 +30,7 @@ buildGoModule rec {
+     "-s" "-w"
+     "-X github.com/openfaas/faas-cli/version.GitCommit=${rev}"
+     "-X github.com/openfaas/faas-cli/version.Version=${version}"
+-    "-X github.com/openfaas/faas-cli/commands.Platform=${platform}"
++    "-X github.com/openfaas/faas-cli/commands.Platform=${faasPlatform stdenv.targetPlatform}"
+   ];
+ 
+   meta = with lib; {
+@@ -38,5 +38,13 @@ buildGoModule rec {
+     description = "Official CLI for OpenFaaS ";
+     license = licenses.mit;
+     maintainers = with maintainers; [ welteki ];
++    platforms = [
++      "x86_64-linux"
++      "x86_64-darwin"
++      "aarch64-linux"
++      "aarch64-darwin"
++      "armv7l-linux"
++      "armv6l-linux"
++    ];
+   };
+ }
