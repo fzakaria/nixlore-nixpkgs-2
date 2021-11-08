@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synapse-admin: init at 0.8.3
-Date: Mon, 08 Nov 2021 13:10:46 +0000
-Message-ID: <144767.merged.1636377046@nixpkgs.nixlore.dev>
-In-Reply-To: <144767@nixpkgs.nixlore.dev>
-References: <144767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_7.libcxxabi: fix build with gcc
+Date: Mon, 08 Nov 2021 13:11:12 +0000
+Message-ID: <144935.rc744709262@nixpkgs.nixlore.dev>
+In-Reply-To: <144935.patch.3f90cde7195d@nixpkgs.nixlore.dev>
+References: <144935@nixpkgs.nixlore.dev> <144935.patch.3f90cde7195d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144935#discussion_r744709262
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba99162e34a2762c17427defcfbd5e0b7b8feee4.
+> diff --git a/pkgs/development/compilers/llvm/7/libcxxabi/default.nix b/pkgs/development/compilers/llvm/7/libcxxabi/default.nix
+> @@ -21,6 +22,13 @@ stdenv.mkDerivation {
+> [...]
+>      patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
+> +  '' + lib.optionalString (!stdenv.cc.isClang) ''
+> +    pushd libcxx-*
+> +    patch -p2 < ${fetchpatch {
+> +      url = "https://github.com/llvm/llvm-project/commit/76ccec07b4fa0cc68dfd07d557e7fb661804a468.patch";
+> +      sha256 = "1lgzkfkp7qinfc6gd8x5di1iq1gqdv81249c6f02chn9q122sbq1";
+> +    }}
+> +    popd
+
+Why is this not done with patches?
