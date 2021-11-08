@@ -1,19 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus: remove services.prometheus.environmentFile
-Date: Mon, 08 Nov 2021 06:17:56 +0000
-Message-ID: <144984.r799722414@nixpkgs.nixlore.dev>
-In-Reply-To: <144984@nixpkgs.nixlore.dev>
-References: <144984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: only strip on Linux
+Date: Mon, 08 Nov 2021 06:30:40 +0000
+Message-ID: <145030.merged.1636353040@nixpkgs.nixlore.dev>
+In-Reply-To: <145030@nixpkgs.nixlore.dev>
+References: <145030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144984#pullrequestreview-799722414
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145030
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I am happy with this. :+1:
-
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+Merged into master as 2de888a972be0747c29a23de73a092fd0e558677.
