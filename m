@@ -1,41 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua/setup-hook: remove empty hook
-Date: Mon, 08 Nov 2021 21:50:37 +0000
-Message-ID: <145118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua/setup-hook: remove empty hook
+Date: Mon, 08 Nov 2021 21:50:38 +0000
+Message-ID: <145118.patch.759ddb35afb8@nixpkgs.nixlore.dev>
+In-Reply-To: <145118@nixpkgs.nixlore.dev>
+References: <145118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145118/commits/759ddb35afb8987c293217cd9e18e6304f81184f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed that `nix-doc` complained about an "unexpected EOF", turns out the file is empty, and never referenced
-
-cc @teto
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145118
-base-commit: 8605fbd737e526c40ff8f01219db42b5d0076e23
+ pkgs/development/interpreters/lua-5/setup-hook.nix | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/lua-5/setup-hook.nix
+
+diff --git a/pkgs/development/interpreters/lua-5/setup-hook.nix b/pkgs/development/interpreters/lua-5/setup-hook.nix
+deleted file mode 100644
+index e69de29bb2d1..000000000000
