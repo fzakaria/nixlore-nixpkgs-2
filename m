@@ -1,38 +1,45 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] realvnc-vnc-viewer: 6.21.406 -> 6.21.920
-Date: Mon, 08 Nov 2021 11:01:27 +0000
-Message-ID: <145062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] realvnc-vnc-viewer: 6.21.406 -> 6.21.920
+Date: Mon, 08 Nov 2021 11:01:28 +0000
+Message-ID: <145062.patch.da324abf24bb@nixpkgs.nixlore.dev>
+In-Reply-To: <145062@nixpkgs.nixlore.dev>
+References: <145062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145062/commits/da324abf24bbc1fbb0dbe4caa29e7b3015df8f61
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145062
-base-commit: cda29d527796f15d5ac36a0157ef7d4020280ab3
+ pkgs/tools/admin/realvnc-vnc-viewer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/admin/realvnc-vnc-viewer/default.nix b/pkgs/tools/admin/realvnc-vnc-viewer/default.nix
+index 690c215471cf..2e8eabfc1a36 100644
+--- a/pkgs/tools/admin/realvnc-vnc-viewer/default.nix
++++ b/pkgs/tools/admin/realvnc-vnc-viewer/default.nix
+@@ -2,18 +2,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "realvnc-vnc-viewer";
+-  version = "6.21.406";
++  version = "6.21.920";
+ 
+   src = {
+     "x86_64-linux" = fetchurl {
+       url = "https://www.realvnc.com/download/file/viewer.files/VNC-Viewer-${version}-Linux-x64.rpm";
+-      sha256 = "0rnizzanaykqg1vfy56p8abc4fmgpbibj54j4c1v81zsj3kmahka";
++      sha256 = "1qghc5380h4b2pczksmky3kcffz5wn9shw033w4f969wl96p31fz";
+     };
+     "i686-linux" = fetchurl {
+       url = "https://www.realvnc.com/download/file/viewer.files/VNC-Viewer-${version}-Linux-x86.rpm";
+-      sha256 = "1rlxfiqymi1licn2spyiqa00kiwzhdr0pkh7vv3ai6gb9f6phk31";
++      sha256 = "034iwqxpqhnm6i292fakva7vkwrrzamwcvbm7xyccpd54adj0grn";
+     };
+-  }.${stdenv.system};
++  }.${stdenv.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   nativeBuildInputs = [ autoPatchelfHook rpmextract ];
+   buildInputs = [ libX11 libXext ];
