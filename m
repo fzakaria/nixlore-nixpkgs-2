@@ -1,39 +1,31 @@
-From: "Thibaut Marty" <github@thibautmarty.fr>
+From: "Bas van Dijk" <bas@van.dijk.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] djbdns: add link to tinydns nixos test
-Date: Mon, 08 Nov 2021 17:34:03 +0000
-Message-ID: <145093.patch.e204d34b94e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/tinydns.nix: test a few more queries
+Date: Mon, 08 Nov 2021 17:34:04 +0000
+Message-ID: <145093.patch.b0a18479993f@nixpkgs.nixlore.dev>
 In-Reply-To: <145093@nixpkgs.nixlore.dev>
 References: <145093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145093/commits/e204d34b94e2e6a4ee124e796f75feca6145e717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145093/commits/b0a18479993fc7d504f96c5d00cdcca586f6c044
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/djbdns/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ nixos/tests/tinydns.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/djbdns/default.nix b/pkgs/tools/networking/djbdns/default.nix
-index e7bb80afa6f9..52f7e9a0fb55 100644
---- a/pkgs/tools/networking/djbdns/default.nix
-+++ b/pkgs/tools/networking/djbdns/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, glibc, dns-root-data } :
-+{ lib, stdenv, fetchurl, glibc, dns-root-data, nixosTests } :
- 
- let
-   version = "1.05";
-@@ -48,6 +48,10 @@ stdenv.mkDerivation {
-     rm -rv djbdns-man;
-   '';
- 
-+  passthru.tests = {
-+    tinydns = nixosTests.tinydns;
-+  };
-+
-   meta = with lib; {
-     description = "A collection of Domain Name System tools";
-     longDescription = "Includes software for all the fundamental DNS operations: DNS cache: finding addresses of Internet hosts; DNS server: publishing addresses of Internet hosts; and DNS client: talking to a DNS cache.";
+diff --git a/nixos/tests/tinydns.nix b/nixos/tests/tinydns.nix
+index 3e3b682f2b91..124508bc004b 100644
+--- a/nixos/tests/tinydns.nix
++++ b/nixos/tests/tinydns.nix
+@@ -31,7 +31,7 @@ import ./make-test-python.nix ({ lib, ...} : {
+     # it fails on the 10th iteration.
+     nameserver.succeed(
+         """
+-          for i in {1..15}; do
++          for i in {1..100}; do
+             host bla.foo.bar 192.168.1.1 | grep '1\.2\.3\.4'
+           done
+         """
