@@ -1,48 +1,27 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/swap: add randomEncryption.allowDiscards option
-Date: Mon, 08 Nov 2021 09:37:54 +0000
-Message-ID: <145050.patch.8a3a429da6c1@nixpkgs.nixlore.dev>
-In-Reply-To: <145050@nixpkgs.nixlore.dev>
-References: <145050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.549 -> 2.0.554
+Date: Mon, 08 Nov 2021 09:38:06 +0000
+Message-ID: <145045.rc744548969@nixpkgs.nixlore.dev>
+In-Reply-To: <145045.patch.4a6977ef2aa2@nixpkgs.nixlore.dev>
+References: <145045@nixpkgs.nixlore.dev> <145045.patch.4a6977ef2aa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145050/commits/8a3a429da6c149c743498b41e2bd6a36f6963d65
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145045#discussion_r744548969
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/swap.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+> @@ -56,15 +56,15 @@ with py.pkgs;
+>  
+>  buildPythonApplication rec {
+>    pname = "checkov";
+> -  version = "2.0.549";
+> +  version = "2.0.554";
+>  
+>    disabled = python3.pythonOlder "3.7";
 
-diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-index ff2ae1da31bd..9b005021086b 100644
---- a/nixos/modules/config/swap.nix
-+++ b/nixos/modules/config/swap.nix
-@@ -47,6 +47,15 @@ let
-         '';
-       };
- 
-+      allowDiscards = mkOption {
-+        default = false;
-+        type = types.bool;
-+        description = ''
-+          Whether to allow TRIM requests to the underlying device. This option
-+          has security implications; please read the LUKS documentation before
-+          activating it.
-+        '';
-+      };
-     };
- 
-   };
-@@ -224,7 +233,8 @@ in
-                   fi
-                 ''}
-                 ${optionalString sw.randomEncryption.enable ''
--                  cryptsetup plainOpen -c ${sw.randomEncryption.cipher} -d ${sw.randomEncryption.source} ${optionalString (sw.discardPolicy != null) "--allow-discards"} ${sw.device} ${sw.deviceName}
-+                  cryptsetup plainOpen -c ${sw.randomEncryption.cipher} -d ${sw.randomEncryption.source} \
-+                    ${optionalString sw.randomEncryption.allowDiscards "--allow-discards"} ${sw.device} ${sw.deviceName}
-                   mkswap ${sw.realDevice}
-                 ''}
-               '';
+```suggestion
+```
+python3 should now always be above 3.7.
