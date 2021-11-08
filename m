@@ -1,61 +1,55 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] procmail: minor cleanup
-Date: Mon, 08 Nov 2021 19:37:15 +0000
-Message-ID: <145101.patch.3b30539c8123@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] rofi-menugen: convert patchPhase to postPatch, cleanup version
+Date: Mon, 08 Nov 2021 19:37:16 +0000
+Message-ID: <145101.patch.b2995f8531e7@nixpkgs.nixlore.dev>
 In-Reply-To: <145101@nixpkgs.nixlore.dev>
 References: <145101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145101/commits/3b30539c8123f6c79e4da1bae30d3d42a7374592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145101/commits/b2995f8531e7504177919c82b50728daef88574d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/procmail/default.nix | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ pkgs/applications/misc/rofi-menugen/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/procmail/default.nix b/pkgs/applications/misc/procmail/default.nix
-index b9b62c416748..dafc73925b54 100644
---- a/pkgs/applications/misc/procmail/default.nix
-+++ b/pkgs/applications/misc/procmail/default.nix
-@@ -4,6 +4,11 @@ stdenv.mkDerivation rec {
-   pname = "procmail";
-   version = "3.22";
+diff --git a/pkgs/applications/misc/rofi-menugen/default.nix b/pkgs/applications/misc/rofi-menugen/default.nix
+index 7073be79c87f..569ae6ef4cd8 100644
+--- a/pkgs/applications/misc/rofi-menugen/default.nix
++++ b/pkgs/applications/misc/rofi-menugen/default.nix
+@@ -1,26 +1,28 @@
+ { lib, stdenv, fetchFromGitHub, rofi, gnused }:
  
-+  src = fetchurl {
-+    url = "ftp://ftp.fu-berlin.de/pub/unix/mail/procmail/procmail-${version}.tar.gz";
-+    sha256 = "05z1c803n5cppkcq99vkyd5myff904lf9sdgynfqngfk9nrpaz08";
-+  };
+ stdenv.mkDerivation rec {
+-  rev = "168efd2608fdb88b1aff3e0244bda8402169f207";
+   pname = "rofi-menugen";
+-  version = "unstable-2015-12-28-${builtins.substring 0 7 rev}";
++  version = "unstable-2015-12-28";
+ 
+   src = fetchFromGitHub {
+     owner = "octotep";
+     repo = "menugen";
+-    inherit rev;
++    rev = "168efd2608fdb88b1aff3e0244bda8402169f207";
+     sha256 = "09fk9i6crw772qlc5zld35pcff1jq4jcag0syial2q000fbpjx5m";
+   };
+-  patchPhase = ''
 +
-   patches = [
-     ./CVE-2014-3618.patch
-     (fetchurl {
-@@ -16,20 +21,16 @@ stdenv.mkDerivation rec {
-   # getline is defined differently in glibc now. So rename it.
-   # Without the .PHONY target "make install" won't install anything on Darwin.
-   postPatch = ''
--        sed -e "s%^RM.*$%#%" -i Makefile
--        sed -e "s%^BASENAME.*%\BASENAME=$out%" -i Makefile
--        sed -e "s%^LIBS=.*%LIBS=-lm%" -i Makefile
--        sed -e "s%getline%thisgetline%g" -i src/*.c src/*.h
--        sed -e "3i\
-+    sed -i Makefile \
-+      -e "s%^RM.*$%#%" \
-+      -e "s%^BASENAME.*%\BASENAME=$out%" \
-+      -e "s%^LIBS=.*%LIBS=-lm%"
-+    sed -e "s%getline%thisgetline%g" -i src/*.c src/*.h
-+    sed -e "3i\
-     .PHONY: install
-     " -i Makefile
++  postPatch = ''
+     sed -i -e "s|menugenbase|$out/bin/rofi-menugenbase|" menugen
+     sed -i -e "s|rofi |${rofi}/bin/rofi |" menugen
+     sed -i -e "s|sed |${gnused}/bin/sed |" menugenbase
    '';
- 
--  src = fetchurl {
--    url = "ftp://ftp.fu-berlin.de/pub/unix/mail/procmail/procmail-${version}.tar.gz";
--    sha256 = "05z1c803n5cppkcq99vkyd5myff904lf9sdgynfqngfk9nrpaz08";
--  };
--
++
+   installPhase = ''
+     mkdir -p $out/bin
+     cp menugen $out/bin/rofi-menugen
+     cp menugenbase $out/bin/rofi-menugenbase
+   '';
++
    meta = with lib; {
-     description = "Mail processing and filtering utility";
-     homepage = "http://www.procmail.org/";
+     description = "Generates menu based applications using rofi";
+     homepage = "https://github.com/octotep/menugen";
