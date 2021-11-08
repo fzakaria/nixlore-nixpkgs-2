@@ -1,27 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add webdav package and webdav service
-Date: Mon, 08 Nov 2021 14:36:01 +0000
-Message-ID: <145035.rc744783586@nixpkgs.nixlore.dev>
-In-Reply-To: <145035.rc744721610@nixpkgs.nixlore.dev>
-References: <145035@nixpkgs.nixlore.dev> <145035.rc744721610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
+Date: Mon, 08 Nov 2021 14:36:23 +0000
+Message-ID: <144955.rc744783937@nixpkgs.nixlore.dev>
+In-Reply-To: <144955.patch.45ca602e52bb@nixpkgs.nixlore.dev>
+References: <144955@nixpkgs.nixlore.dev> <144955.patch.45ca602e52bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145035#discussion_r744783586
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#discussion_r744783937
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/webdav.nix b/nixos/modules/services/network-filesystems/webdav.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +      group = mkOption {
-> +        type = types.str;
-> +        default = "webdav";
-> +        description = "Group under which WebDAV runs.";
-> +      };
-> +
-> +      settings = mkOption {
-> +        type = types.anything;
+> diff --git a/pkgs/development/python-modules/pur/default.nix b/pkgs/development/python-modules/pur/default.nix
+> @@ -1,19 +1,27 @@
+>  { lib
 
-In this scenario `format.type` is a nix attribute set and will generate a `yaml` file. See above declaration: `format = pkgs.formats.yaml {};`.
+I think you need to move this file from `python-modules` to somewhere else.
