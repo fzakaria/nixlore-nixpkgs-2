@@ -1,45 +1,37 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] yt-dlp: add option to install a youtube-dl alias
-Date: Mon, 08 Nov 2021 09:24:16 +0000
-Message-ID: <145048.patch.af706fce731e@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python38Packages.yt-dlp: 2021.9.2 -> 2021.9.25
+Date: Mon, 08 Nov 2021 09:24:17 +0000
+Message-ID: <145048.patch.6d31c97d2435@nixpkgs.nixlore.dev>
 In-Reply-To: <145048@nixpkgs.nixlore.dev>
 References: <145048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145048/commits/af706fce731e5667e91d313cbd95c3bdb5e9f906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145048/commits/6d31c97d24359f839ac4d3022d24f97dd6f31375
 X-GitHub-Login: fernsehmuell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-youtube-dl development seems to have stalled and yt-dlp is the de-facto upstream
-nowadays. This provides an easy way to use yt-dlp as a drop-in replacement:
-
-    youtube-dl = yt-dlp.override { withAlias = true; };
 ---
- pkgs/tools/misc/yt-dlp/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index e2c90ef05308..40af80a4606d 100644
+index 40af80a4606d..581e36ecd741 100644
 --- a/pkgs/tools/misc/yt-dlp/default.nix
 +++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -12,6 +12,7 @@
- , rtmpSupport ? true
- , phantomjsSupport ? false
- , hlsEncryptedSupport ? true
-+, withAlias ? false # Provides bin/youtube-dl for backcompat
- }:
+@@ -20,12 +20,12 @@ buildPythonPackage rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2021.9.2";
++  version = "2021.9.25";
  
- buildPythonPackage rec {
-@@ -50,6 +51,10 @@ buildPythonPackage rec {
-   # Requires network
-   doCheck = false;
+   src = fetchPypi {
+     inherit pname;
+     version = builtins.replaceStrings [ ".0" ] [ "." ] version;
+-    sha256 = "sha256-yn53zbBVuiaD31sIB6qxweEgy+AsjzXZ0yk9lNva6mM=";
++    sha256 = "e7b8dd0ee9498abbd80eb38d9753696d6ca3d02f64980322ab3bf39ba1bc31ee";
+   };
  
-+  postInstall = lib.optionalString withAlias ''
-+      ln -s "$out/bin/yt-dlp" "$out/bin/youtube-dl"
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/yt-dlp/yt-dlp/";
-     description = "Command-line tool to download videos from YouTube.com and other sites (youtube-dl fork)";
+   propagatedBuildInputs = [ websockets mutagen ]
