@@ -1,40 +1,53 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] build-support/rust: Fix sysroot for cross
-Date: Mon, 08 Nov 2021 20:42:38 +0000
-Message-ID: <145107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] rustcSrc: Reduce duplication
+Date: Mon, 08 Nov 2021 20:42:39 +0000
+Message-ID: <145107.patch.2c7f62379f7c@nixpkgs.nixlore.dev>
+In-Reply-To: <145107@nixpkgs.nixlore.dev>
+References: <145107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145107/commits/2c7f62379f7c65d573892ba89eefb5631d721ba8
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-FIx the sysroot used for rust cross after the Rust src layout changed. Also split things out in preparation for eventually using this stuff with `buildRustCrate` too.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145107
-base-commit: 1d62b00a5467b9275273002364a01cdf17fd4027
+ pkgs/development/compilers/rust/rust-src.nix | 21 +++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/rust-src.nix b/pkgs/development/compilers/rust/rust-src.nix
+index 489795ecec47..4239e92b0363 100644
+--- a/pkgs/development/compilers/rust/rust-src.nix
++++ b/pkgs/development/compilers/rust/rust-src.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, rustc, minimalContent ? true }:
++{ lib, stdenv, rustc, minimalContent ? true }:
+ 
+ stdenv.mkDerivation {
+   name = "rust-src";
+@@ -6,9 +6,20 @@ stdenv.mkDerivation {
+   phases = [ "unpackPhase" "installPhase" ];
+   installPhase = ''
+     mv src $out
+-    rm -rf $out/{${if minimalContent
+-      then "ci,doc,etc,grammar,llvm-project,llvm-emscripten,rtstartup,rustllvm,test,tools,vendor,stdarch"
+-      else "ci,doc,etc,grammar,llvm-project,llvm-emscripten,rtstartup,rustllvm,test,vendor"
+-    }}
++    rm -rf $out/{${lib.concatStringsSep "," ([
++      "ci"
++      "doc"
++      "etc"
++      "grammar"
++      "llvm-project"
++      "llvm-emscripten"
++      "rtstartup"
++      "rustllvm"
++      "test"
++      "vendor"
++    ] ++ lib.optionals minimalContent [
++      "tools"
++      "stdarch"
++    ])}}
+   '';
+ }
