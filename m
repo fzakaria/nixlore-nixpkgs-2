@@ -1,15 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_submitting-changes.chapter.md:_add_rules_of_thu?= =?utf-8?q?mb_for_master/staging_=E2=80=A6?=
-Date: Fri, 05 Nov 2021 09:08:42 +0000
-Message-ID: <138052.closed.1636103322@nixpkgs.nixlore.dev>
-In-Reply-To: <138052@nixpkgs.nixlore.dev>
-References: <138052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obitools3: fix build on aarch64 + formatting
+Date: Mon, 08 Nov 2021 06:51:31 +0000
+Message-ID: <137636.rc744444158@nixpkgs.nixlore.dev>
+In-Reply-To: <137636.rc741901664@nixpkgs.nixlore.dev>
+References: <137636@nixpkgs.nixlore.dev> <137636.rc741901664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138052
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137636#discussion_r744444158
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/science/biology/obitools/obitools3.nix b/pkgs/applications/science/biology/obitools/obitools3.nix
+> @@ -13,15 +9,20 @@ pythonPackages.buildPythonApplication rec {
+>      sha256 = "1x7a0nrr9agg1pfgq8i1j8r1p6c0jpyxsv196ylix1dd2iivmas1";
+>    };
+>  
+> +  disabled = python3Packages.pythonOlder "3.5";
+> +
+
+Will create a new PR for that
