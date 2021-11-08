@@ -1,27 +1,27 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] dhallPackages.buildDhallUrl: add function for easily building dhall remote imports
-Date: Mon, 08 Nov 2021 04:19:06 +0000
-Message-ID: <142825.rc744396556@nixpkgs.nixlore.dev>
-In-Reply-To: <142825.rc739225930@nixpkgs.nixlore.dev>
-References: <142825@nixpkgs.nixlore.dev> <142825.rc739225930@nixpkgs.nixlore.dev>
+Date: Mon, 08 Nov 2021 04:19:35 +0000
+Message-ID: <142825.rc744396665@nixpkgs.nixlore.dev>
+In-Reply-To: <142825.rc739226025@nixpkgs.nixlore.dev>
+References: <142825@nixpkgs.nixlore.dev> <142825.rc739226025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142825#discussion_r744396556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142825#discussion_r744396665
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/dhall.section.md b/doc/languages-frameworks/dhall.section.md
-> @@ -342,6 +342,37 @@ $ dhall-to-nixpkgs directory ~/proj/dhall-semver
+> diff --git a/pkgs/development/interpreters/dhall/build-dhall-url.nix b/pkgs/development/interpreters/dhall/build-dhall-url.nix
+> @@ -0,0 +1,98 @@
 > [...]
 > +
-> +`dhall-to-nixpkgs` has the ability to fetch and build remote imports as
-> +fixed-output derivations by using their Dhall integrity check.  This is
-> +sometimes easier than manually packaging all remote imports.
+> +  # Nix hash of the input Dhall file.
+> +  # example: "sha256-ZTSiQUXpPbPfPvS8OeK6dDQE6j6NbP27ho1cg9YfENI="
+> +, hash
 > +
-> +This can be used like the following:
-> +
-> +```bash
+> +  # Dhall hash of the input Dhall file.
+> +  # example: "sha256:6534a24145e93db3df3ef4bc39e2ba743404ea3e8d6cfdbb868d5c83d61f10d2"
+> +, dhall-hash
 
-I fixed this in 048939c593c.
+I've made this change in 10c5a4cca54.
