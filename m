@@ -1,15 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: fix --install-bootloader
-Date: Mon, 08 Nov 2021 03:12:51 +0000
-Message-ID: <144429.c962773876@nixpkgs.nixlore.dev>
-In-Reply-To: <144429@nixpkgs.nixlore.dev>
-References: <144429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Mon, 08 Nov 2021 04:01:23 +0000
+Message-ID: <144197.c962789978@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144429#issuecomment-962773876
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-962789978
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No dependencies. I'm curious to know if there's a ~simple way to track when fixed systemd + fixed install process would both be available on unstable. At the moment if you are broken and don't want to work with a custom checkout of nix you need both that change and this one to simplify the fix to `nixos-rebuild --install-bootloader...`.
+Since I landed #144831, this PR now handles only switching the `nix` attr to point to `nix_2_4` and deals with the breakages that follow.
+
+The 2.4 release is already available under the `nix_2_4` attr.
