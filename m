@@ -1,22 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitaly: fix libgit2 dependency
-Date: Mon, 08 Nov 2021 12:10:02 +0000
-Message-ID: <144851.rc744663953@nixpkgs.nixlore.dev>
-In-Reply-To: <144851.rc744316871@nixpkgs.nixlore.dev>
-References: <144851@nixpkgs.nixlore.dev> <144851.rc744316871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moarvm: fix build for darwin
+Date: Mon, 08 Nov 2021 12:18:54 +0000
+Message-ID: <145020.c963096301@nixpkgs.nixlore.dev>
+In-Reply-To: <145020@nixpkgs.nixlore.dev>
+References: <145020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144851#discussion_r744663953
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145020#issuecomment-963096301
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16305,6 +16305,16 @@ with pkgs;
->      ];
->    });
->  
-> +  libgit2_1_1 = libgit2.overrideAttrs (oldAttrs: rec {
-
-Just ran into the same libgit issue with turbogit, should I add the same override locally or build on top of this PR in its current shape?
+cc @r-burns can you do a quick build of this? :)
