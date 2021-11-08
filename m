@@ -1,27 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-httpauth: 4.4.0 -> 4.5.0
-Date: Mon, 08 Nov 2021 10:48:09 +0000
-Message-ID: <145054.rc744605796@nixpkgs.nixlore.dev>
-In-Reply-To: <145054.patch.548d58d7a0f2@nixpkgs.nixlore.dev>
-References: <145054@nixpkgs.nixlore.dev> <145054.patch.548d58d7a0f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] replace mkYarnModules with yarnSetupHook
+Date: Mon, 08 Nov 2021 10:49:05 +0000
+Message-ID: <145004.rc744606530@nixpkgs.nixlore.dev>
+In-Reply-To: <145004.patch.71293a3daa25@nixpkgs.nixlore.dev>
+References: <145004@nixpkgs.nixlore.dev> <145004.patch.71293a3daa25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145054#discussion_r744605796
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004#discussion_r744606530
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-httpauth/default.nix b/pkgs/development/python-modules/flask-httpauth/default.nix
-> @@ -1,16 +1,18 @@
-> -{ lib, python, isPy3k, buildPythonPackage, fetchPypi, flask }:
-> +{ lib, python, isPy3k, buildPythonPackage, fetchPypi, pytest, flask }:
+> diff --git a/pkgs/servers/web-apps/plausible/default.nix b/pkgs/servers/web-apps/plausible/default.nix
+> @@ -36,26 +37,11 @@ let
+>      ];
+>    };
 >  
->  buildPythonPackage rec {
->    pname = "Flask-HTTPAuth";
+> -  yarnDeps = mkYarnModules {
 
-```suggestion
-  pname = "flask-httpauth";
-```
-
-We should follow [PEP-503](https://nixos.org/manual/nixpkgs/stable/#contributing) here.
+Just to let you know. I have a pending PR on plausible to update it to 1.4.0, it's ready but needs approval. If you don't mind, you'll need to wait a bit until it's merged then you'll be able to rebase.
