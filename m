@@ -1,27 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add webdav package and webdav service
-Date: Mon, 08 Nov 2021 14:18:42 +0000
-Message-ID: <145035.rc744766507@nixpkgs.nixlore.dev>
-In-Reply-To: <145035.rc744721373@nixpkgs.nixlore.dev>
-References: <145035@nixpkgs.nixlore.dev> <145035.rc744721373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weylus: add pipewire gst plugins to GST_PLUGIN_PATH
+Date: Mon, 08 Nov 2021 14:19:34 +0000
+Message-ID: <145051.rc744767354@nixpkgs.nixlore.dev>
+In-Reply-To: <145051.patch.45db1b5f38d0@nixpkgs.nixlore.dev>
+References: <145051@nixpkgs.nixlore.dev> <145051.patch.45db1b5f38d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145035#discussion_r744766507
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145051#discussion_r744767354
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/webdav.nix b/nixos/modules/services/network-filesystems/webdav.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +    services.webdav = {
-> +      enable = mkEnableOption "WebDAV server";
-> +
-> +      package = mkOption {
-> +        type = types.package;
-> +        default = pkgs.webdav;
-> +        description = "The WebDAV package to use.";
-> +      };
+> diff --git a/pkgs/applications/graphics/weylus/default.nix b/pkgs/applications/graphics/weylus/default.nix
+> @@ -9,6 +9,9 @@
+>  , copyDesktopItems
+>  , fontconfig
+>  , libpng
+> +, pipewireSupport ? true
 
-This is what overlays are for. If you really think this option provides value and doesn't propagate a lack of understanding of overlays then please feel free to keep this option.
+Why would you want to disable this?
+
+Does this package build on darwin?
+
+Also why is there no meta.platforms set.
