@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] plausible: 1.3.0 -> 1.4.0
-Date: Mon, 08 Nov 2021 11:29:19 +0000
-Message-ID: <143345.c963060344@nixpkgs.nixlore.dev>
+Date: Mon, 08 Nov 2021 11:31:49 +0000
+Message-ID: <143345.c963062056@nixpkgs.nixlore.dev>
 In-Reply-To: <143345@nixpkgs.nixlore.dev>
 References: <143345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143345#issuecomment-963060344
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143345#issuecomment-963062056
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll tell you what, if your PR is ready before this is approved, then just merge it, I'll do the rebase afterwards, no worries.
+It's on my todo list to review & merge this week. If that's good enough for @yu-re-ka, then we can leave it as-is :)
