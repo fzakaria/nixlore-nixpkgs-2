@@ -1,38 +1,61 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocamlPackages: fix some packages for cross-compilation
-Date: Mon, 08 Nov 2021 06:10:40 +0000
-Message-ID: <145033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages: fix some packages for cross-compilation
+Date: Mon, 08 Nov 2021 06:10:41 +0000
+Message-ID: <145033.patch.efd2a1bb8d14@nixpkgs.nixlore.dev>
+In-Reply-To: <145033@nixpkgs.nixlore.dev>
+References: <145033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145033/commits/efd2a1bb8d143bf28162ee775bfe3e35333984d9
 X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145033
-base-commit: 363f590140f3c735f239a204b5c635c7e6edb6ae
+ pkgs/development/ocaml-modules/afl-persistent/default.nix | 2 +-
+ pkgs/development/ocaml-modules/lwt/default.nix            | 4 ++--
+ pkgs/development/ocaml-modules/ocplib-endian/default.nix  | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/afl-persistent/default.nix b/pkgs/development/ocaml-modules/afl-persistent/default.nix
+index 5625cd95764f..ba266ade830e 100644
+--- a/pkgs/development/ocaml-modules/afl-persistent/default.nix
++++ b/pkgs/development/ocaml-modules/afl-persistent/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "06yyds2vcwlfr2nd3gvyrazlijjcrd1abnvkfpkaadgwdw3qam1i";
+   };
+ 
+-  buildInputs = [ ocaml findlib ];
++  nativeBuildInputs = [ ocaml findlib ];
+ 
+   # don't run tests in buildPhase
+   # don't overwrite test binary
+diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
+index 7d6424564d2f..4798cfe69c27 100644
+--- a/pkgs/development/ocaml-modules/lwt/default.nix
++++ b/pkgs/development/ocaml-modules/lwt/default.nix
+@@ -17,8 +17,8 @@ buildDunePackage rec {
+     sha256 = "0cq2qy23sa1a5zk6nja3c652mp29i84yfrkcwks6i8sdqwli36jy";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ cppo dune-configurator ]
++  nativeBuildInputs = [ pkg-config cppo dune-configurator ];
++  buildInputs = [ ]
+    ++ optional (!versionAtLeast ocaml.version "4.08") ocaml-syntax-shims
+    ++ optional (!versionAtLeast ocaml.version "4.07") ncurses;
+   propagatedBuildInputs = [ libev mmap ocplib-endian seq result ];
+diff --git a/pkgs/development/ocaml-modules/ocplib-endian/default.nix b/pkgs/development/ocaml-modules/ocplib-endian/default.nix
+index 2cb066a7c035..f2cf4acbf27b 100644
+--- a/pkgs/development/ocaml-modules/ocplib-endian/default.nix
++++ b/pkgs/development/ocaml-modules/ocplib-endian/default.nix
+@@ -11,7 +11,7 @@ buildDunePackage rec {
+ 
+   useDune2 = true;
+ 
+-  buildInputs = [ cppo ];
++  nativeBuildInputs = [ cppo ];
+ 
+   meta = with lib; {
+     description = "Optimised functions to read and write int16/32/64";
