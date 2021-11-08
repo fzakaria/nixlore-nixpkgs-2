@@ -1,43 +1,19 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_keybase-gui:_5.7.1_=E2=86=92_5.8.1?=
-Date: Mon, 08 Nov 2021 00:31:04 +0000
-Message-ID: <145023.patch.a9d1c8a511ec@nixpkgs.nixlore.dev>
-In-Reply-To: <145023@nixpkgs.nixlore.dev>
-References: <145023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubebuilder: 3.1.0 -> 3.2.0
+Date: Mon, 08 Nov 2021 00:31:21 +0000
+Message-ID: <144898.c962714311@nixpkgs.nixlore.dev>
+In-Reply-To: <144898@nixpkgs.nixlore.dev>
+References: <144898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145023/commits/a9d1c8a511ec36f9bd3a5a9c2b49136aff011e3e
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144898#issuecomment-962714311
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/keybase/gui.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 144898` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
-index 7a19a439a8eb..8912961e3520 100644
---- a/pkgs/tools/security/keybase/gui.nix
-+++ b/pkgs/tools/security/keybase/gui.nix
-@@ -4,17 +4,16 @@
- , runtimeShell, gsettings-desktop-schemas }:
- 
- let
--  versionSuffix = "20210623205749.763227b4c6";
-+  versionSuffix = "20210930160723.fefa22edc1";
- in
- 
- stdenv.mkDerivation rec {
-   pname = "keybase-gui";
--  version = "5.7.1"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
-+  version = "5.8.1"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
- 
-   src = fetchurl {
--
-     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
--    sha256 = "0ajpkidbzfwhi7q018wriws0n3amcy9g3mfiqm13cpz0q6vkjx83";
-+    sha256 = "cqbGvnJ6wx5boVe78Ju8CimH1H08DfkM5nmwbV0uKG0=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- kubebuilder
