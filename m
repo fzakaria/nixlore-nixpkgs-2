@@ -1,17 +1,23 @@
 From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnomeExtensions.clock-override: add patch to support gnome 40
-Date: Mon, 08 Nov 2021 00:32:56 +0000
-Message-ID: <141507.c962714670@nixpkgs.nixlore.dev>
-In-Reply-To: <141507@nixpkgs.nixlore.dev>
-References: <141507@nixpkgs.nixlore.dev>
+Date: Mon, 08 Nov 2021 00:35:29 +0000
+Message-ID: <141507.rc744343158@nixpkgs.nixlore.dev>
+In-Reply-To: <141507.rc744315318@nixpkgs.nixlore.dev>
+References: <141507@nixpkgs.nixlore.dev> <141507.rc744315318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141507#issuecomment-962714670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141507#discussion_r744343158
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good to me otherwise. Btw, this is still marked as draft
+> diff --git a/pkgs/desktops/gnome/extensions/clock-override/default.nix b/pkgs/desktops/gnome/extensions/clock-override/default.nix
+> @@ -35,6 +38,6 @@ stdenv.mkDerivation rec {
+>      license = licenses.mit;
+>      maintainers = with maintainers; [ rhoriguchi ];
+>      homepage = "https://github.com/stuartlangridge/gnome-shell-clock-override";
+> -    broken = versionOlder gnome.gnome-shell.version "3.18";
+> +    broken = versionOlder gnome.gnome-shell.version "3.40" && versionOlder "40" gnome.gnome-shell.version;
 
-I'm not sure it should be merged because of https://github.com/NixOS/nixpkgs/pull/141507#issuecomment-944373024. I haven't had any issues as well.
+🤦🏻‍♂️
