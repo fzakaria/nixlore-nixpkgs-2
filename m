@@ -1,38 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.env-canada: 0.5.15 -> 0.5.16
-Date: Mon, 08 Nov 2021 23:14:10 +0000
-Message-ID: <145137.patch.52e98d6b8982@nixpkgs.nixlore.dev>
-In-Reply-To: <145137@nixpkgs.nixlore.dev>
-References: <145137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest-cases: 3.6.4 -> 3.6.5
+Date: Mon, 08 Nov 2021 23:20:52 +0000
+Message-ID: <145138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145137/commits/52e98d6b8982b15a6bb5133b20310605b06b04ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145138
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/env-canada/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 3.6.5
 
-diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
-index 7b5f135305b6..23dbf63df691 100644
---- a/pkgs/development/python-modules/env-canada/default.nix
-+++ b/pkgs/development/python-modules/env-canada/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "env-canada";
--  version = "0.5.15";
-+  version = "0.5.16";
- 
-   src = fetchFromGitHub {
-     owner = "michaeldavie";
-     repo = "env_canada";
-     rev = "v${version}";
--    sha256 = "1mgh4sbibgwzrgnlfz4ia2djlyniq7b6f9bd9f2yd1wkai32dm2a";
-+    sha256 = "sha256-5Cxpl5iwbBtpwQ9//yhEZNCIzBZgTm/fqAo9PNNxoG4=";
-   };
- 
-   propagatedBuildInputs = [
+Change log: https://github.com/smarie/python-pytest-cases/releases/tag/3.6.5
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145138
+base-commit: 00c34f0af6f025c67fcfc0fe59962301263755a5
