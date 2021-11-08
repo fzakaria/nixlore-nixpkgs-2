@@ -1,27 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: minimize mentions of nix-env -i without -A in nixpkgs manual
-Date: Mon, 08 Nov 2021 19:53:57 +0000
-Message-ID: <145103.rc745046403@nixpkgs.nixlore.dev>
-In-Reply-To: <145103.rc745045549@nixpkgs.nixlore.dev>
-References: <145103@nixpkgs.nixlore.dev> <145103.rc745045549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] djbdns: fix crash due to data ulimit
+Date: Mon, 08 Nov 2021 19:54:05 +0000
+Message-ID: <145093.r800546012@nixpkgs.nixlore.dev>
+In-Reply-To: <145093@nixpkgs.nixlore.dev>
+References: <145093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145103#discussion_r745046403
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145093#pullrequestreview-800546012
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-> @@ -43,13 +43,13 @@
-> [...]
->        - Make sure it’s in `pkgs/top-level/all-packages.nix`
-> -      - `nix-env -i pkg-name -f <path to your local nixpkgs folder>`
-> +      - `nix-env -iA pkg-attribute-name -f <path to your local nixpkgs folder>`
->      - _If you don’t want to install pkg in you profile_.
-> -      - `nix-build -A pkg-attribute-name <path to your local nixpkgs folder>/default.nix` and check results in the folder `result`. It will appear in the same directory where you did `nix-build`.
-> -    - If you did `nix-env -i pkg-name` you can do `nix-env -e pkg-name` to uninstall it from your system.
-> +      - `nix-build -A pkg-attribute-name <path to your local nixpkgs folder>` and check results in the folder `result`. It will appear in the same directory where you did `nix-build`.
-> +    - If you installed your with `nix-env`, you can do `nix-env -e pkg-name` where `pkg-name` is as reported by `nix-env -q` to uninstall it from your system.
+Changes requested.
 
-oops indeed. thanks
+This combines my patch in #119066 and a test equivalent to #123131 so I'm fine with it.
+I'd prefer to run more requests as the problem is related to hard-to-predict memory issues (I used 100, an arbitrary number larger than needed (bug triggered around the 10th iteration) with a acceptable runtime (4-5 seconds here).
+
+Could you also add the link between the package and the test like https://github.com/NixOS/nixpkgs/pull/123131/commits/fa09d5d4d43b164fdc0e6f4426c28c14683cc3e2?
