@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add missing postgresql14Packages
-Date: Mon, 08 Nov 2021 14:55:21 +0000
-Message-ID: <145064.merged.1636383321@nixpkgs.nixlore.dev>
-In-Reply-To: <145064@nixpkgs.nixlore.dev>
-References: <145064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylua: 0.11.0 -> 0.11.1
+Date: Mon, 08 Nov 2021 15:03:42 +0000
+Message-ID: <145076.merged.1636383822@nixpkgs.nixlore.dev>
+In-Reply-To: <145076@nixpkgs.nixlore.dev>
+References: <145076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145064
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145076
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0f8af9d7e5a66d75e7bb0a3c148c185b9709dd7.
+Merged into master as 6afb2ce58d110631c4343015b393352f5f2fe609.
