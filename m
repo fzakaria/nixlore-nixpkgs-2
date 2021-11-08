@@ -1,15 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Dulanjala007" <Dulanjala007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: pam_mkhomedir umask to 0077
-Date: Sat, 06 Nov 2021 16:17:48 +0000
-Message-ID: <133006.c962474347@nixpkgs.nixlore.dev>
-In-Reply-To: <133006@nixpkgs.nixlore.dev>
-References: <133006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genymotion: 2.8.0 -> 3.2.1
+Date: Mon, 08 Nov 2021 02:10:42 +0000
+Message-ID: <133050.c962750648@nixpkgs.nixlore.dev>
+In-Reply-To: <133050@nixpkgs.nixlore.dev>
+References: <133050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133006#issuecomment-962474347
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133050#issuecomment-962750648
+X-GitHub-Login: Dulanjala007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone!
+this version needs more libs in the lib path...
+
+```
+libXrender
+fontconfig.lib 
+freetype 
+systemd
+libpulseaudio
+```
+by adding these to the "packages" list used for making "libpath" (and into the import on the top), you can make this version work
+First time ever trying something like this, I didn't even knew anything about binaries.
+spent all night, learning everything related and got it fixed
+
+Hope this helps...
