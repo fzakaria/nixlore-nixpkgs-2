@@ -1,20 +1,22 @@
-From: "bittersweet" <bittersweet@users.noreply.github.com>
+From: "Mark Mulder" <markmulder@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] termscp: fix darwin build
-Date: Mon, 08 Nov 2021 16:27:40 +0000
-Message-ID: <145087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] termscp: fix darwin build
+Date: Mon, 08 Nov 2021 16:27:41 +0000
+Message-ID: <145087.patch.78f07d0f899b@nixpkgs.nixlore.dev>
+In-Reply-To: <145087@nixpkgs.nixlore.dev>
+References: <145087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145087/commits/78f07d0f899b750e1a1fcdbe5aeef9bb4536805c
 X-GitHub-Login: bittersweet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+I was running into Foundation.h errors during compilation on mac/darwin,
+adding Foundation fixes that for me.
 
-I was running into `Foundation.h` errors during compilation on mac/darwin, adding Foundation fixes that for me.
+Error:
 
-Error
 ```
 The following warnings were emitted during compilation:
 
@@ -60,27 +62,41 @@ error: failed to compile `termscp v0.7.0`, intermediate artifacts can be found a
 Caused by:
   build failed
 ```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145087
-base-commit: 7c6614528c55db6a6499f18fc26d10b44411427e
+ pkgs/tools/networking/termscp/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix           | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/termscp/default.nix b/pkgs/tools/networking/termscp/default.nix
+index 3bc12747b746..58bbfe5e46c6 100644
+--- a/pkgs/tools/networking/termscp/default.nix
++++ b/pkgs/tools/networking/termscp/default.nix
+@@ -5,6 +5,7 @@
+ , openssl
+ , pkg-config
+ , rustPlatform
++, Foundation
+ , Security
+ , stdenv
+ }:
+@@ -31,6 +32,7 @@ rustPlatform.buildRustPackage rec {
+     libssh
+     openssl
+   ] ++ lib.optional stdenv.isDarwin [
++    Foundation
+     Security
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index da791f4ecad7..f6b732f69554 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9857,7 +9857,7 @@ with pkgs;
+   telescope = callPackage ../applications/networking/browsers/telescope { };
+ 
+   termscp = callPackage ../tools/networking/termscp {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk.frameworks) Foundation Security;
+   };
+ 
+   termius = callPackage ../applications/networking/termius { };
