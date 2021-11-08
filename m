@@ -1,41 +1,37 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] linux: 5.4.152 -> 5.4.153
-Date: Mon, 08 Nov 2021 09:24:01 +0000
-Message-ID: <145048.patch.3bf1ccc95685@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_057/100]_alpine:_2.24_=E2=86=92_2.25?=
+Date: Mon, 08 Nov 2021 09:24:02 +0000
+Message-ID: <145048.patch.f32fb0fec627@nixpkgs.nixlore.dev>
 In-Reply-To: <145048@nixpkgs.nixlore.dev>
 References: <145048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145048/commits/3bf1ccc9568522d84768645ddc8e5b235018fad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145048/commits/f32fb0fec6273dff8f4dc49eb45f23d594590f1c
 X-GitHub-Login: fernsehmuell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 08d4bb6e7ab73dde59334c72389b3dc23b20ced5)
+(cherry picked from commit e849909813eddce351baa0429a98299da80c77e6)
 ---
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
+ pkgs/applications/networking/mailreaders/alpine/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index d8874307debc..e727e1c88228 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with lib;
+diff --git a/pkgs/applications/networking/mailreaders/alpine/default.nix b/pkgs/applications/networking/mailreaders/alpine/default.nix
+index d169e1fdea65..04f1732f7a5b 100644
+--- a/pkgs/applications/networking/mailreaders/alpine/default.nix
++++ b/pkgs/applications/networking/mailreaders/alpine/default.nix
+@@ -4,11 +4,11 @@
  
- buildLinux (args // rec {
--  version = "5.4.152";
-+  version = "5.4.153";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,7 +13,7 @@ buildLinux (args // rec {
+ stdenv.mkDerivation rec {
+   pname = "alpine";
+-  version = "2.24";
++  version = "2.25";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1may19d47d06mplpk29dpjsq31sxk8wwbwb2jspj3vay9h9wfi40";
-+    sha256 = "0jaz57sd51xqc7w8k3f43bfc5mdsh1413mdngqqsgr8isv4hg7vd";
+     url = "http://alpine.x10host.com/alpine/release/src/${pname}-${version}.tar.xz";
+-    sha256 = "1vxw19nx10y7nx01d9i6gah2f3y5r2idbq56l13bdqi91bx9y6k5";
++    sha256 = "0xppxhcbafq9qa1rns5zl0n238gai08xhvcf2as0nx7nh84ib2k5";
    };
  
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_5_4 ];
+   buildInputs = [
