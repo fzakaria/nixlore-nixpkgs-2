@@ -1,24 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: Implement overrideAttrs that composes with buildEnv/withExtensions
-Date: Mon, 08 Nov 2021 19:31:20 +0000
-Message-ID: <144564.rc745031171@nixpkgs.nixlore.dev>
-In-Reply-To: <144564.patch.968d18045263@nixpkgs.nixlore.dev>
-References: <144564@nixpkgs.nixlore.dev> <144564.patch.968d18045263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] 7zz: 21.01 -> 21.04
+Date: Mon, 08 Nov 2021 19:32:02 +0000
+Message-ID: <145031.c963502858@nixpkgs.nixlore.dev>
+In-Reply-To: <145031@nixpkgs.nixlore.dev>
+References: <145031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144564#discussion_r745031171
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145031#issuecomment-963502858
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-> @@ -37,6 +37,8 @@ with pkgs;
->  
->    cross = callPackage ./cross {};
->  
-> +  php = recurseIntoAttrs (callPackages ./php {});
+Result of `nixpkgs-review pr 145031` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What's the benefit of having the tests in `pkgs/test/default.nix` instead of in `nixos/tests/php/`? In the latter one we expose it in the attribute `php.tests` - which also would make the tests run for each PHP version.
+  1 package built:
 
-This attribute is also usually built by ofborg.
+- _7zz
