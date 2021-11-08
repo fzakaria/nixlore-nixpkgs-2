@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Fri, 05 Nov 2021 00:29:43 +0000
-Message-ID: <119110.c961536164@nixpkgs.nixlore.dev>
-In-Reply-To: <119110@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev>
+Subject: Re: djbdns' tinydns does not answer requests after a few requests
+Date: Mon, 08 Nov 2021 18:30:40 +0000
+Message-ID: <119066.c963446575@nixpkgs.nixlore.dev>
+In-Reply-To: <119066@nixpkgs.nixlore.dev>
+References: <119066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-961536164
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119066#issuecomment-963446575
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And in turn I give all my ❤️ to @Izorkin @mohe2015 @stevenroose @matthiasbeyer @immae for doing all the heavy lifting! This was a lot of work! Thank you again!
+Has a PR, no longer stale.
