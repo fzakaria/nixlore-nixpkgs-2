@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustc 1.55.0 intermittently crashes with SIGABRT while compiling the bitfield crate on macOs Monterey
-Date: Mon, 08 Nov 2021 08:19:33 +0000
-Message-ID: <144704.c962912510@nixpkgs.nixlore.dev>
-In-Reply-To: <144704@nixpkgs.nixlore.dev>
-References: <144704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 4.8.1 -> 5.0.0
+Date: Mon, 08 Nov 2021 08:31:13 +0000
+Message-ID: <145036.c962920936@nixpkgs.nixlore.dev>
+In-Reply-To: <145036@nixpkgs.nixlore.dev>
+References: <145036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144704#issuecomment-962912510
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145036#issuecomment-962920936
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting a 256 soft limit and unlimited hard limit. This should be fine, unless rustc doesn't raise its soft limit?
+Result of `nixpkgs-review pr 145036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- rpcs3
+- wolfssl
