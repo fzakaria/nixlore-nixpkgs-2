@@ -1,15 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygame: 2.0.1 -> 2.1.0
-Date: Mon, 08 Nov 2021 10:50:40 +0000
-Message-ID: <136009.c963029489@nixpkgs.nixlore.dev>
-In-Reply-To: <136009@nixpkgs.nixlore.dev>
-References: <136009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny: init at 1.6.1
+Date: Mon, 08 Nov 2021 12:06:09 +0000
+Message-ID: <136033.c963085669@nixpkgs.nixlore.dev>
+In-Reply-To: <136033@nixpkgs.nixlore.dev>
+References: <136033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136009#issuecomment-963029489
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136033#issuecomment-963085669
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 excellent. I've bumped it accordingly :)
+> thanks for doing this! it would probably be better to build cinny ourselves instead of just using the prebuilt release, if that's not too much effort
+
+Sure, although I followed `element-web`'s foot steps :)
