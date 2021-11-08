@@ -1,41 +1,41 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] linux: 4.19.210 -> 4.19.211
-Date: Mon, 08 Nov 2021 09:23:58 +0000
-Message-ID: <145048.patch.73e52b0f8979@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] linux: 5.10.72 -> 5.10.73
+Date: Mon, 08 Nov 2021 09:23:59 +0000
+Message-ID: <145048.patch.0ecbad5a42ec@nixpkgs.nixlore.dev>
 In-Reply-To: <145048@nixpkgs.nixlore.dev>
 References: <145048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145048/commits/73e52b0f8979b2e19e49307d44a0f4756daa2d3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145048/commits/0ecbad5a42ec28b7990eaeb5a2ac9e368a4fb1fd
 X-GitHub-Login: fernsehmuell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 821d8339f80c2664d6157a453e0d194dffcef61e)
+(cherry picked from commit 4f59512c0c9fc3e5e176d0197b14d6a32cfb13cf)
 ---
- pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-index 044b89f14850..af86c28a2d55 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+index 438e7b800867..4bdbc26057d9 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "4.19.210";
-+  version = "4.19.211";
+-  version = "5.10.72";
++  version = "5.10.73";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
 @@ -13,7 +13,7 @@ buildLinux (args // rec {
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0cv126j4sghwgzjm9p5l1brcnxkbgggja2ai37gl8m2s99cj59wv";
-+    sha256 = "1m3y5gsf5s8bb4jxkri20dlxi8aiqabzaijj2h1svz4r19ca8j7v";
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "0z2cp8gqnbv7iz8kb5ydfmk019m0gds8wwvwc6kccsk4wypkbmml";
++    sha256 = "0xhf0g5pra27hnavpy0y3mn05m5hqn5rd3d6fx0a3vr35c1jicpd";
    };
  
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_19 ];
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_5_10 ];
