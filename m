@@ -1,44 +1,48 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] tabbed: switch to pname+version, move with lib to meta
-Date: Mon, 08 Nov 2021 08:50:29 +0000
-Message-ID: <145046.patch.023922bcd1ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] trayer: minor formatting
+Date: Mon, 08 Nov 2021 08:50:30 +0000
+Message-ID: <145046.patch.9467e1178c5b@nixpkgs.nixlore.dev>
 In-Reply-To: <145046@nixpkgs.nixlore.dev>
 References: <145046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145046/commits/023922bcd1ed9bf56fe3a0e122f604b6046b2354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145046/commits/9467e1178c5b5d711ed43e3c16c91b9e117d60c2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/tabbed/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/window-managers/trayer/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/tabbed/default.nix b/pkgs/applications/window-managers/tabbed/default.nix
-index 938092bb8aba..7366ff196954 100644
---- a/pkgs/applications/window-managers/tabbed/default.nix
-+++ b/pkgs/applications/window-managers/tabbed/default.nix
-@@ -1,10 +1,8 @@
- { lib, stdenv, fetchgit, xorgproto, libX11, libXft, customConfig ? null, patches ? [ ] }:
+diff --git a/pkgs/applications/window-managers/trayer/default.nix b/pkgs/applications/window-managers/trayer/default.nix
+index 6be3a33ac0b9..57cf0fc93fac 100644
+--- a/pkgs/applications/window-managers/trayer/default.nix
++++ b/pkgs/applications/window-managers/trayer/default.nix
+@@ -4,9 +4,6 @@ stdenv.mkDerivation rec {
+   pname = "trayer";
+   version = "1.1.8";
  
--with lib;
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ gdk-pixbuf gtk2 ];
 -
- stdenv.mkDerivation {
--  name = "tabbed";
--  version = "unstable-20180310";
-+  pname = "tabbed";
-+  version = "unstable-2018-03-10";
+   src = fetchFromGitHub {
+     owner = "sargon";
+     repo = "trayer-srg";
+@@ -14,10 +11,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1mvhwaqa9bng9wh3jg3b7y8gl7nprbydmhg963xg0r076jyzv0cg";
+   };
  
-   src = fetchgit {
-     url = "https://git.suckless.org/tabbed";
-@@ -24,7 +22,7 @@ stdenv.mkDerivation {
-     "PREFIX=$(out)"
-   ];
+-  preConfigure = ''
++  postPatch = ''
+     patchShebangs configure
+   '';
  
--  meta = {
-+  meta = with lib; {
-     homepage = "https://tools.suckless.org/tabbed";
-     description = "Simple generic tabbed fronted to xembed aware applications";
-     license = licenses.mit;
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ gdk-pixbuf gtk2 ];
++
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
+   meta = with lib; {
