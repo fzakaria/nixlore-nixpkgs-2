@@ -1,42 +1,59 @@
-From: "stackshadow" <stackshadow@users.noreply.github.com>
+From: "Martin" <stackshadow@evilbrain.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gocyclo: Update gocyclo to upstream v0.3.1
-Date: Mon, 08 Nov 2021 19:48:55 +0000
-Message-ID: <145102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gocyclo: update to 0.3.1 and switch back to original repo
+Date: Mon, 08 Nov 2021 19:48:56 +0000
+Message-ID: <145102.patch.d99173eaa8b2@nixpkgs.nixlore.dev>
+In-Reply-To: <145102@nixpkgs.nixlore.dev>
+References: <145102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145102/commits/d99173eaa8b22534b0a4b9eedae298d2ab1194a1
 X-GitHub-Login: stackshadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update gocyclo to a more recent version that support ignoring of vendor-directory and recursive iteration
-
-###### Things done
-
-The original repository used in this package was a fork from https://github.com/fzipp/gocyclo but the upstream is a way more updated. So i switch this package to https://github.com/fzipp/gocyclo
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - aarch64-linux
-  - x86_64-darwin
-  - aarch64-darwin
-- For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - (Module updates) Added a release notes entry if the change is significant
-  - (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145102
-base-commit: 0a5f365446e220a3b21e51149ea20ea1c8dc9bba
+ pkgs/development/tools/gocyclo/default.nix | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/gocyclo/default.nix b/pkgs/development/tools/gocyclo/default.nix
+index d11cf609328d..25148cf6cfe3 100644
+--- a/pkgs/development/tools/gocyclo/default.nix
++++ b/pkgs/development/tools/gocyclo/default.nix
+@@ -1,26 +1,24 @@
+-{ buildGoPackage
+-, lib
+-, fetchFromGitHub
+-}:
++{ buildGoPackage, lib, fetchFromGitHub }:
+ 
+ buildGoPackage rec {
+-  pname = "gocyclo-unstable";
+-  version = "2015-02-08";
+-  rev = "aa8f8b160214d8dfccfe3e17e578dd0fcc6fede7";
++  pname = "gocyclo";
++  version = "0.3.1";
++  rev = "v${version}";
+ 
+-  goPackagePath = "github.com/alecthomas/gocyclo";
++  goPackagePath = "github.com/fzipp/gocyclo";
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+ 
+-    owner = "alecthomas";
++    owner = "fzipp";
+     repo = "gocyclo";
+-    sha256 = "094rj97q38j53lmn2scshrg8kws8c542yq5apih1ahm9wdkv8pxr";
++    sha256 = "1rimdrhmy6nkzh7ydpx6139hh9ml6rdqg5gvkpy2l1x9mhanvan0";
+   };
+ 
+   meta = with lib; {
+-    description = "Calculate cyclomatic complexities of functions in Go source code";
+-    homepage = "https://github.com/alecthomas/gocyclo";
++    description =
++      "Calculate cyclomatic complexities of functions in Go source code";
++    homepage = "https://github.com/fzipp/gocyclo";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ kalbasit ];
+     platforms = platforms.linux ++ platforms.darwin;
