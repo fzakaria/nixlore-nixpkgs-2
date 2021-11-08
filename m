@@ -1,50 +1,44 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] chromiumDev: 95.0.4638.17 -> 96.0.4651.0
-Date: Mon, 08 Nov 2021 09:24:40 +0000
-Message-ID: <145048.patch.37c13136ac5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] google-chrome: add pipewire dependency
+Date: Mon, 08 Nov 2021 09:24:41 +0000
+Message-ID: <145048.patch.a161b1460d2b@nixpkgs.nixlore.dev>
 In-Reply-To: <145048@nixpkgs.nixlore.dev>
 References: <145048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145048/commits/37c13136ac5d229f9214a7cfad1d8f065f2504be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145048/commits/a161b1460d2be382979c95e52a6fce4b4c349464
 X-GitHub-Login: fernsehmuell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eba807d5949801334cf4742423e8a7d5eb161d26)
----
- pkgs/applications/networking/browsers/chromium/common.nix   | 2 +-
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+chromium derivation already depends on pipewire. This is required to
+share your screen on wayland
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 767a3f4483ce..4b7fbc38bbcc 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -181,7 +181,7 @@ let
-         substituteInPlace third_party/harfbuzz-ng/src/src/update-unicode-tables.make \
-           --replace "/usr/bin/env -S make -f" "/usr/bin/make -f"
-       fi
--      chmod -x third_party/webgpu-cts/src/tools/deno
-+      chmod -x third_party/webgpu-cts/src/tools/${lib.optionalString (chromiumVersionAtLeast "96") "run_"}deno
+(cherry picked from commit 29efb76ab6480426ce8c1f7bd8e341f0249a61cc)
+---
+ .../networking/browsers/google-chrome/default.nix             | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index 34cc5bb9160a..03bdb84f4384 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -6,7 +6,7 @@
+ , alsa-lib, libXdamage, libXtst, libXrandr, libxshmfence, expat, cups
+ , dbus, gtk3, gdk-pixbuf, gcc-unwrapped, at-spi2-atk, at-spi2-core
+ , libkrb5, libdrm, mesa
+-, libxkbcommon, wayland # ozone/wayland
++, libxkbcommon, pipewire, wayland # ozone/wayland
  
-       # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
-       substituteInPlace sandbox/linux/suid/client/setuid_sandbox_host.cc \
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 0b61f1a46d72..a7128bfb4e5f 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,9 +31,9 @@
-     }
-   },
-   "dev": {
--    "version": "95.0.4638.17",
--    "sha256": "1v5r8m3wlwh6prcj7bd4zprsr4g43869lhxv43m207c5nlnqiriz",
--    "sha256bin64": "1azn9216jhcdg4yjr6frz8vp98qbcnnhifp9jn9bwvyg69lr0dwb",
-+    "version": "96.0.4651.0",
-+    "sha256": "0da1mhz3cy0k2igdh208i28k8fxca0yjfypvmj7624p7igrp4an6",
-+    "sha256bin64": "1gslpdnpjp7w40lsl748rmbkbs31v22f2x45gahrijkvfrkgdqp9",
-     "deps": {
-       "gn": {
-         "version": "2021-08-11",
+ # Command line programs
+ , coreutils
+@@ -67,7 +67,7 @@ let
+     flac harfbuzz icu libpng opusWithCustomModes snappy speechd
+     bzip2 libcap at-spi2-atk at-spi2-core
+     libkrb5 libdrm mesa coreutils
+-    libxkbcommon wayland
++    libxkbcommon pipewire wayland
+   ] ++ optional pulseSupport libpulseaudio
+     ++ optional libvaSupport libva
+     ++ optional vulkanSupport vulkan-loader
