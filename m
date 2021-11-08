@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bloop: 1.4.9 -> 1.4.11
-Date: Mon, 08 Nov 2021 20:04:45 +0000
-Message-ID: <144673.c963526584@nixpkgs.nixlore.dev>
-In-Reply-To: <144673@nixpkgs.nixlore.dev>
-References: <144673@nixpkgs.nixlore.dev>
+Subject: Re: Linux 5.15 is not building
+Date: Mon, 08 Nov 2021 20:06:42 +0000
+Message-ID: <144894.c963528373@nixpkgs.nixlore.dev>
+In-Reply-To: <144894@nixpkgs.nixlore.dev>
+References: <144894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144673#issuecomment-963526584
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144894#issuecomment-963528373
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you on nix 2.4? I'm pretty sure this is a bug in nix itself. Works fine on 2.3.15 AFAIK
+https://github.com/tomaspinho/rtl8821ce/issues/244 could be related as well.
