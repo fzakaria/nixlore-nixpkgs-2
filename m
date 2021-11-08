@@ -1,49 +1,46 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] gkrellm: move with lib to meta
-Date: Mon, 08 Nov 2021 19:37:11 +0000
-Message-ID: <145101.patch.dfa195e3543d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] jigdo: cleanup meta, remove comment
+Date: Mon, 08 Nov 2021 19:37:12 +0000
+Message-ID: <145101.patch.284818cd17a6@nixpkgs.nixlore.dev>
 In-Reply-To: <145101@nixpkgs.nixlore.dev>
 References: <145101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145101/commits/dfa195e3543dc594537188e8fb2a0c4bdbe7e4b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145101/commits/284818cd17a6e7b5284b200703a4f0ac4b81367f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gkrellm/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/jigdo/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/gkrellm/default.nix b/pkgs/applications/misc/gkrellm/default.nix
-index 9c59377ea372..0a62ce4ea518 100644
---- a/pkgs/applications/misc/gkrellm/default.nix
-+++ b/pkgs/applications/misc/gkrellm/default.nix
-@@ -15,8 +15,6 @@
- , wrapGAppsHook
- }:
+diff --git a/pkgs/applications/misc/jigdo/default.nix b/pkgs/applications/misc/jigdo/default.nix
+index 0f5a9aa0d826..9e07193cdb7f 100644
+--- a/pkgs/applications/misc/jigdo/default.nix
++++ b/pkgs/applications/misc/jigdo/default.nix
+@@ -4,7 +4,6 @@ stdenv.mkDerivation rec {
+   pname = "jigdo";
+   version = "0.7.3";
  
--with lib;
--
- stdenv.mkDerivation rec {
-   pname = "gkrellm";
-   version = "2.3.11";
-@@ -28,7 +26,7 @@ stdenv.mkDerivation rec {
+-  # Debian sources
+   src = fetchurl {
+     url = "http://ftp.de.debian.org/debian/pool/main/j/jigdo/jigdo_${version}.orig.tar.gz";
+     sha256 = "1qvqzgzb0dzq82fa1ffs6hyij655rajnfwkljk1y0mnkygnha1xv";
+@@ -22,10 +21,11 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ copyDesktopItems pkg-config which wrapGAppsHook ];
-   buildInputs = [ gettext glib gtk2 libX11 libSM libICE ]
--    ++ optionals stdenv.isDarwin [ IOKit ];
-+    ++ lib.optionals stdenv.isDarwin [ IOKit ];
- 
-   hardeningDisable = [ "format" ];
- 
-@@ -62,7 +60,7 @@ stdenv.mkDerivation rec {
-     })
-   ];
+   configureFlags = [ "--without-libdb" ];
  
 -  meta = {
 +  meta = with lib; {
-     description = "Themeable process stack of system monitors";
-     longDescription = ''
-       GKrellM is a single process stack of system monitors which
+     description = "Download utility that can fetch files from several sources simultaneously";
+-    homepage = "http://atterer.net/jigdo/";
+-    license = lib.licenses.gpl2;
+-    platforms = lib.platforms.unix;
++    homepage = "http://atterer.org/jigdo/";
++    license = licenses.gpl2Only;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ ];
+   };
+ }
