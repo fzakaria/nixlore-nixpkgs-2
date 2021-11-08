@@ -1,17 +1,18 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust: 2.30.5 -> 2.37.3
-Date: Sun, 07 Nov 2021 22:47:09 +0000
-Message-ID: <143887.r799594993@nixpkgs.nixlore.dev>
-In-Reply-To: <143887@nixpkgs.nixlore.dev>
-References: <143887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] handbrake: 1.3.3 -> 1.4.2
+Date: Mon, 08 Nov 2021 00:03:45 +0000
+Message-ID: <143654.c962707362@nixpkgs.nixlore.dev>
+In-Reply-To: <143654@nixpkgs.nixlore.dev>
+References: <143654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143887#pullrequestreview-799594993
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143654#issuecomment-962707362
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+> Shall I just mark it broken on darwin < 10.13?
+
+Please do, thanks.
