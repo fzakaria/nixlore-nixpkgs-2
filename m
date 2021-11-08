@@ -1,50 +1,37 @@
-From: "Angus Trau" <me@angus.ws>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logisim-evolution: 3.5.0 -> 3.7.1
-Date: Mon, 08 Nov 2021 10:25:05 +0000
-Message-ID: <145056.patch.14580c7f4dea@nixpkgs.nixlore.dev>
-In-Reply-To: <145056@nixpkgs.nixlore.dev>
-References: <145056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter: add beancount grammar
+Date: Mon, 08 Nov 2021 10:26:26 +0000
+Message-ID: <145057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145056/commits/14580c7f4deabea627e07b46118651b84759ad6d
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145057
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/logic/logisim-evolution/default.nix       | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+###### Things done
+Added grammar for tree-sitter. Tested build using `nix-build -E 'with import ./. {}; pkgs.vimPlugins.nvim-treesitter.withPlugins (plugins: [plugins.tree-sitter-beancount])'`.
 
-diff --git a/pkgs/applications/science/logic/logisim-evolution/default.nix b/pkgs/applications/science/logic/logisim-evolution/default.nix
-index 10266abffea1..cf7470b5475b 100644
---- a/pkgs/applications/science/logic/logisim-evolution/default.nix
-+++ b/pkgs/applications/science/logic/logisim-evolution/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "logisim-evolution";
--  version = "3.5.0";
-+  version = "3.7.1";
- 
-   src = fetchurl {
-     url = "https://github.com/logisim-evolution/logisim-evolution/releases/download/v${version}/logisim-evolution-${version}-all.jar";
--    sha256 = "1r6im4gmjbnckx8jig6bxi5lxv06lwdnpxkyfalsfmw4nybd5arw";
-+    sha256 = "04q9bzhnzpi8cgv3ly4ii88qvmlw9n09c4p1qmg8dhxqkskdqj6h";
-   };
- 
-   dontUnpack = true;
-@@ -30,8 +30,11 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-     makeWrapper ${jre}/bin/java $out/bin/logisim-evolution --add-flags "-jar $src"
- 
--    unzip $src resources/logisim/img/logisim-icon.svg
--    install -D resources/logisim/img/logisim-icon.svg $out/share/pixmaps/logisim-evolution.svg
-+    # Create icons
-+    unzip $src "resources/logisim/img/*"
-+    for size in 16 32 48 128 256; do
-+      install -D "./resources/logisim/img/logisim-icon-$size.png" "$out/share/icons/hicolor/''${size}x''${size}/apps/logisim-evolution.png"
-+    done
- 
-     runHook postInstall
-   '';
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145057
+base-commit: 65938173c243e0268f9ba01642fa5a69f3857fd1
