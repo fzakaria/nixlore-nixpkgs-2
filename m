@@ -1,37 +1,37 @@
 From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.oslo-concurrency: 4.4.1 -> 4.5.0
-Date: Mon, 08 Nov 2021 11:10:50 +0000
-Message-ID: <145063.patch.cbf6afbfbfc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.oslo-log: 4.6.0 -> 4.6.1
+Date: Mon, 08 Nov 2021 11:10:51 +0000
+Message-ID: <145063.patch.d9a0a4d66728@nixpkgs.nixlore.dev>
 In-Reply-To: <145063@nixpkgs.nixlore.dev>
 References: <145063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145063/commits/cbf6afbfbfc2e73506e85ebacb5139077c28be69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145063/commits/d9a0a4d66728b4ec2306b67bf24ff6186dfc2799
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oslo-concurrency/default.nix | 4 ++--
+ pkgs/development/python-modules/oslo-log/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-concurrency/default.nix b/pkgs/development/python-modules/oslo-concurrency/default.nix
-index d3d90bfb2235..71c9bf4260db 100644
---- a/pkgs/development/python-modules/oslo-concurrency/default.nix
-+++ b/pkgs/development/python-modules/oslo-concurrency/default.nix
-@@ -17,12 +17,12 @@
+diff --git a/pkgs/development/python-modules/oslo-log/default.nix b/pkgs/development/python-modules/oslo-log/default.nix
+index 1e4598ead653..dd2d69a0c23d 100644
+--- a/pkgs/development/python-modules/oslo-log/default.nix
++++ b/pkgs/development/python-modules/oslo-log/default.nix
+@@ -15,12 +15,12 @@
  
  buildPythonPackage rec {
-   pname = "oslo-concurrency";
--  version = "4.4.1";
-+  version = "4.5.0";
+   pname = "oslo-log";
+-  version = "4.6.0";
++  version = "4.6.1";
  
    src = fetchPypi {
-     pname = "oslo.concurrency";
+     pname = "oslo.log";
      inherit version;
--    sha256 = "6449cfbd15dbab20cf9907bbb2f057e0e5267f97161223d2b516cc8226b17ec3";
-+    sha256 = "1h76pq9p1bpwcs6jl9m2w4280wcp2w3is88qlaqknqkd3pdaixwr";
+-    sha256 = "dad5d7ff1290f01132b356d36a1bb79f98a3929d5005cce73e849ed31b385ba7";
++    sha256 = "0dlnxjci9mpwhgfv19fy1z7xrdp8m95skrj5dr60all3pr7n22f6";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
