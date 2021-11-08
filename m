@@ -1,40 +1,36 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update openstack libraries
-Date: Mon, 08 Nov 2021 11:10:48 +0000
-Message-ID: <145063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pbr: 5.6.0 -> 5.7.0
+Date: Mon, 08 Nov 2021 11:10:49 +0000
+Message-ID: <145063.patch.40aefa6c130d@nixpkgs.nixlore.dev>
+In-Reply-To: <145063@nixpkgs.nixlore.dev>
+References: <145063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145063/commits/40aefa6c130d584cb2b2978589a09ba63818c62a
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bumps
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145063
-base-commit: 12f47e1100435a532986803fb4aeba890d6e10d8
+ pkgs/development/python-modules/pbr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pbr/default.nix b/pkgs/development/python-modules/pbr/default.nix
+index 77e8d5c210a2..d9887b626afa 100644
+--- a/pkgs/development/python-modules/pbr/default.nix
++++ b/pkgs/development/python-modules/pbr/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pbr";
+-  version = "5.6.0";
++  version = "5.7.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "42df03e7797b796625b1029c0400279c7c34fd7df24a7d7818a1abb5b38710dd";
++    sha256 = "1dvkqixz227bhhk7c9r2bwcm7kmkfqyxw1bkha0jf3z88laclla6";
+   };
+ 
+   propagatedBuildInputs = [ setuptools ];
