@@ -1,27 +1,22 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "jeeger" <jeeger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pyscf: 1.7.6.post1 -> 2.0.1
-Date: Mon, 08 Nov 2021 09:57:21 +0000
-Message-ID: <144253.rc744564771@nixpkgs.nixlore.dev>
-In-Reply-To: <144253.rc743239654@nixpkgs.nixlore.dev>
-References: <144253@nixpkgs.nixlore.dev> <144253.rc743239654@nixpkgs.nixlore.dev>
+Subject: Re: shutter: segfaults on start
+Date: Mon, 08 Nov 2021 10:05:24 +0000
+Message-ID: <144448.c962993022@nixpkgs.nixlore.dev>
+In-Reply-To: <144448@nixpkgs.nixlore.dev>
+References: <144448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144253#discussion_r744564771
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144448#issuecomment-962993022
+X-GitHub-Login: jeeger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-> @@ -28,12 +31,57 @@ buildPythonPackage rec {
-> [...]
-> +    export OMP_NUM_THREADS=$NIX_BUILD_CORES
-> +    export PYSCF_CONFIG_FILE=$(pwd)/pyscf/pyscf_config.py
-> +  '';
-> +  checkPhase = ''
-> +    runHook preCheck
-> +
-> +    nosetests pyscf/ -v \
-> +        --exclude-dir=examples --exclude-dir=pyscf/pbc/grad \
-
-Yes, I've tried this version as in your old version of the derivation. I am not sure why, but it didn't have any effect, whether I put them only in the derivation directly, as your old code did, or export them in the `preCheck` explicitly.
+Same error occurs under X.
+```
+Can't use an undefined value as an ARRAY reference at /nix/store/69z9s7zvb0maq558dsaln0ywlzd6gg0z-shutter-0.99.2/bin/.shutter-wrapped line 4932, <DATA> line 19.
+	Shutter::App::fct_get_program_model() called at /nix/store/69z9s7zvb0maq558dsaln0ywlzd6gg0z-shutter-0.99.2/bin/.shutter-wrapped line 1408
+	Shutter::App::STARTUP(Shutter::App=HASH(0x573d1f0)) called at /nix/store/wydyqh27m5xhawrxy839kf3v3c8byrl9-perl5.34.0-Glib-Object-Introspection-0.049/lib/perl5/site_perl/5.34.0/x86_64-linux-thread-multi/Glib/Object/Introspection.pm line 67
+	Glib::Object::Introspection::__ANON__(Shutter::App=HASH(0x573d1f0)) called at /nix/store/69z9s7zvb0maq558dsaln0ywlzd6gg0z-shutter-0.99.2/bin/.shutter-wrapped line 10943
+/tmp/nix-shell-18569-0/rc: line 1: 18649 Segmentation fault      shutter
+```
