@@ -1,74 +1,37 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] buildGo117{Module,Package}: disable, go_1_17: disable on x86_64-darwin
-Date: Mon, 08 Nov 2021 09:24:06 +0000
-Message-ID: <145048.patch.071ec5052299@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] go_1_17: 1.17.1 -> 1.17.2
+Date: Mon, 08 Nov 2021 09:24:07 +0000
+Message-ID: <145048.patch.f76bb8d91f51@nixpkgs.nixlore.dev>
 In-Reply-To: <145048@nixpkgs.nixlore.dev>
 References: <145048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145048/commits/071ec50522997eb78c35d3365ccb367f41c987e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145048/commits/f76bb8d91f51c7d63a2dc00f10c3e5589def2f4f
 X-GitHub-Login: fernsehmuell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9675a865c9c3eeec36c06361f7215e109925654c)
+(cherry picked from commit 615989e078ae8b21a948d3d1c05b40da730ffb4d)
 ---
- pkgs/development/compilers/go/1.17.nix |  2 ++
- pkgs/top-level/all-packages.nix        | 24 ++++++++++++++++++------
- 2 files changed, 20 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/go/1.17.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
-index f13e7774a51c..84bb70a4cf35 100644
+index 84bb70a4cf35..2f62c450c2e0 100644
 --- a/pkgs/development/compilers/go/1.17.nix
 +++ b/pkgs/development/compilers/go/1.17.nix
-@@ -274,5 +274,7 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd3;
-     maintainers = teams.golang.members;
-     platforms = platforms.linux ++ platforms.darwin;
-+    # requires >=10.13 stdenv on x86_64-darwin
-+    badPlatforms = [ "x86_64-darwin" ];
+@@ -50,11 +50,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.17.1";
++  version = "1.17.2";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "sha256-SdwIM5dwrNVhMxLbjBQer2F3mZVXe4nZO1Qe+DBn5bE=";
++    sha256 = "sha256-IlXrPk6CTdfV/Nwuf4RTQ3HBhjEuVG+xCGo0wXdS9DE=";
    };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6b79014e5e3..2455870e5530 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18724,9 +18724,15 @@ in
-   buildGo116Package = callPackage ../development/go-packages/generic {
-     go = buildPackages.go_1_16;
-   };
--  buildGo117Package = callPackage ../development/go-packages/generic {
--    go = buildPackages.go_1_17;
--  };
-+  # go_1_17 has go module changes which may not be portable
-+  # across different go versions and/or platforms,
-+  # it also requires >=10.13 stdenv on darwin which
-+  # is not currently available for x86_64-darwin
-+  #
-+  # do not uncomment this without approval from the go CODEOWNERS
-+  #buildGo117Package = callPackage ../development/go-packages/generic {
-+  #  go = buildPackages.go_1_17;
-+  #};
  
-   buildGoPackage = buildGo116Package;
- 
-@@ -18739,9 +18745,15 @@ in
-   buildGo116Module = callPackage ../development/go-modules/generic {
-     go = buildPackages.go_1_16;
-   };
--  buildGo117Module = callPackage ../development/go-modules/generic {
--    go = buildPackages.go_1_17;
--  };
-+  # go_1_17 has go module changes which may not be portable
-+  # across different go versions and/or platforms,
-+  # it also requires >=10.13 stdenv on darwin which
-+  # is not currently available for x86_64-darwin
-+  #
-+  # do not uncomment this without approval from the go CODEOWNERS
-+  #buildGo117Module = callPackage ../development/go-modules/generic {
-+  #  go = buildPackages.go_1_17;
-+  #};
- 
-   buildGoModule = buildGo116Module;
- 
+   # perl is used for testing go vet
