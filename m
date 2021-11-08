@@ -1,31 +1,40 @@
-From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
+From: "pmeiyu" <pmeiyu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obitools3: removed useless python restriction
-Date: Mon, 08 Nov 2021 06:53:58 +0000
-Message-ID: <145034.patch.4e5a245894f8@nixpkgs.nixlore.dev>
-In-Reply-To: <145034@nixpkgs.nixlore.dev>
-References: <145034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add webdav package and webdav service
+Date: Mon, 08 Nov 2021 07:16:01 +0000
+Message-ID: <145035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145034/commits/4e5a245894f87ab4ed77babcf8db0e8081ad4234
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145035
+X-GitHub-Login: pmeiyu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/obitools/obitools3.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/biology/obitools/obitools3.nix b/pkgs/applications/science/biology/obitools/obitools3.nix
-index a7de2b4f76fe..b38af2f64b54 100644
---- a/pkgs/applications/science/biology/obitools/obitools3.nix
-+++ b/pkgs/applications/science/biology/obitools/obitools3.nix
-@@ -9,8 +9,6 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "1x7a0nrr9agg1pfgq8i1j8r1p6c0jpyxsv196ylix1dd2iivmas1";
-   };
- 
--  disabled = python3Packages.pythonOlder "3.5";
--
-   nativeBuildInputs = [ python3Packages.cython cmake ];
- 
-   postPatch = lib.optionalString stdenv.isAarch64 ''
+Add webdav package and webdav service.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145035
+base-commit: 09c9e88a3f3825274c430e627fafe85355fe6287
