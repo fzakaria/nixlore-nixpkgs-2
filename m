@@ -1,38 +1,43 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tdlib: 1.7.8 -> 1.7.9
-Date: Mon, 08 Nov 2021 13:56:15 +0000
-Message-ID: <145073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tdlib: 1.7.8 -> 1.7.9
+Date: Mon, 08 Nov 2021 13:56:16 +0000
+Message-ID: <145073.patch.5f725c075fac@nixpkgs.nixlore.dev>
+In-Reply-To: <145073@nixpkgs.nixlore.dev>
+References: <145073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145073/commits/5f725c075facb718699b26ca3d8d971f701b22c9
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)(test  `./result/lib/` by build telega-server)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145073
-base-commit: c11d08f02390aab49e7c22e6d0ea9b176394d961
+ pkgs/development/libraries/tdlib/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
+index 25935ca71c39..efad8832a31b 100644
+--- a/pkgs/development/libraries/tdlib/default.nix
++++ b/pkgs/development/libraries/tdlib/default.nix
+@@ -1,16 +1,15 @@
+ { fetchFromGitHub, gperf, openssl, readline, zlib, cmake, lib, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.7.8";
+   pname = "tdlib";
++  version = "1.7.9";
+ 
+   src = fetchFromGitHub {
+     owner = "tdlib";
+     repo = "td";
+-
+-    rev = "a68d8e77efb03896f3a04fc316c47136b0bab7df";
+-
+-    sha256 = "0zis1mxb495lazmhax91h94nw73nyq82bhbx3f1zlxkvc8664099";
++    # https://github.com/tdlib/td/issues/1718
++    rev = "7d41d9eaa58a6e0927806283252dc9e74eda5512";
++    sha256 = "09b7srbfqi4gmg5pdi398pr0pxihw4d3cw85ycky54g862idzqs8";
+   };
+ 
+   buildInputs = [ gperf openssl readline zlib ];
