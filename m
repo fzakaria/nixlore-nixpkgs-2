@@ -1,15 +1,15 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: add option to support 'alert_relabel_configs'
-Date: Mon, 08 Nov 2021 19:42:07 +0000
-Message-ID: <136672.c963509494@nixpkgs.nixlore.dev>
-In-Reply-To: <136672@nixpkgs.nixlore.dev>
-References: <136672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackaudio: 1.9.17 -> 1.9.19
+Date: Mon, 08 Nov 2021 19:44:35 +0000
+Message-ID: <136765.c963511135@nixpkgs.nixlore.dev>
+In-Reply-To: <136765@nixpkgs.nixlore.dev>
+References: <136765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136672#issuecomment-963509494
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136765#issuecomment-963511135
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schmidc-bevuta  Could you please check if this can be closed in favor of #142654?
+@SuperSandro2000 is it too late to get this (or #134000) merged for 21.11?
