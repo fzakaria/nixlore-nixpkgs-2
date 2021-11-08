@@ -1,22 +1,27 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.pytorch-bin: 1.9.1 -> 1.10.0
-Date: Mon, 08 Nov 2021 07:35:12 +0000
-Message-ID: <143525.rc744464108@nixpkgs.nixlore.dev>
-In-Reply-To: <143525.rc739290436@nixpkgs.nixlore.dev>
-References: <143525@nixpkgs.nixlore.dev> <143525.rc739290436@nixpkgs.nixlore.dev>
+Date: Mon, 08 Nov 2021 09:22:23 +0000
+Message-ID: <143525.rc744535947@nixpkgs.nixlore.dev>
+In-Reply-To: <143525.patch.14c30c8521a8@nixpkgs.nixlore.dev>
+References: <143525@nixpkgs.nixlore.dev> <143525.patch.14c30c8521a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525#discussion_r744464108
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525#discussion_r744535947
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
-> @@ -36,6 +36,8 @@ in buildPythonPackage {
->      pytorch-bin
->    ];
->  
-> +  dontStrip = true;
+> diff --git a/pkgs/development/libraries/science/math/libtorch/bin.nix b/pkgs/development/libraries/science/math/libtorch/bin.nix
+> @@ -18,10 +17,11 @@ let
+> [...]
+>    # that the CUDA toolkit for `passthru.tests` is still
+>    # up-to-date.
+> -  version = "1.9.0";
+> +  version = "1.10.0";
+>    device = if cudaSupport then "cuda" else "cpu";
+>    srcs = import ./binary-hashes.nix version;
+>    unavailable = throw "libtorch is not available for this platform";
+> +  libcxx-for-libtorch = if stdenv.hostPlatform.system == "x86_64-darwin" then libcxx else stdenv.cc.cc.lib;
 
-Sure!
+What about aarch64-darwin?
