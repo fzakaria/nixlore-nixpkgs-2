@@ -1,29 +1,29 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] srain: init at 1.3.0
-Date: Mon, 08 Nov 2021 03:07:44 +0000
-Message-ID: <144992.rc744378278@nixpkgs.nixlore.dev>
-In-Reply-To: <144992.patch.8ea080fa3591@nixpkgs.nixlore.dev>
-References: <144992@nixpkgs.nixlore.dev> <144992.patch.8ea080fa3591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvscode-server: init at 1.62.0
+Date: Mon, 08 Nov 2021 03:08:14 +0000
+Message-ID: <145012.rc744378408@nixpkgs.nixlore.dev>
+In-Reply-To: <145012.patch.7ff8f9ab3660@nixpkgs.nixlore.dev>
+References: <145012@nixpkgs.nixlore.dev> <145012.patch.7ff8f9ab3660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144992#discussion_r744378278
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145012#discussion_r744378408
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/srain/default.nix b/pkgs/applications/networking/irc/srain/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
+> @@ -0,0 +1,187 @@
 > [...]
-> +  mesonBuildType = "release";
+> +      outputHash = lib.fakeSha256;
+> +    });
+> +  };
 > +
 > +  meta = with lib; {
-> +    description = "Modern IRC client written in GTK.";
-> +    homepage = "https://srain.im";
-> +    license = licenses.gpl3;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ "rewine" ];
+> +    description = "Run VS Code on a remote server";
+> +    longDescription = ''
+> +      vscode-webserver is VS Code running on a remote server, accessible through the
 
 ```suggestion
-    maintainers = with maintainers; [ rewine ];
+      openvscode-server is VS Code running on a remote server, accessible through the
 ```
