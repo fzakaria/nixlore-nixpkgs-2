@@ -1,23 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "brecert" <brecert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nix_2_4: 2.4pre-rc1 -> 2.4
-Date: Mon, 08 Nov 2021 02:10:27 +0000
-Message-ID: <144831.c962750550@nixpkgs.nixlore.dev>
-In-Reply-To: <144831@nixpkgs.nixlore.dev>
-References: <144831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] textpieces: init at 2.3.3
+Date: Mon, 08 Nov 2021 02:27:16 +0000
+Message-ID: <144574.rc744367165@nixpkgs.nixlore.dev>
+In-Reply-To: <144574.rc743210438@nixpkgs.nixlore.dev>
+References: <144574@nixpkgs.nixlore.dev> <144574.rc743210438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144831#issuecomment-962750550
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144574#discussion_r744367165
+X-GitHub-Login: brecert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lovesegfault Maybe we could have a PR with just the nix 2.4 bump and no introduction of `nix_2_3`. This would probably be faster to merge, and leave the #144197 introducing both `nix = nix_2_4` and the introduction of `nix_2_3`.
-> 
-> WDYT?
+> diff --git a/pkgs/applications/misc/textpieces/default.nix b/pkgs/applications/misc/textpieces/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +, json-glib
+> +, libadwaita
+> +, libgee
+> +, wayland
+> +, nix-update-script
+> +}:
+> +let
+> +  pythonEnv = python39.withPackages (p: [ p.pyyaml ]);
 
-I'm going to keep the introduction of `nix_2_3` in this one, but remove all of the commits pinning pkgs to it.
-
-So all this will do is:
-1. Update `nix_2_4` with some fixes for static
-2. Create `nix_2_3`
+May I ask what your reasoning for changing python39 to python3 is?
