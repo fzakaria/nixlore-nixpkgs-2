@@ -1,25 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tqdm: allow disabling Pandas
-Date: Mon, 08 Nov 2021 00:13:45 +0000
-Message-ID: <144917.rc744339879@nixpkgs.nixlore.dev>
-In-Reply-To: <144917.patch.ae266c00c06d@nixpkgs.nixlore.dev>
-References: <144917@nixpkgs.nixlore.dev> <144917.patch.ae266c00c06d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spdlog: 1.8.5 -> 1.9.2
+Date: Mon, 08 Nov 2021 00:15:58 +0000
+Message-ID: <145006.c962710549@nixpkgs.nixlore.dev>
+In-Reply-To: <145006@nixpkgs.nixlore.dev>
+References: <145006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144917#discussion_r744339879
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145006#issuecomment-962710549
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4631,7 +4631,7 @@ in {
->  
->    matchpy = callPackage ../development/python-modules/matchpy { };
->  
-> -  mathlibtools = callPackage ../development/python-modules/mathlibtools { };
-> +  mathlibtools = callPackage ../development/python-modules/mathlibtools { tqdm = callPackage ../development/python-modules/tqdm { usePandas = false; }; };
+> I would have liked to see the patch borrowed from `vcpkg` that I [described](https://github.com/NixOS/nixpkgs/pull/134609#issuecomment-951931148) in the linked issue. It seems like a usability win.
 
-```suggestion
-  mathlibtools = callPackage ../development/python-modules/mathlibtools { tqdm = self.tqdm.override { usePandas = false; }; };
-```
+Is this line in the apkbuild related? https://git.alpinelinux.org/aports/tree/community/spdlog/APKBUILD#n34
