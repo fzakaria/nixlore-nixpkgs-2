@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwm: 1685 -> 2.4.0
-Date: Mon, 08 Nov 2021 19:56:55 +0000
-Message-ID: <145024.rc745048527@nixpkgs.nixlore.dev>
-In-Reply-To: <145024.rc745047656@nixpkgs.nixlore.dev>
-References: <145024@nixpkgs.nixlore.dev> <145024.rc745047656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages: fix some packages for cross-compilation
+Date: Mon, 08 Nov 2021 19:59:06 +0000
+Message-ID: <145033.c963521784@nixpkgs.nixlore.dev>
+In-Reply-To: <145033@nixpkgs.nixlore.dev>
+References: <145033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145024#discussion_r745048527
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145033#issuecomment-963521784
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
-> @@ -38,12 +36,10 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  preConfigure = "./autogen.sh";
-> -
->    meta = {
->      homepage = "http://joewing.net/projects/jwm/";
->      description = "Joe's Window Manager is a light-weight X11 window manager";
-> -    license = lib.licenses.gpl2;
-> +    license = lib.licenses.gpl2Plus;
-
-Issue of license change: https://github.com/joewing/jwm/issues/320
+(optional) if you add strictDeps = true, unintentional regressions could be caught earlier.
