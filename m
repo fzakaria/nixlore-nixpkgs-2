@@ -1,54 +1,54 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] stag: switch to fetchFromGitHub, cleanup meta
-Date: Mon, 08 Nov 2021 19:37:17 +0000
-Message-ID: <145101.patch.61b93a171c5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] xfontsel: minor formatting
+Date: Mon, 08 Nov 2021 19:37:18 +0000
+Message-ID: <145101.patch.3a3705ba3026@nixpkgs.nixlore.dev>
 In-Reply-To: <145101@nixpkgs.nixlore.dev>
 References: <145101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145101/commits/61b93a171c5ac8987b1aacd0f53233272be3352f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145101/commits/3a3705ba30264d5f10ce93106ed2ad50f14d762c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/stag/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/xfontsel/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/stag/default.nix b/pkgs/applications/misc/stag/default.nix
-index 0a7ebae14e77..f9c91d28f14a 100644
---- a/pkgs/applications/misc/stag/default.nix
-+++ b/pkgs/applications/misc/stag/default.nix
-@@ -1,11 +1,12 @@
--{ lib, stdenv, fetchgit, curses }:
-+{ lib, stdenv, fetchFromGitHub, curses }:
+diff --git a/pkgs/applications/misc/xfontsel/default.nix b/pkgs/applications/misc/xfontsel/default.nix
+index e5beca06b032..d056dd66e8da 100644
+--- a/pkgs/applications/misc/xfontsel/default.nix
++++ b/pkgs/applications/misc/xfontsel/default.nix
+@@ -3,6 +3,7 @@
+ # That is why this expression is not inside pkgs.xorg
  
- stdenv.mkDerivation {
-   pname = "stag";
-   version = "1.0";
- 
--  src = fetchgit {
--    url = "https://github.com/seenaburns/stag.git";
-+  src = fetchFromGitHub {
-+    owner = "seenaburns";
-+    repo = "stag";
-     rev = "90e2964959ea8242349250640d24cee3d1966ad6";
-     sha256 = "1yrzjhcwrxrxq5jj695wvpgb0pz047m88yq5n5ymkcw5qr78fy1v";
+ { lib, stdenv, fetchurl, makeWrapper, libX11, pkg-config, libXaw }:
++
+ stdenv.mkDerivation rec {
+   pname = "xfontsel";
+   version = "1.0.6";
+@@ -13,6 +14,7 @@ stdenv.mkDerivation rec {
    };
-@@ -16,11 +17,11 @@ stdenv.mkDerivation {
-     make install PREFIX=$out
+ 
+   nativeBuildInputs = [ pkg-config makeWrapper ];
++
+   buildInputs = [ libX11 libXaw ];
+ 
+   # Without this, it gets Xmu as a dependency, but without rpath entry
+@@ -27,11 +29,11 @@ stdenv.mkDerivation rec {
+       --set XAPPLRESDIR $out/share/X11/app-defaults
    '';
  
 -  meta = {
 +  meta = with lib; {
-     homepage = "https://github.com/seenaburns/stag";
-     description = "Terminal streaming bar graph passed through stdin";
--    license = lib.licenses.bsdOriginal;
--    maintainers = [ lib.maintainers.matthiasbeyer ];
--    platforms = lib.platforms.unix;
-+    license = licenses.bsdOriginal;
-+    maintainers = with maintainers; [ matthiasbeyer ];
+     homepage = "https://www.x.org/";
+     description = "Allows testing the fonts available in an X server";
+-    license = lib.licenses.free;
+-    maintainers = with lib.maintainers; [ viric ];
+-    platforms = with lib.platforms; linux ++ darwin;
++    license = licenses.free;
++    maintainers = with maintainers; [ viric ];
 +    platforms = platforms.unix;
    };
  }
