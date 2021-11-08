@@ -1,27 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Misc cleanups and minor formatting
-Date: Mon, 08 Nov 2021 22:25:18 +0000
-Message-ID: <145101.rc745140120@nixpkgs.nixlore.dev>
-In-Reply-To: <145101.rc745139921@nixpkgs.nixlore.dev>
-References: <145101@nixpkgs.nixlore.dev> <145101.rc745139921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: add liburing
+Date: Mon, 08 Nov 2021 22:25:25 +0000
+Message-ID: <145117.c963631306@nixpkgs.nixlore.dev>
+In-Reply-To: <145117@nixpkgs.nixlore.dev>
+References: <145117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145101#discussion_r745140120
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145117#issuecomment-963631306
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/audio/sox/default.nix b/pkgs/applications/misc/audio/sox/default.nix
-> @@ -5,36 +5,34 @@
-> [...]
-> -, libpulseaudio ? null
-> +, amrnb
-> +, amrwb
-> +, enableLibpulseaudio ? stdenv.isLinux
-> +, libpulseaudio
->  }:
->  
-> -with lib;
+On second thought, lets maybe not do this: https://mariadb.com/kb/en/mariadb-1065-release-notes/
 
-should be the last one we missed
+> Linux after kernel version 5.10 has a io-uring regression causing a write to storage to be lost, or not acknowledged
