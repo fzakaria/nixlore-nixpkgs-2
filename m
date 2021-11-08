@@ -1,53 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyswitchbot: 0.12.0 -> 0.13.0
-Date: Mon, 08 Nov 2021 23:24:06 +0000
-Message-ID: <145139.patch.8b5339760907@nixpkgs.nixlore.dev>
-In-Reply-To: <145139@nixpkgs.nixlore.dev>
-References: <145139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytradfri: 7.1.1 -> 7.2.0
+Date: Mon, 08 Nov 2021 23:28:32 +0000
+Message-ID: <145140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145139/commits/8b53397609075201e9d3ed95a929b750763a508c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145140
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyswitchbot/default.nix         | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 7.2.0
 
-diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
-index 1f21d09d9504..a51f15f5eeb7 100644
---- a/pkgs/development/python-modules/pyswitchbot/default.nix
-+++ b/pkgs/development/python-modules/pyswitchbot/default.nix
-@@ -6,20 +6,26 @@
- 
- buildPythonPackage rec {
-   pname = "pyswitchbot";
--  version = "0.12.0";
-+  version = "0.13.0";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "Danielhiversen";
-     repo = "pySwitchbot";
-     rev = version;
--    sha256 = "sha256-8u5KeWVaCOksag2CYE7GBl36crB4k9YdLZ5aHD9hlwU=";
-+    sha256 = "sha256-dx3OMzWJohOYCg7TnrqL4FLZoC+Q1dyJyUAdreDyfl0=";
-   };
- 
--  propagatedBuildInputs = [ bluepy ];
-+  propagatedBuildInputs = [
-+    bluepy
-+  ];
- 
-   # Project has no tests
-   doCheck = false;
--  pythonImportsCheck = [ "switchbot" ];
-+
-+  pythonImportsCheck = [
-+    "switchbot"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library to control Switchbot IoT devices";
+Change log: https://github.com/home-assistant-libs/pytradfri/releases/tag/7.2.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145140
+base-commit: 00c34f0af6f025c67fcfc0fe59962301263755a5
