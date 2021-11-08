@@ -1,36 +1,45 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] chromiumBeta: 95.0.4638.32 -> 95.0.4638.40
-Date: Mon, 08 Nov 2021 09:24:44 +0000
-Message-ID: <145048.patch.05a460398dad@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] chromiumDev: 96.0.4655.0 -> 96.0.4662.6
+Date: Mon, 08 Nov 2021 09:24:45 +0000
+Message-ID: <145048.patch.6011e236a54d@nixpkgs.nixlore.dev>
 In-Reply-To: <145048@nixpkgs.nixlore.dev>
 References: <145048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145048/commits/05a460398dad7ae19f0df3e5cc7b3d133a545c97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145048/commits/6011e236a54d6e96cab75d6f18362774baf92b31
 X-GitHub-Login: fernsehmuell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a15be1c5f65b15d75a4e30a82340ed34d538e449)
+(cherry picked from commit 35a26a5b210eb0ac5656f21adee96281339a1b36)
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 26fdcab08815..a58280a27bb6 100644
+index a58280a27bb6..a7ef9e495b1b 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
+@@ -31,15 +31,15 @@
      }
    },
-   "beta": {
--    "version": "95.0.4638.32",
--    "sha256": "1w904axixagn6gqcb90849q3qy0k3c6lgl0c97cb6m78l9xrrnbr",
--    "sha256bin64": "1z7xx608sh8agdl98r7xk7s43d3qnfpd1jvgbl7l8fqd85ns11i0",
-+    "version": "95.0.4638.40",
-+    "sha256": "1v1n113rh5nzfbk5xaq4kp7fdg5n9rca978a9700nmrd0gqpd2hn",
-+    "sha256bin64": "0xadlal8fb7hqjcq6d931if555spw72wa4d23m0fqcan31sky3i0",
+   "dev": {
+-    "version": "96.0.4655.0",
+-    "sha256": "00gax7xqi1n4jiqwpff43c43mpqb5jakckwdfbgwhrp6h35xxdv1",
+-    "sha256bin64": "1xyyz6p4qllzyd6wbdbhs6kp062dz40i03wrlsggb919bgp7ivnw",
++    "version": "96.0.4662.6",
++    "sha256": "14vr0nlp195h0hwfsd43fifl9r3qr875fw2da3gi9l5yi0pxns2q",
++    "sha256bin64": "1lq114rsgxqrdh18f2x3i0iwdn5ijxw3jb6nrxjxx0c3bvlzhsw8",
      "deps": {
        "gn": {
-         "version": "2021-08-11",
+-        "version": "2021-09-13",
++        "version": "2021-09-24",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "de86ec4176235871a7cb335756987e41246dae4a",
+-        "sha256": "0mlnsqcj06azz5cpwlafi5gg6pvf2s6x9qq02zl1sm2h288y152g"
++        "rev": "0153d369bbccc908f4da4993b1ba82728055926a",
++        "sha256": "0y4414h8jqsbz5af6pn91c0vkfp4s281s85g992xfyl785c5zbsi"
+       }
+     }
+   },
