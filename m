@@ -1,57 +1,40 @@
-From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iwd: 1.17 -> 1.19
-Date: Mon, 08 Nov 2021 13:33:08 +0000
-Message-ID: <145070.patch.a61fcbb3473a@nixpkgs.nixlore.dev>
-In-Reply-To: <145070@nixpkgs.nixlore.dev>
-References: <145070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libkml: bump to unreleased version for test suite fix
+Date: Mon, 08 Nov 2021 13:39:54 +0000
+Message-ID: <145071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145070/commits/a61fcbb3473ad0e2eb2b9ffa4415eb647880ed5e
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145071
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iwd/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ZHF: #144627
 
-diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index 33e1f1783ab3..a7bc2ab7f618 100644
---- a/pkgs/os-specific/linux/iwd/default.nix
-+++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -8,17 +8,16 @@
- , readline
- , openssl
- , python3Packages
--, fetchpatch
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "iwd";
--  version = "1.17";
-+  version = "1.19";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
-     rev = version;
--    sha256 = "sha256-uWWdKjxctz8fdiIkSiuOYNcZPhxEWDXaA8QPLnd/I9c=";
-+    sha256 = "sha256-sMET4ouZ33SZRnkqJBadVvIDYMCOi7pib6d1zt1EJ8k=";
-   };
- 
-   outputs = [ "out" "man" ]
-@@ -57,14 +56,6 @@ stdenv.mkDerivation rec {
-     "--with-systemd-networkdir=${placeholder "out"}/lib/systemd/network/"
-   ];
- 
--  patches = [
--    # Fix failure in test-eapol. Remove when bumping to 1.18
--    (fetchpatch {
--      url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git/patch/?id=ed10b00afa3f4c087b46d7ba0b60a47bd05d8b39";
--      sha256 = "0n8ixrbfh428ajncakcb9kd2n4fw82kw9sfskn1d9ny0lrg39nvg";
--    })
--  ];
--
-   postUnpack = ''
-     mkdir -p iwd/ell
-     ln -s ${ell.src}/ell/useful.h iwd/ell/useful.h
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145071
+base-commit: d9d50fb48568f13b988d619c3d7eec324250b167
