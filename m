@@ -1,22 +1,21 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "thielema" <thielema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Misc cleanups and minor formatting
-Date: Mon, 08 Nov 2021 21:04:36 +0000
-Message-ID: <145101.rc745091454@nixpkgs.nixlore.dev>
-In-Reply-To: <145101.patch.dfa195e3543d@nixpkgs.nixlore.dev>
-References: <145101@nixpkgs.nixlore.dev> <145101.patch.dfa195e3543d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.lapack-ffi: remove from broken.yaml
+Date: Mon, 08 Nov 2021 21:09:35 +0000
+Message-ID: <145112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145101#discussion_r745091454
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145112
+X-GitHub-Login: thielema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gkrellm/default.nix b/pkgs/applications/misc/gkrellm/default.nix
-> @@ -15,8 +15,6 @@
->  , wrapGAppsHook
->  }:
->  
-> -with lib;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
 
-there is a `optionals` below that needs to be changed to `lib.optionals` or `lib.optional`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145112
+base-commit: 5be0c169e20841b9febf9f09346a4e1658e42039
