@@ -1,46 +1,66 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] jigdo: cleanup meta, remove comment
-Date: Mon, 08 Nov 2021 19:37:12 +0000
-Message-ID: <145101.patch.284818cd17a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] loxodo: cleanup usage of python2, switch to fetchFromGitHub
+Date: Mon, 08 Nov 2021 19:37:13 +0000
+Message-ID: <145101.patch.43163844c093@nixpkgs.nixlore.dev>
 In-Reply-To: <145101@nixpkgs.nixlore.dev>
 References: <145101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145101/commits/284818cd17a6e7b5284b200703a4f0ac4b81367f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145101/commits/43163844c093c0d9b0b814b9bceea863efe2c9c9
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/jigdo/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/loxodo/default.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/misc/jigdo/default.nix b/pkgs/applications/misc/jigdo/default.nix
-index 0f5a9aa0d826..9e07193cdb7f 100644
---- a/pkgs/applications/misc/jigdo/default.nix
-+++ b/pkgs/applications/misc/jigdo/default.nix
-@@ -4,7 +4,6 @@ stdenv.mkDerivation rec {
-   pname = "jigdo";
-   version = "0.7.3";
+diff --git a/pkgs/applications/misc/loxodo/default.nix b/pkgs/applications/misc/loxodo/default.nix
+index d304e39f9d7e..2e7a1365f4d2 100644
+--- a/pkgs/applications/misc/loxodo/default.nix
++++ b/pkgs/applications/misc/loxodo/default.nix
+@@ -1,19 +1,17 @@
+-{ lib, python27Packages, fetchgit }:
+-let
+-  py = python27Packages;
+-  python = py.python;
+-in
+-py.buildPythonApplication {
++{ lib, python2, fetchFromGitHub }:
++
++python2.pkgs.buildPythonApplication {
+   pname = "loxodo";
+-  version = "0.20150124";
++  version = "unstable-2015-01-24";
  
--  # Debian sources
-   src = fetchurl {
-     url = "http://ftp.de.debian.org/debian/pool/main/j/jigdo/jigdo_${version}.orig.tar.gz";
-     sha256 = "1qvqzgzb0dzq82fa1ffs6hyij655rajnfwkljk1y0mnkygnha1xv";
-@@ -22,10 +21,11 @@ stdenv.mkDerivation rec {
+-  src = fetchgit {
+-    url = "https://github.com/sommer/loxodo.git";
++  src = fetchFromGitHub {
++    owner = "sommer";
++    repo = "loxodo";
+     rev = "6c56efb4511fd6f645ad0f8eb3deafc8071c5795";
+     sha256 = "1cg0dfcv57ps54f1a0ksib7hgkrbdi9q699w302xyyfyvjcb5dd2";
+   };
  
-   configureFlags = [ "--without-libdb" ];
+-  propagatedBuildInputs = with py; [ wxPython ];
++  propagatedBuildInputs = with python2.pkgs; [ wxPython ];
  
--  meta = {
-+  meta = with lib; {
-     description = "Download utility that can fetch files from several sources simultaneously";
--    homepage = "http://atterer.net/jigdo/";
--    license = lib.licenses.gpl2;
--    platforms = lib.platforms.unix;
-+    homepage = "http://atterer.org/jigdo/";
-+    license = licenses.gpl2Only;
-+    platforms = platforms.unix;
+   postInstall = ''
+     mv $out/bin/loxodo.py $out/bin/loxodo
+@@ -22,7 +20,7 @@ py.buildPythonApplication {
+     [Desktop Entry]
+     Type=Application
+     Exec=$out/bin/loxodo
+-    Icon=$out/lib/${python.libPrefix}/site-packages/resources/loxodo-icon.png
++    Icon=$out/lib/${python2.libPrefix}/site-packages/resources/loxodo-icon.png
+     Name=Loxodo
+     GenericName=Password Vault
+     Categories=Application;Other;
+@@ -34,5 +32,6 @@ py.buildPythonApplication {
+     homepage = "https://www.christoph-sommer.de/loxodo/";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
 +    maintainers = with maintainers; [ ];
    };
  }
