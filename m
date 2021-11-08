@@ -1,31 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.pytorch-bin: 1.9.1 -> 1.10.0
-Date: Mon, 08 Nov 2021 09:28:25 +0000
-Message-ID: <143525.rc744541014@nixpkgs.nixlore.dev>
-In-Reply-To: <143525.patch.14c30c8521a8@nixpkgs.nixlore.dev>
-References: <143525@nixpkgs.nixlore.dev> <143525.patch.14c30c8521a8@nixpkgs.nixlore.dev>
+Date: Mon, 08 Nov 2021 09:29:56 +0000
+Message-ID: <143525.rc744542277@nixpkgs.nixlore.dev>
+In-Reply-To: <143525.patch.4d8d026e15e2@nixpkgs.nixlore.dev>
+References: <143525@nixpkgs.nixlore.dev> <143525.patch.4d8d026e15e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525#discussion_r744541014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525#discussion_r744542277
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/libtorch/prefetch.sh b/pkgs/development/libraries/science/math/libtorch/prefetch.sh
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/python-modules/torchaudio/bin.nix b/pkgs/development/python-modules/torchaudio/bin.nix
+> @@ -0,0 +1,60 @@
 > [...]
+> +, isPy39
+> +, patchelf
+> +, python
+> +, pytorch-bin
+> +}:
 > +
-> +for url_and_key in "${url_and_key_list[@]}"; do
-> +  key=$(echo "$url_and_key" | cut -d' ' -f1)
-> +  url=$(echo "$url_and_key" | cut -d' ' -f2)
-> +  name=$(echo "$url_and_key" | cut -d' ' -f3)
-> +
-> +  echo "prefetching ${url}..."
-> +  hash=$(nix hash to-sri --type sha256 `nix-prefetch-url --unpack "$url" --name "$name"`)
+> +let
+> +  pyVerNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
 
 ```suggestion
-  hash=$(nix hash to-sri --type sha256 $(nix-prefetch-url --unpack "$url" --name "$name"))
+  pyVerNoDot = lib.replaceStrings [ "." ] [ "" ] python.pythonVersion;
 ```
-
-This requires nix-command to be enabled on the latest version where also sri hashes are shown.
