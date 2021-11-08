@@ -1,29 +1,15 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "liji-canva" <liji-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] handbrake: mark broken on darwin < 10.13
-Date: Mon, 08 Nov 2021 00:53:06 +0000
-Message-ID: <145026.patch.772069c28760@nixpkgs.nixlore.dev>
-In-Reply-To: <145026@nixpkgs.nixlore.dev>
-References: <145026@nixpkgs.nixlore.dev>
+Subject: Re: The `freeimage` package does not build on M1 Macbook
+Date: Mon, 08 Nov 2021 00:57:10 +0000
+Message-ID: <144701.c962722724@nixpkgs.nixlore.dev>
+In-Reply-To: <144701@nixpkgs.nixlore.dev>
+References: <144701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145026/commits/772069c287600817e9ec64ab5e459b57a847b2f6
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144701#issuecomment-962722724
+X-GitHub-Login: liji-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/handbrake/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-index 38f85625bd05..ce64a702379c 100644
---- a/pkgs/applications/video/handbrake/default.nix
-+++ b/pkgs/applications/video/handbrake/default.nix
-@@ -228,5 +228,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ Anton-Latukha wmertens ];
-     platforms = with platforms; unix;
-+    broken = stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13";
-   };
- }
+Ping the maintainers @viric @L-as  Thanks.
