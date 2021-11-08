@@ -1,23 +1,22 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-httpauth: 4.4.0 -> 4.5.0
-Date: Mon, 08 Nov 2021 10:58:49 +0000
-Message-ID: <145054.rc744614100@nixpkgs.nixlore.dev>
-In-Reply-To: <145054.rc744605796@nixpkgs.nixlore.dev>
-References: <145054@nixpkgs.nixlore.dev> <145054.rc744605796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagutil: fix build
+Date: Mon, 08 Nov 2021 11:04:32 +0000
+Message-ID: <144765.rc744618277@nixpkgs.nixlore.dev>
+In-Reply-To: <144765.rc744602431@nixpkgs.nixlore.dev>
+References: <144765@nixpkgs.nixlore.dev> <144765.rc744602431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145054#discussion_r744614100
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144765#discussion_r744618277
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-httpauth/default.nix b/pkgs/development/python-modules/flask-httpauth/default.nix
-> @@ -1,16 +1,18 @@
-> -{ lib, python, isPy3k, buildPythonPackage, fetchPypi, flask }:
-> +{ lib, python, isPy3k, buildPythonPackage, fetchPypi, pytest, flask }:
+> diff --git a/pkgs/applications/audio/tagutil/default.nix b/pkgs/applications/audio/tagutil/default.nix
+> @@ -30,6 +30,11 @@ stdenv.mkDerivation rec {
+>      zlib
+>    ];
 >  
->  buildPythonPackage rec {
->    pname = "Flask-HTTPAuth";
+> +  prePatch = ''
 
-Thanks for your feedback. I changed the package name and the source's `pname` accordingly.
+ok
