@@ -1,21 +1,21 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 2.27.1 -> 2.30.3
-Date: Mon, 08 Nov 2021 16:21:39 +0000
-Message-ID: <141477.c963322481@nixpkgs.nixlore.dev>
-In-Reply-To: <141477@nixpkgs.nixlore.dev>
-References: <141477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] writeShellApplication: init
+Date: Mon, 08 Nov 2021 20:21:17 +0000
+Message-ID: <141400.c963540527@nixpkgs.nixlore.dev>
+In-Reply-To: <141400@nixpkgs.nixlore.dev>
+References: <141400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141477#issuecomment-963322481
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400#issuecomment-963540527
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems this is ready to merge. We can do the 2.31.0 upgrade in another PR. Merging in now...
+Tried to resist commenting because I don't want my fuzzy thoughts to drag a material improvement back to the bikeshed, but there's one bit I want to tease out now in the hopes that this plants seeds for later.
 
-Oh, didn't notice a new version had come out. Sorry!
-Hopefully it can be fixed soon. Seems annoying that Prometheus cannot settle on anything, and keeps changing it around.
-But what can one do ... :)
+I think I see at least two tensions that make this resist comfortable naming:
+1. the distinction is _how_ (or 3 hows), which doesn't readily fit in the what-heavy naming conventions?
+2. the focus is best practices and sane defaults, but naming it by adding 1-3 qualifications would imply progressively narrower use-cases?
 
-Thanks for merging @basvandijk ! :)
+This isn't the right time, but at some point I think it would be good to consolidate these names/implementations to avoid overwhelming new users with runaway combinatorial names.
