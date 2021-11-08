@@ -1,19 +1,28 @@
 From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] imgbrd-grabber: 7.5.1 -> 7.6.2
-Date: Sun, 07 Nov 2021 22:12:09 +0000
-Message-ID: <142372.c962689661@nixpkgs.nixlore.dev>
+Date: Mon, 08 Nov 2021 02:03:53 +0000
+Message-ID: <142372.c962747646@nixpkgs.nixlore.dev>
 In-Reply-To: <142372@nixpkgs.nixlore.dev>
 References: <142372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142372#issuecomment-962689661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142372#issuecomment-962747646
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> qscintilla seems to be causing the segfault, I disabled that now.
+@mkg20001 Okay, this took me _way_ longer than it should have....
+```
+> nix search qscintilla
 
-Spoke to @bionus and they mentioned that Grabber doesn't currently include QScintilla on Linux, anyway, so this should be fine :+1:
+* nixos.qscintilla (qscintilla-qt4)
+  A Qt port of the Scintilla text editing library
 
-Source: https://github.com/Bionus/imgbrd-grabber/blob/b4e40fbdbd31f3ebeff7ec557322ed21c0c2d222/src/gui/CMakeLists.txt#L9
+* nixpkgs.libsForQt5.qscintilla (qscintilla-qt5)
+  A Qt port of the Scintilla text editing library
+  ```
+  
+It looks like `qscintilla` refers to `qscintilla-qt4`
+I'm not sure mixing major Qt version is something that _ever_ works, as far as I know.
+If we match Qt versions by using `libsForQt5.qscintilla`, the application seems to run fine
