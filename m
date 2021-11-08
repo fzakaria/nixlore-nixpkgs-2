@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: fix --install-bootloader
-Date: Mon, 08 Nov 2021 15:19:57 +0000
-Message-ID: <144429.c963263607@nixpkgs.nixlore.dev>
-In-Reply-To: <144429@nixpkgs.nixlore.dev>
-References: <144429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Mon, 08 Nov 2021 15:21:35 +0000
+Message-ID: <144197.c963265150@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144429#issuecomment-963263607
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-963265150
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you can track the pr at  https://nixpk.gs/pr-tracker.html?pr=144422
+Can someone take a look why the basic eval check fails for darwin? I just restarted it incase it was already fixed.
