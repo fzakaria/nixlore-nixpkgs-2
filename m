@@ -1,41 +1,62 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dunst: 1.7.0 -> 1.7.1
-Date: Mon, 08 Nov 2021 07:48:18 +0000
-Message-ID: <145041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dunst: 1.7.0 -> 1.7.1
+Date: Mon, 08 Nov 2021 07:48:19 +0000
+Message-ID: <145041.patch.8adc5dddd817@nixpkgs.nixlore.dev>
+In-Reply-To: <145041@nixpkgs.nixlore.dev>
+References: <145041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145041/commits/8adc5dddd817e25526fa117b27e30f91de533109
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-dunst: 1.7.0 -> 1.7.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145041
-base-commit: 2de888a972be0747c29a23de73a092fd0e558677
+ pkgs/applications/misc/dunst/default.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/misc/dunst/default.nix b/pkgs/applications/misc/dunst/default.nix
+index 67753b6e3710..49c43d47741f 100644
+--- a/pkgs/applications/misc/dunst/default.nix
++++ b/pkgs/applications/misc/dunst/default.nix
+@@ -3,27 +3,20 @@
+ , cairo, dbus, systemd, gdk-pixbuf, glib, libX11, libXScrnSaver
+ , wayland, wayland-protocols
+ , libXinerama, libnotify, pango, xorgproto, librsvg
++, testVersion, dunst
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "dunst";
+-  version = "1.7.0";
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dunst-project";
+     repo = "dunst";
+     rev = "v${version}";
+-    sha256 = "sha256-BWbvGetXXCXbfPRY+u6gEfzBmX8PLSnI6a5vfCByiC0=";
++    sha256 = "0v15fhwzcg7zfn092sry0f4qb6dccz9bb312y9dadg745wf3n9qw";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # fixes double free (https://github.com/dunst-project/dunst/issues/957)
+-      url = "https://github.com/dunst-project/dunst/commit/dc8efbbaff0e9ba881fa187a01bfe5c033fbdcf9.patch";
+-      sha256 = "sha256-xuODOFDP9Eqr3g8OtNnaMmTihhurfj2NLeZPr0TF4vY=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ perl pkg-config which systemd makeWrapper ];
+ 
+   buildInputs = [
+@@ -47,6 +40,8 @@ stdenv.mkDerivation rec {
+       --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE"
+   '';
+ 
++  passthru.tests.version = testVersion { package = dunst; };
++
+   meta = with lib; {
+     description = "Lightweight and customizable notification daemon";
+     homepage = "https://dunst-project.org/";
