@@ -1,42 +1,32 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coreutils: skip failing test
-Date: Mon, 08 Nov 2021 19:09:57 +0000
-Message-ID: <145097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreutils: disable flaky test
+Date: Mon, 08 Nov 2021 19:09:58 +0000
+Message-ID: <145097.patch.e33a1fc5fd21@nixpkgs.nixlore.dev>
+In-Reply-To: <145097@nixpkgs.nixlore.dev>
+References: <145097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145097/commits/e33a1fc5fd21cd0f0e8800a55023fa06c6a63039
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-One coreutils test keeps on failing for no apparent reason. I've seen it in several PRs, but the latest one is https://github.com/NixOS/nixpkgs/pull/142860
-(which is an unrelated change).
-I'm not sure where the best place to disable it is.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145097
-base-commit: 3a3bdc57e48b897441e50e6b877031906dfce6dc
+ pkgs/tools/misc/coreutils/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index 58421a50a19a..e56b0aa41f25 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -74,6 +74,9 @@ stdenv.mkDerivation (rec {
+     sed '2i print "Skipping id zero test"; exit 77' -i ./tests/id/zero.sh
+     sed '2i print "Skipping misc help-versiob test"; exit 77' -i ./tests/misc/help-version.sh
+     sed '2i print "Skipping chown separator test"; exit 77' -i ./tests/chown/separator.sh
++
++    # intermittent failures on builders, unknown reason
++    sed '2i echo Skipping du basic test && exit 77' -i ./tests/du/basic.sh
+   '' + (optionalString (stdenv.hostPlatform.libc == "musl") (lib.concatStringsSep "\n" [
+     ''
+       echo "int main() { return 77; }" > gnulib-tests/test-parse-datetime.c
