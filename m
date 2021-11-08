@@ -1,27 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
-Date: Mon, 08 Nov 2021 15:01:33 +0000
-Message-ID: <144955.rc744808935@nixpkgs.nixlore.dev>
-In-Reply-To: <144955.rc744189830@nixpkgs.nixlore.dev>
-References: <144955@nixpkgs.nixlore.dev> <144955.rc744189830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages: fix some packages for cross-compilation
+Date: Mon, 08 Nov 2021 15:19:56 +0000
+Message-ID: <145033.rc744826358@nixpkgs.nixlore.dev>
+In-Reply-To: <145033.patch.ceebd60ceffb@nixpkgs.nixlore.dev>
+References: <145033@nixpkgs.nixlore.dev> <145033.patch.ceebd60ceffb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#discussion_r744808935
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145033#discussion_r744826358
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pur/default.nix b/pkgs/development/python-modules/pur/default.nix
-> @@ -1,19 +1,26 @@
-> [...]
-> +let
-> +  py = python3.override {
-> +    packageOverrides = self: super: {
-> +      click = self.callPackage ../../../development/python-modules/click/7.nix { };
-> +    };
-> +  };
-> +in
-> +with py.pkgs;
+> diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
+> @@ -17,8 +17,8 @@ buildDunePackage rec {
+>      sha256 = "0cq2qy23sa1a5zk6nja3c652mp29i84yfrkcwks6i8sdqwli36jy";
+>    };
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> -  buildInputs = [ cppo dune-configurator ]
+> +  nativeBuildInputs = [ pkg-config cppo dune-configurator ];
+> +  buildInputs = [ ]
+>     ++ optional (!versionAtLeast ocaml.version "4.08") ocaml-syntax-shims
 
-It should be consistent across an entire interpreter version. There should not be 2 different versions exposed to the same interpreter.
+```suggestion
+  buildInputs = optional (!versionAtLeast ocaml.version "4.08") ocaml-syntax-shims
+```
