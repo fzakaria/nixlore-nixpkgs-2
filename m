@@ -1,21 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] replace mkYarnModules with yarnSetupHook
-Date: Mon, 08 Nov 2021 10:52:47 +0000
-Message-ID: <145004.rc744609481@nixpkgs.nixlore.dev>
-In-Reply-To: <145004.rc744608589@nixpkgs.nixlore.dev>
-References: <145004@nixpkgs.nixlore.dev> <145004.rc744608589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zeroconf: 0.36.11 -> 0.36.12
+Date: Mon, 08 Nov 2021 10:55:52 +0000
+Message-ID: <144715.merged.1636368952@nixpkgs.nixlore.dev>
+In-Reply-To: <144715@nixpkgs.nixlore.dev>
+References: <144715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004#discussion_r744609481
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144715
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/plausible/package.json b/pkgs/servers/web-apps/plausible/package.json
-> @@ -1,57 +0,0 @@
-> -{
-> -  "repository": {},
-> -  "license": "MIT",
-
-mkYarnModules requires a version number in package.json, but yarnSetupHook does not
+Merged into master as dd9a58e9e9645a3e5e754b90a2d9694ccb168a8e.
