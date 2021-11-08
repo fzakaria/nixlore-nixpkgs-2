@@ -1,33 +1,28 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
-Date: Mon, 08 Nov 2021 13:39:26 +0000
-Message-ID: <144955.rc744732077@nixpkgs.nixlore.dev>
-In-Reply-To: <144955.rc744672053@nixpkgs.nixlore.dev>
-References: <144955@nixpkgs.nixlore.dev> <144955.rc744672053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sanic: disable failing tests on aarch64-linux
+Date: Mon, 08 Nov 2021 13:47:54 +0000
+Message-ID: <145022.rc744739187@nixpkgs.nixlore.dev>
+In-Reply-To: <145022.rc744705625@nixpkgs.nixlore.dev>
+References: <145022@nixpkgs.nixlore.dev> <145022.rc744705625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#discussion_r744732077
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145022#discussion_r744739187
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pur/default.nix b/pkgs/development/python-modules/pur/default.nix
-> @@ -1,19 +1,26 @@
-> [...]
-> +  py = python3.override {
-> +    packageOverrides = self: super: {
-> +      click = self.callPackage ../../../development/python-modules/click/7.nix { };
-> +    };
-> +  };
-> +  inherit (py.pkgs) buildPythonPackage click pytestCheckHook;
-> +in
-> +
+> diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+> @@ -87,6 +87,16 @@ buildPythonPackage rec {
+>    ] ++ lib.optionals stdenv.isDarwin [
+>      # https://github.com/sanic-org/sanic/issues/2298
+>      "test_no_exceptions_when_cancel_pending_request"
+> +  ] ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
+> +    "test_server_run"
+> +    "test_host_port"
+> +    "test_num_workers"
+> +    "test_access_logs"
 
-Thank you for this detailed explanation! 
-As I already said in the description, this python module does not work with click versions 8.0 or higher.
-The maintainers are aware of this, and have promised to fix it but no progress has been made in the last two months. 
+https://hydra.nixos.org/build/157553084/nixlog/1
 
-I only saw this package failing on hydra, and thought the fix was trivial, not knowing it could cause problems.
-
-As a workaround, is what I suggested [here](https://github.com/NixOS/nixpkgs/pull/144955#discussion_r744192060) a valid alternative?
+I think at least some of them are related to timing errors, maybe because aarch64 is slower than x86_64 :thinking: (I don't know which machines are Hydra running for aarch64).
