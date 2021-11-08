@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/agate: init
-Date: Mon, 08 Nov 2021 16:24:26 +0000
-Message-ID: <141650.rc744888620@nixpkgs.nixlore.dev>
-In-Reply-To: <141650.patch.354b24078289@nixpkgs.nixlore.dev>
-References: <141650@nixpkgs.nixlore.dev> <141650.patch.354b24078289@nixpkgs.nixlore.dev>
+Date: Mon, 08 Nov 2021 16:33:51 +0000
+Message-ID: <141650.rc744897308@nixpkgs.nixlore.dev>
+In-Reply-To: <141650.rc744888620@nixpkgs.nixlore.dev>
+References: <141650@nixpkgs.nixlore.dev> <141650.rc744888620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141650#discussion_r744888620
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141650#discussion_r744897308
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -    changelog = "https://proxy.vulpes.one/gemini/qwertqwefsday.eu/agate.gmi";
 > +    homepage = "gemini://qwertqwefsday.eu/agate.gmi";
 
-This link should be visitable from search.nixos.org.
+We went over this previously where I put this proxy for you and then it died.
+
+They put their homepage as this gemini address so I insist it stays
+It is not weird to expect someone looking at gemini servers to have a gemini client.
+There are also ftp links and as mentioned previously a gopher link
