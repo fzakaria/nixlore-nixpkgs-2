@@ -1,288 +1,30 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "fx-chun" <fx-chun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luajit_2_0: 2.0.5-2021-07-27 -> 2.0.5-2021-10-02, luajit_2_1: 2.1.0-2021-08-12 -> 2.1.0-2021-10-27
-Date: Mon, 08 Nov 2021 17:57:29 +0000
-Message-ID: <144966.c963415981@nixpkgs.nixlore.dev>
-In-Reply-To: <144966@nixpkgs.nixlore.dev>
-References: <144966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weylus: add pipewire gst plugins to GST_PLUGIN_PATH
+Date: Mon, 08 Nov 2021 18:04:09 +0000
+Message-ID: <145051.rc744970437@nixpkgs.nixlore.dev>
+In-Reply-To: <145051.rc744767354@nixpkgs.nixlore.dev>
+References: <145051@nixpkgs.nixlore.dev> <145051.rc744767354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144966#issuecomment-963415981
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145051#discussion_r744970437
+X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/graphics/weylus/default.nix b/pkgs/applications/graphics/weylus/default.nix
+> @@ -9,6 +9,9 @@
+>  , copyDesktopItems
+>  , fontconfig
+>  , libpng
+> +, pipewireSupport ? true
 
-  24 packages marked as broken and skipped:
+> Why would you want to disable this?
 
-- gimpPlugins.exposureBlend
-- gimpPlugins.texturize
-- glimpsePlugins.exposureBlend
-- glimpsePlugins.texturize
-- hawkthorne
-- linuxKernel.packages.hardkernel_4_14.bcc
-- linuxKernel.packages.hardkernel_4_14.bpftrace
-- linuxKernel.packages.hardkernel_4_14.sysdig
-- linuxKernel.packages.linux_4_4.sysdig
-- linuxKernel.packages.linux_4_9.sysdig
-- linuxKernel.packages.linux_testing_bcachefs.bcc
-- linuxKernel.packages.linux_testing_bcachefs.bpftrace
-- linuxKernel.packages.linux_testing_bcachefs.oci-seccomp-bpf-hook
-- linuxKernel.packages.linux_testing_bcachefs.sysdig
-- linuxPackages_hardkernel_latest.bcc
-- linuxPackages_hardkernel_latest.bpftrace
-- linuxPackages_hardkernel_latest.sysdig
-- linuxPackages_testing_bcachefs.bcc
-- linuxPackages_testing_bcachefs.bpftrace
-- linuxPackages_testing_bcachefs.oci-seccomp-bpf-hook
-- linuxPackages_testing_bcachefs.sysdig
-- love_0_9
-- luajitPackages.digestif
-- luajitPackages.luaffi
+I suppose you wouldn't. Removed arg.
 
-  8 packages failed to build:
+> Does this package build on darwin?
+>
+> Also why is there no meta.platforms set.
 
-- linuxKernel.packages.linux_4_14.bpftrace
-- linuxPackages_hardened.bcc (linuxPackages_5_10_hardened.bcc)
-- linuxPackages_hardened.bpftrace (linuxPackages_5_10_hardened.bpftrace)
-- linuxPackages_hardened.oci-seccomp-bpf-hook (linuxPackages_5_10_hardened.oci-seccomp-bpf-hook)
-- linuxPackages_hardened.sysdig (linuxPackages_5_10_hardened.sysdig)
-- linuxPackages_5_4_hardened.sysdig (linuxKernel.packages.linux_5_4_hardened.sysdig)
-- minetest (minetestclient_5)
-- obs-studio-plugins.obs-ndi
-
-  232 packages built:
-
-- _90secondportraits
-- arcan.all-wrapped
-- arcan.arcan
-- arcan.arcan-wrapped
-- arcan.durden-wrapped
-- arcan.pipeworld-wrapped
-- arcan.prio-wrapped
-- arcan.xarcan
-- cgit
-- enlightenment.econnman
-- enlightenment.efl
-- enlightenment.enlightenment
-- enlightenment.ephoto
-- enlightenment.evisum
-- enlightenment.rage
-- enlightenment.terminology
-- gegl
-- gimp (gimpPlugins.gimp)
-- gimp-with-plugins
-- gimpPlugins.farbfeld
-- gimpPlugins.fourier
-- gimpPlugins.gap
-- gimpPlugins.gimplensfun
-- gimpPlugins.gmic (glimpsePlugins.gmic)
-- gimpPlugins.lightning
-- gimpPlugins.lqrPlugin
-- gimpPlugins.resynthesizer
-- gimpPlugins.waveletSharpen
-- glimpse (glimpsePlugins.gimp)
-- glimpse-with-plugins
-- glimpsePlugins.farbfeld
-- glimpsePlugins.fourier
-- glimpsePlugins.gap
-- glimpsePlugins.gimplensfun
-- glimpsePlugins.lightning
-- glimpsePlugins.lqrPlugin
-- glimpsePlugins.resynthesizer
-- glimpsePlugins.waveletSharpen
-- gnome-photos (gnome.gnome-photos)
-- gnvim
-- knot-resolver
-- koreader
-- linuxKernel.packages.linux_4_14.bcc
-- linuxKernel.packages.linux_4_14.sysdig
-- linuxPackages_4_14_hardened.bcc (linuxKernel.packages.linux_4_14_hardened.bcc)
-- linuxPackages_4_14_hardened.bpftrace (linuxKernel.packages.linux_4_14_hardened.bpftrace)
-- linuxPackages_4_14_hardened.sysdig (linuxKernel.packages.linux_4_14_hardened.sysdig)
-- linuxKernel.packages.linux_4_19.bcc
-- linuxKernel.packages.linux_4_19.bpftrace
-- linuxKernel.packages.linux_4_19.sysdig
-- linuxPackages_4_19_hardened.bcc (linuxKernel.packages.linux_4_19_hardened.bcc)
-- linuxPackages_4_19_hardened.bpftrace (linuxKernel.packages.linux_4_19_hardened.bpftrace)
-- linuxPackages_4_19_hardened.sysdig (linuxKernel.packages.linux_4_19_hardened.sysdig)
-- linuxKernel.packages.linux_4_4.bcc
-- linuxKernel.packages.linux_4_4.bpftrace
-- linuxKernel.packages.linux_4_9.bcc
-- linuxKernel.packages.linux_4_9.bpftrace
-- linuxPackages.bcc (linuxKernel.packages.linux_5_10.bcc)
-- linuxPackages.bpftrace (linuxKernel.packages.linux_5_10.bpftrace)
-- linuxPackages.oci-seccomp-bpf-hook (linuxKernel.packages.linux_5_10.oci-seccomp-bpf-hook)
-- linuxPackages.sysdig (linuxKernel.packages.linux_5_10.sysdig)
-- linuxKernel.packages.linux_5_14.bcc
-- linuxKernel.packages.linux_5_14.bpftrace
-- linuxKernel.packages.linux_5_14.oci-seccomp-bpf-hook
-- linuxKernel.packages.linux_5_14.sysdig
-- linuxPackages_5_14_hardened.bcc (linuxKernel.packages.linux_5_14_hardened.bcc)
-- linuxPackages_5_14_hardened.bpftrace (linuxKernel.packages.linux_5_14_hardened.bpftrace)
-- linuxPackages_5_14_hardened.oci-seccomp-bpf-hook (linuxKernel.packages.linux_5_14_hardened.oci-seccomp-bpf-hook)
-- linuxPackages_5_14_hardened.sysdig (linuxKernel.packages.linux_5_14_hardened.sysdig)
-- linuxPackages_latest.bcc (linuxKernel.packages.linux_5_15.bcc)
-- linuxPackages_latest.bpftrace (linuxKernel.packages.linux_5_15.bpftrace)
-- linuxPackages_latest.oci-seccomp-bpf-hook (linuxKernel.packages.linux_5_15.oci-seccomp-bpf-hook)
-- linuxPackages_latest.sysdig (linuxKernel.packages.linux_5_15.sysdig)
-- linuxKernel.packages.linux_5_4.bcc
-- linuxKernel.packages.linux_5_4.bpftrace
-- linuxKernel.packages.linux_5_4.oci-seccomp-bpf-hook
-- linuxKernel.packages.linux_5_4.sysdig
-- linuxPackages_5_4_hardened.bcc (linuxKernel.packages.linux_5_4_hardened.bcc)
-- linuxPackages_5_4_hardened.bpftrace (linuxKernel.packages.linux_5_4_hardened.bpftrace)
-- linuxPackages_5_4_hardened.oci-seccomp-bpf-hook (linuxKernel.packages.linux_5_4_hardened.oci-seccomp-bpf-hook)
-- linuxPackages_latest-libre.bcc (linuxKernel.packages.linux_latest_libre.bcc)
-- linuxPackages_latest-libre.bpftrace (linuxKernel.packages.linux_latest_libre.bpftrace)
-- linuxPackages_latest-libre.oci-seccomp-bpf-hook (linuxKernel.packages.linux_latest_libre.oci-seccomp-bpf-hook)
-- linuxPackages_latest-libre.sysdig (linuxKernel.packages.linux_latest_libre.sysdig)
-- linuxPackages-libre.bcc (linuxKernel.packages.linux_libre.bcc)
-- linuxPackages-libre.bpftrace (linuxKernel.packages.linux_libre.bpftrace)
-- linuxPackages-libre.oci-seccomp-bpf-hook (linuxKernel.packages.linux_libre.oci-seccomp-bpf-hook)
-- linuxPackages-libre.sysdig (linuxKernel.packages.linux_libre.sysdig)
-- linuxPackages_lqx.bcc (linuxKernel.packages.linux_lqx.bcc)
-- linuxPackages_lqx.bpftrace (linuxKernel.packages.linux_lqx.bpftrace)
-- linuxPackages_lqx.oci-seccomp-bpf-hook (linuxKernel.packages.linux_lqx.oci-seccomp-bpf-hook)
-- linuxPackages_lqx.sysdig (linuxKernel.packages.linux_lqx.sysdig)
-- linuxPackages_xanmod.bcc (linuxKernel.packages.linux_xanmod.bcc)
-- linuxPackages_xanmod.bpftrace (linuxKernel.packages.linux_xanmod.bpftrace)
-- linuxPackages_xanmod.oci-seccomp-bpf-hook (linuxKernel.packages.linux_xanmod.oci-seccomp-bpf-hook)
-- linuxPackages_xanmod.sysdig (linuxKernel.packages.linux_xanmod.sysdig)
-- linuxPackages_zen.bcc (linuxKernel.packages.linux_zen.bcc)
-- linuxPackages_zen.bpftrace (linuxKernel.packages.linux_zen.bpftrace)
-- linuxPackages_zen.oci-seccomp-bpf-hook (linuxKernel.packages.linux_zen.oci-seccomp-bpf-hook)
-- linuxPackages_zen.sysdig (linuxKernel.packages.linux_zen.sysdig)
-- love (love_0_10)
-- love_11
-- luabind_luajit
-- luajit (luajitPackages.lua ,luajit_2_1)
-- luajitPackages.alt-getopt
-- luajitPackages.argparse
-- luajitPackages.basexx
-- luajitPackages.binaryheap
-- luajitPackages.bit32
-- luajitPackages.busted
-- luajitPackages.cassowary
-- luajitPackages.cjson (luajitPackages.lua-cjson)
-- luajitPackages.compat53
-- luajitPackages.cosmo
-- luajitPackages.coxpcall
-- luajitPackages.cqueues
-- luajitPackages.cyrussasl
-- luajitPackages.dkjson
-- luajitPackages.fifo
-- luajitPackages.gitsigns-nvim
-- luajitPackages.http
-- luajitPackages.inspect
-- luajitPackages.ldbus
-- luajitPackages.ldoc
-- luajitPackages.lgi
-- luajitPackages.linenoise
-- luajitPackages.ljsyscall
-- luajitPackages.lpeg
-- luajitPackages.lpeg_patterns
-- luajitPackages.lpeglabel
-- luajitPackages.lpty
-- luajitPackages.lrexlib-gnu
-- luajitPackages.lrexlib-pcre
-- luajitPackages.lrexlib-posix
-- luajitPackages.lua-cmsgpack
-- luajitPackages.lua-iconv
-- luajitPackages.lua-lsp
-- luajitPackages.lua-messagepack
-- luajitPackages.lua-resty-http
-- luajitPackages.lua-resty-jwt
-- luajitPackages.lua-resty-openidc
-- luajitPackages.lua-resty-openssl
-- luajitPackages.lua-resty-session
-- luajitPackages.lua-term
-- luajitPackages.lua-toml
-- luajitPackages.lua-yajl
-- luajitPackages.lua-zlib
-- luajitPackages.lua_cliargs
-- luajitPackages.luabitop
-- luajitPackages.luacheck
-- luajitPackages.luacov
-- luajitPackages.luadbi
-- luajitPackages.luadbi-mysql
-- luajitPackages.luadbi-postgresql
-- luajitPackages.luadbi-sqlite3
-- luajitPackages.luaepnf
-- luajitPackages.luaevent
-- luajitPackages.luaexpat
-- luajitPackages.luafilesystem
-- luajitPackages.lualogging
-- luajitPackages.luaossl
-- luajitPackages.luaposix
-- luajitPackages.luarepl
-- luajitPackages.luarocks
-- luajitPackages.luarocks-3_7
-- luajitPackages.luarocks-nix
-- luajitPackages.luasec
-- luajitPackages.luasocket
-- luajitPackages.luasql-sqlite3
-- luajitPackages.luassert
-- luajitPackages.luasystem
-- luajitPackages.luautf8
-- luajitPackages.luazip
-- luajitPackages.luuid
-- luajitPackages.luv
-- luajitPackages.luxio
-- luajitPackages.lyaml
-- luajitPackages.markdown
-- luajitPackages.mediator_lua
-- luajitPackages.moonscript
-- luajitPackages.mpack
-- luajitPackages.nvim-client
-- luajitPackages.penlight
-- luajitPackages.plenary-nvim
-- luajitPackages.rapidjson
-- luajitPackages.readline
-- luajitPackages.say
-- luajitPackages.std-_debug
-- luajitPackages.std-normalize
-- luajitPackages.stdlib
-- luajitPackages.vicious
-- luajitPackages.vstruct
-- luajitPackages.wrapLua
-- luajit_2_0
-- luakit
-- mari0
-- minetestclient_4
-- minetestserver_4
-- minetestserver_5
-- mrrescue
-- neovim-qt
-- neovim-qt-unwrapped
-- neovim-remote
-- neovim-unwrapped
-- ntopng
-- nvimpager
-- obs-studio
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-nvfbc
-- obs-studio-plugins.obs-websocket
-- obs-studio-plugins.wlrobs
-- openmw-tes3mp
-- orthorobot
-- pdns-recursor
-- python38Packages.pythonefl
-- python39Packages.pythonefl
-- riko4
-- rspamd
-- sienna
-- snort
-- solarus
-- solarus-quest-editor
-- suricata
-- sysdig
-- the-powder-toy
-- valhalla
-- vimPlugins.minimap-vim
-- wrk
-- wrk2
+It *should*, however I don't have a machine to test on and the current derivation grabs the Linux binary in place of building it from source; it can be a future improvement. Added meta.platforms for x86_64 linux.
