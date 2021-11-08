@@ -1,27 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gaphor: init at 2.6.5
-Date: Mon, 08 Nov 2021 17:24:14 +0000
-Message-ID: <142708.rc744939919@nixpkgs.nixlore.dev>
-In-Reply-To: <142708.rc744932486@nixpkgs.nixlore.dev>
-References: <142708@nixpkgs.nixlore.dev> <142708.rc744932486@nixpkgs.nixlore.dev>
+Subject: Re: proj.x86_64-darwin build failing
+Date: Mon, 08 Nov 2021 19:10:04 +0000
+Message-ID: <142875.c963485938@nixpkgs.nixlore.dev>
+In-Reply-To: <142875@nixpkgs.nixlore.dev>
+References: <142875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142708#discussion_r744939919
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142875#issuecomment-963485938
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/generic/default.nix b/pkgs/development/python-modules/generic/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +, buildPythonPackage
-> +, pythonOlder
-> +, fetchPypi
-> +, poetry-core
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "generic";
-
-Ikr, I thought the same. If you have any recommendations, I would be happy to change it, because it is too "generic" :)
+I think we agreed in chat that we should disable these specific tests on darwin because none of us can reproduce this failure outside hydra, so I'm going to prepare a PR to do that **but** I think we need to keep this issue open until that has gone through and we can check that hydra's output is identical to our own builds. Otherwise we could be missing the fact that it's a genuinely broken output that's being built on hydra rather than just a dodgy test going wrong on hydra.
