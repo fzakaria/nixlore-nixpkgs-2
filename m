@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: skip failing test
-Date: Mon, 08 Nov 2021 20:56:13 +0000
-Message-ID: <145097.c963565310@nixpkgs.nixlore.dev>
-In-Reply-To: <145097@nixpkgs.nixlore.dev>
-References: <145097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Misc cleanups and minor formatting
+Date: Mon, 08 Nov 2021 20:56:19 +0000
+Message-ID: <145101.rc745086217@nixpkgs.nixlore.dev>
+In-Reply-To: <145101.patch.284818cd17a6@nixpkgs.nixlore.dev>
+References: <145101@nixpkgs.nixlore.dev> <145101.patch.284818cd17a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145097#issuecomment-963565310
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145101#discussion_r745086217
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I separated it and added a comment
+> diff --git a/pkgs/applications/misc/jigdo/default.nix b/pkgs/applications/misc/jigdo/default.nix
+> @@ -22,10 +21,11 @@ stdenv.mkDerivation rec {
+>  
+>    configureFlags = [ "--without-libdb" ];
+>  
+> -  meta = {
+> +  meta = with lib; {
+>      description = "Download utility that can fetch files from several sources simultaneously";
+>      homepage = "http://atterer.net/jigdo/";
+
+```suggestion
+    homepage = "http://atterer.org/jigdo/";
+```
