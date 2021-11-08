@@ -1,42 +1,94 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libepoxy: 1.5.4 -> 1.5.9
-Date: Mon, 08 Nov 2021 07:41:11 +0000
-Message-ID: <145039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epoxy: 1.5.4 -> 1.5.9
+Date: Mon, 08 Nov 2021 07:41:12 +0000
+Message-ID: <145039.patch.ce4cc9e40a36@nixpkgs.nixlore.dev>
+In-Reply-To: <145039@nixpkgs.nixlore.dev>
+References: <145039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145039/commits/ce4cc9e40a368db0c0be4887c341a69b1422cd4f
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With plasma 5.23.2, I get segfaults in kwin_wayland in epoxy.so, so let's try to bump epoxy. It causes a massive rebuild, so I haven't tried it out yet.
-
-Also, autotools -> meson as upstream no longer supports the former.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+autotools -> meson as upstream no longer supports the former.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145039
-base-commit: 40a54af0571d90f05e4f8c2e35b1b5c34aa6e0a6
+ .../libraries/libepoxy/default.nix            | 47 +++++++++++++------
+ 1 file changed, 33 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/libepoxy/default.nix b/pkgs/development/libraries/libepoxy/default.nix
+index 83b8ba8960d5..bd9520da1c4f 100644
+--- a/pkgs/development/libraries/libepoxy/default.nix
++++ b/pkgs/development/libraries/libepoxy/default.nix
+@@ -1,37 +1,56 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, utilmacros, python3
+-, libGL, libX11
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, utilmacros
++, python3
++, libGL
++, libX11
+ }:
+ 
+-with lib;
++let
++  inherit (lib) getLib optional optionalString;
+ 
++in
+ stdenv.mkDerivation rec {
+   pname = "libepoxy";
+-  version = "1.5.4";
++  version = "1.5.9";
+ 
+   src = fetchFromGitHub {
+     owner = "anholt";
+     repo = pname;
+     rev = version;
+-    sha256 = "0rmg0qlswn250h0arx434jh3hwzsr95lawanpmh1czsfvrcx59l6";
++    sha256 = "sha256-8rdmC8FZUkKkEvWPJIdfrBQHiwa81vl5tmVqRdU4UIY=";
+   };
+ 
+-  outputs = [ "out" "dev" ];
+-
+-  nativeBuildInputs = [ autoreconfHook pkg-config utilmacros python3 ];
+-  buildInputs = [ libGL libX11 ];
++  patches = [ ./libgl-path.patch ];
+ 
+-  preConfigure = optionalString stdenv.isDarwin ''
+-    substituteInPlace configure --replace build_glx=no build_glx=yes
++  postPatch = ''
++    patchShebangs src/*.py
++  ''
++  + optionalString stdenv.isDarwin ''
+     substituteInPlace src/dispatch_common.h --replace "PLATFORM_HAS_GLX 0" "PLATFORM_HAS_GLX 1"
+   '';
+ 
+-  patches = [ ./libgl-path.patch ];
++  outputs = [ "out" "dev" ];
++
++  nativeBuildInputs = [ meson ninja pkg-config utilmacros python3 ];
++
++  buildInputs = [ libGL libX11 ];
++
++  mesonFlags = [
++    "-Dtests=${if doCheck then "true" else "false"}"
++  ]
++  ++ optional stdenv.isDarwin "-Dglx=yes";
+ 
+   NIX_CFLAGS_COMPILE = ''-DLIBGL_PATH="${getLib libGL}/lib"'';
+ 
+-  doCheck = false; # needs X11
++  # tests are running from version 1.5.9
++  doCheck = true;
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A library for handling OpenGL function pointer management";
+     homepage = "https://github.com/anholt/libepoxy";
+     license = licenses.mit;
