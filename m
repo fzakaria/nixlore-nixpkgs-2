@@ -1,77 +1,40 @@
-From: "ajs124" <git@ajs124.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb: 10.6.3 -> 10.6.5
-Date: Mon, 08 Nov 2021 22:37:34 +0000
-Message-ID: <145127.patch.09d3d7fe360f@nixpkgs.nixlore.dev>
-In-Reply-To: <145127@nixpkgs.nixlore.dev>
-References: <145127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haskell.compiler.ghc{901,921,HEAD}: fix aarch64-darwin build
+Date: Mon, 08 Nov 2021 22:37:47 +0000
+Message-ID: <145128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145127/commits/09d3d7fe360f48f24e5d7543997784e39da4a642
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145128
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mariadb.com/kb/en/mariadb-1064-release-notes/
-https://mariadb.com/kb/en/mariadb-1065-release-notes/
----
- pkgs/servers/sql/mariadb/default.nix | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index cab0b70b64df..0034a831bfe2 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchFromGitHub, cmake, pkg-config, makeWrapper, ncurses, nixosTests
-+{ lib, stdenv, fetchzip, fetchFromGitHub, cmake, pkg-config, makeWrapper, ncurses, nixosTests
- , libiconv, openssl, pcre2, boost, judy, bison, libxml2, libkrb5, linux-pam, curl
- , libaio, libevent, jemalloc, cracklib, systemd, perl
- , bzip2, lz4, lzo, snappy, xz, zlib, zstd
-@@ -22,15 +22,11 @@ mariadb = server // {
- };
- 
- common = rec { # attributes common to both builds
--  version = "10.6.3";
--
--  src = fetchurl {
--    urls = [
--      "https://downloads.mariadb.org/f/mariadb-${version}/source/mariadb-${version}.tar.gz"
--      "https://downloads.mariadb.com/MariaDB/mariadb-${version}/source/mariadb-${version}.tar.gz"
--    ];
--    sha256 = "1nqq1g6h2gvsraqziv2qq42v7y6fzbfw357mh3d1zv7md9h2bhav";
--    name   = "mariadb-${version}.tar.gz";
-+  version = "10.6.5";
-+
-+  src = fetchzip {
-+    url = "https://downloads.mariadb.com/MariaDB/mariadb-${version}/source/mariadb-${version}.tar.gz";
-+    sha256 = "0rvcllbplgn92kr5n3qxfasnsqc8cn9ijm01fb7i7j2p9zxnfhig";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ]
-@@ -95,7 +91,6 @@ common = rec { # attributes common to both builds
-     rm "$out"/bin/{mariadb-config,mariadb_config,mysql_config}
-     rm -r $out/include
-     rm -r $out/lib/pkgconfig
--    rm -rf "$out"/share/aclocal
-   '';
- 
-   passthru.mysqlVersion = "5.7";
-@@ -135,8 +130,7 @@ client = stdenv.mkDerivation (common // {
-   ];
- 
-   postInstall = common.postInstall + ''
--    rm -rf "$out"/share/doc
--    rm "$out"/bin/{mysqltest,mytop}
-+    rm "$out"/bin/{mariadb-test,mysqltest}
-     libmysqlclient_path=$(readlink -f $out/lib/libmysqlclient${libExt})
-     rm "$out"/lib/{libmariadb${libExt},libmysqlclient${libExt},libmysqlclient_r${libExt}}
-     mv "$libmysqlclient_path" "$out"/lib/libmysqlclient${libExt}
-@@ -199,6 +193,7 @@ server = stdenv.mkDerivation (common // {
-   '';
- 
-   postInstall = common.postInstall + ''
-+    rm -rf "$out"/share/aclocal
-     chmod +x "$out"/bin/wsrep_sst_common
-     rm "$out"/bin/{mariadb-client-test,mariadb-test,mysql_client_test,mysqltest}
-   '' + optionalString withStorageMroonga ''
+- fix aarch64-darwin builds of haskell.compiler.ghc9{0,2}1 by applying the `autoSignDarwinBinariesHook ` change from `ghc/8.10.7.nix`
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145128
+base-commit: 1ccbefc4ca5efc22cb115ffe96655a782e2256de
