@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.7.3_=E2=86=92_1.9.0?=
-Date: Mon, 08 Nov 2021 09:44:18 +0000
-Message-ID: <144434.rc744554025@nixpkgs.nixlore.dev>
-In-Reply-To: <144434.rc741923942@nixpkgs.nixlore.dev>
-References: <144434@nixpkgs.nixlore.dev> <144434.rc741923942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pyscf: 1.7.6.post1 -> 2.0.1
+Date: Mon, 08 Nov 2021 09:55:23 +0000
+Message-ID: <144253.rc744563218@nixpkgs.nixlore.dev>
+In-Reply-To: <144253.rc743236626@nixpkgs.nixlore.dev>
+References: <144253@nixpkgs.nixlore.dev> <144253.rc743236626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144434#discussion_r744554025
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144253#discussion_r744563218
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
-> @@ -13,37 +13,36 @@
+> diff --git a/pkgs/development/python-modules/cppe/default.nix b/pkgs/development/python-modules/cppe/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
->      fetchSubmodules = true;
->    };
->  
->    postPatch = ''
->      rm -r lib/fribidi lib/harfbuzz
+> +  # The python interface requires eigen3, but builds from a checkout in tree.
+> +  # Using the nixpkgs version instead.
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace '"external/eigen3",' '"${eigen}/include/eigen3",'
+> +  '';
 > +
-> +    sed -i 's|AND EXISTS.*/lib/fribidi||' Depends.cmake
-> +    sed -i 's|AND EXISTS.*/lib/harfbuzz/CMakeLists.txt||' Depends.cmake
+> +  nativeBuildInputs = [ cmake pytestCheckHook ];
 
-To escape it for nix you would need ``''${CMAKE``. Maybe the bash part needs more,
+Not entirely sure what you mean. Do you mean putting `pytest` in `checkInput`? This one does not work with `disabledTestPaths` then.
