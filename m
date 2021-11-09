@@ -1,27 +1,41 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2.7-filelock: Init version 3.2.1 for Python 2
-Date: Tue, 09 Nov 2021 13:40:40 +0000
-Message-ID: <145121.rc745625172@nixpkgs.nixlore.dev>
-In-Reply-To: <145121.patch.b982294b6f5a@nixpkgs.nixlore.dev>
-References: <145121@nixpkgs.nixlore.dev> <145121.patch.b982294b6f5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chickenPackages_5.chicken: fix cross-compilation
+Date: Tue, 09 Nov 2021 13:47:06 +0000
+Message-ID: <145194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145121#discussion_r745625172
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145194
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/filelock/3.2.nix b/pkgs/development/python-modules/filelock/3.2.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +    sha256 = "1qry67zv2pmz8px6wdfbjqv75nmryy2ac7asqgs6q6db2722kpcw";
-> +  };
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/benediktschmitt/py-filelock";
-> +    description = "A platform independent file lock for Python";
-> +    license = licenses.unlicense;
-> +    maintainers = with maintainers; [ henkkalkwater ];
+###### Motivation for this change
+Supersedes #104775
 
-You need to add yourself on `maintainers-list.nix` file.
+###### Things done
+`nix build ".#pkgsCross.aarch64-multiplatform.chicken"`
+`nix build ".#chicken"`
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145194
+base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
