@@ -1,50 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-telegram-bot: 13.7 -> 13.8.1
-Date: Tue, 09 Nov 2021 17:19:29 +0000
-Message-ID: <145222.patch.e48164994488@nixpkgs.nixlore.dev>
-In-Reply-To: <145222@nixpkgs.nixlore.dev>
-References: <145222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stargate-libcds: init at 1.0.0
+Date: Tue, 09 Nov 2021 17:22:45 +0000
+Message-ID: <145157.rc745844711@nixpkgs.nixlore.dev>
+In-Reply-To: <145157.patch.37e6fd602685@nixpkgs.nixlore.dev>
+References: <145157@nixpkgs.nixlore.dev> <145157.patch.37e6fd602685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145222/commits/e4816499448806b8bf4fe44721d7dd033ff908f8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145157#discussion_r745844711
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-telegram-bot/default.nix     | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/stargate-libcds/default.nix b/pkgs/development/libraries/stargate-libcds/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "C data structure library";
+> +    homepage = "https://github.com/stargateaudio/libcds";
+> +    maintainers = with maintainers; [ yuu ];
+> +    license = licenses.lgpl3Only;
+> +    platforms = platforms.linux;
 
-diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
-index e188a3ef8686..382eb3c5a314 100644
---- a/pkgs/development/python-modules/python-telegram-bot/default.nix
-+++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
-@@ -13,12 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-telegram-bot";
--  version = "13.7";
-+  version = "13.8.1";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-JN91RZ4zW5a6/6aZFnn4RL1CaXivWmnKQZoKxDpAYCw=";
-+    sha256 = "sha256-sGaR5Vw1lDJn7mNtmqcCs1eRVdLzLg4tbX8R8LXnJ/A=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -45,7 +47,9 @@ buildPythonPackage rec {
-   # tests not included with release
-   doCheck = false;
- 
--  pythonImportsCheck = [ "telegram" ];
-+  pythonImportsCheck = [
-+    "telegram"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library to interface with the Telegram Bot API";
+oops, it doesn't build on aarch64-linux either
+```suggestion
+    platforms = [ "x86_64-linux" ];
+```
