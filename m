@@ -1,38 +1,36 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/6]_gnome-desktop:_41.0_=E2=86=92_41.1?=
-Date: Tue, 09 Nov 2021 22:44:10 +0000
-Message-ID: <145269.patch.a1bdaa0c72b2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/6]_simple-scan:_40.5_=E2=86=92_40.6?=
+Date: Tue, 09 Nov 2021 22:44:11 +0000
+Message-ID: <145269.patch.3ae0133e5df5@nixpkgs.nixlore.dev>
 In-Reply-To: <145269@nixpkgs.nixlore.dev>
 References: <145269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145269/commits/a1bdaa0c72b28ad4245a128a3a9603ab36c76718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145269/commits/3ae0133e5df5eef1c0142057b1a589d8117dcada
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome/core/gnome-desktop/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/simple-scan/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-desktop/default.nix b/pkgs/desktops/gnome/core/gnome-desktop/default.nix
-index 6ab45283c852..766ed1b7cfb5 100644
---- a/pkgs/desktops/gnome/core/gnome-desktop/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-desktop/default.nix
-@@ -26,13 +26,13 @@
+diff --git a/pkgs/desktops/gnome/core/simple-scan/default.nix b/pkgs/desktops/gnome/core/simple-scan/default.nix
+index 9514caa1e9b1..f5a28ead33c1 100644
+--- a/pkgs/desktops/gnome/core/simple-scan/default.nix
++++ b/pkgs/desktops/gnome/core/simple-scan/default.nix
+@@ -25,11 +25,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-desktop";
--  version = "41.0";
-+  version = "41.1";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "simple-scan";
+-  version = "40.5";
++  version = "40.6";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-desktop/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-acsdPZoQcA62Y0jvHA5mqFX8WpeuYpAt+XpJnaEVYtI=";
-+    sha256 = "sha256-voqvpk17ov0xB57tY505/aHqd+9301pnjwGcTZHUc8I=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-61N55MtspgUJLJQiEMGEJdA2dz2nZUHkO4nYIj+CuaQ=";
++    sha256 = "sha256-8v8wWZjMRGNsH93iDNirHUQdSGOgWeLXpg+Od6/o8XE=";
    };
  
-   patches = [
+   nativeBuildInputs = [
