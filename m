@@ -1,36 +1,52 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/6]_tracker-miners:_3.2.0_=E2=86=92_3.2.1?=
-Date: Tue, 09 Nov 2021 22:44:08 +0000
-Message-ID: <145269.patch.9722627f7620@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/6]_gnome-shell:_41.0_=E2=86=92_41.1?=
+Date: Tue, 09 Nov 2021 22:44:09 +0000
+Message-ID: <145269.patch.58023f4fc8ef@nixpkgs.nixlore.dev>
 In-Reply-To: <145269@nixpkgs.nixlore.dev>
 References: <145269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145269/commits/9722627f7620942bc4dd661bd3d89e15a300b23b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145269/commits/58023f4fc8ef389a01f20ecde55140b17efc59fe
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tracker-miners/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/core/gnome-shell/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
-index 2668de9b4612..e3c74bd2fe45 100644
---- a/pkgs/development/libraries/tracker-miners/default.nix
-+++ b/pkgs/development/libraries/tracker-miners/default.nix
-@@ -47,11 +47,11 @@
- 
+diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+index 04a4b0984ecb..d9eeb9a8d8b1 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+@@ -66,13 +66,13 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "tracker-miners";
--  version = "3.2.0";
-+  version = "3.2.1";
+   pname = "gnome-shell";
+-  version = "41.0";
++  version = "41.1";
+ 
+   outputs = [ "out" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-Bi+C3VSKYq7IUQWFAROskBpiK8UcbPxjIFY2Xof4GYE=";
-+    sha256 = "RDafU+Lt70FDdAbb7s1Hepf4qa/dkTSDLqRdG6KqLEc=";
+     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "Uvlx6FFA5d50uTae9mVuSc6Vrx8jL8Hg3x8EYSmrT2U=";
++    sha256 = "X3QkVt/gBgXA8JCjcoymJ5e8SeUK+FK71yhdoaBRf/Y=";
    };
+ 
+   patches = [
+@@ -103,13 +103,6 @@ stdenv.mkDerivation rec {
+       url = "https://src.fedoraproject.org/rpms/gnome-shell/raw/9a647c460b651aaec0b8a21f046cc289c1999416/f/0001-gdm-Work-around-failing-fingerprint-auth.patch";
+       sha256 = "pFvZli3TilUt6YwdZztpB8Xq7O60XfuWUuPMMVSpqLw=";
+     })
+-
+-    # Make color picker in GTK work again
+-    # https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/1990
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gnome-shell/-/commit/a3dcdaae30bdcbadec7ba3fa31c9eb0bb2a4c8c2.patch";
+-      sha256 = "1UTWGZ5CiVJVCYcepaf+A6/8X/s6jUMsYB4BJ7VTjxk=";
+-    })
+   ];
  
    nativeBuildInputs = [
