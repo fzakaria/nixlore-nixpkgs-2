@@ -1,15 +1,17 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "RasmusRendal" <RasmusRendal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screen sharing does not work on kde wayland + pipewire
-Date: Tue, 09 Nov 2021 11:32:45 +0000
-Message-ID: <145174.c964066190@nixpkgs.nixlore.dev>
-In-Reply-To: <145174@nixpkgs.nixlore.dev>
-References: <145174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netdiscover: init at 0.8.1
+Date: Tue, 09 Nov 2021 11:33:03 +0000
+Message-ID: <145184.r801162921@nixpkgs.nixlore.dev>
+In-Reply-To: <145184@nixpkgs.nixlore.dev>
+References: <145184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145174#issuecomment-964066190
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145184#pullrequestreview-801162921
+X-GitHub-Login: RasmusRendal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sharing the full screen no, but individual windows can be shared without problems
+Approved.
+
+Reviewed-by: RasmusRendal <RasmusRendal@users.noreply.github.com>
