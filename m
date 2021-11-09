@@ -1,38 +1,39 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmpmail: unstable-2021-02-10 -> 1.1.4
-Date: Tue, 09 Nov 2021 23:31:02 +0000
-Message-ID: <145278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmpmail: unstable-2021-02-10 -> 1.1.4
+Date: Tue, 09 Nov 2021 23:31:03 +0000
+Message-ID: <145278.patch.f781a2ab29df@nixpkgs.nixlore.dev>
+In-Reply-To: <145278@nixpkgs.nixlore.dev>
+References: <145278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145278/commits/f781a2ab29df4f76357bf62ab16aef01452d8093
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145278
-base-commit: 957a1d162eceb228d540c7cc728ffc5a3cebeb75
+ pkgs/applications/networking/tmpmail/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/tmpmail/default.nix b/pkgs/applications/networking/tmpmail/default.nix
+index 433c6cf6fc24..70e144cb05ca 100644
+--- a/pkgs/applications/networking/tmpmail/default.nix
++++ b/pkgs/applications/networking/tmpmail/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "tmpmail";
+-  version = "unstable-2021-02-10";
++  version = "1.1.4";
+ 
+    src = fetchFromGitHub {
+     owner = "sdushantha";
+     repo = "tmpmail";
+-    rev = "150b32083d36006cf7f496e112715ae12ee87727";
+-    sha256 = "sha256-yQ9/UUxBTEXK5z3f+tvVRUzIGrAnrqurQ0x56Ad7RKE=";
++    rev = "v${version}";
++    sha256 = "sha256-Rcu1qNmUZhMRvPiaWrDlzLtGksv09XBiF2GJUxXKs1Y=";
+   };
+ 
+   dontConfigure = true;
