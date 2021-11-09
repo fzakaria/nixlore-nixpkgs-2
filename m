@@ -1,27 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libepoxy: 1.5.4 -> 1.5.9
-Date: Tue, 09 Nov 2021 03:24:22 +0000
-Message-ID: <145039.rc745260175@nixpkgs.nixlore.dev>
-In-Reply-To: <145039.rc744550821@nixpkgs.nixlore.dev>
-References: <145039@nixpkgs.nixlore.dev> <145039.rc744550821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.dash-to-panel: 43 -> 45
+Date: Tue, 09 Nov 2021 03:26:40 +0000
+Message-ID: <144960.c963783520@nixpkgs.nixlore.dev>
+In-Reply-To: <144960@nixpkgs.nixlore.dev>
+References: <144960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145039#discussion_r745260175
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144960#issuecomment-963783520
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/epoxy/default.nix b/pkgs/development/libraries/epoxy/default.nix
-> @@ -1,41 +1,60 @@
-> [...]
-> +, libX11
->  }:
->  
-> -with lib;
-> +let
-> +  inherit (lib) getLib optional optionalString;
->  
-> +in
-
-Just like we define our inputs to our calls to `mkDerivation` instead of passing in `pkgs`, being specific about what we use from `lib` is a Nice-Thing(tm).
+Is it just me, or does v44 not support GNOME 41?
+It looks like gs41 support was added, but then removed:
+https://github.com/home-sweet-gnome/dash-to-panel/commits/v44/metadata.json
