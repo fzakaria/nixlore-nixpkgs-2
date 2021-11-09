@@ -1,24 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stargate-libcds: init at 1.0.0
-Date: Tue, 09 Nov 2021 20:26:06 +0000
-Message-ID: <145157.rc745996260@nixpkgs.nixlore.dev>
-In-Reply-To: <145157.patch.37e6fd602685@nixpkgs.nixlore.dev>
-References: <145157@nixpkgs.nixlore.dev> <145157.patch.37e6fd602685@nixpkgs.nixlore.dev>
+Subject: Ardour: default VS2 plugins not found.
+Date: Tue, 09 Nov 2021 20:27:44 +0000
+Message-ID: <145245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145157#discussion_r745996260
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145245
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/stargate-libcds/Makefile.patch b/pkgs/development/libraries/stargate-libcds/Makefile.patch
-> @@ -0,0 +1,19 @@
-> +diff --git a/Makefile b/Makefile.b
-> +index 872af46..7eba8a1 100644
-> +--- a/Makefile
-> ++++ b/Makefile.b
+### Describe the bug
 
-```suggestion
-+++ b/Makefile
-```
+Typically, softwares put the LV2 plugins in `$out/lib/lv2/` (see for example [this module](https://github.com/musnix/musnix/blob/master/modules/base.nix#L69) that setup the environment variables). In Ardour, the default plugins (like `a-reverb`) are instead in `$out/lib/ardour6/LV2`... 
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Configure in your nixos configuration something like: `environment.variables = {LV2_PATH = "~/.nix-profile/lib/lv2/:~/.lv2:/nix/var/nix/profiles/default/lib/lv2:/var/run/current-system/sw/lib/lv2";}`, log out/log in.
+2. Open ardour
+2. Add a track via `Track > Add Track`
+3. `View > Show editor mixer`
+4. Right click on `Fader` in the new window, New plugin > plugin selector. See that `a-reverb` is not present.
+
+
+### Notify maintainers
+
+@goibhniu @magnetophon @mitchmindtree
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/145245
