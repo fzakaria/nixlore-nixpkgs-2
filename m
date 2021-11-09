@@ -1,28 +1,27 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.pytorch-bin: 1.9.1 -> 1.10.0
-Date: Tue, 09 Nov 2021 20:06:43 +0000
-Message-ID: <143525.rc745975113@nixpkgs.nixlore.dev>
-In-Reply-To: <143525.rc739281183@nixpkgs.nixlore.dev>
-References: <143525@nixpkgs.nixlore.dev> <143525.rc739281183@nixpkgs.nixlore.dev>
+Date: Tue, 09 Nov 2021 20:43:26 +0000
+Message-ID: <143525.rc746020566@nixpkgs.nixlore.dev>
+In-Reply-To: <143525.rc744545870@nixpkgs.nixlore.dev>
+References: <143525@nixpkgs.nixlore.dev> <143525.rc744545870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525#discussion_r745975113
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525#discussion_r746020566
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/torchaudio/bin.nix b/pkgs/development/python-modules/torchaudio/bin.nix
-> @@ -0,0 +1,59 @@
+> @@ -0,0 +1,60 @@
 > [...]
+> +}:
+> +
+> +let
+> +  pyVerNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
+> +  srcs = import ./binary-hashes.nix version;
 > +  unsupported = throw "Unsupported system";
 > +  version = "0.10.0";
 > +in buildPythonPackage {
-> +  inherit version;
-> +
-> +  pname = "torchaudio";
-> +
-> +  format = "wheel";
 
---
-Change the license to bsd.
+I mean line 14 to 17.
