@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "zbioe" <zbioe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkml: bump to unreleased version for test suite fix
-Date: Tue, 09 Nov 2021 21:15:15 +0000
-Message-ID: <145071.closed.1636492515@nixpkgs.nixlore.dev>
-In-Reply-To: <145071@nixpkgs.nixlore.dev>
-References: <145071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Kuma: init at 1.4.0 (missing components)
+Date: Tue, 09 Nov 2021 21:16:21 +0000
+Message-ID: <145166.rc746052910@nixpkgs.nixlore.dev>
+In-Reply-To: <145166.rc745977364@nixpkgs.nixlore.dev>
+References: <145166@nixpkgs.nixlore.dev> <145166.rc745977364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145071
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145166#discussion_r746052910
+X-GitHub-Login: zbioe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
+> @@ -1,19 +1,41 @@
+> [...]
+> +    leaveDotGit = true;
+>      sha256 = "0b554cngg2j3wnadpqwhq3dv3la8vvvzyww2diw4il4gl4j6xj0j";
+>    };
+>  
+>    vendorSha256 = "0r26h4vp11wbl7nk3y7c22p60q7lspy8nr58khxyczdqjk6wrdjp";
+>  
+> -  subPackages = [ "app/kumactl" ];
+> +  nativeBuildInputs = (if onlyCli then [] else [ coredns ]);
+
+Many thank's for review, i changed it!
