@@ -1,37 +1,43 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "maxwindiff" <maxwindiff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msmtp: Fix GSSAPI support
-Date: Tue, 09 Nov 2021 03:04:43 +0000
-Message-ID: <145158.patch.bf9447721d0c@nixpkgs.nixlore.dev>
-In-Reply-To: <145158@nixpkgs.nixlore.dev>
-References: <145158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: fix invalid PLUGIN_AUTH_PAM value
+Date: Tue, 09 Nov 2021 03:21:44 +0000
+Message-ID: <145159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145158/commits/bf9447721d0c1a0a3ea837f7cbf3a48eec792fee
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145159
+X-GitHub-Login: maxwindiff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already have gsasl as a build input, but it was not being used
-because we were missing the --with-libgsasl configure flag.
+###### Motivation for this change
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+Fix CMake build error on Mac:
+
+```
+CMake Error at cmake/plugin.cmake:108 (MESSAGE):
+  Invalid value for PLUGIN_AUTH_PAM
+Call Stack (most recent call first):
+  plugin/auth_pam/CMakeLists.txt:41 (MYSQL_ADD_PLUGIN)
+```
+
+Based on https://mariadb.com/kb/en/specifying-which-plugins-to-build/, valid values of the flag are `YES`,`NO`,`STATIC`,`DYNAMIC`,`AUTO`. I believe the `OFF` is supposed to be `NO`.
+
+###### Things done
+
+I tried building the package locally using `nix-env -i mariadb.server -f $PWD`. It did allow the build process to get pass the configuration phase, but unfortunately I couldn't complete the build as it ran into a compilation error in RocksDB, which seem to be an M1 Mac problem. That said, I think the `PLUGIN_AUTH_PAM` flag still need be changed.
+
+```[ 35%] Building CXX object storage/rocksdb/CMakeFiles/rocksdblib.dir/rocksdb/util/murmurhash.cc.o
+/tmp/nix-build-mariadb-server-10.6.3.drv-1/mariadb-10.6.3/storage/rocksdb/rocksdb/util/crc32c.cc:500:18: error: use of undeclared identifier 'isSSE42'
+  has_fast_crc = isSSE42();
+                 ^
+/tmp/nix-build-mariadb-server-10.6.3.drv-1/mariadb-10.6.3/storage/rocksdb/rocksdb/util/crc32c.cc:1230:7: error: use of undeclared identifier 'isSSE42'
+  if (isSSE42()) {
+      ^
+/tmp/nix-build-mariadb-server-10.6.3.drv-1/mariadb-10.6.3/storage/rocksdb/rocksdb/util/crc32c.cc:1231:9: error: use of undeclared identifier 'isPCLMULQDQ'
+    if (isPCLMULQDQ()) {
+```
+
 ---
- pkgs/applications/networking/msmtp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
-index d87d23be429c..b0e87a314943 100644
---- a/pkgs/applications/networking/msmtp/default.nix
-+++ b/pkgs/applications/networking/msmtp/default.nix
-@@ -26,8 +26,8 @@ in stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config texinfo ];
- 
--  configureFlags =
--    [ "--sysconfdir=/etc" ] ++ lib.optional stdenv.isDarwin [ "--with-macosx-keyring" ];
-+  configureFlags = [ "--sysconfdir=/etc" "--with-libgsasl" ]
-+    ++ lib.optional stdenv.isDarwin [ "--with-macosx-keyring" ];
- 
-   postInstall = ''
-     install -d $out/share/doc/${pname}/scripts
+GitHub: https://github.com/NixOS/nixpkgs/pull/145159
+base-commit: 15ca270fb0258fffd6411d41ad065efef26ed7f9
