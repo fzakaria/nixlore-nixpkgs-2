@@ -1,24 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymarshal: init at 2.2.0
-Date: Tue, 09 Nov 2021 16:13:09 +0000
-Message-ID: <145155.r801496432@nixpkgs.nixlore.dev>
-In-Reply-To: <145155@nixpkgs.nixlore.dev>
-References: <145155@nixpkgs.nixlore.dev>
+Subject: Re: Screen sharing does not work on kde wayland + pipewire
+Date: Tue, 09 Nov 2021 16:14:31 +0000
+Message-ID: <145174.c964303564@nixpkgs.nixlore.dev>
+In-Reply-To: <145174@nixpkgs.nixlore.dev>
+References: <145174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145155#pullrequestreview-801496432
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145174#issuecomment-964303564
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> adding pipewire to `xdg-desktop-portal-kde.buildInputs` does not fix this
 
-LGTM
-
-Result of nixpkgs-review pr 145155 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.pymarshal
-- python39Packages.pymarshal
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Have you checked the build log? What is the output of `cmake`?
