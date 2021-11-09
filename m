@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkimageview: fix broken meta.homepage link
-Date: Tue, 09 Nov 2021 20:58:48 +0000
-Message-ID: <145089.merged.1636491528@nixpkgs.nixlore.dev>
-In-Reply-To: <145089@nixpkgs.nixlore.dev>
-References: <145089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unrar-wrapper: init at 1.0.0
+Date: Tue, 09 Nov 2021 21:04:39 +0000
+Message-ID: <145229.c964542109@nixpkgs.nixlore.dev>
+In-Reply-To: <145229@nixpkgs.nixlore.dev>
+References: <145229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145089
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145229#issuecomment-964542109
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4ee5dec170e869da5954e667d5027ce041f2ba7.
+Result of `nixpkgs-review pr 145229` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- unrar-wrapper
