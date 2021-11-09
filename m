@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: add youtube-dl as dependency
-Date: Tue, 09 Nov 2021 20:45:08 +0000
-Message-ID: <145242.merged.1636490708@nixpkgs.nixlore.dev>
-In-Reply-To: <145242@nixpkgs.nixlore.dev>
-References: <145242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antennas: fix version number
+Date: Tue, 09 Nov 2021 20:45:52 +0000
+Message-ID: <145234.c964528639@nixpkgs.nixlore.dev>
+In-Reply-To: <145234@nixpkgs.nixlore.dev>
+References: <145234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145242
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145234#issuecomment-964528639
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaf183b9d5494d388cc3bd24261b03ad6df41e40.
+Now I see what you meant with the unstable versioning 👍
