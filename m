@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2: 2.0.14 -> 2.0.16
-Date: Sat, 06 Nov 2021 17:25:40 +0000
-Message-ID: <133597.closed.1636219540@nixpkgs.nixlore.dev>
-In-Reply-To: <133597@nixpkgs.nixlore.dev>
-References: <133597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jack2: 1.9.17 -> 1.9.19
+Date: Tue, 09 Nov 2021 21:41:40 +0000
+Message-ID: <133933.closed.1636494100@nixpkgs.nixlore.dev>
+In-Reply-To: <133933@nixpkgs.nixlore.dev>
+References: <133933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133597
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133933
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
