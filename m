@@ -1,15 +1,15 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-jellyfin: Init at 1.0.2
-Date: Mon, 08 Nov 2021 15:45:29 +0000
-Message-ID: <140131.r800290448@nixpkgs.nixlore.dev>
-In-Reply-To: <140131@nixpkgs.nixlore.dev>
-References: <140131@nixpkgs.nixlore.dev>
+Subject: Re: 21.11 Feature Freeze
+Date: Tue, 09 Nov 2021 15:13:25 +0000
+Message-ID: <140168.c964244755@nixpkgs.nixlore.dev>
+In-Reply-To: <140168@nixpkgs.nixlore.dev>
+References: <140168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140131#pullrequestreview-800290448
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-964244755
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+factor-lang is currently broken but not marked as such #136400, (fix PR #136921).
