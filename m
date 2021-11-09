@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pur: 5.4.1 -> 5.4.2; fix build
-Date: Tue, 09 Nov 2021 00:00:57 +0000
-Message-ID: <144955.c963684382@nixpkgs.nixlore.dev>
-In-Reply-To: <144955@nixpkgs.nixlore.dev>
-References: <144955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.lib.composable: init
+Date: Tue, 09 Nov 2021 00:41:23 +0000
+Message-ID: <144705.c963706405@nixpkgs.nixlore.dev>
+In-Reply-To: <144705@nixpkgs.nixlore.dev>
+References: <144705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144955#issuecomment-963684382
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144705#issuecomment-963706405
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone. Merged since it seems all issues were fixed.
+Nope!
