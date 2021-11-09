@@ -1,15 +1,28 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gexiv2: fix tests on darwin
-Date: Tue, 09 Nov 2021 22:32:53 +0000
-Message-ID: <145243.merged.1636497173@nixpkgs.nixlore.dev>
-In-Reply-To: <145243@nixpkgs.nixlore.dev>
-References: <145243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] your-editor: 1203 -> 1206
+Date: Tue, 09 Nov 2021 22:33:48 +0000
+Message-ID: <145241.rc746098887@nixpkgs.nixlore.dev>
+In-Reply-To: <145241.patch.c23ce426e1e8@nixpkgs.nixlore.dev>
+References: <145241@nixpkgs.nixlore.dev> <145241.patch.c23ce426e1e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145243
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145241#discussion_r746098887
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c91da7cca4c883147771004e0457b49641c918e.
+> diff --git a/pkgs/applications/editors/your-editor/default.nix b/pkgs/applications/editors/your-editor/default.nix
+> @@ -2,13 +2,14 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "kammerdienerb";
+>      repo = "yed";
+> -    rev = "608418f2037dc4ef5647e69fcef45302c50f138c";
+> -    sha256 = "KqK2lcDTn91aCFJIDg+h+QsTrl7745So5aiKCxPkeh4=";
+> +    rev = "6cdd99fe1359899b26d8967bd376fd5caa5451eb";
+> +    sha256 = "0XECSolW/xPXd1v3sv9HbJMWuHGnwCOwmHoPNCUsE+w=";
+> +
+
+```suggestion
+```
