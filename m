@@ -1,19 +1,20 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.graphviz: hardcode references to graphviz tools
-Date: Tue, 09 Nov 2021 00:16:11 +0000
-Message-ID: <145124.r800728871@nixpkgs.nixlore.dev>
-In-Reply-To: <145124@nixpkgs.nixlore.dev>
-References: <145124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiomusiccast: 0.12.0 -> 0.13.1
+Date: Tue, 09 Nov 2021 00:17:04 +0000
+Message-ID: <145142.c963693142@nixpkgs.nixlore.dev>
+In-Reply-To: <145142@nixpkgs.nixlore.dev>
+References: <145142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145124#pullrequestreview-800728871
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145142#issuecomment-963693142
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 145142` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This seems reasonable (although I didn't actually test this in ghci or anything).
+  2 packages built:
 
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+- python38Packages.aiomusiccast
+- python39Packages.aiomusiccast
