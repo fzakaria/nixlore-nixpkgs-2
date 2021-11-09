@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nifi: init at 1.16.0
-Date: Tue, 09 Nov 2021 07:54:42 +0000
-Message-ID: <143878.rc745362451@nixpkgs.nixlore.dev>
+Date: Tue, 09 Nov 2021 07:55:59 +0000
+Message-ID: <143878.rc745363309@nixpkgs.nixlore.dev>
 In-Reply-To: <143878.patch.d706301b0cb4@nixpkgs.nixlore.dev>
 References: <143878@nixpkgs.nixlore.dev> <143878.patch.d706301b0cb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878#discussion_r745362451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878#discussion_r745363309
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/nifi.nix b/nixos/modules/services/web-apps/nifi.nix
 > @@ -0,0 +1,252 @@
 > [...]
-> +          test -f '/var/lib/nifi/conf/stateless.properties'                 || (cp '${cfg.package}/share/nifi/conf/stateless.properties' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/stateless.properties')
-> +          test -f '/var/lib/nifi/conf/state-management.xml'                 || (cp '${cfg.package}/share/nifi/conf/state-management.xml' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/state-management.xml')
-> +          test -f '/var/lib/nifi/conf/zookeeper.properties'                 || (cp '${cfg.package}/share/nifi/conf/zookeeper.properties' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/zookeeper.properties')
-> +          ${optionalString ((cfg.initUser!=null) && (cfg.initPasswordFile!=null)) ''
-> +            awk -F'[<|>]' '/property name="Username"/ {if ($3!="") f=1} END{exit !f}' /var/lib/nifi/conf/login-identity-providers.xml || ${cfg.package}/bin/nifi.sh set-single-user-credentials ${cfg.initUser} $(cat ${cfg.initPasswordFile})
-> +          ''}
-> +          ${optionalString (cfg.enableHTTPS == false) ''
-> +            awk -F'=' '/^nifi.remote.input.secure=/ {if ($2=="false") f=1} END{exit !f}' /var/lib/nifi/conf/nifi.properties                   || sed -i -e 's|nifi.remote.input.secure=.*|nifi.remote.input.secure=false|g' /var/lib/nifi/conf/nifi.properties
+> +
+> +      serviceConfig = {
+> +        Type = "forking";
+> +        PIDFile = "/run/nifi/nifi.pid";
+> +        ExecStartPre = pkgs.writeScript "nifi-pre-start.sh" ''
+> +          #!/bin/sh
+> +          umask 077
+> +          test -f '/var/lib/nifi/conf/authorizers.xml'                      || (cp '${cfg.package}/share/nifi/conf/authorizers.xml' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/authorizers.xml')
 
-All these awk calls look super hacky. Is there no more generic way to write these properties with less code?
+There is also a lot of repetitive code here.
