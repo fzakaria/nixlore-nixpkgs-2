@@ -1,27 +1,47 @@
-From: "azazel75" <azazel75@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodi: web interface doesn't work
-Date: Tue, 09 Nov 2021 11:12:07 +0000
-Message-ID: <145116.c964049666@nixpkgs.nixlore.dev>
-In-Reply-To: <145116@nixpkgs.nixlore.dev>
-References: <145116@nixpkgs.nixlore.dev>
+Subject: parity-ui fails to start
+Date: Tue, 09 Nov 2021 11:12:23 +0000
+Message-ID: <145182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145116#issuecomment-964049666
-X-GitHub-Login: azazel75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145182
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What does `netstat -plant | grep 10000` say?
+### Describe the bug
 
+Parity UI fails to start.
+
+### Steps To Reproduce
 ```
-$ netstat -plant | grep 10000
-(Not all processes could be identified, non-owned process info
- will not be shown, you would have to be root to see it all.)
-tcp        0      0 0.0.0.0:10000           0.0.0.0:*               LISTEN      17736/kodi.bin
-tcp6       0      0 :::10000                :::*                    LISTEN      17736/kodi.bin
+$ nix-build '<nixpkgs>' -A parity-ui
+$ result/bin/parity-ui 
+result/bin/parity-ui: error while loading shared libraries: libgtk-3.so.0: cannot open shared object file: No such file or directory
+```
+### Expected behavior
+
+I expected the UI to open.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.71, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - nixpkgs: `/etc/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: parity-ui
+# a list of nixos modules affected by the problem
+module:
 ```
 
-The port is open and the kodi's web server *is* responding, it's just the chorus webinterface addon that has issues. I've tried with by moving out my `~/.kodi`directory and letting it make one new on startup but the problem is still there.
-
-To temporarily fix it I had to download the upstream [chorus2 distro](https://github.com/xbmc/chorus2/releases/download/19.x-2.4.7/webinterface.default.19.x-2.4.7.zip), unpack it to change the id in the `addon.xml` and change the root directory to have the same, then repack it and install into kodi via the *install addon from zipfile option*, the go to the aforementioned configuration menu and set it as the enabled webinterface.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/145182
