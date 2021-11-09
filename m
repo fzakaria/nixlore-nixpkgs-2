@@ -1,15 +1,15 @@
-From: "uniquepointer" <uniquepointer@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] your-editor: 1203 -> 1206
-Date: Tue, 09 Nov 2021 22:26:39 +0000
-Message-ID: <145241.c964602351@nixpkgs.nixlore.dev>
-In-Reply-To: <145241@nixpkgs.nixlore.dev>
-References: <145241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bismuth: init at 2.1.0
+Date: Tue, 09 Nov 2021 22:27:18 +0000
+Message-ID: <145196.c964602813@nixpkgs.nixlore.dev>
+In-Reply-To: <145196@nixpkgs.nixlore.dev>
+References: <145196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145241#issuecomment-964602351
-X-GitHub-Login: uniquepointer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145196#issuecomment-964602813
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased the commits so its just 1
+Bumped to 2.1.0 and fixed all of @SuperSandro2000 's concerns
