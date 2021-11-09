@@ -1,25 +1,26 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsbsms: init at 2.0.2 and 2.3.0
-Date: Tue, 09 Nov 2021 21:11:15 +0000
-Message-ID: <145154.c964547096@nixpkgs.nixlore.dev>
-In-Reply-To: <145154@nixpkgs.nixlore.dev>
-References: <145154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] your-editor: 1203 -> 1206
+Date: Tue, 09 Nov 2021 21:12:47 +0000
+Message-ID: <145241.rc746050608@nixpkgs.nixlore.dev>
+In-Reply-To: <145241.rc746030854@nixpkgs.nixlore.dev>
+References: <145241@nixpkgs.nixlore.dev> <145241.rc746030854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145154#issuecomment-964547096
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145241#discussion_r746050608
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it is failing on aarch because flags `-msse` is for x86 only. i tried adding 
-```nix
-  # Fix buidling in platforms other than x86
-  SBSMS_CFLAGS = (
-    if stdenv.isx86_64 then "$SBSMS_CFLAGS -msse"
-    else "$SBSMS_CFLAGS"
-  );
-  CXXFLAGS = lib.optionalString stdenv.isx86_64 "-msse";
-```
+> diff --git a/pkgs/applications/editors/your-editor/default.nix b/pkgs/applications/editors/your-editor/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "your-editor";
+> -  version = "1203";
+> +  version = "1205";
 
-but seems like it's not accomplishing what i want
+it is versioned despite not being tagged: https://github.com/kammerdienerb/yed/blob/master/src/version.h
+the latest is actually 1206 now
+
+It's probably a good idea to open an issue upstream to tag the releases so we don't have to keep track of the rev
