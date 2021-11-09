@@ -1,40 +1,46 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Uri Baghin" <uri@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opentelemetry-collector: 0.31.0 -> 0.38.0
-Date: Tue, 09 Nov 2021 23:46:36 +0000
-Message-ID: <145283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opentelemetry-collector: 0.31.0 -> 0.38.0
+Date: Tue, 09 Nov 2021 23:46:37 +0000
+Message-ID: <145283.patch.55fa5e286fbe@nixpkgs.nixlore.dev>
+In-Reply-To: <145283@nixpkgs.nixlore.dev>
+References: <145283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145283/commits/55fa5e286fbebebf6af29e9c156819429f0a3d88
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump opentelemetry-collector version.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145283
-base-commit: f2ceba35d6662c7c07a051d13460d58b19d087f9
+ pkgs/tools/misc/opentelemetry-collector/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/opentelemetry-collector/default.nix b/pkgs/tools/misc/opentelemetry-collector/default.nix
+index 3250047e0e3d..27dc4ee6d5c9 100644
+--- a/pkgs/tools/misc/opentelemetry-collector/default.nix
++++ b/pkgs/tools/misc/opentelemetry-collector/default.nix
+@@ -5,18 +5,20 @@
+ 
+ buildGoModule rec {
+   pname = "opentelemetry-collector";
+-  version = "0.31.0";
++  version = "0.38.0";
+ 
+   src = fetchFromGitHub {
+     owner = "open-telemetry";
+     repo = "opentelemetry-collector-contrib";
+     rev = "v${version}";
+-    sha256 = "sha256-iJL3EFoBtp4UOLm4/b4JBwzK6iZSTE0cb6EzmlziOLk=";
++    sha256 = "1sgzz7p19vy7grvq1qrfgf5rw3yjnidcsdsky2l2g98i54md25ml";
+   };
+ 
+-  vendorSha256 = "sha256-LNlglYys4F7+W7PUmBT9cBnYs7y6AlB9wdaDibaxqC0=";
++  vendorSha256 = "1p9i01lwz7yidlmcri3pndmg8brgdrd0ai8sag9xn021hw2sn6qq";
+   proxyVendor = true;
+ 
++  CGO_ENABLED = 0;
++
+   subPackages = [ "cmd/otelcontribcol" ];
+ 
+   meta = with lib; {
