@@ -1,40 +1,54 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "Tristan Gosselin-Hane" <starcraft66@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] powershell: 7.1.4 -> 7.2.0
-Date: Tue, 09 Nov 2021 15:26:52 +0000
-Message-ID: <145207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] powershell: 7.1.4 -> 7.2.0
+Date: Tue, 09 Nov 2021 15:26:53 +0000
+Message-ID: <145207.patch.92fae323123e@nixpkgs.nixlore.dev>
+In-Reply-To: <145207@nixpkgs.nixlore.dev>
+References: <145207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145207/commits/92fae323123ed5116bffd9cf7c89022f27ead34e
 X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This release adds support for .NET Core 6 and Apple Silicon (aarch64-darwin)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145207
-base-commit: 6522ab683528479e3bca437c8a48ddbe76e87e38
+ pkgs/shells/powershell/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
+index 4d3038079a80..9d1ae64ac5ab 100644
+--- a/pkgs/shells/powershell/default.nix
++++ b/pkgs/shells/powershell/default.nix
+@@ -7,9 +7,10 @@ let archString = if stdenv.isAarch64 then "arm64"
+     platformString = if stdenv.isDarwin then "osx"
+                      else if stdenv.isLinux then "linux"
+                      else throw "unsupported platform";
+-    platformSha = if stdenv.isDarwin then "0w44ws8b6zfixf7xz93hmplqsx18279n9x8j77y4rbzs13fldvsn"
+-                     else if (stdenv.isLinux && stdenv.isx86_64) then "sha256-SOZn7CGLu9x+xhQwjgm0SL7sKDODLwHRpzi7tMdRBAM="
+-                     else if (stdenv.isLinux && stdenv.isAarch64) then "1axbi4kmb1ydys7c45jhp729w1srid3c8jgivb4bdmdp56rf6h32"
++    platformSha = if (stdenv.isDarwin && stdenv.isx86_64) then "sha256-h5zjn8wtgHmsJFiGq1rja6kZTZj3Q72W2kH3AexRDQs="
++                     else if (stdenv.isDarwin && stdenv.isAarch64) then "sha256-NHM9ZUpBJb59Oq0Ke7DcvaN+bZ9MjSpXBRu5Ng9OVZ0="
++                     else if (stdenv.isLinux && stdenv.isx86_64) then "sha256-gRebkDY0WOKabuLd/WNMoRPL7oGQJtHELFNe+sQ0TwA="
++                     else if (stdenv.isLinux && stdenv.isAarch64) then "sha256-bUacA4DwjDNlIG7yooXxUGL9AysAogNWuQDvcTqo1sE="
+                      else throw "unsupported platform";
+     platformLdLibraryPath = if stdenv.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH"
+                      else if stdenv.isLinux then "LD_LIBRARY_PATH"
+@@ -19,7 +20,7 @@ let archString = if stdenv.isAarch64 then "arm64"
+ in
+ stdenv.mkDerivation rec {
+   pname = "powershell";
+-  version = "7.1.4";
++  version = "7.2.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-${platformString}-${archString}.tar.gz";
+@@ -74,7 +75,7 @@ stdenv.mkDerivation rec {
+     description = "Powerful cross-platform (Windows, Linux, and macOS) shell and scripting language based on .NET";
+     homepage = "https://github.com/PowerShell/PowerShell";
+     maintainers = with maintainers; [ yrashk srgom p3psi ];
+-    platforms = [ "x86_64-darwin" "x86_64-linux" "aarch64-linux"];
++    platforms = [ "x86_64-darwin" "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
+     license = with licenses; [ mit ];
+   };
+ 
