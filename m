@@ -1,31 +1,27 @@
-From: "uniquepointer" <71751817+uniquepointer@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/editors/your-editor/default.nix
-Date: Tue, 09 Nov 2021 20:01:58 +0000
-Message-ID: <145241.patch.c23ce426e1e8@nixpkgs.nixlore.dev>
-In-Reply-To: <145241@nixpkgs.nixlore.dev>
-References: <145241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bismuth: init at 2.1.0
+Date: Tue, 09 Nov 2021 20:03:06 +0000
+Message-ID: <145196.rc745971481@nixpkgs.nixlore.dev>
+In-Reply-To: <145196.rc745656832@nixpkgs.nixlore.dev>
+References: <145196@nixpkgs.nixlore.dev> <145196.rc745656832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145241/commits/c23ce426e1e8ecb761cf6e5ce80a12e794334fa1
-X-GitHub-Login: uniquepointer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145196#discussion_r745971481
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: figsoda <figsoda@pm.me>
----
- pkgs/applications/editors/your-editor/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/bismuth/default.nix b/pkgs/desktops/plasma-5/3rdparty/addons/bismuth/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    owner = "Bismuth-Forge";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "4lV/JsPYU0cYb42NwcPQcSzSzafBuXYbmcKQIEQAaVo=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    gnumake
 
-diff --git a/pkgs/applications/editors/your-editor/default.nix b/pkgs/applications/editors/your-editor/default.nix
-index 4d444e692291..dd3bde160c37 100644
---- a/pkgs/applications/editors/your-editor/default.nix
-+++ b/pkgs/applications/editors/your-editor/default.nix
-@@ -9,7 +9,6 @@ stdenv.mkDerivation rec {
-     repo = "yed";
-     rev = "6cdd99fe1359899b26d8967bd376fd5caa5451eb";
-     sha256 = "0XECSolW/xPXd1v3sv9HbJMWuHGnwCOwmHoPNCUsE+w=";
--
-   };
- 
-   installPhase = ''
+It did not build without
