@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: enable tests
-Date: Tue, 09 Nov 2021 20:40:19 +0000
-Message-ID: <144762.c964524719@nixpkgs.nixlore.dev>
-In-Reply-To: <144762@nixpkgs.nixlore.dev>
-References: <144762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nassl: improve overridden openssl versions
+Date: Tue, 09 Nov 2021 20:41:05 +0000
+Message-ID: <144939.c964525302@nixpkgs.nixlore.dev>
+In-Reply-To: <144939@nixpkgs.nixlore.dev>
+References: <144939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144762#issuecomment-964524719
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144939#issuecomment-964525302
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to have broken cross-compilation, since the checkPhase now runs unconditionally (causing an e.g. aarch64 binary to be attempted to run on x86). It could be conditioned `stdenv.buildPlatform == stdenv.hostPlatform`, but I can also imagine that not running the `checkPhase` for the second build would be acceptable too. In that case it doesn't complicate the derivation too much.
+Ok, I think this is a better state than previous, so am merging.
