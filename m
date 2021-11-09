@@ -1,60 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyturbojpeg: 1.6.2 -> 1.6.3
-Date: Tue, 09 Nov 2021 16:09:17 +0000
-Message-ID: <145213.patch.08694e5131af@nixpkgs.nixlore.dev>
-In-Reply-To: <145213@nixpkgs.nixlore.dev>
-References: <145213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stargate-libcds: init at 1.0.0
+Date: Tue, 09 Nov 2021 16:09:42 +0000
+Message-ID: <145157.rc745773098@nixpkgs.nixlore.dev>
+In-Reply-To: <145157.rc745750453@nixpkgs.nixlore.dev>
+References: <145157@nixpkgs.nixlore.dev> <145157.rc745750453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145213/commits/08694e5131af91521e4efbf6438224f157fd2dee
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145157#discussion_r745773098
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyturbojpeg/default.nix          | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/libraries/stargate-libcds/default.nix b/pkgs/development/libraries/stargate-libcds/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  # Remove unecessary tests (valgrind, coverage)
+> +  patches = [ ./Makefile.patch ];
+> +
+> +  doCheck = true;
+> +
+> +  installPhase = ''
+> +    install -D libcds.so -t $out/usr/lib/
+> +  '';
 
-diff --git a/pkgs/development/python-modules/pyturbojpeg/default.nix b/pkgs/development/python-modules/pyturbojpeg/default.nix
-index 84b3a9bc5e9c..a357e45a5faf 100644
---- a/pkgs/development/python-modules/pyturbojpeg/default.nix
-+++ b/pkgs/development/python-modules/pyturbojpeg/default.nix
-@@ -1,21 +1,22 @@
- { lib
- , stdenv
--, python
- , buildPythonPackage
- , fetchPypi
--, substituteAll
- , libjpeg_turbo
- , numpy
-+, python
-+, substituteAll
- }:
- 
- buildPythonPackage rec {
-   pname = "pyturbojpeg";
--  version = "1.6.2";
-+  version = "1.6.3";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     pname = "PyTurboJPEG";
-     inherit version;
--    sha256 = "sha256-gOf/i2OyNtB3oIATXzijRUnhEaMlHRvwWXPguqHDG1A=";
-+    sha256 = "sha256-5g9MQB7vpeuorVGExt0scHtLdrWlkuLOZMT38FhAsi4=";
-   };
- 
-   patches = [
-@@ -34,7 +35,9 @@ buildPythonPackage rec {
-     ${python.interpreter} -c 'from turbojpeg import TurboJPEG; TurboJPEG()'
-   '';
- 
--  pythonImportsCheck = [ "turbojpeg" ];
-+  pythonImportsCheck = [
-+    "turbojpeg"
-+  ];
- 
-   meta = with lib; {
-     description = "A Python wrapper of libjpeg-turbo for decoding and encoding JPEG image";
+Nix doesn't make use FHS.
+
+All dynamic libraries should be located under `${!outputLib}/lib`, in this case, it's `$out/lib`
