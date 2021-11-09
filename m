@@ -1,47 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] win-pvdrivers: switch to fetchFromGitHub
-Date: Tue, 09 Nov 2021 09:29:38 +0000
-Message-ID: <145178.patch.68957460975a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] fixup! prover9: convert patchPhase to postPatch, cleanup meta
+Date: Tue, 09 Nov 2021 09:29:39 +0000
+Message-ID: <145178.patch.b1c5442ceb21@nixpkgs.nixlore.dev>
 In-Reply-To: <145178@nixpkgs.nixlore.dev>
 References: <145178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145178/commits/68957460975ac34a667184b098619e745b756ae6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145178/commits/b1c5442ceb21c81a2e4b1cdd77eea19c92c3efe3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/driver/win-pvdrivers/default.nix      | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/applications/science/logic/prover9/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/driver/win-pvdrivers/default.nix b/pkgs/applications/virtualization/driver/win-pvdrivers/default.nix
-index 7b9dc2de485f..75cf99caf861 100644
---- a/pkgs/applications/virtualization/driver/win-pvdrivers/default.nix
-+++ b/pkgs/applications/virtualization/driver/win-pvdrivers/default.nix
-@@ -1,11 +1,12 @@
--{ lib, stdenv, fetchgit }:
-+{ lib, stdenv, fetchFromGitHub }:
+diff --git a/pkgs/applications/science/logic/prover9/default.nix b/pkgs/applications/science/logic/prover9/default.nix
+index 677c11d3749e..aa01469bfbb8 100644
+--- a/pkgs/applications/science/logic/prover9/default.nix
++++ b/pkgs/applications/science/logic/prover9/default.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation {
  
- stdenv.mkDerivation {
-   pname = "win-pvdrivers";
-   version = "unstable-2015-07-01";
- 
--  src = fetchgit {
--    url = "https://github.com/ts468/win-pvdrivers";
-+  src = fetchFromGitHub {
-+    owner = "ts468";
-+    repo = "win-pvdrivers";
-     rev = "3054d645fc3ee182bea3e97ff01869f01cc3637a";
-     sha256 = "6232ca2b7c9af874abbcb9262faf2c74c819727ed2eb64599c790879df535106";
-   };
-@@ -23,7 +24,7 @@ stdenv.mkDerivation {
    meta = with lib; {
-     description = "Xen Subproject: Windows PV Driver";
-     homepage = "http://xenproject.org/downloads/windows-pv-drivers.html";
--    maintainers = [ maintainers.tstrobel ];
-+    maintainers = with maintainers; [ tstrobel ];
-     platforms = platforms.linux;
-     license = licenses.bsd3;
-   };
+     homepage = "https://www.cs.unm.edu/~mccune/mace4/";
+-    license = license.gpl;
++    license = licenses.gpl1;
+     description = "Automated theorem prover for first-order and equational logic";
+     longDescription = ''
+       Prover9 is a resolution/paramodulation automated theorem prover
