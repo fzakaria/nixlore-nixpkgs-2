@@ -1,15 +1,17 @@
-From: "griff" <griff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A call for Darwin maintainers
-Date: Tue, 09 Nov 2021 23:47:02 +0000
-Message-ID: <145230.c964646558@nixpkgs.nixlore.dev>
-In-Reply-To: <145230@nixpkgs.nixlore.dev>
-References: <145230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: fix `/etc/resolv.conf` reference in FHS env
+Date: Tue, 09 Nov 2021 23:48:34 +0000
+Message-ID: <145258.c964647199@nixpkgs.nixlore.dev>
+In-Reply-To: <145258@nixpkgs.nixlore.dev>
+References: <145258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-964646558
-X-GitHub-Login: griff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145258#issuecomment-964647199
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a x86_64-darwin and though I am very busy at the moment I will try and timebox an hour a day for helping with this.
+This means the content of the file is no longer life updated, right?
+
+This is a problem because when you switch networks search and nameserver gets updated usually. Ideally We should follow the symlink. What happens if we ro-bind the target of the symlink? Does that work?
