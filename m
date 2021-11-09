@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-basic-release-checks: check for use of url literals
-Date: Tue, 09 Nov 2021 22:08:54 +0000
-Message-ID: <144019.c964590897@nixpkgs.nixlore.dev>
-In-Reply-To: <144019@nixpkgs.nixlore.dev>
-References: <144019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] ndn-tools: init at 0.7.1
+Date: Tue, 09 Nov 2021 22:36:34 +0000
+Message-ID: <144012.merged.1636497394@nixpkgs.nixlore.dev>
+In-Reply-To: <144012@nixpkgs.nixlore.dev>
+References: <144012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144019#issuecomment-964590897
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144012
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently based on https://github.com/NixOS/nixpkgs/pull/145260 (which can / should be merged before)
+Merged into master as 1fbe5a691270716797d72298d7da67ee2a9b1cac.
