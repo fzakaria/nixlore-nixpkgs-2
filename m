@@ -1,77 +1,127 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.qiling: 1.3.0 -> 1.4.0
-Date: Tue, 09 Nov 2021 23:09:24 +0000
-Message-ID: <145273.patch.cb737c9edb40@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.manticore: 0.3.5 -> 0.3.6
+Date: Tue, 09 Nov 2021 23:09:25 +0000
+Message-ID: <145273.patch.6599cb61aaa0@nixpkgs.nixlore.dev>
 In-Reply-To: <145273@nixpkgs.nixlore.dev>
 References: <145273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145273/commits/cb737c9edb4082bab9606c360e90835f205184d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145273/commits/6599cb61aaa00e4b97c2ffcae0898821995f6460
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiling/default.nix         | 32 ++++++++++++-------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+ .../python-modules/manticore/default.nix      | 50 +++++++++++++------
+ 1 file changed, 36 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiling/default.nix b/pkgs/development/python-modules/qiling/default.nix
-index 61787548f846..3576f5b73660 100644
---- a/pkgs/development/python-modules/qiling/default.nix
-+++ b/pkgs/development/python-modules/qiling/default.nix
-@@ -1,33 +1,43 @@
+diff --git a/pkgs/development/python-modules/manticore/default.nix b/pkgs/development/python-modules/manticore/default.nix
+index 9e0938fb1486..0c36f2cc6cc6 100644
+--- a/pkgs/development/python-modules/manticore/default.nix
++++ b/pkgs/development/python-modules/manticore/default.nix
+@@ -1,38 +1,46 @@
  { lib
  , buildPythonPackage
--, fetchPypi
+-, fetchFromGitHub
  , capstone
--, unicorn
--, pefile
--, python-registry
+ , crytic-compile
 +, fetchFromGitHub
-+, fetchPypi
-+, gevent
- , keystone-engine
-+, multiprocess
-+, pefile
++, intervaltree
+ , ply
+ , prettytable
++, protobuf
  , pyelftools
--, gevent
-+, python-registry
-+, unicorn
+ , pyevmasm
+ , pysha3
++, pytestCheckHook
++, pythonOlder
+ , pyyaml
+ , rlp
+ , stdenv
+ , unicorn
+ , wasm
+ , yices
+-, pytestCheckHook
+ , z3
  }:
-+
- buildPythonPackage rec {
-   pname = "qiling";
--  version = "1.3.0";
-+  version = "1.4.0";
-+  format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "084ad706f6803d7de2391eab928ecf4cb3e8d892fd2988666d4791a422d6ab9a";
-+    sha256 = "sha256-xUoNHMyGN0G2itVcKLsk+7QKxZdguzyh6OZCqCHNB4Y=";
+ buildPythonPackage rec {
+   pname = "manticore";
+-  version = "0.3.5";
++  version = "0.3.6";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "trailofbits";
+     repo = "manticore";
+     rev = version;
+-    sha256 = "0z2nhfcraa5dx6srbrw8s11awh2la0x7d88yw9in8g548nv6qa69";
++    sha256 = "sha256-L112YwrBcdcLBeBsPLWt3C57u2WDvGLq50EzW9ojdyg=";
    };
  
    propagatedBuildInputs = [
-     capstone
--    unicorn
--    pefile
--    python-registry
-+    gevent
-     keystone-engine
-+    multiprocess
-+    pefile
-     pyelftools
--    gevent
-+    python-registry
-+    unicorn
-   ];
+     crytic-compile
++    intervaltree
+     ply
+     prettytable
++    protobuf
+     pyevmasm
+     pysha3
+     pyyaml
+@@ -49,22 +57,29 @@ buildPythonPackage rec {
+     sed -ie s/z3-solver// setup.py
+   '';
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "pefile==2021.5.24" "pefile>=2021.5.24"
+-  checkInputs = [ pytestCheckHook ];
+-  preCheck = "export PATH=${yices}/bin:${z3}/bin:$PATH";
+-  pytestFlagsArray = [
+-    "--ignore=tests/ethereum" # TODO: enable when solc works again
+-    "--ignore=tests/ethereum_bench"
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export PATH=${yices}/bin:${z3}/bin:$PATH
 +  '';
 +
-   # Tests are broken (attempt to import a file that tells you not to import it,
-   # amongst other things)
-   doCheck = false;
++  disabledTestPaths = [
++    "tests/ethereum" # Enable when solc works again
++    "tests/ethereum_bench"
+   ] ++ lib.optionals (!stdenv.isLinux) [
+-    "--ignore=tests/native"
+-    "--ignore=tests/other/test_locking.py"
+-    "--ignore=tests/other/test_state_introspection.py"
++    "tests/native"
++    "tests/other/test_locking.py"
++    "tests/other/test_state_introspection.py"
+   ];
++
+   disabledTests = [
+-    # failing tests
++    # Failing tests
+     "test_chmod"
+     "test_timeout"
+     "test_wasm_main"
+-    # slow tests
++    # Slow tests
+     "testmprotectFailSymbReading"
+     "test_ConstraintsForking"
+     "test_resume"
+@@ -97,6 +112,13 @@ buildPythonPackage rec {
+     "test_implicit_call"
+     "test_trace"
+     "test_plugin"
++    # Tests are failing with latest unicorn
++    "Aarch64UnicornInstructions"
++    "test_integration_resume"
++  ];
++
++  pythonImportsCheck = [
++    "manticore"
+   ];
+ 
+   meta = with lib; {
