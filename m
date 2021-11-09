@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] img: add myself as a maintainer
-Date: Tue, 09 Nov 2021 23:10:21 +0000
-Message-ID: <145272.c964627890@nixpkgs.nixlore.dev>
-In-Reply-To: <145272@nixpkgs.nixlore.dev>
-References: <145272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fail2ban: Fix for darwin
+Date: Tue, 09 Nov 2021 23:11:28 +0000
+Message-ID: <145253.r801984391@nixpkgs.nixlore.dev>
+In-Reply-To: <145253@nixpkgs.nixlore.dev>
+References: <145253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145272#issuecomment-964627890
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145253#pullrequestreview-801984391
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wait the eval checks.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
