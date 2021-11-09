@@ -1,40 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/nix-daemon: restart on failure
-Date: Tue, 09 Nov 2021 20:31:00 +0000
-Message-ID: <145246.patch.76c8d322cf5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/grafana: restart on failure
+Date: Tue, 09 Nov 2021 20:31:01 +0000
+Message-ID: <145246.patch.adffc448729d@nixpkgs.nixlore.dev>
 In-Reply-To: <145246@nixpkgs.nixlore.dev>
 References: <145246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145246/commits/76c8d322cf5ea150f89d6f0f0a11fb7b8a563d9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145246/commits/adffc448729d9f74cb2dd4d7ef5b16efd6503455
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/nix-daemon.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ nixos/modules/services/monitoring/grafana.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index d04937004777..ff28bdb3ecc2 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -586,11 +586,12 @@ in
- 
-         unitConfig.RequiresMountsFor = "/nix/store";
- 
--        serviceConfig =
--          { Nice = cfg.daemonNiceLevel;
--            IOSchedulingPriority = cfg.daemonIONiceLevel;
--            LimitNOFILE = 4096;
--          };
-+        serviceConfig = {
-+          Nice = cfg.daemonNiceLevel;
-+          IOSchedulingPriority = cfg.daemonIONiceLevel;
-+          LimitNOFILE = 4096;
-+          Restart = "on-failure";
-+        };
- 
-         restartTriggers = [ nixConf ];
-       };
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index 5067047e9690..ad89517ae962 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -674,6 +674,7 @@ in {
+       serviceConfig = {
+         WorkingDirectory = cfg.dataDir;
+         User = "grafana";
++        Restart = "on-failure";
+         RuntimeDirectory = "grafana";
+         RuntimeDirectoryMode = "0755";
+         # Hardening
