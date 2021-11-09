@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: glibc-2.31-74: 5 advisories [7.5]
-Date: Mon, 01 Nov 2021 08:24:12 +0000
-Message-ID: <113442.closed.1635755052@nixpkgs.nixlore.dev>
-In-Reply-To: <113442@nixpkgs.nixlore.dev>
-References: <113442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/libvirtd: adds a tunable for ovmf build
+Date: Tue, 09 Nov 2021 19:20:41 +0000
+Message-ID: <113245.c964460588@nixpkgs.nixlore.dev>
+In-Reply-To: <113245@nixpkgs.nixlore.dev>
+References: <113245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113442
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113245#issuecomment-964460588
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
