@@ -1,26 +1,39 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages_5.chicken: fix cross-compilation
-Date: Tue, 09 Nov 2021 14:28:46 +0000
-Message-ID: <145194.rc745669240@nixpkgs.nixlore.dev>
-In-Reply-To: <145194.rc745655806@nixpkgs.nixlore.dev>
-References: <145194@nixpkgs.nixlore.dev> <145194.rc745655806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dolphin-emu-primehack: init at 1.0.5
+Date: Tue, 09 Nov 2021 14:33:17 +0000
+Message-ID: <145199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145194#discussion_r745669240
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145199
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/chicken/5/chicken.nix b/pkgs/development/compilers/chicken/5/chicken.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, stdenv, fetchurl, makeWrapper, darwin, bootstrap-chicken ? null }:
-> +{ lib, stdenv, fetchurl, makeWrapper, targetPlatform, hostPlatform, darwin, bootstrap-chicken ? null }:
+###### Motivation for this change
+Dolphin fork specifically for the Metroid Prime games.
 
-the code that calls this is 
-```
-chicken = callPackage ./chicken.nix {
-  bootstrap-chicken = self.chicken.override { bootstrap-chicken = null; };
-};
-```
-but removing the null from `boostrap-chicken ? null` didn't  cause a rebuild so i guess its okay
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145199
+base-commit: 39b1caa278d8bd9d142dc4900e8ba2de78ddccc2
