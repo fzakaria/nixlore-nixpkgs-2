@@ -1,15 +1,21 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_GNOME_Updates_(Mainly_41.0_=E2=86=92_41.1)?=
-Date: Tue, 09 Nov 2021 17:13:57 +0000
-Message-ID: <145211.c964358715@nixpkgs.nixlore.dev>
-In-Reply-To: <145211@nixpkgs.nixlore.dev>
-References: <145211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyturbojpeg: 1.6.2 -> 1.6.3
+Date: Tue, 09 Nov 2021 17:18:04 +0000
+Message-ID: <145213.c964362800@nixpkgs.nixlore.dev>
+In-Reply-To: <145213@nixpkgs.nixlore.dev>
+References: <145213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145211#issuecomment-964358715
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145213#issuecomment-964362800
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Result of `nixpkgs-review pr 145213` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant
+- python38Packages.pyturbojpeg
+- python39Packages.pyturbojpeg
