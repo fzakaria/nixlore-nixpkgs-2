@@ -1,28 +1,27 @@
-From: "antonshkurenko" <antonshkurenko@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] twingate: init at 1.0.60
-Date: Tue, 09 Nov 2021 15:56:17 +0000
-Message-ID: <144455.rc745757951@nixpkgs.nixlore.dev>
-In-Reply-To: <144455.rc742783234@nixpkgs.nixlore.dev>
-References: <144455@nixpkgs.nixlore.dev> <144455.rc742783234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pyscf: 1.7.6.post1 -> 2.0.1
+Date: Tue, 09 Nov 2021 16:18:17 +0000
+Message-ID: <144253.rc745782311@nixpkgs.nixlore.dev>
+In-Reply-To: <144253.rc743239654@nixpkgs.nixlore.dev>
+References: <144253@nixpkgs.nixlore.dev> <144253.rc743239654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144455#discussion_r745757951
-X-GitHub-Login: antonshkurenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144253#discussion_r745782311
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/twingate.nix b/nixos/modules/services/networking/twingate.nix
-> @@ -0,0 +1,83 @@
+> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
+> @@ -28,12 +31,57 @@ buildPythonPackage rec {
 > [...]
-> +    environment.systemPackages = [ cfg.package ]; # for the CLI
-> +    systemd.packages = [ cfg.package ];
+> +    export OMP_NUM_THREADS=$NIX_BUILD_CORES
+> +    export PYSCF_CONFIG_FILE=$(pwd)/pyscf/pyscf_config.py
+> +  '';
+> +  checkPhase = ''
+> +    runHook preCheck
 > +
-> +    system.activationScripts.twingate = stringAfter ["etc"] ''
-> +      mkdir -p '/etc/twingate'
-> +
-> +      cp -r -n ${cfg.package}/etc/twingate/. /etc/twingate/
-> +    '';
+> +    nosetests pyscf/ -v \
+> +        --exclude-dir=examples --exclude-dir=pyscf/pbc/grad \
 
-1) Regarding copying every time: it's done on purpose
-2) Regarding config.json: it isn't basically a config, we'd like to fill through nix files. Maybe in future, but for now it's more a static data, which shouldn't be changed a lot
+Did you have the ``nose-exclude`` plugin included on the path (``checkInputs``)? If so, weird. I don't know why that would be.
