@@ -1,60 +1,36 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/6]_tracker:_3.2.0_=E2=86=92_3.2.1?=
-Date: Tue, 09 Nov 2021 22:44:07 +0000
-Message-ID: <145269.patch.b8f9005a904a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/6]_tracker-miners:_3.2.0_=E2=86=92_3.2.1?=
+Date: Tue, 09 Nov 2021 22:44:08 +0000
+Message-ID: <145269.patch.9722627f7620@nixpkgs.nixlore.dev>
 In-Reply-To: <145269@nixpkgs.nixlore.dev>
 References: <145269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145269/commits/b8f9005a904a3d2b26ae7f81f8c92b04a8432fb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145269/commits/9722627f7620942bc4dd661bd3d89e15a300b23b
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tracker/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/tracker-miners/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-index fc0ba54cbe7e..7dbe0d410f75 100644
---- a/pkgs/development/libraries/tracker/default.nix
-+++ b/pkgs/development/libraries/tracker/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
--, fetchpatch
- , gettext
- , meson
- , ninja
-@@ -31,13 +30,13 @@
+diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
+index 2668de9b4612..e3c74bd2fe45 100644
+--- a/pkgs/development/libraries/tracker-miners/default.nix
++++ b/pkgs/development/libraries/tracker-miners/default.nix
+@@ -47,11 +47,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "tracker";
+   pname = "tracker-miners";
 -  version = "3.2.0";
 +  version = "3.2.1";
  
-   outputs = [ "out" "dev" "devdoc" ];
- 
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-8RelKHXUpNCceqmT+Mio0GRo1dz7FT642qUesThEUTo=";
-+    sha256 = "GEfgiznm5h2EhzWqH5f32WwDggFlP6DXy56Bs365wDo=";
+-    sha256 = "sha256-Bi+C3VSKYq7IUQWFAROskBpiK8UcbPxjIFY2Xof4GYE=";
++    sha256 = "RDafU+Lt70FDdAbb7s1Hepf4qa/dkTSDLqRdG6KqLEc=";
    };
- 
-   patches = [
-@@ -45,13 +44,6 @@ stdenv.mkDerivation rec {
-       src = ./fix-paths.patch;
-       inherit asciidoc;
-     })
--  ] ++ lib.optionals (stdenv.hostPlatform.isi686) [
--    # Upstream: https://gitlab.gnome.org/GNOME/tracker/-/issues/332
--    (fetchpatch {
--      name = "i686-test.patch";
--      url = "https://gitlab.gnome.org/GNOME/tracker/-/commit/af707181a2c492a794daec7ce3f3062d67ffd9dc.patch";
--      sha256 = "sha256-KOdkTy79w3oiQILrPG00UVrv+VBjAk4Y868I8jtifqk=";
--    })
-   ];
  
    nativeBuildInputs = [
