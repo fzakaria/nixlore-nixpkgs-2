@@ -1,16 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Outputs seem to be writable during installCheckPhase
-Date: Sat, 30 Oct 2021 16:29:39 +0000
-Message-ID: <120053.c955432102@nixpkgs.nixlore.dev>
-In-Reply-To: <120053@nixpkgs.nixlore.dev>
-References: <120053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fosspay: init at unstable-2020-12-02
+Date: Tue, 09 Nov 2021 19:20:36 +0000
+Message-ID: <119750.c964460517@nixpkgs.nixlore.dev>
+In-Reply-To: <119750@nixpkgs.nixlore.dev>
+References: <119750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120053#issuecomment-955432102
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119750#issuecomment-964460517
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hash and check is less invasive than `chmod -R a-w` and more robust. Implemented in #143862
-A Nix built-in mechanism may perform a bit better and may be more helpful for finding the code responsible for the problem, by raising the error immediately.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
