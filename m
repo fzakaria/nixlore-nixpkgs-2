@@ -1,41 +1,41 @@
-From: "uniquepointer" <uniquepointer@users.noreply.github.com>
+From: "uniquepointer" <uniquepointer@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] your-editor: 1203 -> 1206
-Date: Tue, 09 Nov 2021 20:01:56 +0000
-Message-ID: <145241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] your-editor: 1203 -> 1206
+Date: Tue, 09 Nov 2021 20:01:57 +0000
+Message-ID: <145241.patch.1e5411b2fbb1@nixpkgs.nixlore.dev>
+In-Reply-To: <145241@nixpkgs.nixlore.dev>
+References: <145241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145241/commits/1e5411b2fbb1fdf156491adf848c2a7cb9df69b6
 X-GitHub-Login: uniquepointer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump your-editor version
-
-###### Motivation for this change
-1206 is a stable release of `your-editor` and it will be a couple weeks before another new stable version
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+bump to 1206
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145241
-base-commit: 36d4aed2aaf9489f6b28518a138f084d55fee2a5
+ pkgs/applications/editors/your-editor/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/your-editor/default.nix b/pkgs/applications/editors/your-editor/default.nix
+index a191943c3fd6..4d444e692291 100644
+--- a/pkgs/applications/editors/your-editor/default.nix
++++ b/pkgs/applications/editors/your-editor/default.nix
+@@ -2,13 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "your-editor";
+-  version = "1203";
++  version = "1206";
+ 
+   src = fetchFromGitHub {
+     owner = "kammerdienerb";
+     repo = "yed";
+-    rev = "608418f2037dc4ef5647e69fcef45302c50f138c";
+-    sha256 = "KqK2lcDTn91aCFJIDg+h+QsTrl7745So5aiKCxPkeh4=";
++    rev = "6cdd99fe1359899b26d8967bd376fd5caa5451eb";
++    sha256 = "0XECSolW/xPXd1v3sv9HbJMWuHGnwCOwmHoPNCUsE+w=";
++
+   };
+ 
+   installPhase = ''
