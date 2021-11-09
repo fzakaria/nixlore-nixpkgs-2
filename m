@@ -1,27 +1,27 @@
-From: "HenkKalkwater" <HenkKalkwater@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2.7-filelock: Init version 3.2.1 for Python 2
-Date: Tue, 09 Nov 2021 13:54:42 +0000
-Message-ID: <145121.rc745637203@nixpkgs.nixlore.dev>
-In-Reply-To: <145121.rc745625172@nixpkgs.nixlore.dev>
-References: <145121@nixpkgs.nixlore.dev> <145121.rc745625172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsbsms: init at 2.0.2 and 2.3.0
+Date: Tue, 09 Nov 2021 13:54:52 +0000
+Message-ID: <145154.rc745637366@nixpkgs.nixlore.dev>
+In-Reply-To: <145154.rc745275663@nixpkgs.nixlore.dev>
+References: <145154@nixpkgs.nixlore.dev> <145154.rc745275663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145121#discussion_r745637203
-X-GitHub-Login: HenkKalkwater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145154#discussion_r745637366
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/filelock/3.2.nix b/pkgs/development/python-modules/filelock/3.2.nix
-> @@ -0,0 +1,18 @@
+> diff --git a/pkgs/development/libraries/libsbsms/default.nix b/pkgs/development/libraries/libsbsms/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +    sha256 = "1qry67zv2pmz8px6wdfbjqv75nmryy2ac7asqgs6q6db2722kpcw";
+> +    inherit pname;
+> +    version = "2.3.0";
+> +    url = "https://github.com/claytonotey/${pname}/archive/refs/tags/${version}.tar.gz";
+> +    sha256 = "sha256-T4jRUrwG/tvanV1lUX1AJUpzEMkFBgGpMSIwnUWv0sk=";
+> +    homepage = "https://github.com/claytonotey/libsbsms";
 > +  };
 > +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/benediktschmitt/py-filelock";
-> +    description = "A platform independent file lock for Python";
-> +    license = licenses.unlicense;
-> +    maintainers = with maintainers; [ henkkalkwater ];
+> +  libsbsms = libsbsms_2_0_2;
 
-Sorry,  I wasn't aware of that. Anyhow, thank you for your patience while guiding me through this PR.
+@jonringer because the maintainer says about newer version "The library is now supported only for use in audacity." https://github.com/claytonotey/libsbsms/issues/2#issuecomment-850117090. And because #145153 uses the older version. I can change that if it seems sensible though
