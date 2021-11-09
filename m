@@ -1,40 +1,41 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extentions/stkb.rewrap: init at 1.14.0
-Date: Tue, 09 Nov 2021 03:59:58 +0000
-Message-ID: <145164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extentions/stkb.rewrap: init at 1.14.0
+Date: Tue, 09 Nov 2021 03:59:59 +0000
+Message-ID: <145164.patch.8c0a4b0a329d@nixpkgs.nixlore.dev>
+In-Reply-To: <145164@nixpkgs.nixlore.dev>
+References: <145164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145164/commits/8c0a4b0a329de957f83d5f782385616970d16d4f
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I used this when I wasn't managing vscode extensions declaratively -- I miss it :)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145164
-base-commit: 788119f78101a10b2c58de0690c23572ac348076
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 714d53cc290f..5085bfe91957 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -1435,6 +1435,18 @@ let
+         };
+       };
+ 
++      stkb.rewrap = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          publisher = "stkb";
++          name = "rewrap";
++          version = "1.14.0";
++          sha256 = "qRwKX36a1aLzE1tqaOkH7JfE//pvKdPZ07zasPF3Dl4=";
++        };
++        meta = with lib; {
++          license = licenses.asl20;
++        };
++      };
++
+       streetsidesoftware.code-spell-checker = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "code-spell-checker";
