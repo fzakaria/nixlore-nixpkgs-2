@@ -1,39 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aenum: 3.1.2 -> 3.1.3
-Date: Tue, 09 Nov 2021 07:46:14 +0000
-Message-ID: <145171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aenum: 3.1.2 -> 3.1.3
+Date: Tue, 09 Nov 2021 07:46:15 +0000
+Message-ID: <145171.patch.40fd9ee73677@nixpkgs.nixlore.dev>
+In-Reply-To: <145171@nixpkgs.nixlore.dev>
+References: <145171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145171/commits/40fd9ee73677d60a7cf0abefc665fc2ac10a5d2b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.1.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145171
-base-commit: 9e70e9f732fbb15872cb4ea11bd43c14328a0b69
+ pkgs/development/python-modules/aenum/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aenum/default.nix b/pkgs/development/python-modules/aenum/default.nix
+index 64725e04d504..457a6007f8af 100644
+--- a/pkgs/development/python-modules/aenum/default.nix
++++ b/pkgs/development/python-modules/aenum/default.nix
+@@ -8,16 +8,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "aenum";
+-  version = "3.1.2";
++  version = "3.1.3";
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "806dd4791298e19daff2cdfe7be3ae6d931d0d03097973f802b3ea55066f62dd";
++    sha256 = "sha256-HUlOTTs+PpU4mu5CAgPZRXdtJDDumj1PFi4mezp+w6Y=";
+   };
+ 
+   checkInputs = [
+     pyparsing
+-  ] ;
++  ];
+ 
+   # py2 likes to reorder tests
+   doCheck = isPy3k;
+@@ -28,12 +29,14 @@ buildPythonPackage rec {
+     runHook postCheck
+   '';
+ 
+-  pythonImportsCheck = [ "aenum" ];
++  pythonImportsCheck = [
++    "aenum"
++  ];
+ 
+   meta = with lib; {
+     description = "Advanced Enumerations (compatible with Python's stdlib Enum), NamedTuples, and NamedConstants";
+-    maintainers = with maintainers; [ vrthra ];
+-    license = licenses.bsd3;
+     homepage = "https://github.com/ethanfurman/aenum";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ vrthra ];
+   };
+ }
