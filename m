@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_GNOME_Updates_(Mainly_41.0_=E2=86=92_41.1)?=
-Date: Tue, 09 Nov 2021 16:13:01 +0000
-Message-ID: <145211.c964302010@nixpkgs.nixlore.dev>
-In-Reply-To: <145211@nixpkgs.nixlore.dev>
-References: <145211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymarshal: init at 2.2.0
+Date: Tue, 09 Nov 2021 16:13:09 +0000
+Message-ID: <145155.r801496432@nixpkgs.nixlore.dev>
+In-Reply-To: <145155@nixpkgs.nixlore.dev>
+References: <145155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145211#issuecomment-964302010
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145155#pullrequestreview-801496432
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also gnome-shell also needs the color picker patch removed.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 145155 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.pymarshal
+- python39Packages.pymarshal
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
