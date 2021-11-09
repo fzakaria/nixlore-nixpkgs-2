@@ -1,19 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [21.05] thunderbird, thunderbird-bin: 91.1.1 -> 91.2.1, thunderbird: mark 78.14.0 insecure
-Date: Mon, 08 Nov 2021 17:59:03 +0000
-Message-ID: <143942.c963418080@nixpkgs.nixlore.dev>
-In-Reply-To: <143942@nixpkgs.nixlore.dev>
-References: <143942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nifi: init at 1.16.0
+Date: Tue, 09 Nov 2021 07:54:42 +0000
+Message-ID: <143878.rc745362451@nixpkgs.nixlore.dev>
+In-Reply-To: <143878.patch.d706301b0cb4@nixpkgs.nixlore.dev>
+References: <143878@nixpkgs.nixlore.dev> <143878.patch.d706301b0cb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143942#issuecomment-963418080
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878#discussion_r745362451
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bump broke icon installation and subsequent usage for me.
+> diff --git a/nixos/modules/services/web-apps/nifi.nix b/nixos/modules/services/web-apps/nifi.nix
+> @@ -0,0 +1,252 @@
+> [...]
+> +          test -f '/var/lib/nifi/conf/stateless.properties'                 || (cp '${cfg.package}/share/nifi/conf/stateless.properties' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/stateless.properties')
+> +          test -f '/var/lib/nifi/conf/state-management.xml'                 || (cp '${cfg.package}/share/nifi/conf/state-management.xml' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/state-management.xml')
+> +          test -f '/var/lib/nifi/conf/zookeeper.properties'                 || (cp '${cfg.package}/share/nifi/conf/zookeeper.properties' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/zookeeper.properties')
+> +          ${optionalString ((cfg.initUser!=null) && (cfg.initPasswordFile!=null)) ''
+> +            awk -F'[<|>]' '/property name="Username"/ {if ($3!="") f=1} END{exit !f}' /var/lib/nifi/conf/login-identity-providers.xml || ${cfg.package}/bin/nifi.sh set-single-user-credentials ${cfg.initUser} $(cat ${cfg.initPasswordFile})
+> +          ''}
+> +          ${optionalString (cfg.enableHTTPS == false) ''
+> +            awk -F'=' '/^nifi.remote.input.secure=/ {if ($2=="false") f=1} END{exit !f}' /var/lib/nifi/conf/nifi.properties                   || sed -i -e 's|nifi.remote.input.secure=.*|nifi.remote.input.secure=false|g' /var/lib/nifi/conf/nifi.properties
 
-![image](https://user-images.githubusercontent.com/23431373/140794990-7902bc05-2251-404d-8714-6a372bdb9b7e.png)
-
-![Bildschirmfoto_2021-11-08_18-56-56](https://user-images.githubusercontent.com/23431373/140793497-8e307d56-741c-46c4-a3c7-2b288ef0f656.png)
+All these awk calls look super hacky. Is there no more generic way to write these properties with less code?
