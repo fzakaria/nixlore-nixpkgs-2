@@ -1,15 +1,29 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocl-icd: fix ICD vendor path for NixOS
-Date: Tue, 09 Nov 2021 03:44:38 +0000
-Message-ID: <145150.c963789811@nixpkgs.nixlore.dev>
-In-Reply-To: <145150@nixpkgs.nixlore.dev>
-References: <145150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wavefile: init at 1.5
+Date: Tue, 09 Nov 2021 03:47:11 +0000
+Message-ID: <145156.rc745267523@nixpkgs.nixlore.dev>
+In-Reply-To: <145156.patch.5fd4c742d89b@nixpkgs.nixlore.dev>
+References: <145156@nixpkgs.nixlore.dev> <145156.patch.5fd4c742d89b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145150#issuecomment-963789811
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145156#discussion_r745267523
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works here, but reviewers should know that you need to have the correct opencl driver installed, otherwise `clinfo` will just segfault.
+> diff --git a/pkgs/development/python-modules/wavefile/default.nix b/pkgs/development/python-modules/wavefile/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +, numpy
+> +, libsndfile
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "wavefile";
+> +  version = "1.5";
+> +  format = "setuptools";
+
+default
+```suggestion
+```
