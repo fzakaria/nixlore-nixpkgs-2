@@ -1,38 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] antennas: fix version number
-Date: Tue, 09 Nov 2021 19:14:09 +0000
-Message-ID: <145234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] antennas: fix version number
+Date: Tue, 09 Nov 2021 19:14:10 +0000
+Message-ID: <145234.patch.6296b557a649@nixpkgs.nixlore.dev>
+In-Reply-To: <145234@nixpkgs.nixlore.dev>
+References: <145234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145234/commits/6296b557a649c227fcf2573ac48ec0356750dcc2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145234
-base-commit: dad776844ff2ca868e441112d3d3197a02f122d8
+ pkgs/servers/antennas/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/antennas/default.nix b/pkgs/servers/antennas/default.nix
+index 551cf593b2de..ae0e22e0f21c 100644
+--- a/pkgs/servers/antennas/default.nix
++++ b/pkgs/servers/antennas/default.nix
+@@ -2,7 +2,7 @@
+ 
+ mkYarnPackage rec {
+   pname = "antennas";
+-  version = "3.1+git5e1f7375";
++  version = "unstable-2021-01-21";
+ 
+   src = fetchFromGitHub {
+     owner = "TheJF";
