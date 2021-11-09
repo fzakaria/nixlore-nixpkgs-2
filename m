@@ -1,17 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "workflow" <workflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: support Apple Silicon on head/9.2.1
-Date: Mon, 08 Nov 2021 22:42:52 +0000
-Message-ID: <136049.c963641393@nixpkgs.nixlore.dev>
-In-Reply-To: <136049@nixpkgs.nixlore.dev>
-References: <136049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rover: init at 0.1.10
+Date: Tue, 09 Nov 2021 11:52:27 +0000
+Message-ID: <135778.rc745542918@nixpkgs.nixlore.dev>
+In-Reply-To: <135778.rc743687677@nixpkgs.nixlore.dev>
+References: <135778@nixpkgs.nixlore.dev> <135778.rc743687677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136049#issuecomment-963641393
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135778#discussion_r745542918
+X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently, the situation with `pkgs/development/compilers/ghc/*.nix` is a little bit messy, because there is lots of copy-pasta going on and it would be very nice if things were abstracted into one common.nix file, but I guess noone has time to do this properly.
+> diff --git a/pkgs/development/web/rover/default.nix b/pkgs/development/web/rover/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +}:
+> +
+> +let
+> +  # The build fetches this dynamically from https://graphql.api.apollographql.com/api/schema
+> +  apolloSchema = builtins.readFile ./schema.graphql;
+> +  # The build fetches this from the headers of https://graphql.api.apollographql.com/api/schema
+> +  etagId = "a7252784c3d195f1ffec315fb8b1481cfba06c7943fe9020ab8df2aafd4d479e";
+> +  inherit (darwin.apple_sdk.frameworks) Security;
 
-See #123599. Big problem is that some stuff is (quite) different, e. g. integer-simple vs. ghc-bignum. Overall it's probably a matter of lacking time and motivation.
+Not sure what you mean by that comment. Can you elaborate please?
