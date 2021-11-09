@@ -1,43 +1,46 @@
-From: "mc-fugger" <mc-fugger@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] invidious: unstable-2021-10-15 -> unstable-2021-11-08
-Date: Mon, 08 Nov 2021 23:47:15 +0000
-Message-ID: <145145.patch.7fb9e9440738@nixpkgs.nixlore.dev>
-In-Reply-To: <145145@nixpkgs.nixlore.dev>
-References: <145145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vimPlugins: add vim-fzf-coauthorship
+Date: Tue, 09 Nov 2021 00:04:50 +0000
+Message-ID: <145146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145145/commits/7fb9e9440738ad1e2ae66e464220e2c9ba2f2553
-X-GitHub-Login: mc-fugger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145146
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/invidious/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Original commit message (now amended) from the below invocation:
+> vimPlugins.vim-fzf-coauthorship: init at 2021-07-14
+```sh
+$ GITHUB_API_TOKEN="$(yq -r '."github.com".oauth_token' ~/.config/gh/hosts.yml)" ./update.py --add "maxjacobson/vim-fzf-coauthorship"
+```
+###### Motivation for this change
+Add the [vim-fzf-coauthorship](https://github.com/maxjacobson/vim-fzf-coauthorship/) plugin to Nix! =)
 
-diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
-index 183770a94f41..7e939f51bc95 100644
---- a/pkgs/servers/invidious/default.nix
-+++ b/pkgs/servers/invidious/default.nix
-@@ -8,17 +8,17 @@ let
-   #  * shards.nix (by running `crystal2nix` in invidious’ source tree)
-   #  * If the lsquic.cr dependency changed: lsquic in lsquic.nix (version, sha256)
-   #  * If the lsquic version changed: boringssl' in lsquic.nix (version, sha256)
--  rev = "21b96a31599e890fe063e3e24cf5f3a995779a69";
-+  rev = "21879da80d2dfa97e789a13b90e82e466c4854e3";
- in
- crystal.buildCrystalPackage rec {
-   pname = "invidious";
--  version = "unstable-2021-10-15";
-+  version = "unstable-2021-11-08";
- 
-   src = fetchFromGitHub {
-     owner = "iv-org";
-     repo = pname;
-     inherit rev;
--    sha256 = "sha256-Rp3YqjHbP6szohlaEpgopFNdLK31yrcHtyKCeVz76CA=";
-+    sha256 = "0jvnwjdh2l0hxfvzim00r3zbs528bb93y1nk0bjrbbrcfv5cn5ss";
-   };
- 
-   postPatch =
+This PR's work is based on: https://github.com/NixOS/nixpkgs/pull/145110
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145146
+base-commit: db6044d5debaff0749420c3553d1b89fc6c5c5f8
