@@ -1,40 +1,43 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: fix `/etc/resolv.conf` reference in FHS env
-Date: Tue, 09 Nov 2021 21:59:08 +0000
-Message-ID: <145258.patch.f3f82d83302f@nixpkgs.nixlore.dev>
-In-Reply-To: <145258@nixpkgs.nixlore.dev>
-References: <145258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wavefile: init at 1.5
+Date: Tue, 09 Nov 2021 22:02:23 +0000
+Message-ID: <145156.rc746080876@nixpkgs.nixlore.dev>
+In-Reply-To: <145156.rc745269659@nixpkgs.nixlore.dev>
+References: <145156@nixpkgs.nixlore.dev> <145156.rc745269659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145258/commits/f3f82d83302f0ef41df881d38cf21c25c7507898
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145156#discussion_r746080876
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems as if it's a problem if `/etc/resolv.conf` is a symlink to
-`/run/systemd/resolve/stub-resolv.conf` which is the case when using
-`systemd-resolved.service`:
+> diff --git a/pkgs/development/python-modules/wavefile/default.nix b/pkgs/development/python-modules/wavefile/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  checkInputs = [
+> +    pytestCheckHook
+> +    pyaudio
+> +    numpy
+> +    libsndfile
+> +  ];
+> +
+> +  LD_LIBRARY_PATH = lib.makeLibraryPath [ pkgs.libsndfile ];
 
-    bwrap: Can't bind mount /oldroot/etc/resolv.conf on /newroot/etc/resolv.conf: Unable to mount source on destination: No such file or directory
+@jonringer when doCheck = true; not having that generates the first errors
+```
+==================================== ERRORS ====================================
+____________________ ERROR collecting test/wavefileTest.py _____________________
+wavefile/libsndfile.py:38: in <module>
+    _lib = ct.CDLL(dllPath)
+/nix/store/8dxxjbiyxwkvh53q5kh6nydla2anacgi-python3-3.9.6/lib/python3.9/ctypes/__init__.py:374: in __init__
+    self._handle = _dlopen(self._name, mode)
+E   OSError: libsndfile.so.1: cannot open shared object file: No such file or directory
 
-I confirmed that by following the symlink of `/etc/resolv.conf`
-(pointing to `/run/systemd/resolve/stub-resolv.conf`) with `readlink -f`
-the issues are all gone.
----
- pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-index 4773a1e2cf6e..6443cf6fe041 100644
---- a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-+++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-@@ -70,7 +70,7 @@ let
-       "pki"
-     ];
-   in concatStringsSep "\n  "
--  (map (file: "--ro-bind-try /etc/${file} /etc/${file}") files);
-+  (map (file: "--ro-bind-try $(${coreutils}/bin/readlink -f /etc/${file}) /etc/${file}") files);
- 
-   # Create this on the fly instead of linking from /nix
-   # The container might have to modify it and re-run ldconfig if there are
+During handling of the above exception, another exception occurred:
+wavefile/libsndfile.py:44: in <module>
+    _lib = ct.CDLL(os.path.join(dllPath, dllName))
+/nix/store/8dxxjbiyxwkvh53q5kh6nydla2anacgi-python3-3.9.6/lib/python3.9/ctypes/__init__.py:374: in __init__
+    self._handle = _dlopen(self._name, mode)
+E   OSError: /build/source/wavefile/libsndfile.so.1: cannot open shared object file: No such file or directory
+```
