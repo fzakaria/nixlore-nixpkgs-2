@@ -1,39 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.yappi: 1.3.0 -> 1.3.2
-Date: Tue, 09 Nov 2021 16:45:12 +0000
-Message-ID: <145219@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.yappi: 1.3.0 -> 1.3.2
+Date: Tue, 09 Nov 2021 16:45:13 +0000
+Message-ID: <145219.patch.81c1f709bdc0@nixpkgs.nixlore.dev>
+In-Reply-To: <145219@nixpkgs.nixlore.dev>
+References: <145219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145219/commits/81c1f709bdc00bd92e87cba614ffdde4a26319b8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.3.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145219
-base-commit: ddf89d7d964ffc71e78fdf4cc924519657a767ff
+ .../python-modules/yappi/default.nix          | 25 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yappi/default.nix b/pkgs/development/python-modules/yappi/default.nix
+index b96d4efd44b8..af650f6db3b8 100644
+--- a/pkgs/development/python-modules/yappi/default.nix
++++ b/pkgs/development/python-modules/yappi/default.nix
+@@ -1,23 +1,38 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, gevent, isPy27, python }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, gevent
++, isPy27
++, python
++}:
+ 
+ buildPythonPackage rec {
+   pname = "yappi";
+-  version = "1.3.0";
++  version = "1.3.2";
++
+   disabled = isPy27; # invalid syntax
+ 
+   src = fetchFromGitHub {
+     owner = "sumerc";
+     repo = pname;
+-    rev = "30f94024a0e2e4fa21c220de6a0dc97b4cb2c319";
+-    sha256 = "1kvwl3y3c2hivf9y2x1q1s8a2y724iwqd1krq6ryvsbg3inyh8qw";
++    rev = "8bf7a650066f104f59c3cae4a189ec15e7d51c8c";
++    sha256 = "1q8lr9n0lny2g3mssy3mksbl9m4k1kqn1a4yv1hfqsahxdvpw2dp";
+   };
+ 
+   patches = [ ./tests.patch ];
+-  checkInputs = [ gevent ];
++
++  checkInputs = [
++    gevent
++  ];
++
+   checkPhase = ''
+     ${python.interpreter} run_tests.py
+   '';
+ 
++  pythonImportsCheck = [
++    "yappi"
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/sumerc/yappi";
+     description = "Python profiler that supports multithreading and measuring CPU time";
