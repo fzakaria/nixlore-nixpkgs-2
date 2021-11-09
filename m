@@ -1,23 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] timeshift: init at 22.06.1
-Date: Tue, 09 Nov 2021 14:08:19 +0000
-Message-ID: <126481.rc745649515@nixpkgs.nixlore.dev>
+Date: Tue, 09 Nov 2021 14:08:47 +0000
+Message-ID: <126481.rc745650030@nixpkgs.nixlore.dev>
 In-Reply-To: <126481.patch.c7cb6f953936@nixpkgs.nixlore.dev>
 References: <126481@nixpkgs.nixlore.dev> <126481.patch.c7cb6f953936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126481#discussion_r745649515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126481#discussion_r745650030
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/timeshift/minimal.nix b/pkgs/applications/backup/timeshift/minimal.nix
-> @@ -0,0 +1,13 @@
-> +{ callPackage
-> +, timeshift-wrapper ? (callPackage ./wrapper.nix { })
+> diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +    repo = "timeshift";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-fdCcajRKAaLGGKAhCvxsdfjtogXjJp2u0PV2P3R6yao=";
+> +  };
+> +
+> +  postPatch = ''
+> +    find ./src -mindepth 1 -name "*.vala" -type f -exec sed -i 's/"\/sbin\/blkid"/"blkid"/g' {} \;
+> +    mkdir -p $out
 
 ```suggestion
-, timeshift-wrapper
 ```
-Please move that to top-level.
+This belongs into preInstall.
