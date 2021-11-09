@@ -1,40 +1,66 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/changelog: Mention OpenSSH upgrade
-Date: Tue, 09 Nov 2021 09:58:47 +0000
-Message-ID: <145181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/changelog: Mention OpenSSH upgrade
+Date: Tue, 09 Nov 2021 09:58:48 +0000
+Message-ID: <145181.patch.fd567ad54ad7@nixpkgs.nixlore.dev>
+In-Reply-To: <145181@nixpkgs.nixlore.dev>
+References: <145181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145181/commits/fd567ad54ad706f0b636984224b46a5ddb8de81c
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It's a backwards-incompatible change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145181
-base-commit: cc645d6e3e159bf72a1746fa008c3d3df6c029e0
+ .../from_md/release-notes/rl-2111.section.xml | 21 +++++++++++++++++++
+ .../manual/release-notes/rl-2111.section.md   |  4 ++++
+ 2 files changed, 25 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index d7dfcb5381cc..ea752f8b7998 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -142,6 +142,27 @@
+           </listitem>
+         </itemizedlist>
+       </listitem>
++      <listitem>
++        <para>
++          OpenSSH was updated to version 8.8p1
++        </para>
++        <itemizedlist spacing="compact">
++          <listitem>
++            <para>
++              This breaks connections to old SSH daemons as ssh-rsa host
++              keys and ssh-rsa public keys that were signed with SHA-1
++              are disabled by default now
++            </para>
++          </listitem>
++          <listitem>
++            <para>
++              These can be re-enabled, see the
++              <link xlink:href="https://www.openssh.com/txt/release-8.8">OpenSSH
++              changelog</link> for details
++            </para>
++          </listitem>
++        </itemizedlist>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-21.11-new-services">
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 1c737542e7d2..2ae8f405787e 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -44,6 +44,10 @@ In addition to numerous new and upgraded packages, this release has the followin
+   - building LXD images from configurations is now directly possible with just nixpkgs
+   - hydra is now building nixOS LXD images that can be used standalone with full nixos-rebuild support
+ 
++- OpenSSH was updated to version 8.8p1
++  - This breaks connections to old SSH daemons as ssh-rsa host keys and ssh-rsa public keys that were signed with SHA-1 are disabled by default now
++  - These can be re-enabled, see the [OpenSSH changelog](https://www.openssh.com/txt/release-8.8) for details
++
+ ## New Services {#sec-release-21.11-new-services}
+ 
+ - [btrbk](https://digint.ch/btrbk/index.html), a backup tool for btrfs subvolumes, taking advantage of btrfs specific capabilities to create atomic snapshots and transfer them incrementally to your backup locations. Available as [services.btrbk](options.html#opt-services.brtbk.instances).
