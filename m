@@ -1,15 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/terminfo: inherit TERMINFO* env vars also for doas
-Date: Mon, 08 Nov 2021 22:05:24 +0000
-Message-ID: <136793.merged.1636409124@nixpkgs.nixlore.dev>
-In-Reply-To: <136793@nixpkgs.nixlore.dev>
-References: <136793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: add option to support 'alert_relabel_configs'
+Date: Tue, 09 Nov 2021 06:10:11 +0000
+Message-ID: <136672.r800877280@nixpkgs.nixlore.dev>
+In-Reply-To: <136672@nixpkgs.nixlore.dev>
+References: <136672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136793
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136672#pullrequestreview-800877280
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d14ae62671fd4eaec57427da1e50f91d6a5f9605.
+Approved.
+
+Great!
+
+Reviewed-by: yrd <yrd@users.noreply.github.com>
