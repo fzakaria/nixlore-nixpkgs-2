@@ -1,29 +1,31 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: A call for Darwin maintainers
-Date: Tue, 09 Nov 2021 18:28:26 +0000
-Message-ID: <145230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-engineio: 4.2.1 -> 4.3.0, python3Packages.python-socketio: 5.4.0 -> 5.4.1
+Date: Tue, 09 Nov 2021 18:28:31 +0000
+Message-ID: <145215.c964419900@nixpkgs.nixlore.dev>
+In-Reply-To: <145215@nixpkgs.nixlore.dev>
+References: <145215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145215#issuecomment-964419900
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'd really benefit from better coordination around fixing darwin/macOS packages.
+Result of `nixpkgs-review pr 145215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We have [darwin-maintainers](https://github.com/orgs/NixOS/teams/darwin-maintainers/members) team which is currently 7 members.
+  13 packages built:
 
-If you'd like to join the team, we're looking for help with the following:
-
-- [review and test open PRs](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%226.topic%3A+darwin%22)
-- [participate in reducing the number of failing darwin packages](https://github.com/NixOS/nixpkgs/issues/144627#issuecomment-962670816)
-
-You're welcome to join MacOS+Nix community at https://matrix.to/#/#macos:nixos.org
-
-If you need access to M1 community box see https://github.com/winterqt/darwin-build-box
-
-Feel free to nominate yourself and help use bring macOS into a better state :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/145230
+- appdaemon
+- gdbgui
+- home-assistant
+- onionshare
+- onionshare-gui
+- python38Packages.aioambient
+- python38Packages.flask-socketio
+- python38Packages.python-engineio
+- python38Packages.python-socketio
+- python39Packages.aioambient
+- python39Packages.flask-socketio
+- python39Packages.python-engineio
+- python39Packages.python-socketio
