@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gromacs: 2021.3 -> 2021.4
-Date: Tue, 09 Nov 2021 21:40:21 +0000
-Message-ID: <145251.r801909905@nixpkgs.nixlore.dev>
-In-Reply-To: <145251@nixpkgs.nixlore.dev>
-References: <145251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-ecobee-api: 0.2.13 -> 0.2.14
+Date: Tue, 09 Nov 2021 21:44:19 +0000
+Message-ID: <145132.merged.1636494259@nixpkgs.nixlore.dev>
+In-Reply-To: <145132@nixpkgs.nixlore.dev>
+References: <145132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145251#pullrequestreview-801909905
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145132
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Merged into master as 4ffeb7bdde1b10412870bcdb6e20714f197364bf.
