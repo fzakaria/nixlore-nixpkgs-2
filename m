@@ -1,15 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/development: rename name to pname&version part 1
-Date: Tue, 09 Nov 2021 22:25:38 +0000
-Message-ID: <145239.c964601670@nixpkgs.nixlore.dev>
-In-Reply-To: <145239@nixpkgs.nixlore.dev>
-References: <145239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoman: disable failing tests
+Date: Tue, 09 Nov 2021 22:26:09 +0000
+Message-ID: <145262.c964602023@nixpkgs.nixlore.dev>
+In-Reply-To: <145262@nixpkgs.nixlore.dev>
+References: <145262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145239#issuecomment-964601670
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145262#issuecomment-964602023
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so this causes the massive rebuilds. should i separate it to another PR?
+Result of `nixpkgs-review pr 145262` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- todoman
