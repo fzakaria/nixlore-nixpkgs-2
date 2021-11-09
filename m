@@ -1,83 +1,97 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.fastnumbers: init at 3.2.1
-Date: Tue, 09 Nov 2021 00:11:11 +0000
-Message-ID: <145148.patch.f329d721575d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.natsort: 7.1.1 -> 8.0.0
+Date: Tue, 09 Nov 2021 00:11:12 +0000
+Message-ID: <145148.patch.1573e35ba0cb@nixpkgs.nixlore.dev>
 In-Reply-To: <145148@nixpkgs.nixlore.dev>
 References: <145148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145148/commits/f329d721575dcd0fc4c6a5a00082a4c63b341f46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145148/commits/1573e35ba0cb5b85dac35aa827ed9bad4775dc15
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fastnumbers/default.nix    | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastnumbers/default.nix
+ .../python-modules/natsort/default.nix        | 53 +++++++++----------
+ 1 file changed, 26 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastnumbers/default.nix b/pkgs/development/python-modules/fastnumbers/default.nix
-new file mode 100644
-index 000000000000..12c3175424d3
---- /dev/null
-+++ b/pkgs/development/python-modules/fastnumbers/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/natsort/default.nix b/pkgs/development/python-modules/natsort/default.nix
+index e7a2a6808a8a..0aad9299f5b9 100644
+--- a/pkgs/development/python-modules/natsort/default.nix
++++ b/pkgs/development/python-modules/natsort/default.nix
+@@ -1,48 +1,47 @@
+ { lib
+ , buildPythonPackage
+-, pythonOlder
 +, fastnumbers
-+, fetchFromGitHub
+ , fetchPypi
+-, pytest
+-, pytest-cov
+-, pytest-mock
+-, hypothesis
+ , glibcLocales
+-, pathlib ? null
+-, isPy3k
 +, hypothesis
++, PyICU
++, pytest-mock
 +, pytestCheckHook
 +, pythonOlder
-+, typing-extensions
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "fastnumbers";
-+  version = "3.2.1";
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "natsort";
+   version = "7.1.1";
 +  format = "setuptools";
-+
+ 
+-  checkInputs = [
+-    pytest
+-    pytest-cov
+-    pytest-mock
+-    hypothesis
+-    glibcLocales
+-  ]
+-  # pathlib was made part of standard library in 3.5:
+-  ++ (lib.optionals (pythonOlder "3.4") [ pathlib ]);
 +  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "SethMMorton";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1v9l5p90y6ygrs0qmgdzxfv2vp1mpfp65snkl9jp6kcy44g3alhp";
-+  };
-+
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "00c603a42365830c4722a2eb7663a25919551217ec09a243d3399fa8dd4ac403";
+   };
+ 
+-  # Does not support Python 2
+-  disabled = !isPy3k;
 +  propagatedBuildInputs = [
-+    typing-extensions
++    fastnumbers
++    PyICU
 +  ];
 +
 +  checkInputs = [
++    glibcLocales
 +    hypothesis
++    pytest-mock
 +    pytestCheckHook
 +  ];
-+
+ 
+-  # testing based on project's tox.ini
+-  # natsort_keygen has pytest mock issues
+-  checkPhase = ''
+-    pytest --doctest-modules natsort
+-    pytest --ignore=tests/test_natsort_keygen.py
+-  '';
 +  pythonImportsCheck = [
-+    "fastnumbers"
++    "natsort"
 +  ];
-+
+ 
+-  meta = {
+-    description = "Natural sorting for python";
 +  meta = with lib; {
-+    description = "Python module for number conversion";
-+    homepage = "https://github.com/SethMMorton/fastnumbers";
++    description = "Natural sorting for Python";
+     homepage = "https://github.com/SethMMorton/natsort";
+-    license = lib.licenses.mit;
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ff164908e448..1239adbbc9c9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2640,6 +2640,8 @@ in {
-     inherit python;
-   });
- 
-+  fastnumbers = callPackage ../development/python-modules/fastnumbers { };
-+
-   fastpair = callPackage ../development/python-modules/fastpair { };
- 
-   fastparquet = callPackage ../development/python-modules/fastparquet { };
++    maintainers = with maintainers; [ ];
+   };
+ }
