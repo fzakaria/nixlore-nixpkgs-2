@@ -1,23 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-todo: Apply patch to fix build race condition
-Date: Tue, 09 Nov 2021 16:00:16 +0000
-Message-ID: <145177.r801478299@nixpkgs.nixlore.dev>
-In-Reply-To: <145177@nixpkgs.nixlore.dev>
-References: <145177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.05] yarn2nix: handle codeload.github.com uris in IFD mode
+Date: Tue, 09 Nov 2021 16:02:00 +0000
+Message-ID: <145212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145177#pullrequestreview-801478299
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145212
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.05`, triggered by a label in #136922.
 
-LGTM
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Result of nixpkgs-review pr 145177 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- gnome.gnome-todo
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145212
+base-commit: e74894146a42ba552ebafa19ab2d1df7ccbc1738
