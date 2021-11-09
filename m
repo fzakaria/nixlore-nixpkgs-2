@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "povik" <povik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsbsms: init at 2.0.2 and 2.3.0
-Date: Tue, 09 Nov 2021 15:38:29 +0000
-Message-ID: <145154.rc745739818@nixpkgs.nixlore.dev>
-In-Reply-To: <145154.rc745275663@nixpkgs.nixlore.dev>
-References: <145154@nixpkgs.nixlore.dev> <145154.rc745275663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: fix build on darwin
+Date: Tue, 09 Nov 2021 15:40:45 +0000
+Message-ID: <145193.c964270949@nixpkgs.nixlore.dev>
+In-Reply-To: <145193@nixpkgs.nixlore.dev>
+References: <145193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145154#discussion_r745739818
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145193#issuecomment-964270949
+X-GitHub-Login: povik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libsbsms/default.nix b/pkgs/development/libraries/libsbsms/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    inherit pname;
-> +    version = "2.3.0";
-> +    url = "https://github.com/claytonotey/${pname}/archive/refs/tags/${version}.tar.gz";
-> +    sha256 = "sha256-T4jRUrwG/tvanV1lUX1AJUpzEMkFBgGpMSIwnUWv0sk=";
-> +    homepage = "https://github.com/claytonotey/libsbsms";
-> +  };
-> +
-> +  libsbsms = libsbsms_2_0_2;
-
-if it's upstream preference, then that's fine. Just odd
+@thoughtpolice Feel free to revert the patch. I will try later dropping the `ABCMKARGS` part of the patch to confirm it doesn't do anything, probably it is changing `CXX` which is sufficient then to make it build under clang.
