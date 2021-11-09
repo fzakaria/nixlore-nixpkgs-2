@@ -1,15 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antennas: fix version number
-Date: Tue, 09 Nov 2021 20:46:01 +0000
-Message-ID: <145234.merged.1636490761@nixpkgs.nixlore.dev>
-In-Reply-To: <145234@nixpkgs.nixlore.dev>
-References: <145234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stargate-libcds: init at 1.0.0
+Date: Tue, 09 Nov 2021 20:46:13 +0000
+Message-ID: <145157.rc746022982@nixpkgs.nixlore.dev>
+In-Reply-To: <145157.rc745996260@nixpkgs.nixlore.dev>
+References: <145157@nixpkgs.nixlore.dev> <145157.rc745996260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145234
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145157#discussion_r746022982
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c176298609762087e7cfcf5e2780a239a5757ee5.
+> diff --git a/pkgs/development/libraries/stargate-libcds/Makefile.patch b/pkgs/development/libraries/stargate-libcds/Makefile.patch
+> @@ -0,0 +1,19 @@
+> +diff --git a/Makefile b/Makefile.b
+> +index 872af46..7eba8a1 100644
+> +--- a/Makefile
+> ++++ b/Makefile.b
+
+@SuperSandro2000 did you mean
+```diff
+--- a/Makefile
++++ b/Makefile
+```
+?
