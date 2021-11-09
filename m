@@ -1,31 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tezos-node: init at 11.1
-Date: Tue, 09 Nov 2021 09:32:22 +0000
-Message-ID: <143320.rc745435640@nixpkgs.nixlore.dev>
-In-Reply-To: <143320.patch.f30d5afabab7@nixpkgs.nixlore.dev>
-References: <143320@nixpkgs.nixlore.dev> <143320.patch.f30d5afabab7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch-bin: 1.9.1 -> 1.10.0
+Date: Tue, 09 Nov 2021 11:17:27 +0000
+Message-ID: <143525.rc745518630@nixpkgs.nixlore.dev>
+In-Reply-To: <143525.rc739281183@nixpkgs.nixlore.dev>
+References: <143525@nixpkgs.nixlore.dev> <143525.rc739281183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143320#discussion_r745435640
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525#discussion_r745518630
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/tezos/node.nix b/pkgs/applications/blockchains/tezos/node.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/development/python-modules/torchaudio/bin.nix b/pkgs/development/python-modules/torchaudio/bin.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +    tezos-protocol-plugin-010-PtGRANAD
-> +    cmdliner
-> +    lwt-exit
-> +    tls
-> +    cstruct
-> +  ];
+> +  unsupported = throw "Unsupported system";
+> +  version = "0.10.0";
+> +in buildPythonPackage {
+> +  inherit version;
 > +
-> +  postInstall = "patchShebangs tezos-sandboxed-node.sh";
+> +  pname = "torchaudio";
+> +
+> +  format = "wheel";
 
-```suggestion
-  postInstall =''
-    patchShebangs tezos-sandboxed-node.sh
-  '';
-```
+I think they are free, but not on hydra, so build-time is long.
+https://github.com/pytorch/pytorch/blob/master/LICENSE
+
+> If they are releases as binaries the sources are also release, right?
+
+Right.
