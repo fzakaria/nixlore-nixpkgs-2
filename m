@@ -1,41 +1,83 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.natsort: 7.1.1 -> 8.0.0
-Date: Tue, 09 Nov 2021 00:11:10 +0000
-Message-ID: <145148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.fastnumbers: init at 3.2.1
+Date: Tue, 09 Nov 2021 00:11:11 +0000
+Message-ID: <145148.patch.f329d721575d@nixpkgs.nixlore.dev>
+In-Reply-To: <145148@nixpkgs.nixlore.dev>
+References: <145148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145148/commits/f329d721575dcd0fc4c6a5a00082a4c63b341f46
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 8.0.0
-
-Change log: https://github.com/SethMMorton/natsort/blob/master/CHANGELOG.md#800---2021-11-03
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145148
-base-commit: db6044d5debaff0749420c3553d1b89fc6c5c5f8
+ .../python-modules/fastnumbers/default.nix    | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastnumbers/default.nix
+
+diff --git a/pkgs/development/python-modules/fastnumbers/default.nix b/pkgs/development/python-modules/fastnumbers/default.nix
+new file mode 100644
+index 000000000000..12c3175424d3
+--- /dev/null
++++ b/pkgs/development/python-modules/fastnumbers/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildPythonPackage
++, fastnumbers
++, fetchFromGitHub
++, hypothesis
++, pytestCheckHook
++, pythonOlder
++, typing-extensions
++}:
++
++buildPythonPackage rec {
++  pname = "fastnumbers";
++  version = "3.2.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "SethMMorton";
++    repo = pname;
++    rev = version;
++    sha256 = "1v9l5p90y6ygrs0qmgdzxfv2vp1mpfp65snkl9jp6kcy44g3alhp";
++  };
++
++  propagatedBuildInputs = [
++    typing-extensions
++  ];
++
++  checkInputs = [
++    hypothesis
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "fastnumbers"
++  ];
++
++  meta = with lib; {
++    description = "Python module for number conversion";
++    homepage = "https://github.com/SethMMorton/fastnumbers";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ff164908e448..1239adbbc9c9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2640,6 +2640,8 @@ in {
+     inherit python;
+   });
+ 
++  fastnumbers = callPackage ../development/python-modules/fastnumbers { };
++
+   fastpair = callPackage ../development/python-modules/fastpair { };
+ 
+   fastparquet = callPackage ../development/python-modules/fastparquet { };
