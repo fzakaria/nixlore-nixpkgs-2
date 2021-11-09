@@ -1,30 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unrar-wrapper: init at 1.0.0
-Date: Tue, 09 Nov 2021 18:20:34 +0000
-Message-ID: <145229.rc745889073@nixpkgs.nixlore.dev>
-In-Reply-To: <145229.patch.710974d80105@nixpkgs.nixlore.dev>
-References: <145229@nixpkgs.nixlore.dev> <145229.patch.710974d80105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: skip failing test
+Date: Tue, 09 Nov 2021 18:21:53 +0000
+Message-ID: <145097.c964414916@nixpkgs.nixlore.dev>
+In-Reply-To: <145097@nixpkgs.nixlore.dev>
+References: <145097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145229#discussion_r745889073
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145097#issuecomment-964414916
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/unrar-wrapper/default.nix b/pkgs/tools/archivers/unrar-wrapper/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    rm -rf $out/nix-support/propagated-build-inputs
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/openSUSE/unrar_wrapper";
-> +    description = "Backwards compatibility between unar and unrar";
-> +    longDescription = ''
-> +      unrar_wrapper is a wrapper python script that transforms the basic UnRAR commands to unar and lsar calls in order to provide a backwards compatibility.
+Maybe I misunderstood your comment, but I thought you were implying that the issue is compression related. But, since the tests failed on ofborg (I'm unaware of it failing on anybody else's end), and ofborg's new ZFS-on-root configuration does have compression enabled, I thought it would be a good clarification that, at least, the ofborg issue is not compression related. (Additionally, I and at least one other ran the check successfully on ZFS systems with compression enabled.)
 
-```suggestion
-      unrar_wrapper is a wrapper python script that transforms the basic UnRAR commands
-      to unar and lsar calls in order to provide a backwards compatibility.
-```
+I attempted to debug, but didn't get very far. Attempting to run the `lib-test` eval check on a machine where it previously failed, succeeded.
