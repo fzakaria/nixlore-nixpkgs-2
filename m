@@ -1,27 +1,39 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
-Date: Tue, 09 Nov 2021 15:18:28 +0000
-Message-ID: <145205.rc745719434@nixpkgs.nixlore.dev>
-In-Reply-To: <145205.patch.9480444dae9d@nixpkgs.nixlore.dev>
-References: <145205@nixpkgs.nixlore.dev> <145205.patch.9480444dae9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sdat2img: init at unstable-2021-11-9
+Date: Tue, 09 Nov 2021 15:24:08 +0000
+Message-ID: <145206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145205#discussion_r745719434
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145206
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openvpn/openvpn_learnaddress.nix b/pkgs/tools/networking/openvpn/openvpn_learnaddress.nix
-> @@ -1,7 +1,8 @@
-> -{ lib, stdenv, fetchgit, makeWrapper,  coreutils, gawk, util-linux }:
-> +{ lib, stdenv, fetchgit, makeWrapper, coreutils, gawk, util-linux }:
->  
->  stdenv.mkDerivation {
-> -  name = "openvpn-learnaddress-19b03c3";
-> +  pname = "openvpn-learnaddress";
-> +  version = "unstable-19b03c3";
+###### Motivation for this change
+Useful for working with Android roms.
 
-```suggestion
-  version = "unstable-2013-10-21";
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145206
+base-commit: c07b988286ebf1d10a1d42e8b0ddb8b076bedc21
