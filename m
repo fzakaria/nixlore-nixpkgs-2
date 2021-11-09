@@ -1,15 +1,15 @@
-From: "ralsei" <ralsei@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keyctl_read_alloc: permission denied
-Date: Tue, 12 Oct 2021 16:57:38 +0000
-Message-ID: <95928.c941196298@nixpkgs.nixlore.dev>
-In-Reply-To: <95928@nixpkgs.nixlore.dev>
-References: <95928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/grub: generate BLS entries
+Date: Tue, 09 Nov 2021 19:20:19 +0000
+Message-ID: <95901.c964460268@nixpkgs.nixlore.dev>
+In-Reply-To: <95901@nixpkgs.nixlore.dev>
+References: <95901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95928#issuecomment-941196298
-X-GitHub-Login: ralsei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95901#issuecomment-964460268
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wasn't able to figure this out, no. Sorry.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
