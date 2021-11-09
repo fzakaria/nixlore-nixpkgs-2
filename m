@@ -1,17 +1,40 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocl-icd: fix ICD vendor path for NixOS
-Date: Tue, 09 Nov 2021 20:34:04 +0000
-Message-ID: <145150.c964520228@nixpkgs.nixlore.dev>
-In-Reply-To: <145150@nixpkgs.nixlore.dev>
-References: <145150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xwayland: 21.1.2 -> 21.1.3
+Date: Tue, 09 Nov 2021 20:34:05 +0000
+Message-ID: <145248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145150#issuecomment-964520228
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145248
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You shouldn't need to rebuild your system, I think the problem is just with the ICD loader so you just need to build clinfo with this change. I.e. check out this PR's nixpkgs commit, do `nix-build -A clinfo && ./result/bin/clinfo`. That should pick up the system .icd files.
+###### Motivation for this change
 
-I think the reason it didn't work the way you tested, is that your nix-shell command used your ordinary channels so the clinfo you ran didn't include this change.
+Update xwayland to last version released.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145248
+base-commit: 9a9ef88b8c9abf1f11b20c1c01d1f4584cef87a6
