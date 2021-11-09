@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "rofrol" <rofrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockroachdb: 20.1.8 -> {20.1.17, 20.2.14, 21.1.7}
-Date: Mon, 08 Nov 2021 12:03:29 +0000
-Message-ID: <124378.c963083584@nixpkgs.nixlore.dev>
-In-Reply-To: <124378@nixpkgs.nixlore.dev>
-References: <124378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/logiops init
+Date: Tue, 09 Nov 2021 16:20:04 +0000
+Message-ID: <124158.c964309435@nixpkgs.nixlore.dev>
+In-Reply-To: <124158@nixpkgs.nixlore.dev>
+References: <124158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124378#issuecomment-963083584
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124158#issuecomment-964309435
+X-GitHub-Login: rofrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that `gopkg.nix` doesn't need to be super clean stylewise, but `default.nix` should.
+Any news on that?
