@@ -1,26 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.flake8-future-import: fix build
-Date: Tue, 09 Nov 2021 10:35:13 +0000
-Message-ID: <144650.rc745487419@nixpkgs.nixlore.dev>
-In-Reply-To: <144650.patch.f98248acde3a@nixpkgs.nixlore.dev>
-References: <144650@nixpkgs.nixlore.dev> <144650.patch.f98248acde3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Quote variable references
+Date: Tue, 09 Nov 2021 10:55:13 +0000
+Message-ID: <144838.rc745502886@nixpkgs.nixlore.dev>
+In-Reply-To: <144838.rc744892948@nixpkgs.nixlore.dev>
+References: <144838@nixpkgs.nixlore.dev> <144838.rc744892948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144650#discussion_r745487419
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144838#discussion_r745502886
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-flake8/default.nix b/pkgs/development/python-modules/pytest-flake8/default.nix
-> @@ -15,6 +17,14 @@ buildPythonPackage rec {
->      sha256 = "f0259761a903563f33d6f099914afef339c085085e643bee8343eb323b32dd6b";
->    };
->  
-> +  # see https://github.com/tholo/pytest-flake8/pull/82/commits
-> +  flake8-4-compatibility-patch = fetchurl {
-> +    url = "https://github.com/tholo/pytest-flake8/commit/eda4ef74c0f25b856fe282742ea206b21e94c24c.patch";
-> +    sha256 = "001ciy19dhsqa88rhb2b51g5sb0k4s3pz0zk2a191rnib65ll07x";
-> +  };
+> diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
+> @@ -146,7 +146,7 @@ checkLinkType() {
+>  # When building static-pie executables we cannot have rpath
+>  # set. At least glibc requires rpath to be empty
+>  filterRpathFlags() {
+> -    local linkType=$1 ret="" i
+> +    local linkType=$1 ret i
 
-´Please use fetchPatch and inline it into patches.
+It's really a matter of personal taste. I personally think it's indicative of the intent. I'm happy to merge without it.
