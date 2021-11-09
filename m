@@ -1,32 +1,28 @@
-From: "Luca Fulchir" <luker@fenrirproject.org>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: add pynut2 dependency
-Date: Tue, 09 Nov 2021 15:01:12 +0000
-Message-ID: <145204.patch.43d6dbd4880b@nixpkgs.nixlore.dev>
-In-Reply-To: <145204@nixpkgs.nixlore.dev>
-References: <145204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Misc cleanups and minor formatting
+Date: Tue, 09 Nov 2021 15:02:13 +0000
+Message-ID: <145101.rc745703101@nixpkgs.nixlore.dev>
+In-Reply-To: <145101.rc745676577@nixpkgs.nixlore.dev>
+References: <145101@nixpkgs.nixlore.dev> <145101.rc745676577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145204/commits/43d6dbd4880b900f61799aa1a91e135e8653c3b2
-X-GitHub-Login: LucaFulchir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145101#discussion_r745703101
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Luca Fulchir <luker@fenrirproject.org>
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/metar/default.nix b/pkgs/applications/misc/metar/default.nix
+> @@ -2,10 +2,11 @@
+> [...]
+>  stdenv.mkDerivation {
+>    pname = "metar";
+> -  version = "20161013.1";
+> +  version = "unstable-2017-02-17";
+>  
+> -  src = fetchgit {
+> -    url = "https://github.com/keesL/metar.git";
+> +  src = fetchFromGitHub {
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index c41791a90540..5db10eafdb1a 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -590,7 +590,7 @@
-     "nuki" = ps: with ps; [ pynuki ];
-     "numato" = ps: with ps; [ ]; # missing inputs: numato-gpio
-     "number" = ps: with ps; [ ];
--    "nut" = ps: with ps; [ ]; # missing inputs: pynut2
-+    "nut" = ps: with ps; [ pynut2 ];
-     "nws" = ps: with ps; [ pynws ];
-     "nx584" = ps: with ps; [ pynx584 ];
-     "nzbget" = ps: with ps; [ ]; # missing inputs: pynzbgetapi
+I don't think rnix-lsp has any special support for nixpkgs yet
+I don't know about `nix-env -qaP`, but it's probably a good idea to do a `nixpkgs-review rev HEAD`
