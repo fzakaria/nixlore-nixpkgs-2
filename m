@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/changelog: Mention OpenSSH upgrade
-Date: Tue, 09 Nov 2021 20:56:43 +0000
-Message-ID: <145181.merged.1636491403@nixpkgs.nixlore.dev>
-In-Reply-To: <145181@nixpkgs.nixlore.dev>
-References: <145181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkimageview: fix broken meta.homepage link
+Date: Tue, 09 Nov 2021 20:58:48 +0000
+Message-ID: <145089.merged.1636491528@nixpkgs.nixlore.dev>
+In-Reply-To: <145089@nixpkgs.nixlore.dev>
+References: <145089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145181
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edb295084a74415b60d8f9615500bff79d13b8b6.
+Merged into master as e4ee5dec170e869da5954e667d5027ce041f2ba7.
