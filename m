@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2.7-filelock: Init version 3.2.1 for Python 2
-Date: Tue, 09 Nov 2021 14:24:27 +0000
-Message-ID: <145121.r801344873@nixpkgs.nixlore.dev>
-In-Reply-To: <145121@nixpkgs.nixlore.dev>
-References: <145121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimix-icon-theme: init at 2021-11-09
+Date: Tue, 09 Nov 2021 14:24:31 +0000
+Message-ID: <145191.rc745665028@nixpkgs.nixlore.dev>
+In-Reply-To: <145191.rc745658912@nixpkgs.nixlore.dev>
+References: <145191@nixpkgs.nixlore.dev> <145191.rc745658912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145121#pullrequestreview-801344873
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145191#discussion_r745665028
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/icons/vimix-icon-theme/default.nix b/pkgs/data/icons/vimix-icon-theme/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ gtk3 jdupes ];
+> +
+> +  propagatedBuildInputs = [ hicolor-icon-theme ];
+> +
+> +  dontDropIconThemeCache = true;
+> +
+> +  # These fixup steps are slow and unnecessary.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Done.
