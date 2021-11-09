@@ -1,38 +1,60 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/6]_GNOME_Updates_(Mainly_41.0_=E2=86=92_41.1)?=
-Date: Tue, 09 Nov 2021 15:38:20 +0000
-Message-ID: <145211@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/6]_tracker:_3.2.0_=E2=86=92_3.2.1?=
+Date: Tue, 09 Nov 2021 15:38:21 +0000
+Message-ID: <145211.patch.b8f9005a904a@nixpkgs.nixlore.dev>
+In-Reply-To: <145211@nixpkgs.nixlore.dev>
+References: <145211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145211/commits/b8f9005a904a3d2b26ae7f81f8c92b04a8432fb3
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145211
-base-commit: 872ccff6c20e4741721a8c774108de8dbbdeea7d
+ pkgs/development/libraries/tracker/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index fc0ba54cbe7e..7dbe0d410f75 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , gettext
+ , meson
+ , ninja
+@@ -31,13 +30,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tracker";
+-  version = "3.2.0";
++  version = "3.2.1";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-8RelKHXUpNCceqmT+Mio0GRo1dz7FT642qUesThEUTo=";
++    sha256 = "GEfgiznm5h2EhzWqH5f32WwDggFlP6DXy56Bs365wDo=";
+   };
+ 
+   patches = [
+@@ -45,13 +44,6 @@ stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       inherit asciidoc;
+     })
+-  ] ++ lib.optionals (stdenv.hostPlatform.isi686) [
+-    # Upstream: https://gitlab.gnome.org/GNOME/tracker/-/issues/332
+-    (fetchpatch {
+-      name = "i686-test.patch";
+-      url = "https://gitlab.gnome.org/GNOME/tracker/-/commit/af707181a2c492a794daec7ce3f3062d67ffd9dc.patch";
+-      sha256 = "sha256-KOdkTy79w3oiQILrPG00UVrv+VBjAk4Y868I8jtifqk=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
