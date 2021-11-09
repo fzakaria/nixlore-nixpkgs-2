@@ -1,23 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mastodon: update sandboxing mode
-Date: Sat, 06 Nov 2021 17:35:55 +0000
-Message-ID: <122695.rc744149686@nixpkgs.nixlore.dev>
-In-Reply-To: <122695.rc744138373@nixpkgs.nixlore.dev>
-References: <122695@nixpkgs.nixlore.dev> <122695.rc744138373@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lispPackages.mcclim
+Date: Tue, 09 Nov 2021 19:21:16 +0000
+Message-ID: <122861.c964461080@nixpkgs.nixlore.dev>
+In-Reply-To: <122861@nixpkgs.nixlore.dev>
+References: <122861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122695#discussion_r744149686
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122861#issuecomment-964461080
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -541,7 +545,7 @@ in {
->          RuntimeDirectory = "mastodon-web";
->          RuntimeDirectoryMode = "0750";
->          # System Call Filtering
-> -        SystemCallFilter = "~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ]);
-> +        SystemCallFilter = [ ("~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ])) "@chown" "pipe" "pipe2" ];
-
-Сonversely. In NixOS need  missing filter `@resources`.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
