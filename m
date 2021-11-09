@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing_bcachefs, bcachefs-tools: upgrade
-Date: Tue, 09 Nov 2021 17:26:31 +0000
-Message-ID: <144930.merged.1636478791@nixpkgs.nixlore.dev>
-In-Reply-To: <144930@nixpkgs.nixlore.dev>
-References: <144930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next: 21.11 iteration 1
+Date: Tue, 09 Nov 2021 17:39:01 +0000
+Message-ID: <144730.c964380805@nixpkgs.nixlore.dev>
+In-Reply-To: <144730@nixpkgs.nixlore.dev>
+References: <144730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144930
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730#issuecomment-964380805
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2103d78e0b3d1e69bbeb3c6c2ce121bb958fdf40.
+Thank you for updating zellij! I thought we had to wait until this was merged in master before doing small updates. If that is alright, there is another rust package that needs rust 1.56 to compile. If it's not okay, feel free to let me know, I'll wait.
