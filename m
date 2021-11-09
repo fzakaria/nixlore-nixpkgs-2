@@ -1,154 +1,146 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flask-admin: 1.5.6 -> 1.5.8
-Date: Tue, 09 Nov 2021 11:26:04 +0000
-Message-ID: <145186.patch.9f66d6c932e0@nixpkgs.nixlore.dev>
-In-Reply-To: <145186@nixpkgs.nixlore.dev>
-References: <145186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: 10.5.10 -> 10.5.13
+Date: Tue, 09 Nov 2021 11:27:52 +0000
+Message-ID: <145129.c964061600@nixpkgs.nixlore.dev>
+In-Reply-To: <145129@nixpkgs.nixlore.dev>
+References: <145129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145186/commits/9f66d6c932e05c5bad3e62dd32b5a9e7fd51683b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145129#issuecomment-964061600
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flask-admin/default.nix    | 96 ++++++++++---------
- 1 file changed, 51 insertions(+), 45 deletions(-)
+Result of `nixpkgs-review pr 145129` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/flask-admin/default.nix b/pkgs/development/python-modules/flask-admin/default.nix
-index dc1e795054fe..bfdf0e46ea58 100644
---- a/pkgs/development/python-modules/flask-admin/default.nix
-+++ b/pkgs/development/python-modules/flask-admin/default.nix
-@@ -1,80 +1,86 @@
- { lib
-+, arrow
- , buildPythonPackage
-+, colour
-+, email_validator
-+, enum34
- , fetchPypi
--, nose
--, pillow
-+, flask
-+, flask_sqlalchemy
-+, flask-babelex
-+, flask-mongoengine
-+, geoalchemy2
-+, isPy27
- , mongoengine
-+, pillow
-+, psycopg2
- , pymongo
--, wtf-peewee
-+, pytestCheckHook
-+, shapely
- , sqlalchemy
- , sqlalchemy-citext
- , sqlalchemy-utils
--, flask-mongoengine
--, flask_sqlalchemy
--, flask-babelex
--, shapely
--, geoalchemy2
--, psycopg2
--, arrow
--, colour
--, email_validator
--, flask
-+, wtf-peewee
- , wtforms
--, isPy27
--, enum34
- }:
- 
- buildPythonPackage rec {
-   pname = "flask-admin";
--  version = "1.5.6";
-+  version = "1.5.8";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     pname = "Flask-Admin";
-     inherit version;
--    sha256 = "1f31vzc0p2xni5mh1wvjk9jxf4ddlx2fj4r0f3vv2n9db3c63iv8";
-+    sha256 = "sha256-6wah8xuYiB3uU6VcZPrr0ZkNaqw4gmNksoDfCyZ5/3Q=";
-   };
- 
-+  propagatedBuildInputs = [
-+    flask
-+    wtforms
-+  ] ++ lib.optionals isPy27 [
-+    enum34
-+  ];
-+
-   checkInputs = [
--    nose
--    pillow
-+    arrow
-+    colour
-+    email_validator
-+    flask_sqlalchemy
-+    flask-babelex
-+    flask-mongoengine
-+    geoalchemy2
-     mongoengine
-+    pillow
-+    psycopg2
-     pymongo
--    wtf-peewee
-+    pytestCheckHook
-+    shapely
-     sqlalchemy
-     sqlalchemy-citext
-     sqlalchemy-utils
--    flask-mongoengine
--    flask_sqlalchemy
--    flask-babelex
--    shapely
--    geoalchemy2
--    psycopg2
--    arrow
--    colour
--    email_validator
-+    wtf-peewee
-   ];
- 
--  propagatedBuildInputs = [
--    flask
--    wtforms
--  ] ++ lib.optionals isPy27 [ enum34 ];
-+  disabledTestPaths = [
-+    # Tests have additional requirements
-+    "flask_admin/tests/geoa/test_basic.py"
-+    "flask_admin/tests/mongoengine/test_basic.py"
-+    "flask_admin/tests/pymongo/test_basic.py"
-+    "flask_admin/tests/sqla/test_basic.py"
-+    "flask_admin/tests/sqla/test_form_rules.py"
-+    "flask_admin/tests/sqla/test_postgres.py"
-+    "flask_admin/tests/sqla/test_translation.py"
-+  ];
- 
--  checkPhase = ''
--    # disable tests that require mongodb, postresql, or network
--    nosetests \
--     -e "mongoengine" \
--     -e "pymongo" \
--     -e "test_form_upload" \
--     -e "test_postgres" \
--     -e "geoa" \
--     -e "test_ajax_fk" \
--     flask_admin/tests
--  '';
-+  pythonImportsCheck = [
-+    "flask_admin"
-+  ];
- 
-   meta = with lib; {
-     description = "Simple and extensible admin interface framework for Flask";
-     homepage = "https://github.com/flask-admin/flask-admin/";
-     license = licenses.bsd3;
--    maintainers = [ maintainers.costrouc ];
-+    maintainers = with maintainers; [ costrouc ];
-   };
- }
+  69 packages marked as broken and skipped:
+
+- libsForQt512.akonadi
+- libsForQt512.akonadi-calendar
+- libsForQt512.akonadi-contacts
+- libsForQt512.akonadi-import-wizard
+- libsForQt512.akonadi-mime
+- libsForQt512.akonadi-notes
+- libsForQt512.akonadi-search
+- libsForQt512.akonadiconsole
+- libsForQt512.akregator
+- libsForQt512.calendarsupport
+- libsForQt512.eventviews
+- libsForQt512.incidenceeditor
+- libsForQt512.kaddressbook
+- libsForQt512.kalarm
+- libsForQt512.kalarmcal
+- libsForQt512.kdepim-addons
+- libsForQt512.kdepim-runtime
+- libsForQt512.kgpg
+- libsForQt512.kmail
+- libsForQt512.kmail-account-wizard
+- libsForQt512.kmailtransport
+- libsForQt512.knotes
+- libsForQt512.kontact
+- libsForQt512.korganizer
+- libsForQt512.libgravatar
+- libsForQt512.libkdepim
+- libsForQt512.libksieve
+- libsForQt512.mailcommon
+- libsForQt512.mailimporter
+- libsForQt512.mbox-importer
+- libsForQt512.messagelib
+- libsForQt512.pim-data-exporter
+- libsForQt512.pim-sieve-editor
+- libsForQt512.pimcommon
+- libsForQt514.akonadi
+- libsForQt514.akonadi-calendar
+- libsForQt514.akonadi-contacts
+- libsForQt514.akonadi-import-wizard
+- libsForQt514.akonadi-mime
+- libsForQt514.akonadi-notes
+- libsForQt514.akonadi-search
+- libsForQt514.akonadiconsole
+- libsForQt514.akregator
+- libsForQt514.calendarsupport
+- libsForQt514.eventviews
+- libsForQt514.incidenceeditor
+- libsForQt514.kaddressbook
+- libsForQt514.kalarm
+- libsForQt514.kalarmcal
+- libsForQt514.kdepim-addons
+- libsForQt514.kdepim-runtime
+- libsForQt514.kgpg
+- libsForQt514.kmail
+- libsForQt514.kmail-account-wizard
+- libsForQt514.kmailtransport
+- libsForQt514.knotes
+- libsForQt514.kontact
+- libsForQt514.korganizer
+- libsForQt514.libgravatar
+- libsForQt514.libkdepim
+- libsForQt514.libksieve
+- libsForQt514.mailcommon
+- libsForQt514.mailimporter
+- libsForQt514.mbox-importer
+- libsForQt514.messagelib
+- libsForQt514.pim-data-exporter
+- libsForQt514.pim-sieve-editor
+- libsForQt514.pimcommon
+- unixODBCDrivers.mysql
+
+  56 packages built:
+
+- akonadi (libsForQt5.akonadi)
+- akregator (libsForQt5.akregator)
+- automysqlbackup
+- calligra
+- diesel-cli
+- digikam (digikam5)
+- kaddressbook (libsForQt5.kaddressbook)
+- kgpg (libsForQt5.kgpg)
+- kmail (libsForQt5.kmail)
+- kmymoney
+- kontact (libsForQt5.kontact)
+- korganizer (libsForQt5.korganizer)
+- libsForQt5.akonadi-calendar
+- libsForQt5.akonadi-contacts
+- libsForQt5.akonadi-import-wizard
+- libsForQt5.akonadi-mime
+- libsForQt5.akonadi-notes
+- libsForQt5.akonadi-search
+- libsForQt5.akonadiconsole
+- libsForQt5.calendarsupport
+- libsForQt5.eventviews
+- libsForQt5.incidenceeditor
+- libsForQt5.kalarm
+- libsForQt5.kalarmcal
+- libsForQt5.kdepim-addons
+- libsForQt5.kdepim-runtime
+- libsForQt5.kmail-account-wizard
+- libsForQt5.kmailtransport
+- libsForQt5.knotes
+- libsForQt5.libgravatar
+- libsForQt5.libkdepim
+- libsForQt5.libksieve
+- libsForQt5.mailcommon
+- libsForQt5.mailimporter
+- libsForQt5.mbox-importer
+- libsForQt5.messagelib
+- libsForQt5.pim-data-exporter
+- libsForQt5.pim-sieve-editor
+- libsForQt5.pimcommon
+- lua51Packages.luadbi-mysql
+- lua52Packages.luadbi-mysql
+- lua53Packages.luadbi-mysql
+- luajitPackages.luadbi-mysql
+- mysql (mariadb)
+- mysql-client (mariadb-client)
+- ocamlPackages.caqti-driver-mariadb
+- ocamlPackages.mariadb
+- perl530Packages.MySQLDiff
+- perl532Packages.MySQLDiff
+- shmig
+- snabb
+- sogo
+- sope
+- trojita
+- zanshin
+- zoneminder
