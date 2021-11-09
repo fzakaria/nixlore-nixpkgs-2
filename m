@@ -1,31 +1,106 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "ralfbiedert" <ralfbiedert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/misc/livedl/default.nix
-Date: Tue, 09 Nov 2021 22:08:07 +0000
-Message-ID: <145260.patch.4f1e3eef8f98@nixpkgs.nixlore.dev>
-In-Reply-To: <145260@nixpkgs.nixlore.dev>
-References: <145260@nixpkgs.nixlore.dev>
+Subject: Podman oci-containers won't start on ZFS
+Date: Tue, 09 Nov 2021 22:11:38 +0000
+Message-ID: <145261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145260/commits/4f1e3eef8f98d2252e04aca722fa973bee1baa73
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145261
+X-GitHub-Login: ralfbiedert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/livedl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/misc/livedl/default.nix b/pkgs/tools/misc/livedl/default.nix
-index 38349d8844dd..ef298fbc6464 100644
---- a/pkgs/tools/misc/livedl/default.nix
-+++ b/pkgs/tools/misc/livedl/default.nix
-@@ -13,7 +13,7 @@ buildGoModule rec {
- 
-   sourceRoot = "source/src";
- 
--  vendorSha256 = "sha256:g5Y1IH1U1zOOHygTzAJuBnUj+MyPe64KHTYikipt3TY=";
-+  vendorSha256 = "g5Y1IH1U1zOOHygTzAJuBnUj+MyPe64KHTYikipt3TY=";
- 
-   meta = with lib; {
-     description = "Command-line tool to download nicovideo.jp livestreams";
+I have a working `virtualisation.oci-containers.containers...` setup with Docker on a ZFS file system. [Following the Wiki](https://nixos.wiki/wiki/Podman) and changing the backend to Podman all my services fail to start.
+
+![image](https://user-images.githubusercontent.com/301288/141011188-ae6e1e6c-7fe2-4a48-80f5-e5a492d5dea2.png)
+
+The root cause for these issues, following the `ExecStart` script and ultimately invoking `podman` as root manually, seems to be this error:
+
+```
+root > podman run gitea/gitea
+
+Error: 'overlay' is not supported over zfs, a mount_program is required: backing file system is unsupported for this graph driver
+```
+
+Interestingly enough, running the same command as a regular user the container seems to be starting as expected:
+
+```
+some_user > podman run gitea/gitea
+
+...
+Server listening on :: port 22.
+Server listening on 0.0.0.0 port 22.
+```
+
+My relevant ZFS mount points are:
+
+```
+ssd/root on / type zfs (rw,relatime,xattr,posixacl)
+ssd/root/nix on /nix type zfs (rw,relatime,xattr,posixacl)
+ssd/root/home on /home type zfs (rw,relatime,xattr,posixacl)
+```
+
+I could reproduce the error on `21.05`, as well as `unstable` (built today).
+
+### Steps To Reproduce
+
+1. Install a system with ZFS and mount points as described above.
+2. Use the following config 
+```
+virtualisation = {
+    oci-containers = {
+      backend = "podman";
+      containers = {
+        gitea = {
+          image = "gitea/gitea";
+          user = "2000";
+          ports = [ "127.0.0.1:3000:3000" ];
+          environment = {
+            LFS_START_SERVER = "true";
+            USER_UID = "2000";
+          };
+          volumes = [ "/data/gitea:/data" ];
+        };
+     };
+ };
+};
+```
+3. Run `nixos-rebuild switch` to apply config
+4. Run ` systemctl status podman-gitea.service` to check service status
+
+
+### Expected behavior
+
+A Podman container called `gitea` should be up and running as user `2000`.
+
+### Notify maintainers
+
+@marsam @adisbladis 
+
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.77, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11pre328987.c935f5e0add"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/145261
