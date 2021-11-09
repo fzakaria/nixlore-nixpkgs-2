@@ -1,43 +1,112 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "Eduard Bopp" <contact@ebopp.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_kcat:_rename_from_kafkcat_+_update_1.6.0_=E2=86=92_?= =?utf-8?q?1.7.0?=
-Date: Tue, 09 Nov 2021 13:54:10 +0000
-Message-ID: <145195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kcat: rename from kafkacat
+Date: Tue, 09 Nov 2021 13:54:11 +0000
+Message-ID: <145195.patch.0474014f2295@nixpkgs.nixlore.dev>
+In-Reply-To: <145195@nixpkgs.nixlore.dev>
+References: <145195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145195/commits/0474014f2295b3d7af3c38e235c3c7e9a03ec87d
 X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Software was renamed in last update. I kept kafkacat around as an alias in `all-packages.nix` for backwards-compatibility.
-
-Somehow the Makefile seems to be broken and does not produce the right binary any more. Unsure why, would love some insight from someone more experienced with Makefiles.
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145195
-base-commit: 86c688e46fe94657839e34ffd34ae2cbb75d4738
+ pkgs/development/tools/kafkacat/default.nix | 30 ---------------------
+ pkgs/development/tools/kcat/default.nix     | 30 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 ++-
+ 3 files changed, 33 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/development/tools/kafkacat/default.nix
+ create mode 100644 pkgs/development/tools/kcat/default.nix
+
+diff --git a/pkgs/development/tools/kafkacat/default.nix b/pkgs/development/tools/kafkacat/default.nix
+deleted file mode 100644
+index 5493bf24428d..000000000000
+--- a/pkgs/development/tools/kafkacat/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, zlib, rdkafka, yajl, avro-c, libserdes }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "kafkacat";
+-
+-  version = "1.6.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "edenhill";
+-    repo = "kafkacat";
+-    rev = version;
+-    sha256 = "0z3bw00s269myfd1xqksjyznmgp74xfs09xqlq347adsgby3cmfs";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [ zlib rdkafka yajl avro-c libserdes ];
+-
+-  preConfigure = ''
+-    patchShebangs ./configure
+-  '';
+-
+-  meta = with lib; {
+-    description = "A generic non-JVM producer and consumer for Apache Kafka";
+-    homepage = "https://github.com/edenhill/kafkacat";
+-    license = licenses.bsd2;
+-    platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ nyarly ];
+-  };
+-}
+diff --git a/pkgs/development/tools/kcat/default.nix b/pkgs/development/tools/kcat/default.nix
+new file mode 100644
+index 000000000000..3e7c6fc1654c
+--- /dev/null
++++ b/pkgs/development/tools/kcat/default.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, zlib, rdkafka, yajl, avro-c, libserdes }:
++
++stdenv.mkDerivation rec {
++  pname = "kcat";
++
++  version = "1.6.0";
++
++  src = fetchFromGitHub {
++    owner = "edenhill";
++    repo = "kcat";
++    rev = version;
++    sha256 = "0z3bw00s269myfd1xqksjyznmgp74xfs09xqlq347adsgby3cmfs";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ zlib rdkafka yajl avro-c libserdes ];
++
++  preConfigure = ''
++    patchShebangs ./configure
++  '';
++
++  meta = with lib; {
++    description = "A generic non-JVM producer and consumer for Apache Kafka";
++    homepage = "https://github.com/edenhill/kcat";
++    license = licenses.bsd2;
++    platforms = platforms.linux ++ platforms.darwin;
++    maintainers = with maintainers; [ nyarly ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb255be8b71f..160ca7fcd0e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14676,10 +14676,12 @@ with pkgs;
+ 
+   k2tf = callPackage ../development/tools/misc/k2tf { };
+ 
+-  kafkacat = callPackage ../development/tools/kafkacat { };
++  kafkacat = kcat;
+ 
+   kati = callPackage ../development/tools/build-managers/kati { };
+ 
++  kcat = callPackage ../development/tools/kcat { };
++
+   kcc = libsForQt5.callPackage ../applications/graphics/kcc { };
+ 
+   kconfig-frontends = callPackage ../development/tools/misc/kconfig-frontends {
