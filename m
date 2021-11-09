@@ -1,17 +1,27 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screen sharing does not work on kde wayland + pipewire
-Date: Tue, 09 Nov 2021 16:14:31 +0000
-Message-ID: <145174.c964303564@nixpkgs.nixlore.dev>
-In-Reply-To: <145174@nixpkgs.nixlore.dev>
-References: <145174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stargate-libcds: init at 1.0.0
+Date: Tue, 09 Nov 2021 16:16:08 +0000
+Message-ID: <145157.rc745780105@nixpkgs.nixlore.dev>
+In-Reply-To: <145157.rc745750453@nixpkgs.nixlore.dev>
+References: <145157@nixpkgs.nixlore.dev> <145157.rc745750453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145174#issuecomment-964303564
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145157#discussion_r745780105
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> adding pipewire to `xdg-desktop-portal-kde.buildInputs` does not fix this
+> diff --git a/pkgs/development/libraries/stargate-libcds/default.nix b/pkgs/development/libraries/stargate-libcds/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  # Remove unecessary tests (valgrind, coverage)
+> +  patches = [ ./Makefile.patch ];
+> +
+> +  doCheck = true;
+> +
+> +  installPhase = ''
+> +    install -D libcds.so -t $out/usr/lib/
+> +  '';
 
-Have you checked the build log? What is the output of `cmake`?
+@jonringer copy that. done!
