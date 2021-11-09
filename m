@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages_5.chicken: fix cross-compilation
-Date: Tue, 09 Nov 2021 14:18:16 +0000
-Message-ID: <145194.c964193060@nixpkgs.nixlore.dev>
-In-Reply-To: <145194@nixpkgs.nixlore.dev>
-References: <145194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] djbdns: fix crash due to data ulimit
+Date: Tue, 09 Nov 2021 14:18:41 +0000
+Message-ID: <145093.rc745659353@nixpkgs.nixlore.dev>
+In-Reply-To: <145093.patch.ce0625d98114@nixpkgs.nixlore.dev>
+References: <145093@nixpkgs.nixlore.dev> <145093.patch.ce0625d98114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145194#issuecomment-964193060
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145093#discussion_r745659353
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-chickenPackages.egg2nix fails with `> /nix/store/ffcrrgb6k5h7crr93dj90bi9fy1jvj16-binutils-2.35.1/bin/ld: cannot find crti.o: No such file or directory`
+> diff --git a/pkgs/tools/networking/djbdns/softlimit.patch b/pkgs/tools/networking/djbdns/softlimit.patch
+> @@ -0,0 +1,12 @@
+> [...]
+> +
+> +   start("run");
+> +   outs("#!/bin/sh\nexec 2>&1\nexec envuidgid "); outs(user);
+> +-  outs(" envdir ./env softlimit -d300000 ");
+> ++  outs(" envdir ./env softlimit -d4500000 ");
+> +   outs(auto_home); outs("/bin/tinydns\n");
+> +   finish();
+> +   perm(0755);
+
+Please add a final new line that git can generate proper diff's.
