@@ -1,54 +1,40 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plasma Wayland+Grid tiling+App menu in title bar+gtk app=App menu as a separate window
-Date: Tue, 09 Nov 2021 23:23:10 +0000
-Message-ID: <145274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] regex: 2021.10.8 -> 2021.11.10
+Date: Tue, 09 Nov 2021 23:25:14 +0000
+Message-ID: <145275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145274
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145275
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Under plasma wayland with Grid-Tiling script and menu button in the title bar resultin the menu being treated as a new window.
-Of note that it has the same problem also with bismuth https://github.com/Bismuth-Forge/bismuth
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install and enable Grid tiling or Bismuth
-2. Add the app menu too the title bar
-3. Run a plasma Wayland session
-4. Click on the app menu on the title bar
+Bump regex from 2021.10.8 -> 2021.11.10
 
-### Expected behavior
-App menu shows a menu under the button
+###### Things done
 
-### Screenshots
-![image](https://user-images.githubusercontent.com/6931743/141020822-6bd97dc8-df15-43b8-adba-399f0fb4b113.png)
-
-### Additional context
-Both Bismuth and Grid tiling present the problem under Plamsa Wayland but not X11.
-
-### Notify maintainers
-@peterhoeg @jtojnar @Kranzes @ttuegel @nyanloutre
-### Metadata
-
-    system: "x86_64-linux"
-    host os: Linux 5.10.77, NixOS, 21.11 (Porcupine)
-    multi-user?: yes
-    sandbox: yes
-    version: nix-env (Nix) 2.4pre20211006_53e4794
-    channels(root): "nixos-21.05.3801.83667ff60a8"
-    nixpkgs: /nix/store/94hsmqk3nrx26yd46crlw5aygiya6pj4-source
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/145274
+GitHub: https://github.com/NixOS/nixpkgs/pull/145275
+base-commit: 7a7550f2141658428eaebbeb2684e6a7619172a1
