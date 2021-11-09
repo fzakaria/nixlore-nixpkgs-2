@@ -1,15 +1,20 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] powershell: 7.1.4 -> 7.2.0
-Date: Tue, 09 Nov 2021 18:53:39 +0000
-Message-ID: <145207.c964438783@nixpkgs.nixlore.dev>
-In-Reply-To: <145207@nixpkgs.nixlore.dev>
-References: <145207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 10.5.8 -> 11.0
+Date: Tue, 09 Nov 2021 18:58:18 +0000
+Message-ID: <145208.r801709089@nixpkgs.nixlore.dev>
+In-Reply-To: <145208@nixpkgs.nixlore.dev>
+References: <145208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145207#issuecomment-964438783
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145208#pullrequestreview-801709089
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I will further test this on my Linux box at home, I just quickly worked on this on my macbook at work 😅
+Approved.
+
+everything ok on linux64
+![image](https://user-images.githubusercontent.com/15657735/140987019-3e7852ae-3928-4afe-9650-22cd10a53e09.png)
+
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
