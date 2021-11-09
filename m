@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nbval: disable failing tests
-Date: Tue, 09 Nov 2021 23:31:51 +0000
-Message-ID: <145267.merged.1636500711@nixpkgs.nixlore.dev>
-In-Reply-To: <145267@nixpkgs.nixlore.dev>
-References: <145267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.libieee1284: fix build
+Date: Tue, 09 Nov 2021 23:34:20 +0000
+Message-ID: <145264.r802003079@nixpkgs.nixlore.dev>
+In-Reply-To: <145264@nixpkgs.nixlore.dev>
+References: <145264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145267
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145264#pullrequestreview-802003079
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f766ccf3a383b7a5d984046c878d4ba35aefe96.
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
