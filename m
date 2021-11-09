@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GRUB: Unable to decrypt luks2 partitions
-Date: Tue, 09 Nov 2021 19:21:27 +0000
-Message-ID: <122449.c964461232@nixpkgs.nixlore.dev>
-In-Reply-To: <122449@nixpkgs.nixlore.dev>
-References: <122449@nixpkgs.nixlore.dev>
+Subject: Re: run-scaled no longer works
+Date: Tue, 09 Nov 2021 19:21:34 +0000
+Message-ID: <122159.c964461326@nixpkgs.nixlore.dev>
+In-Reply-To: <122159@nixpkgs.nixlore.dev>
+References: <122159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122449#issuecomment-964461232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122159#issuecomment-964461326
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
