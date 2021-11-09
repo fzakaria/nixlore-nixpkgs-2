@@ -1,30 +1,27 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "uniquepointer" <uniquepointer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/compilers/carp/default.nix
-Date: Tue, 09 Nov 2021 23:34:43 +0000
-Message-ID: <145281.patch.7f09664824bd@nixpkgs.nixlore.dev>
-In-Reply-To: <145281@nixpkgs.nixlore.dev>
-References: <145281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] your-editor: 1203 -> 1206
+Date: Tue, 09 Nov 2021 23:37:25 +0000
+Message-ID: <145241.rc746133683@nixpkgs.nixlore.dev>
+In-Reply-To: <145241.rc746098887@nixpkgs.nixlore.dev>
+References: <145241@nixpkgs.nixlore.dev> <145241.rc746098887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145281/commits/7f09664824bd69c274aad7d71171294371fdc491
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145241#discussion_r746133683
+X-GitHub-Login: uniquepointer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/carp/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/applications/editors/your-editor/default.nix b/pkgs/applications/editors/your-editor/default.nix
+> @@ -2,13 +2,14 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "kammerdienerb";
+>      repo = "yed";
+> -    rev = "608418f2037dc4ef5647e69fcef45302c50f138c";
+> -    sha256 = "KqK2lcDTn91aCFJIDg+h+QsTrl7745So5aiKCxPkeh4=";
+> +    rev = "6cdd99fe1359899b26d8967bd376fd5caa5451eb";
+> +    sha256 = "0XECSolW/xPXd1v3sv9HbJMWuHGnwCOwmHoPNCUsE+w=";
+> +
 
-diff --git a/pkgs/development/compilers/carp/default.nix b/pkgs/development/compilers/carp/default.nix
-index 0878f820e1e6..fa2b4ebd620f 100644
---- a/pkgs/development/compilers/carp/default.nix
-+++ b/pkgs/development/compilers/carp/default.nix
-@@ -1,7 +1,6 @@
- { lib, fetchFromGitHub, makeWrapper, clang, haskellPackages }:
- 
- haskellPackages.mkDerivation rec {
--
-   pname = "carp";
-   version = "0.5.3";
- 
+squash merge sounds better, thank you!
