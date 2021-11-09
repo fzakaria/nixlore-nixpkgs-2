@@ -1,19 +1,31 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins: add vim-fzf-coauthorship
-Date: Tue, 09 Nov 2021 15:10:04 +0000
-Message-ID: <145146.c964241386@nixpkgs.nixlore.dev>
-In-Reply-To: <145146@nixpkgs.nixlore.dev>
-References: <145146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
+Date: Tue, 09 Nov 2021 15:12:51 +0000
+Message-ID: <145205.rc745713702@nixpkgs.nixlore.dev>
+In-Reply-To: <145205.patch.9480444dae9d@nixpkgs.nixlore.dev>
+References: <145205@nixpkgs.nixlore.dev> <145205.patch.9480444dae9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145146#issuecomment-964241386
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145205#discussion_r745713702
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I read https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md, but still didn't understand which branch to target... Mind helping me understand if it's correct that I should target `master` branch?
+> diff --git a/pkgs/os-specific/darwin/insert_dylib/default.nix b/pkgs/os-specific/darwin/insert_dylib/default.nix
+> @@ -1,18 +1,22 @@
+> [...]
+> -        mkdir -p $out/bin
+> -        install -m755 Products/Release/insert_dylib $out/bin
+> -      '';
+> -    meta.platforms = lib.platforms.darwin;
+> -  }
+> +stdenv.mkDerivation {
+> +  pname = "insert_dylib";
+> +  version = "unstable-2016.08.28";
 
-I'd prefer to target `nixos-unstable`, but I understand that https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md says we should backport to target branches. 
+Since it is going to change anyway:
 
-I don't mind making a 2nd backport PR, if I only can get my head wrapped around which branch I should target in the first place...
+```suggestion
+  version = "unstable-2016-08-28";
+```
