@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux 5.4.114 breaks HDMI output on Raspberry Pi 3
-Date: Tue, 09 Nov 2021 19:21:26 +0000
-Message-ID: <121612.c964461218@nixpkgs.nixlore.dev>
-In-Reply-To: <121612@nixpkgs.nixlore.dev>
-References: <121612@nixpkgs.nixlore.dev>
+Subject: Re: `generators.toPlist` doesn't do XML encoding
+Date: Tue, 09 Nov 2021 19:21:33 +0000
+Message-ID: <121571.c964461310@nixpkgs.nixlore.dev>
+In-Reply-To: <121571@nixpkgs.nixlore.dev>
+References: <121571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121612#issuecomment-964461218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121571#issuecomment-964461310
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
