@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] ndn-tools: init at 0.7.1
-Date: Tue, 09 Nov 2021 21:23:08 +0000
-Message-ID: <144012.rc746057066@nixpkgs.nixlore.dev>
-In-Reply-To: <144012.patch.0db450fc4f2b@nixpkgs.nixlore.dev>
-References: <144012@nixpkgs.nixlore.dev> <144012.patch.0db450fc4f2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nifi: init at 1.16.0
+Date: Tue, 09 Nov 2021 21:34:08 +0000
+Message-ID: <143878.rc746063913@nixpkgs.nixlore.dev>
+In-Reply-To: <143878.rc745362451@nixpkgs.nixlore.dev>
+References: <143878@nixpkgs.nixlore.dev> <143878.rc745362451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144012#discussion_r746057066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878#discussion_r746063913
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ndn-tools/default.nix b/pkgs/tools/networking/ndn-tools/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/nixos/modules/services/web-apps/nifi.nix b/nixos/modules/services/web-apps/nifi.nix
+> @@ -0,0 +1,252 @@
 > [...]
-> +
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    build/unit-tests
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "http://named-data.net/";
+> +          test -f '/var/lib/nifi/conf/stateless.properties'                 || (cp '${cfg.package}/share/nifi/conf/stateless.properties' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/stateless.properties')
+> +          test -f '/var/lib/nifi/conf/state-management.xml'                 || (cp '${cfg.package}/share/nifi/conf/state-management.xml' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/state-management.xml')
+> +          test -f '/var/lib/nifi/conf/zookeeper.properties'                 || (cp '${cfg.package}/share/nifi/conf/zookeeper.properties' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/zookeeper.properties')
+> +          ${optionalString ((cfg.initUser!=null) && (cfg.initPasswordFile!=null)) ''
+> +            awk -F'[<|>]' '/property name="Username"/ {if ($3!="") f=1} END{exit !f}' /var/lib/nifi/conf/login-identity-providers.xml || ${cfg.package}/bin/nifi.sh set-single-user-credentials ${cfg.initUser} $(cat ${cfg.initPasswordFile})
+> +          ''}
+> +          ${optionalString (cfg.enableHTTPS == false) ''
+> +            awk -F'=' '/^nifi.remote.input.secure=/ {if ($2=="false") f=1} END{exit !f}' /var/lib/nifi/conf/nifi.properties                   || sed -i -e 's|nifi.remote.input.secure=.*|nifi.remote.input.secure=false|g' /var/lib/nifi/conf/nifi.properties
 
-```suggestion
-    homepage = "https://named-data.net/";
-```
+There needs to be a better option than this. At least I think we should move this to an extra file.
