@@ -1,27 +1,38 @@
-From: "povik" <povik@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: fix build on darwin
-Date: Tue, 09 Nov 2021 15:37:09 +0000
-Message-ID: <145193.rc745738507@nixpkgs.nixlore.dev>
-In-Reply-To: <145193.rc745715667@nixpkgs.nixlore.dev>
-References: <145193@nixpkgs.nixlore.dev> <145193.rc745715667@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/6]_GNOME_Updates_(Mainly_41.0_=E2=86=92_41.1)?=
+Date: Tue, 09 Nov 2021 15:38:20 +0000
+Message-ID: <145211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145193#discussion_r745738507
-X-GitHub-Login: povik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145211
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/yosys/fix-clang-build.patch b/pkgs/development/compilers/yosys/fix-clang-build.patch
-> @@ -0,0 +1,26 @@
-> [...]
-> + ABCPULL = 1
-> + ABCURL ?= https://github.com/YosysHQ/abc
-> ++
-> ++ifneq ($(CONFIG),clang)
-> ++ABCMKARGS = CC=clang CXX="$(CXX)" LD=clang ABC_USE_LIBSTDCXX=1 VERBOSE=$(Q)
-> ++else
-> + ABCMKARGS = CC="$(CXX)" CXX="$(CXX)" ABC_USE_LIBSTDCXX=1 VERBOSE=$(Q)
-> ++endif
+###### Motivation for this change
 
-Yeah, that conditional is intended the other way, and given that it works nonetheless, touching `ABCMKARGS` probably doesn't do here anything as you suggest. (Building yosys with internal abc in a nix-shell is how I got to changing `ABCMKARGS`, but then I added the conditional wrong.)
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145211
+base-commit: 872ccff6c20e4741721a8c774108de8dbbdeea7d
