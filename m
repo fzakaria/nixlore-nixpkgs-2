@@ -1,48 +1,59 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] gqview: remove outdated assert, cleanup meta
-Date: Tue, 09 Nov 2021 09:29:28 +0000
-Message-ID: <145178.patch.9480c98ce160@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] sane: remove ? null from inputs, cleanup meta
+Date: Tue, 09 Nov 2021 09:29:29 +0000
+Message-ID: <145178.patch.e97c0f628142@nixpkgs.nixlore.dev>
 In-Reply-To: <145178@nixpkgs.nixlore.dev>
 References: <145178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145178/commits/9480c98ce160fce5d5ad5df88f5164827014c7ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145178/commits/e97c0f628142aa18b0a7ab4d29cb954763f73880
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/gqview/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/applications/graphics/sane/xsane.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gqview/default.nix b/pkgs/applications/graphics/gqview/default.nix
-index 9dfbf0e50f10..427429404a09 100644
---- a/pkgs/applications/graphics/gqview/default.nix
-+++ b/pkgs/applications/graphics/gqview/default.nix
-@@ -1,10 +1,5 @@
- { lib, stdenv, fetchurl, pkg-config, gtk2, libpng }:
+diff --git a/pkgs/applications/graphics/sane/xsane.nix b/pkgs/applications/graphics/sane/xsane.nix
+index 8febb819bb3b..007483fb5e26 100644
+--- a/pkgs/applications/graphics/sane/xsane.nix
++++ b/pkgs/applications/graphics/sane/xsane.nix
+@@ -7,13 +7,11 @@
+ , gtk2
+ , pkg-config
+ , libpng
+-, libusb-compat-0_1 ? null
++, libusb-compat-0_1
+ , gimpSupport ? false
+-, gimp ? null
++, gimp
+ }:
  
--assert pkg-config != null && gtk2 != null && libpng != null;
--# Note that we cannot just copy gtk's png attribute, since gtk might
--# not be linked against png.
--# !!! assert libpng == gtk2.libpng;
+-assert gimpSupport -> gimp != null;
 -
  stdenv.mkDerivation rec {
-   pname = "gqview";
-   version = "2.1.5";
-@@ -15,6 +10,7 @@ stdenv.mkDerivation rec {
-   };
+   pname = "xsane";
+   version = "0.999";
+@@ -29,14 +27,15 @@ stdenv.mkDerivation rec {
+   '';
  
    nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ libpng sane-backends sane-frontends libX11 gtk2 ]
+-    ++ (if libusb-compat-0_1 != null then [ libusb-compat-0_1 ] else [ ])
 +
-   buildInputs = [ gtk2 libpng ];
++  buildInputs = [ libpng libusb-compat-0_1 sane-backends sane-frontends libX11 gtk2 ]
+     ++ lib.optional gimpSupport gimp;
  
-   hardeningDisable = [ "format" ];
-@@ -26,5 +22,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://gqview.sourceforge.net";
-     license = licenses.gpl2;
-     platforms = platforms.unix;
+-  meta = {
++  meta = with lib; {
+     homepage = "http://www.sane-project.org/";
+     description = "Graphical scanning frontend for sane";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = with lib.platforms; linux;
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
 +    maintainers = with maintainers; [ ];
    };
  }
