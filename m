@@ -1,17 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: fix `/etc/resolv.conf` reference in FHS env
-Date: Tue, 09 Nov 2021 23:48:34 +0000
-Message-ID: <145258.c964647199@nixpkgs.nixlore.dev>
-In-Reply-To: <145258@nixpkgs.nixlore.dev>
-References: <145258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.10409 -> 9.0.10534
+Date: Tue, 09 Nov 2021 23:48:46 +0000
+Message-ID: <145282.c964647309@nixpkgs.nixlore.dev>
+In-Reply-To: <145282@nixpkgs.nixlore.dev>
+References: <145282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145258#issuecomment-964647199
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145282#issuecomment-964647309
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This means the content of the file is no longer life updated, right?
+Result of `nixpkgs-review pr 145282` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is a problem because when you switch networks search and nameserver gets updated usually. Ideally We should follow the symlink. What happens if we ro-bind the target of the symlink? Does that work?
+  16 packages built:
+
+- python38Packages.ailment
+- python38Packages.angr
+- python38Packages.angrcli
+- python38Packages.angrop
+- python38Packages.archinfo
+- python38Packages.claripy
+- python38Packages.cle
+- python38Packages.pyvex
+- python39Packages.ailment
+- python39Packages.angr
+- python39Packages.angrcli
+- python39Packages.angrop
+- python39Packages.archinfo
+- python39Packages.claripy
+- python39Packages.cle
+- python39Packages.pyvex
