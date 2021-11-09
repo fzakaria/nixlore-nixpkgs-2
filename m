@@ -1,27 +1,27 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bismuth: init at 2.1.0
-Date: Tue, 09 Nov 2021 20:03:06 +0000
-Message-ID: <145196.rc745971481@nixpkgs.nixlore.dev>
-In-Reply-To: <145196.rc745656832@nixpkgs.nixlore.dev>
-References: <145196@nixpkgs.nixlore.dev> <145196.rc745656832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Kuma: init at 1.4.0 (missing components)
+Date: Tue, 09 Nov 2021 20:08:52 +0000
+Message-ID: <145166.rc745977364@nixpkgs.nixlore.dev>
+In-Reply-To: <145166.patch.c60adb947e36@nixpkgs.nixlore.dev>
+References: <145166@nixpkgs.nixlore.dev> <145166.patch.c60adb947e36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145196#discussion_r745971481
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145166#discussion_r745977364
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/bismuth/default.nix b/pkgs/desktops/plasma-5/3rdparty/addons/bismuth/default.nix
-> @@ -0,0 +1,70 @@
+> diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
+> @@ -1,19 +1,41 @@
 > [...]
-> +    owner = "Bismuth-Forge";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "4lV/JsPYU0cYb42NwcPQcSzSzafBuXYbmcKQIEQAaVo=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    gnumake
+> +    leaveDotGit = true;
+>      sha256 = "0b554cngg2j3wnadpqwhq3dv3la8vvvzyww2diw4il4gl4j6xj0j";
+>    };
+>  
+>    vendorSha256 = "0r26h4vp11wbl7nk3y7c22p60q7lspy8nr58khxyczdqjk6wrdjp";
+>  
+> -  subPackages = [ "app/kumactl" ];
+> +  nativeBuildInputs = (if onlyCli then [] else [ coredns ]);
 
-It did not build without
+Please use `lib.optional` for this check
