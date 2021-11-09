@@ -1,31 +1,27 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/mandoc: init; nixos/documentation: refactor
-Date: Tue, 09 Nov 2021 04:22:14 +0000
-Message-ID: <139333.c963804916@nixpkgs.nixlore.dev>
-In-Reply-To: <139333@nixpkgs.nixlore.dev>
-References: <139333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/antennas: add service
+Date: Tue, 09 Nov 2021 16:00:30 +0000
+Message-ID: <139286.rc745764079@nixpkgs.nixlore.dev>
+In-Reply-To: <139286.rc741845964@nixpkgs.nixlore.dev>
+References: <139286@nixpkgs.nixlore.dev> <139286.rc741845964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139333#issuecomment-963804916
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139286#discussion_r745764079
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139333` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/antennas.nix b/nixos/modules/services/networking/antennas.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +        TVHEADEND_URL = cfg.tvheadendUrl;
+> +        ANTENNAS_URL = cfg.antennasUrl;
+> +        TUNER_COUNT = toString cfg.tunerCount;
+> +        DEVICE_UUID = cfg.deviceUUID;
+> +      };
+> +
+> +      serviceConfig = {
+> +         ExecStart    = "${pkgs.antennas}/bin/antennas";
 
-  1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  1 package failed to build:
-
-- nixos-install-tools
-
-  5 packages built:
-
-- bsdbuild
-- libagar
-- libagar_test
-- mandoc
-- owamp
+Fixed
