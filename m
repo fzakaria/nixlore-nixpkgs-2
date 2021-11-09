@@ -1,105 +1,69 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] cinelerra: minor formatting
-Date: Tue, 09 Nov 2021 09:29:35 +0000
-Message-ID: <145178.patch.8eeb5acb07c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] omxplayer: switch to fetchFromGitHub, use postPatch
+Date: Tue, 09 Nov 2021 09:29:36 +0000
+Message-ID: <145178.patch.e814fd678650@nixpkgs.nixlore.dev>
 In-Reply-To: <145178@nixpkgs.nixlore.dev>
 References: <145178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145178/commits/8eeb5acb07c35644403bffd7a25f511d87ca6bb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145178/commits/e814fd678650077257f5542e3786077a26ffd116
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/cinelerra/default.nix | 73 ++++++++++---------
- 1 file changed, 37 insertions(+), 36 deletions(-)
+ pkgs/applications/video/omxplayer/default.nix | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/video/cinelerra/default.nix b/pkgs/applications/video/cinelerra/default.nix
-index 35138ec739f5..0ce0623ec9d9 100644
---- a/pkgs/applications/video/cinelerra/default.nix
-+++ b/pkgs/applications/video/cinelerra/default.nix
-@@ -63,45 +63,46 @@ stdenv.mkDerivation {
-   preBuild = ''
-     make -C cinelerra versioninfo.h
+diff --git a/pkgs/applications/video/omxplayer/default.nix b/pkgs/applications/video/omxplayer/default.nix
+index f24a9914d0f5..e01d0a2f49c7 100644
+--- a/pkgs/applications/video/omxplayer/default.nix
++++ b/pkgs/applications/video/omxplayer/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, fetchFromGitHub
+ , fetchurl
+ , raspberrypifw
+ , pcre
+@@ -69,26 +70,31 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "omxplayer";
+-  version = "20130328-fbee325dc2";
+-  src = fetchurl {
+-    url = "https://github.com/huceke/omxplayer/tarball/fbee325dc2";
+-    name = "omxplayer-${version}.tar.gz";
++  version = "unstable-2013-03-28";
++
++  src = fetchFromGitHub {
++    owner = "huceke";
++    repo = "omxplayer";
++    rev = "fbee325dc20441138d04d8d2022ad85956302e97";
+     sha256 = "0fkvv8il7ffqxki2gp8cxa5shh6sz9jsy5vv3f4025g4gss6afkg";
+   };
+-  patchPhase = ''
++
++  postPatch = ''
+     sed -i 1d Makefile
+     export INCLUDES="-I${raspberrypifw}/include/interface/vcos/pthreads -I${raspberrypifw}/include/interface/vmcs_host/linux/"
    '';
 +
-   enableParallelBuilding = true;
- 
-   nativeBuildInputs = [ automake autoconf libtool pkg-config file intltool ];
--  buildInputs =
--    [
--      faad2
--      faac
--      a52dec
--      alsa-lib
--      fftw
--      lame
--      libavc1394
--      libiec61883
--      libraw1394
--      libsndfile
--      libvorbis
--      libogg
--      libjpeg
--      libtiff
--      freetype
--      mjpegtools
--      x264
--      gettext
--      openexr
--      libXext
--      libXxf86vm
--      libXv
--      libXi
--      libX11
--      libXft
--      xorgproto
--      libtheora
--      libpng
--      libdv
--      libuuid
--      nasm
--      perl
--      fontconfig
--    ];
+   installPhase = ''
+     mkdir -p $out/bin
+     cp omxplayer.bin $out/bin
+   '';
 +
-+  buildInputs = [
-+    faad2
-+    faac
-+    a52dec
-+    alsa-lib
-+    fftw
-+    lame
-+    libavc1394
-+    libiec61883
-+    libraw1394
-+    libsndfile
-+    libvorbis
-+    libogg
-+    libjpeg
-+    libtiff
-+    freetype
-+    mjpegtools
-+    x264
-+    gettext
-+    openexr
-+    libXext
-+    libXxf86vm
-+    libXv
-+    libXi
-+    libX11
-+    libXft
-+    xorgproto
-+    libtheora
-+    libpng
-+    libdv
-+    libuuid
-+    nasm
-+    perl
-+    fontconfig
-+  ];
+   buildInputs = [ raspberrypifw ffmpeg pcre boost freetype zlib ];
  
-   meta = with lib; {
-     description = "Professional video editing and compositing environment (community version)";
+-  meta = {
++  meta = with lib; {
+     homepage = "https://github.com/huceke/omxplayer";
+     description = "Commandline OMX player for the Raspberry Pi";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.arm;
++    license = licenses.gpl2Plus;
++    platforms = platforms.arm;
+   };
+ }
