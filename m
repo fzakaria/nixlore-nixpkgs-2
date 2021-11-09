@@ -1,41 +1,33 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm_13: fix cross-compilation
-Date: Tue, 09 Nov 2021 20:51:07 +0000
-Message-ID: <145250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm_13: fix cross-compilation
+Date: Tue, 09 Nov 2021 20:51:08 +0000
+Message-ID: <145250.patch.85a7c306bbee@nixpkgs.nixlore.dev>
+In-Reply-To: <145250@nixpkgs.nixlore.dev>
+References: <145250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145250/commits/85a7c306bbee52ce1f10fdc098830a815c500a5f
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 apply the same fix as used in 517d2b963f35abbca8ccc364141bc5f2b4e92974
-
-###### Motivation for this change
-
-Apply a workaround to fix llvm_13 cross-compilation based on the fix used for llvm_12.
-Should unbreak mesa for cross-compilation as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I did build this on another branch before, but I haven't tested it against the latest staging (yet).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145250
-base-commit: 4890bee027a805e2265e68f98abd1035b9449609
+ pkgs/development/compilers/llvm/13/llvm/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/13/llvm/default.nix b/pkgs/development/compilers/llvm/13/llvm/default.nix
+index a15bcc872a6d..957f29e44994 100644
+--- a/pkgs/development/compilers/llvm/13/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/13/llvm/default.nix
+@@ -46,7 +46,8 @@ in stdenv.mkDerivation (rec {
+   buildInputs = [ libxml2 libffi ]
+     ++ optional enablePFM libpfm; # exegesis
+ 
+-  propagatedBuildInputs = [ ncurses zlib ];
++  propagatedBuildInputs = optionals (stdenv.hostPlatform == stdenv.buildPlatform) [ ncurses ]
++    ++ [ zlib ];
+ 
+   checkInputs = [ which ];
+ 
