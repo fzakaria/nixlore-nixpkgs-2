@@ -1,52 +1,60 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] prover9: convert patchPhase to postPatch, cleanup meta
-Date: Tue, 09 Nov 2021 09:29:31 +0000
-Message-ID: <145178.patch.11c55d061ece@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] redprl: switch to fetchFromGitHub, use postPatch
+Date: Tue, 09 Nov 2021 09:29:32 +0000
+Message-ID: <145178.patch.15d85dac8065@nixpkgs.nixlore.dev>
 In-Reply-To: <145178@nixpkgs.nixlore.dev>
 References: <145178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145178/commits/11c55d061ece63f8346eff7dcea269b1be8fb99b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145178/commits/15d85dac8065f2bb2fa00527a826bb6baebf16af
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/prover9/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../science/logic/redprl/default.nix            | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/prover9/default.nix b/pkgs/applications/science/logic/prover9/default.nix
-index 2f57fca97297..677c11d3749e 100644
---- a/pkgs/applications/science/logic/prover9/default.nix
-+++ b/pkgs/applications/science/logic/prover9/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/applications/science/logic/redprl/default.nix b/pkgs/applications/science/logic/redprl/default.nix
+index 05a7b63f5568..eece691bfd78 100644
+--- a/pkgs/applications/science/logic/redprl/default.nix
++++ b/pkgs/applications/science/logic/redprl/default.nix
+@@ -1,25 +1,32 @@
+-{ lib, stdenv, fetchgit, mlton }:
++{ lib, stdenv, fetchFromGitHub, mlton }:
++
+ stdenv.mkDerivation {
+   pname = "redprl";
+   version = "unstable-2017-03-28";
  
-   hardeningDisable = [ "format" ];
- 
--  patchPhase = ''
-+  postPatch = ''
-     RM=$(type -tp rm)
-     MV=$(type -tp mv)
-     CP=$(type -tp cp)
-@@ -31,16 +31,16 @@ stdenv.mkDerivation {
-     cp bin/* $out/bin
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     homepage = "https://www.cs.unm.edu/~mccune/mace4/";
--    license = "GPL";
-+    license = license.gpl;
-     description = "Automated theorem prover for first-order and equational logic";
-     longDescription = ''
-       Prover9 is a resolution/paramodulation automated theorem prover
-       for first-order and equational logic. Prover9 is a successor of
-       the Otter Prover. This is the LADR command-line version.
-     '';
--    platforms = lib.platforms.linux;
--    maintainers = [ ];
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ];
+-  src = fetchgit {
+-    url = "https://github.com/RedPRL/sml-redprl.git";
++  src = fetchFromGitHub {
++    owner = "RedPRL";
++    repo = "sml-redprl";
+     rev = "bdf027de732e4a8d10f9f954389dfff0c822f18b";
+-    sha256 = "0cihwnd78d3ksxp6mppifm7xpi3fsii5mixvicajy87ggw8z305c";
+     fetchSubmodules = true;
++    sha256 = "0cihwnd78d3ksxp6mppifm7xpi3fsii5mixvicajy87ggw8z305c";
    };
- }
++
+   buildInputs = [ mlton ];
+-  patchPhase = ''
++
++  postPatch = ''
+     patchShebangs ./script/
+   '';
++
+   buildPhase = ''
+     ./script/mlton.sh
+   '';
++
+   installPhase = ''
+     mkdir -p $out/bin
+     mv ./bin/redprl $out/bin
+   '';
++
+   meta = with lib; {
+     description = "A proof assistant for Nominal Computational Type Theory";
+     homepage = "http://www.redprl.org/";
