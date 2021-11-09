@@ -1,45 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.qiling: 1.3.0 -> 1.4.0, unicorn: 1.0.3 -> 2.0.0-rc4
-Date: Tue, 09 Nov 2021 23:09:20 +0000
-Message-ID: <145273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.multiprocess: 0.10.9 -> 0.70.12.2
+Date: Tue, 09 Nov 2021 23:09:21 +0000
+Message-ID: <145273.patch.1070be5fe43f@nixpkgs.nixlore.dev>
+In-Reply-To: <145273@nixpkgs.nixlore.dev>
+References: <145273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145273/commits/1070be5fe43fdda1b185c55f51457a7710bd7337
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.4.0
-
-Change log: https://github.com/qilingframework/qiling/releases/tag/1.4.0
-
-Fix build (https://hydra.nixos.org/build/157285293)
-
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145273
-base-commit: 78047a2efba2b11e0b2bc87b630e36d6fcf8a04a
+ .../python-modules/multiprocess/default.nix   | 28 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/multiprocess/default.nix b/pkgs/development/python-modules/multiprocess/default.nix
+index df304efb9199..491aa131bb59 100644
+--- a/pkgs/development/python-modules/multiprocess/default.nix
++++ b/pkgs/development/python-modules/multiprocess/default.nix
+@@ -1,22 +1,36 @@
+-{ lib, buildPythonPackage, fetchPypi, dill }:
++{ lib
++, buildPythonPackage
++, dill
++, fetchFromGitHub
++}:
+ 
+ buildPythonPackage rec {
+   pname = "multiprocess";
+-  version = "0.70.9";
++  version = "0.70.12.2";
++  format = "setuptools";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "9fd5bd990132da77e73dec6e9613408602a4612e1d73caf2e2b813d2b61508e5";
++  src = fetchFromGitHub {
++    owner = "uqfoundation";
++    repo = pname;
++    rev = "multiprocess-${version}";
++    sha256 = "1npikdgj0qriqj384vg22qgq2xqylypk67sx1qfmdzvk6c4iyg0w";
+   };
+ 
+-  propagatedBuildInputs = [ dill ];
++  propagatedBuildInputs = [
++    dill
++  ];
+ 
+   # Python-version dependent tests
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "multiprocess"
++  ];
++
+   meta = with lib; {
+-    description = "Better multiprocessing and multithreading in python";
++    description = "Multiprocessing and multithreading in Python";
+     homepage = "https://github.com/uqfoundation/multiprocess";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ ];
+   };
+ }
