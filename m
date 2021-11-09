@@ -1,42 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij: 0.19.0 -> 0.20.0
-Date: Tue, 09 Nov 2021 14:39:18 +0000
-Message-ID: <145200.patch.108b850b8e03@nixpkgs.nixlore.dev>
-In-Reply-To: <145200@nixpkgs.nixlore.dev>
-References: <145200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stargate-libcds: init at 1.0.0
+Date: Tue, 09 Nov 2021 14:39:40 +0000
+Message-ID: <145157.rc745680097@nixpkgs.nixlore.dev>
+In-Reply-To: <145157.patch.37e6fd602685@nixpkgs.nixlore.dev>
+References: <145157@nixpkgs.nixlore.dev> <145157.patch.37e6fd602685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145200/commits/108b850b8e030b431646d1a8ad41000f40317c7c
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145157#discussion_r745680097
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/zellij/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/stargate-libcds/default.nix b/pkgs/development/libraries/stargate-libcds/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  doCheck = true;
+> +
+> +  checkTarget = "test";
+> +
+> +  installPhase = ''
+> +  install -D libcds.so -t $out/usr/lib/
+> +  '';
 
-diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-index fcf2caf277a0..2371b7c82fb2 100644
---- a/pkgs/tools/misc/zellij/default.nix
-+++ b/pkgs/tools/misc/zellij/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zellij";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     rev = "v${version}";
--    sha256 = "sha256-/1ngmthzWp9K7pBBOBiSMUv0yC66K3Tg2g2PoBskpTU=";
-+    sha256 = "022bxird7jblxix7h2fk91090c87033a1j6hf4wvckwpqywm0wac";
-   };
- 
--  cargoSha256 = "sha256-eFWsqjXO6QFTO26ppZ4tiJXc/PEYD+5ZdbTBMoDoLFI=";
-+  cargoSha256 = "04fyq0n4v01rsx6xw5raf139ml3nq6casz2nyk23zp3349kb8vad";
- 
-   nativeBuildInputs = [
-     installShellFiles
+```suggestion
+  installPhase = ''
+    install -D libcds.so -t $out/usr/lib/
+  '';
+```
