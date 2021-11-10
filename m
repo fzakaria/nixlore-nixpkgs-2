@@ -1,39 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
-Date: Wed, 10 Nov 2021 20:47:47 +0000
-Message-ID: <145296.rc746973640@nixpkgs.nixlore.dev>
-In-Reply-To: <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
-References: <145296@nixpkgs.nixlore.dev> <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] mesa: /run/opengl-driver in gbm-backend-paths
+Date: Wed, 10 Nov 2021 20:51:48 +0000
+Message-ID: <145319.rc746976243@nixpkgs.nixlore.dev>
+In-Reply-To: <145319.rc746952054@nixpkgs.nixlore.dev>
+References: <145319@nixpkgs.nixlore.dev> <145319.rc746952054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746973640
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145319#discussion_r746976243
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/orphans.nix b/lib/orphans.nix
-> @@ -0,0 +1,104 @@
-> [...]
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -129,6 +129,9 @@ self = stdenv.mkDerivation {
+>      "-Dgallium-nine=${boolToString enableGalliumNine}" # Direct3D in Wine
+>      "-Dosmesa=${boolToString enableOSMesa}" # used by wine
+>      "-Dmicrosoft-clc=disabled" # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
 > +
-> +    Example:
-> +      listOrphans { node = pkgs; }
-> +      => [ "bar" ]
-> +      listOrphans { node = pkgs; minMaintainers = 2; }
-> +      => [ "foo" "bar" ]
-> +      listOrphans { node = pkgs; minMaintainers = 2; recur = [ "pkgs" ]; }
-> +      => [ "pkgs.foo" "pkgs.bar" ]
+> +    # To enable non-mesa gbm backends to be found (e.g. Nvidia)
+> +    "-Dgbm-backends-path=${libglvnd.driverLink}/lib/gbm:${placeholder "out"}/lib/gbm"
 
-```suggestion
-     It works recursively, so theorically you can find unmaintained packages in the whole nixpkgs.
-     However, evaluation errors halt the execution, and these type of errors can't be caught by builtins.tryEval.
-     So prefer to use it in smaller package sets you might be interested.
+In which case, this won't hurt it. We don't conditionalize the use of `driverLink` for dri-paths.
 
-     Example:
-       listOrphans { node = pkgs; }
-       => [ "bar" ]
-       listOrphans { node = pkgs; minMaintainers = 2; }
-       => [ "foo" "bar" ]
-       listOrphans { node = pkgs; minMaintainers = 2; recur = [ "pkgs" ]; }
-       => [ "pkgs.foo" "pkgs.bar" ]
-```
+If it's really important to do right for GBM, or fix both of these... I can look into just not setting the DRI/GBM search paths on `!isLinux`,,,
