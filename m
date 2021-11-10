@@ -1,23 +1,22 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino: use buildFHSUserEnv to support compilation of boards
-Date: Wed, 10 Nov 2021 21:17:09 +0000
-Message-ID: <144772.rc746991831@nixpkgs.nixlore.dev>
-In-Reply-To: <144772.rc745760937@nixpkgs.nixlore.dev>
-References: <144772@nixpkgs.nixlore.dev> <144772.rc745760937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reveal-md: init at 5.2.0
+Date: Wed, 10 Nov 2021 21:29:39 +0000
+Message-ID: <144918.rc746999578@nixpkgs.nixlore.dev>
+In-Reply-To: <144918.rc746955242@nixpkgs.nixlore.dev>
+References: <144918@nixpkgs.nixlore.dev> <144918.rc746955242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144772#discussion_r746991831
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144918#discussion_r746999578
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1255,7 +1255,9 @@ with pkgs;
->  
->    arduino-cli = callPackage ../development/embedded/arduino/arduino-cli { };
->  
-> -  arduino-core = callPackage ../development/embedded/arduino/arduino-core { };
-> +  arduinoPackages = dontRecurseIntoAttrs (callPackage ../development/embedded/arduino/arduino-core { });
+> diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+> @@ -237,6 +237,7 @@
+>  , "redoc-cli"
+>  , "remod-cli"
+>  , "reveal.js"
+> +, "reveal-md"
 
-Can see it on github and this comment is not marked with "outdated"
+Thank you! Fixed.
