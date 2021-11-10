@@ -1,15 +1,24 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dolphinEmu{Master}: removed unnecesary symlink, rename to dolphin-emu{-beta}
-Date: Wed, 10 Nov 2021 20:12:12 +0000
-Message-ID: <145384.c965707062@nixpkgs.nixlore.dev>
-In-Reply-To: <145384@nixpkgs.nixlore.dev>
-References: <145384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] mesa: /run/opengl-driver in gbm-backend-paths
+Date: Wed, 10 Nov 2021 20:13:56 +0000
+Message-ID: <145319.rc746952054@nixpkgs.nixlore.dev>
+In-Reply-To: <145319.patch.4e54a9fad017@nixpkgs.nixlore.dev>
+References: <145319@nixpkgs.nixlore.dev> <145319.patch.4e54a9fad017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145384#issuecomment-965707062
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145319#discussion_r746952054
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we've been updating the package for beta releases, so `dolphin-emu-beta` is more appropriate i think
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -129,6 +129,9 @@ self = stdenv.mkDerivation {
+>      "-Dgallium-nine=${boolToString enableGalliumNine}" # Direct3D in Wine
+>      "-Dosmesa=${boolToString enableOSMesa}" # used by wine
+>      "-Dmicrosoft-clc=disabled" # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
+> +
+> +    # To enable non-mesa gbm backends to be found (e.g. Nvidia)
+> +    "-Dgbm-backends-path=${libglvnd.driverLink}/lib/gbm:${placeholder "out"}/lib/gbm"
+
+since glvnd is listed under the linux only section, should the libglvnd backend  also be conditionally added?
