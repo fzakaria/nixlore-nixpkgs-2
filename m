@@ -1,40 +1,50 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre: 5.30.0 -> 5.31.1
-Date: Wed, 10 Nov 2021 22:15:00 +0000
-Message-ID: <145427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre: 5.30.0 -> 5.31.1
+Date: Wed, 10 Nov 2021 22:15:01 +0000
+Message-ID: <145427.patch.ea0fb50c6c5c@nixpkgs.nixlore.dev>
+In-Reply-To: <145427@nixpkgs.nixlore.dev>
+References: <145427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145427/commits/ea0fb50c6c5c0a701b8c71688bafbf142b33a1e0
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix https://github.com/NixOS/nixpkgs/issues/145423.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145427
-base-commit: 06449fce5b7a6065e93c401060c7a8ea425e111a
+ pkgs/applications/misc/calibre/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index a96be344b3d4..a991d7c0d13d 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -27,21 +27,20 @@
+ 
+ mkDerivation rec {
+   pname = "calibre";
+-  version = "5.30.0";
++  version = "5.31.1";
+ 
+   src = fetchurl {
+     url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "058dqqxhc3pl4is1idlnc3pz80k4r681d5aj4a26v9acp8j7zy4f";
++    sha256 = "sha256-3LGEWuHms54ji9GWSyLl8cFWIRBqHY1Jf/CNPJOywrU=";
+   };
+ 
+-  # https://sources.debian.org/patches/calibre/5.30.0+dfsg-1
++  # https://sources.debian.org/patches/calibre/5.31.1+dfsg-1
+   patches = [
+     #  allow for plugin update check, but no calibre version check
+     (fetchpatch {
+-      name = "0001_only_plugin_update.patch";
+-      url =
+-        "https://sources.debian.org/data/main/c/calibre/${version}%2Bdfsg-1/debian/patches/0001-only-plugin-update.patch";
+-      sha256 = "sha256-aGT8rJ/eQKAkmyHBWdY0ouZuWvDwtLVJU5xY6d3hY3k=";
++      name = "0001-only-plugin-update.patch";
++      url = "https://raw.githubusercontent.com/debian-calibre/calibre/debian/${version}%2Bdfsg-1/debian/patches/0001-only-plugin-update.patch";
++      sha256 = "sha256-dLzO1TWP7Q4nw2a3oN7qlhGCmcA0NKJrZidUnD6hUMA=";
+     })
+   ]
+   ++ lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
