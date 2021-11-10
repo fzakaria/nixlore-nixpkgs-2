@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: add x86_64-darwin hostPlatform
-Date: Wed, 10 Nov 2021 19:52:53 +0000
-Message-ID: <145407.c965690620@nixpkgs.nixlore.dev>
-In-Reply-To: <145407@nixpkgs.nixlore.dev>
-References: <145407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.556 -> 2.0.563
+Date: Wed, 10 Nov 2021 19:57:39 +0000
+Message-ID: <145402.c965694515@nixpkgs.nixlore.dev>
+In-Reply-To: <145402@nixpkgs.nixlore.dev>
+References: <145402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145407#issuecomment-965690620
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145402#issuecomment-965694515
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for people on M1, if you could do something like, `nix-build -A pkgsCross.x86_64-darwin.hello`, and ensure that the hello binary is a x86_64 darwin build (e.g. `file ./result/bin/hello`)
+Result of `nixpkgs-review pr 145402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- checkov
