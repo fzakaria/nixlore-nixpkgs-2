@@ -1,15 +1,15 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] X11 fractional scaling patch for gnome-control-center and mutter #137549
-Date: Wed, 10 Nov 2021 15:56:46 +0000
-Message-ID: <137556.c965464335@nixpkgs.nixlore.dev>
-In-Reply-To: <137556@nixpkgs.nixlore.dev>
-References: <137556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auditbeat{,6,7}: add
+Date: Wed, 10 Nov 2021 20:04:32 +0000
+Message-ID: <137661.c965701047@nixpkgs.nixlore.dev>
+In-Reply-To: <137661@nixpkgs.nixlore.dev>
+References: <137661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137556#issuecomment-965464335
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137661#issuecomment-965701047
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just use kde if you are looking for a conventional desktop. Gnome is hopeless.
+@mkg20001 auditbeat fails to link with ``undefined reference to `runtime.support_avx2'``.
