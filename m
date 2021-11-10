@@ -1,15 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nassl: improve overridden openssl versions
-Date: Wed, 10 Nov 2021 18:47:36 +0000
-Message-ID: <144939.c965637473@nixpkgs.nixlore.dev>
-In-Reply-To: <144939@nixpkgs.nixlore.dev>
-References: <144939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devilutionx: minor cleanup after review
+Date: Wed, 10 Nov 2021 18:55:29 +0000
+Message-ID: <144999.c965643605@nixpkgs.nixlore.dev>
+In-Reply-To: <144999@nixpkgs.nixlore.dev>
+References: <144999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144939#issuecomment-965637473
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144999#issuecomment-965643605
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough, thanks for the quick reply!
+I found the reason: I had installed devilutionx with `nix-env -i`, so that's why I could find its executable in this PR. I uninstalled it and I could no longer run it. Everything is correct, sorry for the confusion!
