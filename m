@@ -1,25 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.starkbank-ecdsa: 2.0.1 -> 2.0.2
-Date: Wed, 10 Nov 2021 12:28:37 +0000
-Message-ID: <145341.c965085018@nixpkgs.nixlore.dev>
-In-Reply-To: <145341@nixpkgs.nixlore.dev>
-References: <145341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bismuth: init at 2.1.0
+Date: Wed, 10 Nov 2021 12:31:53 +0000
+Message-ID: <145196.rc746542313@nixpkgs.nixlore.dev>
+In-Reply-To: <145196.patch.ed256b9c89cd@nixpkgs.nixlore.dev>
+References: <145196@nixpkgs.nixlore.dev> <145196.patch.ed256b9c89cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145341#issuecomment-965085018
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145196#discussion_r746542313
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 145341` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/bismuth/default.nix b/pkgs/desktops/plasma-5/3rdparty/addons/bismuth/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Bismuth-Forge";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-ICpGgFvVi7tiYbMCo3JWQmbA36rdWF4NFYTWIejhxr4=";
+> +  };
+> +
+> +  patches=[
 
-  2 packages marked as broken and skipped:
-
-- python38Packages.sendgrid
-- python39Packages.sendgrid
-
-  2 packages built:
-
-- python38Packages.starkbank-ecdsa
-- python39Packages.starkbank-ecdsa
+```suggestion
+  patches = [
+```
