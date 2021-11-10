@@ -1,38 +1,56 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mosh: minor formatting, add SuperSandor2000 as maintainer
-Date: Wed, 10 Nov 2021 10:02:45 +0000
-Message-ID: <145337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mosh: minor formatting, add SuperSandor2000 as maintainer
+Date: Wed, 10 Nov 2021 10:02:46 +0000
+Message-ID: <145337.patch.36ca19848ccb@nixpkgs.nixlore.dev>
+In-Reply-To: <145337@nixpkgs.nixlore.dev>
+References: <145337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145337/commits/36ca19848ccbcf78a229830b787743f91c7df3e1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145337
-base-commit: d6172f20add510ac3b2c844c2b6c5381da5e5d27
+ pkgs/tools/networking/mosh/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
+index 00746a7afbd2..e87b550aa6fe 100644
+--- a/pkgs/tools/networking/mosh/default.nix
++++ b/pkgs/tools/networking/mosh/default.nix
+@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
+     # Fix build with bash-completion 2.10
+     ./bash_completion_datadir.patch
+   ];
++
+   postPatch = ''
+     # Fix build with Xcode 12.5 toolchain/case-insensitive filesystems
+     # Backport of https://github.com/mobile-shell/mosh/commit/12199114fe4234f791ef4c306163901643b40538;
+@@ -40,12 +41,12 @@ stdenv.mkDerivation rec {
+     }}
+ 
+     substituteInPlace scripts/mosh.pl \
+-        --subst-var-by ssh "${openssh}/bin/ssh"
+-    substituteInPlace scripts/mosh.pl \
+-        --subst-var-by mosh-client "$out/bin/mosh-client"
++      --subst-var-by ssh "${openssh}/bin/ssh" \
++      --subst-var-by mosh-client "$out/bin/mosh-client"
+   '';
+ 
+-  configureFlags = [ "--enable-completion" ] ++ lib.optional withUtempter "--with-utempter";
++  configureFlags = [ "--enable-completion" ]
++    ++ lib.optional withUtempter "--with-utempter";
+ 
+   postInstall = ''
+       wrapProgram $out/bin/mosh --prefix PERL5LIB : $PERL5LIB
+@@ -65,7 +66,7 @@ stdenv.mkDerivation rec {
+       especially over Wi-Fi, cellular, and long-distance links.
+     '';
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ viric ];
++    maintainers = with maintainers; [ viric SuperSandro2000 ];
+     platforms = platforms.unix;
+   };
+ }
