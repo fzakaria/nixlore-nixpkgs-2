@@ -1,28 +1,16 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "willjr" <willjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zita-resampler: fix build for aarch64
-Date: Wed, 10 Nov 2021 02:33:13 +0000
-Message-ID: <145259.c964726066@nixpkgs.nixlore.dev>
-In-Reply-To: <145259@nixpkgs.nixlore.dev>
-References: <145259@nixpkgs.nixlore.dev>
+Subject: Re: A call for Darwin maintainers
+Date: Wed, 10 Nov 2021 03:02:53 +0000
+Message-ID: <145230.c964742384@nixpkgs.nixlore.dev>
+In-Reply-To: <145230@nixpkgs.nixlore.dev>
+References: <145230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145259#issuecomment-964726066
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-964742384
+X-GitHub-Login: willjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 145259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- drumgizmo
-- ebumeter
-- guitarix
-- infamousPlugins
-- kapitonov-plugins-pack
-- xtuner
-- zita-ajbridge
-- zita-at1
-- zita-njbridge
-- zita-resampler
+I'd also be happy to help!
+I'm both a NixOS and MacOS user!
