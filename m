@@ -1,38 +1,70 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-outdated: minor styling changes
-Date: Wed, 10 Nov 2021 17:49:43 +0000
-Message-ID: <145389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-outdated: minor styling changes
+Date: Wed, 10 Nov 2021 17:49:44 +0000
+Message-ID: <145389.patch.7f4bd205b884@nixpkgs.nixlore.dev>
+In-Reply-To: <145389@nixpkgs.nixlore.dev>
+References: <145389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145389/commits/7f4bd205b8845a70ce76a05d21950aba72b69054
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145389
-base-commit: 063dd314197c5f67f06f8b51755e65030fd2c8aa
+ .../cargo-outdated/default.nix                | 20 +++++++++++++------
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 2 files changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/package-management/cargo-outdated/default.nix b/pkgs/tools/package-management/cargo-outdated/default.nix
+index 106622706f00..9f7fa5effb6b 100644
+--- a/pkgs/tools/package-management/cargo-outdated/default.nix
++++ b/pkgs/tools/package-management/cargo-outdated/default.nix
+@@ -1,4 +1,13 @@
+-{ lib, stdenv, fetchCrate, rustPlatform, pkg-config, openssl, libiconv, curl, darwin }:
++{ lib
++, rustPlatform
++, fetchCrate
++, pkg-config
++, openssl
++, stdenv
++, curl
++, Security
++, SystemConfiguration
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-outdated";
+@@ -12,12 +21,11 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "1rf3sxprra9s76iip2xf82kclgs83fhnlx9ykl9hhn2y0z8r3342";
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl ]
+-  ++ lib.optionals stdenv.isDarwin [
+-    darwin.apple_sdk.frameworks.Security
+-    darwin.apple_sdk.frameworks.SystemConfiguration
+-    libiconv
++
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
+     curl
++    Security
++    SystemConfiguration
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a6b56bae6a7a..a9e295f5fe92 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12746,7 +12746,9 @@ with pkgs;
+   cargo-graph = callPackage ../tools/package-management/cargo-graph { };
+   cargo-license = callPackage ../tools/package-management/cargo-license { };
+   cargo-llvm-lines = callPackage ../development/tools/rust/cargo-llvm-lines { };
+-  cargo-outdated = callPackage ../tools/package-management/cargo-outdated {};
++  cargo-outdated = callPackage ../tools/package-management/cargo-outdated {
++    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
++  };
+   cargo-release = callPackage ../tools/package-management/cargo-release {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
