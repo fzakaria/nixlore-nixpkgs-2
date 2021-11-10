@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bertof" <bertof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-basic-release-checks: check for use of url literals
-Date: Wed, 10 Nov 2021 12:33:50 +0000
-Message-ID: <144019.c965088851@nixpkgs.nixlore.dev>
-In-Reply-To: <144019@nixpkgs.nixlore.dev>
-References: <144019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nfd: init at 0.7.1
+Date: Wed, 10 Nov 2021 13:44:35 +0000
+Message-ID: <144010.rc746599850@nixpkgs.nixlore.dev>
+In-Reply-To: <144010.rc746213990@nixpkgs.nixlore.dev>
+References: <144010@nixpkgs.nixlore.dev> <144010.rc746213990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144019#issuecomment-965088851
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010#discussion_r746599850
+X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> currently based on #145260 (which can / should be merged before)
+> diff --git a/pkgs/servers/nfd/default.nix b/pkgs/servers/nfd/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  version = "0.7.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "named-data";
+> +    repo = lib.toUpper pname;
+> +    rev = "NFD-${version}";
+> +    sha256 = "1l9bchj8c68r6qw4vr1kc96jgxl0vpqa2vjkvy1xmhz92sivr6gi";
+> +    fetchSubmodules = withWebSocket;
 
-merged
+You're right, the hash would change. I'll make it fetch the submodules unconditionally.
