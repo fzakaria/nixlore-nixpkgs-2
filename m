@@ -1,44 +1,63 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] haskellPackages.purescript: get building again
-Date: Wed, 10 Nov 2021 05:16:48 +0000
-Message-ID: <145310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] haskellPackages.purescript-cst: get building
+Date: Wed, 10 Nov 2021 05:16:49 +0000
+Message-ID: <145310.patch.ea8a637c66e6@nixpkgs.nixlore.dev>
+In-Reply-To: <145310@nixpkgs.nixlore.dev>
+References: <145310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145310/commits/ea8a637c66e6ceb8c3c59b60c9b9032b1b74d976
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR gets `haskellPackages.purescript` building from source once again.  I specifically wanted this so that I could build [PureNix](https://github.com/purenix-org/purenix) in Nixpkgs.
-
-The next version of `purescript` should hopefully need less overrides, since upstream has been switched to LTS-18: https://github.com/purescript/purescript/pull/4199
-
-cc @jonascarpay
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145310
-base-commit: 07e8aeb3a02180a4dce55dd9c4ad83b8563dc1ea
+ pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml  | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix      | 2 --
+ 3 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index b94db2913135..e360e211edbf 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -976,6 +976,13 @@ self: super: {
+   # https://github.com/haskell/hoopl/issues/50
+   hoopl = dontCheck super.hoopl;
+ 
++  # The most recent version of purescript-cst (0.4.0.0) has version
++  # bounds for LTS-17, so we need to jailbreak it for LTS-18.
++  # doJailbreak can likely be removed when the next version of
++  # purescript-cst is released, since the version bounds have
++  # been updated for LTS-18.
++  purescript-cst = doJailbreak super.purescript-cst;
++
+   purescript =
+     let
+       purescriptWithOverrides = super.purescript.override {
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index feb8fa1fa907..4e9331d8af26 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3917,7 +3917,6 @@ broken-packages:
+   - Pup-Events-Server
+   - pure-io
+   - pure-priority-queue
+-  - purescript-cst
+   - pure-zlib
+   - pusher-haskell
+   - pusher-ws
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index abe57145fc3c..4169097e69df 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -218564,8 +218564,6 @@ self: {
+        libraryToolDepends = [ happy ];
+        description = "PureScript Programming Language Concrete Syntax Tree";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "purescript-iso" = callPackage
