@@ -1,29 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dhallPackages.dhallDirectoryToNix: add function to turn a directory of Dhall files into Nix
-Date: Wed, 10 Nov 2021 16:12:43 +0000
-Message-ID: <144076.rc746747761@nixpkgs.nixlore.dev>
-In-Reply-To: <144076.patch.599e3c2e8370@nixpkgs.nixlore.dev>
-References: <144076@nixpkgs.nixlore.dev> <144076.patch.599e3c2e8370@nixpkgs.nixlore.dev>
+Subject: Re: Fastlane on osX
+Date: Wed, 10 Nov 2021 19:41:07 +0000
+Message-ID: <144471.c965680372@nixpkgs.nixlore.dev>
+In-Reply-To: <144471@nixpkgs.nixlore.dev>
+References: <144471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144076#discussion_r746747761
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144471#issuecomment-965680372
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dhall/package-to-nix.nix b/pkgs/build-support/dhall/package-to-nix.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +        # set the cache as writable.
-> +        cp -r "${dhallPackage}/.cache" ./
-> +        export XDG_CACHE_HOME=$PWD/.cache
-> +        chmod -R +w ./.cache
-> +
-> +        dhall-to-nix <<< "${dhallPackage}/binary.dhall" > $out
-> +
-> +      '';
+Are you installing fastlane globally and running it interactively, or are you calling it inside of a nix build?  What's the relevant part of your fastfile that it's running?
 
-```suggestion
-      '';
+If you don't feel comfortable sharing those parts of your project, a minimum reproduction of the error would be very useful.  I am not able to reproduce it locally.
+
+```
+% nix run nixpkgs#fastlane         
+[✔] 🚀 
+[11:39:54]: ----------------------------------------
+[11:39:54]: --- Step: Verifying fastlane version ---
+[11:39:54]: ----------------------------------------
+[11:39:54]: Your fastlane version 2.171.0 matches the minimum requirement of 2.141.0  ✅
+[11:39:54]: ------------------------------
+[11:39:54]: --- Step: default_platform ---
+[11:39:54]: ------------------------------
+[11:39:54]: Welcome to fastlane! Here's what your app is set up to do:
++--------+------------------------------+------------------------------+
+|                        Available lanes to run                        |
++--------+------------------------------+------------------------------+
+| Number | Lane Name                    | Description                  |
++--------+------------------------------+------------------------------+
+# etc, etc
 ```
