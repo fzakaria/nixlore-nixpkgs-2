@@ -1,15 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.4.11 -> 1.4.14
-Date: Wed, 10 Nov 2021 21:55:21 +0000
-Message-ID: <144724.c965780203@nixpkgs.nixlore.dev>
-In-Reply-To: <144724@nixpkgs.nixlore.dev>
-References: <144724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino: use buildFHSUserEnv to support compilation of boards
+Date: Wed, 10 Nov 2021 22:00:51 +0000
+Message-ID: <144772.rc747019495@nixpkgs.nixlore.dev>
+In-Reply-To: <144772.rc745760937@nixpkgs.nixlore.dev>
+References: <144772@nixpkgs.nixlore.dev> <144772.rc745760937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144724#issuecomment-965780203
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144772#discussion_r747019495
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 please don't merge so fast. Please leave at least a few days for maintainers to test. This bump in particular seems fine, but the next one is not in a subtle way: https://github.com/grosjo/fts-xapian/issues/103
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1255,7 +1255,9 @@ with pkgs;
+>  
+>    arduino-cli = callPackage ../development/embedded/arduino/arduino-cli { };
+>  
+> -  arduino-core = callPackage ../development/embedded/arduino/arduino-core { };
+> +  arduinoPackages = dontRecurseIntoAttrs (callPackage ../development/embedded/arduino/arduino-core { });
+
+i force pushed all again. no difference. No idea what is going on with GitHub here...
