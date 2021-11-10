@@ -1,37 +1,34 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
-Date: Wed, 10 Nov 2021 20:18:22 +0000
-Message-ID: <145296.rc746954876@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 20:23:39 +0000
+Message-ID: <145296.rc746958280@nixpkgs.nixlore.dev>
 In-Reply-To: <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
 References: <145296@nixpkgs.nixlore.dev> <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746954876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746958280
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/orphans.nix b/lib/orphans.nix
-> @@ -0,0 +1,117 @@
+> @@ -0,0 +1,103 @@
 > [...]
 > +
+> +    Example:
 > +    listMaintainers pkgs.foo
-> +
-> +    is the same as acessing pkgs.foo.meta.maintainers or return [] if missing
-> +
-> +    WARNING: if you pass something that is not a derivation (derivation C package) a error will be raised
-> +
-> +  */
+> +    => [ { ... } ]
+> +    listMaintainers pkgs.bar
+> +    => [ ]
+> +    listMaintainers {}
+> +    => error: listMaintainers must receive a package
 
 ```suggestion
-  /* Returns a list of maintainers from a package, empty list if inaccessible.
-     Returns [] if package has no maintainers.
-  
-     WARNING: if you pass something that is not a derivation (derivation C package) a error will be raised.
-
-     Example:
-       listMaintainers pkgs.with-two-maintainers
-       => [ "maintainer1" "maintainer2" ]
-  */
+      listMaintainers pkgs.foo
+      => [ { ... } ]
+      listMaintainers pkgs.bar
+      => [ ]
+      listMaintainers {}
+      => error: listMaintainers must receive a package
 ```
