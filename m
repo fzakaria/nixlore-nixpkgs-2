@@ -1,47 +1,23 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: add `dhcpServerStaticLeaseConfig` option
-Date: Wed, 10 Nov 2021 10:44:59 +0000
-Message-ID: <145183.c965007761@nixpkgs.nixlore.dev>
-In-Reply-To: <145183@nixpkgs.nixlore.dev>
-References: <145183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fail2ban: Fix for darwin
+Date: Wed, 10 Nov 2021 10:45:15 +0000
+Message-ID: <145253.rc746467080@nixpkgs.nixlore.dev>
+In-Reply-To: <145253.patch.be26c8471a7a@nixpkgs.nixlore.dev>
+References: <145253@nixpkgs.nixlore.dev> <145253.patch.be26c8471a7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145183#issuecomment-965007761
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145253#discussion_r746467080
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit puzzled why the NixOS test `systemd-networkd-dhcpserver` fails. The client receives an IPv4 address but it's not the one statically assigned.
+> diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
+> @@ -47,7 +47,7 @@ python3.pkgs.buildPythonApplication rec {
+>      in
+>      ''
+>        # see https://github.com/NixOS/nixpkgs/issues/4968
+> -      rm -r ${sitePackages}/etc ${sitePackages}/usr
+> +      rm -rf ${sitePackages}/etc ${sitePackages}/usr
 
-The systemd configurations look good to me:
-
-```ini
-# router: /etc/systemd/network/01-eth1.network
-[Match]
-Name=eth1
-
-[Network]
-Address=10.0.0.1/24
-DHCPServer=true
-
-[DHCPServerStaticLease]
-Address=10.0.0.10
-MACAddress=02:de:ad:be:ef:01
-```
-
-```ini
-# client: /etc/systemd/network/40-eth1.network
-[Match]
-Name=eth1
-
-[Link]
-MACAddress=02:de:ad:be:ef:01
-
-[Network]
-DHCP=yes
-IPv6PrivacyExtensions=kernel
-Address=192.168.1.1/24
-```
-
-Marking this as ready for review to collect further opinions why this fails.
+If one of those directories does not exit on darwin we should rather make this conditional rather than adding -f and ignore the failure.
