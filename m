@@ -1,55 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] maloader: switch to fetchFromGitHub
-Date: Wed, 10 Nov 2021 20:01:03 +0000
-Message-ID: <145411.patch.cd84d7fd5772@nixpkgs.nixlore.dev>
-In-Reply-To: <145411@nixpkgs.nixlore.dev>
-References: <145411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: 5.23.0 -> 5.23.1
+Date: Wed, 10 Nov 2021 20:02:24 +0000
+Message-ID: <145412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145411/commits/cd84d7fd5772fac04420870f489ab5e36420c5d0
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145412
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/maloader/default.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/darwin/maloader/default.nix b/pkgs/os-specific/darwin/maloader/default.nix
-index 9142484e043c..d860ac38bce3 100644
---- a/pkgs/os-specific/darwin/maloader/default.nix
-+++ b/pkgs/os-specific/darwin/maloader/default.nix
-@@ -1,10 +1,12 @@
--{ lib, stdenv, fetchgit, opencflite, clang, libcxx }:
-+{ lib, stdenv, fetchFromGitHub, opencflite, clang, libcxx }:
- 
- stdenv.mkDerivation {
--  name = "maloader-0git";
-+  pname = "maloader";
-+  version = "unstable-2014-02-25";
- 
--  src = fetchgit {
--    url = "git://github.com/shinh/maloader.git";
-+  src = fetchFromGitHub {
-+    owner = "shinh";
-+    repo = "maloader";
-     rev = "5f220393e0b7b9ad0cf1aba0e89df2b42a1f0442";
-     sha256 = "0dd1pn07x1y8pyn5wz8qcl1c1xwghyya4d060m3y9vx5dhv9xmzw";
-   };
-@@ -28,11 +30,12 @@ stdenv.mkDerivation {
-     done
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "Mach-O loader for Linux";
-     homepage = "https://github.com/shinh/maloader";
--    license = lib.licenses.bsd2;
--    platforms = lib.platforms.linux;
-+    license = licenses.bsd2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ];
-     broken = true; # 2018-09-08, no succesful build since 2017-08-21
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145412
+base-commit: b3f59f2089722ec4f0d4a032d329d33ddd63a226
