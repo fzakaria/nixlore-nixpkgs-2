@@ -1,17 +1,24 @@
-From: "sigprof" <sigprof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Kernels 2021-11-06
-Date: Wed, 10 Nov 2021 10:22:35 +0000
-Message-ID: <144921.c964990844@nixpkgs.nixlore.dev>
-In-Reply-To: <144921@nixpkgs.nixlore.dev>
-References: <144921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: Document how to leverages packages with extensions.
+Date: Wed, 10 Nov 2021 10:23:27 +0000
+Message-ID: <145011.rc746449792@nixpkgs.nixlore.dev>
+In-Reply-To: <145011.rc746073258@nixpkgs.nixlore.dev>
+References: <145011@nixpkgs.nixlore.dev> <145011.rc746073258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144921#issuecomment-964990844
-X-GitHub-Login: sigprof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145011#discussion_r746449792
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything which stops backporting these updates (without 5.15.1, which inclusion is apparently blocked) to 21.05?
+> diff --git a/nixos/doc/manual/configuration/customizing-packages.section.md b/nixos/doc/manual/configuration/customizing-packages.section.md
+> @@ -72,3 +97,6 @@ that depends on `emacs` will be passed your customised instance.
+>  (However, the value `pkgs.emacs` in `nixpkgs.config.packageOverrides`
+>  refers to the original rather than overridden instance, to prevent an
+>  infinite recursion.)
+> +
+> +[0]: https://search.nixos.org/packages/query=python39Packages.requests
+> +[1]: https://search.nixos.org/packages/query=passExtensions.pass-otp
 
-Note that the default kernel for 21.05 is 5.10.y, and the 5.10.77 version, which is there at the moment, is severely broken at least for the `nouveau` driver users (although other drivers can be affected too, because the offending change is in the drm core code). The broken change is reverted in 5.10.78: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h=linux-5.10.y&id=bbc920fb320f1c241cc34ac85edaa0058922246a
+We don't really do that somewhere else and the link is right where you use it. Also we don't need to maintain a link list at the end of the file.
