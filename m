@@ -1,20 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: fix `/etc/resolv.conf` reference in FHS env
-Date: Wed, 10 Nov 2021 11:59:51 +0000
-Message-ID: <145258.c965062943@nixpkgs.nixlore.dev>
-In-Reply-To: <145258@nixpkgs.nixlore.dev>
-References: <145258@nixpkgs.nixlore.dev>
+Subject: Re: Package naming rules
+Date: Wed, 10 Nov 2021 12:05:50 +0000
+Message-ID: <145344.c965067546@nixpkgs.nixlore.dev>
+In-Reply-To: <145344@nixpkgs.nixlore.dev>
+References: <145344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145258#issuecomment-965062943
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145344#issuecomment-965067546
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This means the content of the file is no longer life updated, right?
+> Then why `vim_configurable` rather `vim.configurable` 
 
-Well, the default behavior hasn't changed :) 
-You can override `/etc/resolv.conf` within the FHS env if you'd like to, that's it (and if you're not using `systemd-resolved`, you shouldn't have any issues in the first place).
+we could probably do that with passthru attributes
 
-However, if needed you can specify an alternative location. What that is, is up to you :) I'm using a store-path with a hard-coded nameserver since that's good enough, but one could also point `/etc/resolv.conf` to an arbitrary location in the filesystem.
+> or `vim-configurable`?
+
+iirc in 2007 when vim_configurable was added, package names didn't support `-`
