@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bismuth: init at 2.1.0
-Date: Wed, 10 Nov 2021 12:31:53 +0000
-Message-ID: <145196.rc746542313@nixpkgs.nixlore.dev>
-In-Reply-To: <145196.patch.ed256b9c89cd@nixpkgs.nixlore.dev>
-References: <145196@nixpkgs.nixlore.dev> <145196.patch.ed256b9c89cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgphoto2: fix cross
+Date: Wed, 10 Nov 2021 12:32:46 +0000
+Message-ID: <145266.rc746542916@nixpkgs.nixlore.dev>
+In-Reply-To: <145266.patch.1a43010e4f70@nixpkgs.nixlore.dev>
+References: <145266@nixpkgs.nixlore.dev> <145266.patch.1a43010e4f70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145196#discussion_r746542313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145266#discussion_r746542916
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/bismuth/default.nix b/pkgs/desktops/plasma-5/3rdparty/addons/bismuth/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
+> @@ -1,10 +1,19 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Bismuth-Forge";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-ICpGgFvVi7tiYbMCo3JWQmbA36rdWF4NFYTWIejhxr4=";
-> +  };
-> +
-> +  patches=[
+>  }:
+>  
+> +let
+> +  print-camera-list-prefix = if stdenv.buildPlatform == stdenv.hostPlatform then
+> +    "$out"
+> +  else
+> +    buildPackages.libgphoto2;
+> +in
 
-```suggestion
-  patches = [
-```
+Maybe move the let in to postInstall?
