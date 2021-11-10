@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Wed, 10 Nov 2021 13:44:55 +0000
-Message-ID: <144197.c965177519@nixpkgs.nixlore.dev>
-In-Reply-To: <144197@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-kernel: enable BPF_LSM
+Date: Wed, 10 Nov 2021 13:58:02 +0000
+Message-ID: <144227.c965204698@nixpkgs.nixlore.dev>
+In-Reply-To: <144227@nixpkgs.nixlore.dev>
+References: <144227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-965177519
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144227#issuecomment-965204698
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the fix, [Eelco suggests  `--store`](https://github.com/NixOS/nix/pull/5529#discussion_r746537748) instead. Did you try that?
+arch sets this https://github.com/archlinux/svntogit-packages/blob/9fb55235d5b8642b4893c92ee943d06360ce1f45/trunk/config#L123
