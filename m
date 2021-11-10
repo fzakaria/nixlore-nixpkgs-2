@@ -1,25 +1,27 @@
 From: "zbioe" <zbioe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Kuma: init at 1.4.0 (missing components)
-Date: Wed, 10 Nov 2021 19:03:40 +0000
-Message-ID: <145166.rc746902325@nixpkgs.nixlore.dev>
-In-Reply-To: <145166.rc746528543@nixpkgs.nixlore.dev>
-References: <145166@nixpkgs.nixlore.dev> <145166.rc746528543@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 19:04:30 +0000
+Message-ID: <145166.rc746903234@nixpkgs.nixlore.dev>
+In-Reply-To: <145166.rc746529683@nixpkgs.nixlore.dev>
+References: <145166@nixpkgs.nixlore.dev> <145166.rc746529683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145166#discussion_r746902325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145166#discussion_r746903234
 X-GitHub-Login: zbioe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26143,7 +26143,11 @@ with pkgs;
->    linkerd_edge = callPackage ../applications/networking/cluster/linkerd/edge.nix { };
->    linkerd_stable = linkerd;
->  
-> -  kumactl = callPackage ../applications/networking/cluster/kumactl { };
-> +  kuma = callPackage ../applications/networking/cluster/kuma { };
-> +  kumactl = callPackage ../applications/networking/cluster/kuma {
-> +    isFull = false; pname = "kumactl"; };
+> diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
+> @@ -1,19 +1,39 @@
+> [...]
+> +, fetchFromGitHub
+> +, buildGoModule
+> +, coredns
+> +, isFull ? true
+> +, enableGateway ? false
+> +, pname ? "kuma"
+> +, version ? "1.3.1"
+> +, components ? ["kumactl"] ++ lib.optionals isFull [
 
-Thank's for review. I wish it is good now
+Thank's for review, i just changed it.
