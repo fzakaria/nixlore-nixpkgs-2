@@ -1,50 +1,55 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] iaca: cleanup with lib
-Date: Wed, 10 Nov 2021 20:01:02 +0000
-Message-ID: <145411.patch.ea25bea65ac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] maloader: switch to fetchFromGitHub
+Date: Wed, 10 Nov 2021 20:01:03 +0000
+Message-ID: <145411.patch.cd84d7fd5772@nixpkgs.nixlore.dev>
 In-Reply-To: <145411@nixpkgs.nixlore.dev>
 References: <145411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145411/commits/ea25bea65ac46d8ea61de35daa26d50ab8cc6718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145411/commits/cd84d7fd5772fac04420870f489ab5e36420c5d0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/iaca/3.0.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/os-specific/darwin/maloader/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/iaca/3.0.nix b/pkgs/development/tools/iaca/3.0.nix
-index 731b64317172..b1bdbd6da86a 100644
---- a/pkgs/development/tools/iaca/3.0.nix
-+++ b/pkgs/development/tools/iaca/3.0.nix
-@@ -1,20 +1,24 @@
- { lib, stdenv, requireFile, unzip }:
--with lib;
+diff --git a/pkgs/os-specific/darwin/maloader/default.nix b/pkgs/os-specific/darwin/maloader/default.nix
+index 9142484e043c..d860ac38bce3 100644
+--- a/pkgs/os-specific/darwin/maloader/default.nix
++++ b/pkgs/os-specific/darwin/maloader/default.nix
+@@ -1,10 +1,12 @@
+-{ lib, stdenv, fetchgit, opencflite, clang, libcxx }:
++{ lib, stdenv, fetchFromGitHub, opencflite, clang, libcxx }:
  
  stdenv.mkDerivation {
--  name = "iaca-3.0";
-+  pname = "iaca";
-+  version = "3.0";
-+
-   src = requireFile {
-     name = "iaca-version-v3.0-lin64.zip";
-     sha256 = "0qd81bxg269cwwvfmdp266kvhcl3sdvhrkfqdrbmanawk0w7lvp1";
-     url = "https://software.intel.com/en-us/articles/intel-architecture-code-analyzer-download";
+-  name = "maloader-0git";
++  pname = "maloader";
++  version = "unstable-2014-02-25";
+ 
+-  src = fetchgit {
+-    url = "git://github.com/shinh/maloader.git";
++  src = fetchFromGitHub {
++    owner = "shinh";
++    repo = "maloader";
+     rev = "5f220393e0b7b9ad0cf1aba0e89df2b42a1f0442";
+     sha256 = "0dd1pn07x1y8pyn5wz8qcl1c1xwghyya4d060m3y9vx5dhv9xmzw";
    };
-+
-   unpackCmd = ''${unzip}/bin/unzip "$src"'';
-+
-   installPhase = ''
-     mkdir -p $out/bin
-     cp iaca $out/bin
-     patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux-x86-64.so.2 $out/bin/iaca
+@@ -28,11 +30,12 @@ stdenv.mkDerivation {
+     done
    '';
+ 
 -  meta = {
-+
 +  meta = with lib; {
-     description = "Intel Architecture Code Analyzer";
-     homepage = "https://software.intel.com/en-us/articles/intel-architecture-code-analyzer/";
-     license = licenses.unfree;
+     description = "Mach-O loader for Linux";
+     homepage = "https://github.com/shinh/maloader";
+-    license = lib.licenses.bsd2;
+-    platforms = lib.platforms.linux;
++    license = licenses.bsd2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ ];
+     broken = true; # 2018-09-08, no succesful build since 2017-08-21
+   };
+ }
