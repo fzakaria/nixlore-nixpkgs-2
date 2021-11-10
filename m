@@ -1,15 +1,20 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: fix youtube.com download throttling
-Date: Wed, 10 Nov 2021 21:57:40 +0000
-Message-ID: <145422.c965782142@nixpkgs.nixlore.dev>
-In-Reply-To: <145422@nixpkgs.nixlore.dev>
-References: <145422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] signal-desktop: 5.23.0 -> 5.23.1
+Date: Wed, 10 Nov 2021 21:59:22 +0000
+Message-ID: <145425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145422#issuecomment-965782142
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145425
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada But won't that be a very large backport to 21.05?
+Bot-based backport to `release-21.05`, triggered by a label in #145412.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145425
+base-commit: 9e86f5f7a19db6da2445f07bafa6694b556f9c6d
