@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastnlo_toolkit: fix on darwin
-Date: Wed, 10 Nov 2021 04:58:55 +0000
-Message-ID: <145096.merged.1636520335@nixpkgs.nixlore.dev>
-In-Reply-To: <145096@nixpkgs.nixlore.dev>
-References: <145096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termscp: fix darwin build
+Date: Wed, 10 Nov 2021 05:00:09 +0000
+Message-ID: <145087.merged.1636520409@nixpkgs.nixlore.dev>
+In-Reply-To: <145087@nixpkgs.nixlore.dev>
+References: <145087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145087
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9307bb15a7ffe5e25732922b66eba4213a85ae84.
+Merged into master as 99a0d87323e8238ce50648e68b1852cd6f90f873.
