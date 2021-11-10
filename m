@@ -1,57 +1,73 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fcitx: move meta last, fix patches potentially not applying
-Date: Wed, 10 Nov 2021 19:59:48 +0000
-Message-ID: <145410.patch.7f2b6d43bd80@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] fbterm: use more standard package layout
+Date: Wed, 10 Nov 2021 19:59:49 +0000
+Message-ID: <145410.patch.079f9e9cec0b@nixpkgs.nixlore.dev>
 In-Reply-To: <145410@nixpkgs.nixlore.dev>
 References: <145410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145410/commits/7f2b6d43bd80c9f263146178e7313ab70b72be9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145410/commits/079f9e9cec0b448a034910e1ef0f5771da3b7283
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../inputmethods/fcitx/fcitx-configtool.nix      | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/fbterm/default.nix | 28 +++++++++--------------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx/fcitx-configtool.nix b/pkgs/tools/inputmethods/fcitx/fcitx-configtool.nix
-index ccbec8209e9a..26ab7827e69f 100644
---- a/pkgs/tools/inputmethods/fcitx/fcitx-configtool.nix
-+++ b/pkgs/tools/inputmethods/fcitx/fcitx-configtool.nix
-@@ -4,13 +4,6 @@ stdenv.mkDerivation rec {
-   pname = "fcitx-configtool";
-   version = "0.4.10";
- 
--  meta = with lib; {
--    description = "GTK-based config tool for Fcitx";
--    license = licenses.gpl2;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ cdepillabout ];
--  };
--
+diff --git a/pkgs/os-specific/linux/fbterm/default.nix b/pkgs/os-specific/linux/fbterm/default.nix
+index 4fdbb06c5217..b4fe4a96d486 100644
+--- a/pkgs/os-specific/linux/fbterm/default.nix
++++ b/pkgs/os-specific/linux/fbterm/default.nix
+@@ -1,24 +1,18 @@
+ { stdenv, lib, fetchurl, gpm, freetype, fontconfig, pkg-config, ncurses, libx86 }:
+-let
+-  s = # Generated upstream information
+-    {
+-      version = "1.7.0";
+-      pname = "fbterm";
+-      hash = "0pciv5by989vzvjxsv1jsv4bdp4m8j0nfbl29jm5fwi12w4603vj";
+-      url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/fbterm/fbterm-1.7.0.tar.gz";
+-      sha256 = "0pciv5by989vzvjxsv1jsv4bdp4m8j0nfbl29jm5fwi12w4603vj";
+-    };
+-  buildInputs = [ gpm freetype fontconfig ncurses ]
+-    ++ lib.optional (stdenv.isi686 || stdenv.isx86_64) libx86;
+-in
+-stdenv.mkDerivation {
+-  inherit (s) pname version;
++
++stdenv.mkDerivation rec {
++  pname = "fbterm";
++  version = "1.7.0";
++
    src = fetchurl {
-     url = "https://download.fcitx-im.org/fcitx-configtool/fcitx-configtool-${version}.tar.xz";
-     sha256 = "1yyi9jhkwn49lx9a47k1zbvwgazv4y4z72gnqgzdpgdzfrlrgi5w";
-@@ -20,7 +13,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ fcitx isocodes gtk3 gnome.adwaita-icon-theme ];
+-    inherit (s) url sha256;
++    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/fbterm/fbterm-${version}.tar.gz";
++    sha256 = "0pciv5by989vzvjxsv1jsv4bdp4m8j0nfbl29jm5fwi12w4603vj";
+   };
  
-   # Patch paths to `fcitx-remote`
--  prePatch = ''
-+  postPatch = ''
-     for f in gtk{3,}/config_widget.c; do
-       substituteInPlace $f \
-         --replace 'EXEC_PREFIX "/bin/fcitx-remote"' '"${fcitx}/bin/fcitx-remote"'
-@@ -31,4 +24,11 @@ stdenv.mkDerivation rec {
-     wrapProgram $out/bin/fcitx-config-gtk3 \
-       --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS";
+   nativeBuildInputs = [ pkg-config ncurses ];
+-  inherit buildInputs;
++
++  buildInputs = [ gpm freetype fontconfig ncurses ]
++    ++ lib.optional (stdenv.isi686 || stdenv.isx86_64) libx86;
+ 
+   preConfigure = ''
+     sed -e '/ifdef SYS_signalfd/atypedef long long loff_t;' -i src/fbterm.cpp
+@@ -27,6 +21,7 @@ stdenv.mkDerivation {
+     export HOME=$PWD;
+     export NIX_LDFLAGS="$NIX_LDFLAGS -lfreetype"
    '';
 +
-+  meta = with lib; {
-+    description = "GTK-based config tool for Fcitx";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ cdepillabout ];
-+  };
- }
+   preBuild = ''
+     mkdir -p "$out/share/terminfo"
+     tic -a -v2 -o"$out/share/terminfo" terminfo/fbterm
+@@ -51,7 +46,6 @@ stdenv.mkDerivation {
+   ];
+ 
+   meta = with lib; {
+-    inherit (s) version;
+     description = "Framebuffer terminal emulator";
+     homepage = "https://code.google.com/archive/p/fbterm/";
+     maintainers = [ maintainers.raskin ];
