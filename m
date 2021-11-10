@@ -1,17 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nassl: improve overridden openssl versions
-Date: Wed, 10 Nov 2021 18:14:07 +0000
-Message-ID: <144939.c965611072@nixpkgs.nixlore.dev>
-In-Reply-To: <144939@nixpkgs.nixlore.dev>
-References: <144939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino: use buildFHSUserEnv to support compilation of boards
+Date: Wed, 10 Nov 2021 18:16:06 +0000
+Message-ID: <144772.rc746863007@nixpkgs.nixlore.dev>
+In-Reply-To: <144772.rc745760937@nixpkgs.nixlore.dev>
+References: <144772@nixpkgs.nixlore.dev> <144772.rc745760937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144939#issuecomment-965611072
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144772#discussion_r746863007
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The thing is, making any of those conclusions involves us making judgements ourselves what constitutes a vulnerability that is "ok". You mention that nassl inherently uses insecure connections to do its' job - sure - but some of the CVEs involved have potential consequences beyond "your crypto could be broken". What we would _not_ want is people using a vulnerable nassl and scanning a malicious site only to end up with remote (er.. local in this case) code execution without having been warned. I don't think we have the resources to be able to rule out this possibility (and reassess every time a new openssl vulnerability is revealed).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1255,7 +1255,9 @@ with pkgs;
+>  
+>    arduino-cli = callPackage ../development/embedded/arduino/arduino-cli { };
+>  
+> -  arduino-core = callPackage ../development/embedded/arduino/arduino-core { };
+> +  arduinoPackages = dontRecurseIntoAttrs (callPackage ../development/embedded/arduino/arduino-core { });
 
-I understand your reservations though and it did hurt a bit slapping this `knownVulnerabilties` on.
+Still there?
