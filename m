@@ -1,23 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino: use buildFHSUserEnv to support compilation of boards
-Date: Wed, 10 Nov 2021 23:05:51 +0000
-Message-ID: <144772.rc747054332@nixpkgs.nixlore.dev>
-In-Reply-To: <144772.rc745760937@nixpkgs.nixlore.dev>
-References: <144772@nixpkgs.nixlore.dev> <144772.rc745760937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ananicy: init at unstable-2021-11-05
+Date: Wed, 10 Nov 2021 23:12:52 +0000
+Message-ID: <144933.c965828057@nixpkgs.nixlore.dev>
+In-Reply-To: <144933@nixpkgs.nixlore.dev>
+References: <144933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144772#discussion_r747054332
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144933#issuecomment-965828057
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1255,7 +1255,9 @@ with pkgs;
->  
->    arduino-cli = callPackage ../development/embedded/arduino/arduino-cli { };
->  
-> -  arduino-core = callPackage ../development/embedded/arduino/arduino-core { };
-> +  arduinoPackages = dontRecurseIntoAttrs (callPackage ../development/embedded/arduino/arduino-core { });
+Got the following warnings when using `ananicy-cpp` and looking at `systemctl status ananicy-cpp.service` (`ananicy` seems fine):
 
-i am talking about `dontRecurseIntoAttrs`, which is no longer present. What is your suggested change?
+![2021-11-10_20-11-53-screenshot](https://user-images.githubusercontent.com/844343/141208525-7722e40f-1cad-4e22-929c-5a222d24c1c4.png)
+
+Not sure if it is a problem, though.
