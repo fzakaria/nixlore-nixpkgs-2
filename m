@@ -1,17 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: change nixpkgs-review wip to PR
-Date: Wed, 10 Nov 2021 17:48:25 +0000
-Message-ID: <145387.r802934824@nixpkgs.nixlore.dev>
-In-Reply-To: <145387@nixpkgs.nixlore.dev>
-References: <145387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 1.19.4 -> 1.19.5
+Date: Wed, 10 Nov 2021 17:48:30 +0000
+Message-ID: <145380.c965588580@nixpkgs.nixlore.dev>
+In-Reply-To: <145380@nixpkgs.nixlore.dev>
+References: <145380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145387#pullrequestreview-802934824
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145380#issuecomment-965588580
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+I think you're right, just updated the commit.
