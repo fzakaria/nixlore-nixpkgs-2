@@ -1,25 +1,27 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fastnlo_toolkit: fix on darwin
-Date: Wed, 10 Nov 2021 00:28:52 +0000
-Message-ID: <145096.rc746153530@nixpkgs.nixlore.dev>
-In-Reply-To: <145096.rc745988518@nixpkgs.nixlore.dev>
-References: <145096@nixpkgs.nixlore.dev> <145096.rc745988518@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 00:28:59 +0000
+Message-ID: <145096.rc746153574@nixpkgs.nixlore.dev>
+In-Reply-To: <145096.rc746051261@nixpkgs.nixlore.dev>
+References: <145096@nixpkgs.nixlore.dev> <145096.rc746051261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145096#discussion_r746153530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145096#discussion_r746153574
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/physics/fastnlo_toolkit/default.nix b/pkgs/development/libraries/physics/fastnlo_toolkit/default.nix
-> @@ -53,6 +38,10 @@ stdenv.mkDerivation rec {
->    preConfigure = ''
->      substituteInPlace ./fastnlotoolkit/Makefile.in \
->        --replace "-fext-numeric-literals" ""
-> +
-> +    # disable test that fails due to strict floating-point number comparison
-> +    substituteInPlace ./check/Makefile.in \
-> +      --replace "fnlo-tk-stattest.pl" ""
+> @@ -14,28 +13,14 @@
+> [...]
+> -    # remove duplicate macro, to fix for autoconf 2.70
+> -    sed -e '0,/AC_CONFIG_MACRO_DIR\([m4]\)/{/AC_CONFIG_MACRO_DIR/d}' -i configure.ac
+> -  '';
+> +  version = "2.5.0-2826";
+>  
+> -  nativeBuildInputs = [ autoreconfHook ];
+> +  src = fetchurl {
+> +    url = "https://fastnlo.hepforge.org/code/v25/fastnlo_toolkit-2.5.0-2826.tar.gz";
 
-Sure, that will report test as if it ran, though
+Done
