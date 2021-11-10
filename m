@@ -1,25 +1,27 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] powershell: 7.1.4 -> 7.2.0
-Date: Wed, 10 Nov 2021 17:12:17 +0000
-Message-ID: <145207.rc746807637@nixpkgs.nixlore.dev>
-In-Reply-To: <145207.rc745963598@nixpkgs.nixlore.dev>
-References: <145207@nixpkgs.nixlore.dev> <145207.rc745963598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hercules-ci-*, cachix: nix: 2.3 -> 2.4
+Date: Wed, 10 Nov 2021 17:13:47 +0000
+Message-ID: <145383.rc746808772@nixpkgs.nixlore.dev>
+In-Reply-To: <145383.rc746794429@nixpkgs.nixlore.dev>
+References: <145383@nixpkgs.nixlore.dev> <145383.rc746794429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145207#discussion_r746807637
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145383#discussion_r746808772
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-> @@ -49,10 +50,6 @@ stdenv.mkDerivation rec {
->    '' + lib.optionalString (!stdenv.isDarwin && !stdenv.isAarch64) ''
->      patchelf --replace-needed libcrypto${ext}.1.0.0 libcrypto${ext}.1.1 $pslibs/libmi.so
->      patchelf --replace-needed libssl${ext}.1.0.0 libssl${ext}.1.1 $pslibs/libmi.so
-> -  '' + lib.optionalString (!stdenv.isDarwin) ''
-> -    # Remove liblttng-ust from dependencies once
-> -    # https://github.com/PowerShell/PowerShell/pull/14688 is in a release
-> -    patchelf --replace-needed liblttng-ust${ext}.0 liblttng-ust${ext}.1 $pslibs/libcoreclrtraceptprovider.so
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -935,11 +935,11 @@ self: super: builtins.intersectAttrs super {
+> [...]
+> +  cachix = addBuildDepends (generateOptparseApplicativeCompletion "cachix" (super.cachix.override { nix = pkgs.nix_2_4; })) [ pkgs.nlohmann_json ];
+>  
+> -  hercules-ci-agent = super.hercules-ci-agent.override { nix = pkgs.nix_2_3; };
+> -  hercules-ci-cnix-expr = super.hercules-ci-cnix-expr.override { nix = pkgs.nix_2_3; };
+> -  hercules-ci-cnix-store = super.hercules-ci-cnix-store.override { nix = pkgs.nix_2_3; };
+> +  hercules-ci-agent = addBuildDepends (appendConfigureFlag (super.hercules-ci-agent.override { nix = pkgs.nix_2_4; }) "-fnix-2_4") [ pkgs.nlohmann_json ];
+> +  hercules-ci-cnix-expr = addBuildDepends (appendConfigureFlag (super.hercules-ci-cnix-expr.override { nix = pkgs.nix_2_4; }) "-fnix-2_4") [ pkgs.nlohmann_json ];
+> +  hercules-ci-cnix-store = addBuildDepends (appendConfigureFlag (super.hercules-ci-cnix-store.override { nix = pkgs.nix_2_4; }) "-fnix-2_4") [ pkgs.nlohmann_json ];
 
-Yeah, I was misled by the comment. I will fix this up.
+Got it, makes sense :)
