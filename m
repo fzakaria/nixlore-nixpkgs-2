@@ -1,39 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Cleanup2
-Date: Wed, 10 Nov 2021 20:40:42 +0000
-Message-ID: <145410.rc746969274@nixpkgs.nixlore.dev>
-In-Reply-To: <145410.patch.dfcfa365155d@nixpkgs.nixlore.dev>
-References: <145410@nixpkgs.nixlore.dev> <145410.patch.dfcfa365155d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
+Date: Wed, 10 Nov 2021 20:41:34 +0000
+Message-ID: <145296.rc746969784@nixpkgs.nixlore.dev>
+In-Reply-To: <145296.rc746960970@nixpkgs.nixlore.dev>
+References: <145296@nixpkgs.nixlore.dev> <145296.rc746960970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145410#discussion_r746969274
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746969784
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/easyrsa/2.x.nix b/pkgs/tools/networking/easyrsa/2.x.nix
-> @@ -22,7 +32,7 @@ stdenv.mkDerivation {
->      for prog in $(find "$out/share/easy-rsa" -executable -type f); do
->        makeWrapper "$prog" "$out/bin/$(basename $prog)" \
->          --set EASY_RSA "$out/share/easy-rsa" \
-> -        --set OPENSSL "${openssl.bin}/bin/openssl" \
-> +        --set OPENSSL "${lib.getLib openssl}/bin/openssl" \
+> diff --git a/lib/orphans.nix b/lib/orphans.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +    => false
+> +    hasMaintainer {}
+> +    => error: listMaintainers must receive a package
+> +  */
+> +  hasMaintainer = p:
+> +    maintainersLength p > 0;
+> +
+> +  /* Returns a list of addresses from the node attr/package of orphan packages
 
-This seems wrong:
+Attset addresses, like how would you access a value on a nest of attrsets. 
 
-```
-$ nix-repl
-nix-repl> toString (lib.getLib pkgs.openssl)
-"/nix/store/4frnjf7jr2cc5k5wfqjapvszanmc8nq9-openssl-1.1.1l"
-
-nix-repl> toString openssl.bin
-"/nix/store/10jzrky6qp59qm75zwxxjysyzphywznj-openssl-1.1.1l-bin"
-
-$ ls -lah /nix/store/4frnjf7jr2cc5k5wfqjapvszanmc8nq9-openssl-1.1.1l
-total 2.7M
-dr-xr-xr-x    4 root root     28 dez 31  1969 .
-drwxrwxr-t 5948 root nixbld 2.4M nov 10 17:18 ..
-dr-xr-xr-x    3 root root     17 dez 31  1969 etc
-dr-xr-xr-x    3 root root    107 dez 31  1969 lib
-```
+I could use attrByPath compatible paths but these are flattened out by the flatten function so if you want it in these form you should split it again and because it's a extra step I omitted. BTW this way it's more useful if you are doing exploratory analysis cause lazy evaluation stuff.
