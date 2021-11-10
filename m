@@ -1,17 +1,48 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.10.3.1013 -> 1.10.3.1029
-Date: Wed, 10 Nov 2021 23:27:47 +0000
-Message-ID: <145430.r803248039@nixpkgs.nixlore.dev>
-In-Reply-To: <145430@nixpkgs.nixlore.dev>
-References: <145430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gnupg: 2.2.27 -> 2.3.3
+Date: Wed, 10 Nov 2021 23:29:35 +0000
+Message-ID: <145434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145430#pullrequestreview-803248039
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145434
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+This PR replaces #121083.
+
+This upgrades gnupg to latest stable, which is 2.3.3.
+
+Here is the release announce mail: https://lists.gnupg.org/pipermail/gnupg-announce/2021q4/000466.html
+
+Pre-emptively, I do not plan to change the style in these files regarding optional deps/features that were expressed in #121083, though I did make the other requested style changes.
+
+cc: @stigtsp
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145434
+base-commit: 62b9b0d9e860b2223bb0d4a1fa1d06045197fe2d
