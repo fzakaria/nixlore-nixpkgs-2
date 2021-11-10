@@ -1,27 +1,40 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "petrosagg" <petrosagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wavefile: init at 1.5
-Date: Wed, 10 Nov 2021 14:40:34 +0000
-Message-ID: <145156.rc746652373@nixpkgs.nixlore.dev>
-In-Reply-To: <145156.rc745269659@nixpkgs.nixlore.dev>
-References: <145156@nixpkgs.nixlore.dev> <145156.rc745269659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] puppet-lint: 2.3.4 -> 2.4.2
+Date: Wed, 10 Nov 2021 14:41:55 +0000
+Message-ID: <145362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145156#discussion_r746652373
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145362
+X-GitHub-Login: petrosagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wavefile/default.nix b/pkgs/development/python-modules/wavefile/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  checkInputs = [
-> +    pytestCheckHook
-> +    pyaudio
-> +    numpy
-> +    libsndfile
-> +  ];
-> +
-> +  LD_LIBRARY_PATH = lib.makeLibraryPath [ pkgs.libsndfile ];
+###### Motivation for this change
 
-@SuperSandro2000 I'm not sure if you mean in the Nix expression or in the python file. Could you provide an example?
+Fixes #145359
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145362
+base-commit: 323d835fe577d29a7c1acc0b15df4a75bbce5dea
