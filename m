@@ -1,29 +1,29 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: auto-update
-Date: Wed, 10 Nov 2021 16:45:48 +0000
-Message-ID: <145382.patch.0cd1cbefe670@nixpkgs.nixlore.dev>
-In-Reply-To: <145382@nixpkgs.nixlore.dev>
-References: <145382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
+Date: Wed, 10 Nov 2021 16:48:13 +0000
+Message-ID: <145296.rc746785985@nixpkgs.nixlore.dev>
+In-Reply-To: <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
+References: <145296@nixpkgs.nixlore.dev> <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145382/commits/0cd1cbefe67061125fd597e9b76e06f17ae1a3b5
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746785985
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/gnome/extensions/collisions.json |   4 +
- pkgs/desktops/gnome/extensions/default.nix    |   1 +
- .../gnome/extensions/extensionRenames.nix     |   4 +-
- .../desktops/gnome/extensions/extensions.json | 285 ++++++++++--------
- 4 files changed, 160 insertions(+), 134 deletions(-)
+> diff --git a/lib/orphans.nix b/lib/orphans.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  inherit (lib.lists) flatten any;
+> +  inherit (lib.asserts) assertMsg;
+> +  inherit (builtins) hasAttr length concatStringsSep mapAttrs attrValues tryEval;
+> +
+> +  isAttr = types.attrs.check;
+> +in
+> +rec {
+> +  hasMaintainer = p:
 
-[nixlore: this patch is 1410146 bytes, so its hunks are left out. The file headers below are complete.]
+Can you please add some documentation on how to use this function?
 
-diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
-diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
-diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/0cd1cbefe67061125fd597e9b76e06f17ae1a3b5.patch
+Example: https://github.com/NixOS/nixpkgs/blob/master/lib/attrsets.nix#L15-L23
