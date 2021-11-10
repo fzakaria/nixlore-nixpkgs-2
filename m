@@ -1,19 +1,17 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steam: fix `/etc/resolv.conf` reference in FHS env
-Date: Wed, 10 Nov 2021 07:49:14 +0000
-Message-ID: <145258.r802229962@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 07:51:09 +0000
+Message-ID: <145258.c964866485@nixpkgs.nixlore.dev>
 In-Reply-To: <145258@nixpkgs.nixlore.dev>
 References: <145258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145258#pullrequestreview-802229962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145258#issuecomment-964866485
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>What happens if we ro-bind the target of the symlink? Does that work?
 
-Haven't tested, but the code changes LGTM.
-
-Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
+Only as long as the symlink on the host side stays the same. I think what we have here is a reasonable enough approach, but documenting this limitation would be good.
