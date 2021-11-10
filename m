@@ -1,15 +1,17 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dolphin-emu-primehack: init at 1.0.5
-Date: Wed, 10 Nov 2021 22:06:46 +0000
-Message-ID: <145199.c965791209@nixpkgs.nixlore.dev>
-In-Reply-To: <145199@nixpkgs.nixlore.dev>
-References: <145199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lxc-container: remove deprecated literalExample
+Date: Wed, 10 Nov 2021 22:07:23 +0000
+Message-ID: <145394.r803195062@nixpkgs.nixlore.dev>
+In-Reply-To: <145394@nixpkgs.nixlore.dev>
+References: <145394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145199#issuecomment-965791209
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145394#pullrequestreview-803195062
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passing by to say that there is a small debate about renaming `dolphinEmu` to `dolphin-emu` in #145384. Also, this suffers from the same problem of #145185.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
