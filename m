@@ -1,29 +1,19 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
-Date: Wed, 10 Nov 2021 16:48:13 +0000
-Message-ID: <145296.rc746785985@nixpkgs.nixlore.dev>
-In-Reply-To: <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
-References: <145296@nixpkgs.nixlore.dev> <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-11-06 -> 2021-11-09
+Date: Wed, 10 Nov 2021 16:48:32 +0000
+Message-ID: <145367.c965536320@nixpkgs.nixlore.dev>
+In-Reply-To: <145367@nixpkgs.nixlore.dev>
+References: <145367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746785985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145367#issuecomment-965536320
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/orphans.nix b/lib/orphans.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  inherit (lib.lists) flatten any;
-> +  inherit (lib.asserts) assertMsg;
-> +  inherit (builtins) hasAttr length concatStringsSep mapAttrs attrValues tryEval;
-> +
-> +  isAttr = types.attrs.check;
-> +in
-> +rec {
-> +  hasMaintainer = p:
+Result of `nixpkgs-review pr 145367` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can you please add some documentation on how to use this function?
+  1 package built:
 
-Example: https://github.com/NixOS/nixpkgs/blob/master/lib/attrsets.nix#L15-L23
+- exploitdb
