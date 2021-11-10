@@ -1,15 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-script: 0.17.0 -> 0.18.0
-Date: Wed, 10 Nov 2021 13:18:42 +0000
-Message-ID: <145289.merged.1636550322@nixpkgs.nixlore.dev>
-In-Reply-To: <145289@nixpkgs.nixlore.dev>
-References: <145289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] firefox-bin: add libXtst and libXrandr to lib path
+Date: Wed, 10 Nov 2021 13:24:28 +0000
+Message-ID: <145356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145289
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145356
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bee9ef5d6f6129590f0f8b619ed575c3e3d5b8c5.
+Bot-based backport to `release-21.05`, triggered by a label in #144259.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145356
+base-commit: 33c866c82bbd5a725039322dbf5796e5c5cf8517
