@@ -1,37 +1,22 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libcryptui: use 'gnupg' instead of versioned alias
-Date: Wed, 10 Nov 2021 23:29:38 +0000
-Message-ID: <145434.patch.062de00b5a4d@nixpkgs.nixlore.dev>
-In-Reply-To: <145434@nixpkgs.nixlore.dev>
-References: <145434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.10.3.1013 -> 1.10.3.1029
+Date: Wed, 10 Nov 2021 23:39:41 +0000
+Message-ID: <145430.c965841728@nixpkgs.nixlore.dev>
+In-Reply-To: <145430@nixpkgs.nixlore.dev>
+References: <145430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145434/commits/062de00b5a4d1444f98a3f8ea42b24304075a0d6
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145430#issuecomment-965841728
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcryptui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 145430` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libcryptui/default.nix b/pkgs/development/libraries/libcryptui/default.nix
-index e816846842f1..00eca6e06776 100644
---- a/pkgs/development/libraries/libcryptui/default.nix
-+++ b/pkgs/development/libraries/libcryptui/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, intltool, glib, gnome, gtk3, gnupg22, gpgme, dbus-glib, libgnome-keyring }:
-+{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, intltool, glib, gnome, gtk3, gnupg, gpgme, dbus-glib, libgnome-keyring }:
- 
- stdenv.mkDerivation rec {
-   pname = "libcryptui";
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [ pkg-config intltool autoreconfHook ];
--  buildInputs = [ glib gtk3 gnupg22 gpgme dbus-glib libgnome-keyring ];
-+  buildInputs = [ glib gtk3 gnupg gpgme dbus-glib libgnome-keyring ];
-   propagatedBuildInputs = [ dbus-glib ];
- 
-   enableParallelBuilding = true;
+  4 packages built:
+
+- clojure
+- clojure-lsp
+- lumo
+- vscode-extensions.betterthantomorrow.calva
