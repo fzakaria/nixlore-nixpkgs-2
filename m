@@ -1,71 +1,67 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ananicy: init at unstable-2021-11-05
-Date: Wed, 10 Nov 2021 23:36:06 +0000
-Message-ID: <144933.c965840194@nixpkgs.nixlore.dev>
-In-Reply-To: <144933@nixpkgs.nixlore.dev>
-References: <144933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] home-assistant: 2021.11.0 -> 2021.11.2
+Date: Wed, 10 Nov 2021 23:42:54 +0000
+Message-ID: <144801.c965845749@nixpkgs.nixlore.dev>
+In-Reply-To: <144801@nixpkgs.nixlore.dev>
+References: <144801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144933#issuecomment-965840194
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144801#issuecomment-965845749
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Got the following warnings when using `ananicy-cpp` and looking at `systemctl status ananicy-cpp.service` (`ananicy` seems fine):
-> > ![2021-11-10_20-11-53-screenshot](https://user-images.githubusercontent.com/844343/141208525-7722e40f-1cad-4e22-929c-5a222d24c1c4.png)
-> > Not sure if it is a problem, though.
-> 
-> idk whats going on with the cgroups as i already added `enableUnifiedCgroupHierarchy = mkDefault false;` and confirmed i have `systemd.unified_cgroup_hierarchy=0` in my `/proc/cmdline`
-> 
-> as recommended by upstream https://gitlab.com/ananicy-cpp/ananicy-cpp/#cgroups the relevant code is in https://gitlab.com/ananicy-cpp/ananicy-cpp/-/blob/master/src/platform/linux/cgroups.cpp#L44
+`total-connect-client-2021.11.2` should be for [2021.11.2](https://github.com/home-assistant/core/releases/tag/2021.11.2).
 
-I was more concerned about the syntax error, but maybe it is fine.
+With `home-assistant-2021.11.2` I only get one failure locally:
+```bash
+___________ test_invalid_attribute_template[pyloop-config0-1-sensor] ___________
+[gw3] linux -- Python 3.9.6 /nix/store/8dxxjbiyxwkvh53q5kh6nydla2anacgi-python3-3.9.6/bin/python3.9
 
-BTW, this is what I used to test:
+hass = <homeassistant.core.HomeAssistant object at 0x7fff9cf7f700>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x7fff8623cee0>
+start_ha = None
+caplog_setup_text = 'DEBUG    asyncio:selector_events.py:59 Using selector: EpollSelector\nDEBUG    tests.common:common.py:850 Configurati...iables=None, rate_limit=None)] listens for {\'all\': True, \'entities\': set(), \'domains\': set(), \'time\': False}\n'
 
-```nix
-{
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  inputs.pkgsReview.url = "github:Artturin/nixpkgs/ananicyinit";
-  #inputs.pkgsReview.url = "/home/artturin/nixgits/my-nixpkgs";
+    @pytest.mark.parametrize("count,domain", [(1, sensor.DOMAIN)])
+    @pytest.mark.parametrize(
+        "config",
+        [
+            {
+                "sensor": {
+                    "platform": "template",
+                    "sensors": {
+                        "invalid_template": {
+                            "value_template": "{{ states.sensor.test_sensor.state }}",
+                            "attribute_templates": {
+                                "test_attribute": "{{ states.sensor.unknown.attributes.picture }}"
+                            },
+                        }
+                    },
+                },
+            },
+        ],
+    )
+    async def test_invalid_attribute_template(hass, caplog, start_ha, caplog_setup_text):
+        """Test that errors are logged if rendering template fails."""
+        hass.states.async_set("sensor.test_sensor", "startup")
+        await hass.async_block_till_done()
+        assert len(hass.states.async_all()) == 2
 
-  outputs = inputs@{ self, nixpkgs, pkgsReview }: {
+        hass.bus.async_fire(EVENT_HOMEASSISTANT_START)
+        await hass.async_block_till_done()
+        await hass.helpers.entity_component.async_update_entity("sensor.invalid_template")
+        assert "TemplateError" in caplog_setup_text
+>       assert "test_attribute" in caplog.text
+E       AssertionError: assert 'test_attribute' in 'DEBUG    homeassistant.helpers.event:event.py:908 Template update {{ states.sensor.test_sensor.state }} triggered by ...iables=None, rate_limit=None)] listens for {\'all\': True, \'entities\': set(), \'domains\': set(), \'time\': False}\n'
+E        +  where 'DEBUG    homeassistant.helpers.event:event.py:908 Template update {{ states.sensor.test_sensor.state }} triggered by ...iables=None, rate_limit=None)] listens for {\'all\': True, \'entities\': set(), \'domains\': set(), \'time\': False}\n' = <_pytest.logging.LogCaptureFixture object at 0x7fff8623cee0>.text
 
-    nixosConfigurations.vm = pkgsReview.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ({ pkgs, ... }: {
-          # disabledModules = [ "services/desktops/pipewire/pipewire.nix" ];
-          # imports = [
-          #   "${inputs.pkgsReview}/nixos/modules/services/misc/ananicy.nix"
+caplog     = <_pytest.logging.LogCaptureFixture object at 0x7fff8623cee0>
+caplog_setup_text = 'DEBUG    asyncio:selector_events.py:59 Using selector: EpollSelector\nDEBUG    tests.common:common.py:850 Configurati...iables=None, rate_limit=None)] listens for {\'all\': True, \'entities\': set(), \'domains\': set(), \'time\': False}\n'
+hass       = <homeassistant.core.HomeAssistant object at 0x7fff9cf7f700>
+start_ha   = None
 
-          #   For virtualisation settings
-          #   "${inputs.nixpkgs}/nixos/modules/virtualisation/qemu-vm.nix"
-          # ];
-          services.ananicy = {
-            enable = true;
-            package = pkgs.ananicy-cpp;
-          };
+tests/components/template/test_sensor.py:412: AssertionError
 
-          users.mutableUsers = false;
-
-          users.users.me = {
-            isNormalUser = true;
-            hashedPassword = "";
-            extraGroups = [ "wheel" ];
-          };
-        })
-      ];
-    };
-    # So that we can just run 'nix run' instead of
-    # 'nix build ".#nixosConfigurations.vm.config.system.build.vm" && ./result/bin/run-nixos-vm'
-    defaultPackage.x86_64-linux = self.nixosConfigurations.vm.config.system.build.vm;
-    defaultApp.x86_64-linux = {
-      type = "app";
-      program = "${self.defaultPackage.x86_64-linux}/bin/run-nixos-vm";
-    };
-  };
-}
 ```
