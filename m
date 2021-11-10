@@ -1,40 +1,100 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.jedi-lanugage-server: init at 0.34.8
-Date: Wed, 10 Nov 2021 15:20:20 +0000
-Message-ID: <145372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.docstring-to-markdown: init at 0.9
+Date: Wed, 10 Nov 2021 15:20:21 +0000
+Message-ID: <145372.patch.0a79063bacd1@nixpkgs.nixlore.dev>
+In-Reply-To: <145372@nixpkgs.nixlore.dev>
+References: <145372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145372/commits/0a79063bacd15b7b1668335a5a50fb7073b55c64
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-For [coc-jedi](https://github.com/pappasam/coc-jedi).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145372
-base-commit: d3f2137f5c771c3ed164e032aef6c6e5b0de7aa6
+ .../docstring-to-markdown/default.nix         | 37 +++++++++++++++++++
+ .../remove-coverage-tests.patch               | 16 ++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/docstring-to-markdown/default.nix
+ create mode 100644 pkgs/development/python-modules/docstring-to-markdown/remove-coverage-tests.patch
+
+diff --git a/pkgs/development/python-modules/docstring-to-markdown/default.nix b/pkgs/development/python-modules/docstring-to-markdown/default.nix
+new file mode 100644
+index 000000000000..f4f2a36f5394
+--- /dev/null
++++ b/pkgs/development/python-modules/docstring-to-markdown/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "docstring-to-markdown";
++  version = "0.9";
++
++  src = fetchFromGitHub {
++    owner = "python-lsp";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-XVTlSqqWmvnB5nvjvgGDJmg71KKTq2hHB4//QW7ugvA=";
++  };
++
++  patches = [
++    # So pytest-flake8 and pytest-cov won't be needed
++    ./remove-coverage-tests.patch
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "docstring_to_markdown"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/python-lsp/docstring-to-markdown";
++    description = "On the fly conversion of Python docstrings to markdown";
++    license = licenses.lgpl2Plus;
++    maintainers = with maintainers; [ doronbehar ];
++  };
++}
+diff --git a/pkgs/development/python-modules/docstring-to-markdown/remove-coverage-tests.patch b/pkgs/development/python-modules/docstring-to-markdown/remove-coverage-tests.patch
+new file mode 100644
+index 000000000000..68bc626ced91
+--- /dev/null
++++ b/pkgs/development/python-modules/docstring-to-markdown/remove-coverage-tests.patch
+@@ -0,0 +1,16 @@
++diff --git i/setup.cfg w/setup.cfg
++index e880e74..e77133e 100644
++--- i/setup.cfg
+++++ w/setup.cfg
++@@ -34,11 +34,7 @@ docstring-to-markdown = py.typed
++ [tool:pytest]
++ addopts =
++     --pyargs tests
++-    --cov docstring_to_markdown
++-    --cov-fail-under=98
++-    --cov-report term-missing:skip-covered
++     -p no:warnings
++-    --flake8
++     -vv
++ 
++ [flake8]
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b6d07f926e1f..acf941a0756f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2267,6 +2267,8 @@ in {
+ 
+   docloud = callPackage ../development/python-modules/docloud { };
+ 
++  docstring-to-markdown = callPackage ../development/python-modules/docstring-to-markdown { };
++
+   docopt = callPackage ../development/python-modules/docopt { };
+ 
+   docopt-ng = callPackage ../development/python-modules/docopt-ng { };
