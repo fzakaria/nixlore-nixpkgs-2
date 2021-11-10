@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-evict-pod: init at 0.0.10
-Date: Wed, 10 Nov 2021 17:14:24 +0000
-Message-ID: <144559.merged.1636564464@nixpkgs.nixlore.dev>
-In-Reply-To: <144559@nixpkgs.nixlore.dev>
-References: <144559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bloop: 1.4.9 -> 1.4.11
+Date: Wed, 10 Nov 2021 17:16:16 +0000
+Message-ID: <144673.r802900710@nixpkgs.nixlore.dev>
+In-Reply-To: <144673@nixpkgs.nixlore.dev>
+References: <144673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144559
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144673#pullrequestreview-802900710
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6522ab683528479e3bca437c8a48ddbe76e87e38.
+Approved.
+
+Tested on Nixos and Mac
+
+Reviewed-by: Tomahna <Tomahna@users.noreply.github.com>
