@@ -1,116 +1,20 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Avoid lots of empty lines in /etc/pam.d/ files
-Date: Tue, 09 Nov 2021 23:59:04 +0000
-Message-ID: <145286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] create_amis.sh: fix logic for non-zfs amis
+Date: Wed, 10 Nov 2021 00:00:37 +0000
+Message-ID: <145287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145286
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145287
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Bot-based backport to `release-21.05`, triggered by a label in #145270.
 
-Basically redo #18580 after it was reverted in #18710.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `cat` any file in /etc/pam.d/
-
-### Expected behavior
-
-The non-empty lines should be separated by at most one empty line.
-
-### Example
-
-```console
-$ cat /etc/pam.d/cups 
-# Account management.
-account required pam_unix.so
-
-
-
-
-
-
-# Authentication management.
-
-
-
-
-
-
-
-
-
-
-
-auth sufficient pam_unix.so   likeauth try_first_pass
-
-
-
-
-auth required pam_deny.so
-
-# Password management.
-password sufficient pam_unix.so nullok sha512
-
-
-
-
-
-
-
-# Session management.
-session required pam_env.so conffile=/nix/store/0iliy98dpm3kcmmqxd7dzg0kmv7ksqyz-pam-environment readenv=0
-
-session required pam_unix.so
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-```
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@bjornfor Would you be interested?
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.76, NixOS, 21.05.4044.e74894146a4 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.05.4044.e74894146a4, home-manager-21.05"`
- - channels(victor): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/145286
+GitHub: https://github.com/NixOS/nixpkgs/pull/145287
+base-commit: 430e190b64ddb2f40c8f9df6501388e5754290d9
