@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.jedi-lanugage-server: init at 0.34.8
-Date: Wed, 10 Nov 2021 15:52:40 +0000
-Message-ID: <145372.r802790381@nixpkgs.nixlore.dev>
-In-Reply-To: <145372@nixpkgs.nixlore.dev>
-References: <145372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [staging] GNOME Updates
+Date: Wed, 10 Nov 2021 15:53:48 +0000
+Message-ID: <145269.c965457883@nixpkgs.nixlore.dev>
+In-Reply-To: <145269@nixpkgs.nixlore.dev>
+References: <145269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145372#pullrequestreview-802790381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145269#issuecomment-965457883
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged the non-mass-rebuilds to master in c8054351344.
