@@ -1,24 +1,29 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Darwin Application Launcher creation expression
-Date: Wed, 10 Nov 2021 16:14:23 +0000
-Message-ID: <131891.rc746749325@nixpkgs.nixlore.dev>
-In-Reply-To: <131891.rc746066848@nixpkgs.nixlore.dev>
-References: <131891@nixpkgs.nixlore.dev> <131891.rc746066848@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 16:54:58 +0000
+Message-ID: <131891.rc746792158@nixpkgs.nixlore.dev>
+In-Reply-To: <131891@nixpkgs.nixlore.dev>
+References: <131891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131891#discussion_r746749325
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131891#discussion_r746792158
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-> @@ -56,6 +58,10 @@ mkYarnPackage rec {
->      runHook postBuild
->    '';
->  
-> +  darwinIconCmds = ''
-> +    makeicns -in $out/share/element/electron/build/icons/512x512.png -out $out/share/element/electron/build/icons/element.icns
-> +    '';
+> diff --git a/pkgs/applications/graphics/makeicns/default.nix b/pkgs/applications/graphics/makeicns/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    ./patch-IconFamily.m.diff
+> +    ./Makefile.patch
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -D makeicns $out/bin/makeicns
 
-Whoops, sorry I missed that.  Fixed.
+```suggestion
+    install -D makeicns -t $out/bin
+```
