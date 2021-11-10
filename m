@@ -1,52 +1,43 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "matthewmazzanti" <matthewmazzanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plymouth: unstable-2020-12-07 -> unstable-2021-10-18
-Date: Wed, 10 Nov 2021 19:07:42 +0000
-Message-ID: <145395.c965653088@nixpkgs.nixlore.dev>
-In-Reply-To: <145395@nixpkgs.nixlore.dev>
-References: <145395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix "session-management-for-emacs" license
+Date: Wed, 10 Nov 2021 19:14:44 +0000
+Message-ID: <145399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145395#issuecomment-965653088
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145399
+X-GitHub-Login: matthewmazzanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages marked as broken and skipped:
+`nixpkgs-unstable` tarball build is failing, and I'd like to get it going again for the shiny new nix 2.4 features.
 
-- libsForQt512.breeze-plymouth
-- libsForQt514.breeze-plymouth
-- xmonad_log_applet
-- xmonad_log_applet_gnome3
+###### Things done
 
-  27 packages built:
+- Change "license" to "licenses"
+- Change to "gpl2", rather than non-existant "gpl" attr
 
-- adapta-gtk-theme
-- breeze-plymouth (libsForQt5.breeze-plymouth)
-- chrome-gnome-shell
-- gnome.gdm
-- gnome.gnome-applets
-- gnome.gnome-flashback
-- gnome.gnome-initial-setup
-- gnome.gnome-panel
-- gnome.gnome-session
-- gnome.gnome-shell
-- gnome.gnome-terminal
-- gnome.gnome-tweak-tool
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- lightdm
-- lightdm-enso-os-greeter
-- lightdm-mini-greeter
-- lightdm-tiny-greeter
-- lightdm_gtk_greeter
-- lightdm_qt
-- pantheon.elementary-greeter
-- pantheon.elementary-session-settings
-- phosh
-- plymouth
-- vimix-gtk-themes
-- whitesur-gtk-theme
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145399
+base-commit: 93a0ff08d8aebde098abf48033aaefb2c14e7f14
