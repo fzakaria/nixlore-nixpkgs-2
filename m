@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
-Date: Wed, 10 Nov 2021 20:23:39 +0000
-Message-ID: <145296.rc746958280@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 20:23:55 +0000
+Message-ID: <145296.rc746958439@nixpkgs.nixlore.dev>
 In-Reply-To: <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
 References: <145296@nixpkgs.nixlore.dev> <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746958280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746958439
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +
 > +    Example:
-> +    listMaintainers pkgs.foo
-> +    => [ { ... } ]
-> +    listMaintainers pkgs.bar
-> +    => [ ]
-> +    listMaintainers {}
+> +    maintainersLength pkgs.foo
+> +    => 1
+> +    maintainersLength pkgs.bar
+> +    => 0
+> +    maintainersLength {}
 > +    => error: listMaintainers must receive a package
 
 ```suggestion
-      listMaintainers pkgs.foo
-      => [ { ... } ]
-      listMaintainers pkgs.bar
-      => [ ]
-      listMaintainers {}
+      maintainersLength pkgs.foo
+      => 1
+      maintainersLength pkgs.bar
+      => 0
+      maintainersLength {}
       => error: listMaintainers must receive a package
 ```
