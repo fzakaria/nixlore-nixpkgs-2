@@ -1,17 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fortran-language-server: init at 1.12.0
-Date: Wed, 10 Nov 2021 13:34:32 +0000
-Message-ID: <144121.r802598297@nixpkgs.nixlore.dev>
-In-Reply-To: <144121@nixpkgs.nixlore.dev>
-References: <144121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Wed, 10 Nov 2021 13:44:55 +0000
+Message-ID: <144197.c965177519@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144121#pullrequestreview-802598297
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-965177519
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+For the fix, [Eelco suggests  `--store`](https://github.com/NixOS/nix/pull/5529#discussion_r746537748) instead. Did you try that?
