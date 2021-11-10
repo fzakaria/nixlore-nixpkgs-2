@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.62.0 -> 1.62.1
-Date: Wed, 10 Nov 2021 14:31:27 +0000
-Message-ID: <145290.c965276029@nixpkgs.nixlore.dev>
-In-Reply-To: <145290@nixpkgs.nixlore.dev>
-References: <145290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-direnv: use nix (2.4) and remove enableFlakes
+Date: Wed, 10 Nov 2021 14:33:00 +0000
+Message-ID: <145236.c965279193@nixpkgs.nixlore.dev>
+In-Reply-To: <145236@nixpkgs.nixlore.dev>
+References: <145236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145290#issuecomment-965276029
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145236#issuecomment-965279193
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #145361 for `release-21.05`.
+> I personally don't care if it is pinned or not.
+
+I do care for the poor soul who upgrades their Nix and stuff still doesn't work. Sadly, I don't have infinite time.
