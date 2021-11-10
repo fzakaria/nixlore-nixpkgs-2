@@ -1,26 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gnupg23: add variant for beta 2.3.3
-Date: Tue, 09 Nov 2021 21:48:35 +0000
-Message-ID: <121083.rc746072503@nixpkgs.nixlore.dev>
-In-Reply-To: <121083.rc744388634@nixpkgs.nixlore.dev>
-References: <121083@nixpkgs.nixlore.dev> <121083.rc744388634@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 20:41:57 +0000
+Message-ID: <121083.rc746970043@nixpkgs.nixlore.dev>
+In-Reply-To: <121083.rc743709055@nixpkgs.nixlore.dev>
+References: <121083@nixpkgs.nixlore.dev> <121083.rc743709055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121083#discussion_r746072503
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121083#discussion_r746970043
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/security/gnupg/23.nix b/pkgs/tools/security/gnupg/23.nix
 > @@ -0,0 +1,103 @@
-> +{ fetchurl, fetchpatch, lib, stdenv, pkg-config, libgcrypt, libassuan, libksba
-> +, libgpg-error, libiconv, npth, gettext, texinfo, buildPackages
-> +
-> +# Each of the dependencies below are optional.
-> +# Gnupg can be built without them at the cost of reduced functionality.
-> +, guiSupport ? true, enableMinimal ? false
-> +, adns ? null , bzip2 ? null , gnutls ? null , libusb1 ? null , openldap ? null
-> +, tpm2-tss ? null
+> [...]
+> +    ./gnupg-2.2.18-gpg-allow-import-of-previously-known-keys-even-without-UI.patch
+> +    ./accept-subkeys-with-a-good-revocation-but-no-self-sig.patch
+> +  ];
+> +  postPatch = ''
+> +    sed -i 's,hkps://hkps.pool.sks-keyservers.net,hkps://keys.openpgp.org,g' configure doc/dirmngr.texi doc/gnupg.info-1
+> +    # Fix broken SOURCE_DATE_EPOCH usage - remove on the next upstream update
+> +    sed -i 's/$SOURCE_DATE_EPOCH/''${SOURCE_DATE_EPOCH}/' doc/Makefile.am
+> +    sed -i 's/$SOURCE_DATE_EPOCH/''${SOURCE_DATE_EPOCH}/' doc/Makefile.in
 
-Please disable it with a boolean flag. Using ? null and null overrides is really error prone.
+wdym?
