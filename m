@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hercules-ci-*, cachix: nix: 2.3 -> 2.4
-Date: Wed, 10 Nov 2021 17:15:29 +0000
-Message-ID: <145383.rc746810221@nixpkgs.nixlore.dev>
-In-Reply-To: <145383.patch.f4c24b78d337@nixpkgs.nixlore.dev>
-References: <145383@nixpkgs.nixlore.dev> <145383.patch.f4c24b78d337@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 17:17:02 +0000
+Message-ID: <145383.rc746811507@nixpkgs.nixlore.dev>
+In-Reply-To: <145383.rc746810221@nixpkgs.nixlore.dev>
+References: <145383@nixpkgs.nixlore.dev> <145383.rc746810221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145383#discussion_r746810221
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145383#discussion_r746811507
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  cachix = generateOptparseApplicativeCompletion "cachix" (super.cachix.override { nix = pkgs.nix_2_3; });
 > +  cachix = addBuildDepends (generateOptparseApplicativeCompletion "cachix" (super.cachix.override { nix = pkgs.nix_2_4; })) [ pkgs.nlohmann_json ];
 
-Maybe `nix_2_4` should propagate `nhlohmann_json`?
+I'll give it a shot.
