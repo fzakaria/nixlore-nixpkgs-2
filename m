@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: Document how to leverages packages with extensions.
-Date: Wed, 10 Nov 2021 10:23:27 +0000
-Message-ID: <145011.rc746449792@nixpkgs.nixlore.dev>
-In-Reply-To: <145011.rc746073258@nixpkgs.nixlore.dev>
-References: <145011@nixpkgs.nixlore.dev> <145011.rc746073258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] bespokesynth: 1.0 -> 1.1.0. Fixing issues with file loading
+Date: Wed, 10 Nov 2021 10:46:01 +0000
+Message-ID: <144708.c965008531@nixpkgs.nixlore.dev>
+In-Reply-To: <144708@nixpkgs.nixlore.dev>
+References: <144708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145011#discussion_r746449792
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144708#issuecomment-965008531
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/customizing-packages.section.md b/nixos/doc/manual/configuration/customizing-packages.section.md
-> @@ -72,3 +97,6 @@ that depends on `emacs` will be passed your customised instance.
->  (However, the value `pkgs.emacs` in `nixpkgs.config.packageOverrides`
->  refers to the original rather than overridden instance, to prevent an
->  infinite recursion.)
-> +
-> +[0]: https://search.nixos.org/packages/query=python39Packages.requests
-> +[1]: https://search.nixos.org/packages/query=passExtensions.pass-otp
-
-We don't really do that somewhere else and the link is right where you use it. Also we don't need to maintain a link list at the end of the file.
+Thanks for the reviews. I'll apply them soon, but I was waiting the official release 1.1 (the beta was created a few days ago, I guess it will soon lead to a non-beta realease). For now I added the beta `1.0.999` (also, it seems that the repository has changed its path, now it's in `BespokeSynth`), I guess it's always possible to use this beta for now, and better than the current version based on a random commit on HEAD.
