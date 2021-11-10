@@ -1,38 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] gmp: switch to pname+version, formatting, cleanups
-Date: Wed, 10 Nov 2021 19:28:16 +0000
-Message-ID: <145405.patch.a1313a0be12f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gmp: switch to pname+version, cleanup, minor formatting
+Date: Wed, 10 Nov 2021 19:28:17 +0000
+Message-ID: <145405.patch.134a53482ddf@nixpkgs.nixlore.dev>
 In-Reply-To: <145405@nixpkgs.nixlore.dev>
 References: <145405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145405/commits/a1313a0be12fc34b0d7c4ff8ba7342a26cf9af3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145405/commits/134a53482ddf951a7081b49654b1ddedb280e496
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gmp/5.1.x.nix | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/gmp/6.x.nix | 23 +++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/gmp/5.1.x.nix b/pkgs/development/libraries/gmp/5.1.x.nix
-index ea6a7ee42310..7d0ad61d11b4 100644
---- a/pkgs/development/libraries/gmp/5.1.x.nix
-+++ b/pkgs/development/libraries/gmp/5.1.x.nix
-@@ -3,13 +3,16 @@
- , withStatic ? stdenv.hostPlatform.isStatic
- }:
+diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
+index 6228b6aaab9e..4aa5eb817e9e 100644
+--- a/pkgs/development/libraries/gmp/6.x.nix
++++ b/pkgs/development/libraries/gmp/6.x.nix
+@@ -9,13 +9,16 @@
+ # cgit) that are needed here should be included directly in Nixpkgs as
+ # files.
  
 -let inherit (lib) optional; in
 -
  let self = stdenv.mkDerivation rec {
--  name = "gmp-5.1.3";
+-  name = "gmp-6.2.1";
 -
 -  src = fetchurl { # we need to use bz2, others aren't in bootstrapping stdenv
 -    urls = [ "mirror://gnu/gmp/${name}.tar.bz2" "ftp://ftp.gmplib.org/pub/${name}/${name}.tar.bz2" ];
 +  pname = "gmp";
-+  version = "5.1.3";
++  version = "6.2.1";
 +
 +  src = fetchurl {
 +    # we need to use bz2, others aren't in bootstrapping stdenv
@@ -40,19 +40,10 @@ index ea6a7ee42310..7d0ad61d11b4 100644
 +      "mirror://gnu/gmp/gmp-${version}.tar.bz2"
 +      "ftp://ftp.gmplib.org/pub/gmp-${version}/gmp-${version}.tar.bz2"
 +    ];
-     sha256 = "0q5i39pxrasgn9qdxzpfbwhh11ph80p57x6hf48m74261d97j83m";
+     sha256 = "0z2ddfiwgi0xbf65z4fg4hqqzlhv0cc6hdcswf3c6n21xdmk5sga";
    };
  
-@@ -21,7 +24,7 @@ let self = stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ m4 ];
- 
--  patches = if stdenv.isDarwin then [ ./need-size-t.patch ] else null;
-+  patches = lib.optional stdenv.isDarwin [ ./need-size-t.patch ];
- 
-   configureFlags = [
-     "--with-pic"
-@@ -36,8 +39,8 @@ let self = stdenv.mkDerivation rec {
+@@ -41,12 +44,12 @@ let self = stdenv.mkDerivation rec {
      # ARM optimization flags via /proc/cpuinfo (and is also
      # broken on multicore CPUs). Avoid this impurity.
      "--build=${stdenv.buildPlatform.config}"
@@ -60,14 +51,12 @@ index ea6a7ee42310..7d0ad61d11b4 100644
 -    ++ optional (stdenv.isDarwin && stdenv.is64bit) "ABI=64"
 +  ] ++ lib.optional (cxx && stdenv.isDarwin) "CPPFLAGS=-fexceptions"
 +    ++ lib.optional (stdenv.isDarwin && stdenv.is64bit) "ABI=64"
-     ;
+     # to build a .dll on windows, we need --disable-static + --enable-shared
+     # see https://gmplib.org/manual/Notes-for-Particular-Systems.html
+-    ++ optional (!withStatic && stdenv.hostPlatform.isWindows) "--disable-static --enable-shared"
+-    ++ optional (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) "--disable-assembly";
++    ++ lib.optional (!withStatic && stdenv.hostPlatform.isWindows) "--disable-static --enable-shared"
++    ++ lib.optional (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) "--disable-assembly";
  
-   doCheck = true;
-@@ -75,6 +78,7 @@ let self = stdenv.mkDerivation rec {
+   doCheck = true; # not cross;
  
-     platforms = platforms.all;
-     badPlatforms = [ "x86_64-darwin" ];
-+    maintainers = with maintainers; [ ];
-   };
- };
-   in self
