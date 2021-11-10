@@ -1,27 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] OpenWebRX: init, nixos/openwebrx
-Date: Wed, 10 Nov 2021 12:43:24 +0000
-Message-ID: <145257.rc746550578@nixpkgs.nixlore.dev>
-In-Reply-To: <145257.patch.f1020d20fa13@nixpkgs.nixlore.dev>
-References: <145257@nixpkgs.nixlore.dev> <145257.patch.f1020d20fa13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
+Date: Wed, 10 Nov 2021 12:43:34 +0000
+Message-ID: <145296.rc746550680@nixpkgs.nixlore.dev>
+In-Reply-To: <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
+References: <145296@nixpkgs.nixlore.dev> <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145257#discussion_r746550578
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746550680
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/openwebrx.nix b/nixos/modules/services/web-apps/openwebrx.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/lib/orphans.nix b/lib/orphans.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +    enable = mkEnableOption "Enable OpenWebRX Web interface for Software-Defined Radios";
-> +
-> +    package = mkOption {
-> +      type = types.package;
-> +      default = pkgs.openwebrx;
-> +    };
-> +
-> +    user = mkOption {
+> +    let
+> +      branchAttrs = mapAttrs (k: v:
+> +        let
+> +          isSelfReference = any (item: item == k) recur;
+> +          exprRes = tryEval (
+> +            listOrphans {
+> +              node = v;
+> +              recur = recur ++ [k];
 
-As mentioned every option requires a `description`.
+```suggestion
+              recur = recur ++ [ k ];
+```
