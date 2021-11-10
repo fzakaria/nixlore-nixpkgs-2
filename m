@@ -1,36 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
-Date: Wed, 10 Nov 2021 20:17:24 +0000
-Message-ID: <145296.rc746954278@nixpkgs.nixlore.dev>
-In-Reply-To: <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
-References: <145296@nixpkgs.nixlore.dev> <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] mesa: /run/opengl-driver in gbm-backend-paths
+Date: Wed, 10 Nov 2021 20:17:50 +0000
+Message-ID: <145319.rc746954536@nixpkgs.nixlore.dev>
+In-Reply-To: <145319.rc746952054@nixpkgs.nixlore.dev>
+References: <145319@nixpkgs.nixlore.dev> <145319.rc746952054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746954278
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145319#discussion_r746954536
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/orphans.nix b/lib/orphans.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    Example:
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -129,6 +129,9 @@ self = stdenv.mkDerivation {
+>      "-Dgallium-nine=${boolToString enableGalliumNine}" # Direct3D in Wine
+>      "-Dosmesa=${boolToString enableOSMesa}" # used by wine
+>      "-Dmicrosoft-clc=disabled" # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
 > +
-> +    maintainersLength pkgs.foo
-> +
-> +    is the same as doing
-> +
-> +    builtins.length (listMaintainers pkgs.foo)
-> +  */
+> +    # To enable non-mesa gbm backends to be found (e.g. Nvidia)
+> +    "-Dgbm-backends-path=${libglvnd.driverLink}/lib/gbm:${placeholder "out"}/lib/gbm"
 
-```suggestion
-  /* Returns the amount of maintainers that a package have.
-
-     Example:
-       maintainersLength pkgs.without-maintainers
-       => 0
-       maintainersLength pkgs.with-two-maintainers
-       => 2
-  */
-```
+(aka, I don't think it's any more wrong than what's already in place... for what that's worth.)
