@@ -1,19 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proj: Patch test OPEN_MAX limit assumption
-Date: Wed, 10 Nov 2021 18:20:39 +0000
-Message-ID: <145371.r802975798@nixpkgs.nixlore.dev>
-In-Reply-To: <145371@nixpkgs.nixlore.dev>
-References: <145371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
+Date: Wed, 10 Nov 2021 18:25:13 +0000
+Message-ID: <145296.rc746869876@nixpkgs.nixlore.dev>
+In-Reply-To: <145296.rc746550993@nixpkgs.nixlore.dev>
+References: <145296@nixpkgs.nixlore.dev> <145296.rc746550993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145371#pullrequestreview-802975798
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746869876
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/orphans.nix b/lib/orphans.nix
+> @@ -0,0 +1,43 @@
+> +{ lib }:
+> +let
+> +  inherit (lib) types optional isDerivation;
+> +  inherit (lib.lists) flatten any;
+> +  inherit (lib.asserts) assertMsg;
+> +  inherit (builtins) hasAttr length concatStringsSep mapAttrs attrValues tryEval;
 
-Builds & tests pass, macos 10.15, nixos x86_64 & aarch64 (emulated)
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Isn't a top-level `with` a bad thing?
