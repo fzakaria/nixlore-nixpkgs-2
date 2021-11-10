@@ -1,26 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliscord: init at unstable-2020-12-08
-Date: Wed, 10 Nov 2021 06:21:05 +0000
-Message-ID: <145280.rc746278188@nixpkgs.nixlore.dev>
-In-Reply-To: <145280.patch.904ff72dc6b0@nixpkgs.nixlore.dev>
-References: <145280@nixpkgs.nixlore.dev> <145280.patch.904ff72dc6b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapviz: init at 1.9.0
+Date: Wed, 10 Nov 2021 06:21:58 +0000
+Message-ID: <145279.r802177889@nixpkgs.nixlore.dev>
+In-Reply-To: <145279@nixpkgs.nixlore.dev>
+References: <145279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145280#discussion_r746278188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145279#pullrequestreview-802177889
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cliscord/default.nix b/pkgs/misc/cliscord/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib, rustPlatform, openssl, pkg-config, fetchFromGitHub }:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "cliscord";
-> +  version = "unstable-2020-12-08";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "somebody1234";
+Approved.
 
-lol
+LGTM
+
+Result of nixpkgs-review pr 145279 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- keymapviz
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
