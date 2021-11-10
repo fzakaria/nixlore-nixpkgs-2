@@ -1,23 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmedcon: 0.21.0 -> 0.21.2, fix meta.platforms
-Date: Wed, 10 Nov 2021 00:52:51 +0000
-Message-ID: <144751.rc746162942@nixpkgs.nixlore.dev>
-In-Reply-To: <144751.rc743820885@nixpkgs.nixlore.dev>
-References: <144751@nixpkgs.nixlore.dev> <144751.rc743820885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] 7zz: 21.01 -> 21.04
+Date: Wed, 10 Nov 2021 01:18:51 +0000
+Message-ID: <145031.rc746173067@nixpkgs.nixlore.dev>
+In-Reply-To: <145031.patch.fc7f1c7792fd@nixpkgs.nixlore.dev>
+References: <145031@nixpkgs.nixlore.dev> <145031.patch.fc7f1c7792fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144751#discussion_r746162942
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145031#discussion_r746173067
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/medicine/xmedcon/default.nix b/pkgs/applications/science/medicine/xmedcon/default.nix
-> @@ -31,6 +31,6 @@ stdenv.mkDerivation rec {
->      homepage = "https://xmedcon.sourceforge.io/Main/HomePage";
->      license = licenses.lgpl2Plus;
->      maintainers = with maintainers; [ arianvp flokli ];
-> -    platforms = with platforms; [ darwin linux ];
-> +    platforms = platforms.darwin ++ platforms.linux;
+> diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
+> @@ -1,47 +1,45 @@
+> [...]
+>  
+> -  src = fetchurl { inherit url sha256; };
+> -  sourceRoot = ".";
+> +  NIX_CFLAGS_COMPILE = [ "-Wno-error=maybe-uninitialized" ];
+>  
+> -  nativeBuildInputs = [ autoPatchelfHook ];
+> -  buildInputs = [ stdenv.cc.cc.lib ];
+> +  nativeBuildInputs = [ gnugrep p7zip ];
 
-platforms.meta is mostly for hydra and for the bigger platforms. Also if we ever get any better cygwin, netbsd, openbsd or redox support it will be a pain adding the platform to 10s of thousands of packages.
+not really a big fan of depending on one 7zip fork to compile another, but i'm not sure what can be done here
