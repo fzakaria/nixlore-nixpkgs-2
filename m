@@ -1,44 +1,52 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alexmgit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-outdated: 0.9.17 -> 0.9.18
-Date: Wed, 10 Nov 2021 05:11:58 +0000
-Message-ID: <145309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-outdated: 0.9.17 -> 0.9.18
+Date: Wed, 10 Nov 2021 05:11:59 +0000
+Message-ID: <145309.patch.9ce9722bb094@nixpkgs.nixlore.dev>
+In-Reply-To: <145309@nixpkgs.nixlore.dev>
+References: <145309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145309/commits/9ce9722bb094042de4ad8981184b61e721a2751f
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `cargo-outdated`, a tool to check for out of date rust dependencies.
-
-Changelog: https://github.com/kbknapp/cargo-outdated/blob/master/CHANGELOG.md
-
-I switched to `fetchCrate` because a `0.9.18` tag is not available on github.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145309
-base-commit: 5f012c0855a3e465a9c960d1fb7ef3f5debb0288
+ .../package-management/cargo-outdated/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/package-management/cargo-outdated/default.nix b/pkgs/tools/package-management/cargo-outdated/default.nix
+index beb04041861e..106622706f00 100644
+--- a/pkgs/tools/package-management/cargo-outdated/default.nix
++++ b/pkgs/tools/package-management/cargo-outdated/default.nix
+@@ -1,22 +1,21 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, libiconv, curl, darwin }:
++{ lib, stdenv, fetchCrate, rustPlatform, pkg-config, openssl, libiconv, curl, darwin }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-outdated";
+-  version = "0.9.17";
++  version = "0.9.18";
+ 
+-  src = fetchFromGitHub {
+-    owner = "kbknapp";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-Ian/vXGoPHecguQUp2IUgdLW6Ll8OdCA2W0WmoYPDrI=";
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "19r4nv28iq4cmzs5j127qgvdf7y3pfmgjp6jzzbb8b5xj7w06jhl";
+   };
+ 
+-  cargoSha256 = "sha256-eDu1dAs543AryUEsCY9COHrvuamQocCk0nBXDIdFmYs=";
++  cargoSha256 = "1rf3sxprra9s76iip2xf82kclgs83fhnlx9ykl9hhn2y0z8r3342";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ]
+   ++ lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.Security
++    darwin.apple_sdk.frameworks.SystemConfiguration
+     libiconv
+     curl
+   ];
