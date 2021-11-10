@@ -1,45 +1,51 @@
-From: "Joel" <joel@joel.tokyo>
+From: "aadibajpai" <aadibajpai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octofetch: 0.3.1 -> 0.3.3
-Date: Wed, 10 Nov 2021 07:00:55 +0000
-Message-ID: <145313.patch.76b697b7b679@nixpkgs.nixlore.dev>
-In-Reply-To: <145313@nixpkgs.nixlore.dev>
-References: <145313@nixpkgs.nixlore.dev>
+Subject: nix run nixpkgs#fortune does not run
+Date: Wed, 10 Nov 2021 07:01:45 +0000
+Message-ID: <145314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145313/commits/76b697b7b67943505a7b9ffa84f3c38d3be81d09
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145314
+X-GitHub-Login: aadibajpai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/octofetch/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+### Describe the bug
+I run the command
+`nix run nixpkgs#fortune`
+I expect it to give me a fortune cookie
+However, I get this error
+![image](https://user-images.githubusercontent.com/27063113/141065092-d483dfec-da57-4347-9cc8-6b4f6d5e852e.png)
 
-diff --git a/pkgs/tools/misc/octofetch/default.nix b/pkgs/tools/misc/octofetch/default.nix
-index b415b43d0cd3..8dd811e3d2f7 100644
---- a/pkgs/tools/misc/octofetch/default.nix
-+++ b/pkgs/tools/misc/octofetch/default.nix
-@@ -7,19 +7,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "octofetch";
--  version = "0.3.1";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "azur1s";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-ciBFTVdHotjifNAoXJjI9CumyK98OkMmfWMbrEldlNI=";
-+    sha256 = "sha256-/AXE1e02NfxQzJZd0QX6gJDjmFFmuUTOndulZElgIMI=";
-   };
- 
--  cargoSha256 = "sha256-Gzemm5HY6YwlxesQlil6R+34OtAeU2k7f/9+Lll3i8k=";
-+  cargoSha256 = "sha256:1ddyzbpsiy54r13nb9yrm64cbbifixnhkskwg5fvhhzj4ri4ks4a";
- 
-   nativeBuildInputs = [ pkg-config ];
--
-   buildInputs = [ openssl ];
- 
-   meta = with lib; {
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. run `nix run nixpkgs#fortune`
+2. ??
+3. profit
+
+
+### Metadata
+
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.1.0, macOS 12.0.1`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.4`
+ - channels(clash): `"nixpkgs-21.11pre312229.08ef0f28e3a"`
+ - nixpkgs: `/Users/clash/.nix-defexpr/channels/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/145314
