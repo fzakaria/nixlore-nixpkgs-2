@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nfd: init at 0.7.1
-Date: Wed, 10 Nov 2021 03:09:42 +0000
-Message-ID: <144010.r802100740@nixpkgs.nixlore.dev>
-In-Reply-To: <144010@nixpkgs.nixlore.dev>
-References: <144010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-basic-release-checks: check for use of url literals
+Date: Wed, 10 Nov 2021 12:33:50 +0000
+Message-ID: <144019.c965088851@nixpkgs.nixlore.dev>
+In-Reply-To: <144019@nixpkgs.nixlore.dev>
+References: <144019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010#pullrequestreview-802100740
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144019#issuecomment-965088851
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Couple minor comments, looks good in general
+> currently based on #145260 (which can / should be merged before)
+
+merged
