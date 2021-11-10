@@ -1,17 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/*: add some restart fields
-Date: Wed, 10 Nov 2021 12:22:30 +0000
-Message-ID: <145246.c965080407@nixpkgs.nixlore.dev>
-In-Reply-To: <145246@nixpkgs.nixlore.dev>
-References: <145246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyiqvia: 1.1.0 -> 2021.10.0
+Date: Wed, 10 Nov 2021 12:25:06 +0000
+Message-ID: <145336.c965082410@nixpkgs.nixlore.dev>
+In-Reply-To: <145336@nixpkgs.nixlore.dev>
+References: <145336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145246#issuecomment-965080407
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145336#issuecomment-965082410
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should they? This is a debatable topic. Both sides have good arguments and nixpkgs have people with commit access on both sides of the debate.
+Result of `nixpkgs-review pr 145336` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-How do we avoid merging this PR and then 1 week later having someone merge a PR to undo this? I think discussions are required before merge here.
+  3 packages built:
+
+- home-assistant
+- python38Packages.pyiqvia
+- python39Packages.pyiqvia
