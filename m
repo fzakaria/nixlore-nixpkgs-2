@@ -1,40 +1,51 @@
-From: "petrosagg" <petrosagg@users.noreply.github.com>
+From: "Petros Angelatos" <petrosagg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] puppet-lint: 2.3.4 -> 2.4.2
-Date: Wed, 10 Nov 2021 14:41:55 +0000
-Message-ID: <145362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] puppet-lint: 2.3.4 -> 2.4.2
+Date: Wed, 10 Nov 2021 14:41:56 +0000
+Message-ID: <145362.patch.735f8f9b20c6@nixpkgs.nixlore.dev>
+In-Reply-To: <145362@nixpkgs.nixlore.dev>
+References: <145362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145362/commits/735f8f9b20c62f186354a9b310bf24c4d225d531
 X-GitHub-Login: petrosagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+fixes #145359
 
-Fixes #145359
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Petros Angelatos <petrosagg@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145362
-base-commit: 323d835fe577d29a7c1acc0b15df4a75bbce5dea
+ pkgs/development/tools/puppet/puppet-lint/Gemfile.lock | 2 +-
+ pkgs/development/tools/puppet/puppet-lint/gemset.nix   | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/puppet/puppet-lint/Gemfile.lock b/pkgs/development/tools/puppet/puppet-lint/Gemfile.lock
+index 870652b567a4..358d65238583 100644
+--- a/pkgs/development/tools/puppet/puppet-lint/Gemfile.lock
++++ b/pkgs/development/tools/puppet/puppet-lint/Gemfile.lock
+@@ -1,7 +1,7 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    puppet-lint (2.3.6)
++    puppet-lint (2.4.2)
+ 
+ PLATFORMS
+   ruby
+diff --git a/pkgs/development/tools/puppet/puppet-lint/gemset.nix b/pkgs/development/tools/puppet/puppet-lint/gemset.nix
+index d42626f1cd59..8624a1db1bed 100644
+--- a/pkgs/development/tools/puppet/puppet-lint/gemset.nix
++++ b/pkgs/development/tools/puppet/puppet-lint/gemset.nix
+@@ -2,9 +2,9 @@
+   puppet-lint = {
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1wyk2l440d96ps3x127r52n51kqpqi2nzb3xlg92qn6aksqhnkis";
++      sha256 = "1pwpjxxr3wz71yl7jhhaa93fsrr72kz25isjydfhsf1igc9mfj9k";
+       type = "gem";
+     };
+-    version = "2.3.6";
++    version = "2.4.2";
+   };
+ }
