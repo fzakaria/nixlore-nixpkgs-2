@@ -1,73 +1,50 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] tokyo-tyrant: format, remove arbitrary choice
-Date: Wed, 10 Nov 2021 20:01:01 +0000
-Message-ID: <145411.patch.284681784712@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] iaca: cleanup with lib
+Date: Wed, 10 Nov 2021 20:01:02 +0000
+Message-ID: <145411.patch.ea25bea65ac4@nixpkgs.nixlore.dev>
 In-Reply-To: <145411@nixpkgs.nixlore.dev>
 References: <145411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145411/commits/284681784712e73991c8c5d1f3643d61fcc261e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145411/commits/ea25bea65ac46d8ea61de35daa26d50ab8cc6718
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/tokyo-tyrant/default.nix        | 42 +++++++++----------
- 1 file changed, 19 insertions(+), 23 deletions(-)
+ pkgs/development/tools/iaca/3.0.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/tokyo-tyrant/default.nix b/pkgs/development/libraries/tokyo-tyrant/default.nix
-index 6431e6a1a7a5..879666f2490a 100644
---- a/pkgs/development/libraries/tokyo-tyrant/default.nix
-+++ b/pkgs/development/libraries/tokyo-tyrant/default.nix
-@@ -11,31 +11,27 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ tokyocabinet ];
+diff --git a/pkgs/development/tools/iaca/3.0.nix b/pkgs/development/tools/iaca/3.0.nix
+index 731b64317172..b1bdbd6da86a 100644
+--- a/pkgs/development/tools/iaca/3.0.nix
++++ b/pkgs/development/tools/iaca/3.0.nix
+@@ -1,20 +1,24 @@
+ { lib, stdenv, requireFile, unzip }:
+-with lib;
  
--  doCheck = false;                                # FIXME
-+  doCheck = false; # FIXME
- 
--  meta = {
-+  meta = with lib; {
-     description = "Network interface of the Tokyo Cabinet DBM";
--
--    longDescription =
--      '' Tokyo Tyrant is a package of network interface to the DBM called
--         Tokyo Cabinet.  Though the DBM has high performance, you might
--         bother in case that multiple processes share the same database, or
--         remote processes access the database.  Thus, Tokyo Tyrant is
--         provided for concurrent and remote connections to Tokyo Cabinet.  It
--         is composed of the server process managing a database and its access
--         library for client applications.
--
--         Tokyo Tyrant is written in the C language, and provided as API of C,
--         Perl, and Ruby.  Tokyo Tyrant is available on platforms which have
--         API conforming to C99 and POSIX.  Tokyo Tyrant is a free software
--         licensed under the GNU Lesser General Public License.
--       '';
--
-+    longDescription = ''
-+      Tokyo Tyrant is a package of network interface to the DBM called
-+      Tokyo Cabinet.  Though the DBM has high performance, you might
-+      bother in case that multiple processes share the same database, or
-+      remote processes access the database.  Thus, Tokyo Tyrant is
-+      provided for concurrent and remote connections to Tokyo Cabinet.  It
-+      is composed of the server process managing a database and its access
-+      library for client applications.
+ stdenv.mkDerivation {
+-  name = "iaca-3.0";
++  pname = "iaca";
++  version = "3.0";
 +
-+      Tokyo Tyrant is written in the C language, and provided as API of C,
-+      Perl, and Ruby.  Tokyo Tyrant is available on platforms which have
-+      API conforming to C99 and POSIX.  Tokyo Tyrant is a free software
-+      licensed under the GNU Lesser General Public License.
-+    '';
-     homepage = "https://fallabs.com/tokyotyrant/";
--
--    license = lib.licenses.lgpl21Plus;
--
--    platforms = lib.platforms.gnu ++ lib.platforms.linux;         # arbitrary choice
--    maintainers = [ ];
-+    license = licenses.lgpl21Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ];
+   src = requireFile {
+     name = "iaca-version-v3.0-lin64.zip";
+     sha256 = "0qd81bxg269cwwvfmdp266kvhcl3sdvhrkfqdrbmanawk0w7lvp1";
+     url = "https://software.intel.com/en-us/articles/intel-architecture-code-analyzer-download";
    };
- }
++
+   unpackCmd = ''${unzip}/bin/unzip "$src"'';
++
+   installPhase = ''
+     mkdir -p $out/bin
+     cp iaca $out/bin
+     patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux-x86-64.so.2 $out/bin/iaca
+   '';
+-  meta = {
++
++  meta = with lib; {
+     description = "Intel Architecture Code Analyzer";
+     homepage = "https://software.intel.com/en-us/articles/intel-architecture-code-analyzer/";
+     license = licenses.unfree;
