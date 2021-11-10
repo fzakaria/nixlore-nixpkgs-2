@@ -1,51 +1,31 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] proj: Patch test OPEN_MAX limit assumption
-Date: Wed, 10 Nov 2021 15:18:52 +0000
-Message-ID: <145371.patch.dbfee3293bdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] proj: Include patch name
+Date: Wed, 10 Nov 2021 15:18:53 +0000
+Message-ID: <145371.patch.24b42b90b56a@nixpkgs.nixlore.dev>
 In-Reply-To: <145371@nixpkgs.nixlore.dev>
 References: <145371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145371/commits/dbfee3293bdb61a671b2a05ba4042eba265be29e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145371/commits/24b42b90b56a7a8de4f7d03df40ec381e95d2c47
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the tests had a Linux-based assumption on the number of files
-that can be opened. I have submitted this patch upstream here,
-https://github.com/OSGeo/PROJ/pull/2934, and it's been merged but I
-don't expect to be able to update to a release before ZHF ends.
-
-ZHF: #144627
-
-Fixes #142875
+Co-authored-by: Robert Scott <code@humanleg.org.uk>
 ---
- pkgs/development/libraries/proj/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/proj/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
-index caa270bcf60f..5a27e671db7a 100644
+index 5a27e671db7a..42cda110419f 100644
 --- a/pkgs/development/libraries/proj/default.nix
 +++ b/pkgs/development/libraries/proj/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , pkg-config
- , sqlite
-@@ -20,6 +21,12 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-Z2nruyowC3NG4Wb8AFBL0PME/zp9D7SwQdMSl6VjH/w=";
+@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
    };
  
-+  patches = [ (fetchpatch {
-+      url = "https://github.com/OSGeo/PROJ/commit/ac113a8898cded7f5359f1edd3abc17a78eee9b4.patch";
-+      sha256 = "0gz2xa5nxzck5c0yr7cspv3kw4cz3fxb2yic76w7qfvxidi7z1s1";
-+    })
-+  ];
-+
-   outputs = [ "out" "dev"];
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+   patches = [ (fetchpatch {
++  name = "Make-CApi-test-cross-platform.patch";
+       url = "https://github.com/OSGeo/PROJ/commit/ac113a8898cded7f5359f1edd3abc17a78eee9b4.patch";
+       sha256 = "0gz2xa5nxzck5c0yr7cspv3kw4cz3fxb2yic76w7qfvxidi7z1s1";
+     })
