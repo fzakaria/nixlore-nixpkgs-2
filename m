@@ -1,17 +1,25 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.qiling: 1.3.0 -> 1.4.0, unicorn: 1.0.3 -> 2.0.0-rc4
-Date: Wed, 10 Nov 2021 01:29:42 +0000
-Message-ID: <145273.c964697725@nixpkgs.nixlore.dev>
-In-Reply-To: <145273@nixpkgs.nixlore.dev>
-References: <145273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zita-resampler: fix build for aarch64
+Date: Wed, 10 Nov 2021 01:30:29 +0000
+Message-ID: <145259.rc746177598@nixpkgs.nixlore.dev>
+In-Reply-To: <145259.rc746083470@nixpkgs.nixlore.dev>
+References: <145259@nixpkgs.nixlore.dev> <145259.rc746083470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145273#issuecomment-964697725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145259#discussion_r746177598
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other than this breaking darwin, I'm a bit nervous about:
- - shipping a `x.0.0-rc` version for a stable release
- - disabling tests that are broken by the new unicorn
+> diff --git a/pkgs/development/libraries/audio/zita-resampler/default.nix b/pkgs/development/libraries/audio/zita-resampler/default.nix
+> @@ -15,7 +15,10 @@ stdenv.mkDerivation rec {
+>  
+>    patchPhase = ''
+>      cd source
+> -    sed -e "s@ldconfig@@" -i Makefile
+> +    substituteInPlace Makefile \
+> +      --replace 'ldconfig' "" \
+> +      --replace '-march=native' "" \
+
+Oh good.
