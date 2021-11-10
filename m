@@ -1,50 +1,41 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hstr: pull pending upstream inclusion fix for ncurses-6.3
-Date: Wed, 10 Nov 2021 09:44:35 +0000
-Message-ID: <145334.patch.4436d1f6a242@nixpkgs.nixlore.dev>
-In-Reply-To: <145334@nixpkgs.nixlore.dev>
-References: <145334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pycfdns: 1.2.1 -> 1.2.2
+Date: Wed, 10 Nov 2021 09:44:38 +0000
+Message-ID: <145335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145334/commits/4436d1f6a2428aab75c099b0bc57ec98b17f6ee0
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145335
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the fix build on ncurses-6.3 fails as:
+###### Motivation for this change
+Update to latest upstream release 1.2.2
 
-    hstr.c:743:44: error: format not a string literal and no format arguments [-Werror=format-security]
-      743 |     mvprintw(hstr->promptYNotification, 0, screenLine);
-          |                                            ^~~~~~~~~~
+Change log: https://github.com/ludeeus/pycfdns/releases/tag/1.2.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/hstr/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/hstr/default.nix b/pkgs/applications/misc/hstr/default.nix
-index 3cda6d0a3181..888c7892514b 100644
---- a/pkgs/applications/misc/hstr/default.nix
-+++ b/pkgs/applications/misc/hstr/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, readline, ncurses
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, readline, ncurses
- , autoreconfHook, pkg-config, gettext }:
- 
- stdenv.mkDerivation rec {
-@@ -12,6 +12,16 @@ stdenv.mkDerivation rec {
-     sha256 = "1chmfdi1dwg3sarzd01nqa82g65q7wdr6hrnj96l75vikwsg986y";
-   };
- 
-+  patches = [
-+    # pull pending upstream inclusion fix for ncurses-6.3:
-+    #  https://github.com/dvorka/hstr/pull/435
-+    (fetchpatch {
-+      name = "ncurses-6.3.patch";
-+      url = "https://github.com/dvorka/hstr/commit/7fbd852c464ae3cfcd2f4fed9c62a21fb84c5439.patch";
-+      sha256 = "15f0ja4bsh4jnchcg0ray8ijpdraag7k07ss87a6ymfs1rg6i0jr";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
-   buildInputs = [ readline ncurses gettext ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/145335
+base-commit: 51521c63484b162e3506499791c8fb6622df9981
