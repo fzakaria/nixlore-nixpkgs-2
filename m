@@ -1,26 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zita-resampler: fix build for aarch64
-Date: Wed, 10 Nov 2021 00:46:03 +0000
-Message-ID: <145259.rc746160310@nixpkgs.nixlore.dev>
-In-Reply-To: <145259.patch.141022744964@nixpkgs.nixlore.dev>
-References: <145259@nixpkgs.nixlore.dev> <145259.patch.141022744964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
+Date: Wed, 10 Nov 2021 00:46:53 +0000
+Message-ID: <145296.c964677420@nixpkgs.nixlore.dev>
+In-Reply-To: <145296@nixpkgs.nixlore.dev>
+References: <145296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145259#discussion_r746160310
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#issuecomment-964677420
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audio/zita-resampler/default.nix b/pkgs/development/libraries/audio/zita-resampler/default.nix
-> @@ -15,7 +15,10 @@ stdenv.mkDerivation rec {
->  
->    patchPhase = ''
->      cd source
-> -    sed -e "s@ldconfig@@" -i Makefile
-> +    substituteInPlace Makefile \
-> +      --replace 'ldconfig' "" \
-> +      --replace '-march=native' "" \
-> +      --replace '-DENABLE_SSE2' ""
+It's normal to stack overflow on really big package sets like pkgs and python3Packages.
 
-I think it is better to keep this flag on `x86_64` systems.
+I might implement a cycle tracker tomorrow
