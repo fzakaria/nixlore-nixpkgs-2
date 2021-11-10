@@ -1,27 +1,17 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apkeep: init at 0.6.0
-Date: Wed, 10 Nov 2021 07:04:29 +0000
-Message-ID: <144584.rc746296103@nixpkgs.nixlore.dev>
-In-Reply-To: <144584.rc746161224@nixpkgs.nixlore.dev>
-References: <144584@nixpkgs.nixlore.dev> <144584.rc746161224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devilutionx: minor cleanup after review
+Date: Wed, 10 Nov 2021 08:56:20 +0000
+Message-ID: <144999.c964912268@nixpkgs.nixlore.dev>
+In-Reply-To: <144999@nixpkgs.nixlore.dev>
+References: <144999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144584#discussion_r746296103
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144999#issuecomment-964912268
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/apkeep/default.nix b/pkgs/tools/misc/apkeep/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "sha256-RTzYvDkmE0kgl4FSOSjDuQ5G1E0ugFU41zVAMMroofM=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-YFs2AOMGp0WNrceK14AnigZdJl+UsQdUchpxaI7HSXw=";
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ openssl ];
+I've just re-built both PRs with `nixpkgs-review pr XXX`, and https://github.com/NixOS/nixpkgs/pull/144569 works, whereas this one still fails. Maybe there is a "cache" or something I should remove in order to make it build from scratch? 
 
-The build fails if I move `openssl` into `nativeBuildInputs`.
+If it's only me, then nevermind...
