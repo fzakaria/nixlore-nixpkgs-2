@@ -1,39 +1,29 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions: auto-update
-Date: Wed, 10 Nov 2021 16:45:47 +0000
-Message-ID: <145382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions: auto-update
+Date: Wed, 10 Nov 2021 16:45:48 +0000
+Message-ID: <145382.patch.0cd1cbefe670@nixpkgs.nixlore.dev>
+In-Reply-To: <145382@nixpkgs.nixlore.dev>
+References: <145382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145382/commits/0cd1cbefe67061125fd597e9b76e06f17ae1a3b5
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145382
-base-commit: c247bf87da0e2262339fe6d5c79b15cd77d76b7a
+ .../desktops/gnome/extensions/collisions.json |   4 +
+ pkgs/desktops/gnome/extensions/default.nix    |   1 +
+ .../gnome/extensions/extensionRenames.nix     |   4 +-
+ .../desktops/gnome/extensions/extensions.json | 285 ++++++++++--------
+ 4 files changed, 160 insertions(+), 134 deletions(-)
+
+[nixlore: this patch is 1410146 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
+diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/0cd1cbefe67061125fd597e9b76e06f17ae1a3b5.patch
