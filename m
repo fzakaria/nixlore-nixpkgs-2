@@ -1,41 +1,43 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.typer: disable failing tests on darwin
-Date: Wed, 10 Nov 2021 18:26:18 +0000
-Message-ID: <145393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.typer: disable failing tests on darwin
+Date: Wed, 10 Nov 2021 18:26:19 +0000
+Message-ID: <145393.patch.d2fc99d70bb8@nixpkgs.nixlore.dev>
+In-Reply-To: <145393@nixpkgs.nixlore.dev>
+References: <145393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145393/commits/d2fc99d70bb85e1f55e262eb4aece7549fd1587b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #144627
-
-These all seem to stem from the `shellingham` package being unable to detect the shell (even if we provide `ps` to it), likely related to a known issue https://github.com/sarugaku/shellingham/issues/35
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+these all seem to stem from the shellingham package being unable to
+detect the shell (even if we provide `ps` to it), likely related to
+a known issue
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145393
-base-commit: ee0ab18da9395daf093341bb76ddf232b8dbc52c
+ pkgs/development/python-modules/typer/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
+index bc55e3ab8ff7..17008eafc1ba 100644
+--- a/pkgs/development/python-modules/typer/default.nix
++++ b/pkgs/development/python-modules/typer/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , fetchPypi
+ , click
+@@ -42,6 +43,11 @@ buildPythonPackage rec {
+   preCheck = ''
+     export HOME=$(mktemp -d);
+   '';
++  disabledTests = lib.optionals stdenv.isDarwin [
++    # likely related to https://github.com/sarugaku/shellingham/issues/35
++    "test_show_completion"
++    "test_install_completion"
++  ];
+ 
+   pythonImportsCheck = [ "typer" ];
+ 
