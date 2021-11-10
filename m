@@ -1,41 +1,62 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "Mrinal Purohit" <github@mrinalpurohit.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] google-cloud-sdk: 362.0.0 -> 365.0.0 and add update script
-Date: Wed, 10 Nov 2021 11:45:13 +0000
-Message-ID: <145346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] google-cloud-sdk: 362.0.0 -> 364.0.0
+Date: Wed, 10 Nov 2021 11:45:14 +0000
+Message-ID: <145346.patch.30027eb71f7e@nixpkgs.nixlore.dev>
+In-Reply-To: <145346@nixpkgs.nixlore.dev>
+References: <145346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145346/commits/30027eb71f7e660456b0a263fd79198d0383f0f4
 X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-* Upstream update: [Release notes for 364.0.0](https://cloud.google.com/sdk/docs/release-notes#36400_2021-11-09)
-* Upstream update: [Release ntoes for 365.0.0](https://cloud.google.com/sdk/docs/release-notes#36500_2021-11-16)
-* Add update script
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145346
-base-commit: 98747f27ecfee70c8c97b195cbb94df80a074dda
+ pkgs/tools/admin/google-cloud-sdk/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+index 8ab301eeb38c..4c6debae82b1 100644
+--- a/pkgs/tools/admin/google-cloud-sdk/default.nix
++++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
+@@ -21,33 +21,33 @@ let
+   sources = name: system: {
+     x86_64-darwin = {
+       url = "${baseUrl}/${name}-darwin-x86_64.tar.gz";
+-      sha256 = "19s3nryngzv7zs7piwx92hii5p2y97fs7wngqrd9v8cxvgavp1dc";
++      sha256 = "0p2jpzkd0mn70wvs5m6xh9v1f5wfxww6miz2xgd50wa71kh5q9hl";
+     };
+ 
+     aarch64-darwin = {
+       url = "${baseUrl}/${name}-darwin-arm.tar.gz";
+-      sha256 = "1iphpkxrrp0gdan7ikbjbhykdpazcs1fnlcwkfyv2m9baggkd53z";
++      sha256 = "0lp5l79dm263ymm32abkz7hnfb9zwhwi9xspr2gx8h4jgpw4hmxm";
+     };
+ 
+     x86_64-linux = {
+       url = "${baseUrl}/${name}-linux-x86_64.tar.gz";
+-      sha256 = "1z1ymvij9vi8jc05b004jhd08dqbk133wd03fdxnagd6nfr0bjqm";
++      sha256 = "0i9h61qsd0pmvypjkmp8nzgrdr3n6wdvmizrsnm9azrsmsqbx4cl";
+     };
+ 
+     i686-linux = {
+       url = "${baseUrl}/${name}-linux-x86.tar.gz";
+-      sha256 = "17i5pkwjmi38klgr12xqgza7iwkx459cbavlq0x33zaq2a4zanlc";
++      sha256 = "1cfh5bx7zcjbjqbsin4aqd10jlaibbckgjpp16lh4aywrysdfdzh";
+     };
+ 
+     aarch64-linux = {
+       url = "${baseUrl}/${name}-linux-arm.tar.gz";
+-      sha256 = "17zjnab4ai5w6p3cbxys9zsg4bdlp0lh6pvmkvdz9hszxxch4yms";
++      sha256 = "0v8hrymq0iwrw936v7bll012gi20zrhjn4jjgn940y5rrdz7pk2i";
+     };
+   }.${system} or (throw "Unsupported system: ${system}");
+ 
+ in stdenv.mkDerivation rec {
+   pname = "google-cloud-sdk";
+-  version = "362.0.0";
++  version = "364.0.0";
+ 
+   src = fetchurl (sources "${pname}-${version}" stdenv.hostPlatform.system);
+ 
