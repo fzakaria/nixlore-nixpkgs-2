@@ -1,15 +1,25 @@
-From: "olebedev" <olebedev@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A call for Darwin maintainers
-Date: Wed, 10 Nov 2021 02:14:45 +0000
-Message-ID: <145230.c964718179@nixpkgs.nixlore.dev>
-In-Reply-To: <145230@nixpkgs.nixlore.dev>
-References: <145230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zita-resampler: fix build for aarch64
+Date: Wed, 10 Nov 2021 02:19:37 +0000
+Message-ID: <145259.rc746197630@nixpkgs.nixlore.dev>
+In-Reply-To: <145259.rc746192924@nixpkgs.nixlore.dev>
+References: <145259@nixpkgs.nixlore.dev> <145259.rc746192924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-964718179
-X-GitHub-Login: olebedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145259#discussion_r746197630
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have x86_64 and M1 machines, I would be happy to help!
+> diff --git a/pkgs/development/libraries/audio/zita-resampler/default.nix b/pkgs/development/libraries/audio/zita-resampler/default.nix
+> @@ -15,7 +15,11 @@ stdenv.mkDerivation rec {
+>  
+>    patchPhase = ''
+>      cd source
+> -    sed -e "s@ldconfig@@" -i Makefile
+> +    substituteInPlace Makefile \
+> +      --replace 'ldconfig' ""
+> +  '' + lib.optionalString !stdenv.targetPlatform.isx86_64 ''
+
+Yeah got there in the end.
