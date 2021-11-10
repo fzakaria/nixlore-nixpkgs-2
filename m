@@ -1,108 +1,54 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] fftw: switch to pname+version, minor formatting, fix input option, remove ? null from inputs
-Date: Wed, 10 Nov 2021 20:00:58 +0000
-Message-ID: <145411.patch.60cef5d908ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] stfl: use normal make phase
+Date: Wed, 10 Nov 2021 20:00:59 +0000
+Message-ID: <145411.patch.bbd3f7f31c22@nixpkgs.nixlore.dev>
 In-Reply-To: <145411@nixpkgs.nixlore.dev>
 References: <145411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145411/commits/60cef5d908cee6485a056622efa43f34984d6f1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145411/commits/bbd3f7f31c2233a301082d5c671c3ae7a3ce2ffc
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fftw/default.nix | 48 +++++++++------------
- 1 file changed, 21 insertions(+), 27 deletions(-)
+ pkgs/development/libraries/stfl/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
-index 37a7f1ce8fe4..7f4188208ff6 100644
---- a/pkgs/development/libraries/fftw/default.nix
-+++ b/pkgs/development/libraries/fftw/default.nix
-@@ -3,7 +3,7 @@
- , lib
- , gfortran
- , perl
--, llvmPackages ? null
-+, llvmPackages
- , precision ? "double"
- , enableAvx ? stdenv.hostPlatform.avxSupport
- , enableAvx2 ? stdenv.hostPlatform.avx2Support
-@@ -11,56 +11,50 @@
- , enableFma ? stdenv.hostPlatform.fmaSupport
- , enableMpi ? false
- , mpi
-+, withDoc ? stdenv.cc.isGNU
- }:
+diff --git a/pkgs/development/libraries/stfl/default.nix b/pkgs/development/libraries/stfl/default.nix
+index 20676c16b9c6..56b97235b0c1 100644
+--- a/pkgs/development/libraries/stfl/default.nix
++++ b/pkgs/development/libraries/stfl/default.nix
+@@ -10,13 +10,11 @@ stdenv.mkDerivation rec {
  
--with lib;
+   buildInputs = [ ncurses libiconv ];
  
--assert stdenv.cc.isClang -> llvmPackages != null;
--assert elem precision [ "single" "double" "long-double" "quad-precision" ];
-+assert lib.elem precision [ "single" "double" "long-double" "quad-precision" ];
+-  buildPhase = ''
++  preBuild = ''
+     sed -i s/gcc/cc/g Makefile
+     sed -i s%ncursesw/ncurses.h%ncurses.h% stfl_internals.h
+-  '' + ( lib.optionalString stdenv.isDarwin ''
++  '' + lib.optionalString stdenv.isDarwin ''
+     sed -i s/-soname/-install_name/ Makefile
+-  '' ) + ''
+-    make
+   '';
  
--let
-+stdenv.mkDerivation rec {
-+  pname = "fftw-${precision}";
-   version = "3.3.9";
--  withDoc = stdenv.cc.isGNU;
--in
--
--stdenv.mkDerivation {
--  name = "fftw-${precision}-${version}";
+   installPhase = ''
+@@ -26,11 +24,11 @@ stdenv.mkDerivation rec {
+     ln -s $out/lib/libstfl.so.0.24 $out/lib/libstfl.so.0
+   '';
  
-   src = fetchurl {
-     urls = [
--      "http://fftw.org/fftw-${version}.tar.gz"
-+      "https://fftw.org/fftw-${version}.tar.gz"
-       "ftp://ftp.fftw.org/pub/fftw/fftw-${version}.tar.gz"
-     ];
-     sha256 = "sha256-vyx85AsEroEa9xTetRJRDMLBe5q51t3PSf5Eh+6nrz0=";
+-  meta = {
++  meta = with lib; {
+     homepage    = "http://www.clifford.at/stfl/";
+     description = "A library which implements a curses-based widget set for text terminals";
+-    maintainers = with lib.maintainers; [ lovek323 ];
+-    license     = lib.licenses.lgpl3;
+-    platforms   = lib.platforms.unix;
++    maintainers = with maintainers; [ lovek323 ];
++    license     = licenses.lgpl3;
++    platforms   = platforms.unix;
    };
- 
-   outputs = [ "out" "dev" "man" ]
--    ++ optional withDoc "info"; # it's dev-doc only
-+    ++ lib.optional withDoc "info"; # it's dev-doc only
-   outputBin = "dev"; # fftw-wisdom
- 
-   nativeBuildInputs = [ gfortran ];
- 
--  buildInputs = optionals stdenv.cc.isClang [
-+  buildInputs = lib.optionals stdenv.cc.isClang [
-     # TODO: This may mismatch the LLVM version sin the stdenv, see #79818.
-     llvmPackages.openmp
--  ] ++ optional enableMpi mpi;
-+  ] ++ lib.optional enableMpi mpi;
- 
--  configureFlags =
--    [ "--enable-shared"
--      "--enable-threads"
--    ]
--    ++ optional (precision != "double") "--enable-${precision}"
-+  configureFlags = [
-+    "--enable-shared"
-+    "--enable-threads"
-+    "--enable-openmp"
-+  ] ++ lib.optional (precision != "double") "--enable-${precision}"
-     # all x86_64 have sse2
-     # however, not all float sizes fit
--    ++ optional (stdenv.isx86_64 && (precision == "single" || precision == "double") )  "--enable-sse2"
--    ++ optional enableAvx "--enable-avx"
--    ++ optional enableAvx2 "--enable-avx2"
--    ++ optional enableAvx512 "--enable-avx512"
--    ++ optional enableFma "--enable-fma"
--    ++ [ "--enable-openmp" ]
--    ++ optional enableMpi "--enable-mpi"
-+    ++ lib.optional (stdenv.isx86_64 && (precision == "single" || precision == "double") )  "--enable-sse2"
-+    ++ lib.optional enableAvx "--enable-avx"
-+    ++ lib.optional enableAvx2 "--enable-avx2"
-+    ++ lib.optional enableAvx512 "--enable-avx512"
-+    ++ lib.optional enableFma "--enable-fma"
-+    ++ lib.optional enableMpi "--enable-mpi"
-     # doc generation causes Fortran wrapper generation which hard-codes gcc
--    ++ optional (!withDoc) "--disable-doc";
-+    ++ lib.optional (!withDoc) "--disable-doc";
- 
-   enableParallelBuilding = true;
- 
+ }
