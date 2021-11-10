@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jet: init at 0.1.0
-Date: Wed, 10 Nov 2021 23:49:32 +0000
-Message-ID: <145433.merged.1636588172@nixpkgs.nixlore.dev>
-In-Reply-To: <145433@nixpkgs.nixlore.dev>
-References: <145433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updated nIx verison.
+Date: Wed, 10 Nov 2021 23:51:51 +0000
+Message-ID: <145419.c965853342@nixpkgs.nixlore.dev>
+In-Reply-To: <145419@nixpkgs.nixlore.dev>
+References: <145419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145433
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145419#issuecomment-965853342
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 523850d2466cb6c3d61ad1f3bc0deff55db8adec.
+Also wrong branch it would need to be `release-21.05`
