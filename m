@@ -1,15 +1,18 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "xave" <xave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] devilutionx: minor cleanup after review
-Date: Wed, 10 Nov 2021 18:55:29 +0000
-Message-ID: <144999.c965643605@nixpkgs.nixlore.dev>
-In-Reply-To: <144999@nixpkgs.nixlore.dev>
-References: <144999@nixpkgs.nixlore.dev>
+Subject: Re: ocrmypdf package for M1
+Date: Wed, 10 Nov 2021 19:12:07 +0000
+Message-ID: <145028.c965657277@nixpkgs.nixlore.dev>
+In-Reply-To: <145028@nixpkgs.nixlore.dev>
+References: <145028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144999#issuecomment-965643605
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145028#issuecomment-965657277
+X-GitHub-Login: xave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found the reason: I had installed devilutionx with `nix-env -i`, so that's why I could find its executable in this PR. I uninstalled it and I could no longer run it. Everything is correct, sorry for the confusion!
+```
+installing 'ocrmypdf-12.6.0'
+**error**: Package ‘python3.9-ocrmypdf-12.6.0’ in /nix/store/pkmxs4v1rxmz2mhwpzll4ajmpaavgk1s-nixpkgs-21.11pre325387.f112b512e17/nixpkgs/pkgs/development/python-modules/ocrmypdf/default.nix:90 is not supported on ‘aarch64-darwin’, refusing to evaluate.
+```
