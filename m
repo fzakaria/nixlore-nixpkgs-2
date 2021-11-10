@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jet: init at 0.1.0
-Date: Wed, 10 Nov 2021 23:48:58 +0000
-Message-ID: <145433.c965852147@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 23:49:07 +0000
+Message-ID: <145433.c965852210@nixpkgs.nixlore.dev>
 In-Reply-To: <145433@nixpkgs.nixlore.dev>
 References: <145433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145433#issuecomment-965852147
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145433#issuecomment-965852210
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
