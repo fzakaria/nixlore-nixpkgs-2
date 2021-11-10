@@ -1,26 +1,28 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perceptualdiff: set "meta.platforms = platforms.unix"
-Date: Wed, 10 Nov 2021 00:16:50 +0000
-Message-ID: <144668.rc746148934@nixpkgs.nixlore.dev>
-In-Reply-To: <144668.rc746100207@nixpkgs.nixlore.dev>
-References: <144668@nixpkgs.nixlore.dev> <144668.rc746100207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.valentjn.vscode-ltex: init at 13.0.0
+Date: Wed, 10 Nov 2021 00:19:58 +0000
+Message-ID: <145001.rc746150042@nixpkgs.nixlore.dev>
+In-Reply-To: <145001.patch.784181aca906@nixpkgs.nixlore.dev>
+References: <145001@nixpkgs.nixlore.dev> <145001.patch.784181aca906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144668#discussion_r746148934
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145001#discussion_r746150042
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/perceptualdiff/default.nix b/pkgs/tools/graphics/perceptualdiff/default.nix
-> @@ -19,6 +19,6 @@ stdenv.mkDerivation rec {
->      homepage = "https://github.com/myint/perceptualdiff";
->      license = licenses.gpl2Plus;
->      maintainers = with maintainers; [ uri-canva ];
-> -    platforms = platforms.x86;
-> +    platforms = platforms.x86 ++ ["aarch64-linux"];
+> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+> @@ -1597,6 +1598,34 @@ let
+> [...]
+> +        mktplcRef = {
+> +          name = "vscode-ltex";
+> +          publisher = "valentjn";
+> +          version = "13.0.0";
+> +        };
+> +
+> +        buildInputs = [ jdk ];
+> +
 
-Let's express it like this instead then:
 ```suggestion
-    platforms = remove "aarch64-darwin" platforms.unix;
 ```
