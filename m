@@ -1,38 +1,53 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "seanparsons" <seanparsons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i7z: 0.27.3 -> 0.27.4
-Date: Wed, 10 Nov 2021 23:03:51 +0000
-Message-ID: <145431.patch.8422573922d1@nixpkgs.nixlore.dev>
-In-Reply-To: <145431@nixpkgs.nixlore.dev>
-References: <145431@nixpkgs.nixlore.dev>
+Subject: Packages from `nodePackages_latest` don't result in executables in $PATH.
+Date: Wed, 10 Nov 2021 23:08:58 +0000
+Message-ID: <145432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145431/commits/8422573922d12a92ac1ad7211517f194f8b5cbb0
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145432
+X-GitHub-Login: seanparsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/i7z/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+A shell including packages from `nodePackages_latest` like `yarn` or `pnpm` don't result in executables on the path the way `nodePackages` does.
 
-diff --git a/pkgs/os-specific/linux/i7z/default.nix b/pkgs/os-specific/linux/i7z/default.nix
-index 2e00e9eedc3b..7de8046483d4 100644
---- a/pkgs/os-specific/linux/i7z/default.nix
-+++ b/pkgs/os-specific/linux/i7z/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "i7z";
--  version = "0.27.3";
-+  version = "0.27.4";
- 
-   src = fetchFromGitHub {
-     owner = "DimitryAndric";
-     repo = "i7z";
-     rev = "v${version}";
--    sha256 = "0l8wz0ffb27nkwchc606js652spk8masy3kjmzh7ygipwsary5ds";
-+    sha256 = "00c4ng30ry88hcya4g1i9dngiqmz3cs31x7qh1a10nalxn1829xy";
-   };
- 
-   buildInputs = [ ncurses ] ++ lib.optional withGui qtbase;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run `nix-shell -p nodePackages_latest.yarn --run "yarn --version"`
+
+### Expected behavior
+I would expect to see the version number of yarn instead of `/tmp/nix-shell-433770-0/rc: line 1: yarn: command not found`.
+
+### Additional context
+This works find if `nix-shell -p nodePackages.yarn --run "yarn --version"` is run instead.
+
+I stumbled on this earlier but I'm not entirely certain if it's related: https://github.com/NixOS/nixpkgs/pull/142915
+
+### Notify maintainers
+Apologies @marsam if you're not the most appropriate person to pull into this!
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.76, NixOS, 21.05.3990.372e59d2af7 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.05.3990.372e59d2af7, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/145432
