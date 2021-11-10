@@ -1,39 +1,38 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Revert "pidgin-with-plugins:: always create wrapper around pidgin"
-Date: Wed, 10 Nov 2021 08:03:53 +0000
-Message-ID: <145321.patch.d0b603da5153@nixpkgs.nixlore.dev>
-In-Reply-To: <145321@nixpkgs.nixlore.dev>
-References: <145321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] roomeqwizard: init at 5.20.4
+Date: Wed, 10 Nov 2021 08:07:56 +0000
+Message-ID: <145322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145321/commits/d0b603da51533d8a1012226a29682cfce89d092e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145322
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c21bbd5c796e30b46bd06873b9c45f5fd40846fe.
+###### Motivation for this change
 
-pidgin is pidgin-with-plugins. The commit breaks chatty and others
-who try to access `'pidgin` attributes.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/instant-messengers/pidgin/default.nix        | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-index daef50506dde..bd6febeaf9d1 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-@@ -92,10 +92,8 @@ let unwrapped = stdenv.mkDerivation rec {
-   };
- };
- 
--# Always wrap pidgin even if plugin list is empty.
--# That way we always evaluate 'wrapper.nix' and make
--# sure we can instantiate and build it on hydra.
--in callPackage ./wrapper.nix {
-+in if plugins == [] then unwrapped
-+    else callPackage ./wrapper.nix {
-       inherit plugins;
-       pidgin = unwrapped;
-     }
+GitHub: https://github.com/NixOS/nixpkgs/pull/145322
+base-commit: 268572ad4dc463b43c0ff99156a2af219614cac0
