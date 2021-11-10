@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Kuma: init at 1.4.0 (missing components)
-Date: Wed, 10 Nov 2021 12:11:56 +0000
-Message-ID: <145166.rc746528543@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 12:12:30 +0000
+Message-ID: <145166.rc746528922@nixpkgs.nixlore.dev>
 In-Reply-To: <145166.patch.c60adb947e36@nixpkgs.nixlore.dev>
 References: <145166@nixpkgs.nixlore.dev> <145166.patch.c60adb947e36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145166#discussion_r746528543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145166#discussion_r746528922
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,5 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +  kuma = callPackage ../applications/networking/cluster/kuma { };
 > +  kumactl = callPackage ../applications/networking/cluster/kuma {
 > +    isFull = false; pname = "kumactl"; };
+> +  kuma_experimental = callPackage ../applications/networking/cluster/kuma {
 
-Please put the closing } on the next line
+Same as before, and put each item on a separate line
