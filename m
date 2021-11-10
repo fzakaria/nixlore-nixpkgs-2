@@ -1,42 +1,70 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dolphinEmu{Master}: removed unnecesary symlink, rename to dolphin-emu{-beta}
-Date: Wed, 10 Nov 2021 17:02:09 +0000
-Message-ID: <145384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dolphinEmuMaster: remove unnecessary symlink, force xcb
+Date: Wed, 10 Nov 2021 17:02:10 +0000
+Message-ID: <145384.patch.940f3b60b931@nixpkgs.nixlore.dev>
+In-Reply-To: <145384@nixpkgs.nixlore.dev>
+References: <145384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145384/commits/940f3b60b931415761ab56702135777e386b0b42
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #145185. Kinda, Now there's only a `dolphin-emu` executable and "Dolphin Emulator" .desktop file, regardless if you install `dolphin-emu` or `dolphin-emu-master`. (Other packages on nixpkgs with different versions don't have different executable names, example wine)
-
-About the name change, consinstency. I don't know if it's fine to change a package name like this. Tell me if it's not.
-EDIT: From `dolphin-emu-master` to `dolphin-emu-beta`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145384
-base-commit: b3f59f2089722ec4f0d4a032d329d33ddd63a226
+ pkgs/misc/emulators/dolphin-emu/master.nix | 23 ++++++----------------
+ 1 file changed, 6 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
+index 06b1221dccb8..d5133c8618d7 100644
+--- a/pkgs/misc/emulators/dolphin-emu/master.nix
++++ b/pkgs/misc/emulators/dolphin-emu/master.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, makeDesktopItem, pkg-config, cmake
++{ lib, stdenv, fetchFromGitHub, pkg-config, cmake
+ , wrapQtAppsHook, qtbase, bluez, ffmpeg, libao, libGLU, libGL, pcre, gettext
+ , libXrandr, libusb1, lzo, libpthreadstubs, libXext, libXxf86vm, libXinerama
+ , libSM, libXdmcp, readline, openal, udev, libevdev, portaudio, curl, alsa-lib
+@@ -8,18 +8,7 @@
+ # - Inputs used for Darwin
+ , CoreBluetooth, ForceFeedback, IOKit, OpenGL, libpng, hidapi }:
+ 
+-let
+-  desktopItem = makeDesktopItem {
+-    name = "dolphin-emu-master";
+-    exec = "dolphin-emu-master";
+-    icon = "dolphin-emu";
+-    comment = "A Wii/GameCube Emulator";
+-    desktopName = "Dolphin Emulator (master)";
+-    genericName = "Wii/GameCube Emulator";
+-    categories = "Game;Emulator;";
+-    startupNotify = "false";
+-  };
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "dolphin-emu";
+   version = "5.0-15260";
+ 
+@@ -57,6 +46,9 @@ in stdenv.mkDerivation rec {
+ 
+   qtWrapperArgs = lib.optionals stdenv.isLinux [
+     "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
++    # https://bugs.dolphin-emu.org/issues/11807
++    # The .desktop file should already set this, but Dolphin may be launched in other ways
++    "--set QT_QPA_PLATFORM xcb"
+   ];
+ 
+   # - Allow Dolphin to use nix-provided libraries instead of building them
+@@ -68,10 +60,7 @@ in stdenv.mkDerivation rec {
+       CMakeLists.txt
+   '';
+ 
+-  postInstall = ''
+-    cp -r ${desktopItem}/share/applications $out/share
+-    ln -sf $out/bin/dolphin-emu $out/bin/dolphin-emu-master
+-  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+     install -D $src/Data/51-usb-device.rules $out/etc/udev/rules.d/51-usb-device.rules
+   '';
+ 
