@@ -1,39 +1,70 @@
-From: "eskytthe" <eskytthe@users.noreply.github.com>
+From: "eskytthe" <ers@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] topicctl: init at 1.1.1
-Date: Wed, 10 Nov 2021 14:22:38 +0000
-Message-ID: <145360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] topicctl: init at 1.1.1
+Date: Wed, 10 Nov 2021 14:22:39 +0000
+Message-ID: <145360.patch.47542a80242c@nixpkgs.nixlore.dev>
+In-Reply-To: <145360@nixpkgs.nixlore.dev>
+References: <145360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145360/commits/47542a80242c06169b97b94f54e198c6652939ac
 X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add declarative topic management tool for kafka
-
-###### Things done
-
-- Built on platform(s)
-  - [ x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145360
-base-commit: ede17adc10e536bac81b04ca8bc09027772d967f
+ pkgs/tools/misc/topicctl/default.nix | 31 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/misc/topicctl/default.nix
+
+diff --git a/pkgs/tools/misc/topicctl/default.nix b/pkgs/tools/misc/topicctl/default.nix
+new file mode 100644
+index 000000000000..9ecbbcba37af
+--- /dev/null
++++ b/pkgs/tools/misc/topicctl/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "topicctl";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "segmentio";
++    repo = "topicctl";
++    rev = "v${version}";
++    sha256 = "sha256-LsMt2BHfO0I5N2C247fmoOgQ5EXMgk/3Kj/lI+vTRV0=";
++  };
++
++  vendorSha256 = "sha256-ur7qMm7l1CocQwX58fTL1PpdgIEJyRAzSlNJM1WTvM0=";
++
++  ldflags = [
++    "-X main.BuildVersion=${version}"
++    "-X main.BuildCommitSha=unknown"
++    "-X main.BuildDate=unknown"
++  ];
++
++  # needs a kafka server
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A tool for easy, declarative management of Kafka topics";
++    inherit (src.meta) homepage;
++    license = licenses.mit;
++    maintainers = with maintainers; [ eskytthe srhb ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 548d6e3cefc3..d5f0b26aefd6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -982,6 +982,8 @@ with pkgs;
+ 
+   tnat64 = callPackage ../tools/networking/tnat64 { };
+ 
++  topicctl = callPackage ../tools/misc/topicctl { };
++
+   veikk-linux-driver-gui = libsForQt5.callPackage ../tools/misc/veikk-linux-driver-gui { };
+ 
+   ventoy-bin = callPackage ../tools/cd-dvd/ventoy-bin { };
