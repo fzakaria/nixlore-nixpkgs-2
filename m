@@ -1,39 +1,51 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dasel: 1.21.2 -> 1.22.1
-Date: Wed, 10 Nov 2021 21:31:36 +0000
-Message-ID: <145421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dasel: 1.21.2 -> 1.22.1
+Date: Wed, 10 Nov 2021 21:31:37 +0000
+Message-ID: <145421.patch.ac1f1bbcf987@nixpkgs.nixlore.dev>
+In-Reply-To: <145421@nixpkgs.nixlore.dev>
+References: <145421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145421/commits/ac1f1bbcf987474bb701a628d0dc6d35f7340273
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to [1.22.1](https://github.com/TomWright/dasel/releases/tag/v1.22.1) incorporating these [changes](https://github.com/TomWright/dasel/compare/v1.21.2...v1.22.1).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145421
-base-commit: 274a3938d6a0e266c4eece6df1aba3a8e6defcdb
+ pkgs/applications/misc/dasel/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
+index d8c94c88383d..870d3cceb0ba 100644
+--- a/pkgs/applications/misc/dasel/default.nix
++++ b/pkgs/applications/misc/dasel/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "dasel";
+-  version = "1.21.2";
++  version = "1.22.1";
+ 
+   src = fetchFromGitHub {
+     owner = "TomWright";
+-    repo = pname;
++    repo = "dasel";
+     rev = "v${version}";
+-    sha256 = "sha256-HHeO8mbvD+PLMKjeacjIBNEVeOYjeHjXJHhTkbMMOG4=";
++    sha256 = "091s3hyz9p892garanm9zmkbsn6hn3bnnrz7h3dqsyi58806d5yr";
+   };
+ 
+-  vendorSha256 = "sha256-yP4iF3403WWgWAmBHiuOpDsIAUx4+KR8uKPfjy3qXt8=";
++  vendorSha256 = "1psyx8nqzpx3p1ya9y3q9h0hhfx4iqmix089b2h6bp9lgqbj5zn8";
+ 
+   ldflags = [
+     "-s" "-w" "-X github.com/tomwright/dasel/internal.Version=${version}"
+@@ -38,6 +38,7 @@ buildGoModule rec {
+       Comparable to jq / yq, but supports JSON, YAML, TOML and XML with zero runtime dependencies.
+     '';
+     homepage = "https://github.com/TomWright/dasel";
++    changelog = "https://github.com/TomWright/dasel/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ _0x4A6F ];
