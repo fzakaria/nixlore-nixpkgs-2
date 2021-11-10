@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tribler: 7.4.4 -> 7.10.0
-Date: Tue, 09 Nov 2021 21:52:53 +0000
-Message-ID: <128145.rc746075246@nixpkgs.nixlore.dev>
-In-Reply-To: <128145@nixpkgs.nixlore.dev>
-References: <128145@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 08:14:28 +0000
+Message-ID: <128145.rc746335295@nixpkgs.nixlore.dev>
+In-Reply-To: <128145.rc746075246@nixpkgs.nixlore.dev>
+References: <128145@nixpkgs.nixlore.dev> <128145.rc746075246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#discussion_r746075246
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#discussion_r746335295
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  jinja2 = callPackage ../jinja2/2.nix {};
 > +in
 
-This is sadly not allowed in python-modules because if you have two versions of the same package in one environment python will fall more or less apart. This is a limitation of python, not nix. 
-
-This is no a problem if you move it out of pythonPackages into the package where it is used.
+Ok. It's no longer in top-level/python-modules so I think it should stay in the directory of the module in case multiple programs need the same old version. Recently when I packed something I discovered an old version of a module I needed that way aswell.
