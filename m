@@ -1,49 +1,61 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] gss: switch to pname+version, cleanup, formatting
-Date: Wed, 10 Nov 2021 19:28:18 +0000
-Message-ID: <145405.patch.77fd299feb01@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cmake: switch to pname+version, cleanup, formatting
+Date: Wed, 10 Nov 2021 19:28:19 +0000
+Message-ID: <145405.patch.30b0eef08f87@nixpkgs.nixlore.dev>
 In-Reply-To: <145405@nixpkgs.nixlore.dev>
 References: <145405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145405/commits/77fd299feb01205aa5acfe48baf882788377b5cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145405/commits/30b0eef08f8746de1094f9048fb8f5bb09947611
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+similar changes where already done in the current cmake version
 ---
- pkgs/development/libraries/gss/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ .../tools/build-managers/cmake/2.8.nix         | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/gss/default.nix b/pkgs/development/libraries/gss/default.nix
-index ec4e54c339b0..fad03118ece4 100644
---- a/pkgs/development/libraries/gss/default.nix
-+++ b/pkgs/development/libraries/gss/default.nix
-@@ -1,21 +1,20 @@
- { lib, stdenv, fetchurl
--, withShishi ? !stdenv.isDarwin, shishi ? null
-+, withShishi ? !stdenv.isDarwin, shishi
- }:
+diff --git a/pkgs/development/tools/build-managers/cmake/2.8.nix b/pkgs/development/tools/build-managers/cmake/2.8.nix
+index 9dabd7b35560..948435460dcc 100644
+--- a/pkgs/development/tools/build-managers/cmake/2.8.nix
++++ b/pkgs/development/tools/build-managers/cmake/2.8.nix
+@@ -7,20 +7,12 @@ with lib;
+ assert stdenv ? cc;
+ assert stdenv.cc ? libc;
  
--assert withShishi -> shishi != null;
+-let
+-  os = lib.optionalString;
+-  majorVersion = "2.8";
+-  minorVersion = "12.2";
+-  version = "${majorVersion}.${minorVersion}";
+-in
 -
  stdenv.mkDerivation rec {
--  name = "gss-1.0.3";
-+  pname = "gss";
-+  version = "1.0.3";
+-  name = "cmake-${os useNcurses "cursesUI-"}${os useQt4 "qt4UI-"}${version}";
+-
+-  inherit majorVersion;
++  pname = "cmake${lib.optionalString useNcurses "-cursesUI"}${lib.optionalString useQt4 "-qt4UI"}";
++  version = "2.8.12.2";
  
    src = fetchurl {
--    url = "mirror://gnu/gss/${name}.tar.gz";
-+    url = "mirror://gnu/gss/gss-${version}.tar.gz";
-     sha256 = "1syyvh3k659xf1hdv9pilnnhbbhs6vfapayp4xgdcc8mfgf9v4gz";
+-    url = "${meta.homepage}files/v${majorVersion}/cmake-${version}.tar.gz";
++    url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
+     sha256 = "0phf295a9cby0v7zqdswr238v5aiy3rb2fs6dz39zjxbmzlp8rcc";
    };
  
-   buildInputs = lib.optional withShishi shishi;
+@@ -56,11 +48,11 @@ stdenv.mkDerivation rec {
+     (concatMap (p: [ (p.dev or p) (p.out or p) ]) buildInputs);
  
    configureFlags = [
--    "--${if withShishi != null then "enable" else "disable"}-kereberos5"
-+    "--${if withShishi then "enable" else "disable"}-kereberos5"
-   ];
+-    "--docdir=/share/doc/${name}"
++    "--docdir=/share/doc/cmake-${version}"
+     "--mandir=/share/man"
+     "--system-libs"
+     "--no-system-libarchive"
+-   ] ++ lib.optional useQt4 "--qt-gui";
++  ] ++ lib.optional useQt4 "--qt-gui";
  
-   doCheck = true;
+   setupHook = ./setup-hook.sh;
+ 
