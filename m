@@ -1,38 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2021-11-06 -> 2021-11-09
-Date: Wed, 10 Nov 2021 14:57:37 +0000
-Message-ID: <145367.patch.313d5ff85661@nixpkgs.nixlore.dev>
-In-Reply-To: <145367@nixpkgs.nixlore.dev>
-References: <145367@nixpkgs.nixlore.dev>
+Subject: fix darwin build of unar
+Date: Wed, 10 Nov 2021 14:59:41 +0000
+Message-ID: <145368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145367/commits/313d5ff8566117d142dfef69dab23341935cfbbe
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145368
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> It would be interesting to know if this is compatible enough with unrar so we could use it in place of unrar in some packages that nowadays depends on it optionally (like calibre and mcomix).
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 7d15fc8bc65e..5241d773c3ab 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-11-06";
-+  version = "2021-11-09";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-pyzK6Z62gvuvi8FilNySyp78i4A2SLSFLY8WsSNdFQ0=";
-+    sha256 = "sha256-V/iQvA2jxeddzmzoVNJ4eoyEjkrkfws7pLw6akbBDaA=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Sadly `unar` doesn't build on macOS right now, so we can't use this on macOS.
+
+If someone could make `unar` work on macOS, it would be great. I did try to do it here but could get it to fix the link issue: https://github.com/thiagokokada/nixpkgs/commit/2e0db0e7475b3d3af01c06b3d8333566dff74e48
+
+_Originally posted by @thiagokokada in https://github.com/NixOS/nixpkgs/issues/145229#issuecomment-965327235_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/145368
