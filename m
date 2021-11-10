@@ -1,27 +1,21 @@
 From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/meta: add getLicenseFromSpdxId function (resumed)
-Date: Wed, 10 Nov 2021 22:05:01 +0000
-Message-ID: <141856.rc747022094@nixpkgs.nixlore.dev>
-In-Reply-To: <141856.rc746860800@nixpkgs.nixlore.dev>
-References: <141856@nixpkgs.nixlore.dev> <141856.rc746860800@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 22:10:05 +0000
+Message-ID: <141856.r803197052@nixpkgs.nixlore.dev>
+In-Reply-To: <141856@nixpkgs.nixlore.dev>
+References: <141856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141856#discussion_r747022094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141856#pullrequestreview-803197052
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/meta.nix b/lib/meta.nix
-> @@ -99,4 +99,27 @@ rec {
-> [...]
-> +       => true
-> +       lib.getLicenseFromSpdxId "MY LICENSE"
-> +       => { shortName = "MY LICENSE"; }
-> +  */
-> +  getLicenseFromSpdxId =
-> +    let
-> +      spdxLicenses = lib.mapAttrs (id: ls: assert lib.length ls == 1; builtins.head ls)
-> +        (lib.groupBy (l: lib.toLower l.spdxId) (lib.filter (l: l ? spdxId) (lib.attrValues lib.licenses)));
+Approved.
 
-Oh, now I see. I missed the `licstr:`
+LGTM! Code-wise and behaviour wise.
+
+Keep in mind though that I'm not an expert with the language yet. I at least checked this in a repl though.
+
+Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
