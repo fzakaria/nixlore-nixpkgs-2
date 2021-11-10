@@ -1,22 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fix darwin build of unar
-Date: Wed, 10 Nov 2021 14:59:41 +0000
-Message-ID: <145368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-11-06 -> 2021-11-09
+Date: Wed, 10 Nov 2021 15:03:21 +0000
+Message-ID: <145367.c965343854@nixpkgs.nixlore.dev>
+In-Reply-To: <145367@nixpkgs.nixlore.dev>
+References: <145367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145368
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145367#issuecomment-965343854
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be interesting to know if this is compatible enough with unrar so we could use it in place of unrar in some packages that nowadays depends on it optionally (like calibre and mcomix).
+Result of `nixpkgs-review pr 145367` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sadly `unar` doesn't build on macOS right now, so we can't use this on macOS.
+  1 package built:
 
-If someone could make `unar` work on macOS, it would be great. I did try to do it here but could get it to fix the link issue: https://github.com/thiagokokada/nixpkgs/commit/2e0db0e7475b3d3af01c06b3d8333566dff74e48
-
-_Originally posted by @thiagokokada in https://github.com/NixOS/nixpkgs/issues/145229#issuecomment-965327235_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/145368
+- exploitdb
