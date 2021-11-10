@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: add musl patches
-Date: Mon, 08 Nov 2021 11:05:40 +0000
-Message-ID: <141973.closed.1636369540@nixpkgs.nixlore.dev>
-In-Reply-To: <141973@nixpkgs.nixlore.dev>
-References: <141973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: set 'configurePlatforms = [];' to prepare for default change
+Date: Wed, 10 Nov 2021 22:00:59 +0000
+Message-ID: <142002.merged.1636581659@nixpkgs.nixlore.dev>
+In-Reply-To: <142002@nixpkgs.nixlore.dev>
+References: <142002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141973
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142002
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 4a1750ad7b78ea9ca8906801538a05ea7e168ca1.
