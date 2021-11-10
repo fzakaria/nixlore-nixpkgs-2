@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 1.0.128 -> 1.0.130
-Date: Wed, 10 Nov 2021 09:50:13 +0000
-Message-ID: <145326.merged.1636537813@nixpkgs.nixlore.dev>
-In-Reply-To: <145326@nixpkgs.nixlore.dev>
-References: <145326@nixpkgs.nixlore.dev>
+Subject: Re: Plasma Wayland+Grid tiling+App menu in title bar+gtk app=App menu as a separate window
+Date: Wed, 10 Nov 2021 09:53:36 +0000
+Message-ID: <145274.c964964367@nixpkgs.nixlore.dev>
+In-Reply-To: <145274@nixpkgs.nixlore.dev>
+References: <145274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145326
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145274#issuecomment-964964367
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62b88d61ff2df042b5b40f6e53e68161a4dd8116.
+That sounds like a bug in grid tiling and/or app menu. On  wayland, menus are separate _popup_ surfaces from the window and the compositor should deal with them as such.
+
+Possibly https://github.com/Bismuth-Forge/bismuth/issues/115
