@@ -1,27 +1,15 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roomeqwizard: init at 5.20.4
-Date: Wed, 10 Nov 2021 10:16:23 +0000
-Message-ID: <145322.rc746443933@nixpkgs.nixlore.dev>
-In-Reply-To: <145322.rc746427628@nixpkgs.nixlore.dev>
-References: <145322@nixpkgs.nixlore.dev> <145322.rc746427628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.31.87 -> 1.31.91
+Date: Wed, 10 Nov 2021 10:17:29 +0000
+Message-ID: <145315.merged.1636539449@nixpkgs.nixlore.dev>
+In-Reply-To: <145315@nixpkgs.nixlore.dev>
+References: <145315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145322#discussion_r746443933
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145315
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/roomeqwizard/default.nix b/pkgs/applications/audio/roomeqwizard/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +      sys.adminRights$Boolean=false
-> +      sys.installationDir=INSTALLDIR
-> +      sys.languageId=en
-> +      sys.programGroupDisabled$Boolean=true
-> +        '';
-> +  };
-> +
-> +  updateScript = writers.writeBash "${pname}-update.sh" ''
-
-Not sure what you mean with this.
+Merged into master as 9bef5fab55d879c3e8c4b8ebd3b89ecdfa8dc3d7.
