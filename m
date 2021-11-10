@@ -1,47 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ioccheck: remove constraint of vt-py
-Date: Wed, 10 Nov 2021 09:09:42 +0000
-Message-ID: <145327.patch.f9817ccd57d0@nixpkgs.nixlore.dev>
-In-Reply-To: <145327@nixpkgs.nixlore.dev>
-References: <145327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openttd: 12.0 -> 12.1, openttd-jgrpp: 0.43.1 -> 0.44.0
+Date: Wed, 10 Nov 2021 09:10:09 +0000
+Message-ID: <145328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145327/commits/f9817ccd57d0da836cb88fb5645d09ff904669b1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145328
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ioccheck/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/ioccheck/default.nix b/pkgs/tools/security/ioccheck/default.nix
-index 1ad7bfd85fe2..455819ed1cf7 100644
---- a/pkgs/tools/security/ioccheck/default.nix
-+++ b/pkgs/tools/security/ioccheck/default.nix
-@@ -8,8 +8,6 @@ python3.pkgs.buildPythonApplication rec {
-   version = "unstable-2021-09-29";
-   format = "pyproject";
- 
--  disabled = python3.pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = "ranguli";
-     repo = pname;
-@@ -43,10 +41,13 @@ python3.pkgs.buildPythonApplication rec {
-   postPatch = ''
-     # Can be removed with the next release
-     substituteInPlace pyproject.toml \
--      --replace '"hurry.filesize" = "^0.9"' ""
-+      --replace '"hurry.filesize" = "^0.9"' "" \
-+      --replace 'vt-py = ">=0.6.1,<0.8.0"' 'vt-py = ">=0.6.1"'
-   '';
- 
--  pythonImportsCheck = [ "ioccheck" ];
-+  pythonImportsCheck = [
-+    "ioccheck"
-+  ];
- 
-   meta = with lib; {
-     description = "Tool for researching IOCs";
+https://cdn.openttd.org/openttd-releases/12.1/changelog.txt
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145328
+base-commit: ae46c29140a550114e7dd80d69d4b44415b57c5f
