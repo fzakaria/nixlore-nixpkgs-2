@@ -1,50 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sense-energy: 0.9.2 -> 0.9.3
-Date: Wed, 10 Nov 2021 20:36:25 +0000
-Message-ID: <145417.patch.0c59377977dd@nixpkgs.nixlore.dev>
-In-Reply-To: <145417@nixpkgs.nixlore.dev>
-References: <145417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Cleanup2
+Date: Wed, 10 Nov 2021 20:40:42 +0000
+Message-ID: <145410.rc746969274@nixpkgs.nixlore.dev>
+In-Reply-To: <145410.patch.dfcfa365155d@nixpkgs.nixlore.dev>
+References: <145410@nixpkgs.nixlore.dev> <145410.patch.dfcfa365155d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145417/commits/0c59377977dd7b11e9752cf6ac873d0d70137e11
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145410#discussion_r746969274
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sense-energy/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/networking/easyrsa/2.x.nix b/pkgs/tools/networking/easyrsa/2.x.nix
+> @@ -22,7 +32,7 @@ stdenv.mkDerivation {
+>      for prog in $(find "$out/share/easy-rsa" -executable -type f); do
+>        makeWrapper "$prog" "$out/bin/$(basename $prog)" \
+>          --set EASY_RSA "$out/share/easy-rsa" \
+> -        --set OPENSSL "${openssl.bin}/bin/openssl" \
+> +        --set OPENSSL "${lib.getLib openssl}/bin/openssl" \
 
-diff --git a/pkgs/development/python-modules/sense-energy/default.nix b/pkgs/development/python-modules/sense-energy/default.nix
-index d3b027924c52..8d73407c9802 100644
---- a/pkgs/development/python-modules/sense-energy/default.nix
-+++ b/pkgs/development/python-modules/sense-energy/default.nix
-@@ -9,13 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "sense-energy";
--  version = "0.9.2";
-+  version = "0.9.3";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "scottbonline";
-     repo = "sense";
-     rev = version;
--    sha256 = "sha256-XZvx/GWpz49dsiY9pgMfX+6gUfWA8q6IpnzmCRPFHus=";
-+    sha256 = "sha256-LUM7SP03U3mRxCTjgxPRXh/ZLz15R04zBWOxLKnan98=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -28,7 +29,9 @@ buildPythonPackage rec {
-   # no tests implemented
-   doCheck = false;
- 
--  pythonImportsCheck = [ "sense_energy" ];
-+  pythonImportsCheck = [
-+    "sense_energy"
-+  ];
- 
-   meta = with lib; {
-     description = "API for the Sense Energy Monitor";
+This seems wrong:
+
+```
+$ nix-repl
+nix-repl> toString (lib.getLib pkgs.openssl)
+"/nix/store/4frnjf7jr2cc5k5wfqjapvszanmc8nq9-openssl-1.1.1l"
+
+nix-repl> toString openssl.bin
+"/nix/store/10jzrky6qp59qm75zwxxjysyzphywznj-openssl-1.1.1l-bin"
+
+$ ls -lah /nix/store/4frnjf7jr2cc5k5wfqjapvszanmc8nq9-openssl-1.1.1l
+total 2.7M
+dr-xr-xr-x    4 root root     28 dez 31  1969 .
+drwxrwxr-t 5948 root nixbld 2.4M nov 10 17:18 ..
+dr-xr-xr-x    3 root root     17 dez 31  1969 etc
+dr-xr-xr-x    3 root root    107 dez 31  1969 lib
+```
