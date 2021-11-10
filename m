@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfsec: 0.58.15 -> 0.59.0
-Date: Wed, 10 Nov 2021 15:55:09 +0000
-Message-ID: <145374.c965460747@nixpkgs.nixlore.dev>
-In-Reply-To: <145374@nixpkgs.nixlore.dev>
-References: <145374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: remove pointless patching
+Date: Wed, 10 Nov 2021 15:55:24 +0000
+Message-ID: <145357.merged.1636559724@nixpkgs.nixlore.dev>
+In-Reply-To: <145357@nixpkgs.nixlore.dev>
+References: <145357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145374#issuecomment-965460747
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145357
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 145374` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tfsec
+Merged into master as 311a90fc818f9083c3c6018b46bc0eb36b4260e8.
