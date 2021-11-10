@@ -1,38 +1,28 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] session-management-for-emacs: fix lib attr missing
-Date: Wed, 10 Nov 2021 04:29:52 +0000
-Message-ID: <145306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] session-management-for-emacs: fix lib attr missing
+Date: Wed, 10 Nov 2021 04:29:53 +0000
+Message-ID: <145306.patch.a4266d37289d@nixpkgs.nixlore.dev>
+In-Reply-To: <145306@nixpkgs.nixlore.dev>
+References: <145306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145306/commits/a4266d37289d0d769644b15ab071ec61584ba5fb
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145306
-base-commit: 04cf6dc67f8e29bd086ebd1dc9ad7c8262913347
+ .../elisp-packages/session-management-for-emacs/default.nix     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/session-management-for-emacs/default.nix b/pkgs/applications/editors/emacs/elisp-packages/session-management-for-emacs/default.nix
+index 64a8402650b2..afc51e8fcc2a 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/session-management-for-emacs/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/session-management-for-emacs/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, emacs }:
++{ stdenv, fetchurl, emacs, lib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "session-management-for-emacs";
