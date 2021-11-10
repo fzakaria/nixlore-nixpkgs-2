@@ -1,27 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ananicy: init at unstable-2021-11-05
-Date: Wed, 10 Nov 2021 23:19:30 +0000
-Message-ID: <144933.rc747060757@nixpkgs.nixlore.dev>
-In-Reply-To: <144933.patch.3914c5dba6a1@nixpkgs.nixlore.dev>
-References: <144933@nixpkgs.nixlore.dev> <144933.patch.3914c5dba6a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino: use buildFHSUserEnv to support compilation of boards
+Date: Wed, 10 Nov 2021 23:23:09 +0000
+Message-ID: <144772.rc747062437@nixpkgs.nixlore.dev>
+In-Reply-To: <144772.rc745760937@nixpkgs.nixlore.dev>
+References: <144772@nixpkgs.nixlore.dev> <144772.rc745760937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144933#discussion_r747060757
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144772#discussion_r747062437
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/ananicy-cpp/default.nix b/pkgs/misc/ananicy-cpp/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    rev = "6a14fe7353221c89347eddbbcafb35cf5fee4758";
-> +    sha256 = "sha256-V0QPXC17ZD2c4MK3DAkzoPgKOU5V5BjfQKUk7I6f8WM=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +    cmake
-> +    systemd
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1255,7 +1255,9 @@ with pkgs;
+>  
+>    arduino-cli = callPackage ../development/embedded/arduino/arduino-cli { };
+>  
+> -  arduino-core = callPackage ../development/embedded/arduino/arduino-core { };
+> +  arduinoPackages = dontRecurseIntoAttrs (callPackage ../development/embedded/arduino/arduino-core { });
 
-Why is this declared twice (once here and again on `buildInputs`) :thinking: ?
+something like this?
