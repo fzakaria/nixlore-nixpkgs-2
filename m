@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: add doHaddockInterfaces option
-Date: Wed, 10 Nov 2021 22:46:10 +0000
-Message-ID: <145401.c965813883@nixpkgs.nixlore.dev>
-In-Reply-To: <145401@nixpkgs.nixlore.dev>
-References: <145401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] mesa: /run/opengl-driver in gbm-backend-paths
+Date: Wed, 10 Nov 2021 22:55:03 +0000
+Message-ID: <145319.merged.1636584903@nixpkgs.nixlore.dev>
+In-Reply-To: <145319@nixpkgs.nixlore.dev>
+References: <145319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145401#issuecomment-965813883
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145319
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pepeiborra Thank you for initiating this. I hope you will be able to enjoy this on a ghc 9.0 near you soon.
+Merged into staging as 58904ca89a5006271e51afda6d7ef3da9396af26.
