@@ -1,15 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: remove extra /default.nix
-Date: Wed, 10 Nov 2021 17:32:30 +0000
-Message-ID: <145377.merged.1636565550@nixpkgs.nixlore.dev>
-In-Reply-To: <145377@nixpkgs.nixlore.dev>
-References: <145377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: change nixpkgs-review wip to PR
+Date: Wed, 10 Nov 2021 17:34:59 +0000
+Message-ID: <145387.rc746826145@nixpkgs.nixlore.dev>
+In-Reply-To: <145387.patch.a60634790aec@nixpkgs.nixlore.dev>
+References: <145387@nixpkgs.nixlore.dev> <145387.patch.a60634790aec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145377
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145387#discussion_r746826145
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c3c8b1f80ce247be615384f38a0b3a138b4bc56.
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -26,7 +26,7 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
+>    - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+>    - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+>    - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+> -- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+> +- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr PRNUMBER"`. see [usage](https://github.com/Mic92/nixpkgs-review#usage)
+
+One problem with this is that it's in a checklist you fill out when opening a PR, so you don't actually have a PR number to run it with. Similar thing with `rev HEAD` because it doesn't include uncommitted changes. Maybe use `rev HEAD` but explain all changes need to be committed?
