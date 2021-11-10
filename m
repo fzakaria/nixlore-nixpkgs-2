@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedigroups: init at 0.4.4
-Date: Wed, 10 Nov 2021 12:18:52 +0000
-Message-ID: <144616.c965077560@nixpkgs.nixlore.dev>
-In-Reply-To: <144616@nixpkgs.nixlore.dev>
-References: <144616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devilutionx: minor cleanup after review
+Date: Wed, 10 Nov 2021 12:52:43 +0000
+Message-ID: <144999.c965103282@nixpkgs.nixlore.dev>
+In-Reply-To: <144999@nixpkgs.nixlore.dev>
+References: <144999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144616#issuecomment-965077560
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144999#issuecomment-965103282
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping :)
+@karolchmist please confirm when you get things working!
