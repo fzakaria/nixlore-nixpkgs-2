@@ -1,41 +1,41 @@
-From: =?utf-8?q?=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B?= =?utf-8?q?=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B?= =?utf-8?q?=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B?= =?utf-8?q?=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B?= =?utf-8?q?=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B?= =?utf-8?q?=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B?= =?utf-8?q?=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B?= =?utf-8?q?=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B?= =?utf-8?q?=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B?= =?utf-8?q?=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B?= =?utf-8?q?=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B?= =?utf-8?q?=E2=80=8Biy?= <sugkiy@protonmail.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove postPatch
-Date: Wed, 10 Nov 2021 11:42:47 +0000
-Message-ID: <145345.patch.7d89527001cf@nixpkgs.nixlore.dev>
-In-Reply-To: <145345@nixpkgs.nixlore.dev>
-References: <145345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] google-cloud-sdk: 362.0.0 -> 365.0.0 and add update script
+Date: Wed, 10 Nov 2021 11:45:13 +0000
+Message-ID: <145346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145345/commits/7d89527001cfbda0c343cf4d88c261fa2a088b4e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145346
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kate is meant to be set the default editor after installing.
-Also this makes Kwrite to be considered before Kate, so it's useless.
----
- pkgs/applications/kde/kate.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+###### Motivation for this change
+* Upstream update: [Release notes for 364.0.0](https://cloud.google.com/sdk/docs/release-notes#36400_2021-11-09)
+* Upstream update: [Release ntoes for 365.0.0](https://cloud.google.com/sdk/docs/release-notes#36500_2021-11-16)
+* Add update script
 
-diff --git a/pkgs/applications/kde/kate.nix b/pkgs/applications/kde/kate.nix
-index 713d7dbe830c..9a90ff88ae33 100644
---- a/pkgs/applications/kde/kate.nix
-+++ b/pkgs/applications/kde/kate.nix
-@@ -16,16 +16,6 @@ mkDerivation {
-     maintainers = [ lib.maintainers.ttuegel ];
-   };
- 
--  # InitialPreference values are too high and end up making kate &
--  # kwrite defaults for anything considered text/plain. Resetting to
--  # 1, which is the default.
--  postPatch = ''
--    substituteInPlace kate/data/org.kde.kate.desktop \
--      --replace InitialPreference=9 InitialPreference=1
--    substituteInPlace kwrite/data/org.kde.kwrite.desktop \
--      --replace InitialPreference=8 InitialPreference=1
--  '';
--
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-     libgit2
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145346
+base-commit: 98747f27ecfee70c8c97b195cbb94df80a074dda
