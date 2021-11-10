@@ -1,17 +1,25 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Wed, 10 Nov 2021 15:06:54 +0000
-Message-ID: <144197.c965351423@nixpkgs.nixlore.dev>
-In-Reply-To: <144197@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dhallPackages.dhallDirectoryToNix: add function to turn a directory of Dhall files into Nix
+Date: Wed, 10 Nov 2021 16:12:06 +0000
+Message-ID: <144076.rc746747162@nixpkgs.nixlore.dev>
+In-Reply-To: <144076.patch.a1933f6a9d06@nixpkgs.nixlore.dev>
+References: <144076@nixpkgs.nixlore.dev> <144076.patch.a1933f6a9d06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-965351423
-X-GitHub-Login: thufschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144076#discussion_r746747162
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For the fix, [Eelco suggests `--store`](https://github.com/NixOS/nix/pull/5529#discussion_r746537748) instead. Did you try that?
+> diff --git a/pkgs/top-level/dhall-packages.nix b/pkgs/top-level/dhall-packages.nix
+> @@ -20,13 +20,17 @@ let
+>        buildDhallUrl =
+>          callPackage ../development/interpreters/dhall/build-dhall-url.nix { };
+>  
+> +      generateDhallDirectoryPackage =
+> +        callPackage ../development/interpreters/dhall/generate-dhall-directory-package.nix { };
 
-I didn’t try it, but I think this isn’t gonna work, because `--store foo` will bind-mount `foo` on top of `/nix` (so hide `$src`). `--store local?store=$PWD/.store` should work, but it’s essentially the same as setting `NIX_STORE_DIR`
+```suggestion
+      generateDhallDirectoryPackage = callPackage ../development/interpreters/dhall/generate-dhall-directory-package.nix { };
+```
