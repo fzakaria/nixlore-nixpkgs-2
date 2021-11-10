@@ -1,23 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] isl_x_x: fix tarball urls
-Date: Wed, 10 Nov 2021 19:22:24 +0000
-Message-ID: <144642.rc746917666@nixpkgs.nixlore.dev>
-In-Reply-To: <144642.patch.44c8a6bf4d1f@nixpkgs.nixlore.dev>
-References: <144642@nixpkgs.nixlore.dev> <144642.patch.44c8a6bf4d1f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next: 21.11 iteration 1
+Date: Wed, 10 Nov 2021 19:27:40 +0000
+Message-ID: <144730.r803052958@nixpkgs.nixlore.dev>
+In-Reply-To: <144730@nixpkgs.nixlore.dev>
+References: <144730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144642#discussion_r746917666
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730#pullrequestreview-803052958
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/isl/0.11.1.nix b/pkgs/development/libraries/isl/0.11.1.nix
-> @@ -4,7 +4,7 @@ stdenv.mkDerivation {
->    name = "isl-0.11.1"; # CLooG 0.16.3 fails to build with ISL 0.08.
->  
->    src = fetchurl {
-> -    url = "https://src.fedoraproject.org/repo/pkgs/gcc/isl-0.11.1.tar.bz2/bce1586384d8635a76d2f017fb067cd2/isl-0.11.1.tar.bz2";
-> +    url = "https://libisl.sourceforge.io/isl-0.11.1.tar.bz2";
+Approved.
 
-Please substitute the version.
+From the linux side, this has 0 x86_64-linux build regressions:
+
+```
+$ nix-env --option system x86_64-linux -f /home/jon/.cache/nixpkgs-review/pr-144730-1/nixpkgs -qaP --xml --out-path --show-trace --meta
+10 packages added:
+icu69 (init at 69.1) lldb_12 (init at 12.0.1) lvm2-2_02 (init at 2.02.187) protobuf3_18 (init at 3.18.1) python38Packages.ruamel_base (init at 1.0.0) python38Packages.ruamel_yaml (init at 0.17.16) python38Packages.ruamel_yaml_clib (init at 0.2.4) python39Packages.ruamel_base (init at 1.0.0) python39Packages.ruamel_yaml (init at 0.17.16) python39Packages.ruamel_yaml_clib (init at 0.2.4)
+
+35607 packages updated:
+...
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
