@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.valentjn.vscode-ltex: init at 13.0.0
-Date: Wed, 10 Nov 2021 09:10:48 +0000
-Message-ID: <145001.merged.1636535448@nixpkgs.nixlore.dev>
-In-Reply-To: <145001@nixpkgs.nixlore.dev>
-References: <145001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devilutionx: minor cleanup after review
+Date: Wed, 10 Nov 2021 09:43:36 +0000
+Message-ID: <144999.c964951798@nixpkgs.nixlore.dev>
+In-Reply-To: <144999@nixpkgs.nixlore.dev>
+References: <144999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144999#issuecomment-964951798
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcea841e10e134d5969b8816d032fd6cd1edd6b8.
+If you do nix-collect-garbage the build cache should be removed.
+
+Also you only need a GITHUB_TOKEN if you want to interact with GitHub or are rate limited.
