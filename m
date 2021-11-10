@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmpmail: unstable-2021-02-10 -> 1.1.4
-Date: Wed, 10 Nov 2021 06:22:25 +0000
-Message-ID: <145278.r802178115@nixpkgs.nixlore.dev>
-In-Reply-To: <145278@nixpkgs.nixlore.dev>
-References: <145278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliscord: init at unstable-2020-12-08
+Date: Wed, 10 Nov 2021 06:23:47 +0000
+Message-ID: <145280.r802178789@nixpkgs.nixlore.dev>
+In-Reply-To: <145280@nixpkgs.nixlore.dev>
+References: <145280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145278#pullrequestreview-802178115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145280#pullrequestreview-802178789
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,9 +15,13 @@ Content-Transfer-Encoding: 8bit
 Approved.
 
 LGTM
+shows usage
 
-Result of nixpkgs-review pr 145278 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+```
+https://github.com/NixOS/nixpkgs/pull/145280
 
-- tmpmail
+1 package built:
+cliscord
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
