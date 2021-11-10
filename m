@@ -1,49 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] todoman: cleanup
-Date: Wed, 10 Nov 2021 16:18:08 +0000
-Message-ID: <145378.patch.d5410e5fa611@nixpkgs.nixlore.dev>
-In-Reply-To: <145378@nixpkgs.nixlore.dev>
-References: <145378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zita-resampler: patchPhase -> postPatch
+Date: Wed, 10 Nov 2021 16:18:09 +0000
+Message-ID: <145379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145378/commits/d5410e5fa611652f8e96300727cb1107cf98526c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145379
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/todoman/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/todoman/default.nix b/pkgs/applications/office/todoman/default.nix
-index 8c7b4ee43842..78d306206e78 100644
---- a/pkgs/applications/office/todoman/default.nix
-+++ b/pkgs/applications/office/todoman/default.nix
-@@ -4,14 +4,12 @@
- , installShellFiles
- , jq
- }:
--let
--  inherit (python3.pkgs) buildPythonApplication fetchPypi setuptools-scm;
--in
--buildPythonApplication rec {
-+
-+python3.pkgs.buildPythonApplication rec {
-   pname = "todoman";
-   version = "4.0.0";
- 
--  src = fetchPypi {
-+  src = python3.pkgs.fetchPypi {
-     inherit pname version;
-     sha256 = "4c4d0c6533da8d553f3dd170c9c4ff3752eb11fd7177ee391414a39adfef60ad";
-   };
-@@ -20,7 +18,7 @@ buildPythonApplication rec {
- 
-   nativeBuildInputs = [
-     installShellFiles
--    setuptools-scm
-+    python3.pkgs.setuptools-scm
-   ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145379
+base-commit: b3f59f2089722ec4f0d4a032d329d33ddd63a226
