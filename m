@@ -1,15 +1,24 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: init at 1.62.0
-Date: Wed, 10 Nov 2021 21:45:23 +0000
-Message-ID: <145012.c965774339@nixpkgs.nixlore.dev>
-In-Reply-To: <145012@nixpkgs.nixlore.dev>
-References: <145012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino: use buildFHSUserEnv to support compilation of boards
+Date: Wed, 10 Nov 2021 21:52:58 +0000
+Message-ID: <144772.rc747014711@nixpkgs.nixlore.dev>
+In-Reply-To: <144772.rc745760937@nixpkgs.nixlore.dev>
+References: <144772@nixpkgs.nixlore.dev> <144772.rc745760937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145012#issuecomment-965774339
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144772#discussion_r747014711
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dguenther I'm sitting through a massive re-build, anything I should know for testing this? I was using this with code-server: https://github.com/cole-mickens/nixcfg/blob/43157e176fbf5914f31f7343cc29b9c24d7e4688/modules/code-server.nix (found somewhere online)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1255,7 +1255,9 @@ with pkgs;
+>  
+>    arduino-cli = callPackage ../development/embedded/arduino/arduino-cli { };
+>  
+> -  arduino-core = callPackage ../development/embedded/arduino/arduino-core { };
+> +  arduinoPackages = dontRecurseIntoAttrs (callPackage ../development/embedded/arduino/arduino-core { });
+
+:open_mouth:  in the "Conversations" it does show up, but in "Files changed"/"Commits" it does not show up.
+why is it not showing "outdated"?
