@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.23.0 -> 5.23.1
-Date: Wed, 10 Nov 2021 21:54:42 +0000
-Message-ID: <145412.merged.1636581282@nixpkgs.nixlore.dev>
-In-Reply-To: <145412@nixpkgs.nixlore.dev>
-References: <145412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: fix youtube.com download throttling
+Date: Wed, 10 Nov 2021 21:54:43 +0000
+Message-ID: <145422.c965779863@nixpkgs.nixlore.dev>
+In-Reply-To: <145422@nixpkgs.nixlore.dev>
+References: <145422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145412
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145422#issuecomment-965779863
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8506b65b03ab7b8331855849b6ac509cbe2cb0c.
+@thiagokokada No, I believe yt-dlp already has been patched upstream so it won't be throttled.
