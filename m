@@ -1,39 +1,54 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.harpoon: init at 2021-11-09
-Date: Wed, 10 Nov 2021 22:43:44 +0000
-Message-ID: <145428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.harpoon: init at 2021-11-09
+Date: Wed, 10 Nov 2021 22:43:45 +0000
+Message-ID: <145428.patch.920625bdf8a9@nixpkgs.nixlore.dev>
+In-Reply-To: <145428@nixpkgs.nixlore.dev>
+References: <145428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145428/commits/920625bdf8a90f4f5e2acc355f9e9f5853021076
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add https://github.com/ThePrimeagen/harpoon
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145428
-base-commit: 06449fce5b7a6065e93c401060c7a8ea425e111a
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 50ea99b15592..6bb4eba7fb4f 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2385,6 +2385,18 @@ final: prev:
+     meta.homepage = "https://github.com/junegunn/gv.vim/";
+   };
+ 
++  harpoon = buildVimPluginFrom2Nix {
++    pname = "harpoon";
++    version = "2021-11-09";
++    src = fetchFromGitHub {
++      owner = "ThePrimeagen";
++      repo = "harpoon";
++      rev = "57819752e62251f9488a95fea1690bb62547bd2a";
++      sha256 = "0x5x6jmz31aclai0l2dplr0y16f97jb40cgvnrx8mr5gb0s5i7sc";
++    };
++    meta.homepage = "https://github.com/ThePrimeagen/harpoon/";
++  };
++
+   haskell-vim = buildVimPluginFrom2Nix {
+     pname = "haskell-vim";
+     version = "2021-01-19";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 3c00bc328f38..0438506633f7 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -744,6 +744,7 @@ tex/vimpreviewpandoc
+ Th3Whit3Wolf/one-nvim@main
+ theHamsta/nvim-dap-virtual-text
+ ThePrimeagen/git-worktree.nvim
++ThePrimeagen/harpoon
+ theprimeagen/refactoring.nvim
+ ThePrimeagen/vim-apm
+ thinca/vim-ft-diff_fold
