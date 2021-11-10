@@ -1,24 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ralfbiedert" <ralfbiedert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] mesa: /run/opengl-driver in gbm-backend-paths
-Date: Wed, 10 Nov 2021 21:07:38 +0000
-Message-ID: <145319.rc746985986@nixpkgs.nixlore.dev>
-In-Reply-To: <145319.rc746952054@nixpkgs.nixlore.dev>
-References: <145319@nixpkgs.nixlore.dev> <145319.rc746952054@nixpkgs.nixlore.dev>
+Subject: Re: Podman oci-containers won't start on ZFS
+Date: Wed, 10 Nov 2021 21:07:54 +0000
+Message-ID: <145261.c965746524@nixpkgs.nixlore.dev>
+In-Reply-To: <145261@nixpkgs.nixlore.dev>
+References: <145261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145319#discussion_r746985986
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145261#issuecomment-965746524
+X-GitHub-Login: ralfbiedert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -129,6 +129,9 @@ self = stdenv.mkDerivation {
->      "-Dgallium-nine=${boolToString enableGalliumNine}" # Direct3D in Wine
->      "-Dosmesa=${boolToString enableOSMesa}" # used by wine
->      "-Dmicrosoft-clc=disabled" # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
-> +
-> +    # To enable non-mesa gbm backends to be found (e.g. Nvidia)
-> +    "-Dgbm-backends-path=${libglvnd.driverLink}/lib/gbm:${placeholder "out"}/lib/gbm"
+Thanks for the answer! The config you posted indeed helped me to start most podman containers, but the experience was very brittle:
 
-May increase closure size unnecessarily on darwin, would be my guess?
+- Containers randomly failed to start, in my case leaving behind some ~30 mounted `ssd/root/15dc1ab3520486eaaf3d17f84a56297334c09c0bc2b600748e0cbe84b5558f8f` partitions I had to manually unmount and delete
+- The `user` setting seemingly governed podman's `-u`, which I wasn't aware existed before. This was particularly confusing since starting containers as user `2005` on my system worked, but the same container would fail when invoked with `user: "2005"';`
+- Also, I'd argue, I shouldn't have to configure any `containers.storage.settings.storage` or `podman.extraPackages` setting as my `hardware-configuration.nix` already contained `fileSystems."/".fsType = "zfs";`, so it knows it's needed. 
+
+After a few hours of fighting I ultimately gave up and reverted back to Docker.
