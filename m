@@ -1,15 +1,43 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A call for Darwin maintainers
+Subject: [PATCH 6/6] haskellPackages.purenix: add myself as a maintainer
 Date: Wed, 10 Nov 2021 05:16:54 +0000
-Message-ID: <145230.c964796376@nixpkgs.nixlore.dev>
-In-Reply-To: <145230@nixpkgs.nixlore.dev>
-References: <145230@nixpkgs.nixlore.dev>
+Message-ID: <145310.patch.3973f7a67071@nixpkgs.nixlore.dev>
+In-Reply-To: <145310@nixpkgs.nixlore.dev>
+References: <145310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-964796376
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145310/commits/3973f7a67071ac78fed257e9629df89fe9aba254
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to help any way I can!
+---
+ .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 5724dcadefc8..234b0481fa34 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -148,6 +148,7 @@ package-maintainers:
+     - password
+     - password-instances
+     - pretty-simple
++    - purenix
+     - spago
+     - termonad
+   dalpd:
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 2580927ef1f4..6c5f6d9cc509 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -218399,6 +218399,7 @@ self: {
+        executableHaskellDepends = [ base ];
+        description = "Nix backend for PureScript. Transpile PureScript code to Nix.";
+        license = lib.licenses.bsd3;
++       maintainers = with lib.maintainers; [ cdepillabout ];
+      }) {};
+ 
+   "purescheme-wai-routing-core" = callPackage
