@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.crownstone-cloud: 1.4.8 -> 1.4.9
-Date: Wed, 10 Nov 2021 10:02:52 +0000
-Message-ID: <145331.merged.1636538572@nixpkgs.nixlore.dev>
-In-Reply-To: <145331@nixpkgs.nixlore.dev>
-References: <145331@nixpkgs.nixlore.dev>
+Subject: Re: vscode-extension-rust-analyzer fails to extract
+Date: Wed, 10 Nov 2021 10:03:02 +0000
+Message-ID: <145298.c964975361@nixpkgs.nixlore.dev>
+In-Reply-To: <145298@nixpkgs.nixlore.dev>
+References: <145298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145331
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145298#issuecomment-964975361
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85b92d14be2f96baf0a4b35523d6039bf4c8983e.
+It's fixed on `master` after #142851
