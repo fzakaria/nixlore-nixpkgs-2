@@ -1,54 +1,57 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] stfl: use normal make phase
-Date: Wed, 10 Nov 2021 20:00:59 +0000
-Message-ID: <145411.patch.bbd3f7f31c22@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] telepathy.qt: cleanup inherit, update meta
+Date: Wed, 10 Nov 2021 20:01:00 +0000
+Message-ID: <145411.patch.86da7c95cd2a@nixpkgs.nixlore.dev>
 In-Reply-To: <145411@nixpkgs.nixlore.dev>
 References: <145411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145411/commits/bbd3f7f31c2233a301082d5c671c3ae7a3ce2ffc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145411/commits/86da7c95cd2a5075da6ebe20ffed1b5577b1d819
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/stfl/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ .../libraries/telepathy/qt/default.nix           | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/stfl/default.nix b/pkgs/development/libraries/stfl/default.nix
-index 20676c16b9c6..56b97235b0c1 100644
---- a/pkgs/development/libraries/stfl/default.nix
-+++ b/pkgs/development/libraries/stfl/default.nix
-@@ -10,13 +10,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/telepathy/qt/default.nix b/pkgs/development/libraries/telepathy/qt/default.nix
+index dbbaca7e11a7..f11759b01f54 100644
+--- a/pkgs/development/libraries/telepathy/qt/default.nix
++++ b/pkgs/development/libraries/telepathy/qt/default.nix
+@@ -1,20 +1,19 @@
+-{ lib, stdenv, fetchurl, cmake, qtbase, pkg-config, python3Packages, dbus-glib, dbus
++{ lib, stdenv, fetchurl, cmake, qtbase, pkg-config, python3, dbus-glib, dbus
+ , telepathy-farstream, telepathy-glib }:
  
-   buildInputs = [ ncurses libiconv ];
+-let
+-  inherit (python3Packages) python dbus-python;
+-in stdenv.mkDerivation rec {
+-  name = "telepathy-qt-0.9.8";
++stdenv.mkDerivation rec {
++  pname = "telepathy-qt";
++  version = "0.9.8";
  
--  buildPhase = ''
-+  preBuild = ''
-     sed -i s/gcc/cc/g Makefile
-     sed -i s%ncursesw/ncurses.h%ncurses.h% stfl_internals.h
--  '' + ( lib.optionalString stdenv.isDarwin ''
-+  '' + lib.optionalString stdenv.isDarwin ''
-     sed -i s/-soname/-install_name/ Makefile
--  '' ) + ''
--    make
-   '';
+   src = fetchurl {
+-    url = "https://telepathy.freedesktop.org/releases/telepathy-qt/${name}.tar.gz";
++    url = "https://telepathy.freedesktop.org/releases/telepathy-qt/telepathy-qt-${version}.tar.gz";
+     sha256 = "bf8e2a09060addb80475a4938105b9b41d9e6837999b7a00e5351783857e18ad";
+   };
  
-   installPhase = ''
-@@ -26,11 +24,11 @@ stdenv.mkDerivation rec {
-     ln -s $out/lib/libstfl.so.0.24 $out/lib/libstfl.so.0
-   '';
+-  nativeBuildInputs = [ cmake pkg-config python ];
++  nativeBuildInputs = [ cmake pkg-config python3 ];
+   propagatedBuildInputs = [ qtbase telepathy-farstream telepathy-glib ];
+   buildInputs = [ dbus-glib ];
+-  checkInputs = [ dbus.daemon dbus-python ];
++  checkInputs = [ dbus.daemon python3.pkgs.dbus-python ];
  
--  meta = {
-+  meta = with lib; {
-     homepage    = "http://www.clifford.at/stfl/";
-     description = "A library which implements a curses-based widget set for text terminals";
--    maintainers = with lib.maintainers; [ lovek323 ];
--    license     = lib.licenses.lgpl3;
--    platforms   = lib.platforms.unix;
-+    maintainers = with maintainers; [ lovek323 ];
-+    license     = licenses.lgpl3;
-+    platforms   = platforms.unix;
+   # No point in building tests if they are not run
+   # On 0.9.7, they do not even build with QT4
+@@ -29,5 +28,6 @@ in stdenv.mkDerivation rec {
+     homepage = "https://telepathy.freedesktop.org/components/telepathy-qt/";
+     license = licenses.lgpl21;
+     platforms = platforms.linux;
++    maintainers = with maintainers; [ ];
    };
  }
