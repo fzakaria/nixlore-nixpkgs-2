@@ -1,45 +1,31 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests: fixes for Nix 2.4
-Date: Wed, 10 Nov 2021 23:58:44 +0000
-Message-ID: <145437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/test/boot: nix verify -> nix store verify
+Date: Wed, 10 Nov 2021 23:58:45 +0000
+Message-ID: <145437.patch.6a4d2207b12c@nixpkgs.nixlore.dev>
+In-Reply-To: <145437@nixpkgs.nixlore.dev>
+References: <145437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145437/commits/6a4d2207b12c10b768a70f5d57d7dc2e216414eb
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Some aditional fixes for the 2.4 bump.
-
-nixos-option is broken and needs to be updated to 2.4
-
-- nixos/test/boot: nix verify -> nix store verify
-- nixos/tests/installer: comment out nixos-option test for now
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145437
-base-commit: 523850d2466cb6c3d61ad1f3bc0deff55db8adec
+ nixos/tests/boot.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
+index e8440598a822..9945a1dcd62f 100644
+--- a/nixos/tests/boot.nix
++++ b/nixos/tests/boot.nix
+@@ -36,7 +36,7 @@ let
+             machine = create_machine(${machineConfig})
+             machine.start()
+             machine.wait_for_unit("multi-user.target")
+-            machine.succeed("nix verify -r --no-trust /run/current-system")
++            machine.succeed("nix store verify --no-trust -r --option experimental-features nix-command /run/current-system")
+ 
+             with subtest("Check whether the channel got installed correctly"):
+                 machine.succeed("nix-instantiate --dry-run '<nixpkgs>' -A hello")
