@@ -1,39 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.crownstone-cloud: 1.4.8 -> 1.4.9
-Date: Wed, 10 Nov 2021 09:34:14 +0000
-Message-ID: <145331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.crownstone-cloud: 1.4.8 -> 1.4.9
+Date: Wed, 10 Nov 2021 09:34:15 +0000
+Message-ID: <145331.patch.b79219bf390a@nixpkgs.nixlore.dev>
+In-Reply-To: <145331@nixpkgs.nixlore.dev>
+References: <145331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145331/commits/b79219bf390ad1de1e801c4b33f3af48e9cb633b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release1.4.9
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145331
-base-commit: 51521c63484b162e3506499791c8fb6622df9981
+ .../python-modules/crownstone-cloud/default.nix          | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/crownstone-cloud/default.nix b/pkgs/development/python-modules/crownstone-cloud/default.nix
+index 882f7d95df57..8b02eaa58961 100644
+--- a/pkgs/development/python-modules/crownstone-cloud/default.nix
++++ b/pkgs/development/python-modules/crownstone-cloud/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "crownstone-cloud";
+-  version = "1.4.8";
++  version = "1.4.9";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "crownstone";
+     repo = "crownstone-lib-python-cloud";
+     rev = version;
+-    sha256 = "sha256-iHn4g52/QM0TS/flKkcFrX6IFrCjiXUxcjVLHNg6tVo=";
++    sha256 = "sha256-CS1zeQiWPnsGCWixCsN9sz08mPORW5sVqIpSFPh0Qt0=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -32,11 +32,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = [
+-    # https://github.com/crownstone/crownstone-lib-python-cloud/issues/1
+-    "test_data_structure"
+-  ];
+-
+   postPatch = ''
+     sed -i '/codecov/d' requirements.txt
+   '';
