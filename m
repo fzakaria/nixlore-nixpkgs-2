@@ -1,35 +1,52 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.deepdiff: fix tests on darwin
-Date: Wed, 10 Nov 2021 19:07:28 +0000
-Message-ID: <145398.patch.5e74077c3fef@nixpkgs.nixlore.dev>
-In-Reply-To: <145398@nixpkgs.nixlore.dev>
-References: <145398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plymouth: unstable-2020-12-07 -> unstable-2021-10-18
+Date: Wed, 10 Nov 2021 19:07:42 +0000
+Message-ID: <145395.c965653088@nixpkgs.nixlore.dev>
+In-Reply-To: <145395@nixpkgs.nixlore.dev>
+References: <145395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145398/commits/5e74077c3fef465c8b4ded7b3c50638f49dc4f3c
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145395#issuecomment-965653088
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-problems arising from assuming a fixed tmp location
----
- pkgs/development/python-modules/deepdiff/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/deepdiff/default.nix b/pkgs/development/python-modules/deepdiff/default.nix
-index 199894f13201..67f5347e1e7e 100644
---- a/pkgs/development/python-modules/deepdiff/default.nix
-+++ b/pkgs/development/python-modules/deepdiff/default.nix
-@@ -23,6 +23,11 @@ buildPythonPackage rec {
-     sha256 = "sha256-ysaIeVefsTX7ZubOXaEzeS1kMyBp4/w3SHNFxsGVhzY=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace tests/test_command.py \
-+      --replace '/tmp/' "$TMPDIR/"
-+  '';
-+
-   propagatedBuildInputs = [
-     click
-     ordered-set
+  4 packages marked as broken and skipped:
+
+- libsForQt512.breeze-plymouth
+- libsForQt514.breeze-plymouth
+- xmonad_log_applet
+- xmonad_log_applet_gnome3
+
+  27 packages built:
+
+- adapta-gtk-theme
+- breeze-plymouth (libsForQt5.breeze-plymouth)
+- chrome-gnome-shell
+- gnome.gdm
+- gnome.gnome-applets
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-panel
+- gnome.gnome-session
+- gnome.gnome-shell
+- gnome.gnome-terminal
+- gnome.gnome-tweak-tool
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- lightdm
+- lightdm-enso-os-greeter
+- lightdm-mini-greeter
+- lightdm-tiny-greeter
+- lightdm_gtk_greeter
+- lightdm_qt
+- pantheon.elementary-greeter
+- pantheon.elementary-session-settings
+- phosh
+- plymouth
+- vimix-gtk-themes
+- whitesur-gtk-theme
