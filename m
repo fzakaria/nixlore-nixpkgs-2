@@ -1,40 +1,47 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openttd: 12.0 -> 12.1, openttd-jgrpp: 0.43.1 -> 0.44.0
-Date: Wed, 10 Nov 2021 09:10:09 +0000
-Message-ID: <145328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openttd: 12.0 -> 12.1
+Date: Wed, 10 Nov 2021 09:10:10 +0000
+Message-ID: <145328.patch.d60b95168e47@nixpkgs.nixlore.dev>
+In-Reply-To: <145328@nixpkgs.nixlore.dev>
+References: <145328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145328/commits/d60b95168e471178e7c7bb23f9c959e02d7330a2
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://cdn.openttd.org/openttd-releases/12.1/changelog.txt
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145328
-base-commit: ae46c29140a550114e7dd80d69d4b44415b57c5f
+ pkgs/games/openttd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
+index 8953ff94e16c..3219ec50760d 100644
+--- a/pkgs/games/openttd/default.nix
++++ b/pkgs/games/openttd/default.nix
+@@ -11,8 +11,8 @@ let
+   };
+ 
+   opensfx = fetchzip {
+-    url = "https://cdn.openttd.org/opensfx-releases/1.0.2/opensfx-1.0.2-all.zip";
+-    sha256 = "sha256-yRCb49/k8uUUAe9VzUG0LQaBDFP7n9QdrLSJDIthdbA=";
++    url = "https://cdn.openttd.org/opensfx-releases/1.0.3/opensfx-1.0.3-all.zip";
++    sha256 = "sha256-QmfXizrRTu/fUcVOY7tCndv4t4BVW+fb0yUi8LgSYzM=";
+   };
+ 
+   openmsx = fetchzip {
+@@ -29,11 +29,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "openttd";
+-  version = "12.0";
++  version = "12.1";
+ 
+   src = fetchurl {
+     url = "https://cdn.openttd.org/openttd-releases/${version}/${pname}-${version}-source.tar.xz";
+-    sha256 = "sha256-u6D9OADfA3AlnmQtJR82LHwAtHii41Mfa6f4TBwrMtw=";
++    sha256 = "sha256-JYv1uZgwEIkLoQUYtQa8SrgPfAjM7FlJfpulWkqj5+M=";
+   };
+ 
+   nativeBuildInputs = [ cmake makeWrapper ];
