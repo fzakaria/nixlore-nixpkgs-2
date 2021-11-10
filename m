@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
-Date: Wed, 10 Nov 2021 12:43:42 +0000
-Message-ID: <145296.rc746550768@nixpkgs.nixlore.dev>
+Date: Wed, 10 Nov 2021 12:44:02 +0000
+Message-ID: <145296.rc746550993@nixpkgs.nixlore.dev>
 In-Reply-To: <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
 References: <145296@nixpkgs.nixlore.dev> <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746550768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746550993
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,11 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/orphans.nix b/lib/orphans.nix
 > @@ -0,0 +1,43 @@
-> [...]
-> +              maxDepth = maxDepth - 1;
-> +            }
-> +          );
-> +        in optional (exprRes.success && !isSelfReference) exprRes.value
-> +      ) node;
-> +      branchLists = attrValues branchAttrs;
-> +    in flatten branchLists
-> +  else [];
+> +{ lib }:
+> +let
+> +  inherit (lib) types optional isDerivation;
+> +  inherit (lib.lists) flatten any;
+> +  inherit (lib.asserts) assertMsg;
+> +  inherit (builtins) hasAttr length concatStringsSep mapAttrs attrValues tryEval;
 
-Maybe use lib.optional instead?
+I would prefer if we would write out lib and use with builtins;
