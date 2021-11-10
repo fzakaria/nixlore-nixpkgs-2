@@ -1,29 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
-Date: Wed, 10 Nov 2021 20:28:41 +0000
-Message-ID: <145296.rc746961495@nixpkgs.nixlore.dev>
-In-Reply-To: <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
-References: <145296@nixpkgs.nixlore.dev> <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Kuma: init at 1.4.0 (missing components)
+Date: Wed, 10 Nov 2021 20:32:13 +0000
+Message-ID: <145166.c965722994@nixpkgs.nixlore.dev>
+In-Reply-To: <145166@nixpkgs.nixlore.dev>
+References: <145166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r746961495
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145166#issuecomment-965722994
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/orphans.nix b/lib/orphans.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +    => 0
-> +    maintainersLength {}
-> +    => error: listMaintainers must receive a package
-> +  */
-> +  maintainersLength = p:
-> +    length (listMaintainers p);
-> +
-> +  /* Returns if a package has a maintainer (not orphan)
+Please squash the commits into one
 
-```suggestion
-  /* Returns if a package has a maintainer (i.e.: not orphan).
-```
+This is required before merge
+
+You can do this using git rebase
