@@ -1,23 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/development: rename name to pname&version part 3
-Date: Thu, 11 Nov 2021 21:23:41 +0000
-Message-ID: <145265.rc747825604@nixpkgs.nixlore.dev>
-In-Reply-To: <145265.rc747695703@nixpkgs.nixlore.dev>
-References: <145265@nixpkgs.nixlore.dev> <145265.rc747695703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add a simple builder for merging self-contained NixOS modules
+Date: Thu, 11 Nov 2021 21:26:10 +0000
+Message-ID: <145507.c966636966@nixpkgs.nixlore.dev>
+In-Reply-To: <145507@nixpkgs.nixlore.dev>
+References: <145507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145265#discussion_r747825604
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145507#issuecomment-966636966
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/2.8.nix b/pkgs/development/tools/build-managers/cmake/2.8.nix
-> @@ -56,24 +71,24 @@ stdenv.mkDerivation rec {
->      (concatMap (p: [ (p.dev or p) (p.out or p) ]) buildInputs);
->  
->    configureFlags = [
-> -    "--docdir=/share/doc/${name}"
-> +    "--docdir=/share/doc/${pname}"
-
-totally correct
+_please disregard this comment_
