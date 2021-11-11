@@ -1,37 +1,38 @@
-From: "Matthew Mazzanti" <matthew.mazzanti@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metrics: set NIX_STORE_DIR
-Date: Thu, 11 Nov 2021 17:02:44 +0000
-Message-ID: <145518.patch.a923032c74a4@nixpkgs.nixlore.dev>
-In-Reply-To: <145518@nixpkgs.nixlore.dev>
-References: <145518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nim: normalise version format
+Date: Thu, 11 Nov 2021 17:05:30 +0000
+Message-ID: <145519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145518/commits/a923032c74a4705d8ceac13a67f5cf8e7f6e708b
-X-GitHub-Login: matthewmazzanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145519
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mirror ca5ecbed4b5775f873fa15d7bf064b00d9e2862a to workaround
-NIX_STATE_DIR errors.
+###### Motivation for this change
 
-As with the other workaround, see:
-https://github.com/NixOS/nix/issues/5495#issuecomment-963949707
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/metrics.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/metrics.nix b/pkgs/top-level/metrics.nix
-index c045439da1ab..1decb810f973 100644
---- a/pkgs/top-level/metrics.nix
-+++ b/pkgs/top-level/metrics.nix
-@@ -8,7 +8,8 @@ runCommand "nixpkgs-metrics"
-     #requiredSystemFeatures = [ "benchmark" ]; # dedicated machine, by @vcunat last time
-   }
-   ''
--    export NIX_STATE_DIR=$TMPDIR
-+    export NIX_STORE_DIR=$TMPDIR/store
-+    export NIX_STATE_DIR=$TMPDIR/state
-     export NIX_PAGER=
-     nix-store --init
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/145519
+base-commit: a7b43a222b87585fb166662460d3cef875370e5c
