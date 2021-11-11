@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octoprint.python.pkgs.octolapse: init at 0.4.1
-Date: Tue, 09 Nov 2021 21:25:29 +0000
-Message-ID: <136513.rc746058617@nixpkgs.nixlore.dev>
-In-Reply-To: <136513.patch.2fe87635b523@nixpkgs.nixlore.dev>
-References: <136513@nixpkgs.nixlore.dev> <136513.patch.2fe87635b523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calls: 0.3.1 -> 41.1
+Date: Thu, 11 Nov 2021 13:17:03 +0000
+Message-ID: <136537.rc747490697@nixpkgs.nixlore.dev>
+In-Reply-To: <136537.rc744271313@nixpkgs.nixlore.dev>
+References: <136537@nixpkgs.nixlore.dev> <136537.rc744271313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136513#discussion_r746058617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136537#discussion_r747490697
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-> @@ -399,6 +399,27 @@ in {
+> diff --git a/pkgs/applications/networking/calls/default.nix b/pkgs/applications/networking/calls/default.nix
+> @@ -62,11 +64,17 @@ stdenv.mkDerivation rec {
 > [...]
-> +    src = fetchFromGitHub {
-> +      owner = "FormerLurker";
-> +      repo = pname;
-> +      rev = "v${version}";
-> +      sha256 = "13q20g7brabplc198jh67lk65rn140r8217iak9b2jy3in8fggv4";
-> +    };
-> +
-> +    propagatedBuildInputs = with super; [ awesome-slugify setuptools pillow sarge six psutil file-read-backwards ];
+> +    gst_all_1.gst-plugins-good
+> +    gst_all_1.gst-plugins-bad
+> +    gst_all_1.gst-plugins-ugly
+>      feedbackd
+>      callaudiod
+>      gtk3
+>      libpeas
+>      libgdata # required by some dependency transitively
 
-Can we add a pythonImportsCheck?
+It would be nice to know which other packages makes this a transitively dependency so that we can propagate it there. If we know the package we can open another PR which cleans up similar workarounds.
