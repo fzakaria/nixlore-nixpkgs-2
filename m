@@ -1,24 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino: use buildFHSUserEnv to support compilation of boards
-Date: Thu, 11 Nov 2021 12:07:17 +0000
-Message-ID: <144772.rc747445052@nixpkgs.nixlore.dev>
-In-Reply-To: <144772.rc745760937@nixpkgs.nixlore.dev>
-References: <144772@nixpkgs.nixlore.dev> <144772.rc745760937@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 21.11
+Date: Thu, 11 Nov 2021 12:09:26 +0000
+Message-ID: <144627.c966251037@nixpkgs.nixlore.dev>
+In-Reply-To: <144627@nixpkgs.nixlore.dev>
+References: <144627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144772#discussion_r747445052
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144627#issuecomment-966251037
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1255,7 +1255,9 @@ with pkgs;
->  
->    arduino-cli = callPackage ../development/embedded/arduino/arduino-cli { };
->  
-> -  arduino-core = callPackage ../development/embedded/arduino/arduino-core { };
-> +  arduinoPackages = dontRecurseIntoAttrs (callPackage ../development/embedded/arduino/arduino-core { });
-
-sorry for the misunderstanding.
-It does not compile without. Either I am doing it wrong, or it is needed.
+@kira-bruneau, IME, especially with Python that usually comes down to the Hydra builders using HFS+, which is case-insensitive and uses unicode normal form D (NFD). So anything where unicode strings are compared to file names can be tedious.
