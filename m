@@ -1,40 +1,44 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yoda-with-root: fix sandboxed build
-Date: Thu, 11 Nov 2021 22:56:48 +0000
-Message-ID: <145554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yoda-with-root: fix sandboxed build
+Date: Thu, 11 Nov 2021 22:56:49 +0000
+Message-ID: <145554.patch.1c6dc994a853@nixpkgs.nixlore.dev>
+In-Reply-To: <145554@nixpkgs.nixlore.dev>
+References: <145554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145554/commits/1c6dc994a85365509cd5b7b11894613c65c44ca7
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Should help with #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145554
-base-commit: 9cad36c40accad65c59368c6b9d27b3d99268e41
+ pkgs/development/libraries/physics/yoda/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/physics/yoda/default.nix b/pkgs/development/libraries/physics/yoda/default.nix
+index 6fb9b9560aae..a804766b85dc 100644
+--- a/pkgs/development/libraries/physics/yoda/default.nix
++++ b/pkgs/development/libraries/physics/yoda/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, python, root, makeWrapper, zlib, withRootSupport ? false }:
++{ lib, stdenv, fetchurl, fetchpatch, python, root, makeWrapper, zlib, withRootSupport ? false }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "yoda";
+@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-xhagWmVlvlsayL0oWTihoxhq0ejejEACCsdQqFN1HUw=";
+   };
+ 
++  patches = [
++    # Prevent ROOT from initializing X11 or Cocoa (helps with sandboxing)
++    (fetchpatch {
++      url = "https://gitlab.com/hepcedar/yoda/-/commit/36c035f4f0385dec58702f09564ca66a14ca2c3e.diff";
++      sha256 = "sha256-afB+y33TVNJtxY5As18EcutJEGDE4g0UzMxzA+YgICk=";
++      excludes = [ "ChangeLog" ];
++    })
++  ];
++
+   nativeBuildInputs = with python.pkgs; [ cython makeWrapper ];
+   buildInputs = [ python ]
+     ++ (with python.pkgs; [ numpy matplotlib ])
