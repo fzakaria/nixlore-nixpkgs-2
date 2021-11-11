@@ -1,12 +1,12 @@
 From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfs: unlock for 5.15
-Date: Thu, 11 Nov 2021 07:42:17 +0000
-Message-ID: <145458.rc747268281@nixpkgs.nixlore.dev>
+Date: Thu, 11 Nov 2021 07:48:15 +0000
+Message-ID: <145458.rc747271465@nixpkgs.nixlore.dev>
 In-Reply-To: <145458.rc747267836@nixpkgs.nixlore.dev>
 References: <145458@nixpkgs.nixlore.dev> <145458.rc747267836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145458#discussion_r747268281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145458#discussion_r747271465
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    version = "2021-11-04";
 > +    rev = "4b87c1981d47655fd2eec2fb95179818240c4945";
 
-@zhaofengli can say more about this.
+See also https://github.com/NixOS/nixpkgs/pull/136340
