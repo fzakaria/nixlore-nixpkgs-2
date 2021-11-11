@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hardware/gnupg-ccid: init udev rules
-Date: Thu, 11 Nov 2021 00:34:02 +0000
-Message-ID: <121085.rc747115049@nixpkgs.nixlore.dev>
-In-Reply-To: <121085.patch.58a85eb2224d@nixpkgs.nixlore.dev>
-References: <121085@nixpkgs.nixlore.dev> <121085.patch.58a85eb2224d@nixpkgs.nixlore.dev>
+Date: Thu, 11 Nov 2021 00:42:11 +0000
+Message-ID: <121085.rc747117953@nixpkgs.nixlore.dev>
+In-Reply-To: <121085.rc747115049@nixpkgs.nixlore.dev>
+References: <121085@nixpkgs.nixlore.dev> <121085.rc747115049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121085#discussion_r747115049
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121085#discussion_r747117953
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  scdaemonRules = builtins.fetchurl {
 
-```suggestion
-  scdaemonRules = pkgs.fetchurl {
-```
+done
