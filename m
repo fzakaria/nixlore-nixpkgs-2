@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Staging cleanup
-Date: Thu, 11 Nov 2021 10:25:28 +0000
-Message-ID: <145405.c966184940@nixpkgs.nixlore.dev>
-In-Reply-To: <145405@nixpkgs.nixlore.dev>
-References: <145405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: unlock for 5.15
+Date: Thu, 11 Nov 2021 10:28:40 +0000
+Message-ID: <145458.rc747382009@nixpkgs.nixlore.dev>
+In-Reply-To: <145458.rc747267836@nixpkgs.nixlore.dev>
+References: <145458@nixpkgs.nixlore.dev> <145458.rc747267836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145405#issuecomment-966184940
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145458#discussion_r747382009
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One syntax error, otherwise, this PR looks good to me.
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -226,17 +226,17 @@ in {
+> [...]
+>      # this package should point to a version / git revision compatible with the latest kernel release
+>      # IMPORTANT: Always use a tagged release candidate or commits from the
+>      # zfs-<version>-staging branch, because this is tested by the OpenZFS
+>      # maintainers.
+> -    version = "2.1.1";
+> -    # rev = "0000000000000000000000000000000000000000";
+> +    version = "2021-11-04";
+> +    rev = "4b87c1981d47655fd2eec2fb95179818240c4945";
+
+I actually realized that the last release also works with 5.15.
