@@ -1,27 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-desktop: init at 1.2.0
-Date: Thu, 11 Nov 2021 17:29:22 +0000
-Message-ID: <144337.rc747689888@nixpkgs.nixlore.dev>
-In-Reply-To: <144337.rc741925588@nixpkgs.nixlore.dev>
-References: <144337@nixpkgs.nixlore.dev> <144337.rc741925588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire-media-session: 0.4.0 -> 0.4.1
+Date: Thu, 11 Nov 2021 18:00:48 +0000
+Message-ID: <144220.c966508003@nixpkgs.nixlore.dev>
+In-Reply-To: <144220@nixpkgs.nixlore.dev>
+References: <144220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144337#discussion_r747689888
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144220#issuecomment-966508003
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/firefly-desktop/default.nix b/pkgs/applications/misc/firefly-desktop/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://github.com/iotaledger/firefly/releases/download/desktop-${version}/${pname}-${version}.AppImage";
-> +    sha256 = "f3162efcf0407614fd1351af50e95ef180400b747a5cc6b82bc840828a15548d";
-> +  };
-> +  appimageContents = appimageTools.extractType2 { inherit name src; };
-> +
-> +in appimageTools.wrapType2 {
-> +  inherit name src;
-
-Done
+Superseded by #145524 which splits up the update scripts.
