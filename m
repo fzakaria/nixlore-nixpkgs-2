@@ -1,38 +1,76 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.sphinxcontrib-sphinxemoji: init at 0.2.0
-Date: Thu, 11 Nov 2021 00:52:14 +0000
-Message-ID: <145443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.sphinxcontrib-sphinxemoji: init at 0.2.0
+Date: Thu, 11 Nov 2021 00:52:15 +0000
+Message-ID: <145443.patch.a7a2773d7dda@nixpkgs.nixlore.dev>
+In-Reply-To: <145443@nixpkgs.nixlore.dev>
+References: <145443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145443/commits/a7a2773d7dda3ef377880daf6af2cadd559d66c4
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145443
-base-commit: 9226d08c7a8bdddbc93fa4ebb669e4a008408374
+ .../python-modules/sphinxemoji/default.nix    | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxemoji/default.nix
+
+diff --git a/pkgs/development/python-modules/sphinxemoji/default.nix b/pkgs/development/python-modules/sphinxemoji/default.nix
+new file mode 100644
+index 000000000000..c08dc24c84d5
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinxemoji/default.nix
+@@ -0,0 +1,37 @@
++{ lib, buildPythonPackage, fetchFromGitHub, sphinx }:
++
++buildPythonPackage rec {
++  pname = "sphinxemoji";
++  version = "0.2.0";
++
++  outputs = [ "out" "doc" ];
++
++  src = fetchFromGitHub {
++    owner = "sphinx-contrib";
++    repo = "emojicodes"; # does not match pypi name
++    rev = "v${version}";
++    sha256 = "sha256-TLhjpJpUIoDAe3RZ/7sjTgdW+5s7OpMEd1/w0NyCQ3A=";
++  };
++
++  propagatedBuildInputs = [ sphinx ];
++
++  nativeBuildInputs = [ sphinx ];
++
++  postBuild = ''
++    PYTHONPATH=$PWD:$PYTHONPATH make -C docs html
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/doc/python/$pname
++    cp -r ./docs/build/html $out/share/doc/python/$pname
++  '';
++
++  pythonImportsCheck = [ "sphinxemoji" ];
++
++  meta = with lib; {
++    description = "extension to use emoji codes in your Sphinx documentation";
++    homepage = "https://github.com/sphinx-contrib/emojicodes";
++    license = licenses.mit;
++    maintainers = with maintainers; [ kaction ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 48c5af94e954..e73940a99d01 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10392,6 +10392,8 @@ in {
+ 
+   sphinx-copybutton = callPackage ../development/python-modules/sphinx-copybutton { };
+ 
++  sphinxemoji = callPackage ../development/python-modules/sphinxemoji { };
++
+   sphinx-inline-tabs = callPackage ../development/python-modules/sphinx-inline-tabs { };
+ 
+   sphinx-jinja = callPackage ../development/python-modules/sphinx-jinja { };
