@@ -1,27 +1,15 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fiji: init at 20201104-1356
-Date: Thu, 11 Nov 2021 14:21:00 +0000
-Message-ID: <145027.rc747538800@nixpkgs.nixlore.dev>
-In-Reply-To: <145027.rc747525498@nixpkgs.nixlore.dev>
-References: <145027@nixpkgs.nixlore.dev> <145027.rc747525498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openmw: 0.46 -> 0.47
+Date: Thu, 11 Nov 2021 14:31:13 +0000
+Message-ID: <144798.c966349044@nixpkgs.nixlore.dev>
+In-Reply-To: <144798@nixpkgs.nixlore.dev>
+References: <144798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145027#discussion_r747538800
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144798#issuecomment-966349044
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/fiji/default.nix b/pkgs/applications/graphics/fiji/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +
-> +    mkdir -p $out/{bin,fiji,share/pixmaps}
-> +
-> +    cp -R * $out/fiji
-> +    rm -f $out/fiji/jars/imagej-updater-*.jar
-> +
-> +    # Disgusting hack to stop a local desktop entry being created
-> +    makeWrapper ${runtimeShell} $out/bin/fiji \
-
-I also can't bypass the launcher as it has parameters that users have come to expect, e.g. `--headless`
+So, I fixed tes3mp compilation. But I have issue going on a public server (due to a version mismatch). I'll have to fix this later (but doesn't seems worse than the current version). Also added a small patch that would allow ``tes3mp-browser`` to correctly locate the binary (instead of using the one in the current folder).
