@@ -1,83 +1,58 @@
 From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pipewire: 0.3.39 -> 0.3.40
-Date: Thu, 11 Nov 2021 17:55:29 +0000
-Message-ID: <145524.patch.c1a493bdcdeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pipewire-media-session: 0.4.0 -> 0.4.1
+Date: Thu, 11 Nov 2021 17:55:30 +0000
+Message-ID: <145524.patch.3119604c2d23@nixpkgs.nixlore.dev>
 In-Reply-To: <145524@nixpkgs.nixlore.dev>
 References: <145524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145524/commits/c1a493bdcdeb7725ea6c4d8c06cedf0280b25553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145524/commits/3119604c2d23842d9d5bf4159b036e2a67498e98
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/pipewire/default.nix            | 13 ++-----
- .../libraries/pipewire/update-pipewire.sh     | 25 +++++++++++++
- pkgs/development/libraries/pipewire/update.sh | 37 -------------------
- 3 files changed, 28 insertions(+), 47 deletions(-)
- create mode 100755 pkgs/development/libraries/pipewire/update-pipewire.sh
- delete mode 100755 pkgs/development/libraries/pipewire/update.sh
+ .../libraries/pipewire/media-session.nix      |  5 ++--
+ .../pipewire/update-media-session.sh          | 24 +++++++++++++++++++
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+ create mode 100755 pkgs/development/libraries/pipewire/update-media-session.sh
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 1f7a791471dd..cf02589792f3 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchFromGitLab
--, fetchpatch
- , removeReferencesTo
- , python3
- , meson
-@@ -63,7 +62,7 @@ let
+diff --git a/pkgs/development/libraries/pipewire/media-session.nix b/pkgs/development/libraries/pipewire/media-session.nix
+index 37daffe5c88a..47cb3b415956 100644
+--- a/pkgs/development/libraries/pipewire/media-session.nix
++++ b/pkgs/development/libraries/pipewire/media-session.nix
+@@ -20,14 +20,14 @@ let
  
    self = stdenv.mkDerivation rec {
-     pname = "pipewire";
--    version = "0.3.39";
-+    version = "0.3.40";
+     pname = "pipewire-media-session";
+-    version = "0.4.0";
++    version = "0.4.1";
  
-     outputs = [
-       "out"
-@@ -81,7 +80,7 @@ let
+     src = fetchFromGitLab {
+       domain = "gitlab.freedesktop.org";
        owner = "pipewire";
-       repo = "pipewire";
+       repo = "media-session";
        rev = version;
--      sha256 = "sha256-peTS1+NuQxZg1rrv8DrnJW5BR9yReleqooIwhZWHLjM=";
-+      sha256 = "sha256-eY6uQa4+sC6yUWhF4IpAgRoppwhHO4s5fIMXOkS0z7A=";
+-      sha256 = "sha256-zhOvBlG7DuQkJ+ZZBhBhfKwk+bbLljpt3w4JlK3cJLk=";
++      sha256 = "sha256-e537gTkiNYMz2YJrOff/MXYWVDgHZDkqkSn8Qh+7Wr4=";
      };
  
-     patches = [
-@@ -97,12 +96,6 @@ let
-       ./0090-pipewire-config-template-paths.patch
-       # Place SPA data files in lib output to avoid dependency cycles
-       ./0095-spa-data-dir.patch
--      # Fix compilation on some architectures
--      # XXX: REMOVE ON NEXT RELEASE
--      (fetchpatch {
--        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/651f0decea5f83730c271e9bed03cdd0048fcd49.diff";
--        sha256 = "1bmpi5qn750mcspaw7m57ww0503sl9781jswqby4gr0f7c5wmqvj";
--      })
-     ];
- 
      nativeBuildInputs = [
-@@ -188,7 +181,7 @@ let
+@@ -67,6 +67,7 @@ let
      '';
  
      passthru = {
--      updateScript = ./update.sh;
-+      updateScript = ./update-pipewire.sh;
++      updateScript = ./update-media-session.sh;
        tests = {
-         installedTests = nixosTests.installed-tests.pipewire;
- 
-diff --git a/pkgs/development/libraries/pipewire/update-pipewire.sh b/pkgs/development/libraries/pipewire/update-pipewire.sh
+         test-paths = callPackage ./test-paths.nix { package = self; } {
+           paths-out = [
+diff --git a/pkgs/development/libraries/pipewire/update-media-session.sh b/pkgs/development/libraries/pipewire/update-media-session.sh
 new file mode 100755
-index 000000000000..d94d39c76307
+index 000000000000..c55745815759
 --- /dev/null
-+++ b/pkgs/development/libraries/pipewire/update-pipewire.sh
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/libraries/pipewire/update-media-session.sh
+@@ -0,0 +1,24 @@
 +#!/usr/bin/env nix-shell
 +#!nix-shell -p nix-update -i bash
 +# shellcheck shell=bash
@@ -90,59 +65,15 @@ index 000000000000..d94d39c76307
 +NIXPKGS_ROOT="$(git rev-parse --show-toplevel)"
 +
 +cd "$NIXPKGS_ROOT"
-+nix-update pipewire
-+outputs=$(nix-build . -A pipewire)
++nix-update pipewire-media-session
++outputs=$(nix-build . -A pipewire-media-session)
 +for p in $outputs; do
 +    conf_files=$(find "$p/nix-support/" -name '*.conf.json')
 +    for c in $conf_files; do
 +        file_name=$(basename "$c")
-+        if [[ ! -e "nixos/modules/services/desktops/pipewire/daemon/$file_name" ]]; then
++        if [[ ! -e "nixos/modules/services/desktops/pipewire/media-session/$file_name" ]]; then
 +            echo "New file $file_name found! Add it to the module config and passthru tests!"
 +        fi
-+        install -m 0644 "$c" "nixos/modules/services/desktops/pipewire/daemon/"
++        install -m 0644 "$c" "nixos/modules/services/desktops/pipewire/media-session/"
 +    done
 +done
-+
-diff --git a/pkgs/development/libraries/pipewire/update.sh b/pkgs/development/libraries/pipewire/update.sh
-deleted file mode 100755
-index 9fc466276672..000000000000
---- a/pkgs/development/libraries/pipewire/update.sh
-+++ /dev/null
-@@ -1,37 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -p nix-update -i bash
--# shellcheck shell=bash
--
--set -o errexit -o pipefail -o nounset -o errtrace
--shopt -s inherit_errexit
--shopt -s nullglob
--IFS=$'\n'
--
--NIXPKGS_ROOT="$(git rev-parse --show-toplevel)"
--
--cd "$NIXPKGS_ROOT"
--nix-update pipewire
--outputs=$(nix-build . -A pipewire)
--for p in $outputs; do
--    conf_files=$(find "$p/nix-support/" -name '*.conf.json')
--    for c in $conf_files; do
--        file_name=$(basename "$c")
--        if [[ ! -e "nixos/modules/services/desktops/pipewire/daemon/$file_name" ]]; then
--            echo "New file $file_name found! Add it to the module config and passthru tests!"
--        fi
--        install -m 0644 "$c" "nixos/modules/services/desktops/pipewire/daemon/"
--    done
--done
--
--nix-update pipewire-media-session
--outputs=$(nix-build . -A pipewire-media-session)
--for p in $outputs; do
--    conf_files=$(find "$p/nix-support/" -name '*.conf.json')
--    for c in $conf_files; do
--        file_name=$(basename "$c")
--        if [[ ! -e "nixos/modules/services/desktops/pipewire/media-session/$file_name" ]]; then
--            echo "New file $file_name found! Add it to the module config and passthru tests!"
--        fi
--        install -m 0644 "$c" "nixos/modules/services/desktops/pipewire/media-session/"
--    done
--done
