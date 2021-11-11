@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.allure-pytest: init at 2.9.45
-Date: Thu, 11 Nov 2021 16:51:21 +0000
-Message-ID: <142396.rc747662851@nixpkgs.nixlore.dev>
+Date: Thu, 11 Nov 2021 16:51:28 +0000
+Message-ID: <142396.rc747662951@nixpkgs.nixlore.dev>
 In-Reply-To: <142396.patch.17444e7a7643@nixpkgs.nixlore.dev>
 References: <142396@nixpkgs.nixlore.dev> <142396.patch.17444e7a7643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142396#discussion_r747662851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142396#discussion_r747662951
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/allure-pytest/default.nix b/pkgs/development/python-modules/allure-pytest/default.nix
 > @@ -0,0 +1,36 @@
 > [...]
+> +, pytest
+> +}:
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "18ys5gi64jlfya6a7shj5lqhwc6cplwgyq3s2n5mg5x513g0yqi0";
-> +  };
+> +buildPythonPackage rec {
+> +  pname = "allure-pytest";
+> +  version = "2.9.45";
 > +
-> +  postPatch = ''
-> +    sed 's;"setuptools_scm";;' -i setup.py
+> +  disabled = isPy27;
 
-Please use substituteInPlace.
+Please use pythonOlder.
