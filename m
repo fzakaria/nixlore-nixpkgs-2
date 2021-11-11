@@ -1,39 +1,44 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubeprompt: 0.3.0 -> 0.4.0
-Date: Thu, 11 Nov 2021 11:11:46 +0000
-Message-ID: <145474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubeprompt: 0.3.0 -> 0.4.0
+Date: Thu, 11 Nov 2021 11:11:47 +0000
+Message-ID: <145474.patch.f23a8aeb973f@nixpkgs.nixlore.dev>
+In-Reply-To: <145474@nixpkgs.nixlore.dev>
+References: <145474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145474/commits/f23a8aeb973fc1a6344d11a6ab765cfa1e22c413
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update package
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145474
-base-commit: 592d84b591967909dc7a283b78fb6ba6b6429946
+ pkgs/development/tools/kubeprompt/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/kubeprompt/default.nix b/pkgs/development/tools/kubeprompt/default.nix
+index 7b60e870958e..3624a45f9340 100644
+--- a/pkgs/development/tools/kubeprompt/default.nix
++++ b/pkgs/development/tools/kubeprompt/default.nix
+@@ -2,17 +2,18 @@
+ 
+ buildGoModule rec {
+   pname = "kubeprompt";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jlesquembre";
+     repo = pname;
+     rev = version;
+-    sha256 = "1a0xi31bd7n2zrx2z4srhvixlbj028h63dlrjzqxgmgn2w6akbz2";
++    sha256 = "0ib61af6fwsl35gmid9jj0fp8zxgzrw4qk32r03hxzkh9g7r3kla";
+   };
+ 
+   ldflags = [
+-    "-w" "-s"
++    "-w"
++    "-s"
+     "-X github.com/jlesquembre/kubeprompt/pkg/version.Version=${version}"
+   ];
+ 
