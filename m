@@ -1,27 +1,23 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add a simple builder for merging self-contained NixOS modules
-Date: Thu, 11 Nov 2021 17:36:44 +0000
-Message-ID: <145507.rc747694757@nixpkgs.nixlore.dev>
-In-Reply-To: <145507.rc747655094@nixpkgs.nixlore.dev>
-References: <145507@nixpkgs.nixlore.dev> <145507.rc747655094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/development: rename name to pname&version part 3
+Date: Thu, 11 Nov 2021 17:38:16 +0000
+Message-ID: <145265.rc747695703@nixpkgs.nixlore.dev>
+In-Reply-To: <145265.patch.7678aa30b4f0@nixpkgs.nixlore.dev>
+References: <145265@nixpkgs.nixlore.dev> <145265.patch.7678aa30b4f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145507#discussion_r747694757
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145265#discussion_r747695703
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-zfs-image.nix b/nixos/lib/make-zfs-image.nix
-> @@ -219,23 +219,12 @@ let
-> [...]
-> -            printf "(%s)\n" "$(cat ${fileSystemsCfgFile})";
-> -            printf "(%s)\n" "$(cat ${configFile})";
-> -            echo ']; }'
-> -          ) > $out
-> -
-> -          nixpkgs-fmt $out
-> -        '';
-> +  mergedConfig = pkgs.mergeNixOSModules {
+> diff --git a/pkgs/development/tools/build-managers/cmake/2.8.nix b/pkgs/development/tools/build-managers/cmake/2.8.nix
+> @@ -56,24 +71,24 @@ stdenv.mkDerivation rec {
+>      (concatMap (p: [ (p.dev or p) (p.out or p) ]) buildInputs);
+>  
+>    configureFlags = [
+> -    "--docdir=/share/doc/${name}"
+> +    "--docdir=/share/doc/${pname}"
 
-OH! Thanks! Fixed.
+Shouldn't be `${pname}${version}` instead :thinking: ?
