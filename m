@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modprobe: add boot.initrd.extraModprobeConfig option
-Date: Thu, 11 Nov 2021 13:19:17 +0000
-Message-ID: <145013.rc747492191@nixpkgs.nixlore.dev>
-In-Reply-To: <145013.patch.1c58cdbeed88@nixpkgs.nixlore.dev>
-References: <145013@nixpkgs.nixlore.dev> <145013.patch.1c58cdbeed88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.watermark: init at 2.2.0
+Date: Thu, 11 Nov 2021 13:23:19 +0000
+Message-ID: <144892.rc747495110@nixpkgs.nixlore.dev>
+In-Reply-To: <144892.rc744150912@nixpkgs.nixlore.dev>
+References: <144892@nixpkgs.nixlore.dev> <144892.rc744150912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145013#discussion_r747492191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144892#discussion_r747495110
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/modprobe.nix b/nixos/modules/system/boot/modprobe.nix
-> @@ -50,6 +67,10 @@ with lib;
->          '')}
->          ${config.boot.extraModprobeConfig}
->        '';
-> +    environment.etc."modprobe.d/nixos-initrd.conf".text =
-> +      ''
-> +        ${config.boot.initrd.extraModprobeConfig}
-> +      '';
+> diff --git a/pkgs/development/python-modules/watermark/default.nix b/pkgs/development/python-modules/watermark/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  pname = "watermark";
+> +  version = "2.2.0";
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "rasbt";
+> +    repo = pname;
+> +    rev = "d3553b68dd30ac5b0951a6fae6083236e4c7f3bd";
 
-```suggestion
-    environment.etc."modprobe.d/nixos-initrd.conf".text = ''
-      ${config.boot.initrd.extraModprobeConfig}
-    '';
-```
+Please patch this to make auto updates work.
