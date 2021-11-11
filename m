@@ -1,32 +1,43 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libbsd: make libmd a propagated build input
-Date: Thu, 11 Nov 2021 10:42:25 +0000
-Message-ID: <145471.patch.14acb1006290@nixpkgs.nixlore.dev>
-In-Reply-To: <145471@nixpkgs.nixlore.dev>
-References: <145471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.panacotta: init at 0.1
+Date: Thu, 11 Nov 2021 10:45:11 +0000
+Message-ID: <145472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145471/commits/14acb1006290d27fa87e58f151fd483b3622b3d9
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145472
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependencies like `eid-mw` need it to include md5.h.
----
- pkgs/development/libraries/libbsd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Python API for controlling Panasonic Blu-Ray players
 
-diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-index ecea00086585..745b34226e2d 100644
---- a/pkgs/development/libraries/libbsd/default.nix
-+++ b/pkgs/development/libraries/libbsd/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   # darwin changes configure.ac which means we need to regenerate
-   # the configure scripts
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ libmd ];
-+  propagatedBuildInputs = [ libmd ];
- 
-   patches = [ ./darwin.patch ];
- 
+https://github.com/u1f35c/python-panacotta
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145472
+base-commit: 592d84b591967909dc7a283b78fb6ba6b6429946
