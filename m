@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoda: 1.9.1 -> 1.9.2
-Date: Thu, 11 Nov 2021 23:02:16 +0000
-Message-ID: <145555.closed.1636671736@nixpkgs.nixlore.dev>
-In-Reply-To: <145555@nixpkgs.nixlore.dev>
-References: <145555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetPackage: fix nativeBuildInputs
+Date: Thu, 11 Nov 2021 23:11:29 +0000
+Message-ID: <145533.r804290152@nixpkgs.nixlore.dev>
+In-Reply-To: <145533@nixpkgs.nixlore.dev>
+References: <145533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145555
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145533#pullrequestreview-804290152
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Still okay for me, in the absence of a way to know if it breaks cross compilation. I would expect mono to be a buildInput too.
+
+Reviewed-by: layus <layus@users.noreply.github.com>
