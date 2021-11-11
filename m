@@ -1,27 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sanic: 21.3.4 -> 21.9.1, sanic-routing: 0.6.2 -> 0.7.2
-Date: Thu, 11 Nov 2021 13:40:35 +0000
-Message-ID: <144672.rc747507622@nixpkgs.nixlore.dev>
-In-Reply-To: <144672.rc747506878@nixpkgs.nixlore.dev>
-References: <144672@nixpkgs.nixlore.dev> <144672.rc747506878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] synology-drive-client: init at 3.0.2
+Date: Thu, 11 Nov 2021 13:40:38 +0000
+Message-ID: <144706.rc747507669@nixpkgs.nixlore.dev>
+In-Reply-To: <144706.patch.5a34c177d615@nixpkgs.nixlore.dev>
+References: <144706@nixpkgs.nixlore.dev> <144706.patch.5a34c177d615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144672#discussion_r747507622
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144706#discussion_r747507669
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
-> @@ -23,28 +23,19 @@
-> [...]
->      rev = "v${version}";
-> -    sha256 = "0vldlic8gqcf56fqb31igycqf11syd9csk66v34w6dim54lcny2b";
-> +    sha256 = "sha256-TRrJr/L8AXLAARPjhBi2FxNh+jvxxdeMN24cT1njmqY=";
->    };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27924,6 +27924,8 @@ with pkgs;
 >  
-> -  patches = [
-> -    # Allow later websockets release, https://github.com/sanic-org/sanic/pull/2154
-> -    (fetchpatch {
+>    dropbox-cli = callPackage ../applications/networking/dropbox/cli.nix { };
+>  
+> +  synology-drive-client = callPackage ../applications/networking/synology/drive.nix { };
 
-Will do any cleanups in this PR: https://github.com/NixOS/nixpkgs/pull/145022
+```suggestion
+  synology-drive-client = callPackage ../applications/networking/synology-drive-client { };
+```
