@@ -1,44 +1,27 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flex-ndax: 0.1-20210714.0 -> 0.2-20211111.0
-Date: Thu, 11 Nov 2021 14:52:44 +0000
-Message-ID: <145500.patch.afa2f7160f5c@nixpkgs.nixlore.dev>
-In-Reply-To: <145500@nixpkgs.nixlore.dev>
-References: <145500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.jedi-lanugage-server: init at 0.34.8
+Date: Thu, 11 Nov 2021 15:03:23 +0000
+Message-ID: <145372.rc747575731@nixpkgs.nixlore.dev>
+In-Reply-To: <145372.rc746727894@nixpkgs.nixlore.dev>
+References: <145372@nixpkgs.nixlore.dev> <145372.rc746727894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145500/commits/afa2f7160f5cb792140a3791fa56d29f3fdf2f21
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145372#discussion_r747575731
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/flex-ndax/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/docstring-to-markdown/default.nix b/pkgs/development/python-modules/docstring-to-markdown/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    sha256 = "sha256-XVTlSqqWmvnB5nvjvgGDJmg71KKTq2hHB4//QW7ugvA=";
+> +  };
+> +
+> +  checkInputs = [
+> +    pytestCheckHook
+> +    pytest-cov
+> +    pytest-flake8
+> +    mypy
 
-diff --git a/pkgs/applications/radio/flex-ndax/default.nix b/pkgs/applications/radio/flex-ndax/default.nix
-index 4d27907cdd18..8be72ef3d6b5 100644
---- a/pkgs/applications/radio/flex-ndax/default.nix
-+++ b/pkgs/applications/radio/flex-ndax/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "flex-ndax";
--  version = "0.1-20210714.0";
-+  version = "0.2-20211111.0";
- 
-   src = fetchFromGitHub {
-     owner = "kc2g-flex-tools";
-     repo = "nDAX";
-     rev = "v${version}";
--    sha256 = "16zx6kbax59rcxyz9dhq7m8yx214knz3xayna1gzb85m6maly8v8";
-+    sha256 = "0m2hphj0qvgq25pfm3s76naf672ll43jv7gll8cfs7276ckg1904";
-   };
- 
-   buildInputs = [ pulseaudio ];
- 
--  vendorSha256 = "0qn8vg84j9kp0ycn24lkaqjnnk339j3vis4bn48ia3z5vfc22gi5";
-+  vendorSha256 = "1bf0iidb8ggzahy3fvxispf3g940mv6vj9wqd8i3rldc6ca2i3pf";
- 
-   meta = with lib; {
-     homepage = "https://github.com/kc2g-flex-tools/nDAX";
+@SuperSandro2000 I think I understood now what you meant. I removed the `pytest-cov` and `pytest-flake8` deps by adding a patch.
