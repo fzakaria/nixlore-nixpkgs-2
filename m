@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] percona: add some tools and new versions
-Date: Thu, 11 Nov 2021 14:09:44 +0000
-Message-ID: <144578.rc747530079@nixpkgs.nixlore.dev>
+Date: Thu, 11 Nov 2021 14:10:22 +0000
+Message-ID: <144578.rc747530572@nixpkgs.nixlore.dev>
 In-Reply-To: <144578.patch.584251d8fe42@nixpkgs.nixlore.dev>
 References: <144578@nixpkgs.nixlore.dev> <144578.patch.584251d8fe42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144578#discussion_r747530079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144578#discussion_r747530572
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21041,6 +21041,8 @@ with pkgs;
->    nginx-sso = callPackage ../servers/nginx-sso { };
->  
->    percona-server56 = callPackage ../servers/sql/percona/5.6.x.nix { };
-> +  percona-server57 = callPackage ../servers/sql/percona/5.7.x.nix { };
-> +  percona-server80 = callPackage ../servers/sql/percona/8.0.x.nix { };
+> diff --git a/pkgs/tools/admin/innotop/default.nix b/pkgs/tools/admin/innotop/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  outputs = [ "out" ];
+> +
+> +  # The script uses usr/bin/env perl and the Perl builder adds PERL5LIB to it.
+> +  # This doesn't work. Looks like a bug in Nixpkgs.
+> +  # Replacing the interpreter path before the Perl builder touches it fixes this.
+> +  postPatch = ''
+> +    patchShebangs .
 
-```suggestion
-  percona-server56 = callPackage ../servers/sql/percona/5.6.nix { };
-  percona-server57 = callPackage ../servers/sql/percona/5.7.nix { };
-  percona-server80 = callPackage ../servers/sql/percona/8.0.nix { };
-```
+Which files do need patching or which directory of files?
