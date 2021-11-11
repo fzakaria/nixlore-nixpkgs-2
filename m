@@ -1,15 +1,15 @@
-From: "NilsIrl" <NilsIrl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A call for Darwin maintainers
-Date: Thu, 11 Nov 2021 07:32:24 +0000
-Message-ID: <145230.c966056855@nixpkgs.nixlore.dev>
-In-Reply-To: <145230@nixpkgs.nixlore.dev>
-References: <145230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] powershell: 7.1.4 -> 7.2.0
+Date: Thu, 11 Nov 2021 07:37:18 +0000
+Message-ID: <145207.merged.1636616238@nixpkgs.nixlore.dev>
+In-Reply-To: <145207@nixpkgs.nixlore.dev>
+References: <145207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-966056855
-X-GitHub-Login: NilsIrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145207
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I'd be interested.
+Merged into master as 8ec6381bbd731362dc616937d9037ca2c58f8f24.
