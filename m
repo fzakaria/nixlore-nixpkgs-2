@@ -1,23 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pyscf: 1.7.6.post1 -> 2.0.1
-Date: Thu, 11 Nov 2021 07:25:46 +0000
-Message-ID: <144253.c966053539@nixpkgs.nixlore.dev>
-In-Reply-To: <144253@nixpkgs.nixlore.dev>
-References: <144253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-kernel: enable BPF_LSM
+Date: Thu, 11 Nov 2021 07:43:05 +0000
+Message-ID: <144227.c966062383@nixpkgs.nixlore.dev>
+In-Reply-To: <144227@nixpkgs.nixlore.dev>
+References: <144227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144253#issuecomment-966053539
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144227#issuecomment-966062383
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This test fails for me on an AMD Epyc machine: `FAIL: test_n3_cis_ewald (test_ci.KnownValues)`.
+> What's the supporting use case for this? Seems like unlikely that a mainstream user would need to use this.
 
-Naw, that's not so good :disappointed: Can confirm this also happens reproducibly on my i7-7700K, but it works perfectly fine on a Skylake Xeon-W at work. I wonder if we run into something like #59708 again. I will build with MKL just for testing and see if this changes anything. Otherwise I have no better idea than disabling this test and open a bug upstream?
-
-
-
-> I also noticed that the build of libxc increased significantly.
-
-Yes, this is unfortunately the price to pay for higher order derivatives, that PySCF requires. By default LibXC builds with first and second derivatives, but I had to enable at least the 3rd derivatives.
+I can see how this could be used for container security policies - but I have not seen any mainstream container runtimes using it yet (I guess because it's still quite fresh?). Since we don't enable any LSM in NixOS by default this probably does not have any effects for mainstream user (except slightly higher disk space for the kernel module) and then it seems to be only used in lsm when enabled during boot.
