@@ -1,30 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] glog: remove extra lib
-Date: Thu, 11 Nov 2021 13:47:57 +0000
-Message-ID: <145487.patch.4759d5e60c30@nixpkgs.nixlore.dev>
-In-Reply-To: <145487@nixpkgs.nixlore.dev>
-References: <145487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform: 1.0.10 -> 1.0.11
+Date: Thu, 11 Nov 2021 13:50:39 +0000
+Message-ID: <145488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145487/commits/4759d5e60c30f6619e30dc2eeb18629242f5ec8c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145488
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glog/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/glog/default.nix b/pkgs/development/libraries/glog/default.nix
-index 38cd40377a5c..72758a1b3e77 100644
---- a/pkgs/development/libraries/glog/default.nix
-+++ b/pkgs/development/libraries/glog/default.nix
-@@ -42,6 +42,6 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd3;
-     description = "Library for application-level logging";
-     platforms = platforms.unix;
--    maintainers = with lib.maintainers; [ nh2 r-burns ];
-+    maintainers = with maintainers; [ nh2 r-burns ];
-   };
- }
+###### Motivation for this change
+https://github.com/hashicorp/terraform/releases/tag/v1.0.11
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145488
+base-commit: 8f5e231aae505e2fe54686971e7c5c8f760ef17c
