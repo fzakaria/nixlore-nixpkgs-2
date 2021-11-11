@@ -1,21 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.goalzero: 0.2.0 -> 0.2.1
-Date: Thu, 11 Nov 2021 09:49:16 +0000
-Message-ID: <145462.c966159320@nixpkgs.nixlore.dev>
-In-Reply-To: <145462@nixpkgs.nixlore.dev>
-References: <145462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: unlock for 5.15
+Date: Thu, 11 Nov 2021 10:22:05 +0000
+Message-ID: <145458.rc747377217@nixpkgs.nixlore.dev>
+In-Reply-To: <145458.rc747267836@nixpkgs.nixlore.dev>
+References: <145458@nixpkgs.nixlore.dev> <145458.rc747267836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145462#issuecomment-966159320
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145458#discussion_r747377217
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 145462` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -226,17 +226,17 @@ in {
+> [...]
+>      # this package should point to a version / git revision compatible with the latest kernel release
+>      # IMPORTANT: Always use a tagged release candidate or commits from the
+>      # zfs-<version>-staging branch, because this is tested by the OpenZFS
+>      # maintainers.
+> -    version = "2.1.1";
+> -    # rev = "0000000000000000000000000000000000000000";
+> +    version = "2021-11-04";
+> +    rev = "4b87c1981d47655fd2eec2fb95179818240c4945";
 
-  3 packages built:
-
-- home-assistant
-- python38Packages.goalzero
-- python39Packages.goalzero
+Ok. I was not aware of staging branches.
