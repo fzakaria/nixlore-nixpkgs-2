@@ -1,25 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modprobe: add boot.initrd.extraModprobeConfig option
-Date: Thu, 11 Nov 2021 13:30:10 +0000
-Message-ID: <145013.rc747500089@nixpkgs.nixlore.dev>
-In-Reply-To: <145013.rc747492191@nixpkgs.nixlore.dev>
-References: <145013@nixpkgs.nixlore.dev> <145013.rc747492191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Openshot
+Date: Thu, 11 Nov 2021 13:31:20 +0000
+Message-ID: <144903.r803798155@nixpkgs.nixlore.dev>
+In-Reply-To: <144903@nixpkgs.nixlore.dev>
+References: <144903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145013#discussion_r747500089
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144903#pullrequestreview-803798155
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/modprobe.nix b/nixos/modules/system/boot/modprobe.nix
-> @@ -50,6 +67,10 @@ with lib;
->          '')}
->          ${config.boot.extraModprobeConfig}
->        '';
-> +    environment.etc."modprobe.d/nixos-initrd.conf".text =
-> +      ''
-> +        ${config.boot.initrd.extraModprobeConfig}
-> +      '';
-
-Thanks, I committed your suggestion.
+passthru should always come before meta which is always last.
