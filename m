@@ -1,36 +1,38 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: fix managedsave (snapshot creation) with QXL video device
-Date: Thu, 11 Nov 2021 13:46:31 +0000
-Message-ID: <145486.patch.2137d0c7d41b@nixpkgs.nixlore.dev>
-In-Reply-To: <145486@nixpkgs.nixlore.dev>
-References: <145486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Cleanup3
+Date: Thu, 11 Nov 2021 13:47:54 +0000
+Message-ID: <145487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145486/commits/2137d0c7d41bc4f8e792d43b974aeabd2721bdad
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145487
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport patch from 6.2.0-rc0
----
- pkgs/applications/virtualization/qemu/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 48b83140e42c..93a96c5e8374 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -110,6 +110,12 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/qemu-project/qemu/-/commit/13a028336f2c05e7ff47dfdaf30dfac7f4883e80.patch";
-       sha256 = "sha256-23xVixVl+JDBNdhe5j5WY8CB4MsnUo+sjrkAkG+JS6M=";
-     })
-+    # Fixes managedsave (snapshot creation) with QXL video device. Remove with next release.
-+    (fetchpatch {
-+      name = "qxl-fix-pre-save-logic.patch";
-+      url = "https://gitlab.com/qemu-project/qemu/-/commit/eb94846280df3f1e2a91b6179fc05f9890b7e384.patch";
-+      sha256 = "sha256-p31fd47RTSw928DOMrubQQybnzDAGm23z4Yhe+hGJQ8=";
-+    })
-   ] ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch
-     ++ lib.optionals stdenv.hostPlatform.isMusl [
-     (fetchpatch {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145487
+base-commit: 8f5e231aae505e2fe54686971e7c5c8f760ef17c
