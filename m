@@ -1,29 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdiscover: init at 0.8.1
-Date: Thu, 11 Nov 2021 14:32:23 +0000
-Message-ID: <145184.rc747548247@nixpkgs.nixlore.dev>
-In-Reply-To: <145184.patch.4aea8b21ed87@nixpkgs.nixlore.dev>
-References: <145184@nixpkgs.nixlore.dev> <145184.patch.4aea8b21ed87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patool: fix the non-use of hard-coded binary
+Date: Thu, 11 Nov 2021 14:34:31 +0000
+Message-ID: <145130.rc747550188@nixpkgs.nixlore.dev>
+In-Reply-To: <145130.rc747477592@nixpkgs.nixlore.dev>
+References: <145130@nixpkgs.nixlore.dev> <145130.rc747477592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145184#discussion_r747548247
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145130#discussion_r747550188
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/netdiscover/default.nix b/pkgs/tools/networking/netdiscover/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "netdiscover";
-> +  version = "0.8.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "netdiscover-scanner";
-> +    repo = pname;
-> +    rev = "${version}";
+> diff --git a/pkgs/development/python-modules/patool/default.nix b/pkgs/development/python-modules/patool/default.nix
+> @@ -36,7 +36,7 @@ buildPythonPackage rec {
+>  
+>    prePatch = ''
 
-```suggestion
-    rev = version;
-```
+Why is prePatch better than postPatch ? Changed it anyway.
