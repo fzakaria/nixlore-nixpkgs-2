@@ -1,82 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.atpublic: add pythonImportsCheck
-Date: Thu, 11 Nov 2021 23:29:12 +0000
-Message-ID: <145563.patch.589fec71d4a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.mailman-hyperkitty: mailman is available for one release
+Date: Thu, 11 Nov 2021 23:29:13 +0000
+Message-ID: <145563.patch.84b639b02797@nixpkgs.nixlore.dev>
 In-Reply-To: <145563@nixpkgs.nixlore.dev>
 References: <145563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145563/commits/589fec71d4a2abfecbde16dfdc2b5551c4662f0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145563/commits/84b639b02797bbb58982fc8e19952e9ab96c71ac
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/atpublic/default.nix       | 34 +++++++++++--------
- 1 file changed, 19 insertions(+), 15 deletions(-)
+ pkgs/development/python-modules/mailman-hyperkitty/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/atpublic/default.nix b/pkgs/development/python-modules/atpublic/default.nix
-index 4d96bcbe26b5..8bf81556770a 100644
---- a/pkgs/development/python-modules/atpublic/default.nix
-+++ b/pkgs/development/python-modules/atpublic/default.nix
-@@ -1,6 +1,8 @@
--{ lib, isPy3k, pythonOlder, fetchPypi, buildPythonPackage
--, pytest
--, pytest-cov
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
+diff --git a/pkgs/development/python-modules/mailman-hyperkitty/default.nix b/pkgs/development/python-modules/mailman-hyperkitty/default.nix
+index 2d3ec976d64b..649d8d4cf3df 100644
+--- a/pkgs/development/python-modules/mailman-hyperkitty/default.nix
++++ b/pkgs/development/python-modules/mailman-hyperkitty/default.nix
+@@ -5,6 +5,7 @@
+ , mock
+ , nose2
+ , python
 +, pythonOlder
- , sybil
- , typing-extensions
+ , requests
+ , zope_interface
  }:
-@@ -8,7 +10,9 @@
- buildPythonPackage rec {
-   pname = "atpublic";
-   version = "2.3";
--  disabled = !isPy3k;
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
+@@ -14,6 +15,8 @@ buildPythonPackage rec {
+   version = "1.1.0";
+   format = "setuptools";
  
++  disabled = pythonOlder "3.9";
++
    src = fetchPypi {
      inherit pname version;
-@@ -20,25 +24,25 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    pytest pytest-cov sybil
-+    pytestCheckHook
-+    sybil
-   ];
- 
--  checkPhase = ''
--    pytest
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "--cov=public" ""
-   '';
- 
-+  pythonImportsCheck = [
-+    "public"
-+  ];
-+
-   meta = with lib; {
--    homepage = "https://public.readthedocs.io/en/latest/";
--    description = "A decorator and function which populates a module's __all__ and globals";
-+    description = "Python decorator and function which populates a module's __all__ and globals";
-+    homepage = "https://public.readthedocs.io/";
-     longDescription = ''
-       This is a very simple decorator and function which populates a module's
-       __all__ and optionally the module globals.
--
--      This provides both a pure-Python implementation and a C implementation. It is
--      proposed that the C implementation be added to builtins_ for Python 3.6.
--
--      This proposal seems to have been rejected, for more information see
--      https://bugs.python.org/issue26632.
-     '';
-     license = licenses.asl20;
-     maintainers = with maintainers; [ eadwu ];
+     sha256 = "1lfqa9admhvdv71f528jmz2wl0i5cv77v6l64px2pm4zqr9ckkjx";
