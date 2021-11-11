@@ -1,15 +1,20 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roomeqwizard: init at 5.20.4
-Date: Thu, 11 Nov 2021 09:07:37 +0000
-Message-ID: <145322.c966113579@nixpkgs.nixlore.dev>
-In-Reply-To: <145322@nixpkgs.nixlore.dev>
-References: <145322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylaunches: init at 1.2.0
+Date: Thu, 11 Nov 2021 09:08:39 +0000
+Message-ID: <145466.c966114281@nixpkgs.nixlore.dev>
+In-Reply-To: <145466@nixpkgs.nixlore.dev>
+References: <145466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145322#issuecomment-966113579
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145466#issuecomment-966114281
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I replied to some of your comments as I'd like some clarifications. I intend to push all the changes at once to avoid going over too many rounds of reviews. Thanks in advance.
+Result of `nixpkgs-review pr 145466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.pylaunches
+- python39Packages.pylaunches
