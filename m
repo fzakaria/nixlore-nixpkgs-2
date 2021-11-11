@@ -1,41 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyaftership: 21.1.0 -> 21.11.0
-Date: Thu, 11 Nov 2021 13:55:46 +0000
-Message-ID: <145490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyaftership: 21.1.0 -> 21.11.0
+Date: Thu, 11 Nov 2021 13:55:47 +0000
+Message-ID: <145490.patch.1cc0429a8823@nixpkgs.nixlore.dev>
+In-Reply-To: <145490@nixpkgs.nixlore.dev>
+References: <145490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145490/commits/1cc0429a8823b938dd2e015fca2908a4c1577b02
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-UPdate to latest upstream release 21.11.0
-
-Change log: https://github.com/ludeeus/pyaftership/releases/tag/21.11.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145490
-base-commit: f16782430400bbae03024c63e8d5f1b6261a8543
+ .../python-modules/pyaftership/default.nix    | 32 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyaftership/default.nix b/pkgs/development/python-modules/pyaftership/default.nix
+index 6253d9511183..c0b941e849d1 100644
+--- a/pkgs/development/python-modules/pyaftership/default.nix
++++ b/pkgs/development/python-modules/pyaftership/default.nix
+@@ -1,9 +1,8 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy3k
++, pythonOlder
+ , aiohttp
+-, async-timeout
+ , aresponses
+ , pytest-asyncio
+ , pytestCheckHook
+@@ -11,21 +10,38 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyaftership";
+-  version = "21.1.0";
++  version = "21.11.0";
++  format = "setuptools";
+ 
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "ludeeus";
+     repo = pname;
+     rev = version;
+-    sha256 = "0jyzgwaijkp80whi58a0hgjzmnlczmd9vwn11z2m0j01kbdwznn5";
++    sha256 = "sha256-SN7fvI/+VHYn2eYQe5wp6lEZ73YeZbsiPjDiq/Ibk3Q=";
+   };
+ 
+-  propagatedBuildInputs = [ aiohttp async-timeout ];
++  propagatedBuildInputs = [
++    aiohttp
++  ];
+ 
+-  checkInputs = [ pytestCheckHook aresponses pytest-asyncio ];
+-  pythonImportsCheck = [ "pyaftership" ];
++  checkInputs = [
++    aresponses
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    # Upstream is releasing with the help of a CI to PyPI, GitHub releases
++    # are not in their focus
++    substituteInPlace setup.py \
++      --replace 'version="main",' 'version="${version}",'
++  '';
++
++  pythonImportsCheck = [
++    "pyaftership"
++  ];
+ 
+   meta = with lib; {
+     description = "Python wrapper package for the AfterShip API";
