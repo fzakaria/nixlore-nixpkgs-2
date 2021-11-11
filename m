@@ -1,17 +1,23 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ArchiSteamFarm: 4.3.1.0 -> 5.1.5.3, use buildDotnetModule
-Date: Thu, 11 Nov 2021 14:40:43 +0000
-Message-ID: <144424.c966356402@nixpkgs.nixlore.dev>
-In-Reply-To: <144424@nixpkgs.nixlore.dev>
-References: <144424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pyscf: 1.7.6.post1 -> 2.0.1
+Date: Thu, 11 Nov 2021 15:20:19 +0000
+Message-ID: <144253.rc747590235@nixpkgs.nixlore.dev>
+In-Reply-To: <144253.patch.dd7f587346aa@nixpkgs.nixlore.dev>
+References: <144253@nixpkgs.nixlore.dev> <144253.patch.dd7f587346aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144424#issuecomment-966356402
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144253#discussion_r747590235
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @IvarWithoutBones if you don't have the time to fix the suggestions, I'll gladly take over and do it for you 😄 I really want to see this merged...
+> diff --git a/pkgs/development/libraries/libcint/default.nix b/pkgs/development/libraries/libcint/default.nix
+> @@ -9,13 +9,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "libcint";
+> -  version = "4.4.0";
+> +  version = "4.4.6";
 
-Feel free to! I do apologize about taking a while to adress feedback, I've been busy lately. Could you ping me in your PR?
+not sure if it would break pyscf, but libcint v 5.0.0 is available. https://github.com/sunqm/libcint/releases/tag/v5.0.0
