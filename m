@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gaphor: init at 2.6.5
-Date: Thu, 11 Nov 2021 21:36:23 +0000
-Message-ID: <142708.c966643157@nixpkgs.nixlore.dev>
-In-Reply-To: <142708@nixpkgs.nixlore.dev>
-References: <142708@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_iosevka:_10.3.1_=E2=86=92_10.3.3?=
+Date: Thu, 11 Nov 2021 23:32:31 +0000
+Message-ID: <142661.c966699790@nixpkgs.nixlore.dev>
+In-Reply-To: <142661@nixpkgs.nixlore.dev>
+References: <142661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142708#issuecomment-966643157
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142661#issuecomment-966699790
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+@SuperSandro2000 will do, but Iosevka has been updated since, so I am closing in favour of #145557
