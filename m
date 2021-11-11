@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.tweepy: 3.10.0 -> 4.0.0
-Date: Thu, 11 Nov 2021 17:37:57 +0000
-Message-ID: <139504.closed.1636652277@nixpkgs.nixlore.dev>
-In-Reply-To: <139504@nixpkgs.nixlore.dev>
-References: <139504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.huawei-lte-api: 1.4.18 -> 1.5.2
+Date: Thu, 11 Nov 2021 17:44:24 +0000
+Message-ID: <139293.merged.1636652664@nixpkgs.nixlore.dev>
+In-Reply-To: <139293@nixpkgs.nixlore.dev>
+References: <139293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139293
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e807799303f7670b622bae44af524f0a385d5add.
