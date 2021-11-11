@@ -1,27 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiocron: init at 1.7
-Date: Thu, 11 Nov 2021 17:45:44 +0000
-Message-ID: <145003.rc747700417@nixpkgs.nixlore.dev>
-In-Reply-To: <145003.patch.f2ee944cc11b@nixpkgs.nixlore.dev>
-References: <145003@nixpkgs.nixlore.dev> <145003.patch.f2ee944cc11b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonschema: 3.2.0 -> 4.2.1
+Date: Thu, 11 Nov 2021 17:46:58 +0000
+Message-ID: <144982.c966497982@nixpkgs.nixlore.dev>
+In-Reply-To: <144982@nixpkgs.nixlore.dev>
+References: <144982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145003#discussion_r747700417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144982#issuecomment-966497982
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiocron/default.nix b/pkgs/development/python-modules/aiocron/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  '';
-> +
-> +  pythonImportsCheck = [ "aiocron" ];
-> +
-> +  meta = with lib; {
-> +    description = "Crontabs for asyncio";
-> +    homepage = "https://github.com/gawel/aiocron/";
-> +    license = licenses.mit;
+Code-wise looks good, but the number of rebuilds is scary.
 
-Missing `platforms`.
+Maybe target staging :thinking: ?
