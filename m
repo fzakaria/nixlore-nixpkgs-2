@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bklk: fix builds on darwin
-Date: Thu, 11 Nov 2021 21:37:02 +0000
-Message-ID: <145539.merged.1636666622@nixpkgs.nixlore.dev>
-In-Reply-To: <145539@nixpkgs.nixlore.dev>
-References: <145539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: 10.6.3 -> 10.6.5
+Date: Thu, 11 Nov 2021 21:39:43 +0000
+Message-ID: <145127.c966645062@nixpkgs.nixlore.dev>
+In-Reply-To: <145127@nixpkgs.nixlore.dev>
+References: <145127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145539
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145127#issuecomment-966645062
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7786334d1492221c6ca9eb3c5b53bdc2f0c18e70.
+@Izorkin can we maybe do that in a separate PR? Or can you open a PR against my PR?
