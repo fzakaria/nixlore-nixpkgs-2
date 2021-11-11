@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hydrus: 460 -> 461
-Date: Thu, 11 Nov 2021 22:28:49 +0000
-Message-ID: <145449.r804268777@nixpkgs.nixlore.dev>
+Date: Thu, 11 Nov 2021 22:28:51 +0000
+Message-ID: <145449.merged.1636669731@nixpkgs.nixlore.dev>
 In-Reply-To: <145449@nixpkgs.nixlore.dev>
 References: <145449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145449#pullrequestreview-804268777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145449
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as 91e7a04e7b3efbf001e09882f941cf39ae654ba4.
