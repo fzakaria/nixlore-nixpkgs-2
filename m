@@ -1,40 +1,32 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux: 5.15 -> 5.15.1
-Date: Thu, 11 Nov 2021 22:04:01 +0000
-Message-ID: <145551.patch.ca1e25a2b29f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux: apply fix for 5.15
+Date: Thu, 11 Nov 2021 22:04:02 +0000
+Message-ID: <145551.patch.980395c962c7@nixpkgs.nixlore.dev>
 In-Reply-To: <145551@nixpkgs.nixlore.dev>
 References: <145551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145551/commits/ca1e25a2b29f3bfae1b52a661c86f633d66f15cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145551/commits/980395c962c741226170570757999f1b7c47f46e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 235c88c09416bc32e97c77766701f25dece0e737)
+From 146c830cff3669891ea8496098b6a8d227c93879
 ---
- pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
-index 739a31f635c6..0b4bd5790423 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.15";
-+  version = "5.15.1";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "sha256-V7LPaZGRDjtnobNJACLooGdLaWXHTBLaHpnRONGZHug=";
-+    sha256 = "1j0lnrsj5y2bsmmym8pjc5wk4wb11y336zr9gad1nmxcr0rwvz9j";
-   };
- } // (args.argsOverride or { }))
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index bcaaa05d528d..d0cbc3131740 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -405,7 +405,7 @@ let
+       CIFS_POSIX        = option yes;
+       CIFS_FSCACHE      = yes;
+       CIFS_STATS        = whenOlder "4.19" yes;
+-      CIFS_WEAK_PW_HASH = yes;
++      CIFS_WEAK_PW_HASH = whenOlder "5.15" yes;
+       CIFS_UPCALL       = yes;
+       CIFS_ACL          = whenOlder "5.3" yes;
+       CIFS_DFS_UPCALL   = yes;
