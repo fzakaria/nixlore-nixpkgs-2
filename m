@@ -1,15 +1,19 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiolyric: 1.0.7 -> 1.0.8
-Date: Thu, 11 Nov 2021 18:01:09 +0000
-Message-ID: <144905.c966508266@nixpkgs.nixlore.dev>
-In-Reply-To: <144905@nixpkgs.nixlore.dev>
-References: <144905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librepcb: 0.1.5 -> 0.1.6
+Date: Thu, 11 Nov 2021 18:06:13 +0000
+Message-ID: <144899.c966512384@nixpkgs.nixlore.dev>
+In-Reply-To: <144899@nixpkgs.nixlore.dev>
+References: <144899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144905#issuecomment-966508266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144899#issuecomment-966512384
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build home-assistant python3Packages.aiolyric
+Result of `nixpkgs-review pr 144899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- librepcb
