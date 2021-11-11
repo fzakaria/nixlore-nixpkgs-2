@@ -1,15 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "tyrion" <tyrion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.31.0 -> 0.33.0
-Date: Tue, 09 Nov 2021 23:48:18 +0000
-Message-ID: <135243.closed.1636501698@nixpkgs.nixlore.dev>
-In-Reply-To: <135243@nixpkgs.nixlore.dev>
-References: <135243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: Auto-update: 82 new, 111 updated, 4 removed
+Date: Thu, 11 Nov 2021 18:27:13 +0000
+Message-ID: <135066.c966528073@nixpkgs.nixlore.dev>
+In-Reply-To: <135066@nixpkgs.nixlore.dev>
+References: <135066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135243
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135066#issuecomment-966528073
+X-GitHub-Login: tyrion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hello, has this been backported to 21.05? I tried installing paperwm and material-shell and it says they are incompatible (as reported in #125975 )
+
+Thanks!
