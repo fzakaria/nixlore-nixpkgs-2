@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] go_1_17: 1.17.2 -> 1.17.3
-Date: Thu, 11 Nov 2021 16:59:44 +0000
-Message-ID: <145517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go_1_17: 1.17.2 -> 1.17.3
+Date: Thu, 11 Nov 2021 16:59:45 +0000
+Message-ID: <145517.patch.84f620c270b6@nixpkgs.nixlore.dev>
+In-Reply-To: <145517@nixpkgs.nixlore.dev>
+References: <145517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145517/commits/84f620c270b6156c0bb67a9bbf7246c266b6a8e3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #145086.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 32ef30ce245852cfef8ee8001126918fb1dac015)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145517
-base-commit: 78ebdef4209b3883b257cb21d51bc61c7a96fe86
+ pkgs/development/compilers/go/1.17.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
+index 2f62c450c2e0..4c3f59ac77a8 100644
+--- a/pkgs/development/compilers/go/1.17.nix
++++ b/pkgs/development/compilers/go/1.17.nix
+@@ -50,11 +50,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.17.2";
++  version = "1.17.3";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "sha256-IlXrPk6CTdfV/Nwuf4RTQ3HBhjEuVG+xCGo0wXdS9DE=";
++    sha256 = "sha256-cFxkJR5bJdXVXt4QOcaqIr6kCnqTHRTDcDOYU2Q8PfA=";
+   };
+ 
+   # perl is used for testing go vet
