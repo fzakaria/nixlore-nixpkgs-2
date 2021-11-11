@@ -1,39 +1,67 @@
 From: "Max Niederman" <max@maxniederman.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add max-niederman
-Date: Thu, 11 Nov 2021 21:05:22 +0000
-Message-ID: <145548.patch.e0b06caa64a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] levant: init at 0.3.0
+Date: Thu, 11 Nov 2021 21:05:23 +0000
+Message-ID: <145548.patch.8ff58e5ccb9c@nixpkgs.nixlore.dev>
 In-Reply-To: <145548@nixpkgs.nixlore.dev>
 References: <145548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145548/commits/e0b06caa64a21a1c87bdc97c6f0db9e160c5204c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145548/commits/8ff58e5ccb9c30d282bf3020eccf3a5020cab451
 X-GitHub-Login: max-niederman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../networking/cluster/levant/default.nix     | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/levant/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4de9fa56a8a9..cda85427261c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7202,6 +7202,16 @@
-     githubId = 95194;
-     name = "Mauricio Scheffer";
-   };
-+  max-niederman = {
-+    email = "max@maxniederman.com";
-+    github = "max-niederman";
-+    githubId = 19580458;
-+    name = "Max Niederman";
-+    keys = [{
-+      longkeyid = "rsa3072/0x9AED881481D8444E";
-+      fingerprint = "1DE4 424D BF77 1192 5DC4  CF5E 9AED 8814 81D8 444E";
-+    }];
+diff --git a/pkgs/applications/networking/cluster/levant/default.nix b/pkgs/applications/networking/cluster/levant/default.nix
+new file mode 100644
+index 000000000000..ff91caf4095e
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/levant/default.nix
+@@ -0,0 +1,28 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "levant";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "hashicorp";
++    repo = "levant";
++    rev = "v${version}";
++    sha256 = "9M7a4i+DPKb1H9jOEVAvhvYxGwtj3dK/40n4GSy4Rqo=";
 +  };
-   maxdamantus = {
-     email = "maxdamantus@gmail.com";
-     github = "Maxdamantus";
++
++  vendorSha256 = "5JlrgmIfhX0rPR72sUkFcofw/iIbIaca359GN9C9dhU=";
++
++  runVend = true;
++
++  # The tests try to connect to a Nomad cluster.
++  doCheck = false;
++
++  meta = with lib; {
++    description = "An open source templating and deployment tool for HashiCorp Nomad jobs";
++    homepage = "https://github.com/hashicorp/levant";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ max-niederman ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eb48b682875b..e6219fc2f3ba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25639,6 +25639,8 @@ with pkgs;
+ 
+   leftwm = callPackage ../applications/window-managers/leftwm { };
+ 
++  levant = callPackage ../applications/networking/cluster/levant { };
++
+   lwm = callPackage ../applications/window-managers/lwm { };
+ 
+   marker = callPackage ../applications/editors/marker { };
