@@ -1,31 +1,27 @@
-From: "DarkOnion0" <Darkgenius1@protonmail.com>
+From: "griff" <griff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] maintainers: update darkonion0 githubId
-Date: Thu, 11 Nov 2021 14:08:20 +0000
-Message-ID: <145494.patch.8f5710de131f@nixpkgs.nixlore.dev>
-In-Reply-To: <145494@nixpkgs.nixlore.dev>
-References: <145494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fail2ban: Make postInstall delete conditional
+Date: Thu, 11 Nov 2021 14:11:07 +0000
+Message-ID: <145375.rc747531134@nixpkgs.nixlore.dev>
+In-Reply-To: <145375.rc747453690@nixpkgs.nixlore.dev>
+References: <145375@nixpkgs.nixlore.dev> <145375.rc747453690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145494/commits/8f5710de131f9296ee9ba986f6e702f9330e0131
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145375#discussion_r747531134
+X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
+> @@ -47,7 +47,12 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+>        # see https://github.com/NixOS/nixpkgs/issues/4968
+> -      rm -rf ${sitePackages}/etc ${sitePackages}/usr
+> +      if [ -e "${sitePackages}/etc" ]; then
+> +        rm -r "${sitePackages}/etc"
+> +      fi
+> +      if [ -e "${sitePackages}/usr" ]; then
+> +        rm -r "${sitePackages}/usr"
+> +      fi
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 364ea64edd0a..dfa5011c53cd 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2542,7 +2542,7 @@
-     email = "darkgenius1@protonmail.com";
-     matrix = "@alexoo:matrix.org";
-     github = "DarkOnion0";
--    githubId = "68606322";
-+    githubId = 68606322;
-   };
-   das-g = {
-     email = "nixpkgs@raphael.dasgupta.ch";
+I'll do that instead later today.
