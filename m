@@ -1,21 +1,53 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim: normalise version format
-Date: Thu, 11 Nov 2021 17:49:58 +0000
-Message-ID: <145519.c966499925@nixpkgs.nixlore.dev>
-In-Reply-To: <145519@nixpkgs.nixlore.dev>
-References: <145519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] highlight: remove with lib; convert prePatch to postPatch
+Date: Thu, 11 Nov 2021 17:51:13 +0000
+Message-ID: <145520.c966500883@nixpkgs.nixlore.dev>
+In-Reply-To: <145520@nixpkgs.nixlore.dev>
+References: <145520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145519#issuecomment-966499925
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145520#issuecomment-966500883
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Standardizing that everying not fiting into some release version format is unstable is stupid. 
+Result of `nixpkgs-review pr 145520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No, it is not. It is stupid to use a plethora of different formats and everyone inventing their own.
+  1 package failed to build:
 
-unstable- prefix in nixpkgs means we are not using any tagged version. Nothing else.
+- public-inbox
 
-Is there an upstream version number we can map to this commit? if so please use that.
+  31 packages built:
+
+- adapta-gtk-theme
+- almanah
+- asciidoc-full
+- asciidoc-full-with-plugins
+- btrbk
+- chrome-gnome-shell
+- clevis
+- disorderfs
+- evolution
+- evolution-ews
+- evolutionWithPlugins
+- gnome.gnome-session (gnome.gnome_session)
+- gnome.gnome-shell (gnome.gnome_shell)
+- gnome.gnome-terminal (gnome.gnome_terminal)
+- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.night-theme-switcher
+- highlight
+- ikiwiki
+- rep (kakounePlugins.rep)
+- luksmeta
+- pantheon.elementary-session-settings
+- phosh
+- ranger
+- spring
+- springLobby
+- tang
+- udiskie
+- vimix-gtk-themes
+- whitesur-gtk-theme
