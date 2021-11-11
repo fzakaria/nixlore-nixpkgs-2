@@ -1,27 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: unlock for 5.15
-Date: Thu, 11 Nov 2021 10:22:05 +0000
-Message-ID: <145458.rc747377217@nixpkgs.nixlore.dev>
-In-Reply-To: <145458.rc747267836@nixpkgs.nixlore.dev>
-References: <145458@nixpkgs.nixlore.dev> <145458.rc747267836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Staging cleanup
+Date: Thu, 11 Nov 2021 10:24:46 +0000
+Message-ID: <145405.rc747379156@nixpkgs.nixlore.dev>
+In-Reply-To: <145405.patch.30b0eef08f87@nixpkgs.nixlore.dev>
+References: <145405@nixpkgs.nixlore.dev> <145405.patch.30b0eef08f87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145458#discussion_r747377217
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145405#discussion_r747379156
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -226,17 +226,17 @@ in {
+> diff --git a/pkgs/development/tools/build-managers/cmake/2.8.nix b/pkgs/development/tools/build-managers/cmake/2.8.nix
+> @@ -1,87 +1,88 @@
 > [...]
->      # this package should point to a version / git revision compatible with the latest kernel release
->      # IMPORTANT: Always use a tagged release candidate or commits from the
->      # zfs-<version>-staging branch, because this is tested by the OpenZFS
->      # maintainers.
-> -    version = "2.1.1";
-> -    # rev = "0000000000000000000000000000000000000000";
-> +    version = "2021-11-04";
-> +    rev = "4b87c1981d47655fd2eec2fb95179818240c4945";
+>      homepage = "https://cmake.org";
+>      description = "Cross-Platform Makefile Generator";
+> -    platforms = if useQt4 then qt4.meta.platforms else lib.platforms.unix;
+> -    maintainers = with lib.maintainers; [ xfix ];
+> -    license = lib.licenses.bsd3;
+> +    platforms = if useQt4 then qt4.meta.platforms else platforms.unix;
+> +    maintainers = with maintainers; [ xfix ];
+> +    licenselicenses.bsd3;
 
-Ok. I was not aware of staging branches.
+```suggestion
+    license = lib.licenses.bsd3;
+```
