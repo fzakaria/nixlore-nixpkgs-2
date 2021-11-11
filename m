@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] percona: add some tools and new versions
-Date: Thu, 11 Nov 2021 14:10:22 +0000
-Message-ID: <144578.rc747530572@nixpkgs.nixlore.dev>
+Date: Thu, 11 Nov 2021 14:10:31 +0000
+Message-ID: <144578.rc747530668@nixpkgs.nixlore.dev>
 In-Reply-To: <144578.patch.584251d8fe42@nixpkgs.nixlore.dev>
 References: <144578@nixpkgs.nixlore.dev> <144578.patch.584251d8fe42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144578#discussion_r747530572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144578#discussion_r747530668
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,37 @@
 > [...]
 > +
-> +  outputs = [ "out" ];
+> +  propagatedBuildInputs = with perlPackages; [ DBI DBDmysql TermReadKey ];
 > +
-> +  # The script uses usr/bin/env perl and the Perl builder adds PERL5LIB to it.
-> +  # This doesn't work. Looks like a bug in Nixpkgs.
-> +  # Replacing the interpreter path before the Perl builder touches it fixes this.
-> +  postPatch = ''
-> +    patchShebangs .
+> +  meta = with lib; {
+> +    homepage = "https://github.com/innotop/innotop";
+> +    description = "'top' clone for MySQL with many features and flexibility";
+> +    license = licenses.gpl2;
+> +    maintainers = with maintainers; [ ];
 
-Which files do need patching or which directory of files?
+Please add yourself to maintainers.
