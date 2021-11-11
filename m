@@ -1,40 +1,87 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.phylogenetics: unstable-2020-11-23 -> 0.0.0
-Date: Thu, 11 Nov 2021 22:55:32 +0000
-Message-ID: <145553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.phylogenetics: unstable-2020-11-23 -> 0.0.0
+Date: Thu, 11 Nov 2021 22:55:33 +0000
+Message-ID: <145553.patch.3507b39d9226@nixpkgs.nixlore.dev>
+In-Reply-To: <145553@nixpkgs.nixlore.dev>
+References: <145553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145553/commits/3507b39d922637faca2e7becaae8ea7b8ef4adf0
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update package and dependencies and enable tests.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [NA] (Package updates) Added a release notes entry if the change is major or breaking
-  - [NA] (Module updates) Added a release notes entry if the change is significant
-  - [NA] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145553
-base-commit: e7c332ade03c38d4cbcdb71a12d22dd8647298f9
+ .../ocaml-modules/phylogenetics/default.nix   | 48 +++++++++++++------
+ 1 file changed, 34 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/phylogenetics/default.nix b/pkgs/development/ocaml-modules/phylogenetics/default.nix
+index b284f7ef5eba..1a23a4d3e131 100644
+--- a/pkgs/development/ocaml-modules/phylogenetics/default.nix
++++ b/pkgs/development/ocaml-modules/phylogenetics/default.nix
+@@ -1,30 +1,50 @@
+-{ lib, buildDunePackage, fetchFromGitHub, ppx_deriving
+-, alcotest, angstrom-unix, biocaml, gnuplot, gsl, lacaml, menhir, owl, printbox }:
++{ lib
++, buildDunePackage
++, fetchurl
++, ppx_deriving
++, bppsuite
++, alcotest
++, angstrom-unix
++, biocaml
++, core
++, gsl
++, lacaml
++, menhir
++, menhirLib
++, printbox
++}:
+ 
+ buildDunePackage rec {
+   pname = "phylogenetics";
+-  version = "unstable-2020-11-23";
++  version = "0.0.0";
+ 
+   useDune2 = true;
+ 
+-  src = fetchFromGitHub {
+-    owner  = "biocaml";
+-    repo   = pname;
+-    rev    = "e6e10efa0a3a8fd61bf4ab69e91a09549cc1ded6";
+-    sha256 = "0pmypzp0rvlpzm8zpbcfkphwnhrpyfwfv44kshvx2f8nslmksh8c";
++  src = fetchurl {
++    url = "https://github.com/biocaml/phylogenetics/releases/download/v${version}/${pname}-${version}.tbz";
++    sha256 = "sha256:0knfh2s0jfnsc0vsq5yw5xla7m7i98xd0qv512dyh3jhkh7m00l9";
+   };
+ 
+-  minimumOCamlVersion = "4.08";  # e.g., uses Float.min
++  minimalOCamlVersion = "4.08";
+ 
+-  checkInputs = [ alcotest ];
++  checkInputs = [ alcotest bppsuite ];
+   buildInputs = [ menhir ];
+-  propagatedBuildInputs = [ angstrom-unix biocaml gnuplot gsl lacaml owl ppx_deriving printbox ];
++  propagatedBuildInputs = [
++    angstrom-unix
++    biocaml
++    core
++    gsl
++    lacaml
++    menhirLib
++    ppx_deriving
++    printbox
++  ];
+ 
+-  doCheck = false;  # many tests require bppsuite
++  doCheck = true;
+ 
+   meta = with lib; {
+-    inherit (src.meta) homepage;
+-    description = "Bioinformatics library for Ocaml";
++    homepage = "https://github.com/biocaml/phylogenetics";
++    description = "Algorithms and datastructures for phylogenetics";
+     maintainers = [ maintainers.bcdarwin ];
+     license = licenses.cecill-b;
+   };
