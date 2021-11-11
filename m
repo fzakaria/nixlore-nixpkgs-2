@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.huawei-lte-api: 1.4.18 -> 1.5.2
-Date: Thu, 11 Nov 2021 17:44:24 +0000
-Message-ID: <139293.merged.1636652664@nixpkgs.nixlore.dev>
-In-Reply-To: <139293@nixpkgs.nixlore.dev>
-References: <139293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] gd: 2.3.0 -> 2.3.2, add patch for partial CVE-2021-40812 fix
+Date: Thu, 11 Nov 2021 18:31:59 +0000
+Message-ID: <139225.c966531204@nixpkgs.nixlore.dev>
+In-Reply-To: <139225@nixpkgs.nixlore.dev>
+References: <139225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139293
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139225#issuecomment-966531204
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e807799303f7670b622bae44af524f0a385d5add.
+If someone approves it, sure.
+
+There are quite a few unreviewed & therefore unmerged PRs under the security label. Not all of them mine.
