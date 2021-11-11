@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvacious: 0.14 -> 0.15
-Date: Sun, 07 Nov 2021 21:09:04 +0000
-Message-ID: <139795.rc744316647@nixpkgs.nixlore.dev>
-In-Reply-To: <139795.rc729670342@nixpkgs.nixlore.dev>
-References: <139795@nixpkgs.nixlore.dev> <139795.rc729670342@nixpkgs.nixlore.dev>
+Subject: Re: `hardware.nvidia.powerManagement.enable` doesn't need `hardware.nvidia.prime.offload.enable`
+Date: Thu, 11 Nov 2021 09:19:50 +0000
+Message-ID: <139630.c966134916@nixpkgs.nixlore.dev>
+In-Reply-To: <139630@nixpkgs.nixlore.dev>
+References: <139630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139795#discussion_r744316647
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139630#issuecomment-966134916
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/mpvacious.nix b/pkgs/applications/video/mpv/scripts/mpvacious.nix
-> @@ -1,32 +1,42 @@
-> -{ lib, stdenvNoCC, fetchFromGitHub, curl, xclip }:
-> +{ lib
-> +, stdenvNoCC
-> +, fetchFromGitHub
-> +, curl
-> +, wl-clipboard
-> +, xclip
-
-Can we build the package with both backends? If so we should do that.
+This issue is fixed by https://github.com/NixOS/nixpkgs/commit/305ea3e9ede5429f2902c1543397cfb60db03e28#diff-28ea4da3a9a595f8bd1a37a555c229f998f3a11b0715ebc5842ba266384eba73
