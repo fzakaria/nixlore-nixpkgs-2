@@ -1,41 +1,62 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.goalzero: 0.2.0 -> 0.2.1
-Date: Thu, 11 Nov 2021 07:53:56 +0000
-Message-ID: <145462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.goalzero: 0.2.0 -> 0.2.1
+Date: Thu, 11 Nov 2021 07:53:57 +0000
+Message-ID: <145462.patch.b400b6514c48@nixpkgs.nixlore.dev>
+In-Reply-To: <145462@nixpkgs.nixlore.dev>
+References: <145462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145462/commits/b400b6514c48557a281f29704fd3491700df07a3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest usptream release 0.2.1
-
-Change log: https://github.com/tkdrob/goalzero/releases/tag/v0.2.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145462
-base-commit: 8ec6381bbd731362dc616937d9037ca2c58f8f24
+ .../python-modules/goalzero/default.nix           | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/goalzero/default.nix b/pkgs/development/python-modules/goalzero/default.nix
+index b2cf6e7eadaf..d21b6335a7ff 100644
+--- a/pkgs/development/python-modules/goalzero/default.nix
++++ b/pkgs/development/python-modules/goalzero/default.nix
+@@ -1,31 +1,32 @@
+ { lib
++, aiohttp
+ , buildPythonPackage
+-, pythonOlder
+ , fetchPypi
+-, aiohttp
+-, ratelimit
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "goalzero";
+-  version = "0.2.0";
++  version = "0.2.1";
++  format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6cb67cf772a758225b2e23b394feb697e8cbfb1aff5a2d7a17a0d4ccf61e55cd";
++    sha256 = "sha256-PveHE317p5fGSxgx7LQkpRYF55HwdzpZFY8/F8s3CBQ=";
+   };
+ 
+   propagatedBuildInputs = [
+     aiohttp
+-    ratelimit
+   ];
+ 
+   # no tests implemented
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "goalzero" ];
++  pythonImportsCheck = [
++    "goalzero"
++  ];
+ 
+   meta = with lib; {
+     description = "Goal Zero Yeti REST Api Library";
