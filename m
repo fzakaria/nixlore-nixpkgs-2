@@ -1,27 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add a simple builder for merging self-contained NixOS modules
-Date: Thu, 11 Nov 2021 18:53:31 +0000
-Message-ID: <145507.rc747741978@nixpkgs.nixlore.dev>
-In-Reply-To: <145507.rc747699060@nixpkgs.nixlore.dev>
-References: <145507@nixpkgs.nixlore.dev> <145507.rc747699060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-11-09 -> 2021-11-11
+Date: Thu, 11 Nov 2021 18:53:49 +0000
+Message-ID: <145505.c966544900@nixpkgs.nixlore.dev>
+In-Reply-To: <145505@nixpkgs.nixlore.dev>
+References: <145505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145507#discussion_r747741978
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145505#issuecomment-966544900
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-zfs-image.nix b/nixos/lib/make-zfs-image.nix
-> @@ -219,23 +219,12 @@ let
-> [...]
-> -
-> -          nixpkgs-fmt $out
-> -        '';
-> +  mergedConfig = pkgs.mergeNixOSModules {
-> +      name = "configuration.nix";
-> +      moduleFiles = [
-> +      fileSystemsCfgFile
-> +    ] ++ lib.optional (configFile != null) configFile;
+Result of `nixpkgs-review pr 145505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Weird, this is exactly as nixpkgs-fmt formatted it.
+  1 package built:
+
+- exploitdb
