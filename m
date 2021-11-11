@@ -1,13 +1,13 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tribler: 7.4.4 -> 7.10.0
-Date: Wed, 10 Nov 2021 08:14:28 +0000
-Message-ID: <128145.rc746335295@nixpkgs.nixlore.dev>
+Date: Thu, 11 Nov 2021 12:23:20 +0000
+Message-ID: <128145.rc747455195@nixpkgs.nixlore.dev>
 In-Reply-To: <128145.rc746075246@nixpkgs.nixlore.dev>
 References: <128145@nixpkgs.nixlore.dev> <128145.rc746075246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#discussion_r746335295
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#discussion_r747455195
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  jinja2 = callPackage ../jinja2/2.nix {};
 > +in
 
-Ok. It's no longer in top-level/python-modules so I think it should stay in the directory of the module in case multiple programs need the same old version. Recently when I packed something I discovered an old version of a module I needed that way aswell.
+The problem is that if we create a python environment with two different versions of jinja and apispec things will fall apart because Python can't handle that. This needs to be done in tribbler itself but the files can be under python-modules as long as they are not references from there.
