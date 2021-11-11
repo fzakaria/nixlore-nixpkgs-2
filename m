@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-recoveryservicesbackup: 2.0.0 -> 3.0.0
-Date: Thu, 11 Nov 2021 16:54:20 +0000
-Message-ID: <142227.merged.1636649660@nixpkgs.nixlore.dev>
-In-Reply-To: <142227@nixpkgs.nixlore.dev>
-References: <142227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] dotnet-sdk_3: 3.1.19 -> 3.1.21 + dotnet-sdk_5: 5.0.10 -> 5.0.12
+Date: Thu, 11 Nov 2021 17:09:41 +0000
+Message-ID: <142468.c966472089@nixpkgs.nixlore.dev>
+In-Reply-To: <142468@nixpkgs.nixlore.dev>
+References: <142468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142227
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142468#issuecomment-966472089
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7b43a222b87585fb166662460d3cef875370e5c.
+@avdv Thank you very much for your work! Pulled in changes from your branch into this PR.
