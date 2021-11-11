@@ -1,17 +1,27 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipe: 0.9.0 -> 0.9.1
-Date: Thu, 11 Nov 2021 20:13:13 +0000
-Message-ID: <145529.r804179382@nixpkgs.nixlore.dev>
-In-Reply-To: <145529@nixpkgs.nixlore.dev>
-References: <145529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wavefile: init at 1.5
+Date: Thu, 11 Nov 2021 20:16:21 +0000
+Message-ID: <145156.rc747790534@nixpkgs.nixlore.dev>
+In-Reply-To: <145156.patch.5fd4c742d89b@nixpkgs.nixlore.dev>
+References: <145156@nixpkgs.nixlore.dev> <145156.patch.5fd4c742d89b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145529#pullrequestreview-804179382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145156#discussion_r747790534
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/wavefile/default.nix b/pkgs/development/python-modules/wavefile/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    # OSError: libsndfile.so.1: cannot open shared object file: No such file or directory
+> +    (substituteAll {
+> +      src = ./libsndfile.py.patch;
+> +      libsndfile = "${lib.getLib libsndfile}/lib/libsndfile${stdenv.hostPlatform.extensions.sharedLibrary}";
+> +    })
+> +  ];
+> +
+> +  doCheck = true; # all test files (test/wavefileTest.py) are failing
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+This comment seems out-of-date :thinking: .
