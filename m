@@ -1,17 +1,28 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocl-icd: fix ICD vendor path for NixOS
-Date: Thu, 11 Nov 2021 17:43:25 +0000
-Message-ID: <145150.c966495573@nixpkgs.nixlore.dev>
-In-Reply-To: <145150@nixpkgs.nixlore.dev>
-References: <145150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.13.13 -> 0.13.15
+Date: Thu, 11 Nov 2021 17:43:26 +0000
+Message-ID: <145080.rc747698878@nixpkgs.nixlore.dev>
+In-Reply-To: <145080.rc744889134@nixpkgs.nixlore.dev>
+References: <145080@nixpkgs.nixlore.dev> <145080.rc744889134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145150#issuecomment-966495573
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145080#discussion_r747698878
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This will need to be ported to 21.11 if the current staging doesn't make it into the release
+> diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
+> @@ -9,15 +9,15 @@ in
+>  buildGoModule rec {
+>    pname = "faas-cli";
+>    # When updating version change rev.
+> -  version = "0.13.13";
+> -  rev = "72816d486cf76c3089b915dfb0b66b85cf096634";
+> +  version = "0.13.15";
+> +  rev = "b562392b12a78a11bcff9c6fca5a47146ea2ba0a";
+>    platform = faasPlatform stdenv.targetPlatform;
 
-Thanks for the heads up. I think another staging-next iteration is planned, but this should be an easy backport if not.
+Sorry, I am not seeing the discussion in the link (it is related to the `rev`, not `platform`).
+
+It is somewhere else :thinking: ?
