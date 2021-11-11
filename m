@@ -1,86 +1,41 @@
-From: "P. R. d. O" <d.ol.rod@tutanota.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gometer: init at 5.2.0
-Date: Thu, 11 Nov 2021 20:27:05 +0000
-Message-ID: <145540.patch.97e38be9f68e@nixpkgs.nixlore.dev>
-In-Reply-To: <145540@nixpkgs.nixlore.dev>
-References: <145540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hug: mark as broken
+Date: Thu, 11 Nov 2021 20:27:24 +0000
+Message-ID: <145541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145540/commits/97e38be9f68ee4fc04413bc71ed9dfbefda98aa6
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145541
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gometer/default.nix | 47 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/applications/misc/gometer/default.nix
+###### Motivation for this change
+It doesn't build (https://hydra.nixos.org/build/157255744) and upstream seem dead.
 
-diff --git a/pkgs/applications/misc/gometer/default.nix b/pkgs/applications/misc/gometer/default.nix
-new file mode 100644
-index 000000000000..9b335b1aedae
---- /dev/null
-+++ b/pkgs/applications/misc/gometer/default.nix
-@@ -0,0 +1,47 @@
-+{ lib, stdenv, fetchurl, rpmextract, wrapGAppsHook, nwjs }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gometer";
-+  version = "5.2.0";
-+
-+  src = fetchurl {
-+    url = "https://gometer-prod-new-apps.s3-accelerate.amazonaws.com/${version}/goMeter-linux64.rpm";
-+    sha256 = "sha256-E53sVvneW2EMPz9HNCgbGuHnDlVihE+Lf+DkFIP+j28=";
-+  };
-+
-+  nativeBuildInputs = [
-+    rpmextract
-+    wrapGAppsHook
-+  ];
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+
-+  unpackPhase = ''
-+    rpmextract ${src}
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mv usr $out
-+    mv opt $out
-+
-+    mkdir $out/share/applications
-+    mv $out/opt/goMeter/goMeter.desktop $out/share/applications/gometer.desktop
-+    substituteInPlace $out/share/applications/gometer.desktop \
-+      --replace '/opt/goMeter/' ""
-+
-+    makeWrapper ${nwjs}/bin/nw $out/bin/goMeter \
-+      --add-flags $out/opt/goMeter/package.nw
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Analytic-Tracking tool for GoLance";
-+    homepage = "https://golance.com/download-gometer";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ wolfangaukang ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4c8d9ec44fcc..d69795d0be09 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22391,6 +22391,8 @@ with pkgs;
- 
-   gmailctl = callPackage ../applications/networking/gmailctl { };
- 
-+  gometer = callPackage ../applications/misc/gometer { };
-+
-   gomp = callPackage ../applications/version-management/gomp { };
- 
-   gomplate = callPackage ../development/tools/gomplate {};
+ZHF: #144627
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145541
+base-commit: e7f0ed16c47e93456bf3f15985232b552b3dd2fa
