@@ -1,39 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.mailman-hyperkitty: mailman is available for one release
-Date: Thu, 11 Nov 2021 23:29:13 +0000
-Message-ID: <145563.patch.84b639b02797@nixpkgs.nixlore.dev>
-In-Reply-To: <145563@nixpkgs.nixlore.dev>
-References: <145563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-whatsapp: 0.1.10 -> 0.2.1
+Date: Thu, 11 Nov 2021 23:38:21 +0000
+Message-ID: <145564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145563/commits/84b639b02797bbb58982fc8e19952e9ab96c71ac
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145564
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mailman-hyperkitty/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/mailman-hyperkitty/default.nix b/pkgs/development/python-modules/mailman-hyperkitty/default.nix
-index 2d3ec976d64b..649d8d4cf3df 100644
---- a/pkgs/development/python-modules/mailman-hyperkitty/default.nix
-+++ b/pkgs/development/python-modules/mailman-hyperkitty/default.nix
-@@ -5,6 +5,7 @@
- , mock
- , nose2
- , python
-+, pythonOlder
- , requests
- , zope_interface
- }:
-@@ -14,6 +15,8 @@ buildPythonPackage rec {
-   version = "1.1.0";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.9";
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "1lfqa9admhvdv71f528jmz2wl0i5cv77v6l64px2pm4zqr9ckkjx";
+###### Motivation for this change
+
+:warning: **Caution:** this is a breaking change we shouldn't backport. All users have to re-authenticate against WhatsApp and use the multi-device feature.
+
+ChangeLog: https://github.com/mautrix/whatsapp/releases/tag/v0.2.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145564
+base-commit: 9cad36c40accad65c59368c6b9d27b3d99268e41
