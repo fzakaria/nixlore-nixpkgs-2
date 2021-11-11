@@ -1,25 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mailman related updates
-Date: Thu, 11 Nov 2021 12:56:21 +0000
-Message-ID: <142153.rc747476674@nixpkgs.nixlore.dev>
-In-Reply-To: <142153.patch.a997abfb2843@nixpkgs.nixlore.dev>
-References: <142153@nixpkgs.nixlore.dev> <142153.patch.a997abfb2843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.authheaders: 0.13.0 -> 0.14.1
+Date: Thu, 11 Nov 2021 17:05:39 +0000
+Message-ID: <142162.merged.1636650339@nixpkgs.nixlore.dev>
+In-Reply-To: <142162@nixpkgs.nixlore.dev>
+References: <142162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142153#discussion_r747476674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142162
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/mailman/default.nix b/pkgs/servers/mail/mailman/default.nix
-> @@ -1,35 +1,36 @@
-> -{ lib, python3, fetchPypi, fetchpatch, pythonOlder, postfix, lynx
-> +{ lib, buildPythonPackage, fetchPypi, fetchpatch, pythonOlder, python3, postfix, lynx
-> +#, aiosmtpd, dnspython, alembic, sqlalchemy
-> +#, flufl_bounce, flufl_i18n, flufl_lock, lazr_config, lazr_delegates, passlib
-> +#, requests, zope_configuration, click, falcon, importlib-resources
-> +#, zope_component, authheaders, gunicorn
-
-```suggestion
-```
+Merged into master as 69414baefa203333adce30257a8cc855bbe90bc7.
