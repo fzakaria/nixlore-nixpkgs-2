@@ -1,23 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/development: rename name to pname&version part 3
-Date: Thu, 11 Nov 2021 21:52:28 +0000
-Message-ID: <145265.rc747840427@nixpkgs.nixlore.dev>
-In-Reply-To: <145265.rc747839391@nixpkgs.nixlore.dev>
-References: <145265@nixpkgs.nixlore.dev> <145265.rc747839391@nixpkgs.nixlore.dev>
+Date: Thu, 11 Nov 2021 21:53:56 +0000
+Message-ID: <145265.r804247751@nixpkgs.nixlore.dev>
+In-Reply-To: <145265@nixpkgs.nixlore.dev>
+References: <145265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145265#discussion_r747840427
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145265#pullrequestreview-804247751
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/2.8.nix b/pkgs/development/tools/build-managers/cmake/2.8.nix
-> @@ -56,24 +71,24 @@ stdenv.mkDerivation rec {
->      (concatMap (p: [ (p.dev or p) (p.out or p) ]) buildInputs);
->  
->    configureFlags = [
-> -    "--docdir=/share/doc/${name}"
-> +    "--docdir=/share/doc/cmake-${version}"
+Approved.
 
-sorry
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
