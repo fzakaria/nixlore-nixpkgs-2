@@ -1,89 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.aiosmtpd: enable tests
-Date: Thu, 11 Nov 2021 23:29:11 +0000
-Message-ID: <145563.patch.731c09d826e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.atpublic: add pythonImportsCheck
+Date: Thu, 11 Nov 2021 23:29:12 +0000
+Message-ID: <145563.patch.589fec71d4a2@nixpkgs.nixlore.dev>
 In-Reply-To: <145563@nixpkgs.nixlore.dev>
 References: <145563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145563/commits/731c09d826e888ee91d181e0621fec2addc9b4f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145563/commits/589fec71d4a2abfecbde16dfdc2b5551c4662f0c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiosmtpd/default.nix       | 44 ++++++++++++++-----
- 1 file changed, 34 insertions(+), 10 deletions(-)
+ .../python-modules/atpublic/default.nix       | 34 +++++++++++--------
+ 1 file changed, 19 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiosmtpd/default.nix b/pkgs/development/python-modules/aiosmtpd/default.nix
-index c204261644c5..c19e39bcd48f 100644
---- a/pkgs/development/python-modules/aiosmtpd/default.nix
-+++ b/pkgs/development/python-modules/aiosmtpd/default.nix
-@@ -1,12 +1,21 @@
--{ lib, isPy3k, fetchFromGitHub, buildPythonPackage
--, attrs, atpublic }:
+diff --git a/pkgs/development/python-modules/atpublic/default.nix b/pkgs/development/python-modules/atpublic/default.nix
+index 4d96bcbe26b5..8bf81556770a 100644
+--- a/pkgs/development/python-modules/atpublic/default.nix
++++ b/pkgs/development/python-modules/atpublic/default.nix
+@@ -1,6 +1,8 @@
+-{ lib, isPy3k, pythonOlder, fetchPypi, buildPythonPackage
+-, pytest
+-, pytest-cov
 +{ lib
-+, atpublic
-+, attrs
 +, buildPythonPackage
-+, fetchFromGitHub
-+, pytest-mock
++, fetchPypi
 +, pytestCheckHook
 +, pythonOlder
-+, typing-extensions
-+}:
- 
+ , sybil
+ , typing-extensions
+ }:
+@@ -8,7 +10,9 @@
  buildPythonPackage rec {
-   pname = "aiosmtpd";
-   version = "1.4.2";
+   pname = "atpublic";
+   version = "2.3";
 -  disabled = !isPy3k;
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.6";
  
--  # Release not published to Pypi
-   src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = pname;
-@@ -15,19 +24,34 @@ buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = [
--    atpublic attrs
-+    atpublic
-+    attrs
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    typing-extensions
-+  ];
-+
-+  checkInputs = [
-+    pytest-mock
-+    pytestCheckHook
+   src = fetchPypi {
+     inherit pname version;
+@@ -20,25 +24,25 @@ buildPythonPackage rec {
    ];
  
--  # Tests need network access
--  doCheck = false;
-+  disabledTests = [
-+    # Requires git
-+    "test_ge_master"
-+    # Seems to be a sandbox issue
-+    "test_byclient"
+   checkInputs = [
+-    pytest pytest-cov sybil
++    pytestCheckHook
++    sybil
+   ];
+ 
+-  checkPhase = ''
+-    pytest
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "--cov=public" ""
+   '';
+ 
++  pythonImportsCheck = [
++    "public"
 +  ];
 +
-+  pythonImportsCheck = [
-+    "aiosmtpd"
-+  ];
- 
    meta = with lib; {
--    homepage = "https://aiosmtpd.readthedocs.io/en/latest/";
-     description = "Asyncio based SMTP server";
-+    homepage = "https://aiosmtpd.readthedocs.io/";
+-    homepage = "https://public.readthedocs.io/en/latest/";
+-    description = "A decorator and function which populates a module's __all__ and globals";
++    description = "Python decorator and function which populates a module's __all__ and globals";
++    homepage = "https://public.readthedocs.io/";
      longDescription = ''
-       This is a server for SMTP and related protocols, similar in utility to the
--      standard library's smtpd.py module, but rewritten to be based on asyncio for
--      Python 3.
-+      standard library's smtpd.py module.
+       This is a very simple decorator and function which populates a module's
+       __all__ and optionally the module globals.
+-
+-      This provides both a pure-Python implementation and a C implementation. It is
+-      proposed that the C implementation be added to builtins_ for Python 3.6.
+-
+-      This proposal seems to have been rejected, for more information see
+-      https://bugs.python.org/issue26632.
      '';
      license = licenses.asl20;
      maintainers = with maintainers; [ eadwu ];
