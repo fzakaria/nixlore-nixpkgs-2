@@ -1,27 +1,32 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modprobe: add boot.initrd.extraModprobeConfig option
-Date: Thu, 11 Nov 2021 18:58:40 +0000
-Message-ID: <145013.rc747745099@nixpkgs.nixlore.dev>
-In-Reply-To: <145013.rc747736895@nixpkgs.nixlore.dev>
-References: <145013@nixpkgs.nixlore.dev> <145013.rc747736895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/setup: tell libtool about library paths
+Date: Thu, 11 Nov 2021 19:47:38 +0000
+Message-ID: <144749.r804160064@nixpkgs.nixlore.dev>
+In-Reply-To: <144749@nixpkgs.nixlore.dev>
+References: <144749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145013#discussion_r747745099
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144749#pullrequestreview-804160064
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/modprobe.nix b/nixos/modules/system/boot/modprobe.nix
-> @@ -34,6 +34,23 @@ with lib;
-> [...]
-> +      default = "";
-> +      example =
-> +        ''
-> +          options zfs zfs_arc_max=1073741824
-> +        '';
-> +      description = ''
-> +        Does exactly the same thing as
-> +        <option>boot.initrd.extraModprobeConfig</option>, except
+Approved.
 
-You're absolutely right, thanks for catching that.
+So in general, at least `nix build github:alyssais/nixpkgs/libtool-static#pkgsStatic.util-linuxMinimal` works. Tested some random tools and they run fine too.
+
+Also built:
+- `nix build github:alyssais/nixpkgs/libtool-static#pkgsStatic.sqlite`
+- `nix build github:alyssais/nixpkgs/libtool-static#pkgsStatic.openldap` (failure on cyrus-sasl, undefined reference to openssl symbol OPENSSL_init_crypto)
+- 
+
+Still building:
+- `nix build github:alyssais/nixpkgs/libtool-static#pkgsStatic.glib` (libselinux failed with (I think) a mismatch between shared and static builds)
+
+
+(I just grepped some random packages that had libtool in them and looked interesting-ish. Not sure how useful it is, but here we are :).)
+
+I guess this is ok, but I don't feel that qualified to validate this. So you might want to get another pair of eyes than me :+1:.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
