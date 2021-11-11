@@ -1,40 +1,60 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsMusl.valgrind-light: fix build
-Date: Thu, 11 Nov 2021 12:44:24 +0000
-Message-ID: <145480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.valgrind-light: fix build
+Date: Thu, 11 Nov 2021 12:44:25 +0000
+Message-ID: <145480.patch.15635d458490@nixpkgs.nixlore.dev>
+In-Reply-To: <145480@nixpkgs.nixlore.dev>
+References: <145480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145480/commits/15635d458490a6d96c2b7546a80882bb716bedb1
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 We need to add autoreconfHook because the patch modifies configure.ac.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145480
-base-commit: 6dba3177c580af443ae10c81ad6f8ef6c954aa2a
+ .../tools/analysis/valgrind/default.nix        | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+index be7841c3a0d4..fd4403780c9f 100644
+--- a/pkgs/development/tools/analysis/valgrind/default.nix
++++ b/pkgs/development/tools/analysis/valgrind/default.nix
+@@ -1,4 +1,7 @@
+-{ lib, stdenv, fetchurl, perl, gdb, cctools, xnu, bootstrap_cmds }:
++{ lib, stdenv, fetchurl, fetchpatch
++, autoreconfHook, perl
++, gdb, cctools, xnu, bootstrap_cmds
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "valgrind";
+@@ -9,16 +12,25 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-AIWaoTp3Lt33giIl9LRu4NOa++Bx0yd42k2ZmECB9/U=";
+   };
+ 
++  patches = [
++    # Fix tests on Musl.
++    # https://bugs.kde.org/show_bug.cgi?id=445300
++    (fetchpatch {
++      url = "https://bugsfiles.kde.org/attachment.cgi?id=143535";
++      sha256 = "036zyk30rixjvpylw3c7n171n4gpn6zcp7h6ya2dz4h5r478l9i6";
++    })
++  ];
++
+   outputs = [ "out" "dev" "man" "doc" ];
+ 
+-  hardeningDisable = [ "stackprotector" ];
++  hardeningDisable = [ "pie" "stackprotector" ];
+ 
+   # GDB is needed to provide a sane default for `--db-command'.
+   # Perl is needed for `callgrind_{annotate,control}'.
+   buildInputs = [ gdb perl ]  ++ lib.optionals (stdenv.isDarwin) [ bootstrap_cmds xnu ];
+ 
+   # Perl is also a native build input.
+-  nativeBuildInputs = [ perl ];
++  nativeBuildInputs = [ autoreconfHook perl ];
+ 
+   enableParallelBuilding = true;
+   separateDebugInfo = stdenv.isLinux;
