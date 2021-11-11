@@ -1,23 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino: use buildFHSUserEnv to support compilation of boards
-Date: Thu, 11 Nov 2021 01:39:20 +0000
-Message-ID: <144772.rc747138647@nixpkgs.nixlore.dev>
-In-Reply-To: <144772.rc745760937@nixpkgs.nixlore.dev>
-References: <144772@nixpkgs.nixlore.dev> <144772.rc745760937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anup: fix build on darwin
+Date: Thu, 11 Nov 2021 02:08:59 +0000
+Message-ID: <144685.c965926311@nixpkgs.nixlore.dev>
+In-Reply-To: <144685@nixpkgs.nixlore.dev>
+References: <144685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144772#discussion_r747138647
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144685#issuecomment-965926311
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1255,7 +1255,9 @@ with pkgs;
->  
->    arduino-cli = callPackage ../development/embedded/arduino/arduino-cli { };
->  
-> -  arduino-core = callPackage ../development/embedded/arduino/arduino-core { };
-> +  arduinoPackages = dontRecurseIntoAttrs (callPackage ../development/embedded/arduino/arduino-core { });
-
-I was talking about dropping the use of the `newScope`
+Just adding that this built successfully for me on macOS 12.0.1.
