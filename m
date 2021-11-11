@@ -1,23 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/development: rename name to pname&version part 3
-Date: Thu, 11 Nov 2021 17:38:16 +0000
-Message-ID: <145265.rc747695703@nixpkgs.nixlore.dev>
-In-Reply-To: <145265.patch.7678aa30b4f0@nixpkgs.nixlore.dev>
-References: <145265@nixpkgs.nixlore.dev> <145265.patch.7678aa30b4f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metrics: set NIX_STORE_DIR
+Date: Thu, 11 Nov 2021 17:41:56 +0000
+Message-ID: <145518.merged.1636652516@nixpkgs.nixlore.dev>
+In-Reply-To: <145518@nixpkgs.nixlore.dev>
+References: <145518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145265#discussion_r747695703
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145518
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/2.8.nix b/pkgs/development/tools/build-managers/cmake/2.8.nix
-> @@ -56,24 +71,24 @@ stdenv.mkDerivation rec {
->      (concatMap (p: [ (p.dev or p) (p.out or p) ]) buildInputs);
->  
->    configureFlags = [
-> -    "--docdir=/share/doc/${name}"
-> +    "--docdir=/share/doc/${pname}"
-
-Shouldn't be `${pname}${version}` instead :thinking: ?
+Merged into master as 7460662db8a4691de8920f06a6c08080749acd9a.
