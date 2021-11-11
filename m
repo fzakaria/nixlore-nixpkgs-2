@@ -1,185 +1,23 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package DaVinci Resolve
-Date: Sun, 07 Nov 2021 03:39:40 +0000
-Message-ID: <94032.c962546888@nixpkgs.nixlore.dev>
-In-Reply-To: <94032@nixpkgs.nixlore.dev>
-References: <94032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Strongswan
+Date: Thu, 11 Nov 2021 12:47:49 +0000
+Message-ID: <93713.rc747471034@nixpkgs.nixlore.dev>
+In-Reply-To: <93713.patch.3c0f84199224@nixpkgs.nixlore.dev>
+References: <93713@nixpkgs.nixlore.dev> <93713.patch.3c0f84199224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94032#issuecomment-962546888
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93713#discussion_r747471034
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have some progress in davinci resolve:
+> diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
+> @@ -17,15 +17,16 @@ with lib;
+> 
+>  stdenv.mkDerivation rec {
+>    pname = "strongswan";
+> -  version = "5.8.1"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
+> +  version = "master"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
 
-```nix
-{ stdenv
-, lib
-, cacert
-, curl
-, runCommandLocal
-, targetPlatform
-, unzip
-, appimage-run
-, addOpenGLRunpath
-, libGLU
-, alsaLib
-, xlibs
-, buildFHSUserEnv
-, bash
-, writeText
-, ocl-icd
-, xkeyboard_config
-, glib
-, libarchive
-}:
-let
-  davinci = (
-    stdenv.mkDerivation rec {
-      pname = "davinci-resolve";
-      version = "17.4.1";
-
-      nativeBuildInputs = [ unzip appimage-run addOpenGLRunpath ];
-
-      # Pretty sure, there are missing dependencies ...
-      buildInputs = [ alsaLib libGLU xlibs.libXxf86vm ];
-
-      src = runCommandLocal "${pname}-src.zip"
-        rec {
-          outputHashMode = "recursive";
-          outputHashAlgo = "sha256";
-          outputHash = "sha256-FLGX9/FW3SU9kTSYsiwSb4KvzJOlkc6qPswAHqZ9Wz8=";
-
-          impureEnvVars = lib.fetchers.proxyImpureEnvVars;
-
-          nativeBuildInputs = [ curl ];
-
-          # ENV VARS
-          SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-
-          DOWNLOADID = "46b47253f7974ba0a0e5ba7bc66786f2";
-          REFERID = "7421f21592e34ea3ab84b448ab51a666";
-          SITEURL = "https://www.blackmagicdesign.com/api/register/us/download/${DOWNLOADID}";
-
-          USERAGENT = builtins.concatStringsSep " " [
-            "User-Agent: Mozilla/5.0 (X11; Linux ${targetPlatform.linuxArch})"
-            "AppleWebKit/537.36 (KHTML, like Gecko)"
-            "Chrome/77.0.3865.75"
-            "Safari/537.36"
-          ];
-
-          REQJSON = ''
-            {
-              "firstname": "Arch",
-              "lastname": "Linux",
-              "email": "someone@archlinux.org",
-              "phone": "202-555-0194",
-              "country": "us",
-              "state": "New York",
-              "city": "AUR",
-              "product": "DaVinci Resolve"
-            }
-          '';
-
-        } ''
-        RESOLVEURL=$(curl \
-          -s \
-          -H 'Host: www.blackmagicdesign.com' \
-          -H 'Accept: application/json, text/plain, */*' \
-          -H 'Origin: https://www.blackmagicdesign.com' \
-          -H "$USERAGENT" \
-          -H 'Content-Type: application/json;charset=UTF-8' \
-          -H "Referer: https://www.blackmagicdesign.com/support/download/$REFERID/Linux" \
-          -H 'Accept-Encoding: gzip, deflate, br' \
-          -H 'Accept-Language: en-US,en;q=0.9' \
-          -H 'Authority: www.blackmagicdesign.com' \
-          -H 'Cookie: _ga=GA1.2.1849503966.1518103294; _gid=GA1.2.953840595.1518103294' \
-          --data-ascii "$REQJSON" \
-          --compressed \
-          "$SITEURL")
-
-        curl \
-          --retry 3 --retry-delay 3 \
-          -H "Host: sw.blackmagicdesign.com" \
-          -H "Upgrade-Insecure-Requests: 1" \
-          -H "$USERAGENT" \
-          -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8" \
-          -H "Accept-Language: en-US,en;q=0.9" \
-          --compressed \
-          "$RESOLVEURL" \
-          > $out
-      '';
-
-      # The unpack phase won't generate a directory
-      setSourceRoot = ''
-        sourceRoot=$PWD
-      '';
-
-      installPhase = ''
-        runHook preInstall
-
-        export HOME=$PWD/home
-        mkdir -p $HOME
-
-        mkdir -p $out
-        appimage-run ./DaVinci_Resolve_${version}_Linux.run -i -y -n -C $out
-
-        mkdir -p $out/{configs,DolbyVision,easyDCP,Fairlight,GPUCache,logs,Media,"Resolve Disk Database",.crashreport,.license,.LUT}
-        runHook postInstall
-      '';
-
-      dontStrip = true;
-
-      postFixup = ''
-              for program in $out/bin/*; do
-                isELF "$program" || continue
-                addOpenGLRunpath "$program"
-              done
-
-              for program in $out/libs/*; do
-                isELF "$program" || continue
-                if [[ "$program" != *"libcudnn_cnn_infer"* ]];then
-                  echo $program
-                  addOpenGLRunpath "$program"
-                fi
-              done
-      '';
-    }
-  );
-in
-buildFHSUserEnv {
-  name = "davinci-resolve";
-  targetPkgs = pkgs: with pkgs; [
-    librsvg
-    libGLU
-    libGL
-    xlibs.libICE
-    xlibs.libSM
-    xlibs.libXxf86vm
-    udev
-    opencl-headers
-    alsa-lib
-    xlibs.libX11
-    xlibs.libXext
-    expat
-    zlib
-    libuuid
-    bzip2
-    libtool
-    ocl-icd
-    glib
-    libarchive
-  ];
-
-  runScript = "${bash}/bin/bash ${
-    writeText "davinci-wrapper"
-    ''
-    export QT_XKB_CONFIG_ROOT="${xkeyboard_config}/share/X11/xkb"
-    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${davinci}/libs
-    ${davinci}/bin/resolve
-    ''
-  }";
-}
-```
+Please use the unstable-XXXX-XX-XX format.
