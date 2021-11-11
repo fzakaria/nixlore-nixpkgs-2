@@ -1,29 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wavefile: init at 1.5
-Date: Thu, 11 Nov 2021 12:14:11 +0000
-Message-ID: <145156.rc747449278@nixpkgs.nixlore.dev>
-In-Reply-To: <145156.rc745269659@nixpkgs.nixlore.dev>
-References: <145156@nixpkgs.nixlore.dev> <145156.rc745269659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] OpenWebRX: init, nixos/openwebrx
+Date: Thu, 11 Nov 2021 12:17:51 +0000
+Message-ID: <145257.rc747451617@nixpkgs.nixlore.dev>
+In-Reply-To: <145257.rc746928357@nixpkgs.nixlore.dev>
+References: <145257@nixpkgs.nixlore.dev> <145257.rc746928357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145156#discussion_r747449278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145257#discussion_r747451617
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wavefile/default.nix b/pkgs/development/python-modules/wavefile/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  checkInputs = [
-> +    pytestCheckHook
-> +    pyaudio
-> +    numpy
-> +    libsndfile
-> +  ];
+> diff --git a/pkgs/applications/radio/openwebrx/default.nix b/pkgs/applications/radio/openwebrx/default.nix
+> @@ -0,0 +1,92 @@
+> +{ stdenv, lib, buildPythonPackage, buildPythonApplication, fetchFromGitHub
+> +, pkg-config, cmake, setuptools
+> +, rtl-sdr, soapysdr-with-plugins, csdr, direwolf
+> +}:
 > +
-> +  LD_LIBRARY_PATH = lib.makeLibraryPath [ pkgs.libsndfile ];
+> +let
+> +
+> +  js8py = buildPythonPackage rec {
 
-> I'm not sure if you mean in the Nix expression or in the python file. Could you provide an example?
-
-The python file. Somewhere there is some logic to find the library. We can probably remove it and hardcode the path instead.
+The package is developed by the same developer and is only used in openwebrx. I am fine with this being in a let in and extra.
