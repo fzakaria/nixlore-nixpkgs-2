@@ -1,70 +1,82 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python310Packages.jinja2-ansible-filters: init at 1.3.2
-Date: Thu, 11 Nov 2021 18:51:39 +0000
-Message-ID: <145528.patch.438c291cff3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python310Packages.mkdocs-mermaid2-plugin: init at 0.6.0
+Date: Thu, 11 Nov 2021 18:51:40 +0000
+Message-ID: <145528.patch.e8904ad9795c@nixpkgs.nixlore.dev>
 In-Reply-To: <145528@nixpkgs.nixlore.dev>
 References: <145528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145528/commits/438c291cff3b8e761066a93171423fa933bcbca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145528/commits/e8904ad9795c524b88d41f26ad74597991774838
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jinja2-ansible-filters/default.nix        | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/jinja2-ansible-filters/default.nix
+ .../mkdocs-mermaid2-plugin/default.nix        | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mkdocs-mermaid2-plugin/default.nix
 
-diff --git a/pkgs/development/python-modules/jinja2-ansible-filters/default.nix b/pkgs/development/python-modules/jinja2-ansible-filters/default.nix
+diff --git a/pkgs/development/python-modules/mkdocs-mermaid2-plugin/default.nix b/pkgs/development/python-modules/mkdocs-mermaid2-plugin/default.nix
 new file mode 100644
-index 000000000000..33975ee204ea
+index 000000000000..57f900c6ab12
 --- /dev/null
-+++ b/pkgs/development/python-modules/jinja2-ansible-filters/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, buildPythonPackage, fetchPypi
-+, jinja2
++++ b/pkgs/development/python-modules/mkdocs-mermaid2-plugin/default.nix
+@@ -0,0 +1,43 @@
++{ lib, buildPythonPackage, fetchFromGitHub
++, beautifulsoup4
++, jsbeautifier
++, mkdocs
++, mkdocs-material
++, pymdown-extensions
 +, pyyaml
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jinja2-ansible-filters";
-+  version = "1.3.2";
++  pname = "mkdocs-mermaid2-plugin";
++  version = "0.6.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-B8EM9E1wc/TwEQLKEtmi3DG0HUfkxh7ZLvam0mabNWs=";
++  src = fetchFromGitHub {
++    owner = "fralau";
++    repo = "mkdocs-mermaid2-plugin";
++    rev = "v${version}";
++    sha256 = "sha256-Oe6wkVrsB0NWF+HHeifrEogjxdGPINRDJGkh9p+GoHs=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    jinja2
++    beautifulsoup4
++    jsbeautifier
++    mkdocs
++    mkdocs-material
++    pymdown-extensions
 +    pyyaml
++    requests
 +  ];
 +
-+  # no tests include in sdist, and source not available
++  # non-traditional python tests (e.g. nodejs based tests)
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "jinja2_ansible_filters" ];
++  pythonImportsCheck = [ "mermaid2" ];
 +
 +  meta = with lib; {
-+    description = "Jinja2 Ansible Filters";
-+    homepage = "https://pypi.org/project/jinja2-ansible-filters/";
-+    license = licenses.gpl3Plus;
++    description = "A MkDocs plugin for including mermaid graphs in markdown sources";
++    homepage = "https://github.com/fralau/mkdocs-mermaid2-plugin";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fa142d96f8bf..515757fc665e 100644
+index 515757fc665e..bdd1e88c8763 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4812,6 +4812,8 @@ self: super: with self; {
+@@ -5861,6 +5861,8 @@ self: super: with self; {
  
-   jinja2 = callPackage ../development/python-modules/jinja2 { };
+   mkdocstrings-python = callPackage ../development/python-modules/mkdocstrings-python { };
  
-+  jinja2-ansible-filters = callPackage ../development/python-modules/jinja2-ansible-filters { };
++  mkdocs-mermaid2-plugin = callPackage ../development/python-modules/mkdocs-mermaid2-plugin { };
 +
-   jinja2-git = callPackage ../development/python-modules/jinja2-git { };
+   mkl-service = callPackage ../development/python-modules/mkl-service { };
  
-   jinja2_pluralize = callPackage ../development/python-modules/jinja2_pluralize { };
+   ml-collections = callPackage ../development/python-modules/ml-collections { };
