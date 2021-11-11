@@ -1,38 +1,59 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yoda: 1.9.1 -> 1.9.2
-Date: Thu, 11 Nov 2021 23:10:04 +0000
-Message-ID: <145559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yoda: 1.9.1 -> 1.9.2
+Date: Thu, 11 Nov 2021 23:10:05 +0000
+Message-ID: <145559.patch.4e7c9c1eb835@nixpkgs.nixlore.dev>
+In-Reply-To: <145559@nixpkgs.nixlore.dev>
+References: <145559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145559/commits/4e7c9c1eb8359c788b63514ba5cb831c9e64031f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145559
-base-commit: 77e7d796b838eae999b7649495770345b54825d2
+ .../libraries/physics/yoda/default.nix          | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/physics/yoda/default.nix b/pkgs/development/libraries/physics/yoda/default.nix
+index 6fb9b9560aae..a07b9d5370fd 100644
+--- a/pkgs/development/libraries/physics/yoda/default.nix
++++ b/pkgs/development/libraries/physics/yoda/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "yoda";
+-  version = "1.9.1";
++  version = "1.9.2";
+ 
+   src = fetchurl {
+     url = "https://www.hepforge.org/archive/yoda/YODA-${version}.tar.bz2";
+-    sha256 = "sha256-xhagWmVlvlsayL0oWTihoxhq0ejejEACCsdQqFN1HUw=";
++    hash = "sha256-zb7j7fBMv2brJ+gUMMDTKFEJDC2embENe3wXdx0VTOA=";
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [ cython makeWrapper ];
+@@ -32,18 +32,13 @@ stdenv.mkDerivation rec {
+ 
+   doInstallCheck = true;
+   installCheckTarget = "check";
+-
+-  # Workaround for https://gitlab.com/hepcedar/yoda/-/merge_requests/49
+-  preInstallCheck = ''
+-    cp tests/test{1,}.yoda
+-    gzip -c tests/test.yoda > tests/test.yoda.gz
+-  '';
++  enableParallelChecking = false; # testreader consumes output of testwriter
+ 
+   meta = {
+     description = "Provides small set of data analysis (specifically histogramming) classes";
+-    license     = lib.licenses.gpl3;
+-    homepage    = "https://yoda.hepforge.org";
+-    platforms   = lib.platforms.unix;
++    license = lib.licenses.gpl3;
++    homepage = "https://yoda.hepforge.org";
++    platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ veprbl ];
+   };
+ }
