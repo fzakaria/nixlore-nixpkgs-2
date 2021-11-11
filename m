@@ -1,47 +1,40 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.distributed: add patch for CVE-2021-42343
-Date: Thu, 11 Nov 2021 14:47:43 +0000
-Message-ID: <145499.patch.1b1ffffdea91@nixpkgs.nixlore.dev>
-In-Reply-To: <145499@nixpkgs.nixlore.dev>
-References: <145499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flex-ndax: 0.1-20210714.0 -> 0.2-20211111.0
+Date: Thu, 11 Nov 2021 14:52:43 +0000
+Message-ID: <145500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145499/commits/1b1ffffdea91d6e53d2a7d26349fc38382715e2d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145500
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/distributed/default.nix            | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index 8ce554e6f6be..280a2fddc5a1 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , click
- , cloudpickle
- , dask
-@@ -29,6 +30,16 @@ buildPythonPackage rec {
-     sha256 = "sha256-Qn/n4Ee7rXQTxl1X5W+k1rHPkh/SBqPSyquUv5FTw9s=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2021-42343.patch";
-+      url = "https://github.com/dask/distributed/commit/afce4be8e05fb180e50a9d9e38465f1a82295e1b.patch";
-+      sha256 = "1rww36948lrffbg0r94lav0ki1v5vvqi7jfdflhlnb5dz0rnw686";
-+      # conflicts and we don't run the tests at the moment anyway
-+      excludes = [ "distributed/deploy/tests/*" ];
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-       click cloudpickle dask msgpack psutil six
-       sortedcontainers tblib toolz tornado zict pyyaml mpi4py bokeh
+New upstream release.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] ~Tested, as applicable:~
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- ~[21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)~
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145500
+base-commit: d3f2137f5c771c3ed164e032aef6c6e5b0de7aa6
