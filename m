@@ -1,96 +1,27 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "eskytthe" <eskytthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfsUnstable: disable kernel compatibility checks
-Date: Thu, 11 Nov 2021 13:29:45 +0000
-Message-ID: <145485.patch.2b1e9068a395@nixpkgs.nixlore.dev>
-In-Reply-To: <145485@nixpkgs.nixlore.dev>
-References: <145485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topicctl: init at 1.1.1
+Date: Thu, 11 Nov 2021 13:30:24 +0000
+Message-ID: <145360.rc747500250@nixpkgs.nixlore.dev>
+In-Reply-To: <145360.rc746697367@nixpkgs.nixlore.dev>
+References: <145360@nixpkgs.nixlore.dev> <145360.rc746697367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145485/commits/2b1e9068a39558d1e3f25809c1af8f532b0b2a08
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145360#discussion_r747500250
+X-GitHub-Login: eskytthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this change zfsUnstable has all kernel compatibility checks
-disabled. This allows using zfsUnstable with kernels that have not been
-marked compatible by upstream.
----
- .../manual/from_md/release-notes/rl-2111.section.xml   | 10 ++++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md      |  2 ++
- nixos/modules/tasks/filesystems/zfs.nix                | 10 ++++++----
- pkgs/os-specific/linux/zfs/default.nix                 |  6 +++---
- 4 files changed, 21 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/tools/misc/topicctl/default.nix b/pkgs/tools/misc/topicctl/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "A tool for easy, declarative management of Kafka topics";
+> +    inherit (src.meta) homepage;
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ eskytthe srhb ];
+> +    platforms = platforms.unix;
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index d9bb1f0a0d33..6dd2023cd27f 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -1325,6 +1325,16 @@ Superuser created successfully.
-           <literal>services.ddclient.passwordFile</literal>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The <literal>zfsUnstable</literal> package now disables the
-+          kernel compatibility checks. This way it can always be used
-+          with the latest kernel even if it has not been marked
-+          compatible by upstream. The documentation of the
-+          <literal>boot.zfs.enableUnstable</literal> option has been
-+          updated to reflect this change.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-notable-changes">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 24d874738884..92123949f8c6 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -398,6 +398,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - The `services.ddclient.password` option was removed, and replaced with `services.ddclient.passwordFile`.
- 
-+- The `zfsUnstable` package now disables the kernel compatibility checks. This way it can always be used with the latest kernel even if it has not been marked compatible by upstream. The documentation of the `boot.zfs.enableUnstable` option has been updated to reflect this change.
-+
- ## Other Notable Changes {#sec-release-21.11-notable-changes}
- 
- 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 65364801c32a..5af97699cb9d 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -121,10 +121,12 @@ in
-         description = ''
-           Use the unstable zfs package. This might be an option, if the latest
-           kernel is not yet supported by a published release of ZFS. Enabling
--          this option will install a development version of ZFS on Linux. The
--          version will have already passed an extensive test suite, but it is
--          more likely to hit an undiscovered bug compared to running a released
--          version of ZFS on Linux.
-+          this option will install a development version of ZFS on Linux.
-+
-+          <emphasis>Caution</emphasis>: This version will have already passed an
-+          extensive test suite, but it has all kernel compatibility checks
-+          disabled and is more likely to hit an undiscovered bug compared to
-+          running a released version of OpenZFS.
-           '';
-       };
- 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 8e2345ec3a4e..575778b49233 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -225,9 +225,9 @@ in {
-   };
- 
-   zfsUnstable = common {
--    # check the release notes for compatible kernels
--    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.15";
--    latestCompatibleLinuxPackages = linuxPackages_5_14;
-+    # kernel compatibility checks are disabled
-+    kernelCompatible = true;
-+    latestCompatibleLinuxPackages = pkgs.linuxPackages_latest;
- 
-     # this package should point to a version / git revision compatible with the latest kernel release
-     # IMPORTANT: Always use a tagged release candidate or commits from the
+Thanks @legendofmiracles - platforms removed
