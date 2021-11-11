@@ -1,27 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mailman related updates
-Date: Tue, 09 Nov 2021 17:14:24 +0000
-Message-ID: <142153.rc745837925@nixpkgs.nixlore.dev>
-In-Reply-To: <142153.rc745835115@nixpkgs.nixlore.dev>
-References: <142153@nixpkgs.nixlore.dev> <142153.rc745835115@nixpkgs.nixlore.dev>
+Date: Thu, 11 Nov 2021 12:56:13 +0000
+Message-ID: <142153.rc747476573@nixpkgs.nixlore.dev>
+In-Reply-To: <142153.patch.a997abfb2843@nixpkgs.nixlore.dev>
+References: <142153@nixpkgs.nixlore.dev> <142153.patch.a997abfb2843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142153#discussion_r745837925
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142153#discussion_r747476573
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/backup-github-repo/default.nix b/pkgs/tools/backup/backup-github-repo/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  '';
+> diff --git a/pkgs/servers/mail/mailman/default.nix b/pkgs/servers/mail/mailman/default.nix
+> @@ -69,6 +70,9 @@ buildPythonPackage rec {
+>        --replace /usr/sbin/postmap ${postfix}/bin/postmap
+>      substituteInPlace src/mailman/config/schema.cfg \
+>        --replace /usr/bin/lynx ${lynx}/bin/lynx
 > +
-> +  publishBinsFor = [ ];
-> +
-> +  meta = with lib; {
-> +    description = "Computer management web app";
-> +    homepage = "https://meshcentral.com/info/";
-> +    maintainers = [ maintainers.lheckemann ];
+> +    substituteInPlace setup.py \
+> +      --replace "alembic>=1.6.2,<1.7" "alembic>=1.6.2"
 
-trying to package backup-github-repo so i could backup nixpkgs issues
+Please merge that with line 67.
