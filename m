@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `hardware.nvidia.powerManagement.enable` doesn't need `hardware.nvidia.prime.offload.enable`
-Date: Thu, 11 Nov 2021 09:19:50 +0000
-Message-ID: <139630.closed.1636622390@nixpkgs.nixlore.dev>
-In-Reply-To: <139630@nixpkgs.nixlore.dev>
-References: <139630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-authorization: 1.0.0 -> 2.0.0
+Date: Thu, 11 Nov 2021 16:48:56 +0000
+Message-ID: <139588.merged.1636649336@nixpkgs.nixlore.dev>
+In-Reply-To: <139588@nixpkgs.nixlore.dev>
+References: <139588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139630
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139588
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 085110715f9f683447fe0b973da60471bd181e95.
