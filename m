@@ -1,41 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.aiosmtpd: enable tests
-Date: Thu, 11 Nov 2021 23:29:10 +0000
-Message-ID: <145563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.aiosmtpd: enable tests
+Date: Thu, 11 Nov 2021 23:29:11 +0000
+Message-ID: <145563.patch.731c09d826e8@nixpkgs.nixlore.dev>
+In-Reply-To: <145563@nixpkgs.nixlore.dev>
+References: <145563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145563/commits/731c09d826e888ee91d181e0621fec2addc9b4f9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Enable tests
-
-Fix build (https://hydra.nixos.org/build/157843437). `mailman` is only available for one release.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145563
-base-commit: 9cad36c40accad65c59368c6b9d27b3d99268e41
+ .../python-modules/aiosmtpd/default.nix       | 44 ++++++++++++++-----
+ 1 file changed, 34 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiosmtpd/default.nix b/pkgs/development/python-modules/aiosmtpd/default.nix
+index c204261644c5..c19e39bcd48f 100644
+--- a/pkgs/development/python-modules/aiosmtpd/default.nix
++++ b/pkgs/development/python-modules/aiosmtpd/default.nix
+@@ -1,12 +1,21 @@
+-{ lib, isPy3k, fetchFromGitHub, buildPythonPackage
+-, attrs, atpublic }:
++{ lib
++, atpublic
++, attrs
++, buildPythonPackage
++, fetchFromGitHub
++, pytest-mock
++, pytestCheckHook
++, pythonOlder
++, typing-extensions
++}:
+ 
+ buildPythonPackage rec {
+   pname = "aiosmtpd";
+   version = "1.4.2";
+-  disabled = !isPy3k;
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
+ 
+-  # Release not published to Pypi
+   src = fetchFromGitHub {
+     owner = "aio-libs";
+     repo = pname;
+@@ -15,19 +24,34 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [
+-    atpublic attrs
++    atpublic
++    attrs
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    typing-extensions
++  ];
++
++  checkInputs = [
++    pytest-mock
++    pytestCheckHook
+   ];
+ 
+-  # Tests need network access
+-  doCheck = false;
++  disabledTests = [
++    # Requires git
++    "test_ge_master"
++    # Seems to be a sandbox issue
++    "test_byclient"
++  ];
++
++  pythonImportsCheck = [
++    "aiosmtpd"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://aiosmtpd.readthedocs.io/en/latest/";
+     description = "Asyncio based SMTP server";
++    homepage = "https://aiosmtpd.readthedocs.io/";
+     longDescription = ''
+       This is a server for SMTP and related protocols, similar in utility to the
+-      standard library's smtpd.py module, but rewritten to be based on asyncio for
+-      Python 3.
++      standard library's smtpd.py module.
+     '';
+     license = licenses.asl20;
+     maintainers = with maintainers; [ eadwu ];
