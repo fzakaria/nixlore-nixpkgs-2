@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_qgis:_3.16.10_=E2=86=92_3.16.12?=
-Date: Thu, 11 Nov 2021 14:20:27 +0000
-Message-ID: <142685.c966340677@nixpkgs.nixlore.dev>
-In-Reply-To: <142685@nixpkgs.nixlore.dev>
-References: <142685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packet-cli: 0.5.0 -> metal-cli 0.6.0
+Date: Thu, 11 Nov 2021 16:12:51 +0000
+Message-ID: <142878.rc747633315@nixpkgs.nixlore.dev>
+In-Reply-To: <142878.patch.36587c22b381@nixpkgs.nixlore.dev>
+References: <142878@nixpkgs.nixlore.dev> <142878.patch.36587c22b381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142685#issuecomment-966340677
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142878#discussion_r747633315
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.16.13 is out.
+> diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  vendorSha256 = "sha256-ifSfeJjrZI1Hrsq64zAGBiLVc8GKvq+Ddg26gQooyTs=";
+> +
+> +  postInstall = ''
+> +    ln -s $out/bin/metal-cli $out/bin/metal
+> +  '';
+> +
+> +  doCheck = false;
+
+Please always add comments why tests are disabled.
