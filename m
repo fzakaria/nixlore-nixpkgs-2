@@ -1,17 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: fix `/etc/resolv.conf` reference in FHS env
-Date: Thu, 11 Nov 2021 12:53:20 +0000
-Message-ID: <145258.c966278474@nixpkgs.nixlore.dev>
-In-Reply-To: <145258@nixpkgs.nixlore.dev>
-References: <145258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-cloud-sdk: 362.0.0 -> 365.0.0 and add update script
+Date: Thu, 11 Nov 2021 12:53:50 +0000
+Message-ID: <145346.rc747474892@nixpkgs.nixlore.dev>
+In-Reply-To: <145346.patch.9c8008113a36@nixpkgs.nixlore.dev>
+References: <145346@nixpkgs.nixlore.dev> <145346.patch.9c8008113a36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145258#issuecomment-966278474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145346#discussion_r747474892
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but one could also point /etc/resolv.conf to an arbitrary location in the filesystem.
+> diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+> @@ -17,39 +17,15 @@ let
+> [...]
+> +  data = import ./data.nix { };
+> +  sources = system:
+> +    data.googleCloudSdkPkgs.${system} or (throw "Unsupported system: ${system}");
+>  
+>  in stdenv.mkDerivation rec {
+>    pname = "google-cloud-sdk";
+> -  version = "362.0.0";
+> +  version = data.version;
 
-Wouldn't that be the best solution to follow the symlink by default to whereever it points to? At least this is what I would expect to happen without manually overwriting something.
+```suggestion
+  inherit (data) version;
+```
