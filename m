@@ -1,50 +1,40 @@
-From: "Alex Martens" <alexmgit@protonmail.com>
+From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] probe-run: 0.2.5 -> 0.3.0
-Date: Thu, 11 Nov 2021 00:23:30 +0000
-Message-ID: <145440.patch.a0c1c4c895aa@nixpkgs.nixlore.dev>
-In-Reply-To: <145440@nixpkgs.nixlore.dev>
-References: <145440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add davidarmstronglewis to maintainer-list.nix
+Date: Thu, 11 Nov 2021 00:31:50 +0000
+Message-ID: <145441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145440/commits/a0c1c4c895aaa41448683de15e212e8eab088da9
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145441
+X-GitHub-Login: hazel-ocean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/probe-run/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/probe-run/default.nix b/pkgs/development/tools/rust/probe-run/default.nix
-index 4980baf85e2a..6f9cb007b904 100644
---- a/pkgs/development/tools/rust/probe-run/default.nix
-+++ b/pkgs/development/tools/rust/probe-run/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "probe-run";
--  version = "0.2.5";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "knurling-rs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0bj5arngc49mdz1i7bbg4l7rb741x7dhalpdxrn55vzlvgbig8fv";
-+    sha256 = "0qlpvy62wqc8k9sww6pbiqv0yrjwpnai1vgrijw5285qpvrdsdw2";
-   };
- 
--  cargoSha256 = "1kqgl1f91aa7kz1yprpyf9pl1vp4ahhw8ka5hrvfvk5i5i54pigz";
-+  cargoSha256 = "10ybgzvv2iy5bjmmw48gmgvsx6rfqclsysyfbhd820dg2lshgi44";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libusb1 ]
-@@ -21,6 +21,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "Run embedded programs just like native ones.";
-     homepage = "https://github.com/knurling-rs/probe-run";
-+    changelog = "https://github.com/knurling-rs/probe-run/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ asl20 /* or */ mit ];
-     maintainers = with maintainers; [ hoverbear ];
-   };
+Adding myself to maintainers for #143750
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145441
+base-commit: 523850d2466cb6c3d61ad1f3bc0deff55db8adec
