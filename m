@@ -1,27 +1,38 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add a simple builder for merging self-contained NixOS modules
-Date: Thu, 11 Nov 2021 16:41:07 +0000
-Message-ID: <145507.rc747655094@nixpkgs.nixlore.dev>
-In-Reply-To: <145507.patch.c39dd3a9ae21@nixpkgs.nixlore.dev>
-References: <145507@nixpkgs.nixlore.dev> <145507.patch.c39dd3a9ae21@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stockfish: 14 -> 14.1; fix license
+Date: Thu, 11 Nov 2021 16:43:29 +0000
+Message-ID: <145514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145507#discussion_r747655094
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145514
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-zfs-image.nix b/nixos/lib/make-zfs-image.nix
-> @@ -219,23 +219,12 @@ let
-> [...]
-> -            printf "(%s)\n" "$(cat ${fileSystemsCfgFile})";
-> -            printf "(%s)\n" "$(cat ${configFile})";
-> -            echo ']; }'
-> -          ) > $out
-> -
-> -          nixpkgs-fmt $out
-> -        '';
-> +  mergedConfig = pkgs.mergeNixOSModules {
+works fine on my machine
 
-Unless I'm missing something, these two don't seem to be entirely identical. Shouldn't `moduleFiles` be something like `[ fileSystemsCfgFile ] ++ lib.optional (configFile != null) configFile`?
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145514
+base-commit: a9f7caba638067339f5df5a8dbe9264456d2fc9f
