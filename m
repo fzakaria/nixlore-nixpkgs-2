@@ -1,40 +1,57 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxlsxwriter: 1.1.3 -> 1.1.4
-Date: Thu, 11 Nov 2021 23:17:54 +0000
-Message-ID: <145561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxlsxwriter: 1.1.3 -> 1.1.4
+Date: Thu, 11 Nov 2021 23:17:55 +0000
+Message-ID: <145561.patch.7754c0417cb9@nixpkgs.nixlore.dev>
+In-Reply-To: <145561@nixpkgs.nixlore.dev>
+References: <145561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145561/commits/7754c0417cb9f343a98036ebee91e013c9220fc5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/jmcnamara/libxlsxwriter/releases/tag/RELEASE_1.1.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145561
-base-commit: 9cad36c40accad65c59368c6b9d27b3d99268e41
+ .../development/libraries/libxlsxwriter/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxlsxwriter/default.nix b/pkgs/development/libraries/libxlsxwriter/default.nix
+index f1d4bd298ded..a2f506de0133 100644
+--- a/pkgs/development/libraries/libxlsxwriter/default.nix
++++ b/pkgs/development/libraries/libxlsxwriter/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , minizip
+ , python3
+ , zlib
+@@ -8,15 +9,23 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libxlsxwriter";
+-  version = "1.1.3";
++  version = "1.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "jmcnamara";
+     repo = "libxlsxwriter";
+     rev = "RELEASE_${version}";
+-    sha256 = "sha256-j+tplk8Fdx92YKj7PnchMZWctVmBmNirUmDw5ADmJy0=";
++    sha256 = "sha256-Ef1CipwUEJW/VYx/q98lN0PSxj8c3DbIuql8qU6mTRs=";
+   };
+ 
++  patches = [
++    # https://github.com/jmcnamara/libxlsxwriter/pull/357
++    (fetchpatch {
++      url = "https://github.com/jmcnamara/libxlsxwriter/commit/723629976ede5e6ec9b03ef970381fed06ef95f0.patch";
++      sha256 = "14aw698b5svvbhvadc2vr71isck3k02zdv8xjsa7c33n8331h20g";
++    })
++  ];
++
+   nativeBuildInputs = [
+     python3.pkgs.pytest
+   ];
