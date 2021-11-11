@@ -1,27 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wavefile: init at 1.5
-Date: Thu, 11 Nov 2021 20:16:21 +0000
-Message-ID: <145156.rc747790534@nixpkgs.nixlore.dev>
-In-Reply-To: <145156.patch.5fd4c742d89b@nixpkgs.nixlore.dev>
-References: <145156@nixpkgs.nixlore.dev> <145156.patch.5fd4c742d89b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetPackage: fix nativeBuildInputs
+Date: Thu, 11 Nov 2021 20:16:32 +0000
+Message-ID: <145533.r804181720@nixpkgs.nixlore.dev>
+In-Reply-To: <145533@nixpkgs.nixlore.dev>
+References: <145533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145156#discussion_r747790534
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145533#pullrequestreview-804181720
+X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wavefile/default.nix b/pkgs/development/python-modules/wavefile/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    # OSError: libsndfile.so.1: cannot open shared object file: No such file or directory
-> +    (substituteAll {
-> +      src = ./libsndfile.py.patch;
-> +      libsndfile = "${lib.getLib libsndfile}/lib/libsndfile${stdenv.hostPlatform.extensions.sharedLibrary}";
-> +    })
-> +  ];
-> +
-> +  doCheck = true; # all test files (test/wavefileTest.py) are failing
+Approved.
 
-This comment seems out-of-date :thinking: .
+Reviewed-by: taktoa <taktoa@users.noreply.github.com>
