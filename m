@@ -1,43 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pyuptimerobot: init at 21.11.0
-Date: Thu, 11 Nov 2021 09:25:34 +0000
-Message-ID: <145468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pyuptimerobot: init at 21.11.0
+Date: Thu, 11 Nov 2021 09:25:35 +0000
+Message-ID: <145468.patch.64572a82cc8c@nixpkgs.nixlore.dev>
+In-Reply-To: <145468@nixpkgs.nixlore.dev>
+References: <145468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145468/commits/64572a82cc8c8e60183ed4021c2a1d4b28c16ab1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python API wrapper for Uptime Robot
-
-https://github.com/ludeeus/pyuptimerobot
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145468
-base-commit: a7a0e01e4aec81cd32b91d3c57ad50225ad07d8c
+ .../python-modules/pyuptimerobot/default.nix  | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyuptimerobot/default.nix
+
+diff --git a/pkgs/development/python-modules/pyuptimerobot/default.nix b/pkgs/development/python-modules/pyuptimerobot/default.nix
+new file mode 100644
+index 000000000000..6334c3f64c08
+--- /dev/null
++++ b/pkgs/development/python-modules/pyuptimerobot/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, aiohttp
++, aresponses
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, pytest-asyncio
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "pyuptimerobot";
++  version = "21.11.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "ludeeus";
++    repo = pname;
++    rev = version;
++    sha256 = "1nmmwp9m38b75lz51ypcj0qxnxm9wq4id5cggl0pn2rx6gwnbw9n";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  checkInputs = [
++    aresponses
++    pytestCheckHook
++    pytest-asyncio
++  ];
++
++  postPatch = ''
++    # Upstream doesn't set version in the repo
++    substituteInPlace setup.py \
++      --replace 'version="main",' 'version="${version}",'
++  '';
++
++  pythonImportsCheck = [
++    "pyuptimerobot"
++  ];
++
++  meta = with lib; {
++    description = "Python API wrapper for Uptime Robot";
++    homepage = "https://github.com/ludeeus/pyuptimerobot";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ff164908e448..efd37ea8837d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7766,6 +7766,8 @@ in {
+ 
+   pyupgrade = callPackage ../development/python-modules/pyupgrade { };
+ 
++  pyuptimerobot = callPackage ../development/python-modules/pyuptimerobot { };
++
+   pyusb = callPackage ../development/python-modules/pyusb {
+     inherit (pkgs) libusb1;
+   };
