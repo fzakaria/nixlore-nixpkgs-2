@@ -1,43 +1,41 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etc module: make `.text` and `.source` the same priority
-Date: Thu, 11 Nov 2021 13:55:31 +0000
-Message-ID: <145450.c966321283@nixpkgs.nixlore.dev>
-In-Reply-To: <145450@nixpkgs.nixlore.dev>
-References: <145450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyaftership: 21.1.0 -> 21.11.0
+Date: Thu, 11 Nov 2021 13:55:46 +0000
+Message-ID: <145490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145450#issuecomment-966321283
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145490
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is a good idea and should be applied in more places.
+###### Motivation for this change
+UPdate to latest upstream release 21.11.0
 
-Ideally, we'd also improve the error message. As things stand, it will report a conflicting definition with two locations, one presumably from the user, and the other pointing at the definition in this module, even if it was originally caused by the user or even some other module that sets the `text` value. If we could pass the definition locations of `text`, the module system could return an error message with appropriate context.
-I don't think this can be done as of now, but seems to be within the realm of possibility.
+Change log: https://github.com/ludeeus/pyaftership/releases/tag/21.11.0
 
-Anyway, coming back to "should be applied in more places", we could introduce a function that could add such context to a definition (but currently doesn't), so we can identify this pattern just by grepping for that function name.
+###### Things done
 
-Something like
-```nix
-/*
-  mkDerivedConfig : Option a -> (a -> Definition b) -> Definition b
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  Create config definitions with the same priority as the definition of another option.
-  This should be used for option definitions where one option sets the value of another as a convenience.
-  For instance a config file could be set with a `text` or `source` option, where text translates to a `source`
-  value using `mkDerivedConfig options.text (pkgs.writeText "filename.conf")`.
-
-  It takes care of setting the right priority using `mkOverride`.
-*/
-# TODO: make the module system error message include information about `opt` in
-# error messages about conflicts. E.g. introduce a variation of `mkOverride` which
-# adds extra location context to the definition object. This will allow context to be added
-# to all messages that report option locations "this value was derived from <full option name
-# which was defined in <locations>". It can provide a trace of options that
-# contributed to definitions.
-mkDerivedConfig = opt: f: mkOverride
-                (opt.highestPrio or lib.modules.defaultPriority)
-                (f opt.value))
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145490
+base-commit: f16782430400bbae03024c63e8d5f1b6261a8543
