@@ -1,27 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sievelib: 1.1.1 -> 1.2.1
-Date: Thu, 11 Nov 2021 21:00:51 +0000
-Message-ID: <145329.rc747814253@nixpkgs.nixlore.dev>
-In-Reply-To: <145329.rc746421423@nixpkgs.nixlore.dev>
-References: <145329@nixpkgs.nixlore.dev> <145329.rc746421423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wavefile: init at 1.5
+Date: Thu, 11 Nov 2021 21:01:59 +0000
+Message-ID: <145156.c966622541@nixpkgs.nixlore.dev>
+In-Reply-To: <145156@nixpkgs.nixlore.dev>
+References: <145156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145329#discussion_r747814253
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145156#issuecomment-966622541
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sievelib/default.nix b/pkgs/development/python-modules/sievelib/default.nix
-> @@ -1,37 +1,36 @@
-> [...]
-> -      sha256 = "0vaj73mcij9dism8vfaai82irh8j1b2n8gf9jl1a19d2l26jrflk";
-> -    })
-> -    (fetchpatch {
-> -      name = "requirements-in-setup-py.patch";
-> -      url = "https://github.com/tonioo/sievelib/commit/91f40ec226ea288e98379da01672a46dabd89fc9.patch";
-> -      sha256 = "0hph89xn16r353rg6f05bh0cgigmwdc736bya089qc03jhssrgns";
-> -    })
-> +  buildInputs = [
+Result of `nixpkgs-review pr 145156` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Updated, thanks.
+  2 packages built:
+
+- python38Packages.wavefile
+- python39Packages.wavefile
