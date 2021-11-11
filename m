@@ -1,44 +1,58 @@
-From: "royneary" <royneary@users.noreply.github.com>
+From: "Christian Ulrich" <christian@ulrich.earth>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] use unmodified (blob-free) U-Boot for the Rock64 board
-Date: Thu, 11 Nov 2021 16:18:16 +0000
-Message-ID: <145506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] use unmodified (blob-free) U-Boot for the Rock64 board
+Date: Thu, 11 Nov 2021 16:18:17 +0000
+Message-ID: <145506.patch.fe85a24c2c30@nixpkgs.nixlore.dev>
+In-Reply-To: <145506@nixpkgs.nixlore.dev>
+References: <145506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145506/commits/fe85a24c2c301622427e9e44aa7292648944fa38
 X-GitHub-Login: royneary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-I think we can simplify the ``ubootRock64`` package and make it blob-free.
-
-Back then proprietary blobs were used because of "random memory corruption". I think that has been fixed in the meantime, maybe by [these patches](https://patchwork.ozlabs.org/project/uboot/list/?series=134525&state=*). I ran my two Rock64 boards with a blob-free U-boot for some months now and didn't encounter any issues.
-
-The ``extraConfig`` can be removed too because it is in mainline u-boot now.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145506
-base-commit: 4080ca6c066dbde2ffa803c9a9e70d4734fc356e
+ pkgs/misc/uboot/default.nix | 25 ++-----------------------
+ 1 file changed, 2 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 2d234aa9e003..3ecd4ff4e09f 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -394,33 +394,12 @@ in {
+     filesToInstall = ["u-boot.bin"];
+   };
+ 
+-  ubootRock64 = let
+-    rkbin = fetchFromGitHub {
+-      owner = "ayufan-rock64";
+-      repo = "rkbin";
+-      rev = "f79a708978232a2b6b06c2e4173c5314559e0d3a";
+-      sha256 = "0h7xm4ck3p3380c6bqm5ixrkxwcx6z5vysqdwvfa7gcqx5d6x5zz";
+-    };
+-  in buildUBoot {
++  ubootRock64 = buildUBoot {
+     extraMakeFlags = [ "all" "u-boot.itb" ];
+     defconfig = "rock64-rk3328_defconfig";
+-    extraMeta = {
+-      platforms = [ "aarch64-linux" ];
+-      license = lib.licenses.unfreeRedistributableFirmware;
+-    };
++    extraMeta.platforms = [ "aarch64-linux" ];
+     BL31="${armTrustedFirmwareRK3328}/bl31.elf";
+     filesToInstall = [ "u-boot.itb" "idbloader.img"];
+-    # Derive MAC address from cpuid
+-    # Submitted upstream: https://patchwork.ozlabs.org/patch/1203686/
+-    extraConfig = ''
+-      CONFIG_MISC_INIT_R=y
+-    '';
+-    # Close to being blob free, but the U-Boot TPL causes random memory
+-    # corruption
+-    postBuild = ''
+-      ./tools/mkimage -n rk3328 -T rksd -d ${rkbin}/rk33/rk3328_ddr_786MHz_v1.13.bin idbloader.img
+-      cat spl/u-boot-spl.bin >> idbloader.img
+-    '';
+   };
+ 
+   ubootRockPro64 = buildUBoot {
