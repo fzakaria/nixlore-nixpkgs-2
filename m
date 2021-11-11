@@ -1,41 +1,42 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lingeling: pre1_03b4860d -> pre1_708beb26, boolector: fix for aarch64-linux
-Date: Thu, 11 Nov 2021 02:21:51 +0000
-Message-ID: <145447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lingeling: pre1_03b4860d -> pre1_708beb26
+Date: Thu, 11 Nov 2021 02:21:52 +0000
+Message-ID: <145447.patch.6c9f2e8140c4@nixpkgs.nixlore.dev>
+In-Reply-To: <145447@nixpkgs.nixlore.dev>
+References: <145447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145447/commits/6c9f2e8140c4b8f23c759e0c40b13e3057110d7f
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #144627 @NixOS/nixos-release-managers
-
-Thanks to a responsive upstream (https://github.com/Boolector/boolector/issues/178), it turns out that aarch64 support for `boolector` can be fixed by updating `lingeling` and adding a patch that addresses some casting issues.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (emulated)
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145447
-base-commit: be1a733467fc10c565c648e73528168dad4469a7
+ pkgs/applications/science/logic/lingeling/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/lingeling/default.nix b/pkgs/applications/science/logic/lingeling/default.nix
+index 08bd0e4d6375..1abf38b49cf8 100644
+--- a/pkgs/applications/science/logic/lingeling/default.nix
++++ b/pkgs/applications/science/logic/lingeling/default.nix
+@@ -4,15 +4,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "lingeling";
+-  # This is the version used in satcomp2018, which was
+-  # relicensed, and also known as version 'bcj'
+-  version = "pre1_03b4860d";
++  # This is the version used in satcomp2020
++  version = "pre1_708beb26";
+ 
+   src = fetchFromGitHub {
+     owner  = "arminbiere";
+     repo   = "lingeling";
+-    rev    = "03b4860d14016f42213ea271014f2f13d181f504";
+-    sha256 = "1lw1yfy219p7rrk88sbq4zl24b70040zapbjdrpv5a6i0jsblksx";
++    rev    = "708beb26a7d5b5d5e7abd88d6f552fb1946b07c1";
++    sha256 = "1lb2g37nd8qq5hw5g6l691nx5095336yb2zlbaw43mg56hkj8357";
+   };
+ 
+   configurePhase = ''
