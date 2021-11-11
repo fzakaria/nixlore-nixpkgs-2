@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.dbus-python: 1.2.16 -> 1.2.18
-Date: Thu, 11 Nov 2021 16:16:30 +0000
-Message-ID: <144095.r803979559@nixpkgs.nixlore.dev>
-In-Reply-To: <144095@nixpkgs.nixlore.dev>
-References: <144095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-desktop: init at 1.2.0
+Date: Thu, 11 Nov 2021 17:29:02 +0000
+Message-ID: <144337.rc747689695@nixpkgs.nixlore.dev>
+In-Reply-To: <144337.rc741925445@nixpkgs.nixlore.dev>
+References: <144337@nixpkgs.nixlore.dev> <144337.rc741925445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144095#pullrequestreview-803979559
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144337#discussion_r747689695
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Can you please clarify the package name? It is python3Packages.dbus, not python3Packages.dbus-python.~~
+> diff --git a/pkgs/applications/misc/firefly-desktop/default.nix b/pkgs/applications/misc/firefly-desktop/default.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, fetchurl, appimageTools }:
+> +
+> +let
+> +  pname = "firefly-desktop";
+> +  version = "1.2.0";
+> +  name = "${pname}-${version}";
 
-Not sure where I did the typo in nixpkgs-review but I got it working now.
+Done
