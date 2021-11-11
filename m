@@ -1,27 +1,27 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: unlock for 5.15
-Date: Thu, 11 Nov 2021 12:20:01 +0000
-Message-ID: <145458.rc747453094@nixpkgs.nixlore.dev>
-In-Reply-To: <145458.rc747267836@nixpkgs.nixlore.dev>
-References: <145458@nixpkgs.nixlore.dev> <145458.rc747267836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fail2ban: Make postInstall delete conditional
+Date: Thu, 11 Nov 2021 12:20:58 +0000
+Message-ID: <145375.rc747453690@nixpkgs.nixlore.dev>
+In-Reply-To: <145375.patch.8622d7dc11f1@nixpkgs.nixlore.dev>
+References: <145375@nixpkgs.nixlore.dev> <145375.patch.8622d7dc11f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145458#discussion_r747453094
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145375#discussion_r747453690
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -226,17 +226,17 @@ in {
+> diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
+> @@ -47,7 +47,12 @@ python3.pkgs.buildPythonApplication rec {
 > [...]
->      # this package should point to a version / git revision compatible with the latest kernel release
->      # IMPORTANT: Always use a tagged release candidate or commits from the
->      # zfs-<version>-staging branch, because this is tested by the OpenZFS
->      # maintainers.
-> -    version = "2.1.1";
-> -    # rev = "0000000000000000000000000000000000000000";
-> +    version = "2021-11-04";
-> +    rev = "4b87c1981d47655fd2eec2fb95179818240c4945";
+>        # see https://github.com/NixOS/nixpkgs/issues/4968
+> -      rm -rf ${sitePackages}/etc ${sitePackages}/usr
+> +      if [ -e "${sitePackages}/etc" ]; then
+> +        rm -r "${sitePackages}/etc"
+> +      fi
+> +      if [ -e "${sitePackages}/usr" ]; then
+> +        rm -r "${sitePackages}/usr"
+> +      fi
 
-Hm, the `META` file still only states 5.14 (https://github.com/openzfs/zfs/blob/zfs-2.1.1/META#L9). Instead of “unlocking” it for everyone and potentially corrupting everyone's filesystem, could you use `allowBroken = true;`?
+I think I described myself wrong. I was more thinking about doing this conditional based on stdenv.isLinux/stdenv.isDarwin.
