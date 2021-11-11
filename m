@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcre2: ftp.pcre.org looks defunct
-Date: Thu, 11 Nov 2021 21:21:16 +0000
-Message-ID: <145546.merged.1636665676@nixpkgs.nixlore.dev>
-In-Reply-To: <145546@nixpkgs.nixlore.dev>
-References: <145546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sievelib: 1.1.1 -> 1.2.1
+Date: Thu, 11 Nov 2021 21:23:02 +0000
+Message-ID: <145329.c966635119@nixpkgs.nixlore.dev>
+In-Reply-To: <145329@nixpkgs.nixlore.dev>
+References: <145329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145546
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145329#issuecomment-966635119
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2644b4df663706ced7df9615afb2644f67ce3a41.
+Result of `nixpkgs-review pr 145329` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.sievelib
+- python39Packages.sievelib
