@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libdeltachat: 1.60.0 -> 1.63.0
-Date: Thu, 11 Nov 2021 12:38:39 +0000
-Message-ID: <145294.merged.1636634319@nixpkgs.nixlore.dev>
-In-Reply-To: <145294@nixpkgs.nixlore.dev>
-References: <145294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sauerbraten: add desktop-icon
+Date: Thu, 11 Nov 2021 12:40:06 +0000
+Message-ID: <145445.rc747465895@nixpkgs.nixlore.dev>
+In-Reply-To: <145445.rc747464318@nixpkgs.nixlore.dev>
+References: <145445@nixpkgs.nixlore.dev> <145445.rc747464318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145294
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145445#discussion_r747465895
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17d6959932d8c2bd162ececd55fed92dd9632f6e.
+> diff --git a/pkgs/games/sauerbraten/default.nix b/pkgs/games/sauerbraten/default.nix
+> @@ -13,26 +21,47 @@ stdenv.mkDerivation rec {
+> [...]
+> -    cp -rv ../packages ../data $out/share/sauerbraten/
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin $out/share/icon/ $out/share/sauerbraten $out/share/doc/sauerbraten
+> +    cp -r "../docs/"* $out/share/doc/sauerbraten/
+> +    cp sauer_client sauer_server $out/share/sauerbraten/
+> +    cp -r ../packages ../data $out/share/sauerbraten/
+> +    ln -s /share/sauerbraten/cube.png $out/share/icon/sauerbraten.png
+
+this way better?
