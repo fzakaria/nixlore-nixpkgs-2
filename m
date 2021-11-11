@@ -1,21 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amis: enable setting ami boot mode on registration
-Date: Thu, 11 Nov 2021 07:39:37 +0000
-Message-ID: <145442.r803490549@nixpkgs.nixlore.dev>
-In-Reply-To: <145442@nixpkgs.nixlore.dev>
-References: <145442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: unlock for 5.15
+Date: Thu, 11 Nov 2021 07:41:29 +0000
+Message-ID: <145458.rc747267836@nixpkgs.nixlore.dev>
+In-Reply-To: <145458.patch.86e057aa5b6b@nixpkgs.nixlore.dev>
+References: <145458@nixpkgs.nixlore.dev> <145458.patch.86e057aa5b6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145442#pullrequestreview-803490549
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145458#discussion_r747267836
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -226,17 +226,17 @@ in {
+> [...]
+>      # this package should point to a version / git revision compatible with the latest kernel release
+>      # IMPORTANT: Always use a tagged release candidate or commits from the
+>      # zfs-<version>-staging branch, because this is tested by the OpenZFS
+>      # maintainers.
+> -    version = "2.1.1";
+> -    # rev = "0000000000000000000000000000000000000000";
+> +    version = "2021-11-04";
+> +    rev = "4b87c1981d47655fd2eec2fb95179818240c4945";
 
-diff LGTM
-
-cc @grahamc
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Please use a commit from the `zfs-2.1.2-staging` branch, *not* from the `master` branch. The `master` branch isn't tested and we had problems with this before.
