@@ -1,27 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sauerbraten: add desktop-icon
-Date: Thu, 11 Nov 2021 12:37:40 +0000
-Message-ID: <145445.rc747464318@nixpkgs.nixlore.dev>
-In-Reply-To: <145445.patch.fb7be3d99891@nixpkgs.nixlore.dev>
-References: <145445@nixpkgs.nixlore.dev> <145445.patch.fb7be3d99891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amis: enable setting ami boot mode on registration
+Date: Thu, 11 Nov 2021 12:38:18 +0000
+Message-ID: <145442.c966269161@nixpkgs.nixlore.dev>
+In-Reply-To: <145442@nixpkgs.nixlore.dev>
+References: <145442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145445#discussion_r747464318
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145442#issuecomment-966269161
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/sauerbraten/default.nix b/pkgs/games/sauerbraten/default.nix
-> @@ -13,26 +21,47 @@ stdenv.mkDerivation rec {
-> [...]
-> -    cp -rv ../packages ../data $out/share/sauerbraten/
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin $out/share/icon/ $out/share/sauerbraten $out/share/doc/sauerbraten
-> +    cp -r "../docs/"* $out/share/doc/sauerbraten/
-> +    cp sauer_client sauer_server $out/share/sauerbraten/
-> +    cp -r ../packages ../data $out/share/sauerbraten/
-> +    ln -s /share/sauerbraten/cube.png $out/share/icon/sauerbraten.png
+Looks good to me, and the bit about terraform is right. I already have
+the files to do it, and do it for my own use case today. Upstreaming it
+in place of a script is hard though :). 
 
-We can't use absolute path starting from /
+On November 11, 2021, GitHub ***@***.***> wrote:
+> @jonringer approved this pull request.
+>
+> diff LGTM
+>
+> cc @grahamc <https://github.com/grahamc>
+>
+
+—
+You are receiving this because you were mentioned.
+Reply to this email directly, view it on GitHub
+<https://github.com/NixOS/nixpkgs/pull/145442#pullrequestreview-
+803490549>, or unsubscribe
+<https://github.com/notifications/unsubscribe-
+auth/AAASXLHB4DT22AZDJPSTBSDULNXMHANCNFSM5HZHUM4A>.
+Triage notifications on the go with GitHub Mobile for iOS
+<https://apps.apple.com/app/apple-store/id1477376905?ct=notification-
+email&mt=8&pt=524675> or Android
+<https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-
+email%26utm_medium%3Demail%26utm_source%3Dgithub>.
