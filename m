@@ -1,42 +1,59 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octofetch: fix darwin build
-Date: Thu, 11 Nov 2021 04:16:31 +0000
-Message-ID: <145451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octofetch: fix darwin build
+Date: Thu, 11 Nov 2021 04:16:32 +0000
+Message-ID: <145451.patch.556217444c4d@nixpkgs.nixlore.dev>
+In-Reply-To: <145451@nixpkgs.nixlore.dev>
+References: <145451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145451/commits/556217444c4dd37463c26554400a34d29481ad7e
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes the Darwin build of octofetch
-
-ZHF: #144627
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@NixOS/nixos-release-managers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145451
-base-commit: 541a551109bd3f63c4cd5088d66d62356fa7a752
+ pkgs/tools/misc/octofetch/default.nix | 5 ++++-
+ pkgs/top-level/all-packages.nix       | 4 +++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/octofetch/default.nix b/pkgs/tools/misc/octofetch/default.nix
+index 8dd811e3d2f7..e0cf9d98d651 100644
+--- a/pkgs/tools/misc/octofetch/default.nix
++++ b/pkgs/tools/misc/octofetch/default.nix
+@@ -1,8 +1,10 @@
+ { lib
++, stdenv
+ , fetchFromGitHub
+ , rustPlatform
+ , pkg-config
+ , openssl
++, Security
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -19,7 +21,8 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "sha256:1ddyzbpsiy54r13nb9yrm64cbbifixnhkskwg5fvhhzj4ri4ks4a";
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl ];
++  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
++    ++ lib.optionals stdenv.isDarwin [ Security ];
+ 
+   meta = with lib; {
+     description = "Github user information on terminal";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0a685415f414..b5ad1611a333 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8049,7 +8049,9 @@ with pkgs;
+ 
+   ocserv = callPackage ../tools/networking/ocserv { };
+ 
+-  octofetch = callPackage ../tools/misc/octofetch { };
++  octofetch = callPackage ../tools/misc/octofetch {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   oha = callPackage ../tools/networking/oha {
+     inherit (darwin.apple_sdk.frameworks) Security;
