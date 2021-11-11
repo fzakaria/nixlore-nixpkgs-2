@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-11-09 -> 2021-11-11
-Date: Thu, 11 Nov 2021 18:55:06 +0000
-Message-ID: <145505.merged.1636656906@nixpkgs.nixlore.dev>
-In-Reply-To: <145505@nixpkgs.nixlore.dev>
-References: <145505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] copier: init at 7.0.1
+Date: Thu, 11 Nov 2021 18:58:09 +0000
+Message-ID: <145528.c966547502@nixpkgs.nixlore.dev>
+In-Reply-To: <145528@nixpkgs.nixlore.dev>
+References: <145528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145505
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145528#issuecomment-966547502
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74bfe6fe0b224753a9f24eed872da9b672d97ca9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/buildpythonpackage-throwing-dependency-version-errors-when-i-dont-belive-it-should-be/15818/2
