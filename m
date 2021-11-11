@@ -1,40 +1,36 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nvidia_x11: libPath: add libgbm/libGL libraries
-Date: Thu, 11 Nov 2021 00:17:02 +0000
-Message-ID: <145439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nvidia_x11: libPath: add libgbm/libGL libraries
+Date: Thu, 11 Nov 2021 00:17:03 +0000
+Message-ID: <145439.patch.4e80cbafefec@nixpkgs.nixlore.dev>
+In-Reply-To: <145439@nixpkgs.nixlore.dev>
+References: <145439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145439/commits/4e80cbafefece36270776b8dfe0882866a2c89e0
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes up a couple more missing libraries in some of the nvidia library so files.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145439
-base-commit: cf0519854227bac9f429c8b5129a75168cc4de26
+ pkgs/os-specific/linux/nvidia-x11/generic.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index ed8c2a050955..9b758cc7492a 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -40,8 +40,11 @@ let
+   pkgSuffix = optionalString (versionOlder version "304") "-pkg0";
+   i686bundled = versionAtLeast version "391" && !disable32Bit;
+ 
+-  libPathFor = pkgs: pkgs.lib.makeLibraryPath [ pkgs.libdrm pkgs.xorg.libXext pkgs.xorg.libX11
+-    pkgs.xorg.libXv pkgs.xorg.libXrandr pkgs.xorg.libxcb pkgs.zlib pkgs.stdenv.cc.cc pkgs.wayland ];
++  libPathFor = pkgs: pkgs.lib.makeLibraryPath ([
++    pkgs.libdrm pkgs.xorg.libXext pkgs.xorg.libX11
++    pkgs.xorg.libXv pkgs.xorg.libXrandr pkgs.xorg.libxcb pkgs.zlib pkgs.stdenv.cc.cc
++    pkgs.wayland pkgs.mesa pkgs.libGL
++  ]);
+ 
+   self = stdenv.mkDerivation {
+     name = "nvidia-x11-${version}${nameSuffix}";
