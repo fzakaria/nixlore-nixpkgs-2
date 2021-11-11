@@ -1,67 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytautulli: 21.10.1 -> 21.11.0
-Date: Thu, 11 Nov 2021 13:51:22 +0000
-Message-ID: <145489.patch.ae5c365f14f6@nixpkgs.nixlore.dev>
-In-Reply-To: <145489@nixpkgs.nixlore.dev>
-References: <145489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etc module: make `.text` and `.source` the same priority
+Date: Thu, 11 Nov 2021 13:55:31 +0000
+Message-ID: <145450.c966321283@nixpkgs.nixlore.dev>
+In-Reply-To: <145450@nixpkgs.nixlore.dev>
+References: <145450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145489/commits/ae5c365f14f6d0b48bdecf2502c0cbe9581fb7db
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145450#issuecomment-966321283
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytautulli/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+I believe this is a good idea and should be applied in more places.
 
-diff --git a/pkgs/development/python-modules/pytautulli/default.nix b/pkgs/development/python-modules/pytautulli/default.nix
-index 37b6fb75e938..b96a3de3f7ad 100644
---- a/pkgs/development/python-modules/pytautulli/default.nix
-+++ b/pkgs/development/python-modules/pytautulli/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , aiohttp
- , aresponses
--, async-timeout
- , buildPythonPackage
- , fetchFromGitHub
- , pytest-asyncio
-@@ -11,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytautulli";
--  version = "21.10.1";
-+  version = "21.11.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +19,7 @@ buildPythonPackage rec {
-     owner = "ludeeus";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-ckDqKPseOrGyWGvcPyj99cvQS+w4AHUkO4FHOIo9MDM=";
-+    sha256 = "sha256-zODU3aN+8Fdw/GQ/EfZhn6kOuLDARKgLULzRw2+b2BM=";
-   };
- 
-   postPatch = ''
-@@ -32,7 +31,6 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     aiohttp
--    async-timeout
-   ];
- 
-   checkInputs = [
-@@ -41,7 +39,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "pytautulli" ];
-+  pythonImportsCheck = [
-+    "pytautulli"
-+  ];
- 
-   meta = with lib; {
-     description = "Python module to get information from Tautulli";
+Ideally, we'd also improve the error message. As things stand, it will report a conflicting definition with two locations, one presumably from the user, and the other pointing at the definition in this module, even if it was originally caused by the user or even some other module that sets the `text` value. If we could pass the definition locations of `text`, the module system could return an error message with appropriate context.
+I don't think this can be done as of now, but seems to be within the realm of possibility.
+
+Anyway, coming back to "should be applied in more places", we could introduce a function that could add such context to a definition (but currently doesn't), so we can identify this pattern just by grepping for that function name.
+
+Something like
+```nix
+/*
+  mkDerivedConfig : Option a -> (a -> Definition b) -> Definition b
+
+  Create config definitions with the same priority as the definition of another option.
+  This should be used for option definitions where one option sets the value of another as a convenience.
+  For instance a config file could be set with a `text` or `source` option, where text translates to a `source`
+  value using `mkDerivedConfig options.text (pkgs.writeText "filename.conf")`.
+
+  It takes care of setting the right priority using `mkOverride`.
+*/
+# TODO: make the module system error message include information about `opt` in
+# error messages about conflicts. E.g. introduce a variation of `mkOverride` which
+# adds extra location context to the definition object. This will allow context to be added
+# to all messages that report option locations "this value was derived from <full option name
+# which was defined in <locations>". It can provide a trace of options that
+# contributed to definitions.
+mkDerivedConfig = opt: f: mkOverride
+                (opt.highestPrio or lib.modules.defaultPriority)
+                (f opt.value))
+```
