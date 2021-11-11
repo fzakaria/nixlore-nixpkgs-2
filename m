@@ -1,21 +1,19 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken kernels cannot be "unbroken" with overlays.
-Date: Thu, 11 Nov 2021 02:00:38 +0000
-Message-ID: <145307.c965922787@nixpkgs.nixlore.dev>
-In-Reply-To: <145307@nixpkgs.nixlore.dev>
-References: <145307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beats: fix build on x86_64-darwin
+Date: Thu, 11 Nov 2021 02:20:05 +0000
+Message-ID: <145436.c965931107@nixpkgs.nixlore.dev>
+In-Reply-To: <145436@nixpkgs.nixlore.dev>
+References: <145436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145307#issuecomment-965922787
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145436#issuecomment-965931107
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Send your config
+Result of `nixpkgs-review pr 145436` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Sorry I should have sent this earlier, I was trying to bisect it to see if I could pinpoint the problem.
+  1 package built:
 
-I think it's because the bcachefs kernel is marked as broken in unstable.
-
-https://github.com/YellowOnion/nixos-config
+- beats
