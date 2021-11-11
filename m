@@ -1,27 +1,21 @@
-From: "ptman" <ptman@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: go test broken, cannot find crt1.o and crti.o
-Date: Thu, 11 Nov 2021 10:52:52 +0000
-Message-ID: <115205.c966202203@nixpkgs.nixlore.dev>
+Date: Thu, 11 Nov 2021 18:49:21 +0000
+Message-ID: <115205.c966542222@nixpkgs.nixlore.dev>
 In-Reply-To: <115205@nixpkgs.nixlore.dev>
 References: <115205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115205#issuecomment-966202203
-X-GitHub-Login: ptman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115205#issuecomment-966542222
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sometimes it isn't practical to disable CGO as some projects depend on being able to compile CGO.
-
-I've had good luck with placing this in `shell.nix`:
-```nix
-with import <nixpkgs> { };
-pkgs.mkShell {
-  buildInputs = [
-    pkgs.go
-    pkgs.gcc
-  ];
-}
 ```
-And entering that environment using `nix-shell`
+../result/bin/go test
+# runtime/cgo
+cgo: exec gcc: exec: "gcc": executable file not found in $PATH
+```
+
+the go binary would have to be wrapped with `gcc` in path and in `LD_LIBRARY_PATH`
