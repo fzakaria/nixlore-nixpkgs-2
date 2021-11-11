@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packet-cli: 0.5.0 -> metal-cli 0.6.0
-Date: Thu, 11 Nov 2021 16:12:51 +0000
-Message-ID: <142878.rc747633315@nixpkgs.nixlore.dev>
-In-Reply-To: <142878.patch.36587c22b381@nixpkgs.nixlore.dev>
-References: <142878@nixpkgs.nixlore.dev> <142878.patch.36587c22b381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flashtext: init at 2.7
+Date: Thu, 11 Nov 2021 16:35:52 +0000
+Message-ID: <142563.rc747651116@nixpkgs.nixlore.dev>
+In-Reply-To: <142563.patch.0757207f3302@nixpkgs.nixlore.dev>
+References: <142563@nixpkgs.nixlore.dev> <142563.patch.0757207f3302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142878#discussion_r747633315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142563#discussion_r747651116
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/development/python-modules/flashtext/default.nix b/pkgs/development/python-modules/flashtext/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
 > +
-> +  vendorSha256 = "sha256-ifSfeJjrZI1Hrsq64zAGBiLVc8GKvq+Ddg26gQooyTs=";
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1kq5idfp9skqkjdcld40igxn2yqjly8jpmxawkp0skwxw29jpgm1";
+> +  };
 > +
-> +  postInstall = ''
-> +    ln -s $out/bin/metal-cli $out/bin/metal
-> +  '';
-> +
+> +  # json files that tests look for don't exist in the pypi dist
 > +  doCheck = false;
 
-Please always add comments why tests are disabled.
+@aanderse Please add a pythonImportsCheck. Also can we fetch from github to activate tests in addition to that?
