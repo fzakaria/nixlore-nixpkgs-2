@@ -1,48 +1,38 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 0.1.10 -> 0.2.1
-Date: Thu, 11 Nov 2021 23:38:22 +0000
-Message-ID: <145564.patch.f386637083cc@nixpkgs.nixlore.dev>
-In-Reply-To: <145564@nixpkgs.nixlore.dev>
-References: <145564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiosmtpd: enable tests
+Date: Thu, 11 Nov 2021 23:54:38 +0000
+Message-ID: <145563.c966708020@nixpkgs.nixlore.dev>
+In-Reply-To: <145563@nixpkgs.nixlore.dev>
+References: <145563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145564/commits/f386637083cc4e5cc3e87bc208fbc8447378ea27
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145563#issuecomment-966708020
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/mautrix/whatsapp/releases/tag/v0.2.1
----
- pkgs/servers/mautrix-whatsapp/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 145563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index 134ff5219925..5a84b8790012 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -1,19 +1,19 @@
--{ lib, buildGoModule, fetchFromGitHub, olm }:
-+{ lib, buildGo117Module, fetchFromGitHub, olm }:
- 
--buildGoModule rec {
-+buildGo117Module rec {
-   pname = "mautrix-whatsapp";
--  version = "0.1.10";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    sha256 = "sha256-4eqgmJ5CC1Glc8jG+4cQs6FbrY8Az29rCrZvFU3PAoM=";
-+    sha256 = "sha256-gCbZGlZDwHw+OAlTx3rHlbd4Ntw+RaCEDTiP/1q0oJs=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorSha256 = "sha256-Y9mUl7fWZiXBEEDX3w2HXMlQKJntv16WeQC1bQQ7hHs=";
-+  vendorSha256 = "sha256-4KDLL9FY3DrkGBDlu6G8Fp7XJfXjwLTELspyW+FBGfo=";
- 
-   doCheck = false;
- 
+  20 packages built:
+
+- mailman
+- mailman-web (python39Packages.mailman-web)
+- python38Packages.aiosmtpd
+- python38Packages.atpublic
+- python38Packages.cartopy
+- python38Packages.flufl_bounce
+- python38Packages.flufl_i18n
+- python38Packages.flufl_lock
+- python38Packages.hyperkitty
+- python38Packages.mailman (python39Packages.mailman)
+- python38Packages.mailman-web
+- python39Packages.aiosmtpd
+- python39Packages.atpublic
+- python39Packages.cartopy
+- python39Packages.flufl_bounce
+- python39Packages.flufl_i18n
+- python39Packages.flufl_lock
+- python39Packages.hyperkitty
+- python39Packages.mailman-hyperkitty
+- sourcehut.listssrht
