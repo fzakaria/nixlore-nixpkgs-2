@@ -1,27 +1,23 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sauerbraten: add desktop-icon
-Date: Thu, 11 Nov 2021 12:40:06 +0000
-Message-ID: <145445.rc747465895@nixpkgs.nixlore.dev>
-In-Reply-To: <145445.rc747464318@nixpkgs.nixlore.dev>
-References: <145445@nixpkgs.nixlore.dev> <145445.rc747464318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.1.149 -> 3.1.150
+Date: Thu, 11 Nov 2021 12:40:22 +0000
+Message-ID: <145476.r803752121@nixpkgs.nixlore.dev>
+In-Reply-To: <145476@nixpkgs.nixlore.dev>
+References: <145476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145445#discussion_r747465895
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145476#pullrequestreview-803752121
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/sauerbraten/default.nix b/pkgs/games/sauerbraten/default.nix
-> @@ -13,26 +21,47 @@ stdenv.mkDerivation rec {
-> [...]
-> -    cp -rv ../packages ../data $out/share/sauerbraten/
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin $out/share/icon/ $out/share/sauerbraten $out/share/doc/sauerbraten
-> +    cp -r "../docs/"* $out/share/doc/sauerbraten/
-> +    cp sauer_client sauer_server $out/share/sauerbraten/
-> +    cp -r ../packages ../data $out/share/sauerbraten/
-> +    ln -s /share/sauerbraten/cube.png $out/share/icon/sauerbraten.png
+Approved.
 
-this way better?
+```
+./results/flexget/bin/flexget --version
+3.1.150
+You are on the latest release.
+```
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
