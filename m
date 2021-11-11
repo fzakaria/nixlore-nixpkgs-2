@@ -1,37 +1,60 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.xarray: 0.19.0 -> 0.20.1
-Date: Thu, 11 Nov 2021 13:13:34 +0000
-Message-ID: <145484.patch.64a19d2c24d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.dask: 2021.09.1 -> 2021.10.0
+Date: Thu, 11 Nov 2021 13:13:35 +0000
+Message-ID: <145484.patch.17f7b3941336@nixpkgs.nixlore.dev>
 In-Reply-To: <145484@nixpkgs.nixlore.dev>
 References: <145484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145484/commits/64a19d2c24d0e9dafbc683f09af36bdc6826ff9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145484/commits/17f7b39413366ec25575ae3aceadca7253e1d275
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dask/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
-index ee07adeb9d5b..602bbac89aec 100644
---- a/pkgs/development/python-modules/xarray/default.nix
-+++ b/pkgs/development/python-modules/xarray/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 68e5304932df..39d01559d460 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -5,6 +5,7 @@
+ , cloudpickle
+ , distributed
+ , fetchFromGitHub
++, fetchpatch
+ , fsspec
+ , jinja2
+ , numpy
+@@ -22,7 +23,7 @@
  
  buildPythonPackage rec {
-   pname = "xarray";
--  version = "0.19.0";
-+  version = "0.20.1";
-   disabled = !isPy3k;
+   pname = "dask";
+-  version = "2021.09.1";
++  version = "2021.10.0";
+   format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3a365ce09127fc841ba88baa63f37ca61376ffe389a6c5e66d52f2c88c23a62b";
-+    sha256 = "9c0bffd8b55fdef277f8f6c817153eb51fa4e58653a7ad92eaed9984164b7bdb";
+   disabled = pythonOlder "3.7";
+@@ -31,9 +32,19 @@ buildPythonPackage rec {
+     owner = "dask";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-+UkbXbWV5R/QtVb5rWm/5SA+IoWsIfBciL3vg138jkc=";
++    sha256 = "07ysrs46x5w8rc2df0j06rsw58ahcysd6lwjk5riqpjlpwdfmg7p";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
++  patches = [
++    # remove with next bump
++    (fetchpatch {
++      name = "fix-tests-against-distributed-2021.10.0.patch";
++      url = "https://github.com/dask/dask/commit/cd65507841448ad49001cf27564102e2fb964d0a.patch";
++      includes = [ "dask/tests/test_distributed.py" ];
++      sha256 = "1i4i4k1lzxcydq9l80jyifq21ny0j3i47rviq07ai488pvx1r2al";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     cloudpickle
+     fsspec
