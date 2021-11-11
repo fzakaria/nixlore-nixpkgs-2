@@ -1,41 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hug: mark as broken
-Date: Thu, 11 Nov 2021 20:27:24 +0000
-Message-ID: <145541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hug: mark as broken
+Date: Thu, 11 Nov 2021 20:27:25 +0000
+Message-ID: <145541.patch.3abedd7d7c0a@nixpkgs.nixlore.dev>
+In-Reply-To: <145541@nixpkgs.nixlore.dev>
+References: <145541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145541/commits/3abedd7d7c0afb7d64e426076904fe20f09a8b02
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It doesn't build (https://hydra.nixos.org/build/157255744) and upstream seem dead.
-
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145541
-base-commit: e7f0ed16c47e93456bf3f15985232b552b3dd2fa
+ pkgs/development/python-modules/hug/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/hug/default.nix b/pkgs/development/python-modules/hug/default.nix
+index 872798c6ced8..f19c7a9dd39f 100644
+--- a/pkgs/development/python-modules/hug/default.nix
++++ b/pkgs/development/python-modules/hug/default.nix
+@@ -47,6 +47,7 @@ buildPythonPackage rec {
+     description = "A Python framework that makes developing APIs as simple as possible, but no simpler";
+     homepage = "https://github.com/hugapi/hug";
+     license = licenses.mit;
++    # Missing support for later falcon releases
++    broken = true;
+   };
+-
+ }
