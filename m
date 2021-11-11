@@ -1,41 +1,67 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] copier: init at 7.0.1
-Date: Thu, 11 Nov 2021 18:51:37 +0000
-Message-ID: <145528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python310Packages.iteration-utilities: init at 0.11.0
+Date: Thu, 11 Nov 2021 18:51:38 +0000
+Message-ID: <145528.patch.d2ad18bed45f@nixpkgs.nixlore.dev>
+In-Reply-To: <145528@nixpkgs.nixlore.dev>
+References: <145528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145528/commits/d2ad18bed45faa2f54984045d0e63f990a8a64c8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Thought I would try my hand at packaging this, someone mentioned they had great difficulty doing so, and I would agree.
-
-https://discourse.nixos.org/t/buildpythonpackage-throwing-dependency-version-errors-when-i-dont-belive-it-should-be/15818
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145528
-base-commit: e2f0148a2052cb6d948d7f5326cde18391f48f5f
+ .../iteration-utilities/default.nix           | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/iteration-utilities/default.nix
+
+diff --git a/pkgs/development/python-modules/iteration-utilities/default.nix b/pkgs/development/python-modules/iteration-utilities/default.nix
+new file mode 100644
+index 000000000000..cf8cea5f1b65
+--- /dev/null
++++ b/pkgs/development/python-modules/iteration-utilities/default.nix
+@@ -0,0 +1,28 @@
++{ lib, buildPythonPackage, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "iteration-utilities";
++  version = "0.11.0";
++
++  src = fetchFromGitHub {
++    owner = "MSeifert04";
++    repo = "iteration_utilities";
++    rev = "v${version}";
++    sha256 = "sha256-Q/ZuwAf+NPikN8/eltwaUilnLw4DKFm864tUe6GLDak=";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "iteration_utilities" ];
++
++  meta = with lib; {
++    description = "Utilities based on Pythons iterators and generators";
++    homepage = "https://github.com/MSeifert04/iteration_utilities";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4deea32d2aa9..fa142d96f8bf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4715,6 +4715,8 @@ self: super: with self; {
+ 
+   itemloaders = callPackage ../development/python-modules/itemloaders { };
+ 
++  iteration-utilities = callPackage ../development/python-modules/iteration-utilities { };
++
+   iterm2 = callPackage ../development/python-modules/iterm2 { };
+ 
+   itsdangerous = callPackage ../development/python-modules/itsdangerous { };
