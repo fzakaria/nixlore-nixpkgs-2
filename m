@@ -1,60 +1,21 @@
-From: "flurie" <flurie@gmail.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ammonite: fix build on x86_64-darwin
-Date: Thu, 11 Nov 2021 02:00:07 +0000
-Message-ID: <145446.patch.34c058ef850d@nixpkgs.nixlore.dev>
-In-Reply-To: <145446@nixpkgs.nixlore.dev>
-References: <145446@nixpkgs.nixlore.dev>
+Subject: Re: Broken kernels cannot be "unbroken" with overlays.
+Date: Thu, 11 Nov 2021 02:00:38 +0000
+Message-ID: <145307.c965922787@nixpkgs.nixlore.dev>
+In-Reply-To: <145307@nixpkgs.nixlore.dev>
+References: <145307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145446/commits/34c058ef850de17750656ae3c0c0dcb848fb52b4
-X-GitHub-Login: flurie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145307#issuecomment-965922787
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ammonite/default.nix | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+> Send your config
 
-diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
-index 157ee78d53cc..7f189e83e195 100644
---- a/pkgs/development/tools/ammonite/default.nix
-+++ b/pkgs/development/tools/ammonite/default.nix
-@@ -1,5 +1,16 @@
--{ lib, stdenv, fetchurl, jre, writeScript, common-updater-scripts
--, git, nixfmt, nix, coreutils, gnused, disableRemoteLogging ? true }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, jre
-+, writeScript
-+, common-updater-scripts
-+, git
-+, nixfmt
-+, nix
-+, coreutils
-+, gnused
-+, disableRemoteLogging ? true
-+}:
- 
- with lib;
- 
-@@ -61,7 +72,7 @@ let
-       installCheckPhase = ''
-         runHook preInstallCheck
- 
--        $out/bin/amm -c 'val foo = 21; println(foo * 2)' | grep 42
-+        $out/bin/amm -h "$PWD" -c 'val foo = 21; println(foo * 2)' | grep 42
- 
-         runHook postInstallCheck
-       '';
-@@ -80,7 +91,8 @@ let
-         maintainers = [ maintainers.nequissimus ];
-       };
-     };
--in {
-+in
-+{
-   ammonite_2_12 = common {
-     scalaVersion = "2.12";
-     sha256 = "K8JII6SAmnBjMWQ9a3NqSLLuP1OLcbwobj3G+OCiLdA=";
+Sorry I should have sent this earlier, I was trying to bisect it to see if I could pinpoint the problem.
+
+I think it's because the bcachefs kernel is marked as broken in unstable.
+
+https://github.com/YellowOnion/nixos-config
