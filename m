@@ -1,53 +1,39 @@
 From: "iagocq" <iagocq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.iso3166: hash mismatch for the derivation source
-Date: Thu, 11 Nov 2021 05:05:54 +0000
-Message-ID: <145454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.iso3166: update sha256
+Date: Thu, 11 Nov 2021 05:09:19 +0000
+Message-ID: <145455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145455
 X-GitHub-Login: iagocq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-% nix build --substituters '' --no-link nixpkgs/master#python39Packages.iso3166.src
-error: hash mismatch in fixed-output derivation '/nix/store/ljwa9c7yq4wdb2g05c4ishff5mb55ra3-source.drv':
-         specified: sha256-PTuVjT/eIvgcUFT9ehVzzppbV/QI5NizLtSK3JL6SX8=
-            got:    sha256-/y7c2qSA6+WKUP9YTSaMBjBxtqAuF4nB3MKvL5P6vL0=
-```
-It looks like the upstream repo was retagged. Doesn't really affect anyone until the package is rebuilt by hydra.
+###### Motivation for this change
+Fix #145454
 
-### Expected behavior
-python3Packages.iso3166 source is retrieved.
+###### Things done
 
-### Additional context
-I needed to rebuild some packages from source, and this is one of many that failed to build
-
-### Notify maintainers
-@zraexy 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 5.10.71, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5pre20211007_844dd90`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: python3Packages.iso3166
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/145454
+GitHub: https://github.com/NixOS/nixpkgs/pull/145455
+base-commit: f356b5f6dc7dfefb4b194f165b1081a6ac98846a
