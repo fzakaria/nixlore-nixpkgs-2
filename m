@@ -1,22 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rdflib-jsonld: remove as deprecated
-Date: Thu, 11 Nov 2021 21:24:49 +0000
-Message-ID: <144818.rc747826190@nixpkgs.nixlore.dev>
-In-Reply-To: <144818.rc747483266@nixpkgs.nixlore.dev>
-References: <144818@nixpkgs.nixlore.dev> <144818.rc747483266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] replace mkYarnModules with yarnSetupHook
+Date: Thu, 11 Nov 2021 21:57:09 +0000
+Message-ID: <145004.c966654280@nixpkgs.nixlore.dev>
+In-Reply-To: <145004@nixpkgs.nixlore.dev>
+References: <145004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144818#discussion_r747826190
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004#issuecomment-966654280
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -79,6 +79,7 @@ mapAliases ({
->    pytest_xdist = pytest-xdist; # added 2021-01-04
->    python_simple_hipchat = python-simple-hipchat; # added 2021-07-21
->    qasm2image = throw "qasm2image is no longer maintained (since November 2018), and is not compatible with the latest pythonPackages.qiskit versions."; # added 2020-12-09
-> +  rdflib-jsonld = throw "not compatible with rdflib 6"; # added 2021-11-05
+To-do:
 
-Good catch!
+- [ ] powerdns
+- [ ] apache-airflow
+- [ ] mastodon
+- [ ] Documentation
+- [ ] Release notes?
+
+Some more things I thought about:
+
+- `postPatch` is not really the right phase for running yarn. But I also don't want to override configurePhase, because yarn might be used to build a frontend to a project that needs the normal configurePhase. If anyone has a better idea, please comment.
+- The whole workspace setup does make a difference in some cases, like uivonim, which has an increased closure size after this change.
+- For now I still imitate the workspace-style output in mkYarnPackage, but maybe I could dramatically simplify it once more by getting rid of that. Package consumers might expect the output to have a certain layout though.
