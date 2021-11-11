@@ -1,27 +1,28 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knockknock: enable on darwin
-Date: Thu, 11 Nov 2021 21:19:18 +0000
-Message-ID: <145469.rc747823488@nixpkgs.nixlore.dev>
-In-Reply-To: <145469.patch.57c2d2787682@nixpkgs.nixlore.dev>
-References: <145469@nixpkgs.nixlore.dev> <145469.patch.57c2d2787682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pcre2: ftp.pcre.org looks defunct
+Date: Thu, 11 Nov 2021 21:20:40 +0000
+Message-ID: <145546.c966633697@nixpkgs.nixlore.dev>
+In-Reply-To: <145546@nixpkgs.nixlore.dev>
+References: <145546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145469#discussion_r747823488
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145546#issuecomment-966633697
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/knockknock/default.nix b/pkgs/tools/security/knockknock/default.nix
-> @@ -26,9 +25,8 @@ in python2Packages.buildPythonApplication rec {
->    meta = with lib; {
->      description = "Simple, secure port knocking daemon and client written in Python";
->      homepage    = "http://www.thoughtcrime.org/software/knockknock/";
-> -    license     = licenses.gpl3;
-> +    license     = licenses.gpl3Plus;
->      maintainers = with maintainers; [ copumpkin ];
+> Hash is still ok?
 
-```suggestion
-    maintainers = with maintainers; [ copumpkin ];
-    platforms   = platforms.unix;
 ```
+$ nix-build . -A pcre2.src --check
+checking outputs of '/nix/store/12lw9q06n2j6h5x8hsamdsh3yjk2i6g9-pcre2-10.37.tar.bz2.drv'...
+
+trying https://github.com/PhilipHazel/pcre2/releases/download/pcre2-10.37/pcre2-10.37.tar.bz2
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   658  100   658    0     0   2043      0 --:--:-- --:--:-- --:--:--  2043
+100 1688k  100 1688k    0     0   779k      0  0:00:02  0:00:02 --:--:-- 1745k
+/nix/store/an15rwsimzw7ncwkxxn22ahkjh73npjk-pcre2-10.37.tar.bz2
+```
+as far as I can tell, yes.
