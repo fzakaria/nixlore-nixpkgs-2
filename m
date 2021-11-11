@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytautulli: 21.10.1 -> 21.11.0
-Date: Thu, 11 Nov 2021 14:02:54 +0000
-Message-ID: <145489.c966326711@nixpkgs.nixlore.dev>
-In-Reply-To: <145489@nixpkgs.nixlore.dev>
-References: <145489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.swspotify: put patching in proper phase
+Date: Thu, 11 Nov 2021 14:03:56 +0000
+Message-ID: <145492.r803830671@nixpkgs.nixlore.dev>
+In-Reply-To: <145492@nixpkgs.nixlore.dev>
+References: <145492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145489#issuecomment-966326711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145492#pullrequestreview-803830671
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 145489` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- python38Packages.pytautulli
-- python39Packages.pytautulli
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
