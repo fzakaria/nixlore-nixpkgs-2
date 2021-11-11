@@ -1,17 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: unlock for 5.15
-Date: Thu, 11 Nov 2021 13:03:02 +0000
-Message-ID: <145458.c966284871@nixpkgs.nixlore.dev>
-In-Reply-To: <145458@nixpkgs.nixlore.dev>
-References: <145458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-cloud-sdk: 362.0.0 -> 365.0.0 and add update script
+Date: Thu, 11 Nov 2021 13:03:45 +0000
+Message-ID: <145346.rc747481523@nixpkgs.nixlore.dev>
+In-Reply-To: <145346.rc747475313@nixpkgs.nixlore.dev>
+References: <145346@nixpkgs.nixlore.dev> <145346.rc747475313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145458#issuecomment-966284871
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145346#discussion_r747481523
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another option would be to change the documentation for the `zfsUnstable` derivation and NixOS option and simply track the `master` branch at all times with no restrictions on kernel compatibility. Truly unstable, so to speak.
+> diff --git a/pkgs/tools/admin/google-cloud-sdk/update.sh b/pkgs/tools/admin/google-cloud-sdk/update.sh
+> @@ -0,0 +1,46 @@
+> [...]
+> +function genMainSrc() {
+> +    local url="${BASE_URL}-${VERSION}-${1}-${2}.tar.gz"
+> +    local sha256
+> +    sha256=$(nix-prefetch-url "$url")
+> +    echo "      {"
+> +    echo "        url = \"${url}\";"
+> +    echo "        sha256 = \"${sha256}\";"
+> +    echo "      };"
 
-I only remember in the past this used to be not enough because sometimes PRs where needed to fix kernel compatibility. But it could be that things changed.
+It would be really helpful if you can point to any existing script that works that way.
