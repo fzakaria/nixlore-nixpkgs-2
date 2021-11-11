@@ -1,15 +1,21 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocl-icd: fix ICD vendor path for NixOS
-Date: Thu, 11 Nov 2021 09:19:13 +0000
-Message-ID: <145150.c966133784@nixpkgs.nixlore.dev>
-In-Reply-To: <145150@nixpkgs.nixlore.dev>
-References: <145150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: 1.9.3 -> 1.9.4
+Date: Thu, 11 Nov 2021 09:25:03 +0000
+Message-ID: <145415.c966143153@nixpkgs.nixlore.dev>
+In-Reply-To: <145415@nixpkgs.nixlore.dev>
+References: <145415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145150#issuecomment-966133784
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145415#issuecomment-966143153
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me too :+1:
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- element-desktop
+- element-desktop-wayland
+- element-web
