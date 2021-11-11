@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: add an option for ExecCondition
-Date: Thu, 11 Nov 2021 16:43:34 +0000
-Message-ID: <142606.c966453032@nixpkgs.nixlore.dev>
-In-Reply-To: <142606@nixpkgs.nixlore.dev>
-References: <142606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vista-fonts: install cambria.ttc as well
+Date: Thu, 11 Nov 2021 16:43:58 +0000
+Message-ID: <142884.merged.1636649038@nixpkgs.nixlore.dev>
+In-Reply-To: <142884@nixpkgs.nixlore.dev>
+References: <142884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142606#issuecomment-966453032
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142884
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/633
+Merged into master as 5ebda5b7c701e50a724822840817ccd9451e0a60.
