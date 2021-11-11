@@ -1,15 +1,15 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.mypy: 0.812 -> 0.910
-Date: Thu, 11 Nov 2021 09:43:20 +0000
-Message-ID: <139319.c966155311@nixpkgs.nixlore.dev>
-In-Reply-To: <139319@nixpkgs.nixlore.dev>
-References: <139319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] gd: 2.3.0 -> 2.3.2, add patch for partial CVE-2021-40812 fix
+Date: Thu, 11 Nov 2021 16:56:11 +0000
+Message-ID: <139225.c966462255@nixpkgs.nixlore.dev>
+In-Reply-To: <139225@nixpkgs.nixlore.dev>
+References: <139225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139319#issuecomment-966155311
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139225#issuecomment-966462255
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj Why was this closed? There doesn't seem to be a patch yet, right?
+merge?
