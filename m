@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyrmvtransport: rename from PyRMVtransport
-Date: Thu, 11 Nov 2021 07:33:22 +0000
-Message-ID: <144932.merged.1636616002@nixpkgs.nixlore.dev>
-In-Reply-To: <144932@nixpkgs.nixlore.dev>
-References: <144932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] 7zz: 21.01 -> 21.04
+Date: Thu, 11 Nov 2021 08:55:15 +0000
+Message-ID: <145031.c966105204@nixpkgs.nixlore.dev>
+In-Reply-To: <145031@nixpkgs.nixlore.dev>
+References: <145031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144932
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145031#issuecomment-966105204
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b2652c7f4c4fd462992752d18152c3cdc79ca2d.
+
+> ⬇️ Suggested change
+> -    install -Dm444 -t $out/share/doc/${pname} ../../../../DOC/*.txt
+> +    install -Dm444 -t $out/share/doc/7zz ../../../../DOC/*.txt
+
+Why? If the pname changes, we're likely to want the directory to change too.
