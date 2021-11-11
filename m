@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-commander: Add notify2 dependency to enable --os-notify feature
-Date: Thu, 11 Nov 2021 12:51:50 +0000
-Message-ID: <145254.merged.1636635110@nixpkgs.nixlore.dev>
-In-Reply-To: <145254@nixpkgs.nixlore.dev>
-References: <145254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pytraccar: init at 0.10.0
+Date: Thu, 11 Nov 2021 12:52:33 +0000
+Message-ID: <145467.merged.1636635153@nixpkgs.nixlore.dev>
+In-Reply-To: <145467@nixpkgs.nixlore.dev>
+References: <145467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145254
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145467
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4169ca73d82ec9309fcd08d1f6ac2df84f44dc9.
+Merged into master as 11d1024b0f882c74e0e8345f0656dcae88acecaa.
