@@ -1,38 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dcbaker" <dcbaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aiosmtpd: enable tests
-Date: Thu, 11 Nov 2021 23:54:38 +0000
-Message-ID: <145563.c966708020@nixpkgs.nixlore.dev>
-In-Reply-To: <145563@nixpkgs.nixlore.dev>
-References: <145563@nixpkgs.nixlore.dev>
+Subject: libpkgconf does not install pkg-config files
+Date: Thu, 11 Nov 2021 23:56:14 +0000
+Message-ID: <145565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145563#issuecomment-966708020
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145565
+X-GitHub-Login: dcbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 145563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+A libpgkconf.pc file should be installed, but is not. This file is generated and installed by both the autotools and meson build systems, so it seems like it's getting lost somewhere along the way in the nix packaging process
 
-  20 packages built:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install libpkgconf
+2. pkg-config libpkgconf --exists
 
-- mailman
-- mailman-web (python39Packages.mailman-web)
-- python38Packages.aiosmtpd
-- python38Packages.atpublic
-- python38Packages.cartopy
-- python38Packages.flufl_bounce
-- python38Packages.flufl_i18n
-- python38Packages.flufl_lock
-- python38Packages.hyperkitty
-- python38Packages.mailman (python39Packages.mailman)
-- python38Packages.mailman-web
-- python39Packages.aiosmtpd
-- python39Packages.atpublic
-- python39Packages.cartopy
-- python39Packages.flufl_bounce
-- python39Packages.flufl_i18n
-- python39Packages.flufl_lock
-- python39Packages.hyperkitty
-- python39Packages.mailman-hyperkitty
-- sourcehut.listssrht
+### Expected behavior
+the pkg-config file to be installed and be usable
+
+
+### Notify maintainers
+@zaninime 
+
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.16, NixOS, 21.05.4029.ce48bcdde86 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"home-manager-21.05, nixos-21.05.4029.ce48bcdde86, nixos-hardware, nixos-unstable-21.11pre328987.c935f5e0add"`
+ - channels(dylan): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/145565
