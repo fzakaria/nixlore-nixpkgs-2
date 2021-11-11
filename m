@@ -1,24 +1,39 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken kernels cannot be "unbroken" with overlays.
-Date: Thu, 11 Nov 2021 02:47:46 +0000
-Message-ID: <145307.c965941439@nixpkgs.nixlore.dev>
-In-Reply-To: <145307@nixpkgs.nixlore.dev>
-References: <145307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydrus: 460 -> 461
+Date: Thu, 11 Nov 2021 03:07:30 +0000
+Message-ID: <145449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145307#issuecomment-965941439
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145449
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update:
+###### Motivation for this change
+Weekly update of hydrus
 
-Disabling the kernel overlays, driSupport, and enabling broken packages still end up with the CONFIG errors, but the driSupport error goes away.
+###### Things done
 
-Update 2:
-So I'm gonna go on a hunch and say that assertions are thrown before overlays are applied, so you can't even replace a broken kernel?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I wonder if #144930 will fix this.
-
-Update 3: yes broken kernels throw assertion before overlays are applied. above pull request fixed this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145449
+base-commit: 50d88bb206db435c975eb39ac791ce7daff1a46f
