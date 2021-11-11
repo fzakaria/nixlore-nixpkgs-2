@@ -1,31 +1,58 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchgithub: fix eval when passing forceFetchGit
-Date: Thu, 11 Nov 2021 16:28:49 +0000
-Message-ID: <145511.patch.597e2ce5232f@nixpkgs.nixlore.dev>
-In-Reply-To: <145511@nixpkgs.nixlore.dev>
-References: <145511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add a simple builder for merging self-contained NixOS modules
+Date: Thu, 11 Nov 2021 16:28:55 +0000
+Message-ID: <145507.rc747645813@nixpkgs.nixlore.dev>
+In-Reply-To: <145507.patch.dab9defd7df8@nixpkgs.nixlore.dev>
+References: <145507@nixpkgs.nixlore.dev> <145507.patch.dab9defd7df8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145511/commits/597e2ce5232f57bf3305e70a826e8485b7633fa5
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145507#discussion_r747645813
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchgithub/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/merge-nixos-modules/tests.nix b/pkgs/build-support/merge-nixos-modules/tests.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    name = "merge-none.nix";
+> +    moduleFiles = [ ];
+> +  };
+> +
+> +  one = pkgs.mergeNixOSModules {
+> +    name = "merge-one.nix";
+> +    moduleFiles = [ configA ];
+> +  };
 
-diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-index ea95bbb47931..d40a0478baba 100644
---- a/pkgs/build-support/fetchgithub/default.nix
-+++ b/pkgs/build-support/fetchgithub/default.nix
-@@ -8,7 +8,7 @@
- }@args:
- let
-   baseUrl = "https://${githubBase}/${owner}/${repo}";
--  passthruAttrs = removeAttrs args [ "owner" "repo" "rev" "fetchSubmodules" "private" "githubBase" "varPrefix" ];
-+  passthruAttrs = removeAttrs args [ "owner" "repo" "rev" "fetchSubmodules" "forceFetchGit" "private" "githubBase" "varPrefix" ];
-   varBase = "NIX${if varPrefix == null then "" else "_${varPrefix}"}_GITHUB_PRIVATE_";
-   useFetchGit = fetchSubmodules || (leaveDotGit == true) || deepClone || forceFetchGit;
-   # We prefer fetchzip in cases we don't need submodules as the hash
+```
+$ nix-build ./pkgs/build-support/merge-nixos-modules/tests.nix -A one  
+this derivation will be built:
+  /nix/store/k0h9hxmivjminhvp52qk4wa226cq4801-merge-one.nix.drv
+building '/nix/store/k0h9hxmivjminhvp52qk4wa226cq4801-merge-one.nix.drv'...
+Validating the input configuration files before merging...
+Validating file /nix/store/zn88z189lyvgz0hvw03503f41j7vgqha-configA.nix...
+....Ok.
+Formatting the merged configuration file...
+/nix/store/njzmbs1sw910b2dqf3kfdik3vr8fv15x-merge-one.nix
+1 / 1 have been reformatted
+Validating file /nix/store/njzmbs1sw910b2dqf3kfdik3vr8fv15x-merge-one.nix...
+....Ok.
+/nix/store/njzmbs1sw910b2dqf3kfdik3vr8fv15x-merge-one.nix
+```
+
+```nix
+{
+  imports = [
+    {
+      _file = "merge-one.nix:merged-from:/nix/store/lyp59y0s8p1mikslz9zninxbjb6jn83a-configA.nix";
+      imports = [
+        ({ config, pkgs, ... }: {
+          services.configA.enable = true;
+          networking.hostName = "example";
+          environment.systemPackages = with pkgs; [ hello ];
+        })
+      ];
+    }
+  ];
+}
+```
