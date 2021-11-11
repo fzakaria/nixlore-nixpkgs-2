@@ -1,38 +1,53 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ouch: don't use vendored sources
-Date: Thu, 11 Nov 2021 14:16:33 +0000
-Message-ID: <145495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ouch: don't use vendored sources
+Date: Thu, 11 Nov 2021 14:16:34 +0000
+Message-ID: <145495.patch.8437f3acaf0f@nixpkgs.nixlore.dev>
+In-Reply-To: <145495@nixpkgs.nixlore.dev>
+References: <145495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145495/commits/8437f3acaf0f10a3aa8171cb7ed5b3a3740d9ab9
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145495
-base-commit: 0aa2edcd9e1b4a0d750016d911a20994617507ba
+ pkgs/tools/compression/ouch/default.nix | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/compression/ouch/default.nix b/pkgs/tools/compression/ouch/default.nix
+index fc2e2642cf8d..c9ffaef4b76c 100644
+--- a/pkgs/tools/compression/ouch/default.nix
++++ b/pkgs/tools/compression/ouch/default.nix
+@@ -1,4 +1,14 @@
+-{ lib, rustPlatform, fetchFromGitHub, help2man, installShellFiles }:
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, help2man
++, installShellFiles
++, pkg-config
++, bzip2
++, xz
++, zlib
++, zstd
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ouch";
+@@ -13,7 +23,13 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "sha256-jEprWtIl5LihD9fOMYHGGlk0+h4woUlwUWNfSkd2t10=";
+ 
+-  nativeBuildInputs = [ help2man installShellFiles ];
++  nativeBuildInputs = [ help2man installShellFiles pkg-config ];
++
++  buildInputs = [ bzip2 xz zlib zstd ];
++
++  cargoBuildFlags = [ "--features" "zstd/pkg-config" ];
++
++  cargoTestFlags = cargoBuildFlags;
+ 
+   postInstall = ''
+     help2man $out/bin/ouch > ouch.1
