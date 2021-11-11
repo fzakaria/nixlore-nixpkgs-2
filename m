@@ -1,78 +1,38 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pipewire-media-service Systemd service not working properly
-Date: Thu, 11 Nov 2021 23:05:20 +0000
-Message-ID: <145556@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_iosevka:_10.3.1_=E2=86=92_11.0.1?=
+Date: Thu, 11 Nov 2021 23:05:50 +0000
+Message-ID: <145557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145556
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145557
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-I'm using a pretty stock configuration for PipeWire, and my NixOS is built from a Flake where Nixpkgs is set to `9cad36c40accad65c59368c6b9d27b3d99268e41`. This includes the most recent PipeWire updates from https://github.com/NixOS/nixpkgs/commit/b65f74fd98b06a84a67b66138d31be8419612c09#diff-6c167307e84d42c088d640f1859ad87e6c8cb15c1ce2353361eac78b5351027e
+###### Things done
 
-Here's the configuration:
-
-```nix
-{
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    media-session = {
-      enable = true;
-      package = pkgs.pipewire-media-session;
-    };
-    pulse.enable = true;
-  };
-  hardware.pulseaudio.enable = false;
-}
-```
-
-But it seems that the `pipewire-media-service` Systemd service isn't running. I need to run the binary manually to have sound.
-
-```shell
-$ systemctl status --user pipewire-media-session
-Unit pipewire-media-session.service could not be found.
-
-~/dotfiles on master •
-$ ls -lah ~/.config/systemd/user/pipewire-media-session.service
-lrwxrwxrwx 1 tifa users 120 Mar 17  2021 /home/tifa/.config/systemd/user/pipewire-media-session.service -> /nix/store/rk1mvrg2xcbnzhxm1wfnwm46i092kas3-pipewire-0.3.23-mediaSession/lib/systemd/user/pipewire-media-session.service
-
-~/dotfiles on master •
-$ ls -lah (readlink ~/.config/systemd/user/pipewire-media-session.service)
-ls: cannot access '/nix/store/rk1mvrg2xcbnzhxm1wfnwm46i092kas3-pipewire-0.3.23-mediaSession/lib/systemd/user/pipewire-media-session.service': No such file or directory
-```
-
-Notice how the file path for the media session isn't valid.
-
-```shell
-nix store verify /nix/store/rk1mvrg2xcbnzhxm1wfnwm46i092kas3-pipewire-0.3.23-mediaSession
-...
-error: path '/nix/store/rk1mvrg2xcbnzhxm1wfnwm46i092kas3-pipewire-0.3.23-mediaSession' is not valid
-```
-
-I have no idea what to do at this point.
-
-### Notify maintainers
-@jansol 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.1, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5pre20211007_844dd90`
- - channels(tifa): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/145556
+GitHub: https://github.com/NixOS/nixpkgs/pull/145557
+base-commit: 9cad36c40accad65c59368c6b9d27b3d99268e41
