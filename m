@@ -1,38 +1,31 @@
-From: "Martin Hardselius" <martin@hardselius.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steampipe: 0.9.0 -> 0.9.1
-Date: Thu, 11 Nov 2021 19:03:29 +0000
-Message-ID: <145529.patch.424f4541cdd8@nixpkgs.nixlore.dev>
-In-Reply-To: <145529@nixpkgs.nixlore.dev>
-References: <145529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] copier: init at 7.0.1
+Date: Thu, 11 Nov 2021 19:03:56 +0000
+Message-ID: <145528.rc747748184@nixpkgs.nixlore.dev>
+In-Reply-To: <145528.patch.d990057380fa@nixpkgs.nixlore.dev>
+References: <145528@nixpkgs.nixlore.dev> <145528.patch.d990057380fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145529/commits/424f4541cdd8b4218fcbe3df357e1b80583cb2bc
-X-GitHub-Login: hardselius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145528#discussion_r747748184
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/steampipe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/copier/default.nix b/pkgs/tools/misc/copier/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  postFixup = ''
+> +    substituteInPlace $out/${python3.sitePackages}/copier/__init__.py \
+> +      --replace "0.0.0" "5.1.0+git${src.rev}"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Library and command-line utility for rendering projects templates.";
+> +    homepage = "github.com/copier-org/copier";
 
-diff --git a/pkgs/tools/misc/steampipe/default.nix b/pkgs/tools/misc/steampipe/default.nix
-index e7d20bd8fc25..4885b48b339c 100644
---- a/pkgs/tools/misc/steampipe/default.nix
-+++ b/pkgs/tools/misc/steampipe/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "steampipe";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "steampipe";
-     rev = "v${version}";
--    sha256 = "sha256-wG5KvyY40CNxIScuQHQdJ4u8fzNU+oV7iNe9VAvTQMg=";
-+    sha256 = "sha256-asAqRCJdy8HmzWzuE9nSvxqo6EVY8tkljzEFAClogrs=";
-   };
- 
-   vendorSha256 = "sha256-3JBCiF1gxGCVn81s7abGvNIAy+eP7orAnSBOXUNImao=";
+Opinionated change
+
+```suggestion
+    homepage = "https://copier.readthedocs.io";
+```
