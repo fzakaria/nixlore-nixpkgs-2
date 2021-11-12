@@ -1,70 +1,38 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] python3Packages.qiskit: 0.26.2 -> 0.32.0
-Date: Fri, 12 Nov 2021 03:51:46 +0000
-Message-ID: <145580.patch.c615e20603bf@nixpkgs.nixlore.dev>
-In-Reply-To: <145580@nixpkgs.nixlore.dev>
-References: <145580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rivet: 3.1.4 -> 3.1.5
+Date: Fri, 12 Nov 2021 03:54:25 +0000
+Message-ID: <145581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/c615e20603bf6483938206116f75565b4e8ac34f
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145581
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qiskit/default.nix         | 20 ++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
-index 6cc24be1958a..45e0326a1b71 100644
---- a/pkgs/development/python-modules/qiskit/default.nix
-+++ b/pkgs/development/python-modules/qiskit/default.nix
-@@ -8,14 +8,28 @@
- , qiskit-ibmq-provider
- , qiskit-ignis
- , qiskit-terra
-+  # Optional inputs
-+, withOptionalPackages ? true
-+, qiskit-finance
-+, qiskit-machine-learning
-+, qiskit-nature
-+, qiskit-optimization
-   # Check Inputs
- , pytestCheckHook
- }:
- 
-+let
-+  optionalQiskitPackages = [
-+    qiskit-finance
-+    qiskit-machine-learning
-+    qiskit-nature
-+    qiskit-optimization
-+  ];
-+in
- buildPythonPackage rec {
-   pname = "qiskit";
-   # NOTE: This version denotes a specific set of subpackages. See https://qiskit.org/documentation/release_notes.html#version-history
--  version = "0.26.2";
-+  version = "0.32.0";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -23,7 +37,7 @@ buildPythonPackage rec {
-     owner = "qiskit";
-     repo = "qiskit";
-     rev = version;
--    hash = "sha256-QYWKKS7e/uCt5puWV4jA9Emp7M4Cyv2RUCxilbChWhw=";
-+    sha256 = "sha256-fKR072hOD0a9TtWulqyKUT3Riwq+NHTtciR+NN5JC1Y=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -32,7 +46,7 @@ buildPythonPackage rec {
-     qiskit-ibmq-provider
-     qiskit-ignis
-     qiskit-terra
--  ];
-+  ] ++ lib.optionals withOptionalPackages optionalQiskitPackages;
- 
-   checkInputs = [ pytestCheckHook ];
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145581
+base-commit: 75c771c0edc2fba327e8a8936b3b97525ed301ed
