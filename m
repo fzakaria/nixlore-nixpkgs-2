@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] pkgs/development: switch to fetchFromGitHub part 5
-Date: Thu, 11 Nov 2021 23:14:22 +0000
-Message-ID: <144128.c966691306@nixpkgs.nixlore.dev>
-In-Reply-To: <144128@nixpkgs.nixlore.dev>
-References: <144128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dhallPackages.dhallDirectoryToNix: add function to turn a directory of Dhall files into Nix
+Date: Fri, 12 Nov 2021 05:37:51 +0000
+Message-ID: <144076.c966834598@nixpkgs.nixlore.dev>
+In-Reply-To: <144076@nixpkgs.nixlore.dev>
+References: <144076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144128#issuecomment-966691306
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144076#issuecomment-966834598
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should i rebase this to "staging"?
+@Gabriel439 This PR should be ready for review, but it uses `dhall-to-nixpkgs directory --fixed-output-derivations`, so we may not want to merge this PR until there is a release of `dhall-to-nixpkgs` that includes the `--fixed-output-derivations` flag.
