@@ -1,54 +1,39 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vimPlugins.FTerm-nvim: init at 2021-11-11
-Date: Fri, 12 Nov 2021 13:33:27 +0000
-Message-ID: <145631.patch.177f3ee8776e@nixpkgs.nixlore.dev>
-In-Reply-To: <145631@nixpkgs.nixlore.dev>
-References: <145631@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_basex:_9.4.3_=E2=86=92_9.6.3,_enable_on_darwin?=
+Date: Fri, 12 Nov 2021 13:34:05 +0000
+Message-ID: <145632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145631/commits/177f3ee8776ee0e4a70a99726a5b13ceb422f4ec
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145632
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
+* [Changelog](https://github.com/BaseXdb/basex/blob/master/CHANGELOG)
+* enable on darwin
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 921c991ccdd0..d51e53b15699 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2025,6 +2025,18 @@ final: prev:
-     meta.homepage = "https://github.com/raghur/fruzzy/";
-   };
- 
-+  FTerm-nvim = buildVimPluginFrom2Nix {
-+    pname = "FTerm.nvim";
-+    version = "2021-11-11";
-+    src = fetchFromGitHub {
-+      owner = "numToStr";
-+      repo = "FTerm.nvim";
-+      rev = "d556f246a238bf7ad6a4a0f2e317fcd937820be5";
-+      sha256 = "0vrjrllb45vg6rp8cz3fq7zxnhmvsmnkxsdjzrl9f2jb4ksnpv4c";
-+    };
-+    meta.homepage = "https://github.com/numToStr/FTerm.nvim/";
-+  };
-+
-   fugitive-gitlab-vim = buildVimPluginFrom2Nix {
-     pname = "fugitive-gitlab.vim";
-     version = "2021-09-20";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 2c961403c072..bd4efda6a3e1 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -534,6 +534,7 @@ norcalli/snippets.nvim
- ntpeters/vim-better-whitespace
- numirias/semshi
- numtostr/comment.nvim
-+numToStr/FTerm.nvim
- nvie/vim-flake8
- nvim-lua/completion-nvim
- nvim-lua/diagnostic-nvim
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145632
+base-commit: 8d85dc628f899db1f7899e16fa1ddf8e03936ee2
