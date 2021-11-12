@@ -1,24 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: doc of wait_until_succeeds timeout
-Date: Fri, 12 Nov 2021 09:43:29 +0000
-Message-ID: <142393.rc748110571@nixpkgs.nixlore.dev>
-In-Reply-To: <142393.patch.b7820225b485@nixpkgs.nixlore.dev>
-References: <142393@nixpkgs.nixlore.dev> <142393.patch.b7820225b485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imgbrd-grabber: 7.5.1 -> 7.6.2
+Date: Fri, 12 Nov 2021 18:43:56 +0000
+Message-ID: <142372.c967336284@nixpkgs.nixlore.dev>
+In-Reply-To: <142372@nixpkgs.nixlore.dev>
+References: <142372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142393#discussion_r748110571
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142372#issuecomment-967336284
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-> @@ -181,7 +181,8 @@ The following methods are available on machine objects:
->  
->  `wait_until_succeeds`
->  
-> -:   Repeat a shell command with 1-second intervals until it succeeds.
-> +:   Repeat a shell command with 1-second intervals until it succeeds or
-> +    timeout is reached, e.g., `wait_until_succeeds( "cmd", timeout=30)`.
+> @evanjs As a nixpkgs committer you can directly push to all PRs that have maintainer access enabled, so feel free to just directly push your patches
+> 
+> I'd say since the breakpad patch already has been verified to work it could just be added (and possibly submitted to upstream if not already happend)
 
-IMHO it should be mentioned that the default timeout is 900s.
+Just tried a dry-run and checked the teams; I believe I'm still _just_ a maintainer (probably a good thing haha)
+My changes are available [here](https://github.com/evanjs/nixpkgs/commits/interruptinuse/imgbrd-grabber-7.6.2)
