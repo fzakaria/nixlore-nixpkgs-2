@@ -1,38 +1,54 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.aiohttp: 3.7.4.post0 -> 3.8.0
-Date: Fri, 12 Nov 2021 08:55:21 +0000
-Message-ID: <145602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.async-timeout: 3.0.1 -> 4.0.1
+Date: Fri, 12 Nov 2021 08:55:22 +0000
+Message-ID: <145602.patch.21db3959b496@nixpkgs.nixlore.dev>
+In-Reply-To: <145602@nixpkgs.nixlore.dev>
+References: <145602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145602/commits/21db3959b496f948f2569d2593ff3ad63e727e3d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145602
-base-commit: fd8fae936e4de2045054cbe6adc90651bdade529
+ .../python-modules/async_timeout/default.nix        | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/async_timeout/default.nix b/pkgs/development/python-modules/async_timeout/default.nix
+index a1dbb521ce3d..ae8bacc94415 100644
+--- a/pkgs/development/python-modules/async_timeout/default.nix
++++ b/pkgs/development/python-modules/async_timeout/default.nix
+@@ -2,22 +2,27 @@
+ , fetchPypi
+ , buildPythonPackage
+ , pythonOlder
++, typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "async-timeout";
+-  version = "3.0.1";
++  version = "4.0.1";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0c3c816a028d47f659d6ff5c745cb2acf1f966da1fe5c19c77a70282b25f4c5f";
++    sha256 = "sha256-uTDLFho5BC+SIvbvtzATmch+6rOUcn7FQ3kko21u71E=";
+   };
+ 
++  propagatedBuildInputs = [
++    typing-extensions
++  ];
++
+   # Circular dependency on aiohttp
+   doCheck = false;
+ 
+-  disabled = pythonOlder "3.4";
+-
+   meta = {
+     description = "Timeout context manager for asyncio programs";
+     homepage = "https://github.com/aio-libs/async_timeout/";
