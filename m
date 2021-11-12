@@ -1,41 +1,94 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.knack: 0.8.2 -> 0.9.0
-Date: Fri, 12 Nov 2021 16:03:48 +0000
-Message-ID: <145642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.knack: 0.8.2 -> 0.9.0
+Date: Fri, 12 Nov 2021 16:03:49 +0000
+Message-ID: <145642.patch.44ed434cd432@nixpkgs.nixlore.dev>
+In-Reply-To: <145642@nixpkgs.nixlore.dev>
+References: <145642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145642/commits/44ed434cd43244d4a9b570e362a8648dad1705a2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.9.0
-
-Change log: https://github.com/microsoft/knack/releases/tag/v0.9.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145642
-base-commit: 4f5137569b39e844a9e816ef6be0dd4804c0bc81
+ .../python-modules/knack/default.nix          | 36 ++++++++++---------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/knack/default.nix b/pkgs/development/python-modules/knack/default.nix
+index 5a05449e610b..16bfee588b54 100644
+--- a/pkgs/development/python-modules/knack/default.nix
++++ b/pkgs/development/python-modules/knack/default.nix
+@@ -1,51 +1,55 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , argcomplete
+-, colorama
+ , jmespath
+ , pygments
+ , pyyaml
+-, six
+ , tabulate
+ , mock
+ , vcrpy
+-, pytest
++, pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "knack";
+-  version = "0.8.2";
++  version = "0.9.0";
++  format = "setuptools";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "4eaa50a1c5e79d1c5c8e5e1705b661721b0b83a089695e59e229cc26c64963b9";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1kjg62slxy6ixb3af72qg6n9vid78bh29vh3vaq3vsk5yxz5az2y";
+   };
+ 
+   propagatedBuildInputs = [
+     argcomplete
+-    colorama
+     jmespath
+     pygments
+     pyyaml
+-    six
+     tabulate
+   ];
+ 
+   checkInputs = [
+-    mock
+     vcrpy
+-    pytest
++    pytestCheckHook
+   ];
+ 
+-  checkPhase = ''
+-    HOME=$TMPDIR pytest .
++  preCheck = ''
++    export HOME=$(mktemp -d);
+   '';
+ 
++  pythonImportsCheck = [
++    "knack"
++  ];
++
+   meta = with lib; {
+-    homepage = "https://github.com/microsoft/knack";
+     description = "A Command-Line Interface framework";
+-    platforms = platforms.all;
++    homepage = "https://github.com/microsoft/knack";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jonringer ];
+   };
