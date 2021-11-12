@@ -1,17 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tesseract4: apply patches to fix build on aarch64-darwin
-Date: Fri, 12 Nov 2021 20:12:13 +0000
-Message-ID: <145654.c967464704@nixpkgs.nixlore.dev>
-In-Reply-To: <145654@nixpkgs.nixlore.dev>
-References: <145654@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gmni{,srv}:_unstable-2021_=E2=86=92_1.0?=
+Date: Fri, 12 Nov 2021 20:14:17 +0000
+Message-ID: <145650.r805191898@nixpkgs.nixlore.dev>
+In-Reply-To: <145650@nixpkgs.nixlore.dev>
+References: <145650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145654#issuecomment-967464704
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145650#pullrequestreview-805191898
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://github.com/tesseract-ocr/tesseract/issues/3638#issuecomment-967453751:
+Approved.
 
-> Release 4.1.2 is prepared in the ChangeLog, but not finished. So currently there is no 4.1.2 release.
+Reviewed-by: ghost <ghost@users.noreply.github.com>
