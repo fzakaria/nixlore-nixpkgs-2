@@ -1,33 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
-Date: Fri, 12 Nov 2021 21:09:45 +0000
-Message-ID: <145296.rc748587156@nixpkgs.nixlore.dev>
-In-Reply-To: <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
-References: <145296@nixpkgs.nixlore.dev> <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Fri, 12 Nov 2021 21:09:48 +0000
+Message-ID: <145382.c967562246@nixpkgs.nixlore.dev>
+In-Reply-To: <145382@nixpkgs.nixlore.dev>
+References: <145382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r748587156
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145382#issuecomment-967562246
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/orphans.nix b/lib/orphans.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +       listMaintainers {}
-> +       => error: listMaintainers must receive a package
-> +  */
-> +  listMaintainers = p:
-> +  if isDerivation p then
-> +    (attrByPath [ "meta" "maintainers" ] [ ] p)
-> +  else
-> +    throw "listMaintainers must receive a package"
-
-To keep with consistent with other functions:
-```suggestion
-    if isDerivation p then
-      (attrByPath [ "meta" "maintainers" ] [ ] p)
-    else
-      throw "listMaintainers must receive a package"
-```
+You are right, *technically* there is no collision. However I would find it weird to know one as `disable-unredirect` and the other as `disable-unredirect-fullscreen-windows`. I'd suggest to stick with our current custom name and call it `disable-unredirect-2`. What do you think? Alternatively, we can also add a mechanism so that our extension is known under both names.
