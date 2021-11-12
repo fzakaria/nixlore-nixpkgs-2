@@ -1,56 +1,72 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] obs-studio: avoid double-wrapping the obs binary
-Date: Fri, 12 Nov 2021 18:11:36 +0000
-Message-ID: <145664.patch.90af5cacfbcf@nixpkgs.nixlore.dev>
-In-Reply-To: <145664@nixpkgs.nixlore.dev>
-References: <145664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rare: init at 1.8.8
+Date: Fri, 12 Nov 2021 18:12:12 +0000
+Message-ID: <145637.rc748492776@nixpkgs.nixlore.dev>
+In-Reply-To: <145637.rc748419653@nixpkgs.nixlore.dev>
+References: <145637@nixpkgs.nixlore.dev> <145637.rc748419653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145664/commits/90af5cacfbcf6b3c57a33feb1e19be797b27e7e8
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145637#discussion_r748492776
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggested in https://github.com/NixOS/nixpkgs/pull/145664#issuecomment-968107267.
----
- pkgs/applications/video/obs-studio/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/games/rare/default.nix b/pkgs/games/rare/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  '';
+> +
+> +  postInstall = ''
+> +    install -Dm644 $out/${python.sitePackages}/rare/resources/images/Rare.png -t $out/share/pixmaps/
+> +
+> +    # Solves "qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in "" "
+> +    wrapProgram $out/bin/rare \
+> +      --prefix QT_QPA_PLATFORM_PLUGIN_PATH : ${qt5.qtbase.bin}/lib/qt-*/plugins/platforms
 
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index 7454cc1eb297..31f478c47c0b 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -21,7 +21,6 @@
- , curl
- , wayland
- , xorg
--, makeWrapper
- , pkg-config
- , libvlc
- , mbedtls
-@@ -67,7 +66,6 @@ mkDerivation rec {
-     addOpenGLRunpath
-     cmake
-     pkg-config
--    makeWrapper
-     wrapGAppsHook
-   ]
-   ++ optional scriptingSupport swig;
-@@ -121,9 +119,13 @@ mkDerivation rec {
-     "-DCEF_ROOT_DIR=../../cef"
+These are the changes I did, besides the change on `all-packages.nix`:
+
+```
+diff --git a/pkgs/games/rare/default.nix b/pkgs/games/rare/default.nix
+index 6f06b333de9..d56b666fbba 100644
+--- a/pkgs/games/rare/default.nix
++++ b/pkgs/games/rare/default.nix
+@@ -1,7 +1,6 @@
+-{ lib, fetchFromGitHub, buildPythonApplication, makeDesktopItem, copyDesktopItems, qt5
+-, pillow, psutil, pypresence, pyqt5, python, qtawesome, requests }:
++{ lib, mkDerivationWith, fetchFromGitHub, python3Packages, wrapQtAppsHook, makeDesktopItem, copyDesktopItems }:
+
+-buildPythonApplication rec {
++mkDerivationWith python3Packages.buildPythonApplication rec {
+   pname = "rare";
+   version = "1.6.2";
+
+@@ -15,9 +14,10 @@ buildPythonApplication rec {
+
+   nativeBuildInputs = [
+     copyDesktopItems
++    wrapQtAppsHook
    ];
- 
--  qtWrapperArgs = [
--    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ xorg.libX11 libvlc ]}"
--  ];
-+  dontWrapGApps = true;
-+  preFixup = ''
-+    qtWrapperArgs+=(
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ xorg.libX11 libvlc ]}"
-+      ''${gappsWrapperArgs[@]}
-+    )
-+  '';
- 
-   postFixup = lib.optionalString stdenv.isLinux ''
-     addOpenGLRunpath $out/lib/lib*.so
+
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3Packages; [
+     pillow
+     psutil
+     pypresence
+@@ -43,11 +43,11 @@ buildPythonApplication rec {
+   '';
+
+   postInstall = ''
+-    install -Dm644 $out/${python.sitePackages}/rare/resources/images/Rare.png -t $out/share/pixmaps/
++    install -Dm644 $out/${python3Packages.python.sitePackages}/rare/resources/images/Rare.png -t $out/share/pixmaps/
+
+-    # Solves "qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in "" "
+-    wrapProgram $out/bin/rare \
+-      --prefix QT_QPA_PLATFORM_PLUGIN_PATH : ${qt5.qtbase.bin}/lib/qt-*/plugins/platforms
++    ### Solves "qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in "" "
++    ##wrapProgram $out/bin/rare \
++    ##  --prefix QT_QPA_PLATFORM_PLUGIN_PATH : $\{qt5.qtbase.bin}/lib/qt-*/plugins/platforms
+   '';
+
+   # Project has no tests
+```
