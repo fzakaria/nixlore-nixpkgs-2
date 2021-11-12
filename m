@@ -1,22 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Cleanup2
-Date: Fri, 12 Nov 2021 21:18:57 +0000
-Message-ID: <145410.c967576533@nixpkgs.nixlore.dev>
-In-Reply-To: <145410@nixpkgs.nixlore.dev>
-References: <145410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages: fix cross compilation for some packages
+Date: Fri, 12 Nov 2021 21:35:50 +0000
+Message-ID: <145448.c967604652@nixpkgs.nixlore.dev>
+In-Reply-To: <145448@nixpkgs.nixlore.dev>
+References: <145448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145410#issuecomment-967576533
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145448#issuecomment-967604652
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 145410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- easyrsa2
-- fbterm
-- fcitx-configtool
-- update-resolv-conf
+I encourage you to try upstreaming it — an experimental cross compiler is better than no cross compiler.  Otherwise, nobody apart from you actually benefits from these fixes.
