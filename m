@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.crownstone-core: 3.0.1 -> 3.1.0, python3Packages.crownstone-uart: 2.1.0 -> 2.2.0
-Date: Fri, 12 Nov 2021 22:20:43 +0000
-Message-ID: <145688.merged.1636755643@nixpkgs.nixlore.dev>
-In-Reply-To: <145688@nixpkgs.nixlore.dev>
-References: <145688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhall-github: Update 2021-11-06->2021-11-12.
+Date: Fri, 12 Nov 2021 22:21:15 +0000
+Message-ID: <145674.merged.1636755675@nixpkgs.nixlore.dev>
+In-Reply-To: <145674@nixpkgs.nixlore.dev>
+References: <145674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145688
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145674
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a026b82c48786a59d221f0ef7efd2be1714ec4c.
+Merged into master as 5ee3ff33e509a393c22a4a5e36ee6acbf5808878.
