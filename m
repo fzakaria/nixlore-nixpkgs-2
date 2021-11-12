@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] meson: 0.57.1 -> 0.60.3, gst-plugins-base 1.18.4 -> 1.18.5
-Date: Fri, 12 Nov 2021 22:49:17 +0000
-Message-ID: <144779.rc748627794@nixpkgs.nixlore.dev>
+Date: Fri, 12 Nov 2021 22:51:58 +0000
+Message-ID: <144779.rc748628639@nixpkgs.nixlore.dev>
 In-Reply-To: <144779.rc748594428@nixpkgs.nixlore.dev>
 References: <144779@nixpkgs.nixlore.dev> <144779.rc748594428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144779#discussion_r748627794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144779#discussion_r748628639
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > - 
 > -+        if len(set([girtarget.get_custom_install_dir() for girtarget in girtargets])) > 1:
 
-We could use `[girtarget.get_custom_install_dir()[0] for girtarget in girtargets if girtarget.get_custom_install_dir() is not None]`
+We do not even need the square brackets as Python supports set comprehensions.
