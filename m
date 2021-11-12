@@ -1,40 +1,45 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libsemanage: fix cross
-Date: Fri, 12 Nov 2021 11:22:05 +0000
-Message-ID: <145617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsemanage: fix cross; strict deps
+Date: Fri, 12 Nov 2021 11:22:06 +0000
+Message-ID: <145617.patch.5cef71442bc4@nixpkgs.nixlore.dev>
+In-Reply-To: <145617@nixpkgs.nixlore.dev>
+References: <145617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145617/commits/5cef71442bc46859b7b8189605da127fc315ab16
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`PYPREFIX` is passed to pkg-config.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+PYPREFIX is passed to pkg-config.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145617
-base-commit: 4302a67531dd89b989502d37bb7b361e97532646
+ pkgs/os-specific/linux/libsemanage/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/libsemanage/default.nix b/pkgs/os-specific/linux/libsemanage/default.nix
+index 11a6f2755d4c..e0c1096f21f9 100644
+--- a/pkgs/os-specific/linux/libsemanage/default.nix
++++ b/pkgs/os-specific/linux/libsemanage/default.nix
+@@ -16,9 +16,11 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" "man" ] ++ optional enablePython "py";
+ 
+-  nativeBuildInputs = [ bison flex pkg-config ];
++  strictDeps = true;
++
++  nativeBuildInputs = [ bison flex pkg-config ] ++ optional enablePython swig;
+   buildInputs = [ libsepol libselinux bzip2 audit ]
+-    ++ optionals enablePython [ swig python ];
++    ++ optional enablePython python;
+ 
+   makeFlags = [
+     "PREFIX=$(out)"
+@@ -26,6 +28,7 @@ stdenv.mkDerivation rec {
+     "MAN3DIR=$(man)/share/man/man3"
+     "MAN5DIR=$(man)/share/man/man5"
+     "PYTHON=python"
++    "PYPREFIX=python"
+     "PYTHONLIBDIR=$(py)/${python.sitePackages}"
+     "DEFAULT_SEMANAGE_CONF_LOCATION=$(out)/etc/selinux/semanage.conf"
+   ];
