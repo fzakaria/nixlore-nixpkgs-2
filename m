@@ -1,28 +1,19 @@
-From: "kevinmehall" <kevinmehall@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] PyTorch: Reduce closure size by ~500MB
-Date: Fri, 12 Nov 2021 21:00:25 +0000
-Message-ID: <144814.rc748582753@nixpkgs.nixlore.dev>
-In-Reply-To: <144814.rc747521472@nixpkgs.nixlore.dev>
-References: <144814@nixpkgs.nixlore.dev> <144814.rc747521472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] meson: 0.57.1 -> 0.60.3, gst-plugins-base 1.18.4 -> 1.18.5
+Date: Fri, 12 Nov 2021 21:03:58 +0000
+Message-ID: <144779.c967552406@nixpkgs.nixlore.dev>
+In-Reply-To: <144779@nixpkgs.nixlore.dev>
+References: <144779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144814#discussion_r748582753
-X-GitHub-Login: kevinmehall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144779#issuecomment-967552406
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-> @@ -257,6 +257,8 @@ in buildPythonPackage rec {
->      ])
->    ];
->    postInstall = ''
-> +    find "$out/${python.sitePackages}/torch/include" "$out/${python.sitePackages}/torch/lib" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
+Sorry for the delay on this, I got distracted and there was an upstream change to meson that required updating one of the patches (I'll annotate that in case anyone wants to review that).
 
-This is to avoid pulling in the `gcc` compiler executable.
+Also, there is a pretty big change in meson 0.60; unknown options passed to `meson configure` and `meson setup` are not fatal. Options that are intended to be deprecated now should be configured as such in the `meson_options.txt`.
 
-`libgcc_s` isn't affected:
-```
-$ ldd /nix/store/2zxcx4d2xdyxldhlkv827kxh3fibj9w1-python3.9-pytorch-1.9.0/lib/python3.9/site-packages/torch/lib/libtorch.so  | grep libgcc
-	libgcc_s.so.1 => /nix/store/2zchy9mdx3kk166i98cx5sriq2c1bdsn-glibc-2.33-55/lib/libgcc_s.so.1 (0x00007f61403c6000)
-```
+Practically this means that a lot more projects are going to break because it's been a common problem that packages accumulate meson build options more than we remove old/non-existent options. This means that this change will help us clean up a lot of packages but it also is going to be more hydra failures to fix even if the process is straightforward.
