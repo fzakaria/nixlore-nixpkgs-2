@@ -1,44 +1,77 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whatsapp-for-linux: 1.2.1 -> 1.3.0, fix it
-Date: Fri, 12 Nov 2021 21:47:23 +0000
-Message-ID: <145689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whatsapp-for-linux: 1.2.1 -> 1.3.0, fix it
+Date: Fri, 12 Nov 2021 21:47:24 +0000
+Message-ID: <145689.patch.b318373cf057@nixpkgs.nixlore.dev>
+In-Reply-To: <145689@nixpkgs.nixlore.dev>
+References: <145689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145689/commits/b318373cf057f5d4f40a58278ae4957d460c85bf
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Was missing `glib-networking` runtime dependency.
-
-Closes: https://github.com/NixOS/nixpkgs/pull/143315
-
-Did a quick test logging in with my account, seems to works fine.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Was missing glib-networking dependency.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145689
-base-commit: 6bc93a1b9c020dff9b9617e3008d6f79a393f900
+ .../whatsapp-for-linux/default.nix            | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
+index 4e61f39cac58..0d5355a1eb4d 100644
+--- a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
++++ b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
+@@ -1,25 +1,26 @@
+ { fetchFromGitHub
+ , lib
+ , stdenv
+-, gtkmm3
+-, webkitgtk
+ , cmake
+-, pkg-config
+-, libappindicator-gtk3
++, glib-networking
+ , gst_all_1
++, gtkmm3
++, libappindicator-gtk3
+ , pcre
++, pkg-config
++, webkitgtk
+ , wrapGAppsHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "whatsapp-for-linux";
+-  version = "1.2.1";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "eneshecan";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-dEJRufOqlY+DnJdUaG5WP9hR1qO7KxR6MjKWq1SJB8A=";
++    sha256 = "sha256-VdkCjzmZqP/ZVY1H9FxBGe5rN0nZEPZbMp3MVKL6WLc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,14 +30,15 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    gtkmm3
+-    webkitgtk
+-    libappindicator-gtk3
++    glib-networking
++    gst_all_1.gst-libav
++    gst_all_1.gst-plugins-bad
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-bad
+-    gst_all_1.gst-libav
++    gtkmm3
++    libappindicator-gtk3
+     pcre
++    webkitgtk
+   ];
+ 
+   meta = with lib; {
