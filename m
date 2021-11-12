@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stockfish: 14 -> 14.1; fix license
-Date: Fri, 12 Nov 2021 16:12:37 +0000
-Message-ID: <145514.r804978495@nixpkgs.nixlore.dev>
-In-Reply-To: <145514@nixpkgs.nixlore.dev>
-References: <145514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zabbix: Support for 5.4
+Date: Fri, 12 Nov 2021 16:20:37 +0000
+Message-ID: <145502.c967241003@nixpkgs.nixlore.dev>
+In-Reply-To: <145502@nixpkgs.nixlore.dev>
+References: <145502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145514#pullrequestreview-804978495
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145502#issuecomment-967241003
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We don't allow breaking changes during a 6 month release cycle of NixOS - so we can't update `zabbix_latest` to a different major version for the next 6 months. This means we end up with an unsupported version of `zabbix` shortly into our release cycle.
 
-diff LGTM, cc @siraben for confirmation
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+What do you think about adding this to NUR?
