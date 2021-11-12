@@ -1,25 +1,28 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: obs-studio crashes trying to start the color selector
-Date: Fri, 12 Nov 2021 17:54:30 +0000
-Message-ID: <145661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rare: init at 1.8.8
+Date: Fri, 12 Nov 2021 18:01:29 +0000
+Message-ID: <145637.rc748486511@nixpkgs.nixlore.dev>
+In-Reply-To: <145637.rc748419653@nixpkgs.nixlore.dev>
+References: <145637@nixpkgs.nixlore.dev> <145637.rc748419653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145661
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145637#discussion_r748486511
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`obs-studio` from the current `nixos-unstable` crashes when you use a function that starts up a gtk color chooser. The error message I see in syslog is:
+> diff --git a/pkgs/games/rare/default.nix b/pkgs/games/rare/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  '';
+> +
+> +  postInstall = ''
+> +    install -Dm644 $out/${python.sitePackages}/rare/resources/images/Rare.png -t $out/share/pixmaps/
+> +
+> +    # Solves "qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in "" "
+> +    wrapProgram $out/bin/rare \
+> +      --prefix QT_QPA_PLATFORM_PLUGIN_PATH : ${qt5.qtbase.bin}/lib/qt-*/plugins/platforms
 
-~~~
-.obs-wrapped[24019]: Settings schema 'org.gtk.Settings.ColorChooser' is not installed
-kernel: traps: .obs-wrapped[24019] trap int3 ip:7f077b7d09f7 sp:7ffd8c425e80 error:0 in libglib-2.0.so.0.7000.0[7f077b793000+8b000]
-systemd[1]: Started Process Core Dump (PID 24041/UID 0).
-systemd-coredump[24042]: [🡕] Process 24019 (.obs-wrapped) of user 1000 dumped core.
-~~~
-
-I suppose this means that OBS needs `wrapGAppsHook` in `nativeBuildInputs`?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/145661
+[0001-Refactor.patch.txt](https://github.com/NixOS/nixpkgs/files/7529515/0001-Refactor.patch.txt)
+![Bildschirmfoto_2021-11-12_18-59-20](https://user-images.githubusercontent.com/23431373/141513460-3c1ba0b4-8c15-4d32-b990-b7faaa9d95f7.png)
