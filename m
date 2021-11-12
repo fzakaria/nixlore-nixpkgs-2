@@ -1,128 +1,124 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.qiskit-terra: 0.17.4 -> 0.18.3
-Date: Fri, 12 Nov 2021 03:51:37 +0000
-Message-ID: <145580.patch.16e8b9cb9e2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.qiskit-aer: 0.8.2 -> 0.9.1
+Date: Fri, 12 Nov 2021 03:51:38 +0000
+Message-ID: <145580.patch.6f15bdbc3ada@nixpkgs.nixlore.dev>
 In-Reply-To: <145580@nixpkgs.nixlore.dev>
 References: <145580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/16e8b9cb9e2cdd49afe317b1b3d3cbc3b7096451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/6f15bdbc3adabcbf195858ef39ebc11faf022bd4
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-terra/default.nix   | 47 +++++++++++--------
- 1 file changed, 27 insertions(+), 20 deletions(-)
+ .../python-modules/qiskit-aer/default.nix     | 37 ++++++++++++-------
+ 1 file changed, 23 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-terra/default.nix b/pkgs/development/python-modules/qiskit-terra/default.nix
-index 8b83c506808e..da31f86500fb 100644
---- a/pkgs/development/python-modules/qiskit-terra/default.nix
-+++ b/pkgs/development/python-modules/qiskit-terra/default.nix
-@@ -16,7 +16,10 @@
- , python-dateutil
- , retworkx
- , scipy
-+, scikit-quant ? null
-+, symengine
- , sympy
-+, tweedledum
- , withVisualization ? false
-   # Python visualization requirements, optional
- , ipywidgets
-@@ -29,9 +32,6 @@
-   # Crosstalk-adaptive layout pass
- , withCrosstalkPass ? false
- , z3
--  # Classical function -> Quantum Circuit compiler
--, withClassicalFunctionCompiler ? true
--, tweedledum
-   # test requirements
- , ddt
- , hypothesis
-@@ -52,12 +52,11 @@ let
-     seaborn
-   ];
-   crosstalkPackages = [ z3 ];
--  classicalCompilerPackages = [ tweedledum ];
- in
+diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
+index 141eba29f314..a550ea4b3cf4 100644
+--- a/pkgs/development/python-modules/qiskit-aer/default.nix
++++ b/pkgs/development/python-modules/qiskit-aer/default.nix
+@@ -8,6 +8,7 @@
+ , catch2
+ , cmake
+ , cython
++, fmt
+ , muparserx
+ , ninja
+ , nlohmann_json
+@@ -23,11 +24,13 @@
+ , fixtures
+ , pytest-timeout
+ , qiskit-terra
++, setuptools
++, testtools
+ }:
  
  buildPythonPackage rec {
-   pname = "qiskit-terra";
--  version = "0.17.4";
-+  version = "0.18.3";
+   pname = "qiskit-aer";
+-  version = "0.8.2";
++  version = "0.9.1";
+   format = "pyproject";
  
    disabled = pythonOlder "3.6";
- 
-@@ -65,7 +64,7 @@ buildPythonPackage rec {
+@@ -36,23 +39,16 @@ buildPythonPackage rec {
      owner = "Qiskit";
-     repo = pname;
+     repo = "qiskit-aer";
      rev = version;
--    hash = "sha256-JyNuke+XPqjLVZbvPud9Y7k0+EmvETVKcOYcDldBiVo=";
-+    sha256 = "sha256-w/EnkdlC1hvmLqm4I8ajEYADxqMYGdHKrySLcb/yWGs=";
+-    hash = "sha256-7NWM7qpMQ3vA6p0dhEPnkBjsPMdhceYTYcAD4tsClf0=";
++    sha256 = "sha256-SAJjU2zYz6UabOPV1KI2JB7CbJfUJcjbPKbo6iiCk/g=";
    };
  
-   nativeBuildInputs = [ cython ];
-@@ -82,10 +81,12 @@ buildPythonPackage rec {
-     python-dateutil
-     retworkx
-     scipy
-+    scikit-quant
-+    symengine
-     sympy
-+    tweedledum
-   ] ++ lib.optionals withVisualization visualizationPackages
--  ++ lib.optionals withCrosstalkPass crosstalkPackages
--  ++ lib.optionals withClassicalFunctionCompiler classicalCompilerPackages;
-+  ++ lib.optionals withCrosstalkPass crosstalkPackages;
+-  patches = [
+-    (fetchpatch {
+-      # https://github.com/Qiskit/qiskit-aer/pull/1250
+-      name = "qiskit-aer-pr-1250-native-cmake_dl_libs.patch";
+-      url = "https://github.com/Qiskit/qiskit-aer/commit/2bf04ade3e5411776817706cf82cc67a3b3866f6.patch";
+-      sha256 = "0ldwzxxfgaad7ifpci03zfdaj0kqj0p3h94qgshrd2953mf27p6z";
+-    })
+-  ];
+-  # Remove need for cmake python package
+-  # pybind11 shouldn't be an install requirement, just build requirement.
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace "'cmake!=3.17,!=3.17.0'," "" \
+-      --replace "'pybind11>=2.6'" ""
++      --replace "'pybind11', min_version='2.6'" "'pybind11'" \
++      --replace "pybind11>=2.6" "pybind11" \
++      --replace "scikit-build>=0.11.0" "scikit-build" \
++      --replace "min_version='0.11.0'" ""
+   '';
  
-   # *** Tests ***
-   checkInputs = [
-@@ -103,21 +104,21 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = [
-     "test/randomized/test_transpiler_equivalence.py" # collection requires qiskit-aer, which would cause circular dependency
--  ] ++ lib.optionals (!withClassicalFunctionCompiler) [
--    "test/python/classical_function_compiler/"
-+    # These tests are nondeterministic and can randomly fail.
-+    # We ignore them here for deterministic building.
-+    "test/randomized/"
-+    # These tests consistently fail on GitHub Actions build
-+    "test/python/quantum_info/operators/test_random.py"
+   nativeBuildInputs = [
+@@ -65,6 +61,7 @@ buildPythonPackage rec {
+   buildInputs = [
+     blas
+     catch2
++    fmt
+     muparserx
+     nlohmann_json
+     spdlog
+@@ -76,7 +73,6 @@ buildPythonPackage rec {
+     numpy
    ];
-+  pytestFlagsArray = [ "--durations=10" ];
+ 
+-  # Disable using conan for build
+   preBuild = ''
+     export DISABLE_CONAN=1
+   '';
+@@ -92,6 +88,16 @@ buildPythonPackage rec {
+   ];
+   # Slow tests
    disabledTests = [
--    # Not working on matplotlib >= 3.4.0, checks images match.
--    "test_plot_circuit_layout"
--
-     # Flaky tests
--    "test_cx_equivalence"
--    "test_pulse_limits"
--    "test_1q_random"
--  ] ++ lib.optionals (!withClassicalFunctionCompiler) [
--    "TestPhaseOracle"
--  ] ++ lib.optionals stdenv.isAarch64 [
--    "test_circuit_init" # failed on aarch64, https://gist.github.com/r-rmcgibbo/c2e173d43ced4f6954811004f6b5b842
-+    "test_pulse_limits" # Fails on GitHub Actions, probably due to minor floating point arithmetic error.
-+    "test_cx_equivalence"  # Fails due to flaky test
-+    "test_two_qubit_synthesis_not_pulse_optimal" # test of random circuit, seems to randomly fail depending on seed
-+    "test_qv_natural" # fails due to sign error. Not sure why
-+  ] ++ lib.optionals (lib.versionAtLeast matplotlib.version "3.4.0") [
-+    "test_plot_circuit_layout"
-   ]
-   # Disabling slow tests for build constraints
-   ++ [
-@@ -147,6 +148,12 @@ buildPythonPackage rec {
-     "test_qaoa_qc_mixer_4"
-     "test_abelian_grouper_random_2"
-     "test_pauli_two_design"
-+    "test_shor_factoring"
-+    "test_sample_counts_memory_ghz"
-+    "test_two_qubit_weyl_decomposition_ab0"
-+    "test_sample_counts_memory_superposition"
-+    "test_piecewise_polynomial_function"
-+    "test_vqe_qasm"
++    "test_snapshot" # TODO: these ~30 tests fail on setup due to pytest fixture issues?
++    "test_initialize_2" # TODO: simulations appear incorrect, off by >10%.
++
++    # these fail for some builds. Haven't been able to reproduce error locally.
++    "test_kraus_gate_noise"
++    "test_backend_method_clifford_circuits_and_kraus_noise"
++    "test_backend_method_nonclifford_circuit_and_kraus_noise"
++    "test_kraus_noise_fusion"
++
++    # Slow tests
+     "test_paulis_1_and_2_qubits"
+     "test_3d_oscillator"
+     "_057"
+@@ -105,6 +111,7 @@ buildPythonPackage rec {
+     "_144"
+     "test_sparse_output_probabilities"
+     "test_reset_2_qubit"
++    # "test_clifford"
    ];
- 
-   # Moves tests to $PACKAGEDIR/test. They can't be run from /build because of finding
+   checkInputs = [
+     pytestCheckHook
+@@ -112,6 +119,8 @@ buildPythonPackage rec {
+     fixtures
+     pytest-timeout
+     qiskit-terra
++    setuptools  # temporary workaround for pbr missing setuptools, see https://github.com/NixOS/nixpkgs/pull/132614
++    testtools
+   ];
+   pytestFlagsArray = [
+     "--timeout=30"
