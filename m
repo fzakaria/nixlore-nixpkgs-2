@@ -1,13 +1,13 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kitty: Fix compilation on aarch64-darwin
-Date: Fri, 12 Nov 2021 14:25:53 +0000
-Message-ID: <137512.rc748326999@nixpkgs.nixlore.dev>
+Date: Fri, 12 Nov 2021 15:47:40 +0000
+Message-ID: <137512.rc748392853@nixpkgs.nixlore.dev>
 In-Reply-To: <137512.rc743650826@nixpkgs.nixlore.dev>
 References: <137512@nixpkgs.nixlore.dev> <137512.rc743650826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137512#discussion_r748326999
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137512#discussion_r748392853
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,20 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +      then darwin.apple_sdk.frameworks.UserNotifications
 > +      else null;
 
-In fact, I tried this first:
+> pinentry in pkgs/top-level/all-packages.nix has similar logic:
 
-```
-} // lib.optionalAttrs (builtins.hasAttr "UserNotifications" darwin.apple_sdk.frameworks) {
-    UserNotifications = darwin.apple_sdk.frameworks.UserNotifications;
-};
-```
-
-But it does not work, see https://github.com/NixOS/nixpkgs/pull/137512#issuecomment-961899737 for log.
-
-
-`pinentry` in pkgs/top-level/all-packages.nix has similar logic:
-```
-pinentry = libsForQt5.callPackage ../tools/security/pinentry {
-  libcap = if stdenv.isDarwin then null else libcap;
-};
-```
+I am going to change that right now because that is a really error prone coding style.
