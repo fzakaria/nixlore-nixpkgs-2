@@ -1,15 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 1.0.130 -> 1.0.131
-Date: Fri, 12 Nov 2021 23:54:06 +0000
-Message-ID: <145692.merged.1636761246@nixpkgs.nixlore.dev>
-In-Reply-To: <145692@nixpkgs.nixlore.dev>
-References: <145692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: avoid extra lines in pam files
+Date: Fri, 12 Nov 2021 23:54:33 +0000
+Message-ID: <145574.rc748645958@nixpkgs.nixlore.dev>
+In-Reply-To: <145574.rc748517780@nixpkgs.nixlore.dev>
+References: <145574@nixpkgs.nixlore.dev> <145574.rc748517780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145692
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145574#discussion_r748645958
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8df000523e9d8229a99a134f911ab8a1a759c7d3.
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -370,156 +370,262 @@ let
+> [...]
+> -              "account sufficient ${pam_krb5}/lib/security/pam_krb5.so"}
+> -          ${optionalString cfg.googleOsLoginAccountVerification ''
+> +        (
+> +          ''
+> +            # Account management.
+> +            account required pam_unix.so
+> +          '' +
+> +          optionalString use_ldap
+
+You can always create something like:
+
+```nix
+maybeString = cond: string: if cond then string else null;
+```
+
+And do:
+```
+(concatStringsSep "\n (remove null [ (maybeString cond "something") ]))"
+```
+
+Instead.
