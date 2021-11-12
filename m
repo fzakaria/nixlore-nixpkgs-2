@@ -1,31 +1,17 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spoof-mac: add pythonImportsCheck
-Date: Fri, 12 Nov 2021 18:23:31 +0000
-Message-ID: <145665.patch.0d6fceb24a7a@nixpkgs.nixlore.dev>
-In-Reply-To: <145665@nixpkgs.nixlore.dev>
-References: <145665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio: use wrapGAppsHook to add required org.gtk.Settings.ColorChooser schema
+Date: Fri, 12 Nov 2021 18:24:05 +0000
+Message-ID: <145664.c967324481@nixpkgs.nixlore.dev>
+In-Reply-To: <145664@nixpkgs.nixlore.dev>
+References: <145664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145665/commits/0d6fceb24a7a0a3595e25a04c8f6743c52e057a5
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145664#issuecomment-967324481
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/spoof-mac/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Oops looks like I left that in there https://github.com/NixOS/nixpkgs/commit/4807351d123543270d90da5a1100afd294ee9020#diff-63965a04dab0dc3cf800c36e5989e328cac6cf436e76b0484fdf7df881111b63
 
-diff --git a/pkgs/tools/networking/spoof-mac/default.nix b/pkgs/tools/networking/spoof-mac/default.nix
-index fdd282fa8b5f..3b7bbd0d52a2 100644
---- a/pkgs/tools/networking/spoof-mac/default.nix
-+++ b/pkgs/tools/networking/spoof-mac/default.nix
-@@ -16,6 +16,8 @@ buildPythonPackage rec {
-   # No tests
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "spoofmac" ];
-+
-   meta = with lib; {
-     description = "Change your MAC address for debugging purposes";
-     homepage = "https://github.com/feross/SpoofMAC";
+But how is that even working as there's no qtwraphook in args 🤔
