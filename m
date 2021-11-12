@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages.taskcat: Init at 0.9.25
-Date: Fri, 12 Nov 2021 15:42:58 +0000
-Message-ID: <139330.r804948157@nixpkgs.nixlore.dev>
-In-Reply-To: <139330@nixpkgs.nixlore.dev>
-References: <139330@nixpkgs.nixlore.dev>
+Date: Fri, 12 Nov 2021 19:24:05 +0000
+Message-ID: <139330.rc748533869@nixpkgs.nixlore.dev>
+In-Reply-To: <139330.rc748388967@nixpkgs.nixlore.dev>
+References: <139330@nixpkgs.nixlore.dev> <139330.rc748388967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139330#pullrequestreview-804948157
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139330#discussion_r748533869
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/dataclasses-jsonschema/default.nix b/pkgs/development/python-modules/dataclasses-jsonschema/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    "embeddable"
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytestCheckHook
+> +    pytest
+> +    flake8
+> +    mypy
 
-Please add pythonImportCheck to everything.
+tests fail without mypy, the other two in fact appear to be unneeded.
