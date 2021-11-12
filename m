@@ -1,49 +1,39 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] libreoffice*: update and fix build
-Date: Fri, 12 Nov 2021 12:52:53 +0000
-Message-ID: <145589.c967097532@nixpkgs.nixlore.dev>
-In-Reply-To: <145589@nixpkgs.nixlore.dev>
-References: <145589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.17.0 -> 3.17.1
+Date: Fri, 12 Nov 2021 12:53:11 +0000
+Message-ID: <145628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145589#issuecomment-967097532
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145628
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/joerg/.cache/nixpkgs-review/pr-145589/build.nix
-error: builder for '/nix/store/m0j5f0lsvm2vg7lc1as5vx98q0f7g169-libreoffice-7.2.2.2.drv' failed with exit code 2;
-       last 10 log lines:
-       >     # for exception catching
-       >
-       > You can limit the execution to just one particular test by:
-       >
-       > [CUT] package2_test
-       > make CPPUNIT_TEST_NAME="testXYZ" ...above mentioned params...
-       >
-       > make[1]: *** [/build/libreoffice-7.2.2.2/solenv/gbuild/CppunitTest.mk:125: /build/libreoffice-7.2.2.2/workdir/CppunitTest/i18npool_test_breakiterator.test] Error 1
-       > make[1]: *** Waiting for unfinished jobs....
-       > make: *** [Makefile:289: build] Error 2
-       For full logs, run 'nix log /nix/store/m0j5f0lsvm2vg7lc1as5vx98q0f7g169-libreoffice-7.2.2.2.drv'.
-error: 1 dependencies of derivation '/nix/store/ksr4d26bnjsqc3ndq0vgajrfpqhkkcd5-libreoffice-7.2.2.2.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/vmi2xrvgjrlc1zs2d2k9i8aqyn2a4m9k-review-shell.drv' failed to build
+###### Motivation for this change
+https://github.com/pulumi/pulumi/blob/master/CHANGELOG.md#3171-2021-11-09
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/145589
+###### Things done
 
-1 package marked as broken and skipped:
-odpdown
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-1 package failed to build:
-libreoffice-qt
-
-5 packages built:
-libreoffice libreoffice-fresh libreoffice-fresh-unwrapped libreoffice-unwrapped unoconv
-
-error: build log of '/nix/store/hr85020dz0bdb2mcvxdawzjm5gy0l5f6-libreoffice-7.1.7.2.drv' is not available
-error: build log of '/nix/store/8lix29rxkbzmsl86y3dwn3b9xfafgslj-libreoffice-7.1.7.2' is not available
-error: build log of '/nix/store/pws6gc8mc3wzzrcf5fbs1pgc022bjy71-libreoffice-7.2.2.2.drv' is not available
-error: build log of '/nix/store/6aifavk025lr9zbrzrwvnbjjz7hkgyzd-libreoffice-7.2.2.2' is not available
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145628
+base-commit: db93862a2c777135e0af3e9c7b0bbcba642c8343
