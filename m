@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] knockknock: enable on darwin
-Date: Fri, 12 Nov 2021 15:46:11 +0000
-Message-ID: <145469.rc748391740@nixpkgs.nixlore.dev>
+Date: Fri, 12 Nov 2021 15:48:04 +0000
+Message-ID: <145469.rc748393233@nixpkgs.nixlore.dev>
 In-Reply-To: <145469.rc747896323@nixpkgs.nixlore.dev>
 References: <145469@nixpkgs.nixlore.dev> <145469.rc747896323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145469#discussion_r748391740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145469#discussion_r748393233
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,8 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +python2Packages.buildPythonApplication rec {
 
-Yeah, I understand.
-
-Still, until this happens I don't see the issue of allowing this package to build on more platforms. It is not like the diff was huge or any patches were needed.
-
-Actually, most of the changes in this PR were small clean-ups.
+BTW, I tried to build it with Python 3 before merging this PR. But it obvious just by looking at the prints as statements (https://github.com/moxie0/knockknock/blob/bf14bbffc5f1d2105cd1d955dabca26b3faa0db4/knockknock.py#L103) that this is never going to work unless someone forks the project and create a Python 3 compatible version.
