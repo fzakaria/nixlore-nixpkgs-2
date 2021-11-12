@@ -1,12 +1,12 @@
-From: "Ivan Kovnatsky" <75213+ivankovnatsky@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins.tabline-nvim: init at 2021-11-10
-Date: Fri, 12 Nov 2021 09:52:55 +0000
-Message-ID: <145606.patch.f236c90ccbff@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.luatab-nvim: init at 2021-11-08
+Date: Fri, 12 Nov 2021 09:52:56 +0000
+Message-ID: <145606.patch.c921653fbb3c@nixpkgs.nixlore.dev>
 In-Reply-To: <145606@nixpkgs.nixlore.dev>
 References: <145606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145606/commits/f236c90ccbff63285736c58d777b0ea3334cefe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145606/commits/c921653fbb3c1a1f940784b9eadd981866e8ff96
 X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index a2bbd5299c05..39159c472de7 100644
+index 39159c472de7..b33fbfaca415 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5773,6 +5773,18 @@ final: prev:
-     meta.homepage = "https://github.com/vim-syntastic/syntastic/";
+@@ -3226,6 +3226,18 @@ final: prev:
+     meta.homepage = "https://github.com/l3mon4d3/luasnip/";
    };
  
-+  tabline-nvim = buildVimPluginFrom2Nix {
-+    pname = "tabline.nvim";
-+    version = "2021-11-10";
++  luatab-nvim = buildVimPluginFrom2Nix {
++    pname = "luatab.nvim";
++    version = "2021-11-08";
 +    src = fetchFromGitHub {
-+      owner = "kdheepak";
-+      repo = "tabline.nvim";
-+      rev = "3bac71db4e99b5af9a5fbfd1d134031aea4f01ab";
-+      sha256 = "1fzmcfvp7bxskmb18885pmnyyfcir7z20zgz7ffw98rq97rdf02r";
++      owner = "alvarosevilla95";
++      repo = "luatab.nvim";
++      rev = "05eacdfd818741ff3f92bae6213c026a91711be4";
++      sha256 = "0iy45hmn6f6dp3pym0yl091kngnrg25hrk5dlm93mj3yxbmgss4r";
 +    };
-+    meta.homepage = "https://github.com/kdheepak/tabline.nvim/";
++    meta.homepage = "https://github.com/alvarosevilla95/luatab.nvim/";
 +  };
 +
-   tabmerge = buildVimPluginFrom2Nix {
-     pname = "tabmerge";
-     version = "2010-10-18";
+   lush-nvim = buildVimPluginFrom2Nix {
+     pname = "lush.nvim";
+     version = "2021-11-06";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index ba6b140f29af..f3554e587bd7 100644
+index f3554e587bd7..961509f2cf0e 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -343,6 +343,7 @@ kbenzie/vim-spirv
- kchmck/vim-coffee-script
- kdheepak/cmp-latex-symbols@main
- kdheepak/lazygit.nvim
-+kdheepak/tabline.nvim@main
- KeitaNakamura/neodark.vim
- keith/investigate.vim
- keith/rspec.vim
+@@ -12,6 +12,7 @@ aklt/plantuml-syntax
+ allendang/nvim-expand-expr@main
+ altercation/vim-colors-solarized
+ alvan/vim-closetag
++alvarosevilla95/luatab.nvim
+ alx741/vim-hindent
+ alx741/vim-stylishask
+ amiorin/ctrlp-z
