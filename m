@@ -1,15 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gpu-tools: 1.25 -> 1.26
-Date: Fri, 12 Nov 2021 16:57:03 +0000
-Message-ID: <135931.merged.1636736223@nixpkgs.nixlore.dev>
-In-Reply-To: <135931@nixpkgs.nixlore.dev>
-References: <135931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbear: expose optional scp support
+Date: Fri, 12 Nov 2021 16:57:48 +0000
+Message-ID: <136006.rc748443993@nixpkgs.nixlore.dev>
+In-Reply-To: <136006.patch.cb49b9265913@nixpkgs.nixlore.dev>
+References: <136006@nixpkgs.nixlore.dev> <136006.patch.cb49b9265913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136006#discussion_r748443993
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f12351d5c5a158ffe5246efec9e51f8e5430b58c.
+> diff --git a/pkgs/tools/networking/dropbear/default.nix b/pkgs/tools/networking/dropbear/default.nix
+> @@ -1,8 +1,27 @@
+> [...]
+>  , enableStatic ? stdenv.hostPlatform.isStatic
+> +, enableSCP ? false
+>  , sftpPath ? "/run/current-system/sw/libexec/sftp-server"
+>  }:
+>  
+> +let
+> +  inherit (builtins) attrNames concatStringsSep map;
+> +
+
+```suggestion
+```
