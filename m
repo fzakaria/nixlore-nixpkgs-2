@@ -1,19 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchgit: Support sparse checkout
-Date: Fri, 12 Nov 2021 16:48:35 +0000
-Message-ID: <135881.r805019872@nixpkgs.nixlore.dev>
-In-Reply-To: <135881@nixpkgs.nixlore.dev>
-References: <135881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gpu-tools: 1.25 -> 1.26
+Date: Fri, 12 Nov 2021 16:57:03 +0000
+Message-ID: <135931.merged.1636736223@nixpkgs.nixlore.dev>
+In-Reply-To: <135931@nixpkgs.nixlore.dev>
+References: <135931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135881#pullrequestreview-805019872
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135931
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'll ignore the preexisting problem of the overcomplicated argument parsing and consider this PR an incremental improvement.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Merged into master as f12351d5c5a158ffe5246efec9e51f8e5430b58c.
