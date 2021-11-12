@@ -1,41 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.elgato: 2.1.1 -> 2.2.0
-Date: Fri, 12 Nov 2021 21:28:50 +0000
-Message-ID: <145687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.elgato: 2.1.1 -> 2.2.0
+Date: Fri, 12 Nov 2021 21:28:51 +0000
+Message-ID: <145687.patch.11975dc4665c@nixpkgs.nixlore.dev>
+In-Reply-To: <145687@nixpkgs.nixlore.dev>
+References: <145687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145687/commits/11975dc4665c14c8880c6249dfd06f5aa7b84d88
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.2.0
-
-Change log: https://github.com/frenck/python-elgato/releases/tag/v2.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145687
-base-commit: 2fbba4b4416446721ebfb2e0bfcc9e45d8ddb4d2
+ .../python-modules/elgato/default.nix         | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/elgato/default.nix b/pkgs/development/python-modules/elgato/default.nix
+index 6ee0cd019128..d0c072901c35 100644
+--- a/pkgs/development/python-modules/elgato/default.nix
++++ b/pkgs/development/python-modules/elgato/default.nix
+@@ -1,26 +1,28 @@
+ { lib
++, aiohttp
++, aresponses
+ , buildPythonPackage
+-, pythonOlder
+ , fetchFromGitHub
+-, aiohttp
+ , poetry-core
+-, yarl
+-, aresponses
++, pydantic
+ , pytest-asyncio
+ , pytestCheckHook
++, pythonOlder
++, yarl
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "elgato";
+-  version = "2.1.1";
+-  disabled = pythonOlder "3.8";
++  version = "2.2.0";
+   format = "pyproject";
+ 
++  disabled = pythonOlder "3.8";
++
+   src = fetchFromGitHub {
+     owner = "frenck";
+     repo = "python-elgato";
+     rev = "v${version}";
+-    sha256 = "19z568jjyww7vi8s44anrb66qjz5l22nz4jqcz49ybhf22warmff";
++    sha256 = "sha256-xsIglJSnvtd3NKqwoRAonPRN+C9KWyar0mrYcC3hPpw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,6 +31,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     aiohttp
++    pydantic
+     yarl
+   ];
+ 
+@@ -45,7 +48,9 @@ buildPythonPackage rec {
+       --replace "--cov" ""
+   '';
+ 
+-  pythonImportsCheck = [ "elgato" ];
++  pythonImportsCheck = [
++    "elgato"
++  ];
+ 
+   meta = with lib; {
+     description = "Python client for Elgato Key Lights";
