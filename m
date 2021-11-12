@@ -1,54 +1,50 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.qiskit-finance: init at 0.2.1
-Date: Fri, 12 Nov 2021 03:51:42 +0000
-Message-ID: <145580.patch.df2faa22ed5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python3Packages.qiskit-optimization: init at 0.2.3
+Date: Fri, 12 Nov 2021 03:51:43 +0000
+Message-ID: <145580.patch.e2f7f24fc998@nixpkgs.nixlore.dev>
 In-Reply-To: <145580@nixpkgs.nixlore.dev>
 References: <145580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/df2faa22ed5ceb2bb01c1127bc876189720ffe99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/e2f7f24fc9981d4d559e12a7a3cf58c8de2816a7
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-finance/default.nix | 78 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +-
- 2 files changed, 81 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/qiskit-finance/default.nix
+ .../qiskit-optimization/default.nix           | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qiskit-optimization/default.nix
 
-diff --git a/pkgs/development/python-modules/qiskit-finance/default.nix b/pkgs/development/python-modules/qiskit-finance/default.nix
+diff --git a/pkgs/development/python-modules/qiskit-optimization/default.nix b/pkgs/development/python-modules/qiskit-optimization/default.nix
 new file mode 100644
-index 000000000000..d4eaa58e7af9
+index 000000000000..5d9ae3d4375f
 --- /dev/null
-+++ b/pkgs/development/python-modules/qiskit-finance/default.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/development/python-modules/qiskit-optimization/default.nix
+@@ -0,0 +1,63 @@
 +{ lib
 +, pythonOlder
 +, buildPythonPackage
 +, fetchFromGitHub
 +  # Python Inputs
-+, fastdtw
++, decorator
++, docplex
++, networkx
 +, numpy
-+, pandas
-+, psutil
 +, qiskit-terra
-+, qiskit-optimization
-+, scikit-learn
 +, scipy
-+, quandl
-+, yfinance
 +  # Check Inputs
 +, pytestCheckHook
 +, ddt
-+, pytest-timeout
++, pylatexenc
 +, qiskit-aer
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "qiskit-finance";
-+  version = "0.2.1";
++  pname = "qiskit-optimization";
++  version = "0.2.3";
 +
 +  disabled = pythonOlder "3.6";
 +
@@ -56,42 +52,31 @@ index 000000000000..d4eaa58e7af9
 +    owner = "qiskit";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-fEhc/01j6iYYwS6mLle+TpX9j0DVn12oPUFamEecoAY=";
++    sha256 = "sha256-y/j/cerzMAKVjehh1LUqYe1Juoa4lIxH2qS165S9img=";
 +  };
 +
++  postPatch = ''
++    substituteInPlace requirements.txt --replace "networkx>=2.2,<2.6" "networkx"
++  '';
++
 +  propagatedBuildInputs = [
-+    fastdtw
++    docplex
++    decorator
++    networkx
 +    numpy
-+    pandas
-+    psutil
 +    qiskit-terra
-+    qiskit-optimization
-+    quandl
-+    scikit-learn
 +    scipy
-+    yfinance
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
-+    pytest-timeout
 +    ddt
++    pylatexenc
 +    qiskit-aer
 +  ];
 +
-+  pythonImportsCheck = [ "qiskit_finance" ];
-+  disabledTests = [
-+    # Fail due to approximation error, ~1-2%
-+    "test_application"
-+
-+    # Tests fail b/c require internet connection. Stalls tests if enabled.
-+    "test_exchangedata"
-+    "test_yahoo"
-+    "test_wikipedia"
-+  ];
-+  pytestFlagsArray = [
-+    "--durations=10"
-+  ];
++  pythonImportsCheck = [ "qiskit_optimization" ];
++  pytestFlagsArray = [ "--durations=10" ];
 +
 +  meta = with lib; {
 +    description = "Software for developing quantum computing programs";
@@ -103,21 +88,15 @@ index 000000000000..d4eaa58e7af9
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 68039eac66fd..fa66cc836c65 100644
+index fa66cc836c65..ce19c4508895 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7901,11 +7901,13 @@ in {
+@@ -7913,6 +7913,8 @@ in {
  
-   qimage2ndarray = callPackage ../development/python-modules/qimage2ndarray { };
+   qiskit-ignis = callPackage ../development/python-modules/qiskit-ignis { };
  
-+  qiskit = callPackage ../development/python-modules/qiskit { };
++  qiskit-optimization = callPackage ../development/python-modules/qiskit-optimization { };
 +
-   qiskit-aer = callPackage ../development/python-modules/qiskit-aer { };
+   qiskit-terra = callPackage ../development/python-modules/qiskit-terra { };
  
-   qiskit-aqua = callPackage ../development/python-modules/qiskit-aqua { };
- 
--  qiskit = callPackage ../development/python-modules/qiskit { };
-+  qiskit-finance = callPackage ../development/python-modules/qiskit-finance { };
- 
-   qiskit-ibmq-provider = callPackage ../development/python-modules/qiskit-ibmq-provider { };
- 
+   qrcode = callPackage ../development/python-modules/qrcode { };
