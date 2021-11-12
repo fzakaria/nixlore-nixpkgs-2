@@ -1,27 +1,17 @@
-From: "aforemny" <aforemny@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bullet: 2.87 -> 3.17
-Date: Fri, 12 Nov 2021 11:25:43 +0000
-Message-ID: <145385.rc748181266@nixpkgs.nixlore.dev>
-In-Reply-To: <145385.rc748169338@nixpkgs.nixlore.dev>
-References: <145385@nixpkgs.nixlore.dev> <145385.rc748169338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] firefox: use rustc.llvmPackages.stdenv with LLVM bintools, fix deadlock
+Date: Fri, 12 Nov 2021 11:35:12 +0000
+Message-ID: <145459.c967033872@nixpkgs.nixlore.dev>
+In-Reply-To: <145459@nixpkgs.nixlore.dev>
+References: <145459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145385#discussion_r748181266
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145459#issuecomment-967033872
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/bullet/default.nix b/pkgs/development/libraries/bullet/default.nix
-> @@ -4,21 +4,19 @@
-> [...]
-> +    sha256 = "sha256-uQ4X8F8nmagbcFh0KexrmnhHIXFSB3A1CCnjPVeHL3Q=";
->    };
->  
->    nativeBuildInputs = [ cmake ];
->    buildInputs = lib.optionals stdenv.isLinux [ libGLU libGL freeglut ]
->      ++ lib.optionals stdenv.isDarwin [ Cocoa OpenGL ];
->  
-> -  patches = [ ./gwen-narrowing.patch ];
+I can appreciate why we need a new argument to `cc-wrapper` here, but I kind of dislike it. I think this is partially due to the awkward place LLVM is in with some many different consumers in very different bootstrapping scenarios (see also #142901 for example). I'm not sure if there's a nicer alternative in this case that is also simple to implement as a staging-next fix.
 
-`gwen-narrowing.patch` is required for building on aarch64-linux. So please leave it in, as it does not interfere with the x64_64-linux build. Thanks!
+I think in this case I'd just suggest to use a different name for the thing at hand. `useLLVM` is already vague enough in its current form and here it is just supposed to do a single specific thing: How about `allowGccLibs` or `addGccToolchain` or something along those lines? It's a bit tricky because other factors play a role.
