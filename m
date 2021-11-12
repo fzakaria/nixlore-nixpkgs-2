@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: Fix compilation on aarch64-darwin
-Date: Fri, 12 Nov 2021 15:47:40 +0000
-Message-ID: <137512.rc748392853@nixpkgs.nixlore.dev>
-In-Reply-To: <137512.rc743650826@nixpkgs.nixlore.dev>
-References: <137512@nixpkgs.nixlore.dev> <137512.rc743650826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.mizani: init at 0.7.3
+Date: Fri, 12 Nov 2021 16:24:18 +0000
+Message-ID: <137458.rc748419919@nixpkgs.nixlore.dev>
+In-Reply-To: <137458.patch.0bf323812d46@nixpkgs.nixlore.dev>
+References: <137458@nixpkgs.nixlore.dev> <137458.patch.0bf323812d46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137512#discussion_r748392853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137458#discussion_r748419919
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1049,6 +1049,9 @@ with pkgs;
->    kitty = callPackage ../applications/terminal-emulators/kitty {
->      harfbuzz = harfbuzz.override { withCoreText = stdenv.isDarwin; };
->      inherit (darwin.apple_sdk.frameworks) Cocoa CoreGraphics Foundation IOKit Kernel OpenGL;
-> +    UserNotifications = if (builtins.hasAttr "UserNotifications" darwin.apple_sdk.frameworks)
-> +      then darwin.apple_sdk.frameworks.UserNotifications
-> +      else null;
+> diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    substituteInPlace pytest.ini --replace " --cov=mizani --cov-report=xml" ""
+> +  '';
+> +
+> +  propagatedBuildInputs = [ matplotlib palettable pandas ];
+> +
+> +  checkInputs = [ pytestCheckHook ];
 
-> pinentry in pkgs/top-level/all-packages.nix has similar logic:
-
-I am going to change that right now because that is a really error prone coding style.
+Missing pythonImportsCheck.
