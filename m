@@ -1,47 +1,57 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging-next] libreoffice*: update and fix build
-Date: Fri, 12 Nov 2021 06:53:35 +0000
-Message-ID: <145589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libreoffice-still: 7.1.6.2 -> 7.1.7.2
+Date: Fri, 12 Nov 2021 06:53:36 +0000
+Message-ID: <145589.patch.084da134e9b1@nixpkgs.nixlore.dev>
+In-Reply-To: <145589@nixpkgs.nixlore.dev>
+References: <145589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145589/commits/084da134e9b1bb9130eb7da660d58ee63e3ea419
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`libreoffice*` currently [failed to build on `staging-next`](https://hydra.nixos.org/eval/1721332?filter=libreoffice&compare=1721074&full=#tabs-still-fail) due to the update of `icu` and `bison`.
-This PR bumps `libreoffice-still` to include the patch for new `bison`, and uses `icu69` for both `-still` and `-fresh`.
-
-ZHF: #144627
-Related: #144730
-
-cc @7c6f434c
-
-Thanks for @NickCao providing the build machine.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This contains the fix for build error with bision 3.8.
+See https://gerrit.libreoffice.org/c/core/+/122082
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145589
-base-commit: 4db5f307b05a9b4d989c9d5e541cd5ead1aa3b63
+ .../applications/office/libreoffice/src-still/primary.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/office/libreoffice/src-still/primary.nix b/pkgs/applications/office/libreoffice/src-still/primary.nix
+index df6dcb58e9ea..9ce1d26c1478 100644
+--- a/pkgs/applications/office/libreoffice/src-still/primary.nix
++++ b/pkgs/applications/office/libreoffice/src-still/primary.nix
+@@ -8,7 +8,7 @@ rec {
+ 
+   major = "7";
+   minor = "1";
+-  patch = "6";
++  patch = "7";
+   tweak = "2";
+ 
+   subdir = "${major}.${minor}.${patch}";
+@@ -17,13 +17,13 @@ rec {
+ 
+   src = fetchurl {
+     url = "https://download.documentfoundation.org/libreoffice/src/${subdir}/libreoffice-${version}.tar.xz";
+-    sha256 = "1g1nlnmgxka1xj3800ra7j28y08k1irz7a24awx1gyjs9fci58qq";
++    sha256 = "T98ICdiAM4i9E6zis0V/Cmq5+e98mNb0bMZA//xelLo=";
+   };
+ 
+   # FIXME rename
+   translations = fetchSrc {
+     name = "translations";
+-    sha256 = "0kblfwcnsc0pz96wxmkghmchjd31h0w1wjxlqxqbqqpz3vbr61k3";
++    sha256 = "g8skm02R5nRyF09ZbL9kJqMxRqaQ0AfpletDK3AAggk=";
+   };
+ 
+   # the "dictionaries" archive is not used for LO build because we already build hunspellDicts packages from
+@@ -31,6 +31,6 @@ rec {
+ 
+   help = fetchSrc {
+     name = "help";
+-    sha256 = "1b28xqgvfnx62zgnxfisi58r7nhixvz35pmq8cb20ayxhdfg6v31";
++    sha256 = "jAFrO4RyONhPH3H5QW0SL8Id53bBvJ7AYxSNtLhG4rQ=";
+   };
+ }
