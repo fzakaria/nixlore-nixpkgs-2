@@ -1,27 +1,23 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gaphor: init at 2.6.5
-Date: Fri, 12 Nov 2021 15:25:23 +0000
-Message-ID: <142708.rc748375379@nixpkgs.nixlore.dev>
-In-Reply-To: <142708.rc744112224@nixpkgs.nixlore.dev>
-References: <142708@nixpkgs.nixlore.dev> <142708.rc744112224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: enable failglob
+Date: Fri, 12 Nov 2021 17:35:53 +0000
+Message-ID: <142860.rc748468830@nixpkgs.nixlore.dev>
+In-Reply-To: <142860.rc748323974@nixpkgs.nixlore.dev>
+References: <142860@nixpkgs.nixlore.dev> <142860.rc748323974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142708#discussion_r748375379
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860#discussion_r748468830
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    exec = "gaphor";
-> +    icon = "gaphor";
-> +    comment = meta.description;
-> +    desktopName = "Gaphor";
-> +  };
-> +
-> +  postInstall = ''
-> +    install -Dm644 $out/lib/python3.9/site-packages/gaphor/ui/icons/hicolor/scalable/apps/org.gaphor.Gaphor.svg $out/share/pixmaps/gaphor.svg
+> diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+> @@ -341,11 +341,12 @@ stdenv.mkDerivation {
+>        echo "-no_uuid" >> $out/nix-support/libc-ldflags-before
+>      ''
+>  
+> -    + ''
+> +    + optionalString (!stdenv.targetPlatform.isMusl) ''
 
-Done
+You are correct here, this needs more investigation to determine if it fails only on musl or on other platforms as well.
