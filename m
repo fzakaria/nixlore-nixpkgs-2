@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dunklecat" <dunklecat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [ceph-client] Install cephfs client tools as well
+Subject: [PATCH 3/5] Merge branch 'NixOS:master' into master
 Date: Fri, 12 Nov 2021 17:25:00 +0000
-Message-ID: <145641.c967286756@nixpkgs.nixlore.dev>
-In-Reply-To: <145641@nixpkgs.nixlore.dev>
-References: <145641@nixpkgs.nixlore.dev>
+Message-ID: <145657.patch.9fe5a035742b@nixpkgs.nixlore.dev>
+In-Reply-To: <145657@nixpkgs.nixlore.dev>
+References: <145657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145641#issuecomment-967286756
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145657/commits/9fe5a035742bb46e8f33de4d1cf0d98a3887eb4b
+X-GitHub-Login: dunklecat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #145658 for `release-21.05`.
+[nixlore: commit 9fe5a035742bb46e8f33de4d1cf0d98a3887eb4b is a merge and has no patch of its own.]
