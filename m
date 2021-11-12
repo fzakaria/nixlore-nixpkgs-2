@@ -1,29 +1,15 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.nbclient: add erictapen as maintainer
-Date: Fri, 12 Nov 2021 16:50:29 +0000
-Message-ID: <145648.patch.3a30e0b8064d@nixpkgs.nixlore.dev>
-In-Reply-To: <145648@nixpkgs.nixlore.dev>
-References: <145648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass-secret-service: fix tests
+Date: Fri, 12 Nov 2021 16:50:41 +0000
+Message-ID: <145644.merged.1636735841@nixpkgs.nixlore.dev>
+In-Reply-To: <145644@nixpkgs.nixlore.dev>
+References: <145644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145648/commits/3a30e0b8064d9ac534430e26bc9d89ac634f47cf
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145644
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nbclient/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/nbclient/default.nix b/pkgs/development/python-modules/nbclient/default.nix
-index c00f365122eb..b6cfbc51cac0 100644
---- a/pkgs/development/python-modules/nbclient/default.nix
-+++ b/pkgs/development/python-modules/nbclient/default.nix
-@@ -22,5 +22,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/jupyter/nbclient";
-     description = "A client library for executing notebooks";
-     license = licenses.bsd3;
-+    maintainers = [ maintainers.erictapen ];
-   };
- }
+Merged into master as b5b3e35c0977764abe183fc22ab9afeec50d5915.
