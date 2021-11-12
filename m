@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.1.13 -> 6.1.14
-Date: Fri, 12 Nov 2021 10:05:40 +0000
-Message-ID: <145600.merged.1636711540@nixpkgs.nixlore.dev>
-In-Reply-To: <145600@nixpkgs.nixlore.dev>
-References: <145600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiohttp: 3.7.4.post0 -> 3.8.0
+Date: Fri, 12 Nov 2021 10:07:03 +0000
+Message-ID: <145602.rc748126082@nixpkgs.nixlore.dev>
+In-Reply-To: <145602.rc748121933@nixpkgs.nixlore.dev>
+References: <145602@nixpkgs.nixlore.dev> <145602.rc748121933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145600
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145602#discussion_r748126082
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec0252a6786b0bdaf03a773d9d3cb6127bbc614d.
+> diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+> @@ -3,15 +3,22 @@
+>  , buildPythonPackage
+>  , fetchPypi
+>  , pythonOlder
+> -, async-timeout
+> +# install_requires
+
+They make it alot easier to compare dependencies, because you don't have to walk through the whole list of them.
