@@ -1,28 +1,18 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knockknock: enable on darwin
-Date: Fri, 12 Nov 2021 00:49:37 +0000
-Message-ID: <145469.rc747907827@nixpkgs.nixlore.dev>
-In-Reply-To: <145469.rc747896323@nixpkgs.nixlore.dev>
-References: <145469@nixpkgs.nixlore.dev> <145469.rc747896323@nixpkgs.nixlore.dev>
+Subject: Re: A call for Darwin maintainers
+Date: Fri, 12 Nov 2021 01:08:06 +0000
+Message-ID: <145230.c966737204@nixpkgs.nixlore.dev>
+In-Reply-To: <145230@nixpkgs.nixlore.dev>
+References: <145230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145469#discussion_r747907827
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-966737204
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/knockknock/default.nix b/pkgs/tools/security/knockknock/default.nix
-> @@ -1,14 +1,13 @@
->  { lib, fetchFromGitHub, python2Packages, hping }:
-> -let
-> -  rev  = "bf14bbff";
-> -in python2Packages.buildPythonApplication rec {
-> -  pname = "knockknock-r";
-> -  version = rev;
-> +
-> +python2Packages.buildPythonApplication rec {
+Interested people please take a look at issues with the darwin label 
+https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+label%3A%226.topic%3A+darwin%22+is%3Aissue+
 
-I don't think it is too much of an issue of keeping a package if it is already working though.
-
-If it was something that is broken, I would also prefer to drop it. But it seems to work fine.
+and PRs https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+label%3A%226.topic%3A+darwin%22
