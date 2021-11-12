@@ -1,32 +1,40 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xscreensaver: fix build for aarch64
-Date: Fri, 12 Nov 2021 00:05:06 +0000
-Message-ID: <145566.patch.63eaff4dc1df@nixpkgs.nixlore.dev>
-In-Reply-To: <145566@nixpkgs.nixlore.dev>
-References: <145566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glitter: 1.4.10 -> 1.5.0
+Date: Fri, 12 Nov 2021 00:06:54 +0000
+Message-ID: <145567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145566/commits/63eaff4dc1dfbfbd4665c86190e17f928ab20d79
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145567
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/screensavers/xscreensaver/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/screensavers/xscreensaver/default.nix b/pkgs/misc/screensavers/xscreensaver/default.nix
-index 81f37b0bc41a..b90f75f6a042 100644
---- a/pkgs/misc/screensavers/xscreensaver/default.nix
-+++ b/pkgs/misc/screensavers/xscreensaver/default.nix
-@@ -37,6 +37,9 @@ stdenv.mkDerivation rec {
-     "--with-app-defaults=${placeholder "out"}/share/xscreensaver/app-defaults"
-   ];
- 
-+  # "marbling" has NEON code that mixes signed and unsigned vector types
-+  NIX_CFLAGS_COMPILE = lib.optional (with stdenv.hostPlatform; isAarch64 || isAarch32) "-flax-vector-conversions";
-+
-   postInstall = ''
-     for bin in $out/bin/*; do
-       wrapProgram "$bin" \
+https://github.com/Milo123459/glitter/compare/v1.4.10...v1.5.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145567
+base-commit: e7f0ed16c47e93456bf3f15985232b552b3dd2fa
