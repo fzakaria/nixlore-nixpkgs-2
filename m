@@ -1,42 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.open-garage: 0.1.6 -> 0.2.0
-Date: Fri, 12 Nov 2021 20:52:41 +0000
-Message-ID: <145679.patch.f70401b07dff@nixpkgs.nixlore.dev>
-In-Reply-To: <145679@nixpkgs.nixlore.dev>
-References: <145679@nixpkgs.nixlore.dev>
+Subject: Re: Python astroid fails to build.
+Date: Fri, 12 Nov 2021 20:55:01 +0000
+Message-ID: <145669.c967538093@nixpkgs.nixlore.dev>
+In-Reply-To: <145669@nixpkgs.nixlore.dev>
+References: <145669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145679/commits/f70401b07dff4f8a0ba914b636287e9b03ee76dd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145669#issuecomment-967538093
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/open-garage/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/open-garage/default.nix b/pkgs/development/python-modules/open-garage/default.nix
-index 87d524845751..0cb71a86fe57 100644
---- a/pkgs/development/python-modules/open-garage/default.nix
-+++ b/pkgs/development/python-modules/open-garage/default.nix
-@@ -8,15 +8,16 @@
- 
- buildPythonPackage rec {
-   pname = "open-garage";
--  version = "0.1.6";
-+  version = "0.2.0";
-+  format = "setuptools";
- 
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "Danielhiversen";
-     repo = "pyOpenGarage";
-     rev = version;
--    sha256 = "sha256-vm51Fjej0OQ7LftisS/tsnxZxa5c/j7eGIROMsEcXNE=";
-+    sha256 = "sha256-iJ7HcJhpTceFpHTUdNZOYDuxUWZGWPmZ9lxD3CyGvk8=";
-   };
- 
-   propagatedBuildInputs = [
+Builds for me on nixos-unstable branch. Perhaps you have something weird going on with your channels
