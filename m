@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyter-repo2docker: add missing dependencies
-Date: Fri, 12 Nov 2021 15:50:27 +0000
-Message-ID: <145638.c967219371@nixpkgs.nixlore.dev>
-In-Reply-To: <145638@nixpkgs.nixlore.dev>
-References: <145638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Add patch to fix incorrect permissions on samba >= 2.0.5
+Date: Fri, 12 Nov 2021 15:55:18 +0000
+Message-ID: <145573.c967222834@nixpkgs.nixlore.dev>
+In-Reply-To: <145573@nixpkgs.nixlore.dev>
+References: <145573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145638#issuecomment-967219371
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145573#issuecomment-967222834
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 145638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.jupyter-repo2docker
-- python39Packages.jupyter-repo2docker
+My `samba` shared folder is working for Windows 7 guest. Is this a thing for newer Windows versions?
