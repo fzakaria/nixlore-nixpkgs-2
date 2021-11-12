@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeltachat: 1.63.0 -> 1.64.0
-Date: Fri, 12 Nov 2021 09:59:43 +0000
-Message-ID: <145605.merged.1636711183@nixpkgs.nixlore.dev>
-In-Reply-To: <145605@nixpkgs.nixlore.dev>
-References: <145605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiohttp: 3.7.4.post0 -> 3.8.0
+Date: Fri, 12 Nov 2021 10:00:43 +0000
+Message-ID: <145602.rc748121933@nixpkgs.nixlore.dev>
+In-Reply-To: <145602.patch.15e7302a9a49@nixpkgs.nixlore.dev>
+References: <145602@nixpkgs.nixlore.dev> <145602.patch.15e7302a9a49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145602#discussion_r748121933
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d690510d92803753ef1ac8cd9e24e7500ed3f6ba.
+> diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+> @@ -3,15 +3,22 @@
+>  , buildPythonPackage
+>  , fetchPypi
+>  , pythonOlder
+> -, async-timeout
+> +# install_requires
+
+I am not a fan of those comments. They don't really add anything and if requirements change they can get out of date quite easily. If you want to keep them, we can keep them though.
