@@ -1,39 +1,31 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spoof-mac: add pythonImportsCheck
-Date: Fri, 12 Nov 2021 18:23:30 +0000
-Message-ID: <145665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spoof-mac: add pythonImportsCheck
+Date: Fri, 12 Nov 2021 18:23:31 +0000
+Message-ID: <145665.patch.0d6fceb24a7a@nixpkgs.nixlore.dev>
+In-Reply-To: <145665@nixpkgs.nixlore.dev>
+References: <145665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145665/commits/0d6fceb24a7a0a3595e25a04c8f6743c52e057a5
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Address @SuperSandro2000's comment in #137071. Thanks!
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145665
-base-commit: 281d13c4db8be5b79d91a51c2f273922d2cb3468
+ pkgs/tools/networking/spoof-mac/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/networking/spoof-mac/default.nix b/pkgs/tools/networking/spoof-mac/default.nix
+index fdd282fa8b5f..3b7bbd0d52a2 100644
+--- a/pkgs/tools/networking/spoof-mac/default.nix
++++ b/pkgs/tools/networking/spoof-mac/default.nix
+@@ -16,6 +16,8 @@ buildPythonPackage rec {
+   # No tests
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "spoofmac" ];
++
+   meta = with lib; {
+     description = "Change your MAC address for debugging purposes";
+     homepage = "https://github.com/feross/SpoofMAC";
