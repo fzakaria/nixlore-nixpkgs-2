@@ -1,55 +1,36 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] skk-dicts: fix cross
+Subject: [PATCH 0/2] vimPlugins.blueballs-neovim: init at 2021-09-09
 Date: Fri, 12 Nov 2021 15:47:56 +0000
-Message-ID: <145639.patch.be1f676cfafc@nixpkgs.nixlore.dev>
-In-Reply-To: <145639@nixpkgs.nixlore.dev>
-References: <145639@nixpkgs.nixlore.dev>
+Message-ID: <145640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145639/commits/be1f676cfafce0f694cc090061296cf21310df17
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145640
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/skk/skk-dicts/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Things done
 
-diff --git a/pkgs/tools/inputmethods/skk/skk-dicts/default.nix b/pkgs/tools/inputmethods/skk/skk-dicts/default.nix
-index d165f404f6cb..ab4173283a38 100644
---- a/pkgs/tools/inputmethods/skk/skk-dicts/default.nix
-+++ b/pkgs/tools/inputmethods/skk/skk-dicts/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, libiconv, skktools }:
-+{ lib, stdenv, fetchurl, buildPackages, libiconv, skktools }:
- 
- let
-   # kana to kanji
-@@ -33,6 +33,8 @@ stdenv.mkDerivation {
-   srcs = [ small medium large edict assoc ];
-   nativeBuildInputs = [ skktools ] ++ lib.optional stdenv.isDarwin libiconv;
- 
-+  strictDeps = true;
-+
-   dontUnpack = true;
- 
-   installPhase = ''
-@@ -47,14 +49,14 @@ stdenv.mkDerivation {
-     for src in $srcs; do
-       dst=$out/share/$(dictname $src)
-       echo ";;; -*- coding: utf-8 -*-" > $dst  # libskk requires this on the first line
--      iconv -f EUC-JP -t UTF-8 $src |\
--        ${skktools}/bin/skkdic-expr2 >> $dst
-+      ${lib.getBin buildPackages.stdenv.cc.libc}/bin/iconv \
-+        -f EUC-JP -t UTF-8 $src | skkdic-expr2 >> $dst
-     done
- 
-     # combine .L .edict and .assoc for convenience
-     dst=$out/share/SKK-JISYO.combined
-     echo ";;; -*- coding: utf-8 -*-" > $dst
--    ${skktools}/bin/skkdic-expr2 \
-+    skkdic-expr2 \
-       $out/share/$(dictname ${large}) + \
-       $out/share/$(dictname ${edict}) + \
-       $out/share/$(dictname ${assoc}) >> $dst
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145640
+base-commit: 860795fd7e65502728c96e54f251e2a733a771e7
