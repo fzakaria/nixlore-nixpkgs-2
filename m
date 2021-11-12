@@ -1,91 +1,58 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.qiskit-ibmq-provider: 0.13.1 -> 0.18.0
-Date: Fri, 12 Nov 2021 03:51:40 +0000
-Message-ID: <145580.patch.89ef192d11bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.tweedledum: 1.0.0 -> 1.1.1
+Date: Fri, 12 Nov 2021 03:51:41 +0000
+Message-ID: <145580.patch.acf4b64a9080@nixpkgs.nixlore.dev>
 In-Reply-To: <145580@nixpkgs.nixlore.dev>
 References: <145580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/89ef192d11bc4fa71ba2f04d58832dd0ae6b127d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/acf4b64a90805a2ff248b250913b23cc869f8db9
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../qiskit-ibmq-provider/default.nix            | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../python-modules/tweedledum/default.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-index aa02de42fb32..88fcb82857d5 100644
---- a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-+++ b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-@@ -7,9 +7,9 @@
- , qiskit-terra
- , requests
- , requests_ntlm
--, websockets
-+, websocket-client
-   # Visualization inputs
--, withVisualization ? false
-+, withVisualization ? true
- , ipython
- , ipyvuetify
- , ipywidgets
-@@ -23,6 +23,7 @@
- , nbformat
- , pproxy
- , qiskit-aer
-+, websockets
- , vcrpy
+diff --git a/pkgs/development/python-modules/tweedledum/default.nix b/pkgs/development/python-modules/tweedledum/default.nix
+index 4b24b3ff4efa..81f0dad52eb0 100644
+--- a/pkgs/development/python-modules/tweedledum/default.nix
++++ b/pkgs/development/python-modules/tweedledum/default.nix
+@@ -4,18 +4,20 @@
+ , cmake
+ , ninja
+ , scikit-build
++  # Check Inputs
++, pytestCheckHook
  }:
  
-@@ -39,7 +40,7 @@ let
- in
  buildPythonPackage rec {
-   pname = "qiskit-ibmq-provider";
--  version = "0.13.1";
-+  version = "0.18.0";
+   pname = "tweedledum";
+-  version = "1.0.0";
++  version = "1.1.1";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.6";
- 
-@@ -47,7 +48,7 @@ buildPythonPackage rec {
-     owner = "Qiskit";
-     repo = pname;
-     rev = version;
--    hash = "sha256-DlHlXncttzGo4uVoh2aQ7urW6krN3ej2sJ/EwuxeF2I=";
-+    sha256 = "sha256-mVgR9vq9UpM/3VED4hpEev8YAoZY1URAxu7pVv+cjU8=";
+   src = fetchFromGitHub{
+     owner = "boschmitt";
+     repo = "tweedledum";
+     rev = "v${version}";
+-    hash = "sha256-59lJzdw9HLJ9ADxp/a3KW4v5aU/dYm27NSYoz9D49i4=";
++    sha256 = "sha256-wgrY5ajaMYxznyNvlD0ul1PFr3W8oV9I/OVsStlZEBM=";
    };
  
-   propagatedBuildInputs = [
-@@ -56,9 +57,13 @@ buildPythonPackage rec {
-     qiskit-terra
-     requests
-     requests_ntlm
--    websockets
-+    websocket-client
-   ] ++ lib.optionals withVisualization visualizationPackages;
+   nativeBuildInputs = [ cmake ninja scikit-build ];
+@@ -23,10 +25,8 @@ buildPythonPackage rec {
  
-+  postPatch = ''
-+    substituteInPlace setup.py --replace "websocket-client>=1.0.1" "websocket-client"
-+  '';
-+
-   # Most tests require credentials to run on IBMQ
-   checkInputs = [
-     pytestCheckHook
-@@ -67,6 +72,7 @@ buildPythonPackage rec {
-     pproxy
-     qiskit-aer
-     vcrpy
-+    websockets
-   ] ++ lib.optionals (!withVisualization) visualizationPackages;
+   pythonImportsCheck = [ "tweedledum" ];
  
-   pythonImportsCheck = [ "qiskit.providers.ibmq" ];
-@@ -75,6 +81,7 @@ buildPythonPackage rec {
-     "test_old_api_url"
-     "test_non_auth_url"
-     "test_non_auth_url_with_hub"
-+    "test_coder_optimizers" # TODO: reenable when package scikit-quant is packaged, either in NUR or nixpkgs
+-  # TODO: use pytest, but had issues with finding the correct directories
+-  checkPhase = ''
+-    python -m unittest discover -s ./python/test -t .
+-  '';
++  checkInputs = [ pytestCheckHook ];
++  pytestFlagsArray = [ "python/test" ];
  
-     # slow tests
-     "test_websocket_retry_failure"
+   meta = with lib; {
+     description = "A library for synthesizing and manipulating quantum circuits";
