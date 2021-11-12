@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.1.13 -> 6.1.14
-Date: Fri, 12 Nov 2021 08:51:00 +0000
-Message-ID: <145600.c966928538@nixpkgs.nixlore.dev>
-In-Reply-To: <145600@nixpkgs.nixlore.dev>
-References: <145600@nixpkgs.nixlore.dev>
+Subject: Re: Lockups on Kernel 5.10.77 with amdgpu
+Date: Fri, 12 Nov 2021 08:51:36 +0000
+Message-ID: <145599.c966928919@nixpkgs.nixlore.dev>
+In-Reply-To: <145599@nixpkgs.nixlore.dev>
+References: <145599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145600#issuecomment-966928538
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145599#issuecomment-966928919
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 145600` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- msf (metasploit)
+I belive I hit the same issue. 
+I just reported it here: #145601 
+I also own AMD GPU
