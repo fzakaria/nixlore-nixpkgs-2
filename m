@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.knack: 0.8.2 -> 0.9.0
-Date: Fri, 12 Nov 2021 17:01:01 +0000
-Message-ID: <145642.c967270104@nixpkgs.nixlore.dev>
-In-Reply-To: <145642@nixpkgs.nixlore.dev>
-References: <145642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hqplayerd: 4.27.0-70 -> 4.27.2-72
+Date: Fri, 12 Nov 2021 17:01:07 +0000
+Message-ID: <145645.merged.1636736467@nixpkgs.nixlore.dev>
+In-Reply-To: <145645@nixpkgs.nixlore.dev>
+References: <145645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145642#issuecomment-967270104
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145645
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `azure-cli` needs an adjustment of the override.
-
-I can do that
+Merged into master as 410b9b2926e099e6130e3ec0036a0bea387cee93.
