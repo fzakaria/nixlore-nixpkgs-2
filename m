@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] OpenWebRX: init, nixos/openwebrx
-Date: Fri, 12 Nov 2021 18:28:01 +0000
-Message-ID: <145257.r805112018@nixpkgs.nixlore.dev>
-In-Reply-To: <145257@nixpkgs.nixlore.dev>
-References: <145257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages: fix cross compilation for some packages
+Date: Fri, 12 Nov 2021 18:56:47 +0000
+Message-ID: <145448.c967343846@nixpkgs.nixlore.dev>
+In-Reply-To: <145448@nixpkgs.nixlore.dev>
+References: <145448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145257#pullrequestreview-805112018
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145448#issuecomment-967343846
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-So we're good to merge, right?
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+I have an OCaml cross compiler in my overlays. I didn’t upstreamed it because it’s experimental and not officially supported.
