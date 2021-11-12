@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] levant: init at 0.3.0
-Date: Fri, 12 Nov 2021 10:30:30 +0000
-Message-ID: <145548.rc748141901@nixpkgs.nixlore.dev>
-In-Reply-To: <145548.patch.8ff58e5ccb9c@nixpkgs.nixlore.dev>
-References: <145548@nixpkgs.nixlore.dev> <145548.patch.8ff58e5ccb9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia_x11: libPath: add libgbm/libGL libraries
+Date: Fri, 12 Nov 2021 10:46:23 +0000
+Message-ID: <145439.rc748152748@nixpkgs.nixlore.dev>
+In-Reply-To: <145439.rc748070938@nixpkgs.nixlore.dev>
+References: <145439@nixpkgs.nixlore.dev> <145439.rc748070938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145548#discussion_r748141901
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145439#discussion_r748152748
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/levant/default.nix b/pkgs/applications/networking/cluster/levant/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -40,8 +40,11 @@ let
 > [...]
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "An open source templating and deployment tool for HashiCorp Nomad jobs";
-> +    homepage = "https://github.com/hashicorp/levant";
-> +    license = licenses.mpl20;
-> +    maintainers = with maintainers; [ max-niederman ];
-> +    platforms = platforms.unix;
+>  
+> -  libPathFor = pkgs: pkgs.lib.makeLibraryPath [ pkgs.libdrm pkgs.xorg.libXext pkgs.xorg.libX11
+> -    pkgs.xorg.libXv pkgs.xorg.libXrandr pkgs.xorg.libxcb pkgs.zlib pkgs.stdenv.cc.cc pkgs.wayland ];
+> +  libPathFor = pkgs: pkgs.lib.makeLibraryPath ([
+> +    pkgs.libdrm pkgs.xorg.libXext pkgs.xorg.libX11
+> +    pkgs.xorg.libXv pkgs.xorg.libXrandr pkgs.xorg.libxcb pkgs.zlib pkgs.stdenv.cc.cc
+> +    pkgs.wayland pkgs.mesa
+> +  ] ++ (if useGLVND then [ pkgs.libglvnd ] else [ pkgs.libGL ]));
 
-```suggestion
-```
-default of buildGoModule
+@vcunat are you telling me that pkgs.libGL is an alias to libglvnd on Linux or that the libGL source devolves to just being libglvnd itself on Linux or am I not understanding at all?
