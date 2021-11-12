@@ -1,17 +1,44 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio: use wrapGAppsHook to add required org.gtk.Settings.ColorChooser schema
-Date: Fri, 12 Nov 2021 18:24:05 +0000
-Message-ID: <145664.c967324481@nixpkgs.nixlore.dev>
-In-Reply-To: <145664@nixpkgs.nixlore.dev>
-References: <145664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcre: ftp.pcre.org defunct
+Date: Fri, 12 Nov 2021 18:27:42 +0000
+Message-ID: <145666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145664#issuecomment-967324481
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145666
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops looks like I left that in there https://github.com/NixOS/nixpkgs/commit/4807351d123543270d90da5a1100afd294ee9020#diff-63965a04dab0dc3cf800c36e5989e328cac6cf436e76b0484fdf7df881111b63
+###### Motivation for this change
 
-But how is that even working as there's no qtwraphook in args 🤔
+ftp.pcre.org is defunct, and like https://github.com/NixOS/nixpkgs/pull/145546 we should use another mirror.
+
+The only mirror left is on sourceforge.
+
+Hash is still the same.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145666
+base-commit: 6aa376ea9bc6b1ced6d94881adbfb6049a12b26b
