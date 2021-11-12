@@ -1,41 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pymetno: 0.8.3 -> 0.8.4
-Date: Fri, 12 Nov 2021 18:10:54 +0000
-Message-ID: <145663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pymetno: 0.8.3 -> 0.8.4
+Date: Fri, 12 Nov 2021 18:10:55 +0000
+Message-ID: <145663.patch.881c708d0377@nixpkgs.nixlore.dev>
+In-Reply-To: <145663@nixpkgs.nixlore.dev>
+References: <145663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145663/commits/881c708d0377aee90a90b7fe327f435f62dc5364
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.8.4
-
-Change log: https://github.com/Danielhiversen/pyMetno/releases/tag/0.8.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145663
-base-commit: 6aa376ea9bc6b1ced6d94881adbfb6049a12b26b
+ pkgs/development/python-modules/pymetno/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymetno/default.nix b/pkgs/development/python-modules/pymetno/default.nix
+index 0115893700ac..4ec7d4437594 100644
+--- a/pkgs/development/python-modules/pymetno/default.nix
++++ b/pkgs/development/python-modules/pymetno/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymetno";
+-  version = "0.8.3";
++  version = "0.8.4";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "Danielhiversen";
+     repo = "PyMetno";
+     rev = version;
+-    sha256 = "sha256-dvZz+wv9B07yKM4E4fQ9VQOgeil9KxZxcGk6D0kWY4g=";
++    sha256 = "sha256-ho2SUJmUgI0ruk5lHzXhXQGs9MD6E4hQ4J6tAIz4z5E=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     "metno"
+   ];
+ 
+-  # no tests
++  # Project has no tests
+   doCheck = false;
+ 
+   meta = with lib; {
