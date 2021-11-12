@@ -1,26 +1,19 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knockknock: enable on darwin
-Date: Fri, 12 Nov 2021 22:57:15 +0000
-Message-ID: <145469.rc748630318@nixpkgs.nixlore.dev>
-In-Reply-To: <145469.rc747896323@nixpkgs.nixlore.dev>
-References: <145469@nixpkgs.nixlore.dev> <145469.rc747896323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topicctl: init at 1.1.1
+Date: Fri, 12 Nov 2021 23:18:51 +0000
+Message-ID: <145360.c967723000@nixpkgs.nixlore.dev>
+In-Reply-To: <145360@nixpkgs.nixlore.dev>
+References: <145360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145469#discussion_r748630318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145360#issuecomment-967723000
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/knockknock/default.nix b/pkgs/tools/security/knockknock/default.nix
-> @@ -1,14 +1,13 @@
->  { lib, fetchFromGitHub, python2Packages, hping }:
-> -let
-> -  rev  = "bf14bbff";
-> -in python2Packages.buildPythonApplication rec {
-> -  pname = "knockknock-r";
-> -  version = rev;
-> +
-> +python2Packages.buildPythonApplication rec {
+Result of `nixpkgs-review pr 145360` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think this is a good idea since this project doesn't have tests.
+  1 package built:
+
+- topicctl
