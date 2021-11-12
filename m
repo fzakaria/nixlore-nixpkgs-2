@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 4.5.2 -> 4.5.3
-Date: Fri, 12 Nov 2021 11:18:13 +0000
-Message-ID: <144386.merged.1636715893@nixpkgs.nixlore.dev>
-In-Reply-To: <144386@nixpkgs.nixlore.dev>
-References: <144386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pyscf: 1.7.6.post1 -> 2.0.1
+Date: Fri, 12 Nov 2021 12:53:08 +0000
+Message-ID: <144253.c967097657@nixpkgs.nixlore.dev>
+In-Reply-To: <144253@nixpkgs.nixlore.dev>
+References: <144253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144386
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144253#issuecomment-967097657
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a623aaedd5d26298f8cf1f4b9bb940fe2779e5b7.
+ofBorg built the current version just fine without any errors. :slightly_smiling_face:
