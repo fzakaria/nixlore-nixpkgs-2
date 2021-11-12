@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wandb: init at 0.12.7
-Date: Wed, 10 Nov 2021 19:23:11 +0000
-Message-ID: <138474.rc746918200@nixpkgs.nixlore.dev>
-In-Reply-To: <138474.patch.c28f99abe9b2@nixpkgs.nixlore.dev>
-References: <138474@nixpkgs.nixlore.dev> <138474.patch.c28f99abe9b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-agent: 7.30.2 -> 7.31.0
+Date: Fri, 12 Nov 2021 16:25:58 +0000
+Message-ID: <138105.merged.1636734358@nixpkgs.nixlore.dev>
+In-Reply-To: <138105@nixpkgs.nixlore.dev>
+References: <138105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138474#discussion_r746918200
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138105
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yaspin/default.nix b/pkgs/development/python-modules/yaspin/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "yaspin";
-> +  version = "2.1.0";
-> +  format = "wheel";
-> +
-> +  # It's not straightforward to build from source since they don't include a
-> +  # setup.py file. The whole thing is built with poetry but adding poetry-core
-> +  # to nativeBuildInputs doesn't work.
-
-`format = "pyproject";` should also suffice.
+Merged into master as 9011167284d92123520de9cfab18c2594ea14b7e.
