@@ -1,17 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] firefox: use rustc.llvmPackages.stdenv with LLVM bintools, fix deadlock
-Date: Fri, 12 Nov 2021 11:35:12 +0000
-Message-ID: <145459.c967033872@nixpkgs.nixlore.dev>
-In-Reply-To: <145459@nixpkgs.nixlore.dev>
-References: <145459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia_x11: libPath: add libgbm/libGL libraries
+Date: Fri, 12 Nov 2021 12:27:47 +0000
+Message-ID: <145439.rc748244963@nixpkgs.nixlore.dev>
+In-Reply-To: <145439.rc748070938@nixpkgs.nixlore.dev>
+References: <145439@nixpkgs.nixlore.dev> <145439.rc748070938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145459#issuecomment-967033872
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145439#discussion_r748244963
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can appreciate why we need a new argument to `cc-wrapper` here, but I kind of dislike it. I think this is partially due to the awkward place LLVM is in with some many different consumers in very different bootstrapping scenarios (see also #142901 for example). I'm not sure if there's a nicer alternative in this case that is also simple to implement as a staging-next fix.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -40,8 +40,11 @@ let
+> [...]
+>  
+> -  libPathFor = pkgs: pkgs.lib.makeLibraryPath [ pkgs.libdrm pkgs.xorg.libXext pkgs.xorg.libX11
+> -    pkgs.xorg.libXv pkgs.xorg.libXrandr pkgs.xorg.libxcb pkgs.zlib pkgs.stdenv.cc.cc pkgs.wayland ];
+> +  libPathFor = pkgs: pkgs.lib.makeLibraryPath ([
+> +    pkgs.libdrm pkgs.xorg.libXext pkgs.xorg.libX11
+> +    pkgs.xorg.libXv pkgs.xorg.libXrandr pkgs.xorg.libxcb pkgs.zlib pkgs.stdenv.cc.cc
+> +    pkgs.wayland pkgs.mesa
+> +  ] ++ (if useGLVND then [ pkgs.libglvnd ] else [ pkgs.libGL ]));
 
-I think in this case I'd just suggest to use a different name for the thing at hand. `useLLVM` is already vague enough in its current form and here it is just supposed to do a single specific thing: How about `allowGccLibs` or `addGccToolchain` or something along those lines? It's a bit tricky because other factors play a role.
+`libGL` provides building against GL libs, on any platform.  Right now, Linux ones use glvnd and Darwin ones do not.  (and other platforms might even be broken or something)
