@@ -1,147 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nbclient: 0.5.4 -> 0.5.8, add myself as maintainer
-Date: Fri, 12 Nov 2021 23:18:19 +0000
-Message-ID: <145648.c967722794@nixpkgs.nixlore.dev>
-In-Reply-To: <145648@nixpkgs.nixlore.dev>
-References: <145648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twitterapi: 2.7.5 -> 2.7.7
+Date: Fri, 12 Nov 2021 23:22:13 +0000
+Message-ID: <145598.r805294547@nixpkgs.nixlore.dev>
+In-Reply-To: <145598@nixpkgs.nixlore.dev>
+References: <145598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145648#issuecomment-967722794
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145598#pullrequestreview-805294547
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 145648` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
-
-- python38Packages.skein
-- python39Packages.skein
-
-  14 packages failed to build:
-
-- cq-editor
-- ihaskell
-- python38Packages.ipydatawidgets
-- python38Packages.ipympl
-- python38Packages.qiskit
-- python38Packages.qiskit-aqua
-- python38Packages.robotframework-tools
-- python38Packages.spyder
-- python39Packages.datashader
-- python39Packages.ipydatawidgets
-- python39Packages.ipympl
-- python39Packages.qiskit
-- python39Packages.qiskit-aqua
-- python39Packages.robotframework-tools
-
-  107 packages built:
-
-- jupyter
-- opsdroid
-- python38Packages.Nikola
-- python38Packages.Pweave
-- python38Packages.ansible-kernel
-- python38Packages.batchspawner
-- python38Packages.cufflinks
-- python38Packages.datashader
-- python38Packages.dockerspawner
-- python38Packages.einops
-- python38Packages.holoviews
-- python38Packages.hvplot
-- python38Packages.intake
-- python38Packages.ipyvue
-- python38Packages.ipyvuetify
-- python38Packages.ipywidgets
-- python38Packages.jupyter
-- python38Packages.jupyter-server-mathjax
-- python38Packages.jupyter-sphinx
-- python38Packages.jupyter_server
-- python38Packages.jupyterhub
-- python38Packages.jupyterhub-ldapauthenticator
-- python38Packages.jupyterhub-systemdspawner
-- python38Packages.jupyterhub-tmpauthenticator
-- python38Packages.jupyterlab
-- python38Packages.jupyterlab-git
-- python38Packages.jupyterlab_launcher
-- python38Packages.jupyterlab_server
-- python38Packages.jupytext
-- python38Packages.kmapper
-- python38Packages.lightparam
-- python38Packages.livelossplot
-- python38Packages.modeled
-- python38Packages.moretools
-- python38Packages.nbclassic
-- python38Packages.nbclient
-- python38Packages.nbconflux
-- python38Packages.nbconvert
-- python38Packages.nbdime
-- python38Packages.nbsmoke
-- python38Packages.nbsphinx
-- python38Packages.nix-kernel
-- python38Packages.notebook
-- python38Packages.notedown
-- python38Packages.oauthenticator
-- python38Packages.papermill
-- python38Packages.phik
-- python38Packages.qiskit-aer
-- python38Packages.qiskit-ibmq-provider
-- python38Packages.qiskit-ignis
-- python38Packages.qiskit-terra
-- python38Packages.stytra
-- python38Packages.vega
-- python38Packages.widgetsnbextension
-- python38Packages.zetup
-- python39Packages.Nikola
-- python39Packages.Pweave
-- python39Packages.ansible-kernel
-- python39Packages.batchspawner
-- python39Packages.cufflinks
-- python39Packages.dockerspawner
-- python39Packages.einops
-- python39Packages.holoviews
-- python39Packages.hvplot
-- python39Packages.intake
-- python39Packages.ipyvue
-- python39Packages.ipyvuetify
-- python39Packages.ipywidgets
-- python39Packages.jupyter
-- python39Packages.jupyter-server-mathjax
-- python39Packages.jupyter-sphinx
-- python39Packages.jupyter_server
-- python39Packages.jupyterhub
-- python39Packages.jupyterhub-ldapauthenticator
-- python39Packages.jupyterhub-systemdspawner
-- python39Packages.jupyterhub-tmpauthenticator
-- python39Packages.jupyterlab
-- python39Packages.jupyterlab-git
-- python39Packages.jupyterlab_launcher
-- python39Packages.jupyterlab_server
-- python39Packages.jupytext
-- python39Packages.kmapper
-- python39Packages.lightparam
-- python39Packages.livelossplot
-- python39Packages.modeled
-- python39Packages.moretools
-- python39Packages.nbclassic
-- python39Packages.nbclient
-- python39Packages.nbconflux
-- python39Packages.nbconvert
-- python39Packages.nbdime
-- python39Packages.nbsmoke
-- python39Packages.nbsphinx
-- python39Packages.nix-kernel
-- python39Packages.notebook
-- python39Packages.notedown
-- python39Packages.oauthenticator
-- python39Packages.papermill
-- python39Packages.phik
-- python39Packages.qiskit-aer
-- python39Packages.qiskit-ibmq-provider
-- python39Packages.qiskit-ignis
-- python39Packages.qiskit-terra
-- python39Packages.stytra
-- python39Packages.vega
-- python39Packages.widgetsnbextension
-- python39Packages.zetup
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
