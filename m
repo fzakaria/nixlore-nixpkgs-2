@@ -1,27 +1,27 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.pycairo: fix cross
-Date: Fri, 12 Nov 2021 17:00:38 +0000
-Message-ID: <145651.patch.c18332aed360@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python2.pkgs.pycairo: fix cross
+Date: Fri, 12 Nov 2021 17:00:39 +0000
+Message-ID: <145651.patch.95947f6dd765@nixpkgs.nixlore.dev>
 In-Reply-To: <145651@nixpkgs.nixlore.dev>
 References: <145651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145651/commits/c18332aed360857965ceebe7e389421d78f8181a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145651/commits/95947f6dd765d51729bb7e60bbb202b3ef5a1a9d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycairo/default.nix | 5 ++++-
- pkgs/top-level/python-packages.nix                  | 2 +-
+ pkgs/development/python-modules/pycairo/1.18.nix | 5 ++++-
+ pkgs/top-level/python2-packages.nix              | 2 +-
  2 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycairo/default.nix b/pkgs/development/python-modules/pycairo/default.nix
-index 587013e30f8c..85edbdb29b44 100644
---- a/pkgs/development/python-modules/pycairo/default.nix
-+++ b/pkgs/development/python-modules/pycairo/default.nix
-@@ -40,7 +40,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pycairo/1.18.nix b/pkgs/development/python-modules/pycairo/1.18.nix
+index 0a51c78c584d..9da4da1479c0 100644
+--- a/pkgs/development/python-modules/pycairo/1.18.nix
++++ b/pkgs/development/python-modules/pycairo/1.18.nix
+@@ -37,7 +37,10 @@ buildPythonPackage rec {
    ];
  
    mesonFlags = [
@@ -33,16 +33,16 @@ index 587013e30f8c..85edbdb29b44 100644
    ];
  
    meta = with lib; {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c688ca380e5d..abffa273bf7b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6182,7 +6182,7 @@ in {
-   pybullet = callPackage ../development/python-modules/pybullet { };
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index 3558cf2a2215..6ee041b0e53f 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -420,7 +420,7 @@ with self; with super; {
+   pyblosxom = callPackage ../development/python-modules/pyblosxom { };
  
-   pycairo = callPackage ../development/python-modules/pycairo {
+   pycairo = callPackage ../development/python-modules/pycairo/1.18.nix {
 -    inherit (pkgs) meson;
 +    inherit (pkgs.buildPackages) meson;
    };
  
-   pycallgraph = callPackage ../development/python-modules/pycallgraph { };
+   pycangjie = disabled pycangjie;
