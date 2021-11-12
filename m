@@ -1,71 +1,100 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.keyutils: fix cross
-Date: Fri, 12 Nov 2021 22:45:50 +0000
-Message-ID: <145652.rc748626733@nixpkgs.nixlore.dev>
-In-Reply-To: <145652.rc748503352@nixpkgs.nixlore.dev>
-References: <145652@nixpkgs.nixlore.dev> <145652.rc748503352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cachecontrol: 0.12.8 -> 0.12.10
+Date: Fri, 12 Nov 2021 22:47:17 +0000
+Message-ID: <145691.c967709752@nixpkgs.nixlore.dev>
+In-Reply-To: <145691@nixpkgs.nixlore.dev>
+References: <145691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145652#discussion_r748626733
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145691#issuecomment-967709752
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keyutils/default.nix b/pkgs/development/python-modules/keyutils/default.nix
-> @@ -12,6 +12,10 @@ buildPythonPackage rec {
-> [...]
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace setup.py --replace '"pytest-runner"' ""
-> +  '';
-> +
->    buildInputs = [ keyutils ];
->    checkInputs = [ pytest pytest-runner ];
+Result of `nixpkgs-review pr 145691` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-forgot that it needs pytestCheckHook.
-but it looks like pytestCheckHook is broken for this for some reason (even if pytest-runner is left in checkInputs)
-```diff
-diff --git a/pkgs/development/python-modules/keyutils/default.nix b/pkgs/development/python-modules/keyutils/default.nix
-index 21eeb11d136..cfabae3a3b4 100644
---- a/pkgs/development/python-modules/keyutils/default.nix
-+++ b/pkgs/development/python-modules/keyutils/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchFromGitHub, keyutils, pytest-runner, pytest }:
-+{ lib, buildPythonPackage, fetchFromGitHub, keyutils, pytestCheckHook }:
- 
- buildPythonPackage rec {
-   pname = "keyutils";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   '';
- 
-   buildInputs = [ keyutils ];
--  checkInputs = [ pytest pytest-runner ];
-+  checkInputs = [ pytestCheckHook ];
- 
-   meta = {
-     description = "A set of python bindings for keyutils";
-```
-```
-python3.9-keyutils> ============================= test session starts ==============================
-python3.9-keyutils> platform linux -- Python 3.9.6, pytest-6.2.5, py-1.10.0, pluggy-1.0.0
-python3.9-keyutils> rootdir: /build/source, configfile: setup.cfg
-python3.9-keyutils> collected 0 items / 1 error
-python3.9-keyutils> ==================================== ERRORS ====================================
-python3.9-keyutils> ____________________ ERROR collecting test/keyutils_test.py ____________________
-python3.9-keyutils> ImportError while importing test module '/build/source/test/keyutils_test.py'.
-python3.9-keyutils> Hint: make sure your test modules/packages have valid Python names.
-python3.9-keyutils> Traceback:
-python3.9-keyutils> /nix/store/8dxxjbiyxwkvh53q5kh6nydla2anacgi-python3-3.9.6/lib/python3.9/importlib/__init__.py:127: in import_module
-python3.9-keyutils>     return _bootstrap._gcd_import(name[level:], package, level)
-python3.9-keyutils> test/keyutils_test.py:23: in <module>
-python3.9-keyutils>     import keyutils
-python3.9-keyutils> keyutils/__init__.py:21: in <module>
-python3.9-keyutils>     from . import _keyutils
-python3.9-keyutils> E   ImportError: cannot import name '_keyutils' from partially initialized module 'keyutils' (most likely due to a circular import) (/build/source/keyutils/__init__.py)
-python3.9-keyutils> =========================== short test summary info ============================
-python3.9-keyutils> ERROR test/keyutils_test.py
-python3.9-keyutils> !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-python3.9-keyutils> =============================== 1 error in 0.06s ===============================
-```
+  6 packages marked as broken and skipped:
+
+- cwltool
+- python38Packages.schema-salad
+- python38Packages.tvdb_api
+- python39Packages.schema-salad
+- python39Packages.tvdb_api
+- tvnamer
+
+  1 package failed to build:
+
+- ioccheck
+
+  69 packages built:
+
+- cmake-language-server
+- cryptop
+- home-assistant
+- lexicon
+- mnamer
+- poetry2conda (python39Packages.poetry2conda)
+- python38Packages.aioeafm
+- python38Packages.aiogithubapi
+- python38Packages.aiomodernforms
+- python38Packages.aria2p
+- python38Packages.backoff
+- python38Packages.cachecontrol
+- python38Packages.censys
+- python38Packages.geocachingapi
+- python38Packages.hypothesis-auto
+- python38Packages.mapbox
+- python38Packages.myjwt
+- python38Packages.poetry
+- python38Packages.poetry2conda
+- python38Packages.pyairnow
+- python38Packages.pyiqvia
+- python38Packages.pyopenuv
+- python38Packages.pyprosegur
+- python38Packages.pysnow
+- python38Packages.pysychonaut
+- python38Packages.python-miio
+- python38Packages.questionary
+- python38Packages.requests-cache
+- python38Packages.scikit-bio
+- python38Packages.simplisafe-python
+- python38Packages.teslajsonpy
+- python38Packages.toonapi
+- python38Packages.url-normalize
+- python38Packages.velbus-aio
+- python38Packages.versionfinder
+- python38Packages.wled
+- python38Packages.yalesmartalarmclient
+- python39Packages.aioeafm
+- python39Packages.aiogithubapi
+- python39Packages.aiomodernforms
+- python39Packages.aria2p
+- python39Packages.backoff
+- python39Packages.cachecontrol
+- python39Packages.censys
+- python39Packages.geocachingapi
+- python39Packages.hypothesis-auto
+- python39Packages.mapbox
+- python39Packages.myjwt
+- python39Packages.poetry
+- python39Packages.pyairnow
+- python39Packages.pyiqvia
+- python39Packages.pyopenuv
+- python39Packages.pyprosegur
+- python39Packages.pysnow
+- python39Packages.pysychonaut
+- python39Packages.python-miio
+- python39Packages.questionary
+- python39Packages.requests-cache
+- python39Packages.scikit-bio
+- python39Packages.simplisafe-python
+- python39Packages.teslajsonpy
+- python39Packages.toonapi
+- python39Packages.url-normalize
+- python39Packages.velbus-aio
+- python39Packages.versionfinder
+- python39Packages.wled
+- python39Packages.yalesmartalarmclient
+- tebreak
+- theharvester
