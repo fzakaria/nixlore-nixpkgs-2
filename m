@@ -1,27 +1,17 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.keyutils: fix cross
-Date: Fri, 12 Nov 2021 18:30:13 +0000
-Message-ID: <145652.rc748503352@nixpkgs.nixlore.dev>
-In-Reply-To: <145652.patch.4ab362f760d6@nixpkgs.nixlore.dev>
-References: <145652@nixpkgs.nixlore.dev> <145652.patch.4ab362f760d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: remove all extra pkgs
+Date: Fri, 12 Nov 2021 18:31:59 +0000
+Message-ID: <145649.r805115098@nixpkgs.nixlore.dev>
+In-Reply-To: <145649@nixpkgs.nixlore.dev>
+References: <145649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145652#discussion_r748503352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145649#pullrequestreview-805115098
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keyutils/default.nix b/pkgs/development/python-modules/keyutils/default.nix
-> @@ -12,6 +12,10 @@ buildPythonPackage rec {
-> [...]
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace setup.py --replace '"pytest-runner"' ""
-> +  '';
-> +
->    buildInputs = [ keyutils ];
->    checkInputs = [ pytest pytest-runner ];
+Approved.
 
-Runner can be removed as it's not needed
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
