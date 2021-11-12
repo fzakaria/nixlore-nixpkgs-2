@@ -1,17 +1,31 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl88xxau-aircrack: fix build for linux 5.15
-Date: Fri, 12 Nov 2021 22:53:56 +0000
-Message-ID: <145697.c967712480@nixpkgs.nixlore.dev>
-In-Reply-To: <145697@nixpkgs.nixlore.dev>
-References: <145697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Add patch to fix incorrect permissions on samba >= 2.0.5
+Date: Fri, 12 Nov 2021 22:54:42 +0000
+Message-ID: <145573.rc748629532@nixpkgs.nixlore.dev>
+In-Reply-To: <145573.patch.70ad930d2b6f@nixpkgs.nixlore.dev>
+References: <145573@nixpkgs.nixlore.dev> <145573.patch.70ad930d2b6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145697#issuecomment-967712480
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145573#discussion_r748629532
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -86,6 +86,14 @@ stdenv.mkDerivation rec {
+> [...]
+>      ./fix-qemu-ga.patch
+>      ./9p-ignore-noatime.patch
+> +    # Fix qemu writing `smb.conf` incorrectly, breaking
+> +    # `-net user,smb=/dir` mounts on samba >= 2.0.5.
+> +    # Remove when https://lists.gnu.org/archive/html/qemu-devel/2021-02/msg07156.html is merged and available
+> +    (fetchpatch {
+> +      name = "net-slirp-Fix-incorrect-permissions-on-samba-2.0.5.patch";
+> +      url = "https://github.com/nh2/qemu/commit/de30898a738bd073593d20930496ef63e54d62a3.patch";
 
-The latest tagged release does compiles successfully with a 5.15 kernel, though only if we remove the 5.12 kernel patch, so I have done this.
+```suggestion
+      url = "https://github.com/qemu/qemu/commit/de30898a738bd073593d20930496ef63e54d62a3.patch";
+```
+
+makes it easier to track when it is merged.
