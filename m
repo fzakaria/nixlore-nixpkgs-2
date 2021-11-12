@@ -1,19 +1,29 @@
 From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] meson: 0.57.1 -> 0.60.3, gst-plugins-base 1.18.4 -> 1.18.5
-Date: Fri, 12 Nov 2021 21:03:58 +0000
-Message-ID: <144779.c967552406@nixpkgs.nixlore.dev>
-In-Reply-To: <144779@nixpkgs.nixlore.dev>
-References: <144779@nixpkgs.nixlore.dev>
+Date: Fri, 12 Nov 2021 21:25:20 +0000
+Message-ID: <144779.rc748594428@nixpkgs.nixlore.dev>
+In-Reply-To: <144779.patch.a1dac211ae28@nixpkgs.nixlore.dev>
+References: <144779@nixpkgs.nixlore.dev> <144779.patch.a1dac211ae28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144779#issuecomment-967552406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144779#discussion_r748594428
 X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay on this, I got distracted and there was an upstream change to meson that required updating one of the patches (I'll annotate that in case anyone wants to review that).
+> diff --git a/pkgs/development/tools/build-managers/meson/gir-fallback-path.patch b/pkgs/development/tools/build-managers/meson/gir-fallback-path.patch
+> @@ -1,17 +1,24 @@
+> [...]
+>  +++ b/mesonbuild/modules/gnome.py
+> -@@ -913,6 +913,14 @@ class GnomeModule(ExtensionModule):
+> +@@ -922,6 +922,19 @@ class GnomeModule(ExtensionModule):
+> +             raise MesonException('fatal_warnings keyword argument must be a boolean')
+>           if fatal_warnings:
+>               scan_command.append('--warn-error')
+> - 
+> -+        if len(set([girtarget.get_custom_install_dir() for girtarget in girtargets])) > 1:
 
-Also, there is a pretty big change in meson 0.60; unknown options passed to `meson configure` and `meson setup` are not fatal. Options that are intended to be deprecated now should be configured as such in the `meson_options.txt`.
+Upstream added type hinting to the get_custom_install_dir function so now it is a optional type containing a tupple (str,bool). This change also changed the default/null case; previously the default return value would be [None] but now the default case is simple an empty list [].
 
-Practically this means that a lot more projects are going to break because it's been a common problem that packages accumulate meson build options more than we remove old/non-existent options. This means that this change will help us clean up a lot of packages but it also is going to be more hydra failures to fix even if the process is straightforward.
+If a python-guru knows how to handle a empty set within a list comprehension, we could certainly make this less verbose. Also if anyone has any preference on how the patch is written such as how the empty list check is done or anything like that, I'm all ears.
