@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] igraph: 0.9.4 -> 0.9.5
-Date: Fri, 12 Nov 2021 07:16:42 +0000
-Message-ID: <145592.c966878611@nixpkgs.nixlore.dev>
-In-Reply-To: <145592@nixpkgs.nixlore.dev>
-References: <145592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.62.1 -> 1.62.2
+Date: Fri, 12 Nov 2021 07:20:26 +0000
+Message-ID: <145568.c966880386@nixpkgs.nixlore.dev>
+In-Reply-To: <145568@nixpkgs.nixlore.dev>
+References: <145568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145592#issuecomment-966878611
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145568#issuecomment-966880386
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks `python3Packages.cozy` (which I'm not fixing cause it's not https://pypi.org/project/Cozy/ and shouldn't be in `pythonPackages` anyway).
-cc @MostAwesomeDude
+vscode and vscode-fhs basic functionality looks good on x86_64 NixOS.
