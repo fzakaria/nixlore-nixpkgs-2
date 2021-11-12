@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud22: 22.2.0 -> 22.2.1
-Date: Fri, 12 Nov 2021 14:28:57 +0000
-Message-ID: <145560.c967159460@nixpkgs.nixlore.dev>
-In-Reply-To: <145560@nixpkgs.nixlore.dev>
-References: <145560@nixpkgs.nixlore.dev>
+Subject: Re: postcss-cli fails to start, unable to find postcss package
+Date: Fri, 12 Nov 2021 14:33:26 +0000
+Message-ID: <145618.c967162666@nixpkgs.nixlore.dev>
+In-Reply-To: <145618@nixpkgs.nixlore.dev>
+References: <145618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145560#issuecomment-967159460
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145618#issuecomment-967162666
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix is probably coming from https://github.com/nextcloud/server/pull/29682, and it's not clear yet whether there is a hotfix release.
+I spent quite some time trying to figure this out but I just don't understand Node.js well enough to fix this, sorry.
