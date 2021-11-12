@@ -1,55 +1,52 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python3Packages.qiskit-machine-learning: init at 0.2.1
-Date: Fri, 12 Nov 2021 03:51:44 +0000
-Message-ID: <145580.patch.11670aa1654a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python3Packages.qiskit-nature: init at 0.2.2
+Date: Fri, 12 Nov 2021 03:51:45 +0000
+Message-ID: <145580.patch.b91e3c0d996b@nixpkgs.nixlore.dev>
 In-Reply-To: <145580@nixpkgs.nixlore.dev>
 References: <145580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/11670aa1654aba068b7e49d9e62edbd26fcff891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/b91e3c0d996b27cf1615f235b3ef867799b0a65d
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../qiskit-machine-learning/default.nix       | 87 +++++++++++++++++++
+ .../python-modules/qiskit-nature/default.nix  | 80 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 89 insertions(+)
- create mode 100644 pkgs/development/python-modules/qiskit-machine-learning/default.nix
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qiskit-nature/default.nix
 
-diff --git a/pkgs/development/python-modules/qiskit-machine-learning/default.nix b/pkgs/development/python-modules/qiskit-machine-learning/default.nix
+diff --git a/pkgs/development/python-modules/qiskit-nature/default.nix b/pkgs/development/python-modules/qiskit-nature/default.nix
 new file mode 100644
-index 000000000000..a2006079c195
+index 000000000000..09941fcdd448
 --- /dev/null
-+++ b/pkgs/development/python-modules/qiskit-machine-learning/default.nix
-@@ -0,0 +1,87 @@
++++ b/pkgs/development/python-modules/qiskit-nature/default.nix
+@@ -0,0 +1,80 @@
 +{ lib
 +, pythonOlder
-+, pythonAtLeast
 +, buildPythonPackage
 +, fetchFromGitHub
-+, fetchpatch
 +  # Python Inputs
-+, fastdtw
++, h5py
 +, numpy
 +, psutil
 +, qiskit-terra
++, retworkx
 +, scikit-learn
-+, sparse
-+  # Optional inputs
-+, withTorch ? true
-+, pytorch
++, scipy
++, withPyscf ? false
++, pyscf
 +  # Check Inputs
 +, pytestCheckHook
 +, ddt
-+, pytest-timeout
-+, qiskit-aer
++, pylatexenc
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "qiskit-machine-learning";
-+  version = "0.2.1";
++  pname = "qiskit-nature";
++  version = "0.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
@@ -57,49 +54,45 @@ index 000000000000..a2006079c195
 +    owner = "qiskit";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-2dfrkNZYSaXwiOCaRrPckq4BllANgc6BogyBcP0vosY=";
++    sha256 = "sha256-nQbvH911Gt4KddG23qwmiXfRJTWwVEsrzPvuTQfy4FY=";
 +  };
 +
++  postPatch = ''
++    substituteInPlace requirements.txt --replace "h5py<3.3" "h5py"
++  '';
++
 +  propagatedBuildInputs = [
-+    fastdtw
++    h5py
 +    numpy
 +    psutil
 +    qiskit-terra
++    retworkx
 +    scikit-learn
-+    sparse
-+  ] ++ lib.optional withTorch pytorch;
++    scipy
++  ] ++ lib.optional withPyscf pyscf;
 +
-+  doCheck = false;  # TODO: enable. Tests fail on unstable due to some multithreading issue?
 +  checkInputs = [
 +    pytestCheckHook
-+    pytest-timeout
 +    ddt
-+    qiskit-aer
++    pylatexenc
 +  ];
 +
-+  pythonImportsCheck = [ "qiskit_machine_learning" ];
++  pythonImportsCheck = [ "qiskit_nature" ];
 +
 +  pytestFlagsArray = [
 +    "--durations=10"
-+    "--showlocals"
-+    "-vv"
-+    "--ignore=test/connectors/test_torch_connector.py"  # TODO: fix, get multithreading errors with python3.9, segfaults
++  ] ++ lib.optionals (!withPyscf) [
++    "--ignore=test/algorithms/excited_state_solvers/test_excited_states_eigensolver.py"
 +  ];
++
 +  disabledTests = [
-+    # Slow tests >10 s
-+    "test_readme_sample"
-+    "test_vqr_8"
-+    "test_vqr_7"
-+    "test_qgan_training_cg"
-+    "test_vqc_4"
-+    "test_classifier_with_circuit_qnn_and_cross_entropy_4"
-+    "test_vqr_4"
-+    "test_regressor_with_opflow_qnn_4"
-+    "test_qgan_save_model"
-+    "test_qgan_training_analytic_gradients"
-+    "test_qgan_training_run_algo_numpy"
-+    "test_ad_hoc_data"
-+    "test_qgan_training"
++    # small math error < 0.05 (< 9e-6 %)
++    "test_vqe_uvccsd_factory"
++    # unsure of failure reason. Might be related to recent cvxpy update?
++    "test_two_qubit_reduction"
++  ] ++ lib.optionals (!withPyscf) [
++    "test_h2_bopes_sampler"
++    "test_potential_interface"
 +  ];
 +
 +  meta = with lib; {
@@ -112,14 +105,14 @@ index 000000000000..a2006079c195
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ce19c4508895..4ce522823034 100644
+index 4ce522823034..5066e5a36b46 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7913,6 +7913,8 @@ in {
+@@ -7915,6 +7915,8 @@ in {
  
-   qiskit-ignis = callPackage ../development/python-modules/qiskit-ignis { };
+   qiskit-machine-learning = callPackage ../development/python-modules/qiskit-machine-learning { };
  
-+  qiskit-machine-learning = callPackage ../development/python-modules/qiskit-machine-learning { };
++  qiskit-nature = callPackage ../development/python-modules/qiskit-nature { };
 +
    qiskit-optimization = callPackage ../development/python-modules/qiskit-optimization { };
  
