@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-configurable: rename from vim_configurable
-Date: Fri, 12 Nov 2021 20:46:11 +0000
-Message-ID: <145351.c967523205@nixpkgs.nixlore.dev>
-In-Reply-To: <145351@nixpkgs.nixlore.dev>
-References: <145351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Cleanup2
+Date: Fri, 12 Nov 2021 20:58:06 +0000
+Message-ID: <145410.rc748581615@nixpkgs.nixlore.dev>
+In-Reply-To: <145410.rc746969274@nixpkgs.nixlore.dev>
+References: <145410@nixpkgs.nixlore.dev> <145410.rc746969274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145351#issuecomment-967523205
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145410#discussion_r748581615
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any objections to merging? @teto
+> diff --git a/pkgs/tools/networking/easyrsa/2.x.nix b/pkgs/tools/networking/easyrsa/2.x.nix
+> @@ -22,7 +32,7 @@ stdenv.mkDerivation {
+>      for prog in $(find "$out/share/easy-rsa" -executable -type f); do
+>        makeWrapper "$prog" "$out/bin/$(basename $prog)" \
+>          --set EASY_RSA "$out/share/easy-rsa" \
+> -        --set OPENSSL "${openssl.bin}/bin/openssl" \
+> +        --set OPENSSL "${lib.getLib openssl}/bin/openssl" \
+
+Thanks, you are right
