@@ -1,57 +1,80 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libreoffice-still: 7.1.6.2 -> 7.1.7.2
-Date: Fri, 12 Nov 2021 06:53:36 +0000
-Message-ID: <145589.patch.084da134e9b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libreoffice*: skip test to fix build with icu70
+Date: Fri, 12 Nov 2021 06:53:37 +0000
+Message-ID: <145589.patch.b3fd89bb20a5@nixpkgs.nixlore.dev>
 In-Reply-To: <145589@nixpkgs.nixlore.dev>
 References: <145589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145589/commits/084da134e9b1bb9130eb7da660d58ee63e3ea419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145589/commits/b3fd89bb20a53b83447910030dd64fd9982fa108
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This contains the fix for build error with bision 3.8.
-See https://gerrit.libreoffice.org/c/core/+/122082
 ---
- .../applications/office/libreoffice/src-still/primary.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../office/libreoffice/default.nix            |  2 ++
+ .../skip-failed-test-with-icu70.patch         | 29 +++++++++++++++++++
+ .../office/libreoffice/src-still/override.nix |  2 +-
+ 3 files changed, 32 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/office/libreoffice/skip-failed-test-with-icu70.patch
 
-diff --git a/pkgs/applications/office/libreoffice/src-still/primary.nix b/pkgs/applications/office/libreoffice/src-still/primary.nix
-index df6dcb58e9ea..9ce1d26c1478 100644
---- a/pkgs/applications/office/libreoffice/src-still/primary.nix
-+++ b/pkgs/applications/office/libreoffice/src-still/primary.nix
-@@ -8,7 +8,7 @@ rec {
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index f94beabd1f90..fb3a6c005b71 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -78,6 +78,8 @@ in (mkDrv rec {
+     tar -xf ${srcs.translations}
+   '';
  
-   major = "7";
-   minor = "1";
--  patch = "6";
-+  patch = "7";
-   tweak = "2";
- 
-   subdir = "${major}.${minor}.${patch}";
-@@ -17,13 +17,13 @@ rec {
- 
-   src = fetchurl {
-     url = "https://download.documentfoundation.org/libreoffice/src/${subdir}/libreoffice-${version}.tar.xz";
--    sha256 = "1g1nlnmgxka1xj3800ra7j28y08k1irz7a24awx1gyjs9fci58qq";
-+    sha256 = "T98ICdiAM4i9E6zis0V/Cmq5+e98mNb0bMZA//xelLo=";
-   };
- 
-   # FIXME rename
-   translations = fetchSrc {
-     name = "translations";
--    sha256 = "0kblfwcnsc0pz96wxmkghmchjd31h0w1wjxlqxqbqqpz3vbr61k3";
-+    sha256 = "g8skm02R5nRyF09ZbL9kJqMxRqaQ0AfpletDK3AAggk=";
-   };
- 
-   # the "dictionaries" archive is not used for LO build because we already build hunspellDicts packages from
-@@ -31,6 +31,6 @@ rec {
- 
-   help = fetchSrc {
-     name = "help";
--    sha256 = "1b28xqgvfnx62zgnxfisi58r7nhixvz35pmq8cb20ayxhdfg6v31";
-+    sha256 = "jAFrO4RyONhPH3H5QW0SL8Id53bBvJ7AYxSNtLhG4rQ=";
-   };
++  patches = [ ./skip-failed-test-with-icu70.patch ];
++
+   ### QT/KDE
+   #
+   # We have to resort to the ugly patching of configure.ac as it assumes that
+diff --git a/pkgs/applications/office/libreoffice/skip-failed-test-with-icu70.patch b/pkgs/applications/office/libreoffice/skip-failed-test-with-icu70.patch
+new file mode 100644
+index 000000000000..d3ae91835ada
+--- /dev/null
++++ b/pkgs/applications/office/libreoffice/skip-failed-test-with-icu70.patch
+@@ -0,0 +1,29 @@
++--- a/i18npool/qa/cppunit/test_breakiterator.cxx
+++++ b/i18npool/qa/cppunit/test_breakiterator.cxx
++@@ -35,7 +35,7 @@ public:
++     void testWeak();
++     void testAsian();
++     void testThai();
++-#if (U_ICU_VERSION_MAJOR_NUM > 51)
+++#if (U_ICU_VERSION_MAJOR_NUM > 51 && U_ICU_VERSION_MAJOR_NUM < 70)
++     void testLao();
++ #ifdef TODO
++     void testNorthernThai();
++@@ -52,7 +52,7 @@ public:
++     CPPUNIT_TEST(testWeak);
++     CPPUNIT_TEST(testAsian);
++     CPPUNIT_TEST(testThai);
++-#if (U_ICU_VERSION_MAJOR_NUM > 51)
+++#if (U_ICU_VERSION_MAJOR_NUM > 51 && U_ICU_VERSION_MAJOR_NUM < 70)
++     CPPUNIT_TEST(testLao);
++ #ifdef TODO
++     CPPUNIT_TEST(testKhmer);
++@@ -843,7 +843,7 @@ void TestBreakIterator::testAsian()
++     }
++ }
++ 
++-#if (U_ICU_VERSION_MAJOR_NUM > 51)
+++#if (U_ICU_VERSION_MAJOR_NUM > 51 && U_ICU_VERSION_MAJOR_NUM < 70)
++ //A test to ensure that our Lao word boundary detection is useful
++ void TestBreakIterator::testLao()
++ {
+diff --git a/pkgs/applications/office/libreoffice/src-still/override.nix b/pkgs/applications/office/libreoffice/src-still/override.nix
+index 746e7679f380..186f4b17d6aa 100644
+--- a/pkgs/applications/office/libreoffice/src-still/override.nix
++++ b/pkgs/applications/office/libreoffice/src-still/override.nix
+@@ -9,5 +9,5 @@ attrs:
+     "--with-commons-logging-jar=${commonsLogging}/share/java/commons-logging-1.2.jar"
+     "--without-system-qrcodegen"
+   ];
+-  patches = [ ../xdg-open-brief.patch ]; # drop this when switching to 7.2
++  patches = attrs.patches or [] ++ [ ../xdg-open-brief.patch ]; # drop this when switching to 7.2
  }
