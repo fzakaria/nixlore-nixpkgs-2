@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.regex: 2021.10.8 -> 2021.11.10
-Date: Fri, 12 Nov 2021 15:45:44 +0000
-Message-ID: <145477.merged.1636731944@nixpkgs.nixlore.dev>
-In-Reply-To: <145477@nixpkgs.nixlore.dev>
-References: <145477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knockknock: enable on darwin
+Date: Fri, 12 Nov 2021 15:46:11 +0000
+Message-ID: <145469.rc748391740@nixpkgs.nixlore.dev>
+In-Reply-To: <145469.rc747896323@nixpkgs.nixlore.dev>
+References: <145469@nixpkgs.nixlore.dev> <145469.rc747896323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145477
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145469#discussion_r748391740
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3bf88aeea17f97d73a097e979f474fb4540ee01e.
+> diff --git a/pkgs/tools/security/knockknock/default.nix b/pkgs/tools/security/knockknock/default.nix
+> @@ -1,14 +1,13 @@
+>  { lib, fetchFromGitHub, python2Packages, hping }:
+> -let
+> -  rev  = "bf14bbff";
+> -in python2Packages.buildPythonApplication rec {
+> -  pname = "knockknock-r";
+> -  version = rev;
+> +
+> +python2Packages.buildPythonApplication rec {
+
+Yeah, I understand.
+
+Still, until this happens I don't see the issue of allowing this package to build on more platforms. It is not like the diff was huge or any patches were needed.
+
+Actually, most of the changes in this PR were small clean-ups.
