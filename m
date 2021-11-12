@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_stdenv:_let_aarch64_use_gcc_=E2=89=A510?=
-Date: Tue, 09 Nov 2021 19:21:31 +0000
-Message-ID: <108305.c964461285@nixpkgs.nixlore.dev>
-In-Reply-To: <108305@nixpkgs.nixlore.dev>
-References: <108305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yarn2nix: updates from nix-community/yarn2nix
+Date: Fri, 12 Nov 2021 10:08:51 +0000
+Message-ID: <108138.c966979091@nixpkgs.nixlore.dev>
+In-Reply-To: <108138@nixpkgs.nixlore.dev>
+References: <108138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108305#issuecomment-964461285
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108138#issuecomment-966979091
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I’m trying to link to this from my `yarn2nix`’s Readme, but it look like there is no readme, no manual section, nothing documenting this tool. What do?
