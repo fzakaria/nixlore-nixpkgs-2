@@ -1,16 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: avoid extra lines in pam files
-Date: Fri, 12 Nov 2021 22:57:49 +0000
-Message-ID: <145574.c967713815@nixpkgs.nixlore.dev>
-In-Reply-To: <145574@nixpkgs.nixlore.dev>
-References: <145574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiohttp: 3.7.4.post0 -> 3.8.0
+Date: Fri, 12 Nov 2021 22:58:37 +0000
+Message-ID: <145602.merged.1636757917@nixpkgs.nixlore.dev>
+In-Reply-To: <145602@nixpkgs.nixlore.dev>
+References: <145602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145574#issuecomment-967713815
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145602
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit name should be
-`nixos/pam: avoid extra lines in pam files`
+Merged into staging as ba58d00fedd66b245aead78475203a852460bea5.
