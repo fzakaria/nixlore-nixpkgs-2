@@ -1,15 +1,27 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang fails to build a shared library with atomics on linux
-Date: Thu, 28 Oct 2021 16:34:53 +0000
-Message-ID: <91285.c954012423@nixpkgs.nixlore.dev>
-In-Reply-To: <91285@nixpkgs.nixlore.dev>
-References: <91285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dask-yarn: init at 0.8.1
+Date: Fri, 12 Nov 2021 16:36:33 +0000
+Message-ID: <91267.rc748429275@nixpkgs.nixlore.dev>
+In-Reply-To: <91267.rc707898956@nixpkgs.nixlore.dev>
+References: <91267@nixpkgs.nixlore.dev> <91267.rc707898956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91285#issuecomment-954012423
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91267#discussion_r748429275
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue!
+> diff --git a/pkgs/development/python-modules/dask-yarn/default.nix b/pkgs/development/python-modules/dask-yarn/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +buildPythonPackage rec {
+> +  version = "0.8.1";
+> +  pname = "dask-yarn";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1vdlzk3sgi77hpfl3k89ln6qk2m6zqb8hdfcrgw08q6awb97rfj4";
+> +  };
+
+anyway please also add a pythonImportsCheck.
