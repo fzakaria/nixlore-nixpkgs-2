@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager: init at 0.5.0
-Date: Fri, 12 Nov 2021 17:03:31 +0000
-Message-ID: <136693.rc748447849@nixpkgs.nixlore.dev>
-In-Reply-To: <136693.patch.4c3783cbf52c@nixpkgs.nixlore.dev>
-References: <136693@nixpkgs.nixlore.dev> <136693.patch.4c3783cbf52c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wafHook: always enable parallel building
+Date: Fri, 12 Nov 2021 22:07:06 +0000
+Message-ID: <136641.c967659925@nixpkgs.nixlore.dev>
+In-Reply-To: <136641@nixpkgs.nixlore.dev>
+References: <136641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136693#discussion_r748447849
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136641#issuecomment-967659925
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/matrix-alertmanager/update.nix b/pkgs/servers/monitoring/matrix-alertmanager/update.nix
-> @@ -0,0 +1,35 @@
-> +{ lib, writeShellScript
-> +, coreutils, jq, common-updater-scripts
-> +, curl, wget, gnugrep, yarn, prefetch-yarn-deps
-> +}:
-> +
-> +writeShellScript "update-matrix-alertmanager" ''
+Sorry for the long delay, I didn't find the time to follow this up earlier.
 
-Why are we not using a shell script with a nix-shell shebang?
+> One thing: this needs to be rebased to staging, and, if possible, I would add a mention to the release notes.
+
+I rebased the branch onto staging and added a few words to the 21.11 release notes. Sorry for the noise due to the rebase. Hopefully this is better now.
