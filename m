@@ -1,36 +1,43 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferdi: 5.6.2 -> 5.6.3
-Date: Fri, 12 Nov 2021 00:18:02 +0000
-Message-ID: <145569.patch.ed5516072847@nixpkgs.nixlore.dev>
-In-Reply-To: <145569@nixpkgs.nixlore.dev>
-References: <145569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curlie: 1.6.2 -> 1.6.7
+Date: Fri, 12 Nov 2021 00:27:03 +0000
+Message-ID: <145570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145569/commits/ed5516072847ffd66f640e8d927dd2db17decf83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145570
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/getferdi/ferdi/releases/tag/v5.6.3
----
- .../networking/instant-messengers/ferdi/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/ferdi/default.nix b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-index 05ba66f93703..a1c63cc9837f 100644
---- a/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-@@ -17,10 +17,10 @@ in
- mkFranzDerivation' rec {
-   pname = "ferdi";
-   name = "Ferdi";
--  version = "5.6.2";
-+  version = "5.6.3";
-   src = fetchurl {
-     url = "https://github.com/getferdi/ferdi/releases/download/v${version}/ferdi_${version}_amd64.deb";
--    sha256 = "sha256-8rB7SnaIaeCXAaKELNO1CnxpV8TyeKRCVamwpATeia4=";
-+    sha256 = "sha256-cfX3x0ZRxT6sxMm20uL8lKhMbrI/yiCHVrBTPKIlDSE=";
-   };
-   extraBuildInputs = [ xorg.libxshmfence ];
-   meta = with lib; {
+###### Motivation for this change
+ChangeLog:
+* https://github.com/rs/curlie/releases/tag/v1.6.5
+* https://github.com/rs/curlie/releases/tag/v1.6.6
+* https://github.com/rs/curlie/releases/tag/v1.6.7
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145570
+base-commit: e7f0ed16c47e93456bf3f15985232b552b3dd2fa
