@@ -1,36 +1,40 @@
 From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bazel_4 install check fails on aarch64-darwin
-Date: Fri, 12 Nov 2021 06:42:03 +0000
-Message-ID: <145587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel_4: disable install check on aarch64-darwin
+Date: Fri, 12 Nov 2021 06:44:54 +0000
+Message-ID: <145588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145588
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable `doInstallCheck` in `bazel_4`
-2. Build on `aarch64-darwin`
+###### Motivation for this change
 
-### Expected behavior
-Build succeeds.
+As noted in https://github.com/NixOS/nixpkgs/issues/134758 and https://github.com/NixOS/nixpkgs/issues/145587 the install check fails on `aarch64-darwin`, but the binary works correctly.
 
-### Additional context
-https://github.com/NixOS/nixpkgs/issues/134758
+###### Things done
 
-### Notify maintainers
-@mboes 
-
-### Metadata
- - system: `"aarch64-darwin"`
- - host os: `Darwin 20.6.0, macOS 11.5.2`
- - multi-user?: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixpkgs-21.11.pre309670.253aecf69ed"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/145587
+GitHub: https://github.com/NixOS/nixpkgs/pull/145588
+base-commit: 92c881b6a72abce5bb2f5db3f903b4871d13aaa9
