@@ -1,42 +1,63 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitcoin: build with boost 1.7x + fix build on darwin
-Date: Fri, 12 Nov 2021 21:18:38 +0000
-Message-ID: <145684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitcoin: fix build on Darwin
+Date: Fri, 12 Nov 2021 21:18:39 +0000
+Message-ID: <145684.patch.201661a628cc@nixpkgs.nixlore.dev>
+In-Reply-To: <145684@nixpkgs.nixlore.dev>
+References: <145684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145684/commits/201661a628ccc8c78f96f64ecd4e5546962e0f55
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- that's what upstream is doing: https://github.com/bitcoin/bitcoin/blob/master/depends/packages/boost.mk#L2
-- this fixes the build on Darwin
+- use boost 1.7x - that's what upstream is doing anyway
 - use autoSignDarwinBinariesHook on aarch64-darwin
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145684
-base-commit: 6bc93a1b9c020dff9b9617e3008d6f79a393f900
+ pkgs/applications/blockchains/bitcoin/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix                   | 4 ++++
+ 2 files changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
+index 7a0237ed2b15..7253d3dff377 100644
+--- a/pkgs/applications/blockchains/bitcoin/default.nix
++++ b/pkgs/applications/blockchains/bitcoin/default.nix
+@@ -5,6 +5,7 @@
+ , pkg-config
+ , util-linux
+ , hexdump
++, autoSignDarwinBinariesHook
+ , wrapQtAppsHook ? null
+ , boost
+ , libevent
+@@ -47,6 +48,7 @@ stdenv.mkDerivation rec {
+     [ autoreconfHook pkg-config ]
+     ++ optionals stdenv.isLinux [ util-linux ]
+     ++ optionals stdenv.isDarwin [ hexdump ]
++    ++ optionals (stdenv.isDarwin && stdenv.isAarch64) [ autoSignDarwinBinariesHook ]
+     ++ optionals withGui [ wrapQtAppsHook ];
+ 
+   buildInputs = [ boost libevent miniupnpc zeromq zlib ]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 551cb4e01572..717e2c5d05e5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29486,13 +29486,17 @@ with pkgs;
+   balanceofsatoshis = nodePackages.balanceofsatoshis;
+ 
+   bitcoin  = libsForQt5.callPackage ../applications/blockchains/bitcoin {
++    boost = boost17x;
+     miniupnpc = miniupnpc_2;
+     withGui = true;
++    inherit (darwin) autoSignDarwinBinariesHook;
+   };
+ 
+   bitcoind = callPackage ../applications/blockchains/bitcoin {
++    boost = boost17x;
+     miniupnpc = miniupnpc_2;
+     withGui = false;
++    inherit (darwin) autoSignDarwinBinariesHook;
+   };
+ 
+   bitcoind-knots = callPackage ../applications/blockchains/bitcoin-knots { miniupnpc = miniupnpc_2; };
