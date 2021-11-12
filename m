@@ -1,15 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topicctl: init at 1.1.1
-Date: Fri, 12 Nov 2021 23:19:03 +0000
-Message-ID: <145360.merged.1636759143@nixpkgs.nixlore.dev>
-In-Reply-To: <145360@nixpkgs.nixlore.dev>
-References: <145360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.13.13 -> 0.13.15
+Date: Fri, 12 Nov 2021 23:27:12 +0000
+Message-ID: <145080.rc748638994@nixpkgs.nixlore.dev>
+In-Reply-To: <145080.rc744889134@nixpkgs.nixlore.dev>
+References: <145080@nixpkgs.nixlore.dev> <145080.rc744889134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145360
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145080#discussion_r748638994
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a48d66049968df818dfaa6fdfde38937cbea856c.
+> diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
+> @@ -9,15 +9,15 @@ in
+>  buildGoModule rec {
+>    pname = "faas-cli";
+>    # When updating version change rev.
+> -  version = "0.13.13";
+> -  rev = "72816d486cf76c3089b915dfb0b66b85cf096634";
+> +  version = "0.13.15";
+> +  rev = "b562392b12a78a11bcff9c6fca5a47146ea2ba0a";
+>    platform = faasPlatform stdenv.targetPlatform;
+
+I think if we inline it in line 33 there is no potential for confusion.
