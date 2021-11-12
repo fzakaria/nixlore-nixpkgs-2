@@ -1,50 +1,55 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python3Packages.qiskit-optimization: init at 0.2.3
-Date: Fri, 12 Nov 2021 03:51:43 +0000
-Message-ID: <145580.patch.e2f7f24fc998@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3Packages.qiskit-machine-learning: init at 0.2.1
+Date: Fri, 12 Nov 2021 03:51:44 +0000
+Message-ID: <145580.patch.11670aa1654a@nixpkgs.nixlore.dev>
 In-Reply-To: <145580@nixpkgs.nixlore.dev>
 References: <145580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/e2f7f24fc9981d4d559e12a7a3cf58c8de2816a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/11670aa1654aba068b7e49d9e62edbd26fcff891
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../qiskit-optimization/default.nix           | 63 +++++++++++++++++++
+ .../qiskit-machine-learning/default.nix       | 87 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/qiskit-optimization/default.nix
+ 2 files changed, 89 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qiskit-machine-learning/default.nix
 
-diff --git a/pkgs/development/python-modules/qiskit-optimization/default.nix b/pkgs/development/python-modules/qiskit-optimization/default.nix
+diff --git a/pkgs/development/python-modules/qiskit-machine-learning/default.nix b/pkgs/development/python-modules/qiskit-machine-learning/default.nix
 new file mode 100644
-index 000000000000..5d9ae3d4375f
+index 000000000000..a2006079c195
 --- /dev/null
-+++ b/pkgs/development/python-modules/qiskit-optimization/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/qiskit-machine-learning/default.nix
+@@ -0,0 +1,87 @@
 +{ lib
 +, pythonOlder
++, pythonAtLeast
 +, buildPythonPackage
 +, fetchFromGitHub
++, fetchpatch
 +  # Python Inputs
-+, decorator
-+, docplex
-+, networkx
++, fastdtw
 +, numpy
++, psutil
 +, qiskit-terra
-+, scipy
++, scikit-learn
++, sparse
++  # Optional inputs
++, withTorch ? true
++, pytorch
 +  # Check Inputs
 +, pytestCheckHook
 +, ddt
-+, pylatexenc
++, pytest-timeout
 +, qiskit-aer
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "qiskit-optimization";
-+  version = "0.2.3";
++  pname = "qiskit-machine-learning";
++  version = "0.2.1";
 +
 +  disabled = pythonOlder "3.6";
 +
@@ -52,31 +57,50 @@ index 000000000000..5d9ae3d4375f
 +    owner = "qiskit";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-y/j/cerzMAKVjehh1LUqYe1Juoa4lIxH2qS165S9img=";
++    sha256 = "sha256-2dfrkNZYSaXwiOCaRrPckq4BllANgc6BogyBcP0vosY=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace requirements.txt --replace "networkx>=2.2,<2.6" "networkx"
-+  '';
-+
 +  propagatedBuildInputs = [
-+    docplex
-+    decorator
-+    networkx
++    fastdtw
 +    numpy
++    psutil
 +    qiskit-terra
-+    scipy
-+  ];
++    scikit-learn
++    sparse
++  ] ++ lib.optional withTorch pytorch;
 +
++  doCheck = false;  # TODO: enable. Tests fail on unstable due to some multithreading issue?
 +  checkInputs = [
 +    pytestCheckHook
++    pytest-timeout
 +    ddt
-+    pylatexenc
 +    qiskit-aer
 +  ];
 +
-+  pythonImportsCheck = [ "qiskit_optimization" ];
-+  pytestFlagsArray = [ "--durations=10" ];
++  pythonImportsCheck = [ "qiskit_machine_learning" ];
++
++  pytestFlagsArray = [
++    "--durations=10"
++    "--showlocals"
++    "-vv"
++    "--ignore=test/connectors/test_torch_connector.py"  # TODO: fix, get multithreading errors with python3.9, segfaults
++  ];
++  disabledTests = [
++    # Slow tests >10 s
++    "test_readme_sample"
++    "test_vqr_8"
++    "test_vqr_7"
++    "test_qgan_training_cg"
++    "test_vqc_4"
++    "test_classifier_with_circuit_qnn_and_cross_entropy_4"
++    "test_vqr_4"
++    "test_regressor_with_opflow_qnn_4"
++    "test_qgan_save_model"
++    "test_qgan_training_analytic_gradients"
++    "test_qgan_training_run_algo_numpy"
++    "test_ad_hoc_data"
++    "test_qgan_training"
++  ];
 +
 +  meta = with lib; {
 +    description = "Software for developing quantum computing programs";
@@ -88,15 +112,15 @@ index 000000000000..5d9ae3d4375f
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fa66cc836c65..ce19c4508895 100644
+index ce19c4508895..4ce522823034 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -7913,6 +7913,8 @@ in {
  
    qiskit-ignis = callPackage ../development/python-modules/qiskit-ignis { };
  
-+  qiskit-optimization = callPackage ../development/python-modules/qiskit-optimization { };
++  qiskit-machine-learning = callPackage ../development/python-modules/qiskit-machine-learning { };
 +
-   qiskit-terra = callPackage ../development/python-modules/qiskit-terra { };
+   qiskit-optimization = callPackage ../development/python-modules/qiskit-optimization { };
  
-   qrcode = callPackage ../development/python-modules/qrcode { };
+   qiskit-terra = callPackage ../development/python-modules/qiskit-terra { };
