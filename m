@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubelet: Disable cgroupsv2 for kubelet hosts (bug/workaround)
-Date: Fri, 12 Nov 2021 16:35:25 +0000
-Message-ID: <138125.c967251334@nixpkgs.nixlore.dev>
-In-Reply-To: <138125@nixpkgs.nixlore.dev>
-References: <138125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [nixos/lightdm] allow for background option to be either path or color
+Date: Fri, 12 Nov 2021 17:43:16 +0000
+Message-ID: <138336.merged.1636738996@nixpkgs.nixlore.dev>
+In-Reply-To: <138336@nixpkgs.nixlore.dev>
+References: <138336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138125#issuecomment-967251334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138336
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@juselius got this in the meantime fixed in another way?
+Merged into master as 6aa376ea9bc6b1ced6d94881adbfb6049a12b26b.
