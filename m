@@ -1,19 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNimPackage fixes
-Date: Fri, 12 Nov 2021 13:50:46 +0000
-Message-ID: <145629.r804822810@nixpkgs.nixlore.dev>
-In-Reply-To: <145629@nixpkgs.nixlore.dev>
-References: <145629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud22: 22.2.0 -> 22.2.1
+Date: Fri, 12 Nov 2021 14:02:16 +0000
+Message-ID: <145560.c967140109@nixpkgs.nixlore.dev>
+In-Reply-To: <145560@nixpkgs.nixlore.dev>
+References: <145560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145629#pullrequestreview-804822810
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145560#issuecomment-967140109
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The backport shouldn't be merged, of course now. Let's wait a moment and see if they publish a hotfix release (though I didn't have notable performance issues, otherwise I wouldn't have merged in the first place).
 
-Other than my one comment this looks good.
-
-Reviewed-by: andir <andir@users.noreply.github.com>
+Also, if it's known what the problem is, we probably want to just apply a fix?
