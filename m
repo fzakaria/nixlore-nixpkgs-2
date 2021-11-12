@@ -1,80 +1,91 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.qiskit-aqua: 0.9.1 -> 0.9.5
-Date: Fri, 12 Nov 2021 03:51:39 +0000
-Message-ID: <145580.patch.829f8c10d667@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.qiskit-ibmq-provider: 0.13.1 -> 0.18.0
+Date: Fri, 12 Nov 2021 03:51:40 +0000
+Message-ID: <145580.patch.89ef192d11bc@nixpkgs.nixlore.dev>
 In-Reply-To: <145580@nixpkgs.nixlore.dev>
 References: <145580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/829f8c10d6678b3bb63931443be9acfeead94db6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580/commits/89ef192d11bc4fa71ba2f04d58832dd0ae6b127d
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-aqua/default.nix    | 28 +++++++++++++------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ .../qiskit-ibmq-provider/default.nix            | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-aqua/default.nix b/pkgs/development/python-modules/qiskit-aqua/default.nix
-index 7069629470cd..b5bfa729321e 100644
---- a/pkgs/development/python-modules/qiskit-aqua/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aqua/default.nix
-@@ -19,7 +19,7 @@
- , withTorch ? false
- , pytorch
- , withPyscf ? false
--, pyscf ? null
-+, pyscf
- , withScikitQuant ? false
- , scikit-quant ? null
- , withCplex ? false
-@@ -33,7 +33,7 @@
+diff --git a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
+index aa02de42fb32..88fcb82857d5 100644
+--- a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
++++ b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
+@@ -7,9 +7,9 @@
+ , qiskit-terra
+ , requests
+ , requests_ntlm
+-, websockets
++, websocket-client
+   # Visualization inputs
+-, withVisualization ? false
++, withVisualization ? true
+ , ipython
+ , ipyvuetify
+ , ipywidgets
+@@ -23,6 +23,7 @@
+ , nbformat
+ , pproxy
+ , qiskit-aer
++, websockets
+ , vcrpy
+ }:
  
+@@ -39,7 +40,7 @@ let
+ in
  buildPythonPackage rec {
-   pname = "qiskit-aqua";
--  version = "0.9.1";
-+  version = "0.9.5";
+   pname = "qiskit-ibmq-provider";
+-  version = "0.13.1";
++  version = "0.18.0";
  
    disabled = pythonOlder "3.6";
  
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
+@@ -47,7 +48,7 @@ buildPythonPackage rec {
      owner = "Qiskit";
-     repo = "qiskit-aqua";
+     repo = pname;
      rev = version;
--    hash = "sha256-fptyqPrkUgl3UjtlEmDYORdX/SsONxWozQGEs/EahmU=";
-+    sha256 = "sha256-7QmRwlbAVAR5KfM7tuObkb6+UgiuIm82iGWBuqfve08=";
+-    hash = "sha256-DlHlXncttzGo4uVoh2aQ7urW6krN3ej2sJ/EwuxeF2I=";
++    sha256 = "sha256-mVgR9vq9UpM/3VED4hpEev8YAoZY1URAxu7pVv+cjU8=";
    };
  
-   # Optional packages: pyscf (see below NOTE) & pytorch. Can install via pip/nix if needed.
-@@ -113,13 +113,25 @@ buildPythonPackage rec {
-   pytestFlagsArray = [
-     "--timeout=30"
-     "--durations=10"
--  ] ++ lib.optionals (!withPyscf) [
--    "--ignore=test/chemistry/test_qeom_ee.py"
--    "--ignore=test/chemistry/test_qeom_vqe.py"
--    "--ignore=test/chemistry/test_vqe_uccsd_adapt.py"
--    "--ignore=test/chemistry/test_bopes_sampler.py"
-+  ];
-+  disabledTestPaths = lib.optionals (!withPyscf) [
-+    "test/chemistry/test_qeom_ee.py"
-+    "test/chemistry/test_qeom_vqe.py"
-+    "test/chemistry/test_vqe_uccsd_adapt.py"
-+    "test/chemistry/test_bopes_sampler.py"
-   ];
-   disabledTests = [
-+    # TODO: figure out why failing, only fail with upgrade to qiskit-terra > 0.16.1 & qiskit-aer > 0.7.2
-+    # In test.aqua.test_amplitude_estimation.TestSineIntegral
-+    "test_confidence_intervals_1"
-+    "test_statevector_1"
+   propagatedBuildInputs = [
+@@ -56,9 +57,13 @@ buildPythonPackage rec {
+     qiskit-terra
+     requests
+     requests_ntlm
+-    websockets
++    websocket-client
+   ] ++ lib.optionals withVisualization visualizationPackages;
+ 
++  postPatch = ''
++    substituteInPlace setup.py --replace "websocket-client>=1.0.1" "websocket-client"
++  '';
 +
-+    # fails due to approximation error with latest qiskit-aer?
-+    "test_application"
-+
-+    # Fail on CI for some reason, not locally
-+    "test_binary"
-+
-     # Online tests
-     "test_exchangedata"
-     "test_yahoo"
+   # Most tests require credentials to run on IBMQ
+   checkInputs = [
+     pytestCheckHook
+@@ -67,6 +72,7 @@ buildPythonPackage rec {
+     pproxy
+     qiskit-aer
+     vcrpy
++    websockets
+   ] ++ lib.optionals (!withVisualization) visualizationPackages;
+ 
+   pythonImportsCheck = [ "qiskit.providers.ibmq" ];
+@@ -75,6 +81,7 @@ buildPythonPackage rec {
+     "test_old_api_url"
+     "test_non_auth_url"
+     "test_non_auth_url_with_hub"
++    "test_coder_optimizers" # TODO: reenable when package scikit-quant is packaged, either in NUR or nixpkgs
+ 
+     # slow tests
+     "test_websocket_retry_failure"
