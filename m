@@ -1,34 +1,40 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bespokesynth: possible license violation in the derivation
-Date: Fri, 12 Nov 2021 10:17:29 +0000
-Message-ID: <145607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python39Packages.jsonschema: 3.2.0 -> 4.2.1
+Date: Fri, 12 Nov 2021 10:18:10 +0000
+Message-ID: <145608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145607
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145608
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been reported in the inofficial community discord, that the derivation might cause an access violation by using and redistributing files that it is not allowed to.
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/bespokesynth/default.nix#L39-L48
+Bump the `jsonschema` from 3.2.0 to 4.2.1.
 
-It seems as if that file is used to compile a VST2 plugin, which is not allowed by the rights owner for the VST2 SDK as it seems:
+###### Things done
 
-https://developer.steinberg.help/pages/viewpage.action?pageId=9797948#Whichfilesfallunderwhichlicense?-What%C2%B4saboutVST2?
-
-This page claims, that it is only allowed to distribute the binary form of a plugin if the distributor has written permission older than October 2018.
-
-I therefore propose to build the package without VST support or mark it as unfree, then the "distribution" problem is not nixpkgs anymore.
-
-It might also make sense to remove affected artifacts from hydra/binary cache to ensure that we can not made responsible for "redistribution"
-
-### Notify maintainers
-
-@astro
-
-Also @edolstra and @grahamc as those names often appear as beeing legally responsible for the nix ecosystem
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/145607
+GitHub: https://github.com/NixOS/nixpkgs/pull/145608
+base-commit: aa83b76836591747ae77a4b7ca63a339d138745b
