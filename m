@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "thoreinstein" <thoreinstein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hug: mark as broken
-Date: Fri, 12 Nov 2021 15:13:21 +0000
-Message-ID: <145541.r804917046@nixpkgs.nixlore.dev>
-In-Reply-To: <145541@nixpkgs.nixlore.dev>
-References: <145541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: Add zsh completions
+Date: Fri, 12 Nov 2021 15:18:42 +0000
+Message-ID: <145418.c967196514@nixpkgs.nixlore.dev>
+In-Reply-To: <145418@nixpkgs.nixlore.dev>
+References: <145418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145541#pullrequestreview-804917046
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145418#issuecomment-967196514
+X-GitHub-Login: thoreinstein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Did you test the change? Looks good overall.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+It's working fine on my machine. Not sure how much testing beyond that can be done.
