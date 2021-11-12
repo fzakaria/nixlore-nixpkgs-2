@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zabbix: Support for 5.4
-Date: Fri, 12 Nov 2021 16:20:37 +0000
-Message-ID: <145502.c967241003@nixpkgs.nixlore.dev>
-In-Reply-To: <145502@nixpkgs.nixlore.dev>
-References: <145502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
+Date: Fri, 12 Nov 2021 16:29:38 +0000
+Message-ID: <145296.rc748423852@nixpkgs.nixlore.dev>
+In-Reply-To: <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
+References: <145296@nixpkgs.nixlore.dev> <145296.patch.4cf12f72b6e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145502#issuecomment-967241003
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#discussion_r748423852
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't allow breaking changes during a 6 month release cycle of NixOS - so we can't update `zabbix_latest` to a different major version for the next 6 months. This means we end up with an unsupported version of `zabbix` shortly into our release cycle.
+> diff --git a/lib/orphans.nix b/lib/orphans.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +
+> +  Example:
+> +    listMaintainers pkgs.foo
+> +    => [ { ... } ]
+> +    listMaintainers pkgs.bar
+> +    => [ ]
+> +    listMaintainers {}
+> +    => error: listMaintainers must receive a package
 
-What do you think about adding this to NUR?
+Sorry, this is still wrong. Instead of trying to explain (since I am causing more confusion), please just follow this example here: https://github.com/NixOS/nixpkgs/blob/master/lib/attrsets.nix#L15-L23
