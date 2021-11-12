@@ -1,15 +1,19 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GRUB: Unable to decrypt luks2 partitions
-Date: Fri, 12 Nov 2021 04:57:01 +0000
-Message-ID: <122449.c966820889@nixpkgs.nixlore.dev>
-In-Reply-To: <122449@nixpkgs.nixlore.dev>
-References: <122449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [darwin] rustPlatform.buildRustPackage: do not add libiconv to buildInputs
+Date: Fri, 12 Nov 2021 15:17:22 +0000
+Message-ID: <122231.c967195493@nixpkgs.nixlore.dev>
+In-Reply-To: <122231@nixpkgs.nixlore.dev>
+References: <122231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122449#issuecomment-966820889
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122231#issuecomment-967195493
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not stale.
+> > From a quick look, lorri seems to use Carnix? Carnix doesn't use `buildRustPackage`, but `buildRusetCrate`, so an override needs to be added to
+> 
+> The PR I linked actually switches it over to crate2nix since carnix is super out of date at this point and failed with the newer lock file format.
+
+crate2nix also uses `buildRustCrate`.
