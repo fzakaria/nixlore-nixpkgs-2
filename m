@@ -1,17 +1,15 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acl2: fix build on darwin
-Date: Fri, 12 Nov 2021 15:19:21 +0000
-Message-ID: <145630.r804923289@nixpkgs.nixlore.dev>
-In-Reply-To: <145630@nixpkgs.nixlore.dev>
-References: <145630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.62.1 -> 1.62.2
+Date: Fri, 12 Nov 2021 15:25:20 +0000
+Message-ID: <145621.merged.1636730720@nixpkgs.nixlore.dev>
+In-Reply-To: <145621@nixpkgs.nixlore.dev>
+References: <145621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145630#pullrequestreview-804923289
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145621
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mikroskeem <mikroskeem@users.noreply.github.com>
+Merged into master as 860795fd7e65502728c96e54f251e2a733a771e7.
