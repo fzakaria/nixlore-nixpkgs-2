@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.10409 -> 9.0.10534
-Date: Fri, 12 Nov 2021 08:10:56 +0000
-Message-ID: <145282.c966905557@nixpkgs.nixlore.dev>
-In-Reply-To: <145282@nixpkgs.nixlore.dev>
-References: <145282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: change nixpkgs-review wip to PR
+Date: Fri, 12 Nov 2021 08:11:55 +0000
+Message-ID: <145387.rc748051873@nixpkgs.nixlore.dev>
+In-Reply-To: <145387.patch.a60634790aec@nixpkgs.nixlore.dev>
+References: <145387@nixpkgs.nixlore.dev> <145387.patch.a60634790aec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145282#issuecomment-966905557
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145387#discussion_r748051873
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python38Packages.angr python39Packages.angr
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -26,7 +26,7 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
+>    - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+>    - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+>    - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+> -- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+> +- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. note: all changes have to be commited, see [usage](https://github.com/Mic92/nixpkgs-review#usage)
+
+```suggestion
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. note: all changes have to be committed, see [usage](https://github.com/Mic92/nixpkgs-review#usage)
+```
