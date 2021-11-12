@@ -1,31 +1,38 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sfm: fix cross-compilation
-Date: Fri, 12 Nov 2021 06:56:58 +0000
-Message-ID: <145591.patch.647258aa7c3a@nixpkgs.nixlore.dev>
-In-Reply-To: <145591@nixpkgs.nixlore.dev>
-References: <145591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] igraph: 0.9.4 -> 0.9.5
+Date: Fri, 12 Nov 2021 07:10:16 +0000
+Message-ID: <145592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145591/commits/647258aa7c3aacdb4759ab82358d45ced88d363e
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145592
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sfm/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/sfm/default.nix b/pkgs/applications/misc/sfm/default.nix
-index 808e64cdcce5..800ea9419cbe 100644
---- a/pkgs/applications/misc/sfm/default.nix
-+++ b/pkgs/applications/misc/sfm/default.nix
-@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
- 
-   postPatch = lib.optionalString (conf!=null) "cp ${configFile} config.def.h";
- 
-+  makeFlags = [ "CC:=$(CC)" ];
-+
-   installFlags = [ "PREFIX=$(out)" ];
- 
-   meta = with lib; {
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145592
+base-commit: 6ad04bcb7d3a198c63823e037138013503e089fd
