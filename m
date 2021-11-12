@@ -1,22 +1,27 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/35] stdenv: enable failglob
-Date: Fri, 12 Nov 2021 17:37:13 +0000
-Message-ID: <142860.rc748469889@nixpkgs.nixlore.dev>
-In-Reply-To: <142860.rc748334706@nixpkgs.nixlore.dev>
-References: <142860@nixpkgs.nixlore.dev> <142860.rc748334706@nixpkgs.nixlore.dev>
+Date: Fri, 12 Nov 2021 17:37:59 +0000
+Message-ID: <142860.rc748470378@nixpkgs.nixlore.dev>
+In-Reply-To: <142860.rc748331639@nixpkgs.nixlore.dev>
+References: <142860@nixpkgs.nixlore.dev> <142860.rc748331639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860#discussion_r748469889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860#discussion_r748470378
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-> @@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
->        "threadpool_multiple_event_loops" # times out on slow machines
->        "get_passwd" # passed on NixOS but failed on other Linuxes
->        "tcp_writealot" "udp_multicast_join" "udp_multicast_join6" # times out sometimes
-> +      "udp_send_unreachable" # Assertion failed in test/test-udp-send-unreachable.c on line 86: 0 && "unexpected error"
+> diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+> @@ -283,19 +291,14 @@ postInstall() {
+> [...]
+> -
+> -    # Two identical man pages are shipped (moving and compressing is done later)
+> -    for i in "$out"/share/man/man1/*g++.1; do
+> -        if test -e "$i"; then
+> -            man_prefix=`echo "$i" | sed "s,.*/\(.*\)g++.1,\1,"`
+> -            ln -sf "$man_prefix"gcc.1 "$i"
+> -        fi
+> -    done
 
-You're right here, I should definitely remove that. I added originally because I wanted hydra to pass so I could investigate more failures.
+Thank you for finding the commit. This might need a nullglob then.
