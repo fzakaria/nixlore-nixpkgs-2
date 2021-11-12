@@ -1,38 +1,31 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "Ivan Kovnatsky" <75213+ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vimPlugins: Add tabline-nvim and luatab-nvim
-Date: Fri, 12 Nov 2021 09:52:53 +0000
-Message-ID: <145606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: Change email for ivankovnatsky
+Date: Fri, 12 Nov 2021 09:52:54 +0000
+Message-ID: <145606.patch.cc6068c2c025@nixpkgs.nixlore.dev>
+In-Reply-To: <145606@nixpkgs.nixlore.dev>
+References: <145606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145606/commits/cc6068c2c02558d6d5a7069b794db872b0e772e2
 X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145606
-base-commit: 7c3fe6b0ba329a3ddc0ff27467445f9df9329ccb
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7de5fc1ad45c..4f0768c73946 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5030,7 +5030,7 @@
+     }];
+   };
+   ivankovnatsky = {
+-    email = "ikovnatsky@protonmail.ch";
++    email = "75213+ivankovnatsky@users.noreply.github.com";
+     github = "ivankovnatsky";
+     githubId = 75213;
+     name = "Ivan Kovnatsky";
