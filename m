@@ -1,102 +1,182 @@
-From: "ahmedelgabri" <ahmedelgabri@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: yarn sets $NODE env variable to the node version from nix which breaks some usages
-Date: Fri, 12 Nov 2021 14:54:44 +0000
-Message-ID: <145634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.graphviz: 0.17 -> 0.18
+Date: Fri, 12 Nov 2021 14:55:14 +0000
+Message-ID: <145595.c967178151@nixpkgs.nixlore.dev>
+In-Reply-To: <145595@nixpkgs.nixlore.dev>
+References: <145595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145634
-X-GitHub-Login: ahmedelgabri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145595#issuecomment-967178151
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`nixpkgs.yarn` (or `nixpkgs.nodePackages.yarn`) sets `$NODE` to a specific node version, which will it error out when used in a project that has strict engine requirements inside `package.json`
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 145595` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I created a simple repo to be able to reproduce this issue https://github.com/ahmedelgabri/nix-yarn-issue
+13 packages marked as broken and skipped:
 
-1. make sure to install `nixpkgs.yarn` & `nixpkgs.fnm` (or `nvm`)
-2. Clone the repo
-3. Run `fnm use --install-if-missing` to install the version from `.nvmrc` file
-4. Validate that you get the correct version `node -v` & `which node` should point to the `node` coming from `fnm`
-5. Run `yarn start`, it shouldn't run & you will get this error
-```shell
-error nix-yarn-issue@1.0.0: The engine "node" is incompatible with this module. Expected version ">= 16". Got "14.18.1"
-error Commands cannot run with an incompatible environment.
-info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
-```
-6. Run this command
-```shell
-yarn env | grep -E "\"(NODE|npm_node_execpath|npm_config_user_agent)\""
-```
-The output should look like this
-```shell
-"NODE": "/nix/store/d37aprv8pxqpslag1yq6n0q2q0fnpqwg-nodejs-14.18.1/bin/node",
-"npm_node_execpath": "/nix/store/d37aprv8pxqpslag1yq6n0q2q0fnpqwg-nodejs-14.18.1/bin/node",
-"npm_config_user_agent": "yarn/1.22.17 npm/? node/v14.18.1 darwin x64",
-```
-The problem is that `nix` sets the `NODE` environment variable to the `nix` node executable, which then `yarn` picks up and sets [`npm_node_execpath`](https://github.com/yarnpkg/yarn/blob/3119382885ea373d3c13d6a846de743eca8c914b/src/util/execute-lifecycle-script.js#L80) to the same value.
+- bareos
+- cwltool
+- pepper
+- python38Packages.dask-xgboost
+- python38Packages.optuna
+- python38Packages.schema-salad
+- python38Packages.tvdb_api
+- python39Packages.dask-xgboost
+- python39Packages.optuna
+- python39Packages.schema-salad
+- python39Packages.tvdb_api
+- tribler
+- tvnamer
 
-I tried to search the repo to find where exactly this is happening but I couldn't really find it.
+  6 packages failed to build and already failed to build on hydra master:
 
-Overriding `NODE` is not the solution because this doesn't affect `npm_config_user_agent` & will still error out.
+- home-assistant: log was empty
+- ioccheck: log was empty
+- python38Packages.qiskit: log was empty
+- python38Packages.qiskit-aqua: log was empty
+- python39Packages.qiskit: log was empty
+- python39Packages.qiskit-aqua: log was empty
 
-So doing this doesn't work
-```shell
-export NODE=$(which node) yarn start
-```
-It will result in the same error here
-```shell
-error nix-yarn-issue@1.0.0: The engine "node" is incompatible with this module. Expected version ">= 16". Got "14.18.1"
-error Commands cannot run with an incompatible environment.
-info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
-```
-because the output looks like this
-```shell
-"NODE": "/Users/ahmed/.fnm/node-versions/v16.13.0/installation/bin/node",
-"npm_node_execpath": "/Users/ahmed/.fnm/node-versions/v16.13.0/installation/bin/node",
-"npm_config_user_agent": "yarn/1.22.17 npm/? node/v14.18.1 darwin x64", # this is not correct still
-```
-This problem doesn't happen if `yarn` is installed using `homebrew` or directly `curl -o- -L https://yarnpkg.com/install.sh | bash`.
+137 packages built:
 
-This is the result when using `yarn` which is installed using `homebrew`
-```shell
-"NODE": "/Users/ahmed/.fnm/node-versions/v16.13.0/installation/bin/node",
-"npm_node_execpath": "/Users/ahmed/.fnm/node-versions/v16.13.0/installation/bin/node",
-"npm_config_user_agent": "yarn/1.22.17 npm/? node/v16.13.0 darwin x64",
-```
-### Expected behavior
-
-That `yarn` works correctly & switch `NODE`, `npm_node_execpath` & `npm_config_user_agent` when the node version is changed.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@DamienCassou (_sorry if you are not the maintainer but I couldn't mention anyone from the [maintainer list](https://github.com/NixOS/nixpkgs/blob/c5ed8beb478a8ca035f033f659b60c89500a3034/pkgs/development/tools/yarn/default.nix#L27)_)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.1.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
- - channels(ahmed): `"darwin, nixpkgs-21.05pre286546.2cca79be09c"`
- - nixpkgs: `/nix/store/vpgzs19895khmlgjryi4y9w7cd2br1m5-source`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/145634
+- apache-airflow (python39Packages.apache-airflow)
+- beets
+- beetsExternalPlugins.alternatives
+- beetsExternalPlugins.copyartifacts
+- beetsExternalPlugins.extrafiles
+- cmake-language-server
+- cryptop
+- flexget
+- lexicon
+- mnamer
+- mnemosyne
+- poetry2conda (python39Packages.poetry2conda)
+- python38Packages.WSME
+- python38Packages.aioeafm
+- python38Packages.aiogithubapi
+- python38Packages.aiomodernforms
+- python38Packages.amqtt
+- python38Packages.apache-airflow
+- python38Packages.aria2p
+- python38Packages.backoff
+- python38Packages.cachecontrol
+- python38Packages.catboost
+- python38Packages.censys
+- python38Packages.cherrypy
+- python38Packages.consonance
+- python38Packages.diagrams
+- python38Packages.dissononce
+- python38Packages.einops
+- python38Packages.geocachingapi
+- python38Packages.graphviz
+- python38Packages.hypothesis-auto
+- python38Packages.junos-eznc
+- python38Packages.mapbox
+- python38Packages.mxnet
+- python38Packages.myjwt
+- python38Packages.objgraph
+- python38Packages.poetry
+- python38Packages.poetry2conda
+- python38Packages.pyairnow
+- python38Packages.pyalgotrade
+- python38Packages.pyiqvia
+- python38Packages.pylxd
+- python38Packages.pyopenuv
+- python38Packages.pyprosegur
+- python38Packages.pysnow
+- python38Packages.pysychonaut
+- python38Packages.python-miio
+- python38Packages.pytm
+- python38Packages.qiskit-aer
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.qiskit-ignis
+- python38Packages.qiskit-terra
+- python38Packages.questionary
+- python38Packages.requests-cache
+- python38Packages.retworkx
+- python38Packages.roombapy
+- python38Packages.scikit-bio
+- python38Packages.simplisafe-python
+- python38Packages.skidl
+- python38Packages.soco
+- python38Packages.streamz
+- python38Packages.teslajsonpy
+- python38Packages.toonapi
+- python38Packages.transitions
+- python38Packages.url-normalize
+- python38Packages.velbus-aio
+- python38Packages.versionfinder
+- python38Packages.wled
+- python38Packages.ws4py
+- python38Packages.xdot
+- python38Packages.xgboost
+- python38Packages.yalesmartalarmclient
+- python38Packages.yowsup
+- python39Packages.aioeafm
+- python39Packages.aiogithubapi
+- python39Packages.aiomodernforms
+- python39Packages.amqtt
+- python39Packages.aria2p
+- python39Packages.backoff
+- python39Packages.cachecontrol
+- python39Packages.catboost
+- python39Packages.censys
+- python39Packages.cherrypy
+- python39Packages.consonance
+- python39Packages.diagrams
+- python39Packages.dissononce
+- python39Packages.einops
+- python39Packages.geocachingapi
+- python39Packages.graphviz
+- python39Packages.hypothesis-auto
+- python39Packages.junos-eznc
+- python39Packages.mapbox
+- python39Packages.mxnet
+- python39Packages.myjwt
+- python39Packages.objgraph
+- python39Packages.poetry
+- python39Packages.pyairnow
+- python39Packages.pyalgotrade
+- python39Packages.pyiqvia
+- python39Packages.pylxd
+- python39Packages.pyopenuv
+- python39Packages.pyprosegur
+- python39Packages.pysnow
+- python39Packages.pysychonaut
+- python39Packages.python-miio
+- python39Packages.pytm
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-terra
+- python39Packages.questionary
+- python39Packages.requests-cache
+- python39Packages.retworkx
+- python39Packages.roombapy
+- python39Packages.scikit-bio
+- python39Packages.simplisafe-python
+- python39Packages.skidl
+- python39Packages.soco
+- python39Packages.streamz
+- python39Packages.teslajsonpy
+- python39Packages.toonapi
+- python39Packages.transitions
+- python39Packages.url-normalize
+- python39Packages.velbus-aio
+- python39Packages.versionfinder
+- python39Packages.wled
+- python39Packages.ws4py
+- xdot (python39Packages.xdot)
+- python39Packages.xgboost
+- python39Packages.yalesmartalarmclient
+- python39Packages.yowsup
+- quark-engine
+- sabnzbd
+- sambaFull (samba4Full)
+- soco-cli
+- tebreak
+- theharvester
