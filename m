@@ -1,20 +1,19 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imgbrd-grabber: 7.5.1 -> 7.6.2
-Date: Fri, 12 Nov 2021 18:43:56 +0000
-Message-ID: <142372.c967336284@nixpkgs.nixlore.dev>
-In-Reply-To: <142372@nixpkgs.nixlore.dev>
-References: <142372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kicad-unstable: 2021-07-12 -> 6.0.0-rc1
+Date: Fri, 12 Nov 2021 22:02:02 +0000
+Message-ID: <142261.r805260011@nixpkgs.nixlore.dev>
+In-Reply-To: <142261@nixpkgs.nixlore.dev>
+References: <142261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142372#issuecomment-967336284
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142261#pullrequestreview-805260011
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @evanjs As a nixpkgs committer you can directly push to all PRs that have maintainer access enabled, so feel free to just directly push your patches
-> 
-> I'd say since the breakpad patch already has been verified to work it could just be added (and possibly submitted to upstream if not already happend)
+Approved.
 
-Just tried a dry-run and checked the teams; I believe I'm still _just_ a maintainer (probably a good thing haha)
-My changes are available [here](https://github.com/evanjs/nixpkgs/commits/interruptinuse/imgbrd-grabber-7.6.2)
+Footprints, symbols, and 3D symbols are all working and I'm able to open and edit designs, LGTM
+
+Reviewed-by: artemist <artemist@users.noreply.github.com>
