@@ -1,36 +1,38 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rivet: 3.1.4 -> 3.1.5
-Date: Fri, 12 Nov 2021 03:54:26 +0000
-Message-ID: <145581.patch.34ec80c1e17e@nixpkgs.nixlore.dev>
-In-Reply-To: <145581@nixpkgs.nixlore.dev>
-References: <145581@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/35] haskellPackages: update stackage and hackage
+Date: Fri, 12 Nov 2021 04:03:07 +0000
+Message-ID: <145582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145581/commits/34ec80c1e17e140b77be6e72804a70ab6c8133c9
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145582
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/rivet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### This Merge
 
-diff --git a/pkgs/development/libraries/physics/rivet/default.nix b/pkgs/development/libraries/physics/rivet/default.nix
-index 9d3124987048..b041dd483e1b 100644
---- a/pkgs/development/libraries/physics/rivet/default.nix
-+++ b/pkgs/development/libraries/physics/rivet/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rivet";
--  version = "3.1.4";
-+  version = "3.1.5";
- 
-   src = fetchurl {
-     url = "https://www.hepforge.org/archive/rivet/Rivet-${version}.tar.bz2";
--    sha256 = "sha256-N+3ICilozhAxWJ5DumtJKHfKeQG+o4+Lt1NqXIz4EA0=";
-+    hash = "sha256-YhcXW3gab7z3EJd3qGePeplVEapV4a5WKIc151hQXZo=";
-   };
- 
-   latex = texlive.combine { inherit (texlive)
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #144707. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145582
+base-commit: e5537e4de773cc63a7246acb93751c105cb07c25
