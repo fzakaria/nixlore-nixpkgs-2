@@ -1,38 +1,77 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beeper: init at 2.16.32
-Date: Fri, 12 Nov 2021 20:41:53 +0000
-Message-ID: <145678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beeper: init at 2.16.32
+Date: Fri, 12 Nov 2021 20:41:54 +0000
+Message-ID: <145678.patch.33a87ecbbd1a@nixpkgs.nixlore.dev>
+In-Reply-To: <145678@nixpkgs.nixlore.dev>
+References: <145678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145678/commits/33a87ecbbd1a0895e20f0e3eca3b1557f7bc32f0
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145678
-base-commit: b65da092044b172f229bc611eabcbe212a1018c1
+ .../instant-messengers/beeper/default.nix     | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/beeper/default.nix
+
+diff --git a/pkgs/applications/networking/instant-messengers/beeper/default.nix b/pkgs/applications/networking/instant-messengers/beeper/default.nix
+new file mode 100644
+index 000000000000..101877861d87
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/beeper/default.nix
+@@ -0,0 +1,38 @@
++{ lib, fetchurl, appimageTools }:
++appimageTools.wrapType2 rec {
++  name = "beeper";
++  version = "2.16.32";
++
++  src = fetchurl {
++    url = "https://download.beeper.com/linux/appimage/x64";
++    sha256 = "sha256-YkvRsdiKgm9hlcepzuSiOi3B7yV0cgeCodmACKfZbAk=";
++  };
++
++  extraInstallCommands =
++    let
++      appimageContents = appimageTools.extractType2 { inherit name src; };
++      installIcon = size: ''
++        install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/${size}x${size}/apps/beeper.png \
++          $out/share/icons/hicolor/${size}x${size}/apps/beeper.png
++      '';
++    in
++    ''
++      install -Dm444 ${appimageContents}/beeper.desktop -t $out/share/applications
++      substituteInPlace $out/share/applications/beeper.desktop \
++        --replace 'Exec=AppRun --no-sandbox' 'Exec=${name}'
++      ${lib.concatMapStringsSep "\n" installIcon (map toString [16 32 48 64 128 256 512 1024 ])}
++    '';
++
++  meta = with lib; {
++    homepage = "https://www.beeper.com/";
++    description = "Unified chat app";
++    longDescription = ''
++      A single app to chat on iMessage, WhatsApp, and 13 other networks. You
++      can search, prioritize, and mute messages. And with a unified inbox,
++      you'll never miss a message again.
++    '';
++    license = licenses.unfree;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ sumnerevans ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90ff1bfbf104..158696eb9cf1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23982,6 +23982,8 @@ with pkgs;
+ 
+   bchoppr = callPackage ../applications/audio/bchoppr { };
+ 
++  beeper = callPackage ../applications/networking/instant-messengers/beeper { };
++
+   berry = callPackage ../applications/window-managers/berry { };
+ 
+   bespokesynth = callPackage ../applications/audio/bespokesynth { };
