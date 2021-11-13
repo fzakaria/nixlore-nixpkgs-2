@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ckb-next: fix audio by adding libpulseaudio
-Date: Sat, 13 Nov 2021 21:58:10 +0000
-Message-ID: <143023.merged.1636840690@nixpkgs.nixlore.dev>
-In-Reply-To: <143023@nixpkgs.nixlore.dev>
-References: <143023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciiidoctor-web-pdf: init at 1.0.0-alpha.14
+Date: Sat, 13 Nov 2021 22:11:30 +0000
+Message-ID: <142727.c968155522@nixpkgs.nixlore.dev>
+In-Reply-To: <142727@nixpkgs.nixlore.dev>
+References: <142727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143023
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142727#issuecomment-968155522
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd9cbb1bed26fa9687c8ca0d7d57f586ee355d63.
+Rebased and fix IFD by including `package.json` in nixpkgs.
