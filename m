@@ -1,15 +1,23 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghcide: allow newer implicit-hie-cradle
-Date: Sat, 13 Nov 2021 23:28:58 +0000
-Message-ID: <145817.c968174596@nixpkgs.nixlore.dev>
-In-Reply-To: <145817@nixpkgs.nixlore.dev>
-References: <145817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] godot: 3.3.3 -> 3.4
+Date: Sat, 13 Nov 2021 23:31:48 +0000
+Message-ID: <145657.c968174832@nixpkgs.nixlore.dev>
+In-Reply-To: <145657@nixpkgs.nixlore.dev>
+References: <145657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145817#issuecomment-968174596
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145657#issuecomment-968174832
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haskellPackages.haskell-language-server
+Result of `nixpkgs-review pr 145657` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- godot
+- godot-export-templates
+- godot-headless
+- godot-server
+- oh-my-git
