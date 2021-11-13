@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.allure-pytest: init at 2.9.45
-Date: Fri, 12 Nov 2021 22:53:50 +0000
-Message-ID: <142396.rc748629262@nixpkgs.nixlore.dev>
-In-Reply-To: <142396.patch.17444e7a7643@nixpkgs.nixlore.dev>
-References: <142396@nixpkgs.nixlore.dev> <142396.patch.17444e7a7643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sqlalchemy: 1.4.25 -> 1.4.27
+Date: Sat, 13 Nov 2021 12:22:02 +0000
+Message-ID: <142507.merged.1636806122@nixpkgs.nixlore.dev>
+In-Reply-To: <142507@nixpkgs.nixlore.dev>
+References: <142507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142396#discussion_r748629262
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142507
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/allure-pytest/default.nix b/pkgs/development/python-modules/allure-pytest/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    allure-python-commons
-> +    six
-> +  ];
-> +
-> +  # Tests require `-p pytester {posargs} for use with tox
-> +  doCheck = false;
-> +
-
-Please add a pythonImportsCheck.
+Merged into staging as 25da6bdd4157c31cb107188078bb12622a1c567d.
