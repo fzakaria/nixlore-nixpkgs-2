@@ -1,15 +1,16 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] nixos/sourcehut: updates, fixes, hardening
-Date: Fri, 12 Nov 2021 11:11:32 +0000
-Message-ID: <133984.c967019436@nixpkgs.nixlore.dev>
-In-Reply-To: <133984@nixpkgs.nixlore.dev>
-References: <133984@nixpkgs.nixlore.dev>
+Subject: Re: Scrooge does not run woob command on Import with engine
+Date: Sat, 13 Nov 2021 12:06:39 +0000
+Message-ID: <134054.c968057997@nixpkgs.nixlore.dev>
+In-Reply-To: <134054@nixpkgs.nixlore.dev>
+References: <134054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#issuecomment-967019436
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134054#issuecomment-968057997
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [X] Fix `/var/lib/sourcehut/gitsrht/repos/~*/*/hooks/{pre-receive,update,post-update}` for `system.stateVersion < 22.05`.
+So this seems to be a woob upstream problem
+https://gitlab.com/woob/woob/-/issues/460
