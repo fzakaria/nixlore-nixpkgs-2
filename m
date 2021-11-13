@@ -1,43 +1,40 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redprl: unstable-2017-03-28 -> unstable-2019-11-04
-Date: Sat, 13 Nov 2021 01:25:21 +0000
-Message-ID: <145708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redprl: unstable-2017-03-28 -> unstable-2019-11-04
+Date: Sat, 13 Nov 2021 01:25:22 +0000
+Message-ID: <145708.patch.1564d88c4172@nixpkgs.nixlore.dev>
+In-Reply-To: <145708@nixpkgs.nixlore.dev>
+References: <145708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145708/commits/1564d88c41726feb3e5b2764ed2a5fb24b806701
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #144627
-
-@jonringer, @tomberek , @nrdxp
-
-Some dependencies no longer exist, so upgrade to the latest commit.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145708
-base-commit: 4d2b33f802d023fe1ff4a79207406464801f0f88
+ pkgs/applications/science/logic/redprl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/redprl/default.nix b/pkgs/applications/science/logic/redprl/default.nix
+index eece691bfd78..656f3f1b653e 100644
+--- a/pkgs/applications/science/logic/redprl/default.nix
++++ b/pkgs/applications/science/logic/redprl/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "redprl";
+-  version = "unstable-2017-03-28";
++  version = "unstable-2019-11-04";
+ 
+   src = fetchFromGitHub {
+     owner = "RedPRL";
+     repo = "sml-redprl";
+-    rev = "bdf027de732e4a8d10f9f954389dfff0c822f18b";
++    rev = "c72190de76f7ed1cfbe1d2046c96e99ac5022b0c";
+     fetchSubmodules = true;
+-    sha256 = "0cihwnd78d3ksxp6mppifm7xpi3fsii5mixvicajy87ggw8z305c";
++    sha256 = "sha256-xrQT5o0bsIN+mCYUOz9iY4+j3HGROb1I6R2ADcLy8n4=";
+   };
+ 
+   buildInputs = [ mlton ];
