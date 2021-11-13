@@ -1,52 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.phonenumbers: 8.12.36 -> 8.12.37
-Date: Sat, 13 Nov 2021 15:41:13 +0000
-Message-ID: <145764.patch.8d10569f79ff@nixpkgs.nixlore.dev>
-In-Reply-To: <145764@nixpkgs.nixlore.dev>
-References: <145764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.build: skip test failing on darwin
+Date: Sat, 13 Nov 2021 15:43:25 +0000
+Message-ID: <145765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145764/commits/8d10569f79ff22e110f57e75621d7b80d7b608ac
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145765
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/phonenumbers/default.nix         | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+###### Motivation for this change
+ZHF: #144627
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index 56d1caa7eaf6..e3fc2424bcd8 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -6,20 +6,25 @@
- 
- buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.12.36";
-+  version = "8.12.37";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e29717fcf86d68082fc6e42ca07e52bff863b6e0b354edd1644ba15c35ef213d";
-+    sha256 = "sha256-28VgmShEoFn1bHwMalh5BOZdlWdAu/t+OViZgLyQVbg=";
-   };
- 
-   checkInputs = [
-     pytestCheckHook
-   ];
- 
--  pytestFlagsArray = [ "tests/*.py" ];
-+  pytestFlagsArray = [
-+    "tests/*.py"
-+  ];
- 
--  pythonImportsCheck = [ "phonenumbers" ];
-+  pythonImportsCheck = [
-+    "phonenumbers"
-+  ];
- 
-   meta = with lib; {
-     description = "Python module for handling international phone numbers";
+@NixOS/nixos-release-managers
+
+Tested macos 10.15
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145765
+base-commit: e29d818477aa67a4def398e2b510437ecfbd4704
