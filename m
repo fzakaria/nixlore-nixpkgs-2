@@ -1,35 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trellis: fix build for darwin
-Date: Sat, 13 Nov 2021 20:23:07 +0000
-Message-ID: <145787.patch.87ca1442f995@nixpkgs.nixlore.dev>
-In-Reply-To: <145787@nixpkgs.nixlore.dev>
-References: <145787@nixpkgs.nixlore.dev>
+Subject: Re: Desktop hangs after logging in with kernel >=5.10.76
+Date: Sat, 13 Nov 2021 20:28:20 +0000
+Message-ID: <145721.c968131299@nixpkgs.nixlore.dev>
+In-Reply-To: <145721@nixpkgs.nixlore.dev>
+References: <145721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145787/commits/87ca1442f995a87f364982150a15b0c671090ada
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145721#issuecomment-968131299
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/embedded/fpga/trellis/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/embedded/fpga/trellis/default.nix b/pkgs/development/embedded/fpga/trellis/default.nix
-index 8c44e34e3ed1..2289b6fb6398 100644
---- a/pkgs/development/embedded/fpga/trellis/default.nix
-+++ b/pkgs/development/embedded/fpga/trellis/default.nix
-@@ -41,6 +41,12 @@ in stdenv.mkDerivation rec {
-     cd libtrellis
-   '';
- 
-+  postInstall = lib.optionalString stdenv.isDarwin ''
-+    for f in $out/bin/* ; do
-+      install_name_tool -change "$out/lib/libtrellis.dylib" "$out/lib/trellis/libtrellis.dylib" "$f"
-+    done
-+  '';
-+
-   doInstallCheck = true;
- 
-   installCheckPhase = ''
+Yep, looks like 5.10.78 fixed it!
