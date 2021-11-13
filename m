@@ -1,15 +1,31 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu: 1.6.9 -> 1.6.10
+Subject: [PATCH 1/6] slstatus: fix cross-compilation
 Date: Sat, 13 Nov 2021 12:41:09 +0000
-Message-ID: <145739.merged.1636807269@nixpkgs.nixlore.dev>
-In-Reply-To: <145739@nixpkgs.nixlore.dev>
-References: <145739@nixpkgs.nixlore.dev>
+Message-ID: <145746.patch.d2972cac853a@nixpkgs.nixlore.dev>
+In-Reply-To: <145746@nixpkgs.nixlore.dev>
+References: <145746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145739
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145746/commits/d2972cac853a7f8367f2840a8c291cc1e7f8240e
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9b3a7d7400e2bc09f836ae6d626631c7d2bb30b.
+---
+ pkgs/applications/misc/slstatus/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/misc/slstatus/default.nix b/pkgs/applications/misc/slstatus/default.nix
+index 613d2f8e78bf..5badb7f1b35a 100644
+--- a/pkgs/applications/misc/slstatus/default.nix
++++ b/pkgs/applications/misc/slstatus/default.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libX11 ];
+ 
++  makeFlags = [ "CC:=$(CC)" ];
++
+   installFlags = [ "PREFIX=$(out)" ];
+ 
+   meta = {
