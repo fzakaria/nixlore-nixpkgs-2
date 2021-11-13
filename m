@@ -1,15 +1,25 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: enable failglob
-Date: Fri, 12 Nov 2021 17:39:17 +0000
-Message-ID: <142860.c967295961@nixpkgs.nixlore.dev>
-In-Reply-To: <142860@nixpkgs.nixlore.dev>
-References: <142860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gaphor: init at 2.6.5
+Date: Sat, 13 Nov 2021 01:44:17 +0000
+Message-ID: <142708.c967757739@nixpkgs.nixlore.dev>
+In-Reply-To: <142708@nixpkgs.nixlore.dev>
+References: <142708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860#issuecomment-967295961
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142708#issuecomment-967757739
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig thank you for dropping by. I am making exploratory commits at the moment, but once the extent of the changes stabilizes, I'll go through fixing the problems. Just saying that this might take some more time before those are addressed. Those are valid points though and should be addresses before merging.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 142708` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+5 packages built:
+
+- gaphor
+- python38Packages.gaphas
+- python38Packages.generic
+- python39Packages.gaphas
+- python39Packages.generic
