@@ -1,40 +1,32 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/redis: enable multiple instances of redis-server
-Date: Sat, 13 Nov 2021 14:15:52 +0000
-Message-ID: <142635.c968075267@nixpkgs.nixlore.dev>
-In-Reply-To: <142635@nixpkgs.nixlore.dev>
-References: <142635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stb: 20180211 -> unstable-2021-09-10
+Date: Sat, 13 Nov 2021 19:33:44 +0000
+Message-ID: <142668.r805398119@nixpkgs.nixlore.dev>
+In-Reply-To: <142668@nixpkgs.nixlore.dev>
+References: <142668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142635#issuecomment-968075267
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142668#pullrequestreview-805398119
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems to me that the option looks bad:
-> 
-> ```
-> services.redis.servers."".enable = true;
-> ```
+Approved.
 
-@Izorkin, indeed, I find it bad looking too, but to my mind it is a reminder that `redis-server` is not meant to be a global service, and that you should specify a server dedicated to your usage. I mean, naming it `""` or `"default"` leads to the same bad practice this PR wants to get rid of.
+Result of `nixpkgs-review pr 142668` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Сan try like this?:
-> 
-> ```
-> services.redis.servers."default".enable = true;
-> ```
+  3 packages marked as broken and skipped:
 
-The thing is that `mkRenamedOptionModule`-ing using `"default"` instead of `""` would break backward compatibility of the Unix user, group and socket path, unless the `"default"` server is singled out to behave like the `""` server, but then what to do with the `""` server? making it a synonym? disallowing it? I prefer to avoid special cases and keep the current 1-to-1 mapping.
+- mindustry
+- mindustry-server
+- mindustry-wayland
 
-> or:
-> 
-> ```
-> services.redis.servers.enable = true;
-> services.redis.servers."test1".enable = true;
-> services.redis.servers."test2".enable = true;
-> ```
+  4 packages built:
 
-Not sure it can be done and that would be confusing because `services.redis.servers` is an attrset, so I would prefer to keep it simple.
-What could be done is using `mkAliasOptionModule` instead of `mkRenamedOptionModule`, but again this would weaken the goal of this PR to get rid of any such thing as a global `redis-server`.
+- blackshades
+- cura
+- curaengine
+- stb
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
