@@ -1,17 +1,19 @@
-From: "q3k" <q3k@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trellis: fix build for darwin
-Date: Sat, 13 Nov 2021 20:39:54 +0000
-Message-ID: <145787.c968132726@nixpkgs.nixlore.dev>
-In-Reply-To: <145787@nixpkgs.nixlore.dev>
-References: <145787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-flake8: fix patch hash
+Date: Sat, 13 Nov 2021 20:40:52 +0000
+Message-ID: <145786.r805402256@nixpkgs.nixlore.dev>
+In-Reply-To: <145786@nixpkgs.nixlore.dev>
+References: <145786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145787#issuecomment-968132726
-X-GitHub-Login: q3k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145786#pullrequestreview-805402256
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't have access to a macOS machine so I can't test this. Maybe some other trellis maintainer does?
+Approved.
 
-Otherwise LGTM apart from missing double quotes around $f and $out/..., in case someone runs their nix store in a custom path with a space.
+Hash value confirmed. Good catch.
+
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>
