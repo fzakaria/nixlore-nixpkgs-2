@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zabbix: Support for 5.4
-Date: Sat, 13 Nov 2021 01:24:44 +0000
-Message-ID: <145502.rc748662732@nixpkgs.nixlore.dev>
-In-Reply-To: <145502.patch.94421a01682d@nixpkgs.nixlore.dev>
-References: <145502@nixpkgs.nixlore.dev> <145502.patch.94421a01682d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dstp: init at 0.3.0
+Date: Sat, 13 Nov 2021 01:28:25 +0000
+Message-ID: <145475.rc748663241@nixpkgs.nixlore.dev>
+In-Reply-To: <145475.patch.015cc5d95942@nixpkgs.nixlore.dev>
+References: <145475@nixpkgs.nixlore.dev> <145475.patch.015cc5d95942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145502#discussion_r748662732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145475#discussion_r748663241
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/zabbix/agent2.nix b/pkgs/servers/monitoring/zabbix/agent2.nix
-> @@ -12,7 +12,10 @@ import ./versions.nix ({ version, sha256 }:
->  
->      modRoot = "src/go";
->  
-> -    vendorSha256 = "1417qi061xc4m55z0vz420fr7qpi24kw5yj9wq7iic92smakgkjn";
-> +    vendorSha256 =
-> +        if "${lib.versions.majorMinor version}" == "5.0" then "1417qi061xc4m55z0vz420fr7qpi24kw5yj9wq7iic92smakgkjn"
-> +        else if "${lib.versions.majorMinor version}" == "5.4" then "17hx0lnxvc4vlsdp7h66x95rwwh5skk3kynphm605klfix4hjs2k"
-> +        else throw "unsupported version ${version} for zabbix-agent2";
+> diff --git a/pkgs/development/tools/dstp/default.nix b/pkgs/development/tools/dstp/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1pxzaz2a261lsnbdbr9km1214a4jzq2wgkdfvf9g966gsa4nqfl6";
+> +  };
+> +
+> +  vendorSha256 = "1n1kx4zcskndikjl44vwmckr6x5cv6cacwdwfwjjsf6aqgagpld8";
+> +
+> +  doCheck = false;
 
-Please passthru the vendor sha from versions instead of doing this.
+Why are tests disabled?
