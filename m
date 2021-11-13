@@ -1,27 +1,31 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchgit: Support sparse checkout
-Date: Fri, 12 Nov 2021 22:54:12 +0000
-Message-ID: <135881.rc748629351@nixpkgs.nixlore.dev>
-In-Reply-To: <135881.rc748624624@nixpkgs.nixlore.dev>
-References: <135881@nixpkgs.nixlore.dev> <135881.rc748624624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbear: expose optional scp support
+Date: Sat, 13 Nov 2021 03:08:05 +0000
+Message-ID: <136006.rc748673492@nixpkgs.nixlore.dev>
+In-Reply-To: <136006.patch.cb49b9265913@nixpkgs.nixlore.dev>
+References: <136006@nixpkgs.nixlore.dev> <136006.patch.cb49b9265913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135881#discussion_r748629351
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136006#discussion_r748673492
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
-> @@ -40,6 +40,24 @@ Used with Git. Expects `url` to a Git repo, `rev`, and `sha256`. `rev` in this c
+> diff --git a/pkgs/tools/networking/dropbear/default.nix b/pkgs/tools/networking/dropbear/default.nix
+> @@ -12,24 +27,33 @@ stdenv.mkDerivation rec {
 > [...]
-> +  name = "hello";
-> +  src = fetchgit {
-> +    url = "https://...";
-> +    sparseCheckout = ''
-> +      path/to/be/included
-> +      another/path
-> +    '';
-> +    sha256 = "1111111111111111111111111111111111111111111111111111";
+> +  ];
+>  
+>    # https://www.gnu.org/software/make/manual/html_node/Libraries_002fSearch.html
+>    preConfigure = ''
+> -    makeFlags=VPATH=`cat $NIX_CC/nix-support/orig-libc`/lib
+> +    makeFlagsArray=(
+> +      VPATH=`cat $NIX_CC/nix-support/orig-libc`/lib
+> +      PROGRAMS="${lib.concatStringsSep " " [ "dropbear" "dbclient" "dropbearkey" "dropbearconvert" ] ++ lib.optionals enableSCP ["scp"]}"
 
-\* 52 0s
+```suggestion
+      PROGRAMS="${lib.concatStringsSep " " ([ "dropbear" "dbclient" "dropbearkey" "dropbearconvert" ] ++ lib.optionals enableSCP ["scp"])}"
+```
+
+I think we are missing those.
