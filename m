@@ -1,67 +1,45 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Desktop hangs after logging in with kernel >=5.10.76
-Date: Sat, 13 Nov 2021 08:22:10 +0000
-Message-ID: <145721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sfeed: fix cross-compilation
+Date: Sat, 13 Nov 2021 08:23:51 +0000
+Message-ID: <145722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145721
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145722
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-A few days ago, my GNOME desktop (tested on both Wayland and X11) started freezing after a few seconds whenever I boot kernel 5.10.76 or newer.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nixos-rebuild switch --upgrade-all` to kernel 5.10.76
-2. Reboot
-3. Select the latest boot entry
-4. Log into GNOME
-5. Wait a few seconds (between 10 and 30 or so)
-
-At this point I can still move the mouse pointer around, but the machine does not react to any other mouse/keyboard inputs (such as clicking, Ctrl-Alt-F1, Alt-Tab, etc.).
-
-### Expected behavior
-
-The desktop should function as normal.
-
-### Logs
-
-From `journalctl --boot=-1`:
+###### Motivation for this change
+fix cross-compilation:
 ```
-kernel: BUG: unable to handle page fault for address: 0000000018109530
-kernel: #PF: supervisor instruction fetch in kernel mode
-kernel: #PF: error_code(0x0010) - not-present page
+$ nix build .#pkgsCross.raspberryPi.sfeed
+...
+       > ranlib libutil.a
+       > /nix/store/phqa311klldrcbwid1i22dwnpfc9dnma-bash-5.1-p8/bin/bash: line 1: ranlib: command not found
+       > make: *** [Makefile:88: libutil.a] Error 127
 ```
-### Additional context
 
-Searching for similar error messages I've seen them pop up for video drivers. `lspci` lists my video card as "Advanced Micro Devices, Inc. [AMD/ATI] Navi 14 [Radeon RX 5500/5500M / Pro 5500M] (rev c5)". I would expect this to be a video driver or kernel regression, but I've not found dupes of this issue after a quick search.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.75, NixOS, 21.05.3926.5ebb1dca9bb (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.05.4051.9e86f5f7a19, home-manager-21.05"`
- - channels(victor): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/145721
+GitHub: https://github.com/NixOS/nixpkgs/pull/145722
+base-commit: 6d3f429a203fac36639cf89d3cf85e5d74fe7d14
