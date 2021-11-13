@@ -1,41 +1,88 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python3Packages.tzlocal: 2.1 -> 4.1
-Date: Sat, 13 Nov 2021 21:57:39 +0000
-Message-ID: <145801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.pytz-deprecation-shim: init at 0.1.0.post0
+Date: Sat, 13 Nov 2021 21:57:40 +0000
+Message-ID: <145801.patch.9cb84a8ce3f4@nixpkgs.nixlore.dev>
+In-Reply-To: <145801@nixpkgs.nixlore.dev>
+References: <145801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145801/commits/9cb84a8ce3f4c361d75716357e084b7d0c6bc812
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version 4 is compatible with APScheduler again: https://github.com/regebro/tzlocal#api-change
-
-`python38Packages.pytz-deprecation-shim` fails to build due to a lot of flaky tests. Should we mark it as broken or try to disable all tests that we ever see fail?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145801
-base-commit: 2b7d568a8faca9c51ec97f8a0dff3f36efd62704
+ .../pytz-deprecation-shim/default.nix         | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytz-deprecation-shim/default.nix
+
+diff --git a/pkgs/development/python-modules/pytz-deprecation-shim/default.nix b/pkgs/development/python-modules/pytz-deprecation-shim/default.nix
+new file mode 100644
+index 000000000000..eccf8399ee29
+--- /dev/null
++++ b/pkgs/development/python-modules/pytz-deprecation-shim/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonAtLeast
++, pythonOlder
++, backports-zoneinfo
++, python-dateutil
++, tzdata
++, hypothesis
++, pytestCheckHook
++, pytz
++}:
++
++buildPythonPackage rec {
++  pname = "pytz-deprecation-shim";
++  version = "0.1.0.post0";
++
++  format = "pyproject";
++
++  src = fetchPypi {
++    pname = "pytz_deprecation_shim";
++    inherit version;
++    sha256 = "af097bae1b616dde5c5744441e2ddc69e74dfdcb0c263129610d85b87445a59d";
++  };
++
++  propagatedBuildInputs = (lib.optionals (pythonAtLeast "3.6" && pythonOlder "3.9") [
++    backports-zoneinfo
++  ]) ++ (lib.optionals (pythonOlder "3.6") [
++    python-dateutil
++  ]) ++ (lib.optionals (pythonAtLeast "3.6") [
++    tzdata
++  ]);
++
++  checkInputs = [
++    hypothesis
++    pytestCheckHook
++    pytz
++  ];
++
++  # https://github.com/pganssle/pytz-deprecation-shim/issues/27
++  doCheck = pythonAtLeast "3.9";
++
++  meta = with lib; {
++    description = "Shims to make deprecation of pytz easier";
++    homepage = "https://github.com/pganssle/pytz-deprecation-shim";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 972cdf86dc20..686d8d2d6656 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7754,6 +7754,8 @@ in {
+ 
+   pytz = callPackage ../development/python-modules/pytz { };
+ 
++  pytz-deprecation-shim = callPackage ../development/python-modules/pytz-deprecation-shim { };
++
+   pytzdata = callPackage ../development/python-modules/pytzdata { };
+ 
+   pyu2f = callPackage ../development/python-modules/pyu2f { };
