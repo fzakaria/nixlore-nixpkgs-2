@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.nix-tree: Build with a supported brick version
-Date: Sat, 13 Nov 2021 21:50:38 +0000
-Message-ID: <145790.merged.1636840238@nixpkgs.nixlore.dev>
-In-Reply-To: <145790@nixpkgs.nixlore.dev>
-References: <145790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icinga2: 2.13.1 -> 2.13.2
+Date: Sat, 13 Nov 2021 21:50:46 +0000
+Message-ID: <145799.closed.1636840246@nixpkgs.nixlore.dev>
+In-Reply-To: <145799@nixpkgs.nixlore.dev>
+References: <145799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145790
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145799
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as ac15a841cd4e151ae6ac2003d011f03d38323a53.
+Closed without merging.
