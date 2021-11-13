@@ -1,42 +1,74 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.spectral-cube: upgrade and fix build
-Date: Sat, 13 Nov 2021 16:49:52 +0000
-Message-ID: <145774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.casa-formats.io: init at 0.1
+Date: Sat, 13 Nov 2021 16:49:53 +0000
+Message-ID: <145774.patch.690131976e9a@nixpkgs.nixlore.dev>
+In-Reply-To: <145774@nixpkgs.nixlore.dev>
+References: <145774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145774/commits/690131976e9a00f25f3abe8e8b3bc75d694e45d7
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I noticed it was broken in #144276. Upgrade to the latest upstream and fix the build.
-
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145774
-base-commit: 9ef49d13de4889dcfa78733bd4efac0c6b9c8ff3
+ .../casa-formats-io/default.nix               | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/casa-formats-io/default.nix
+
+diff --git a/pkgs/development/python-modules/casa-formats-io/default.nix b/pkgs/development/python-modules/casa-formats-io/default.nix
+new file mode 100644
+index 000000000000..53ee89c5f941
+--- /dev/null
++++ b/pkgs/development/python-modules/casa-formats-io/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, astropy
++, dask
++, numpy
++}:
++
++buildPythonPackage rec {
++  pname = "casa-formats-io";
++  version = "0.1";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "16rypj65wdfxxrilxfhbk563lxv86if4vvs9zfq3f8bkzdr8xl9s";
++  };
++
++  propagatedBuildInputs = [ astropy dask numpy ];
++
++  # Tests require a large (800 Mb) dataset
++  doCheck = false;
++
++  pythonImportsCheck = [ "casa_formats_io" ];
++
++  meta = {
++    description = "Dask-based reader for CASA data";
++    homepage = "http://radio-astro-tools.github.io";
++    license = lib.licenses.lgpl2Only;
++    maintainers = with lib.maintainers; [ smaret ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c63a35749259..85fbdd63f0be 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1383,6 +1383,8 @@ in {
+ 
+   cartopy = callPackage ../development/python-modules/cartopy { };
+ 
++  casa-formats-io = callPackage ../development/python-modules/casa-formats-io { };
++
+   casbin = callPackage ../development/python-modules/casbin { };
+ 
+   case = callPackage ../development/python-modules/case { };
