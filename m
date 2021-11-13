@@ -1,15 +1,15 @@
-From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xmonad is out of date
-Date: Sat, 13 Nov 2021 23:35:41 +0000
-Message-ID: <145730.c968175235@nixpkgs.nixlore.dev>
-In-Reply-To: <145730@nixpkgs.nixlore.dev>
-References: <145730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghcide: allow newer implicit-hie-cradle
+Date: Sat, 13 Nov 2021 23:37:05 +0000
+Message-ID: <145817.c968175388@nixpkgs.nixlore.dev>
+In-Reply-To: <145817@nixpkgs.nixlore.dev>
+References: <145817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145730#issuecomment-968175235
-X-GitHub-Login: jakobneufeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145817#issuecomment-968175388
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I use xmonad _0_17_0 services.x11.windowManager.xmonad
+@GrahamcOfBorg build haskellPackages.haskell-language-server
