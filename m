@@ -1,37 +1,76 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "zseri" <zseri.devel@ytrizja.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] checksec: add sed to PATH
-Date: Sat, 13 Nov 2021 16:49:45 +0000
-Message-ID: <145773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] checksec: run nixpkgs-fmt
+Date: Sat, 13 Nov 2021 16:49:46 +0000
+Message-ID: <145773.patch.f51d931ec837@nixpkgs.nixlore.dev>
+In-Reply-To: <145773@nixpkgs.nixlore.dev>
+References: <145773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145773/commits/f51d931ec837f953b8997c7572b94fa8498ce84d
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-checksec complains that `/bin/sed` is missing on every run, although probably harmless, this PR fixes that.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145773
-base-commit: 5aaa5f5e75b3795e8f40d18dce211f50cceb6693
+ pkgs/os-specific/linux/checksec/default.nix | 43 ++++++++++++++-------
+ 1 file changed, 29 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/checksec/default.nix b/pkgs/os-specific/linux/checksec/default.nix
+index fada305c3720..97f228410af4 100644
+--- a/pkgs/os-specific/linux/checksec/default.nix
++++ b/pkgs/os-specific/linux/checksec/default.nix
+@@ -1,5 +1,14 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper, file, findutils
+-, binutils-unwrapped, glibc, coreutils, sysctl, openssl
++{ lib
++, stdenv
++, fetchFromGitHub
++, makeWrapper
++, binutils-unwrapped
++, coreutils
++, file
++, findutils
++, glibc
++, openssl
++, sysctl
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -16,18 +25,24 @@ stdenv.mkDerivation rec {
+   patches = [ ./0001-attempt-to-modprobe-config-before-checking-kernel.patch ];
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  installPhase = let
+-    path = lib.makeBinPath [
+-      findutils file binutils-unwrapped sysctl openssl
+-    ];
+-  in ''
+-    mkdir -p $out/bin
+-    install checksec $out/bin
+-    substituteInPlace $out/bin/checksec --replace /lib/libc.so.6 ${glibc.out}/lib/libc.so.6
+-    substituteInPlace $out/bin/checksec --replace "/usr/bin/id -" "${coreutils}/bin/id -"
+-    wrapProgram $out/bin/checksec \
+-      --prefix PATH : ${path}
+-  '';
++  installPhase =
++    let
++      path = lib.makeBinPath [
++        binutils-unwrapped
++        findutils
++        file
++        openssl
++        sysctl
++      ];
++    in
++    ''
++      mkdir -p $out/bin
++      install checksec $out/bin
++      substituteInPlace $out/bin/checksec --replace /lib/libc.so.6 ${glibc.out}/lib/libc.so.6
++      substituteInPlace $out/bin/checksec --replace "/usr/bin/id -" "${coreutils}/bin/id -"
++      wrapProgram $out/bin/checksec \
++        --prefix PATH : ${path}
++    '';
+ 
+   meta = with lib; {
+     description = "A tool for checking security bits on executables";
