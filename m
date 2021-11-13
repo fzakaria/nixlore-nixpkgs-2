@@ -1,65 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elfutils: 0.185 -> 0.186
-Date: Sat, 13 Nov 2021 19:39:51 +0000
-Message-ID: <145782.patch.fd17139b805a@nixpkgs.nixlore.dev>
-In-Reply-To: <145782@nixpkgs.nixlore.dev>
-References: <145782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wordpress: 5.8.1 -> 5.8.2
+Date: Sat, 13 Nov 2021 19:43:12 +0000
+Message-ID: <145783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145782/commits/fd17139b805a6eac0676d92f2655176724c119df
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145783
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropped one upstreamed patch.
----
- pkgs/development/tools/misc/elfutils/default.nix  |  5 ++---
- .../tools/misc/elfutils/musl-cdefs_h.patch        | 15 ---------------
- 2 files changed, 2 insertions(+), 18 deletions(-)
- delete mode 100644 pkgs/development/tools/misc/elfutils/musl-cdefs_h.patch
+###### Motivation for this change
+https://wordpress.org/news/2021/11/wordpress-5-8-2-security-and-maintenance-release/
 
-diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
-index c89dd5832994..adee94dafa91 100644
---- a/pkgs/development/tools/misc/elfutils/default.nix
-+++ b/pkgs/development/tools/misc/elfutils/default.nix
-@@ -7,16 +7,15 @@
- # TODO: Look at the hardcoded paths to kernel, modules etc.
- stdenv.mkDerivation rec {
-   pname = "elfutils";
--  version = "0.185";
-+  version = "0.186";
- 
-   src = fetchurl {
-     url = "https://sourceware.org/elfutils/ftp/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-3I0+dKsglGXn9Wjhs7uaWhQvhlbitX0QBJpz2irmtaY=";
-+    sha256 = "sha256-f2+5FJsWc9ONkXig0+D7ih7E9TqfTC/4lGlgmHlkEXc=";
-   };
- 
-   patches = [
-     ./debug-info-from-env.patch
--    ./musl-cdefs_h.patch
-     (fetchpatch {
-       name = "fix-aarch64_fregs.patch";
-       url = "https://git.alpinelinux.org/aports/plain/main/elfutils/fix-aarch64_fregs.patch?id=2e3d4976eeffb4704cf83e2cc3306293b7c7b2e9";
-diff --git a/pkgs/development/tools/misc/elfutils/musl-cdefs_h.patch b/pkgs/development/tools/misc/elfutils/musl-cdefs_h.patch
-deleted file mode 100644
-index 1b5bf466217b..000000000000
---- a/pkgs/development/tools/misc/elfutils/musl-cdefs_h.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--# avoids a warning about including an internal header when
--# compiling with musl-libc
--diff -crb --new-file a/lib/fixedsizehash.h b/lib/fixedsizehash.h
--*** a/lib/fixedsizehash.h	2020-06-11 11:37:46.000000000 -0400
----- b/lib/fixedsizehash.h	2021-01-21 05:52:59.000000000 -0500
--***************
--*** 30,36 ****
--  #include <errno.h>
--  #include <stdlib.h>
--  #include <string.h>
--- #include <sys/cdefs.h>
--  
--  #include <system.h>
--  
----- 30,35 ----
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145783
+base-commit: 9e5af7b6657efb423b6110309f7a8e8796e2f411
