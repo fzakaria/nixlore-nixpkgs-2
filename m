@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] pkgs/development: switch to fetchFromGitHub part 5
-Date: Sat, 13 Nov 2021 22:28:53 +0000
-Message-ID: <144128.merged.1636842533@nixpkgs.nixlore.dev>
-In-Reply-To: <144128@nixpkgs.nixlore.dev>
-References: <144128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timidity: fix cross
+Date: Sat, 13 Nov 2021 22:36:02 +0000
+Message-ID: <144091.rc748773174@nixpkgs.nixlore.dev>
+In-Reply-To: <144091.rc748447028@nixpkgs.nixlore.dev>
+References: <144091@nixpkgs.nixlore.dev> <144091.rc748447028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144128
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144091#discussion_r748773174
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 770da1783acdb98fdadbb011ef5a912fbc4b4871.
+> diff --git a/pkgs/tools/misc/timidity/default.nix b/pkgs/tools/misc/timidity/default.nix
+> @@ -38,6 +49,13 @@ stdenv.mkDerivation rec {
+>      sha256 = "0lsh9l8l5h46z0y8ybsjd4pf6c22n33jsjvapfv3rjlfnasnqw67";
+>    };
+>  
+> +  preBuild = ''
+> +    # calcnewt has to be built with the host compiler.
+> +    ${buildPackages.stdenv.cc}/bin/cc -o timidity/calcnewt -lm timidity/calcnewt.c
+> +    # Remove dependencies of calcnewt so it doesn't try to remake it.
+> +    sed -i 's/^\(calcnewt\$(EXEEXT):\).*/\1/g' timidity/Makefile
+
+Nevermind.
