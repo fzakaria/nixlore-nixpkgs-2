@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostree: 2021.3 -> 2021.4
-Date: Fri, 12 Nov 2021 17:02:01 +0000
-Message-ID: <137882.merged.1636736521@nixpkgs.nixlore.dev>
-In-Reply-To: <137882@nixpkgs.nixlore.dev>
-References: <137882@nixpkgs.nixlore.dev>
+Subject: Re: telegram-desktop crashes on startup
+Date: Sat, 13 Nov 2021 18:01:00 +0000
+Message-ID: <137659.c968109522@nixpkgs.nixlore.dev>
+In-Reply-To: <137659@nixpkgs.nixlore.dev>
+References: <137659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137882
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137659#issuecomment-968109522
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ad8cd2d56bc67832846b3be3d7985136c400869.
+I've just got this problem on NixOS `21.05.4051.9e86f5f7a19`.
