@@ -1,42 +1,50 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/swap: remove fallocate and use dd as the main swap creation method
-Date: Sat, 13 Nov 2021 15:10:29 +0000
-Message-ID: <145758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/swap: remove fallocate and use dd as the main swap creation method
+Date: Sat, 13 Nov 2021 15:10:30 +0000
+Message-ID: <145758.patch.17c61e97723e@nixpkgs.nixlore.dev>
+In-Reply-To: <145758@nixpkgs.nixlore.dev>
+References: <145758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145758/commits/17c61e97723ef2b10b60fd497b0e4eebe3b8655c
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/NixOS/nixpkgs/issues/144572
-Closes https://github.com/NixOS/nixpkgs/issues/91986
-https://wiki.archlinux.org/title/Swap#Swap_file_creation
+https://github.com/NixOS/nixpkgs/issues/91986
 
-###### Motivation for this change
+nixos/swap: remove expansion if else because the file is already
+recreated if file size is not the same as the configured size
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nixos/swap: remove old fixme
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145758
-base-commit: e29d818477aa67a4def398e2b510437ecfbd4704
+ nixos/modules/config/swap.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+index 9b005021086b..2b94b954cb80 100644
+--- a/nixos/modules/config/swap.nix
++++ b/nixos/modules/config/swap.nix
+@@ -203,7 +203,6 @@ in
+     ];
+ 
+     # Create missing swapfiles.
+-    # FIXME: support changing the size of existing swapfiles.
+     systemd.services =
+       let
+ 
+@@ -223,11 +222,7 @@ in
+                 ${optionalString (sw.size != null) ''
+                   currentSize=$(( $(stat -c "%s" "${sw.device}" 2>/dev/null || echo 0) / 1024 / 1024 ))
+                   if [ "${toString sw.size}" != "$currentSize" ]; then
+-                    fallocate -l ${toString sw.size}M "${sw.device}" ||
+-                      dd if=/dev/zero of="${sw.device}" bs=1M count=${toString sw.size}
+-                    if [ "${toString sw.size}" -lt "$currentSize" ]; then
+-                      truncate --size "${toString sw.size}M" "${sw.device}"
+-                    fi
++                    dd if=/dev/zero of="${sw.device}" bs=1M count=${toString sw.size}
+                     chmod 0600 ${sw.device}
+                     ${optionalString (!sw.randomEncryption.enable) "mkswap ${sw.realDevice}"}
+                   fi
