@@ -1,60 +1,38 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fftw: convert to pname+version, use https for fetching, expose withDoc, remove ? null from inputs
-Date: Sat, 13 Nov 2021 12:23:41 +0000
-Message-ID: <145744.patch.90860fb1043f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] stfl: don't overwrite buildPhase, potentially make makeFlags working
+Date: Sat, 13 Nov 2021 12:23:42 +0000
+Message-ID: <145744.patch.070db79f2c5c@nixpkgs.nixlore.dev>
 In-Reply-To: <145744@nixpkgs.nixlore.dev>
 References: <145744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145744/commits/90860fb1043f86999bfe3e37664f21eda8c17a69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145744/commits/070db79f2c5c4147350626e7307fb070eaaf7ee7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fftw/default.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/stfl/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
-index 37a7f1ce8fe4..2c028d798df7 100644
---- a/pkgs/development/libraries/fftw/default.nix
-+++ b/pkgs/development/libraries/fftw/default.nix
-@@ -3,7 +3,7 @@
- , lib
- , gfortran
- , perl
--, llvmPackages ? null
-+, llvmPackages
- , precision ? "double"
- , enableAvx ? stdenv.hostPlatform.avxSupport
- , enableAvx2 ? stdenv.hostPlatform.avx2Support
-@@ -11,24 +11,20 @@
- , enableFma ? stdenv.hostPlatform.fmaSupport
- , enableMpi ? false
- , mpi
-+, withDoc ? stdenv.cc.isGNU
- }:
+diff --git a/pkgs/development/libraries/stfl/default.nix b/pkgs/development/libraries/stfl/default.nix
+index 48c5edd13bf3..1ed1a05004b6 100644
+--- a/pkgs/development/libraries/stfl/default.nix
++++ b/pkgs/development/libraries/stfl/default.nix
+@@ -11,13 +11,11 @@ stdenv.mkDerivation rec {
  
- with lib;
+   buildInputs = [ ncurses libiconv ];
  
--assert stdenv.cc.isClang -> llvmPackages != null;
- assert elem precision [ "single" "double" "long-double" "quad-precision" ];
+-  buildPhase = ''
++  preBuild = ''
+     sed -i s/gcc/cc/g Makefile
+     sed -i s%ncursesw/ncurses.h%ncurses.h% stfl_internals.h
+-  '' + (lib.optionalString stdenv.isDarwin ''
++  '' + lib.optionalString stdenv.isDarwin ''
+     sed -i s/-soname/-install_name/ Makefile
+-  '') + ''
+-    make
+   '';
  
--let
-+stdenv.mkDerivation rec {
-+  pname = "fftw-${precision}";
-   version = "3.3.9";
--  withDoc = stdenv.cc.isGNU;
--in
--
--stdenv.mkDerivation {
--  name = "fftw-${precision}-${version}";
- 
-   src = fetchurl {
-     urls = [
--      "http://fftw.org/fftw-${version}.tar.gz"
-+      "https://fftw.org/fftw-${version}.tar.gz"
-       "ftp://ftp.fftw.org/pub/fftw/fftw-${version}.tar.gz"
-     ];
-     sha256 = "sha256-vyx85AsEroEa9xTetRJRDMLBe5q51t3PSf5Eh+6nrz0=";
+   installPhase = ''
