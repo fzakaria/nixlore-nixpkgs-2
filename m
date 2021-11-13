@@ -1,76 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python2Packages.tzlocal: init at 2.1
-Date: Sat, 13 Nov 2021 21:57:47 +0000
-Message-ID: <145801.patch.c934296ece89@nixpkgs.nixlore.dev>
-In-Reply-To: <145801@nixpkgs.nixlore.dev>
-References: <145801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] domination: 1.2.3 -> 1.2.4, add nixos test
+Date: Sat, 13 Nov 2021 22:01:18 +0000
+Message-ID: <145802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145801/commits/c934296ece891608f8559912634e0df447a7d2de
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145802
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed for NixOps 2
----
- pkgs/development/python-modules/tzlocal/2.nix | 36 +++++++++++++++++++
- pkgs/top-level/python2-packages.nix           |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/tzlocal/2.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/tzlocal/2.nix b/pkgs/development/python-modules/tzlocal/2.nix
-new file mode 100644
-index 000000000000..ba96c63af850
---- /dev/null
-+++ b/pkgs/development/python-modules/tzlocal/2.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, pytz
-+, mock
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "tzlocal";
-+  version = "2.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "643c97c5294aedc737780a49d9df30889321cbe1204eac2c2ec6134035a92e44";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pytz
-+  ];
-+
-+  checkInputs = [
-+    mock
-+  ];
-+
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "tzlocal" ];
-+
-+  meta = with lib; {
-+    description = "Tzinfo object for the local timezone";
-+    homepage = "https://github.com/regebro/tzlocal";
-+    license = licenses.cddl;
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index cce882a1c5b9..a8b5508dadd7 100644
---- a/pkgs/top-level/python2-packages.nix
-+++ b/pkgs/top-level/python2-packages.nix
-@@ -644,6 +644,8 @@ with self; with super; {
- 
-   typing = callPackage ../development/python-modules/typing { };
- 
-+  tzlocal = callPackage ../development/python-modules/tzlocal/2.nix { };
-+
-   ujson = callPackage ../development/python-modules/ujson/2.nix { };
- 
-   umemcache = callPackage ../development/python-modules/umemcache { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145802
+base-commit: fd9cbb1bed26fa9687c8ca0d7d57f586ee355d63
