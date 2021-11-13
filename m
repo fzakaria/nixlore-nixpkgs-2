@@ -1,23 +1,22 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: Add tabline-nvim and luatab-nvim
-Date: Sat, 13 Nov 2021 14:24:56 +0000
-Message-ID: <145606.rc748728686@nixpkgs.nixlore.dev>
-In-Reply-To: <145606.rc748663968@nixpkgs.nixlore.dev>
-References: <145606@nixpkgs.nixlore.dev> <145606.rc748663968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ory-hydra: init at 1.10.7
+Date: Sat, 13 Nov 2021 14:31:52 +0000
+Message-ID: <145747.rc748729260@nixpkgs.nixlore.dev>
+In-Reply-To: <145747.patch.7d39fb09b08e@nixpkgs.nixlore.dev>
+References: <145747@nixpkgs.nixlore.dev> <145747.patch.7d39fb09b08e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145606#discussion_r748728686
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145747#discussion_r748729260
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5030,7 +5030,7 @@
->      }];
->    };
->    ivankovnatsky = {
-> -    email = "ikovnatsky@protonmail.ch";
-> +    email = "75213+ivankovnatsky@users.noreply.github.com";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16875,6 +16875,8 @@ with pkgs;
+>  
+>    hydra-check = with python3.pkgs; toPythonApplication hydra-check;
+>  
+> +  ory-hydra = callPackage ../applications/misc/ory-hydra { };
 
-I agree, though my OCD told me that I have a publicly open email in the repo. If you say that I should still provide a valid email I will come with another one. I just thought that if I'm not that active maintainer currently, it might not be that big deal.
+I'd place it near packages that start with `o`, although it has `hydra` in it's name.
