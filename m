@@ -1,51 +1,62 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] matrix-appservice-irc: abandon maintainership
-Date: Sat, 13 Nov 2021 21:37:18 +0000
-Message-ID: <145796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-appservice-irc: improve update script
+Date: Sat, 13 Nov 2021 21:37:19 +0000
+Message-ID: <145796.patch.be0c385a5dbf@nixpkgs.nixlore.dev>
+In-Reply-To: <145796@nixpkgs.nixlore.dev>
+References: <145796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145796/commits/be0c385a5dbff42eece4b9efec028932cf1b3bc7
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The 0.27->0.30 update was a total pain and took *way* too long in general. Now we're at 0.32.1 and it's broken *again*. I actually don't know anything about this pile of npm and I'm sick of it. Somebody else please take over. (I'd still be happy to contribute to this package and module, as long as the scope stays within limits.)
-
-Ah, and I improved the update script some more.
-
-If you're interested in fixing it, simply run the update script and build the package. You will be rewarded with:
-```
-npm WARN read-shrinkwrap This version of npm is compatible with lockfileVersion@1, but package-lock.json was generated for lockfileVersion@2. I'll try to do my best with it!
-npm ERR! code ENOTCACHED: sill install loadAllDllD
-npm ERR! request to https://registry.npmjs.org/matrix-bot-sdk failed: cache mode is 'only-if-cached' but no cached response available.
-
-npm ERR! A complete log of this run can be found in:
-npm ERR!     /build/.npm/_logs/2021-11-13T21_13_30_327Z-debug.log
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145796
-base-commit: 3efa5631b2f4d6c359c34a9ccd3c2e77fb40c8e9
+ pkgs/servers/matrix-synapse/matrix-appservice-irc/REVISION    | 1 -
+ pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix | 2 +-
+ pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh   | 3 +--
+ 3 files changed, 2 insertions(+), 4 deletions(-)
+ delete mode 100644 pkgs/servers/matrix-synapse/matrix-appservice-irc/REVISION
+
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/REVISION b/pkgs/servers/matrix-synapse/matrix-appservice-irc/REVISION
+deleted file mode 100644
+index c25c8e5b7416..000000000000
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-irc/REVISION
++++ /dev/null
+@@ -1 +0,0 @@
+-0.30.0
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+index 33ac1fca4672..f440a27acb62 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+@@ -5,7 +5,7 @@ let
+     inherit pkgs nodejs;
+     inherit (stdenv.hostPlatform) system;
+   };
+-  version = builtins.replaceStrings [ "\n" ] [ "" ] (builtins.readFile ./REVISION);
++  version = (lib.importJSON ./package.json).version;
+ in
+ ourNodePackages.package.override {
+   pname = "matrix-appservice-irc";
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh b/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh
+index 462512dd0f4d..d2c16dedfcd2 100755
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh
+@@ -6,7 +6,7 @@ set -euo pipefail
+ cd "$(dirname "$0")"
+ 
+ CURRENT_VERSION=$(nix eval --raw '(with import ../../../../. {}; matrix-appservice-irc.version)')
+-TARGET_VERSION="$(curl https://api.github.com/repos/matrix-org/matrix-appservice-irc/releases/latest | jq -r ".tag_name")"
++TARGET_VERSION="$(curl https://api.github.com/repos/matrix-org/matrix-appservice-irc/releases/latest | jq --exit-status -r ".tag_name")"
+ 
+ if [[ "$CURRENT_VERSION" == "$TARGET_VERSION" ]]; then
+     echo "matrix-appservice-irc is up-to-date: ${CURRENT_VERSION}"
+@@ -18,7 +18,6 @@ echo "matrix-appservice-irc: $CURRENT_VERSION -> $TARGET_VERSION"
+ rm -f package.json package-lock.json
+ wget https://github.com/matrix-org/matrix-appservice-irc/raw/$TARGET_VERSION/package.json
+ wget -O package-lock-temp.json https://github.com/matrix-org/matrix-appservice-irc/raw/$TARGET_VERSION/package-lock.json
+-echo "$TARGET_VERSION" > ./REVISION
+ 
+ ./generate-dependencies.sh
+ 
