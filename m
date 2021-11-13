@@ -1,68 +1,51 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] etcd: 3.4.16 -> 3.4.18, 3.3.25 -> 3.3.27, init 3.5.1
-Date: Sat, 13 Nov 2021 21:35:30 +0000
-Message-ID: <145795.c968139317@nixpkgs.nixlore.dev>
-In-Reply-To: <145795@nixpkgs.nixlore.dev>
-References: <145795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matrix-appservice-irc: abandon maintainership
+Date: Sat, 13 Nov 2021 21:37:18 +0000
+Message-ID: <145796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145795#issuecomment-968139317
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145796
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the moment I can't build 3.5.1, if I set vendorSha256 it fails trying to go get with git:
+###### Motivation for this change
 
+The 0.27->0.30 update was a total pain and took *way* too long in general. Now we're at 0.32.1 and it's broken *again*. I actually don't know anything about this pile of npm and I'm sick of it. Somebody else please take over. (I'd still be happy to contribute to this package and module, as long as the scope stays within limits.)
+
+Ah, and I improved the update script some more.
+
+If you're interested in fixing it, simply run the update script and build the package. You will be rewarded with:
 ```
-DEPRECATED!!! Use build.sh script instead.
+npm WARN read-shrinkwrap This version of npm is compatible with lockfileVersion@1, but package-lock.json was generated for lockfileVersion@2. I'll try to do my best with it!
+npm ERR! code ENOTCACHED: sill install loadAllDllD
+npm ERR! request to https://registry.npmjs.org/matrix-bot-sdk failed: cache mode is 'only-if-cached' but no cached response available.
 
-% 'env' 'GO111MODULE=off' 'go' 'get' 'github.com/myitcv/gobin'
-stderr: go: missing Git command. See https://golang.org/s/gogetcmd
-stderr: package github.com/myitcv/gobin: exec: "git": executable file not found in $PATH
-FAIL: (code:1):
-  % 'env' 'GO111MODULE=off' 'go' 'get' 'github.com/myitcv/gobin'
+npm ERR! A complete log of this run can be found in:
+npm ERR!     /build/.npm/_logs/2021-11-13T21_13_30_327Z-debug.log
 ```
+###### Things done
 
-If I keep the same style as `3.4.nix` it complains about `go mod vendor`:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-DEPRECATED!!! Use build.sh script instead.
-
-go: inconsistent vendoring in /build/source:
-        github.com/bgentry/speakeasy@v0.1.0: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        github.com/dustin/go-humanize@v1.0.0: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        github.com/spf13/cobra@v1.1.3: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.etcd.io/bbolt@v1.3.6: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.etcd.io/etcd/api/v3@v3.5.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.etcd.io/etcd/client/pkg/v3@v3.5.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.etcd.io/etcd/client/v2@v2.305.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.etcd.io/etcd/client/v3@v3.5.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.etcd.io/etcd/etcdctl/v3@v3.5.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.etcd.io/etcd/etcdutl/v3@v3.5.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.etcd.io/etcd/pkg/v3@v3.5.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.etcd.io/etcd/raft/v3@v3.5.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.etcd.io/etcd/server/v3@v3.5.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.etcd.io/etcd/tests/v3@v3.5.1: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.uber.org/zap@v1.17.0: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        golang.org/x/time@v0.0.0-20210220033141-f8bda1e9f3ba: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        google.golang.org/grpc@v1.38.0: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        gopkg.in/cheggaaa/pb.v1@v1.0.28: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
-        go.etcd.io/etcd/api/v3: is replaced in go.mod, but not marked as replaced in vendor/modules.txt
-        go.etcd.io/etcd/client/pkg/v3: is replaced in go.mod, but not marked as replaced in vendor/modules.txt
-        go.etcd.io/etcd/client/v2: is replaced in go.mod, but not marked as replaced in vendor/modules.txt
-        go.etcd.io/etcd/client/v3: is replaced in go.mod, but not marked as replaced in vendor/modules.txt
-        go.etcd.io/etcd/etcdctl/v3: is replaced in go.mod, but not marked as replaced in vendor/modules.txt
-        go.etcd.io/etcd/etcdutl/v3: is replaced in go.mod, but not marked as replaced in vendor/modules.txt
-        go.etcd.io/etcd/pkg/v3: is replaced in go.mod, but not marked as replaced in vendor/modules.txt
-        go.etcd.io/etcd/raft/v3: is replaced in go.mod, but not marked as replaced in vendor/modules.txt
-        go.etcd.io/etcd/server/v3: is replaced in go.mod, but not marked as replaced in vendor/modules.txt
-        go.etcd.io/etcd/tests/v3: is replaced in go.mod, but not marked as replaced in vendor/modules.txt
-
-        To ignore the vendor directory, use -mod=readonly or -mod=mod.
-        To sync the vendor directory, run:
-                go mod vendor
-must be run from 'go.etcd.io/etcd/v3' module directory
-```
-
-Also, I am not sure how to run NixOS tests.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145796
+base-commit: 3efa5631b2f4d6c359c34a9ccd3c2e77fb40c8e9
