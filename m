@@ -1,35 +1,39 @@
 From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] ii: fix cross-compilation
-Date: Sat, 13 Nov 2021 12:41:11 +0000
-Message-ID: <145746.patch.396b3fc00b1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] sic: fix cross-compilation
+Date: Sat, 13 Nov 2021 12:41:12 +0000
+Message-ID: <145746.patch.8d88d5144ac9@nixpkgs.nixlore.dev>
 In-Reply-To: <145746@nixpkgs.nixlore.dev>
 References: <145746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145746/commits/396b3fc00b1b5b60c695fda01456a950a8c4d02a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145746/commits/8d88d5144ac9425fe884cd114f956cbe4f2c1452
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/irc/ii/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/irc/sic/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/irc/ii/default.nix b/pkgs/applications/networking/irc/ii/default.nix
-index 93056ef399fb..18a9a8882fac 100644
---- a/pkgs/applications/networking/irc/ii/default.nix
-+++ b/pkgs/applications/networking/irc/ii/default.nix
-@@ -9,9 +9,9 @@ stdenv.mkDerivation rec {
-     sha256 = "1lk8vjl7i8dcjh4jkg8h8bkapcbs465sy8g9c0chfqsywbmf3ndr";
+diff --git a/pkgs/applications/networking/irc/sic/default.nix b/pkgs/applications/networking/irc/sic/default.nix
+index 129b72d847d4..705fc12510db 100644
+--- a/pkgs/applications/networking/irc/sic/default.nix
++++ b/pkgs/applications/networking/irc/sic/default.nix
+@@ -4,12 +4,15 @@ stdenv.mkDerivation rec {
+   pname = "sic";
+   version = "1.2";
+ 
+-  makeFlags = [ "PREFIX=$(out)" ];
+   src = fetchurl {
+     url = "https://dl.suckless.org/tools/sic-${version}.tar.gz";
+     sha256 = "ac07f905995e13ba2c43912d7a035fbbe78a628d7ba1c256f4ca1372fb565185";
    };
  
--  installPhase = ''
--    make install PREFIX=$out
--  '';
 +  makeFlags = [ "CC:=$(CC)" ];
 +
 +  installFlags = [ "PREFIX=$(out)" ];
- 
++
    meta = {
-     homepage = "https://tools.suckless.org/ii/";
+     description = "Simple IRC client";
+     homepage = "https://tools.suckless.org/sic/";
