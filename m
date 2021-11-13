@@ -1,19 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-info: use `stdenv.hostPlatform.system`
-Date: Sat, 13 Nov 2021 23:47:56 +0000
-Message-ID: <145818.r805412520@nixpkgs.nixlore.dev>
-In-Reply-To: <145818@nixpkgs.nixlore.dev>
-References: <145818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghcide: allow newer implicit-hie-cradle
+Date: Sat, 13 Nov 2021 23:53:01 +0000
+Message-ID: <145817.c968176873@nixpkgs.nixlore.dev>
+In-Reply-To: <145817@nixpkgs.nixlore.dev>
+References: <145817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145818#pullrequestreview-805412520
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145817#issuecomment-968176873
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+thx!
