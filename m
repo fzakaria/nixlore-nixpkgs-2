@@ -1,18 +1,34 @@
-From: "mexisme" <mexisme@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A call for Darwin maintainers
-Date: Sat, 13 Nov 2021 21:31:55 +0000
-Message-ID: <145230.c968138928@nixpkgs.nixlore.dev>
-In-Reply-To: <145230@nixpkgs.nixlore.dev>
-References: <145230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsbsms: init at 2.0.2 and 2.3.0
+Date: Sat, 13 Nov 2021 21:57:20 +0000
+Message-ID: <145154.c968153953@nixpkgs.nixlore.dev>
+In-Reply-To: <145154@nixpkgs.nixlore.dev>
+References: <145154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-968138928
-X-GitHub-Login: mexisme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145154#issuecomment-968153953
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd also be happy to help!
-> I'm both a NixOS and MacOS user!
+> it is failing on aarch because flags `-msse` is for x86 only. i tried adding
+> 
+> ```nix
+>   # Fix buidling in platforms other than x86
+>   SBSMS_CFLAGS = (
+>     if stdenv.isx86_64 then "$SBSMS_CFLAGS -msse"
+>     else "$SBSMS_CFLAGS"
+>   );
+>   CXXFLAGS = lib.optionalString stdenv.isx86_64 "-msse";
+> ```
+> 
+> but seems like it's not accomplishing what i want
 
-I'd also be very happy to help, for the same reasons.
+Do you want to try to fix `aarch64-linux` first, or can you go ahead and merge this PR. Otherwise LGTM.
+
+You (or someone else) can always fix `aarch64-linux` later.
+
+BTW, you can also mark `aarch64` as broken.
+
+Edit: forget it, it seems you fixed it already.
