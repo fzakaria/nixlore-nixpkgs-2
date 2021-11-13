@@ -1,27 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.open-garage: 0.1.6 -> 0.2.0
-Date: Sat, 13 Nov 2021 00:07:04 +0000
-Message-ID: <145679.rc748648809@nixpkgs.nixlore.dev>
-In-Reply-To: <145679.rc748592299@nixpkgs.nixlore.dev>
-References: <145679@nixpkgs.nixlore.dev> <145679.rc748592299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers: fix writeRust on darwin
+Date: Sat, 13 Nov 2021 00:07:15 +0000
+Message-ID: <145704.rc748648850@nixpkgs.nixlore.dev>
+In-Reply-To: <145704.rc748648503@nixpkgs.nixlore.dev>
+References: <145704@nixpkgs.nixlore.dev> <145704.rc748648503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145679#discussion_r748648809
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145704#discussion_r748648850
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/open-garage/default.nix b/pkgs/development/python-modules/open-garage/default.nix
-> @@ -8,15 +8,16 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "open-garage";
-> -  version = "0.1.6";
-> +  version = "0.2.0";
-> +  format = "setuptools";
->  
-> -  disabled = pythonOlder "3.5";
-> +  disabled = pythonOlder "3.6";
+> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
+> @@ -150,10 +150,13 @@ rec {
+>        rustcArgs ? [],
+>        strip ? true
+>    }:
+> +  let
+> +    darwinArgs = lib.optionals stdenv.isDarwin [ "-L${lib.getLib libiconv}/lib" ];
 
-Well, I saw other PR from you that is still set to Python 3.5 and you didn't change it. I would prefer this to be consistent.
+No, it isn't. It just gets you the `lib` output or, failing that, the `out` output.
