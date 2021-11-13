@@ -1,27 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] wiretrustee: init at 0.3.3
-Date: Thu, 11 Nov 2021 21:03:44 +0000
-Message-ID: <141032.rc747815774@nixpkgs.nixlore.dev>
-In-Reply-To: <141032.rc744302202@nixpkgs.nixlore.dev>
-References: <141032@nixpkgs.nixlore.dev> <141032.rc744302202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphinEmuMaster: 5.0-14002 -> 5.0-15260
+Date: Sat, 13 Nov 2021 23:23:45 +0000
+Message-ID: <140947.c968174117@nixpkgs.nixlore.dev>
+In-Reply-To: <140947@nixpkgs.nixlore.dev>
+References: <140947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141032#discussion_r747815774
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140947#issuecomment-968174117
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wiretrustee/default.nix b/pkgs/tools/networking/wiretrustee/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "wiretrustee";
-> +    rev = "v${version}";
-> +    sha256 = "051c234rvjjkadjhwxs7x3lph40pidvkx7si1cvsrlcnyjrcddcy";
-> +  };
-> +
-> +  vendorSha256 = "1sz5lbw0cvzspg19n45x8kx5xhs26hf2a726ls1byc6r5cg52hcw";
-> +
-> +  doCheck = false;
-
-I'll look into it, when I'm back on my feet.
+just wanted to note i figured out my issue... it was using lavapipe instead of my actual graphics card. should have realized that from the log, but oh well.
