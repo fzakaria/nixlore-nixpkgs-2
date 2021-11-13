@@ -1,27 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] etcd: 3.4.16 -> 3.4.18, 3.3.25 -> 3.3.27, init 3.5.1
-Date: Sat, 13 Nov 2021 22:50:42 +0000
-Message-ID: <145795.rc748774357@nixpkgs.nixlore.dev>
-In-Reply-To: <145795.patch.b1ab8dcdec20@nixpkgs.nixlore.dev>
-References: <145795@nixpkgs.nixlore.dev> <145795.patch.b1ab8dcdec20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 5.15.1-zen1 -> 5.15.2-zen1
+Date: Sat, 13 Nov 2021 22:50:46 +0000
+Message-ID: <145725.merged.1636843846@nixpkgs.nixlore.dev>
+In-Reply-To: <145725@nixpkgs.nixlore.dev>
+References: <145725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145795#discussion_r748774357
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145725
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/etcd/3.4.nix b/pkgs/servers/etcd/3.4.nix
-> @@ -26,6 +26,8 @@ buildGoModule rec {
->      install -Dm755 bin/* bin/functional/cmd/* -t $out/bin
->    '';
->  
-> +  passthru.tests = { inherit (nixosTests) etcd etcd-cluster; };
-
-Pointless to add this as it is a no op. Only `etcd` is tested, not the versioned packages.
-
-The test will also fail for >= 3.4.
-
-```suggestion
-```
+Merged into master as 06113ed1f2077cbaf691f4a3e69cc2067a5d09f2.
