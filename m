@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Cleanup2
-Date: Sat, 13 Nov 2021 10:30:08 +0000
-Message-ID: <145410.r805358957@nixpkgs.nixlore.dev>
-In-Reply-To: <145410@nixpkgs.nixlore.dev>
-References: <145410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt512: Make apps work on macOS Big Sur
+Date: Sat, 13 Nov 2021 10:48:39 +0000
+Message-ID: <145473.c968048961@nixpkgs.nixlore.dev>
+In-Reply-To: <145473@nixpkgs.nixlore.dev>
+References: <145473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145410#pullrequestreview-805358957
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145473#issuecomment-968048961
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+The build times out on ofborg, but I've checked `synergy`, `keepassxc`, `octave` and `mkvtoolnix` locally. `mkvtoolnix` fails to build, but the error seems unrelated.
