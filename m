@@ -1,47 +1,41 @@
-From: "Ellie Hermaszewska" <git@monoid.al>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libsurvive: depend on generic blas and lapack
-Date: Sat, 13 Nov 2021 11:00:18 +0000
-Message-ID: <145736.patch.b8f372eda3e5@nixpkgs.nixlore.dev>
-In-Reply-To: <145736@nixpkgs.nixlore.dev>
-References: <145736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monado: build with libbsd
+Date: Sat, 13 Nov 2021 11:02:08 +0000
+Message-ID: <145737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145736/commits/b8f372eda3e5fbcf7b66ce233fd5b8fe37ab5121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145737
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not necessary to use liblapack or openblas specifically.
----
- pkgs/development/libraries/libsurvive/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libsurvive/default.nix b/pkgs/development/libraries/libsurvive/default.nix
-index 08be9c1a35d2..4d7291c9b349 100644
---- a/pkgs/development/libraries/libsurvive/default.nix
-+++ b/pkgs/development/libraries/libsurvive/default.nix
-@@ -3,9 +3,9 @@
- , cmake
- , pkg-config
- , freeglut
--, liblapack
-+, lapack
- , libusb1
--, openblas
-+, blas
- , zlib
- }:
- 
-@@ -24,9 +24,9 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     freeglut
--    liblapack
-+    lapack
-     libusb1
--    openblas
-+    blas
-     zlib
-   ];
- 
+This is an optional dependency, the presence of which allows monado to
+remove stale lock files.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145737
+base-commit: bd509008a878d8174e12810a4640168157b42479
