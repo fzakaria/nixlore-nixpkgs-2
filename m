@@ -1,25 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ckb-next: fix audio by adding libpulseaudio
-Date: Sat, 13 Nov 2021 20:19:49 +0000
-Message-ID: <143023.rc748761856@nixpkgs.nixlore.dev>
-In-Reply-To: <143023.patch.ea305ea01f87@nixpkgs.nixlore.dev>
-References: <143023@nixpkgs.nixlore.dev> <143023.patch.ea305ea01f87@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome2.ORBit2: explicitly disable build parallelism due to missing depends
+Date: Sat, 13 Nov 2021 21:22:47 +0000
+Message-ID: <142605.c968137951@nixpkgs.nixlore.dev>
+In-Reply-To: <142605@nixpkgs.nixlore.dev>
+References: <142605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143023#discussion_r748761856
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142605#issuecomment-968137951
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ckb-next/default.nix b/pkgs/tools/misc/ckb-next/default.nix
-> @@ -20,7 +22,7 @@ mkDerivation rec {
->      qttools
->      qtx11extras
->      libdbusmenu
-> -  ];
-> +  ] ++ lib.optional enableLibpulseaudio libpulseaudio;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-  ] ++ lib.optional withPulseaudio libpulseaudio;
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/635
