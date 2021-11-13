@@ -1,31 +1,17 @@
-From: "piegames" <git@piegames.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] matrix-appservice-irc: remove piegames as maintainer
-Date: Sat, 13 Nov 2021 21:37:20 +0000
-Message-ID: <145796.patch.2b7ab562eac3@nixpkgs.nixlore.dev>
-In-Reply-To: <145796@nixpkgs.nixlore.dev>
-References: <145796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] etcd: 3.4.16 -> 3.4.18, 3.3.25 -> 3.3.27, init 3.5.1
+Date: Sat, 13 Nov 2021 21:38:29 +0000
+Message-ID: <145795.c968139628@nixpkgs.nixlore.dev>
+In-Reply-To: <145795@nixpkgs.nixlore.dev>
+References: <145795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145796/commits/2b7ab562eac330d451942fb11010a55a9190b811
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145795#issuecomment-968139628
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Also, I am not sure how to run NixOS tests.
 
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-index f440a27acb62..1465b9518ffa 100644
---- a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-+++ b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-@@ -30,7 +30,7 @@ ourNodePackages.package.override {
- 
-   meta = with lib; {
-     description = "Node.js IRC bridge for Matrix";
--    maintainers = with maintainers; [ piegames ];
-+    maintainers = with maintainers; [ ];
-     homepage = "https://github.com/matrix-org/matrix-appservice-irc";
-     license = licenses.asl20;
-   };
+https://nixos.org/manual/nixos/unstable/index.html#sec-running-nixos-tests
