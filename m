@@ -1,22 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] etcd: 3.4.16 -> 3.4.18, 3.3.25 -> 3.3.27, init 3.5.1
-Date: Sat, 13 Nov 2021 22:59:28 +0000
-Message-ID: <145795.rc748774951@nixpkgs.nixlore.dev>
-In-Reply-To: <145795.rc748774357@nixpkgs.nixlore.dev>
-References: <145795@nixpkgs.nixlore.dev> <145795.rc748774357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.build: skip test failing on darwin
+Date: Sat, 13 Nov 2021 22:59:54 +0000
+Message-ID: <145765.merged.1636844394@nixpkgs.nixlore.dev>
+In-Reply-To: <145765@nixpkgs.nixlore.dev>
+References: <145765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145795#discussion_r748774951
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145765
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/etcd/3.4.nix b/pkgs/servers/etcd/3.4.nix
-> @@ -26,6 +26,8 @@ buildGoModule rec {
->      install -Dm755 bin/* bin/functional/cmd/* -t $out/bin
->    '';
->  
-> +  passthru.tests = { inherit (nixosTests) etcd etcd-cluster; };
-
-Also, is it worth leaving 3.5.1 as the default version?
+Merged into master as 2788c3b69313c51bb0693e0ede722499688d954c.
