@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tweepy: 4.0.1 -> 4.3.0
-Date: Sat, 13 Nov 2021 09:30:30 +0000
-Message-ID: <145698.merged.1636795830@nixpkgs.nixlore.dev>
-In-Reply-To: <145698@nixpkgs.nixlore.dev>
-References: <145698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree: cleanup, take maintainership
+Date: Sat, 13 Nov 2021 09:33:56 +0000
+Message-ID: <145647.c967925174@nixpkgs.nixlore.dev>
+In-Reply-To: <145647@nixpkgs.nixlore.dev>
+References: <145647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145698
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145647#issuecomment-967925174
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0cd6b7ff51b54a6d44e9c897abb684f2bced40e.
+Setting CC is required for cross-compilation (since Make doesn't pick CC up from the environment automatically). (I noticed since the build broken on my cross-compilation jobset due to the change, I've been hit by this before with the escaping :cry: )
