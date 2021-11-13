@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_keybase-gui:_5.7.1_=E2=86=92_5.8.1?=
-Date: Sat, 13 Nov 2021 11:18:59 +0000
-Message-ID: <145023.merged.1636802339@nixpkgs.nixlore.dev>
-In-Reply-To: <145023@nixpkgs.nixlore.dev>
-References: <145023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.elpi: use recent version of ppxlib
+Date: Sat, 13 Nov 2021 12:16:43 +0000
+Message-ID: <144846.merged.1636805803@nixpkgs.nixlore.dev>
+In-Reply-To: <144846@nixpkgs.nixlore.dev>
+References: <144846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145023
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144846
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 907583512828217544390eac472e204b6413da1c.
+Merged into master as 551c849344b90f605ad61e193337582e16116fdb.
