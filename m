@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.20.0 -> 4.21.1
-Date: Sat, 13 Nov 2021 10:56:11 +0000
-Message-ID: <145583.c968049854@nixpkgs.nixlore.dev>
-In-Reply-To: <145583@nixpkgs.nixlore.dev>
-References: <145583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.keyutils: fix cross
+Date: Sat, 13 Nov 2021 10:56:52 +0000
+Message-ID: <145652.rc748710934@nixpkgs.nixlore.dev>
+In-Reply-To: <145652.rc748503352@nixpkgs.nixlore.dev>
+References: <145652@nixpkgs.nixlore.dev> <145652.rc748503352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145583#issuecomment-968049854
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145652#discussion_r748710934
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/keyutils/default.nix b/pkgs/development/python-modules/keyutils/default.nix
+> @@ -12,6 +12,10 @@ buildPythonPackage rec {
+> [...]
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace setup.py --replace '"pytest-runner"' ""
+> +  '';
+> +
+>    buildInputs = [ keyutils ];
+>    checkInputs = [ pytest pytest-runner ];
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-145583-to-release-21.05 origin/release-21.05
-cd .worktree/backport-145583-to-release-21.05
-git checkout -b backport-145583-to-release-21.05
-ancref=$(git merge-base a1b8eb4a30e32553f47ddfb185816f587ba08bbc 1dcf13316520f1d6cf20380e0ccff77a8b5c4621)
-git cherry-pick -x $ancref..1dcf13316520f1d6cf20380e0ccff77a8b5c4621
-```
+So I should leave it as-is, right?
