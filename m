@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fiona: skip some tests failing on aarch64
-Date: Sat, 13 Nov 2021 17:15:48 +0000
-Message-ID: <145771.merged.1636823748@nixpkgs.nixlore.dev>
-In-Reply-To: <145771@nixpkgs.nixlore.dev>
-References: <145771@nixpkgs.nixlore.dev>
+Subject: Re: yarn sets $NODE env variable to the node version from nix which breaks some usages
+Date: Sat, 13 Nov 2021 17:16:07 +0000
+Message-ID: <145634.c968102751@nixpkgs.nixlore.dev>
+In-Reply-To: <145634@nixpkgs.nixlore.dev>
+References: <145634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145771
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145634#issuecomment-968102751
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6a2ed2082d9a51668c86ba27d0b5496f7a2ea93.
+I have no clue about this issue, I'm sorry.
+
+/cc @offlinehacker @screendriver
