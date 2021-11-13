@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swtpm: change prePatch to postPatch
-Date: Sat, 13 Nov 2021 09:29:51 +0000
-Message-ID: <145521.merged.1636795791@nixpkgs.nixlore.dev>
-In-Reply-To: <145521@nixpkgs.nixlore.dev>
-References: <145521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] offlineimap: 7.3.4 -> 8.0.0
+Date: Sat, 13 Nov 2021 09:51:57 +0000
+Message-ID: <145527.c967956669@nixpkgs.nixlore.dev>
+In-Reply-To: <145527@nixpkgs.nixlore.dev>
+References: <145527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145521
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145527#issuecomment-967956669
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e0d135480f6d3191c9043d3eee96f8258b7e14b.
+@endocrimes, any objections against switching to `offlineimap3`?
