@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia_x11: libPath: add libgbm/libGL libraries
-Date: Sat, 13 Nov 2021 12:45:53 +0000
-Message-ID: <145439.rc748720359@nixpkgs.nixlore.dev>
-In-Reply-To: <145439.patch.9093c70e2e04@nixpkgs.nixlore.dev>
-References: <145439@nixpkgs.nixlore.dev> <145439.patch.9093c70e2e04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] firefox: use rustc.llvmPackages.stdenv with LLVM bintools, fix deadlock
+Date: Sat, 13 Nov 2021 13:06:04 +0000
+Message-ID: <145459.c968065391@nixpkgs.nixlore.dev>
+In-Reply-To: <145459@nixpkgs.nixlore.dev>
+References: <145459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145439#discussion_r748720359
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145459#issuecomment-968065391
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-> @@ -40,8 +40,11 @@ let
-> [...]
->  
-> -  libPathFor = pkgs: pkgs.lib.makeLibraryPath [ pkgs.libdrm pkgs.xorg.libXext pkgs.xorg.libX11
-> -    pkgs.xorg.libXv pkgs.xorg.libXrandr pkgs.xorg.libxcb pkgs.zlib pkgs.stdenv.cc.cc pkgs.wayland ];
-> +  libPathFor = pkgs: pkgs.lib.makeLibraryPath ([
-> +    pkgs.libdrm pkgs.xorg.libXext pkgs.xorg.libX11
-> +    pkgs.xorg.libXv pkgs.xorg.libXrandr pkgs.xorg.libxcb pkgs.zlib pkgs.stdenv.cc.cc
-> +    pkgs.wayland pkgs.mesa pkgs.libGL
-> +  ]);
+> I think there may be a way to sidestep the whole issue for now: Do you know why clangUseLLVM was used in the first place?
 
-Can we do a with pkgs here?
+It was introduced for LTO support and used to be `lldClang` in #99922, and changed to `clangUseLLVM` later.
+
+> Does firefox need compiler-rt or is libgcc as rtlib also fine? Using an LLVM stdenv with libgcc and adding lld in may be easier than this dance here…
+
+I'm not sure if `compiler-rt` is requied. But note that `llvmPackages*.stdenv` uses non-LLVM bintools, (Yeah, another hidden difference :disappointed: ) but `firefox` expecting `llvm-ar` and friends when LTO is enabled.
+I tried to build with `llvmPackages_13.stdenv` and `llvmPackages_13.{lld,bintools}` in `nativeBuildInputs` but with no luck. It somehow tries to use `AR=/path/to/non-llvm-bintools/llvm-ar` and of course it doesn't exist.
