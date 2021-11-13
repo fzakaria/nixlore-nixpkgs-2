@@ -1,39 +1,29 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gvproxy: 0.2.0 -> 0.3.0
-Date: Sat, 13 Nov 2021 23:22:55 +0000
-Message-ID: <145815.patch.86b374ac987c@nixpkgs.nixlore.dev>
-In-Reply-To: <145815@nixpkgs.nixlore.dev>
-References: <145815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] etcd: 3.4.16 -> 3.4.18, 3.3.25 -> 3.3.27, init 3.5.1
+Date: Sat, 13 Nov 2021 23:23:21 +0000
+Message-ID: <145795.c968174078@nixpkgs.nixlore.dev>
+In-Reply-To: <145795@nixpkgs.nixlore.dev>
+References: <145795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145815/commits/86b374ac987cd7cdc18b1747099e8338ef546f24
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145795#issuecomment-968174078
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.3.0
----
- pkgs/tools/networking/gvproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > is it worth leaving 3.5.1 as the default version?
+> 
+> Besides fixing the `etcd` tests would need to make sure it works with everything else that depends on it, e.g. the kubernetes modules.
 
-diff --git a/pkgs/tools/networking/gvproxy/default.nix b/pkgs/tools/networking/gvproxy/default.nix
-index 535e8d6bdfbf..f7a6ee5b3cb0 100644
---- a/pkgs/tools/networking/gvproxy/default.nix
-+++ b/pkgs/tools/networking/gvproxy/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gvproxy";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "gvisor-tap-vsock";
-     rev = "v${version}";
--    sha256 = "sha256-iRFjELJCgxPvqkhBvJqCFapQrHLL3uRpKsJ/DaXSKnw=";
-+    sha256 = "sha256-xoPqgt/d0RyDqkRY+ZhP02nKr3uEu8be0Go2H7JRg3k=";
-   };
- 
-   vendorSha256 = null;
+
+
+> > is it worth leaving 3.5.1 as the default version?
+> 
+> Besides fixing the `etcd` tests would need to make sure it works with everything else that depends on it, e.g. the kubernetes modules.
+
+Hmm, this will be a little rabbit hole.
+
+Can I set package on tests and make it test the latest release?
+
+Any tip with 3.5.1 build?
