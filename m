@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytree: 2.03 -> 2.04
-Date: Sat, 13 Nov 2021 23:16:09 +0000
-Message-ID: <145811.patch.dae93c6be1e3@nixpkgs.nixlore.dev>
-In-Reply-To: <145811@nixpkgs.nixlore.dev>
-References: <145811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] etcd: 3.4.16 -> 3.4.18, 3.3.25 -> 3.3.27, init 3.5.1
+Date: Sat, 13 Nov 2021 23:19:26 +0000
+Message-ID: <145795.c968173706@nixpkgs.nixlore.dev>
+In-Reply-To: <145795@nixpkgs.nixlore.dev>
+References: <145795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145811/commits/dae93c6be1e3b9ac54c49c1d0af4e7333bdb36cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145795#issuecomment-968173706
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ytree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> is it worth leaving 3.5.1 as the default version?
 
-diff --git a/pkgs/tools/misc/ytree/default.nix b/pkgs/tools/misc/ytree/default.nix
-index 9121b1289f24..fcfbdbd10da1 100644
---- a/pkgs/tools/misc/ytree/default.nix
-+++ b/pkgs/tools/misc/ytree/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ytree";
--  version = "2.03";
-+  version = "2.04";
- 
-   src = fetchurl {
-     url = "https://han.de/~werner/${pname}-${version}.tar.gz";
--    sha256 = "sha256-WDqnFVLRNH4Oq+OaI2+loXS/Z93piHGFO5/iojO8rvE=";
-+    sha256 = "sha256-bnqLf2jv5tNlq+M6HQbXOa2F8io9VN3QrsJKNHjWZkI=";
-   };
- 
-   buildInputs = [
+Besides fixing the `etcd` tests would need to make sure it works with everything else that depends on it, e.g. the kubernetes modules.
