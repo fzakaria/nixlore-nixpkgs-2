@@ -1,20 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] libreoffice*: update and fix build
-Date: Sat, 13 Nov 2021 14:34:00 +0000
-Message-ID: <145589.c968077956@nixpkgs.nixlore.dev>
-In-Reply-To: <145589@nixpkgs.nixlore.dev>
-References: <145589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport release-21.05] Kernels 2021-11-12
+Date: Sat, 13 Nov 2021 14:38:22 +0000
+Message-ID: <145755.merged.1636814302@nixpkgs.nixlore.dev>
+In-Reply-To: <145755@nixpkgs.nixlore.dev>
+References: <145755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145589#issuecomment-968077956
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145755
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's more complicated than I think. And `qtx11extras` is a static library which exposes `-L/path/to/icu70` flag in `.la` files, causing `libreoffice` links to `icu70`. I'm kind of worrying that if version mismatch between dependencies would cause more issues.
-
-The failed test is [here](https://github.com/LibreOffice/core/blob/master/i18npool/qa/cppunit/test_breakiterator.cxx#L842-L860). But I'm not familiar with `icu` and can't read Lao.
-I'm now trying to patch it to skip `testLao` and build it with `icu70`.
-
-**EDIT:** Pushed.  `libreoffice-{qt,still,fresh}` all build.
+Merged into release-21.05 as c0d77bdc811cf82a71dcc1f608c8aacaa28691a9.
