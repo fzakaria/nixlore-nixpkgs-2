@@ -1,119 +1,39 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell-language-server hangs on some systems, but not on others
-Date: Sat, 13 Nov 2021 21:02:50 +0000
-Message-ID: <145791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-jenkins: skip test failing on darwin
+Date: Sat, 13 Nov 2021 21:07:04 +0000
+Message-ID: <145792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145791
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145792
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
+ZHF: #144627 @NixOS/nixos-release-managers
 
-I have several systems, running inside Virtual Box with MacOS host, all of them running Nix. 
-On one of them (Void Linux, linux=5.13.13_1) haskell-language-server works as expected, on two others -- Debian stable (5.10.0-9-amd64) and custom distribution (linux=5.15.2) it hangs with following strace:
+###### Things done
 
-```
-write(1, "tep 4/4: Type checking the files"..., 33tep 4/4: Type checking the files
-) = 33
-futex(0x7f7cf0000bec, FUTEX_WAKE_PRIVATE, 1) = 1
-futex(0x7f7cf0000bf0, FUTEX_WAKE_PRIVATE, 1) = 1
-futex(0x6f61478, FUTEX_WAKE_PRIVATE, 1) = 1
-futex(0x78fe368, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY
-```
-
-I am somewhat stuck how to debug further. Any chance that GHC generates code that makes some assumptions about kernel, given that box that works has the freshest kernel? Or any other ideas.
-
-For what it worth, it also works correctly on host MacOS ( 20.6.0 Darwin Kernel Version 20.6.0).
-
-
-A clear and concise description of what the bug is.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-1. $ nix-shell -p haskellPackages.haskell-language-server
-2. $ mkdir /tmp/foo && echo 'main = foo' > /tmp/foo/foo.hs
-3. $ cd /tmp/foo && haskell-language-server
-
-### Expected behavior
-
-haskell-language-server do not hang at step 4. This is how it looks like at boxes where it works:
-```
-haskell-language-server version: 1.2.0.0 (GHC: 8.10.4) (PATH: /nix/store/9gy0sqzk1fnnwkf18rkxmj2lxhbc71ck-haskell-language-server-1.2.0.0/bin/haskell-language-server)
- ghcide setup tester in /private/tmp/foo.
-Report bugs at https://github.com/haskell/haskell-language-server/issues
-
-Step 1/4: Finding files to test in /private/tmp/foo
-Found 1 files
-
-Step 2/4: Looking for hie.yaml files that control setup
-Found 1 cradle
-  ()
-
-Step 3/4: Initializing the IDE
-
-Step 4/4: Type checking the files
-2021-11-13 16:01:10.726568 [ThreadId 54] INFO hls:	Consulting the cradle for "foo.hs"
-2021-11-13 16:01:10.727213 [ThreadId 54] WARNING hls:	No [cradle](https://github.com/mpickering/hie-bios#hie-bios) found for foo.hs.
- Proceeding with [implicit cradle](https://hackage.haskell.org/package/implicit-hie).
-You should ignore this message, unless you see a 'Multi Cradle: No prefixes matched' error.
-Output from setting up the cradle Cradle {cradleRootDir = "/private/tmp/foo", cradleOptsProg = CradleAction: Default}
-2021-11-13 16:01:10.884647 [ThreadId 54] INFO hls:	Using interface files cache dir: /Users/dmitrybogatov/.cache/ghcide/main-da39a3ee5e6b4b0d3255bfef95601890afd80709
-2021-11-13 16:01:10.884753 [ThreadId 54] INFO hls:	Making new HscEnv[main]
-2021-11-13 16:01:10.905613 [ThreadId 149] INFO hls:	File:     /private/tmp/foo/foo.hs
-Hidden:   no
-Range:    1:8-1:11
-Source:   typecheck
-Severity: DsError
-Message:  Variable not in scope: foo
-2021-11-13 16:01:10.905868 [ThreadId 152] INFO hls:	finish: User TypeCheck (took 0.02s)
-2021-11-13 16:01:10.907873 [ThreadId 161] INFO hls:	finish: GetHie (took 0.00s)
-
-Completed (1 file worked, 0 files failed)
-2021-11-13 16:01:10.907995 [ThreadId 162] INFO hls:	finish: GenerateCore (took 0.00s)
-```
-
-and this is how it looks like at boxes where it does not work:
-```
-[nix-shell:/tmp/foo]$ haskell-language-server
-haskell-language-server version: 1.4.0.0 (GHC: 8.10.7) (PATH: /nix/store/db38326gk5cjip9x0qqsd8k639pnmqli-haskell-language-server-1.4.0.0/bin/haskell-language-server)
- ghcide setup tester in /tmp/foo.
-Report bugs at https://github.com/haskell/haskell-language-server/issues
-
-Step 1/4: Finding files to test in /tmp/foo
-Found 1 files
-
-Step 2/4: Looking for hie.yaml files that control setup
-Found 1 cradle
-  ()
-
-Step 3/4: Initializing the IDE
-
-Step 4/4: Type checking the files
-```
-
-### Metadata
-This is output of  `nix-shell -p nix-info --run "nix-info -m"` on problematic Debian box.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.0-9-amd64, Debian GNU/Linux, 11 (bullseye)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"nixpkgs-21.11pre330378.36941818f25"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-attribute:
-  - haskellPackages.haskell-language-server
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/145791
+GitHub: https://github.com/NixOS/nixpkgs/pull/145792
+base-commit: 7f54eb086126b32d31f1a356bc3f7c186625e84c
