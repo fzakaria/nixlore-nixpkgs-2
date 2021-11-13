@@ -1,15 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pueue: 1.0.3 -> 1.0.4
-Date: Sat, 13 Nov 2021 14:11:13 +0000
-Message-ID: <145731.merged.1636812673@nixpkgs.nixlore.dev>
-In-Reply-To: <145731@nixpkgs.nixlore.dev>
-References: <145731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ocrmypdf: 12.7.0 -> 12.7.2
+Date: Sat, 13 Nov 2021 14:15:02 +0000
+Message-ID: <145579.c968075161@nixpkgs.nixlore.dev>
+In-Reply-To: <145579@nixpkgs.nixlore.dev>
+References: <145579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145731
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145579#issuecomment-968075161
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c3fe6b0ba329a3ddc0ff27467445f9df9329ccb.
+Result of `nixpkgs-review pr 145579` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- img2pdf (python39Packages.img2pdf)
+- ocrmypdf (python39Packages.ocrmypdf)
+- paperless-ng
+- pdfarranger
+- python38Packages.img2pdf
+- python38Packages.ocrmypdf
+- python38Packages.pikepdf
+- python39Packages.pikepdf
