@@ -1,50 +1,43 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lifelines: pull pending upstream inclusion fix for ncurses-6.3
-Date: Sat, 13 Nov 2021 20:50:57 +0000
-Message-ID: <145789.patch.436874a70d9e@nixpkgs.nixlore.dev>
-In-Reply-To: <145789@nixpkgs.nixlore.dev>
-References: <145789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.nix-tree: Build with a supported brick version
+Date: Sat, 13 Nov 2021 20:51:18 +0000
+Message-ID: <145790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145789/commits/436874a70d9ea576be933ffebb39fcf41b75c5d4
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145790
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the fix build on ncurses-6.3 fails as:
+###### Motivation for this change
 
-    screen.c:430:17: error: format not a string literal and no format arguments [-Werror=format-security]
-      430 |                 wprintw(win, _(qSdbrdonly));
-          |                 ^~~~~~~
+`nix-tree >= 0.19` requires `brick >= 0.64` which is not the default on the stackage resolver yet. This commit adds an override for the correct version.
+
+Relevant `haskell-updates` PR: https://github.com/NixOS/nixpkgs/pull/145582
+cc @cdepillabout (who has helpfully warned me that this would happen :))
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/lifelines/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/lifelines/default.nix b/pkgs/applications/misc/lifelines/default.nix
-index 50827355cac0..f7f6c5fa2a38 100644
---- a/pkgs/applications/misc/lifelines/default.nix
-+++ b/pkgs/applications/misc/lifelines/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, gettext, libiconv, bison, ncurses, perl, autoreconfHook }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, gettext, libiconv, bison, ncurses, perl, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "lifelines";
-@@ -11,6 +11,16 @@ stdenv.mkDerivation rec {
-     sha256 = "1agszzlmkxmznpc1xj0vzxkskrcfagfjvqsdyw1yp5yg6bsq272y";
-   };
- 
-+  patches = [
-+    # Fix pending upstream inclusion for ncurses-6.3 support:
-+    #  https://github.com/lifelines/lifelines/pull/437
-+    (fetchpatch {
-+      name = "ncurses-6.3.patch";
-+      url = "https://github.com/lifelines/lifelines/commit/e04ce2794d458c440787c191877fbbc0784447bd.patch";
-+      sha256 = "1smnz4z5hfjas79bfvlnpw9x8199a5g0p9cvhf17zpcnz1432kg7";
-+    })
-+  ];
-+
-   buildInputs = [
-     gettext
-     libiconv
+GitHub: https://github.com/NixOS/nixpkgs/pull/145790
+base-commit: 1c2f36ac024bb9f72b0af9349957f2afa2b62bef
