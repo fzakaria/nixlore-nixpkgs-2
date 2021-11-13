@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: use default PATH in FHS environments
-Date: Fri, 12 Nov 2021 19:14:03 +0000
-Message-ID: <126448.c967355579@nixpkgs.nixlore.dev>
-In-Reply-To: <126448@nixpkgs.nixlore.dev>
-References: <126448@nixpkgs.nixlore.dev>
+Subject: Re: The rust writer is broken on darwin
+Date: Sat, 13 Nov 2021 00:06:09 +0000
+Message-ID: <126182.c967736857@nixpkgs.nixlore.dev>
+In-Reply-To: <126182@nixpkgs.nixlore.dev>
+References: <126182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126448#issuecomment-967355579
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126182#issuecomment-967736857
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we should expose this as something like `bashInteractiveFHS` or something in all-packages.nix
+Fix here: https://github.com/NixOS/nixpkgs/pull/145704
