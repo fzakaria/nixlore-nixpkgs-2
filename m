@@ -1,25 +1,15 @@
-From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reveal-md: init at 5.2.0
-Date: Fri, 12 Nov 2021 23:55:42 +0000
-Message-ID: <144918.rc748646243@nixpkgs.nixlore.dev>
-In-Reply-To: <144918.rc748638603@nixpkgs.nixlore.dev>
-References: <144918@nixpkgs.nixlore.dev> <144918.rc748638603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-lint: Fix build when home dir of build user is not writable
+Date: Sat, 13 Nov 2021 01:27:13 +0000
+Message-ID: <144764.c967754877@nixpkgs.nixlore.dev>
+In-Reply-To: <144764@nixpkgs.nixlore.dev>
+References: <144764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144918#discussion_r748646243
-X-GitHub-Login: sagikazarmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144764#issuecomment-967754877
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-> @@ -340,6 +340,20 @@ let
->        '';
->      };
->  
-> +    reveal-md = super.reveal-md.override (
-> +      if stdenv.isDarwin
-> +      then {}
-> +      else {
-
-Done
+Now two tests are green. Looks like the tests are flaky.
