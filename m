@@ -1,17 +1,15 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] droopy: Fix Python 3.9 compatiblity
-Date: Sat, 13 Nov 2021 01:29:41 +0000
-Message-ID: <145702.r805323180@nixpkgs.nixlore.dev>
-In-Reply-To: <145702@nixpkgs.nixlore.dev>
-References: <145702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] add 4 vimPlugins
+Date: Sat, 13 Nov 2021 01:32:03 +0000
+Message-ID: <145631.c967755735@nixpkgs.nixlore.dev>
+In-Reply-To: <145631@nixpkgs.nixlore.dev>
+References: <145631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145702#pullrequestreview-805323180
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145631#issuecomment-967755735
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This does not evaluate as written. `nixpkgs-review` is a great tool to verify that your PRs build properly before submitting them. It would be a good idea to use that in the future.
+@ymarkus please resolve the merge conflict
