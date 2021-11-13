@@ -1,42 +1,19 @@
-From: "gardspirito" <guardspirit@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mx-puppet-discord: provide registration file & fix typo in settings example
-Date: Sat, 13 Nov 2021 10:41:17 +0000
-Message-ID: <145732.patch.a3358146dff9@nixpkgs.nixlore.dev>
-In-Reply-To: <145732@nixpkgs.nixlore.dev>
-References: <145732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.14.3 -> 3.15.0
+Date: Sat, 13 Nov 2021 10:44:02 +0000
+Message-ID: <145729.c968043365@nixpkgs.nixlore.dev>
+In-Reply-To: <145729@nixpkgs.nixlore.dev>
+References: <145729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145732/commits/a3358146dff95aacfaf727555843a08cbfe91cdc
-X-GitHub-Login: luna-spirito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145729#issuecomment-968043365
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/mx-puppet-discord.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 145729` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/misc/mx-puppet-discord.nix b/nixos/modules/services/misc/mx-puppet-discord.nix
-index c34803f97223..fb7592458295 100644
---- a/nixos/modules/services/misc/mx-puppet-discord.nix
-+++ b/nixos/modules/services/misc/mx-puppet-discord.nix
-@@ -39,7 +39,7 @@ in {
- 
-           #defaults to sqlite but can be configured to use postgresql with
-           #connstring
--          database.filename = "${dataDir}/mx-puppet-discord/database.db";
-+          database.filename = "${dataDir}/database.db";
-           logging = {
-             console = "info";
-             lineDateFormat = "MMM-D HH:mm:ss.SSS";
-@@ -110,7 +110,9 @@ in {
-         UMask = 0027;
- 
-         ExecStart = ''
--          ${pkgs.mx-puppet-discord}/bin/mx-puppet-discord -c ${settingsFile}
-+          ${pkgs.mx-puppet-discord}/bin/mx-puppet-discord \
-+            -c ${settingsFile} \
-+            -f ${registrationFile}
-         '';
-       };
-     };
+  1 package built:
+
+- amass
