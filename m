@@ -1,73 +1,114 @@
 From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] librsyscall: init at 0.0.1
-Date: Sat, 13 Nov 2021 22:35:42 +0000
-Message-ID: <145809.patch.c0475f4db400@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.rsyscall: init at 0.0.3
+Date: Sat, 13 Nov 2021 22:35:43 +0000
+Message-ID: <145809.patch.14621240e6ca@nixpkgs.nixlore.dev>
 In-Reply-To: <145809@nixpkgs.nixlore.dev>
 References: <145809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145809/commits/c0475f4db400370fd9e0370a4d7c4c381aa8c15d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145809/commits/14621240e6caa2b14983159158bc7f1fa1632e6e
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/librsyscall/default.nix         | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/libraries/librsyscall/default.nix
+ .../python-modules/rsyscall/default.nix       | 75 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rsyscall/default.nix
 
-diff --git a/pkgs/development/libraries/librsyscall/default.nix b/pkgs/development/libraries/librsyscall/default.nix
+diff --git a/pkgs/development/python-modules/rsyscall/default.nix b/pkgs/development/python-modules/rsyscall/default.nix
 new file mode 100644
-index 000000000000..512bf4d7e433
+index 000000000000..787bd606b9a1
 --- /dev/null
-+++ b/pkgs/development/libraries/librsyscall/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/rsyscall/default.nix
+@@ -0,0 +1,75 @@
 +{ lib
-+, stdenv
-+, autoreconfHook
++, buildPythonPackage
++, cffi
++, trio
++, typeguard
++, pyroute2
++, outcome
++, nixdeps
++, pytestCheckHook
++, typing-extensions
++, pythonOlder
++, fetchPypi
++, librsyscall
++, nix
++, socat
 +, pkg-config
-+, glibc
-+, fetchFromGitHub
++, openssh
++, coreutils
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "librsyscall";
-+  version = "0.0.1";
-+  src = fetchFromGitHub {
-+    owner = "catern";
-+    repo = "rsyscall";
-+    rev = "v${version}";
-+    sha256 = "1a89gg6aysyymn1wvaxrgf93334cz1y1zarr5nhxg0vjly8v91pg";
++buildPythonPackage rec {
++  pname = "rsyscall";
++  version = "0.0.3";
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1wvviglibnkkh332f27hqzjyz7ipbp6h3p845h0x77y1vlsf4gxk";
 +  };
-+  sourceRoot = "source/c";
 +
-+  # librsyscall builds some static bootstrap binaries;
-+  # both static and dynamic libraries will be installed, which is fine.
-+  dontDisableStatic = true;
++  buildInputs = [
++    cffi
++    librsyscall
++  ];
++  nativeBuildInputs = [
++    pkg-config
++  ];
++  propagatedBuildInputs = [
++    trio
++    typeguard
++    pyroute2
++    outcome
++    nixdeps
++  ];
++  # rsyscall uses these to build containers on the fly
++  exportReferencesGraph = [
++    "nix" nix
++    "librsyscall" librsyscall
++    "openssh" openssh
++    "coreutils" coreutils
++  ];
 +
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+  buildInputs = [ glibc glibc.static ];
++  checkInputs = [
++    pytestCheckHook
++    typing-extensions
++    socat
++  ];
++  disabledTests = [
++    "ssh"    # the build user's login shell is /noshell
++    "net"    # /dev/net/tun doesn't exist
++    "nix"    # can't use Nix in the build sandbox
++    "pgid"   # /proc/sys/kernel/ns_last_pid doesn't exist
++    "fuse"   # /dev/fuse doesn't exist
++  ];
++  # pytestCheckHook runs against the source tree rather than the installed version by default,
++  # but we need to test against the installed version because there's a compiled extension.
++  preCheck = "cd $out";
 +
 +  meta = with lib; {
-+    description = "Make syscalls remotely";
++    description = "A library for making system calls remotely, through another process";
 +    homepage = "https://github.com/catern/rsyscall";
-+    platforms = ["x86_64-linux"];
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ catern ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 35d58301dd8c..5520339cdf08 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7216,6 +7216,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a082328164a0..1ac7468b41df 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8258,6 +8258,8 @@ in {
  
-   libraspberrypi = callPackage ../development/libraries/libraspberrypi { };
+   rstcheck = callPackage ../development/python-modules/rstcheck { };
  
-+  librsyscall = callPackage ../development/libraries/librsyscall { };
++  rsyscall = callPackage ../development/python-modules/rsyscall { };
 +
-   libsidplayfp = callPackage ../development/libraries/libsidplayfp { };
+   rtmidi-python = callPackage ../development/python-modules/rtmidi-python { };
  
-   libspf2 = callPackage ../development/libraries/libspf2 { };
+   rtoml = callPackage ../development/python-modules/rtoml { };
