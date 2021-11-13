@@ -1,17 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: unlock for 5.15
-Date: Sat, 13 Nov 2021 08:42:53 +0000
-Message-ID: <145458.c967834235@nixpkgs.nixlore.dev>
-In-Reply-To: <145458@nixpkgs.nixlore.dev>
-References: <145458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkeep: fix darwin build
+Date: Sat, 13 Nov 2021 08:51:07 +0000
+Message-ID: <145452.c967849294@nixpkgs.nixlore.dev>
+In-Reply-To: <145452@nixpkgs.nixlore.dev>
+References: <145452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145458#issuecomment-967834235
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145452#issuecomment-967849294
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like there is still discussion going on in https://github.com/NixOS/nixpkgs/pull/145485
-
-I would like to go ahead and merge this. As it is working for me.
+Found the fix: https://github.com/NixOS/nixpkgs/pull/107237.
+I will open a new issue to see if we can generalise it.
