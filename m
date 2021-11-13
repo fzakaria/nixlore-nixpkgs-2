@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcft: 2.4.5 -> 2.4.6
-Date: Sat, 13 Nov 2021 14:47:43 +0000
-Message-ID: <143352.closed.1636814863@nixpkgs.nixlore.dev>
-In-Reply-To: <143352@nixpkgs.nixlore.dev>
-References: <143352@nixpkgs.nixlore.dev>
+Subject: Re: Wayland by default now on KDE (??) + clock broken
+Date: Sat, 13 Nov 2021 17:55:39 +0000
+Message-ID: <143272.c968108667@nixpkgs.nixlore.dev>
+In-Reply-To: <143272@nixpkgs.nixlore.dev>
+References: <143272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143352
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143272#issuecomment-968108667
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For the `flameshot` issue, see #145777
