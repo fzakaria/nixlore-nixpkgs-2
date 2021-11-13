@@ -1,38 +1,61 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flex: delete unreferenced file
-Date: Sat, 13 Nov 2021 18:53:27 +0000
-Message-ID: <145781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flex: delete unreferenced file
+Date: Sat, 13 Nov 2021 18:53:28 +0000
+Message-ID: <145781.patch.792680167b2a@nixpkgs.nixlore.dev>
+In-Reply-To: <145781@nixpkgs.nixlore.dev>
+References: <145781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145781/commits/792680167b2a0798e4a75d874e32d6ccc41ca213
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145781
-base-commit: 96c17beaf51747b7785d66512b7033c77e2c81b7
+ pkgs/development/tools/parsing/flex/2.6.1.nix | 36 -------------------
+ 1 file changed, 36 deletions(-)
+ delete mode 100644 pkgs/development/tools/parsing/flex/2.6.1.nix
+
+diff --git a/pkgs/development/tools/parsing/flex/2.6.1.nix b/pkgs/development/tools/parsing/flex/2.6.1.nix
+deleted file mode 100644
+index aeb141649772..000000000000
+--- a/pkgs/development/tools/parsing/flex/2.6.1.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ lib, stdenv, fetchurl, bison, m4 }:
+-
+-stdenv.mkDerivation {
+-  name = "flex-2.6.1";
+-
+-  src = fetchurl {
+-    url = "https://github.com/westes/flex/releases/download/v2.6.1/flex-2.6.1.tar.gz";
+-    sha256 = "0fy14c35yz2m1n1m4f02by3501fn0cca37zn7jp8lpp4b3kgjhrw";
+-  };
+-
+-  postPatch = ''
+-    patchShebangs tests
+-  '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+-    substituteInPlace Makefile.in --replace "tests" " ";
+-  '';
+-
+-  buildInputs = [ bison ];
+-
+-  propagatedBuildInputs = [ m4 ];
+-
+-  preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+-    ac_cv_func_malloc_0_nonnull=yes
+-    ac_cv_func_realloc_0_nonnull=yes
+-  '';
+-
+-  postConfigure = lib.optionalString (stdenv.isDarwin || stdenv.isCygwin) ''
+-    sed -i Makefile -e 's/-no-undefined//;'
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/westes/flex";
+-    description = "A fast lexical analyser generator";
+-    license = licenses.bsd2;
+-    platforms = platforms.unix;
+-  };
+-}
