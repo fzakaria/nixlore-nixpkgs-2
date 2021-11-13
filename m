@@ -1,58 +1,38 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv/check-meta: add note for Flake usage
-Date: Sat, 13 Nov 2021 05:04:54 +0000
-Message-ID: <145714.patch.36f2aa12e672@nixpkgs.nixlore.dev>
-In-Reply-To: <145714@nixpkgs.nixlore.dev>
-References: <145714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metadata-cleaner: 1.0.7 -> 2.0.1
+Date: Sat, 13 Nov 2021 05:07:02 +0000
+Message-ID: <145715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145714/commits/36f2aa12e67216f7112e76786728f7842799674e
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145715
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flake users that use a command like `nix build nixpkgs#hello` on a
-broken/insecure package will not be able to use an environment variable
-to override that behavior, unless they pass `--impure` to the command.
+###### Motivation for this change
 
-Co-authored-by: pkharvey <kayharvey@protonmail.com>
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/stdenv/generic/check-meta.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index ba3c8eef20e6..b77b115dc17d 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -119,13 +119,20 @@ let
-         }
-     '';
- 
-+    # flakeNote will be printed in the remediation messages below.
-+    flakeNote = "
-+ Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
-+ (Flake) command, `--impure` must be passed in order to read this
-+ environment variable.
-+    ";
-+
-   remediate_allowlist = allow_attr: rebuild_amendment: attrs:
-     ''
-       a) To temporarily allow ${remediation_phrase allow_attr}, you can use an environment variable
-          for a single invocation of the nix tools.
- 
-            $ export ${remediation_env_var allow_attr}=1
--
-+           ${flakeNote}
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allow${allow_attr} = true; }
-       in configuration.nix to override this.
-@@ -148,7 +155,7 @@ let
-            variable for a single invocation of the nix tools:
- 
-              $ export NIXPKGS_ALLOW_INSECURE=1
--
-+             ${flakeNote}
-         b) for `nixos-rebuild` you can add ‘${getName attrs}’ to
-            `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-            like so:
+GitHub: https://github.com/NixOS/nixpkgs/pull/145715
+base-commit: 7e8392413c02b3f3e81d2abf0b8b37ede21cc521
