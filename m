@@ -1,27 +1,25 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wandb: init at 0.12.7
-Date: Sat, 13 Nov 2021 00:19:08 +0000
-Message-ID: <138474.rc748651577@nixpkgs.nixlore.dev>
-In-Reply-To: <138474.rc746918200@nixpkgs.nixlore.dev>
-References: <138474@nixpkgs.nixlore.dev> <138474.rc746918200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfis: 0.6.5 -> 0.6.9
+Date: Sat, 13 Nov 2021 12:41:51 +0000
+Message-ID: <138103.rc748720020@nixpkgs.nixlore.dev>
+In-Reply-To: <138103.patch.cfc583ddcd48@nixpkgs.nixlore.dev>
+References: <138103@nixpkgs.nixlore.dev> <138103.patch.cfc583ddcd48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138474#discussion_r748651577
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138103#discussion_r748720020
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yaspin/default.nix b/pkgs/development/python-modules/yaspin/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "yaspin";
-> +  version = "2.1.0";
-> +  format = "wheel";
-> +
-> +  # It's not straightforward to build from source since they don't include a
-> +  # setup.py file. The whole thing is built with poetry but adding poetry-core
-> +  # to nativeBuildInputs doesn't work.
+> diff --git a/pkgs/applications/blockchains/alfis/default.nix b/pkgs/applications/blockchains/alfis/default.nix
+> @@ -1,25 +1,29 @@
+>  { stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config
+> +, Security
+>  , withGui ? true, webkitgtk, Cocoa, WebKit
+>  }:
+> -
+> +let
+> +  cargoFlags = [
 
-Thanks for the pointer! Switched to building from source in https://github.com/NixOS/nixpkgs/pull/138474/commits/ace04c804e08ea402d0146b4f81d3fa94593e1e0
+Alternative to that would be doing ``cargoTestFlags = cargoBuildFlags;``.
