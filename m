@@ -1,18 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Linux 5.15 backport
-Date: Sat, 13 Nov 2021 07:02:02 +0000
-Message-ID: <144361.c967795178@nixpkgs.nixlore.dev>
-In-Reply-To: <144361@nixpkgs.nixlore.dev>
-References: <144361@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.7.3_=E2=86=92_1.9.0?=
+Date: Sat, 13 Nov 2021 07:50:40 +0000
+Message-ID: <144434.rc748695148@nixpkgs.nixlore.dev>
+In-Reply-To: <144434.rc741923942@nixpkgs.nixlore.dev>
+References: <144434@nixpkgs.nixlore.dev> <144434.rc741923942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144361#issuecomment-967795178
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144434#discussion_r748695148
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even the default won't build
-> error: unused option: CIFS_WEAK_PW_HASH
+> diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+> @@ -13,37 +13,36 @@
+> [...]
+>      fetchSubmodules = true;
+>    };
+>  
+>    postPatch = ''
+>      rm -r lib/fribidi lib/harfbuzz
+> +
+> +    sed -i 's|AND EXISTS.*/lib/fribidi||' Depends.cmake
+> +    sed -i 's|AND EXISTS.*/lib/harfbuzz/CMakeLists.txt||' Depends.cmake
 
-... which started blocking the nixos-21.05 channel.
+`''$` doesn't work for me in this case...
