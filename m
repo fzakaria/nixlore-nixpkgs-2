@@ -1,29 +1,44 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/check-meta: add note for Flake usage
-Date: Sat, 13 Nov 2021 15:53:28 +0000
-Message-ID: <145714.c968089740@nixpkgs.nixlore.dev>
-In-Reply-To: <145714@nixpkgs.nixlore.dev>
-References: <145714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bespokesynth: mark unfree
+Date: Sat, 13 Nov 2021 15:55:17 +0000
+Message-ID: <145766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145714#issuecomment-968089740
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145766
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a better way to detect if we are under flakes?
+Binaries of VST2 cannot be distributed without upstream permission
+which we don't have and cant get. Until VST2 support can be
+teased out more carefully, let's mark the package us unfree.
 
-This is how `impure.nix` does it. So I think what I'm doing is fine. I am simply checking to see if `builtins` has `currentSystem` or not. If not, then we must be in pure eval mode. Though it would be awesome if there was a library function that handled this check instead, maybe we could write one.
+cc @astro re #145607
 
-```
-error: attribute 'currentSystem' missing
+###### Motivation for this change
 
-       at /nix/store/2ighdnh07y10my6466cm6rxv629dgyr9-nixpkgs-src/pkgs/top-level/impure.nix:18:43:
+###### Things done
 
-           17|   # (build, in GNU Autotools parlance) platform.
-           18|   localSystem ? { system = args.system or builtins.currentSystem; }
-             |                                           ^
-           19|
-(use '--show-trace' to show detailed location information)
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145766
+base-commit: e29d818477aa67a4def398e2b510437ecfbd4704
