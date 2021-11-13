@@ -1,72 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metadata-cleaner: 1.0.7 -> 2.0.1
-Date: Sat, 13 Nov 2021 05:07:03 +0000
-Message-ID: <145715.patch.0a88f58ec8e4@nixpkgs.nixlore.dev>
-In-Reply-To: <145715@nixpkgs.nixlore.dev>
-References: <145715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 14 to 15
+Date: Sat, 13 Nov 2021 05:17:04 +0000
+Message-ID: <145716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145715/commits/0a88f58ec8e480c9dbb91b3aab2dbe1920f6f72a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145716
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/metadata-cleaner/default.nix            | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 14 to 15.
+- [Release notes](https://github.com/cachix/install-nix-action/releases)
+- [Commits](https://github.com/cachix/install-nix-action/compare/v14...v15)
 
-diff --git a/pkgs/applications/misc/metadata-cleaner/default.nix b/pkgs/applications/misc/metadata-cleaner/default.nix
-index 46da03b8a882..d869164f6609 100644
---- a/pkgs/applications/misc/metadata-cleaner/default.nix
-+++ b/pkgs/applications/misc/metadata-cleaner/default.nix
-@@ -5,8 +5,9 @@
- , desktop-file-utils
- , glib
- , gobject-introspection
--, gtk3
--, libhandy
-+, gtk4
-+, itstool
-+, libadwaita
- , librsvg
- , meson
- , ninja
-@@ -17,7 +18,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "metadata-cleaner";
--  version = "1.0.7";
-+  version = "2.0.1";
- 
-   format = "other";
- 
-@@ -25,14 +26,15 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "rmnvgr";
-     repo = "metadata-cleaner";
-     rev = "v${version}";
--    sha256 = "sha256-HlP/QahVFCAct06pKanjozFqeyTdHoHanIemq5ID2CQ=";
-+    sha256 = "sha256-iTKs3DEZSzqRARXJKPPygvCS5JNUMbQBkfjacwd168Y=";
-   };
- 
-   nativeBuildInputs = [
-     appstream
-     desktop-file-utils
-     glib
--    gtk3
-+    gtk4
-+    itstool
-     meson
-     ninja
-     pkg-config
-@@ -41,8 +43,8 @@ python3.pkgs.buildPythonApplication rec {
- 
-   buildInputs = [
-     gobject-introspection
--    gtk3
--    libhandy
-+    gtk4
-+    libadwaita
-     librsvg
-     poppler_gi
-   ];
+---
+updated-dependencies:
+- dependency-name: cachix/install-nix-action
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145716
+base-commit: 7e8392413c02b3f3e81d2abf0b8b37ede21cc521
