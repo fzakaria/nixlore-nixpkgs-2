@@ -1,21 +1,29 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dstp: init at 0.3.0
-Date: Sat, 13 Nov 2021 07:53:35 +0000
-Message-ID: <145475.rc748695363@nixpkgs.nixlore.dev>
-In-Reply-To: <145475.rc748663274@nixpkgs.nixlore.dev>
-References: <145475@nixpkgs.nixlore.dev> <145475.rc748663274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkeep: fix darwin build
+Date: Sat, 13 Nov 2021 08:07:28 +0000
+Message-ID: <145452.rc748696437@nixpkgs.nixlore.dev>
+In-Reply-To: <145452.patch.c04d246eecb2@nixpkgs.nixlore.dev>
+References: <145452@nixpkgs.nixlore.dev> <145452.patch.c04d246eecb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145475#discussion_r748695363
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145452#discussion_r748696437
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/dstp/default.nix b/pkgs/development/tools/dstp/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, buildGo117Module, fetchFromGitHub }:
+> diff --git a/pkgs/tools/misc/apkeep/default.nix b/pkgs/tools/misc/apkeep/default.nix
+> @@ -12,7 +12,9 @@ rustPlatform.buildRustPackage rec {
+>    cargoSha256 = "sha256-YFs2AOMGp0WNrceK14AnigZdJl+UsQdUchpxaI7HSXw=";
+>  
+>    nativeBuildInputs = [ pkg-config ];
+> -  buildInputs = [ openssl ];
 > +
-> +buildGo117Module rec {
+> +  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
 
-Only 1.17 is supported, once 1.17 becomes the default in nixpkgs, I'll update it
+It still needs `openssl` according to the failure: https://github.com/NixOS/nixpkgs/pull/145452/checks?check_run_id=4180402354
+```suggestion
+  buildInputs = [ openssl ]
+```
+
+Tested it locally, and it builds correctly and runs with this change.
