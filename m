@@ -1,17 +1,15 @@
-From: "dunklecat" <dunklecat@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] godot: 3.3.3 -> 3.4
-Date: Sat, 13 Nov 2021 07:13:22 +0000
-Message-ID: <145657.c967796449@nixpkgs.nixlore.dev>
-In-Reply-To: <145657@nixpkgs.nixlore.dev>
-References: <145657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: add note for Flake usage
+Date: Sat, 13 Nov 2021 07:35:57 +0000
+Message-ID: <145714.r805347762@nixpkgs.nixlore.dev>
+In-Reply-To: <145714@nixpkgs.nixlore.dev>
+References: <145714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145657#issuecomment-967796449
-X-GitHub-Login: dunklecat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145714#pullrequestreview-805347762
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please revert the formatting or use nixpkgs-fmt.
-
-Thank you for your time. I copied and pasted the code within [this site](https://nix-community.github.io/nixpkgs-fmt/), and used the output.
+The note helps clarify and avoid some frustration. Perhaps also a section 4 to showcase something like: https://discourse.nixos.org/t/flakes-with-unfree-licenses/9405/3
