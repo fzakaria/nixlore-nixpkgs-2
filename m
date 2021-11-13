@@ -1,24 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree: fix package
-Date: Sat, 13 Nov 2021 18:21:53 +0000
-Message-ID: <145738.rc748750684@nixpkgs.nixlore.dev>
-In-Reply-To: <145738.patch.f745b93d86b5@nixpkgs.nixlore.dev>
-References: <145738@nixpkgs.nixlore.dev> <145738.patch.f745b93d86b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] processing: 3 -> 4
+Date: Sat, 13 Nov 2021 18:22:20 +0000
+Message-ID: <145778.rc748750723@nixpkgs.nixlore.dev>
+In-Reply-To: <145778.patch.2bfce4781795@nixpkgs.nixlore.dev>
+References: <145778@nixpkgs.nixlore.dev> <145778.patch.2bfce4781795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145738#discussion_r748750684
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145778#discussion_r748750723
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/tree/default.nix b/pkgs/tools/system/tree/default.nix
-> @@ -30,12 +30,12 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/graphics/processing/default.nix b/pkgs/applications/graphics/processing/default.nix
+> @@ -1,73 +1,94 @@
+> [...]
+> +    sha256 = "vNYa4jW7QSPucGHKFWmLI2eTOnRYfmzDNzUiwmzCX28=";
+> +  };
 >  
->    preConfigure = ''
->      sed -i Makefile -e 's|^OBJS=|OBJS=$(EXTRA_OBJS) |'
-> +    makeFlags+=("CC=$CC")
+> +  ffmpeg = fetchurl {
+> +    url = "https://download.processing.org/ffmpeg/4.4/ffmpeg-linux-amd64.gz";
+> +    name = "ffmpeg-4.4.gz";
+> +    sha256 = "45M5oArfpTuGONyeem9+a2bXCrfw7TEILoZ4znXrcPo=";
+> +  };
 
-Shouldn't this be makeFlagsArray? I'm not 100% sure, but what I am sure about is that this doesn't seem to work as intended. Cross-compiling fails with `gcc not found`, which means that CC is probably not set to $CC.
-
-Edit: changing this to makeFlagsArray works.
+is that their own fork of ffmpeg? if its just a normal ffmpeg, add ffmpeg to arguments and copy `ffmpeg.src`
