@@ -1,35 +1,15 @@
-From: "Bryan A. S" <53131727+bryanasdev000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferdi: 5.6.2 -> 5.6.3
-Date: Sat, 13 Nov 2021 04:39:51 +0000
-Message-ID: <145713.patch.92e9af9805bf@nixpkgs.nixlore.dev>
-In-Reply-To: <145713@nixpkgs.nixlore.dev>
-References: <145713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwuify: mark supported platforms
+Date: Sat, 13 Nov 2021 04:43:18 +0000
+Message-ID: <145703.c967780158@nixpkgs.nixlore.dev>
+In-Reply-To: <145703@nixpkgs.nixlore.dev>
+References: <145703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145713/commits/92e9af9805bf2d220c05c97f8859a6f46d6d9354
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145703#issuecomment-967780158
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/ferdi/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/ferdi/default.nix b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-index 05ba66f93703..a1c63cc9837f 100644
---- a/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-@@ -17,10 +17,10 @@ in
- mkFranzDerivation' rec {
-   pname = "ferdi";
-   name = "Ferdi";
--  version = "5.6.2";
-+  version = "5.6.3";
-   src = fetchurl {
-     url = "https://github.com/getferdi/ferdi/releases/download/v${version}/ferdi_${version}_amd64.deb";
--    sha256 = "sha256-8rB7SnaIaeCXAaKELNO1CnxpV8TyeKRCVamwpATeia4=";
-+    sha256 = "sha256-cfX3x0ZRxT6sxMm20uL8lKhMbrI/yiCHVrBTPKIlDSE=";
-   };
-   extraBuildInputs = [ xorg.libxshmfence ];
-   meta = with lib; {
+Result of `nixpkgs-review pr 145703` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
