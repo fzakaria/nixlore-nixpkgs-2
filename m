@@ -1,40 +1,19 @@
-From: "Tristan Gosselin-Hane" <starcraft66@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree: fix build on darwin/others
-Date: Sun, 14 Nov 2021 16:23:27 +0000
-Message-ID: <145953.patch.dc7682574256@nixpkgs.nixlore.dev>
-In-Reply-To: <145953@nixpkgs.nixlore.dev>
-References: <145953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.30.1 -> 0.31.3
+Date: Sun, 14 Nov 2021 16:24:06 +0000
+Message-ID: <145937.c968321979@nixpkgs.nixlore.dev>
+In-Reply-To: <145937@nixpkgs.nixlore.dev>
+References: <145937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145953/commits/dc7682574256909976b72dd4967946eedfc91fd7
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145937#issuecomment-968321979
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/tree/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 145937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/system/tree/default.nix b/pkgs/tools/system/tree/default.nix
-index 78341e968184..03ffee077d9f 100644
---- a/pkgs/tools/system/tree/default.nix
-+++ b/pkgs/tools/system/tree/default.nix
-@@ -30,13 +30,15 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = ''
-     sed -i Makefile -e 's|^OBJS=|OBJS=$(EXTRA_OBJS) |'
--    makeFlagsArray+=("CC=$CC")
-+    makeFlagsArray+=(
-+      ${systemFlags}
-+      "CC=$CC"
-+    )
-   '';
- 
-   makeFlags = [
-     "prefix=${placeholder "out"}"
-     "MANDIR=${placeholder "out"}/share/man/man1"
--    systemFlags
-   ];
- 
-   meta = with lib; {
+  1 package built:
+
+- lazygit
