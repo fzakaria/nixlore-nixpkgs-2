@@ -1,15 +1,23 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] etcd: 3.4.16 -> 3.4.18, 3.3.25 -> 3.3.27, init 3.5.1
-Date: Sun, 14 Nov 2021 01:23:26 +0000
-Message-ID: <145795.c968185829@nixpkgs.nixlore.dev>
-In-Reply-To: <145795@nixpkgs.nixlore.dev>
-References: <145795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.spectral-cube: upgrade and fix build
+Date: Sun, 14 Nov 2021 01:24:28 +0000
+Message-ID: <145774.rc748784459@nixpkgs.nixlore.dev>
+In-Reply-To: <145774.patch.690131976e9a@nixpkgs.nixlore.dev>
+References: <145774@nixpkgs.nixlore.dev> <145774.patch.690131976e9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145795#issuecomment-968185829
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145774#discussion_r748784459
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/ofborg
+> diff --git a/pkgs/development/python-modules/casa-formats-io/default.nix b/pkgs/development/python-modules/casa-formats-io/default.nix
+> @@ -0,0 +1,34 @@
+> +{ lib
+> +, fetchPypi
+> +, fetchpatch
+
+Unused
+```suggestion
+```
