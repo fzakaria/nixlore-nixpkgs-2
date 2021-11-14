@@ -1,40 +1,50 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] popeye: 0.9.7 -> 0.9.8
-Date: Sun, 14 Nov 2021 01:16:14 +0000
-Message-ID: <145832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] popeye: 0.9.7 -> 0.9.8
+Date: Sun, 14 Nov 2021 01:16:15 +0000
+Message-ID: <145832.patch.4e27b0a9a290@nixpkgs.nixlore.dev>
+In-Reply-To: <145832@nixpkgs.nixlore.dev>
+References: <145832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145832/commits/4e27b0a9a29094c401c32e4ae185b4b8678c8ca0
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-popeye: 0.9.7 -> 0.9.8
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145832
-base-commit: 899f2d8b7f94ce0b455e0f47bc624d20191d2843
+ pkgs/applications/networking/cluster/popeye/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/popeye/default.nix b/pkgs/applications/networking/cluster/popeye/default.nix
+index 910317bd9673..e70856ef9d90 100644
+--- a/pkgs/applications/networking/cluster/popeye/default.nix
++++ b/pkgs/applications/networking/cluster/popeye/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "popeye";
+-  version = "0.9.7";
++  version = "0.9.8";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "derailed";
+     repo = "popeye";
+-    sha256 = "sha256-oft1zLLd5TP8S9GMjp5kYaoPoOYnbhJwL2wBerkhp+c=";
++    sha256 = "sha256-uGy2BbZS4SGT0w9ICYPUIfFawSvIVMsEezPfPAPQU/Q=";
+   };
+ 
+   ldflags = [
+@@ -21,6 +21,11 @@ buildGoModule rec {
+ 
+   doCheck = true;
+ 
++  doInstallCheck = true;
++  installCheckPhase = ''
++    $out/bin/popeye version | grep ${version} > /dev/null
++  '';
++
+   meta = with lib; {
+     description = "A Kubernetes cluster resource sanitizer";
+     homepage = "https://github.com/derailed/popeye";
