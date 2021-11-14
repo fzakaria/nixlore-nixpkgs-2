@@ -1,56 +1,51 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] host: pull pending upstream inclusion fix for ncurses-6.3
-Date: Sun, 14 Nov 2021 09:19:47 +0000
-Message-ID: <145881.patch.cd1df7d3337b@nixpkgs.nixlore.dev>
-In-Reply-To: <145881@nixpkgs.nixlore.dev>
-References: <145881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] invidious: unstable-2021-11-08 -> unstable-2021-11-13
+Date: Sun, 14 Nov 2021 09:21:49 +0000
+Message-ID: <145882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145881/commits/cd1df7d3337bfa1fcc5d6bbb7ac3d4d1d163e00f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145882
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the fix build on ncurses-6.3 fails as:
+This update disables QUIC by default which fixes Invidious not loading
+anything except for the home page due to YouTube no longer accepting
+HTTP/3 (Upstream Issue:
+https://github.com/iv-org/invidious/issues/2577).
 
-    display-main.c:59:9: error: format not a string literal and no format arguments [-Werror=format-security]
-       59 |         wprintw(dump_win, str);
-          |         ^~~~~~~
+It therefore uses Crystal’s internal HTTP client, which failed because
+the statically linked boringssl (required by lsquic) overrides OpenSSL’s
+CA certificate file location. This is fixed by applying the same patch
+to boringssl that is applied to openssl for using the correct CA
+certificate file.
+
+###### Motivation for this change
+
+Making Invidious work again.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/horst/default.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/horst/default.nix b/pkgs/tools/networking/horst/default.nix
-index 194365130bf3..331738be5329 100644
---- a/pkgs/tools/networking/horst/default.nix
-+++ b/pkgs/tools/networking/horst/default.nix
-@@ -1,4 +1,4 @@
--{lib, stdenv, fetchFromGitHub, pkg-config, ncurses, libnl }:
-+{lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, ncurses, libnl }:
- 
- stdenv.mkDerivation rec {
-   pname = "horst";
-@@ -11,6 +11,22 @@ stdenv.mkDerivation rec {
-     sha256 = "140pyv6rlsh4c745w4b59pz3hrarr39qq3mz9z1lsd3avc12nx1a";
-   };
- 
-+  patches = [
-+    # Fix pending upstream inclusion for ncurses-6.3:
-+    #  https://github.com/br101/horst/pull/110
-+    (fetchpatch {
-+      name = "ncurses-6.3.patch";
-+      url = "https://github.com/br101/horst/commit/c9e9b6cc1f97edb9c53f3a67b43f3588f3ac6ea7.patch";
-+      sha256 = "15pahbnql44d5zzxmkd5ky8bl3c3hh3lh5190wynd90jrrhf1a26";
-+      # collides for context change, well apply this part in postPatch
-+      excludes = [ "display-main.c" ];
-+    })
-+  ];
-+  postPatch = ''
-+    # Apply second part of ncurses-6.3.patch:
-+    substituteInPlace display-main.c --replace 'wprintw(dump_win, str);' 'wprintw(dump_win, "%s", str);'
-+  '';
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ ncurses libnl ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/145882
+base-commit: 80c83e8944e64442fdb4ea9d0320e28b157e4bad
