@@ -1,19 +1,26 @@
-From: "flurie" <flurie@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blitz: fix build for darwin
-Date: Sun, 14 Nov 2021 15:45:06 +0000
-Message-ID: <145854.rc748872141@nixpkgs.nixlore.dev>
-In-Reply-To: <145854.rc748798042@nixpkgs.nixlore.dev>
-References: <145854@nixpkgs.nixlore.dev> <145854.rc748798042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohttp-remotes: switch to pytestCheckHook
+Date: Sun, 14 Nov 2021 15:45:34 +0000
+Message-ID: <145909.c968315459@nixpkgs.nixlore.dev>
+In-Reply-To: <145909@nixpkgs.nixlore.dev>
+References: <145909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145854#discussion_r748872141
-X-GitHub-Login: flurie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145909#issuecomment-968315459
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/blitz/patch/0001-fix-configure-script-to-detect-boost-dylib-files.patch b/pkgs/development/libraries/blitz/patch/0001-fix-configure-script-to-detect-boost-dylib-files.patch
-> @@ -0,0 +1,25 @@
-> +From 6456ee7b0185c1edac327f2504efc3037fc578e2 Mon Sep 17 00:00:00 2001
+Result of `nixpkgs-review pr 145909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thank you, this is much cleaner. I've made these changes.
+  1 package marked as broken and skipped:
+
+- doh-proxy
+
+  4 packages built:
+
+- python38Packages.aiohttp-remotes
+- python38Packages.connexion
+- python39Packages.aiohttp-remotes
+- python39Packages.connexion
