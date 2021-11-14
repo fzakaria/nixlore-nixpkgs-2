@@ -1,38 +1,40 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] etcd: 3.3.25 -> 3.3.27, etcd_3_4: 3.4.16 -> 3.4.18
-Date: Sun, 14 Nov 2021 22:41:56 +0000
-Message-ID: <146040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] etcd: 3.3.25 -> 3.3.27
+Date: Sun, 14 Nov 2021 22:41:57 +0000
+Message-ID: <146040.patch.91b570480d11@nixpkgs.nixlore.dev>
+In-Reply-To: <146040@nixpkgs.nixlore.dev>
+References: <146040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146040/commits/91b570480d113cbf3bf32f66da45d5e1265a6da1
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146040
-base-commit: 3e141fab03cd7b69ce38112d3f4edf8be3ed7093
+ pkgs/servers/etcd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/etcd/default.nix b/pkgs/servers/etcd/default.nix
+index 53ad0d6ed240..dabd46a4d47a 100644
+--- a/pkgs/servers/etcd/default.nix
++++ b/pkgs/servers/etcd/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "etcd";
+-  version = "3.3.25";
++  version = "3.3.27";
+ 
+   goPackagePath = "github.com/coreos/etcd";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "etcd-io";
+     repo = "etcd";
+     rev = "v${version}";
+-    sha256 = "10cyy6jr2xzmla5yyn850cv323ixrk70fjpk8lxjjjvy0ffmb6hj";
++    sha256 = "sha256-zO+gwzaTgeFHhlkY/3AvRTEA4Yltlp+NqdlDe4dLJYg=";
+   };
+ 
+   buildPhase = ''
