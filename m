@@ -1,15 +1,15 @@
 From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: unlock for 5.15
-Date: Sun, 14 Nov 2021 08:48:11 +0000
-Message-ID: <145458.c968248961@nixpkgs.nixlore.dev>
-In-Reply-To: <145458@nixpkgs.nixlore.dev>
-References: <145458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: disable kernel compatibility checks
+Date: Sun, 14 Nov 2021 08:50:03 +0000
+Message-ID: <145485.c968249220@nixpkgs.nixlore.dev>
+In-Reply-To: <145485@nixpkgs.nixlore.dev>
+References: <145485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145458#issuecomment-968248961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145485#issuecomment-968249220
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think, disabling the compatibility check without a message in the release notes is a good idea.
+@Ma27 This behavior is already behind the flag `boot.zfs.enableUnstable` which I think is sufficient, especially in conjunction with the warning message in the option text and the documented change in the release notes.
