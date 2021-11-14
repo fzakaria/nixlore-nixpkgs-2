@@ -1,40 +1,41 @@
 From: "alyaeanyx" <alexandra.hollmeier@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] bsdiff: fix patch
-Date: Sun, 14 Nov 2021 16:26:44 +0000
-Message-ID: <145955.patch.200ffaa0727c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] bsdiff: disable bugfix patches for darwin
+Date: Sun, 14 Nov 2021 16:26:45 +0000
+Message-ID: <145955.patch.4d5766664647@nixpkgs.nixlore.dev>
 In-Reply-To: <145955@nixpkgs.nixlore.dev>
 References: <145955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145955/commits/200ffaa0727c1f5c09f2f76fdf1a607b6c83d0ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145955/commits/4d57666646477d960610309b00e7883ca09133ba
 X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/bsdiff/CVE-2020-14315.patch | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/compression/bsdiff/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/compression/bsdiff/CVE-2020-14315.patch b/pkgs/tools/compression/bsdiff/CVE-2020-14315.patch
-index dabb8deee00a..bb7ff41284eb 100644
---- a/pkgs/tools/compression/bsdiff/CVE-2020-14315.patch
-+++ b/pkgs/tools/compression/bsdiff/CVE-2020-14315.patch
-@@ -31,7 +31,7 @@ Bug-Debian: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=964796
-   * Copyright 2003-2005 Colin Percival
-   * All rights reserved
-   *
--@@ -24,56 +26,149 @@
-+@@ -24,56 +26,148 @@
-   * POSSIBILITY OF SUCH DAMAGE.
-   */
-  
-@@ -97,7 +97,7 @@ Bug-Debian: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=964796
- +{
- +	off_t result;
- +
--+#if __GNUC__ >= 5 || \
-++#if __GNUC__ >= 5
- +	if (__builtin_add_overflow(a, b, &result))
- +		errx(1, "Corrupt patch");
- +#else
+diff --git a/pkgs/tools/compression/bsdiff/default.nix b/pkgs/tools/compression/bsdiff/default.nix
+index 8bce8a65a5f9..b8a86eae89bd 100644
+--- a/pkgs/tools/compression/bsdiff/default.nix
++++ b/pkgs/tools/compression/bsdiff/default.nix
+@@ -15,6 +15,9 @@ stdenv.mkDerivation rec {
+       url = "https://sources.debian.org/data/main/b/bsdiff/4.3-22/debian/patches/20-CVE-2014-9862.patch";
+       sha256 = "sha256-3UuUfNvShQ8fLqxCKUTb/n4BmjL4+Nl7aEqCxYrrERQ=";
+     })
++    ./CVE-2020-14315.patch
++    ./include-systypes.patch
++  ] ++ lib.optional stdenv.hostPlatform.isLinux [
+     (fetchpatch {
+       url = "https://sources.debian.org/data/main/b/bsdiff/4.3-22/debian/patches/30-bug-632585-mmap-src-file-instead-of-malloc-read-it.patch";
+       sha256 = "sha256-esbhz2/efUiuQDuF7LGfSeEn3/f1WbqCxQpTs2A0ulI=";
+@@ -27,8 +30,6 @@ stdenv.mkDerivation rec {
+       url = "https://sources.debian.org/data/main/b/bsdiff/4.3-22/debian/patches/32-bug-632585-use-int32_t-instead-off_t-for-file-size.patch";
+       sha256 = "sha256-SooFnFK4uKNXvXQb/LEcH8GocnRtkryExI4b3BZTsAY=";
+     })
+-    ./CVE-2020-14315.patch
+-    ./include-systypes.patch
+   ];
+ 
+   buildPhase = ''
