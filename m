@@ -1,19 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installation Iso dropping into grub prompt on boot
-Date: Thu, 11 Nov 2021 02:21:16 +0000
-Message-ID: <123376.c965931565@nixpkgs.nixlore.dev>
-In-Reply-To: <123376@nixpkgs.nixlore.dev>
-References: <123376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvd-slideshow: use ffmpeg instead of ffmpeg_3
+Date: Sun, 14 Nov 2021 00:44:07 +0000
+Message-ID: <123489.c968182184@nixpkgs.nixlore.dev>
+In-Reply-To: <123489@nixpkgs.nixlore.dev>
+References: <123489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123376#issuecomment-965931565
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123489#issuecomment-968182184
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi!
+Result of `nixpkgs-review pr 123489` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@zbskii can you open a new issue, with all diagnostic information you can figure out you have tested, and things you have, tested, verified works and not works?
+  1 package marked as broken and skipped:
 
-The issue you're ultimately facing is unlikely to be the same as this one.
+- tests.trivial
+
+  1 package built:
+
+- dvd-slideshow
