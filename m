@@ -1,45 +1,150 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hyperfekt" <git@hyperfekt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/attrsets: add mapAttrByPath function
-Date: Sun, 14 Nov 2021 16:08:47 +0000
-Message-ID: <145952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/attrsets: add mapAttrByPath function
+Date: Sun, 14 Nov 2021 16:08:48 +0000
+Message-ID: <145952.patch.491bcd33387a@nixpkgs.nixlore.dev>
+In-Reply-To: <145952@nixpkgs.nixlore.dev>
+References: <145952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145952/commits/491bcd33387ad6a65e7aaa1ad82e1fda7c7f8dbf
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently, nixpkgs has no easy and reliable way to modify an attribute in deeply nested attribute sets. Needing to do this used to be somewhat rare, but progressively more packages have been moved into subattributes from the top-level in nixpkgs, requiring either silly dances of repetitive updating of multiple levels of attribute sets or abuse of recursiveUpdate to override them.
-
-This PR adds a function to the library that makes changing a value deep in a nested attribute set easy.
-
-The naive way, employing just `//`, (usage illustrated in this example) is highly repetitive and prone to mistakes.
-```
- linuxKernel = super.linuxKernel // {
-    kernels = super.linuxKernel.kernels // {
-      linux_testing_bcachefs = super.linuxKernel.kernels.linux_testing_bcachefs.override ...;
-    };
-  };
-```
-`recursiveUpdate` can be used together with `setAttrByPath` to avoid this repetition, but will recurse into derivations and merge the derivation to be overriden and the new one. Most of the time this works out, but it's not just the wrong thing to do, but can also lead to hard-to-debug issues when attributes are supposed to be removed by overriding, and fails silently if the attribute that the user actually wants to change is (re)moved.
-`recursiveUpdateUntil` can be made to check the path and prevent the first problem, but requires stating the path a second time for that.
-Either of them will require stating the path an extra time if the old value is to be reused in some way (but conveniently solving the second problem), meaning if it is to be mapped (like is common in overlays) - so three times total for the correct case with `recursiveUpdateUntil` - which even when factored out starts to get very unwieldy:
-```
-linuxKernel = let path = [ "kernels" "linux_testing_bcachefs" ];
-  in recursiveUpdateUntil (p: l: r: p == path) super.linuxKernel (setAttrByPath path ((getAttrFromPath path super.linuxKernel).override ...))
-```
-Finally, `mapAttrsRecursiveCond` seems relevant at first sight (the non-`Cond` version recurses into attribute sets and thus does not let us replace them), but the conditional only has access to the value and not the path, so it does not let us select based on that.
-
-Using the new function, the example would look like this:
-```
-linuxKernel = mapAttrByPath [ "kernels" "linux_testing_bcachefs" ] super.linuxKernel (old: old.override ...) 
-```
-###### Things done
-
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145952
-base-commit: 8c20fed573738cb63eee18e209100507565a65a1
+ doc/functions/library/attrsets.xml | 64 +++++++++++++++++++++++++++++-
+ lib/attrsets.nix                   | 26 +++++++++++-
+ lib/default.nix                    |  4 +-
+ 3 files changed, 90 insertions(+), 4 deletions(-)
+
+diff --git a/doc/functions/library/attrsets.xml b/doc/functions/library/attrsets.xml
+index 9d36becd496c..ba9cdf97c480 100644
+--- a/doc/functions/library/attrsets.xml
++++ b/doc/functions/library/attrsets.xml
+@@ -204,7 +204,69 @@ lib.attrsets.getAttrFromPath [ "a" "b" ] { a = { b = 3; }; }
+    <title>Throwing after failing to get a value from an attribute set</title>
+ <programlisting><![CDATA[
+ lib.attrsets.getAttrFromPath [ "x" "y" ] { }
+-=> error: cannot find attribute `x.y'
++=> error: cannot find attribute `x.y`
++]]></programlisting>
++  </example>
++ </section>
++
++ <section xml:id="function-library-lib.attrsets.mapAttrByPath">
++  <title><function>lib.attrsets.mapAttrByPath</function></title>
++
++  <subtitle><literal>mapAttrByPath :: [String] -> AttrSet -> (Value -> Value) -> AttrSet</literal>
++  </subtitle>
++
++  <xi:include href="./locations.xml" xpointer="lib.attrsets.mapAttrByPath" />
++
++  <para>
++   Apply a <varname>function</varname> to the attribute in the passed attribute <varname>set</varname> at the path <varname>attrPath</varname>. Will throw if the original attribute set does not have a value with that path.
++  </para>
++
++  <variablelist>
++   <varlistentry>
++    <term>
++     <varname>attrPath</varname>
++    </term>
++    <listitem>
++     <para>
++      A list of strings representing the path through the nested attribute set <varname>set</varname>.
++     </para>
++    </listitem>
++   </varlistentry>
++   <varlistentry>
++    <term>
++     <varname>set</varname>
++    </term>
++    <listitem>
++     <para>
++      The nested attribute set to find the value in.
++     </para>
++    </listitem>
++   </varlistentry>
++   <varlistentry>
++    <term>
++     <varname>function</varname>
++    </term>
++    <listitem>
++     <para>
++      The function to apply to that value.
++     </para>
++    </listitem>
++   </varlistentry>
++  </variablelist>
++
++  <example xml:id="function-library-lib.attrsets.mapAttrByPath-example-success">
++   <title>Succesfully applying a function to an attribute</title>
++<programlisting><![CDATA[
++mapAttrByPath ["a"] { a = { b = 5; }; } (x: { c = x.b - 2; })
++=> {a = { c = 3; }; }
++]]></programlisting>
++  </example>
++
++  <example xml:id="function-library-lib.attrsets.mapAttrByPath-example-throw">
++   <title>Throwing after failing to get a value from an attribute set</title>
++<programlisting><![CDATA[
++lib.attrsets.mapAttrByPath [ "x" "y" ] { }
++=> error: cannot find attribute `x.y`
+ ]]></programlisting>
+   </example>
+  </section>
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 812521ce6d1c..4d92f3c5ff3d 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -74,10 +74,34 @@ rec {
+        => error: cannot find attribute `z.z'
+   */
+   getAttrFromPath = attrPath: set:
+-    let errorMsg = "cannot find attribute `" + concatStringsSep "." attrPath + "'";
++    let errorMsg = "cannot find attribute `${concatStringsSep "." attrPath}`";
+     in attrByPath attrPath (abort errorMsg) set;
+ 
+ 
++  /* Apply a function to an attribute in a nested attribute set. If it doesn't
++     find the path it will throw.
++
++     Example:
++       mapAttrByPath ["a"] { a = { b = 5; }; } (x: { c = x.b - 2; })
++       => {a = { c = 3; }; }
++  */
++  mapAttrByPath = attrPath: set: f:
++    let
++      errorMsg = "cannot find attribute `${concatStringsSep "." attrPath}`";
++      recur = attrPath: set:
++        if attrPath == [] then
++          f set
++        else
++          if set ? ${head attrPath} then
++            set // {
++              ${head attrPath} = recur (tail attrPath) set.${head attrPath};
++            }
++          else
++            abort errorMsg;
++    in
++      recur attrPath set;
++
++
+   /* Return the specified attributes from a set.
+ 
+      Example:
+diff --git a/lib/default.nix b/lib/default.nix
+index 5a85c5421172..c879547cf0f2 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -72,8 +72,8 @@ let
+     inherit (self.fixedPoints) fix fix' converge extends composeExtensions
+       composeManyExtensions makeExtensible makeExtensibleWithCustomName;
+     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
+-      getAttrFromPath attrVals attrValues getAttrs catAttrs filterAttrs
+-      filterAttrsRecursive foldAttrs collect nameValuePair mapAttrs
++      getAttrFromPath mapAttrByPath attrVals attrValues getAttrs catAttrs
++      filterAttrs filterAttrsRecursive foldAttrs collect nameValuePair mapAttrs
+       mapAttrs' mapAttrsToList mapAttrsRecursive mapAttrsRecursiveCond
+       genAttrs isDerivation toDerivation optionalAttrs
+       zipAttrsWithNames zipAttrsWith zipAttrs recursiveUpdateUntil
