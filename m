@@ -1,15 +1,20 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] vista-fonts: install cambria.ttc as well
-Date: Sat, 13 Nov 2021 23:34:53 +0000
-Message-ID: <145515.merged.1636846493@nixpkgs.nixlore.dev>
-In-Reply-To: <145515@nixpkgs.nixlore.dev>
-References: <145515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsbsms: init at 2.0.2 and 2.3.0
+Date: Sun, 14 Nov 2021 00:11:15 +0000
+Message-ID: <145154.c968179132@nixpkgs.nixlore.dev>
+In-Reply-To: <145154@nixpkgs.nixlore.dev>
+References: <145154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145154#issuecomment-968179132
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 7378d0cc4552d202025a839764a5e266bd61db95.
+Result of `nixpkgs-review pr 145154` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- libsbsms (libsbsms_2_0_2)
+- libsbsms_2_3_0
