@@ -1,70 +1,40 @@
-From: "flurie" <flurie@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blitz: fix build for darwin
-Date: Sun, 14 Nov 2021 04:37:08 +0000
-Message-ID: <145854.patch.814552782e1f@nixpkgs.nixlore.dev>
-In-Reply-To: <145854@nixpkgs.nixlore.dev>
-References: <145854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.colorlog: 6.5.0 -> 6.6.0
+Date: Sun, 14 Nov 2021 04:38:09 +0000
+Message-ID: <145855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145854/commits/814552782e1f83ee9ad6dcf8d517a8f7897742e9
-X-GitHub-Login: flurie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145855
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/blitz/default.nix | 27 ++++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/blitz/default.nix b/pkgs/development/libraries/blitz/default.nix
-index 0b06bfd64834..c4a983d879ce 100644
---- a/pkgs/development/libraries/blitz/default.nix
-+++ b/pkgs/development/libraries/blitz/default.nix
-@@ -1,13 +1,20 @@
--{ stdenv, lib, fetchFromGitHub, pkg-config, gfortran, texinfo, python, boost
--# Select SIMD alignment width (in bytes) for vectorization.
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, pkg-config
-+, gfortran
-+, texinfo
-+, python
-+, boost
-+  # Select SIMD alignment width (in bytes) for vectorization.
- , simdWidth ? 1
--# Pad arrays to simdWidth by default?
--# Note: Only useful if simdWidth > 1
-+  # Pad arrays to simdWidth by default?
-+  # Note: Only useful if simdWidth > 1
- , enablePadding ? false
--# Activate serialization through Boost.Serialize?
-+  # Activate serialization through Boost.Serialize?
- , enableSerialization ? true
--# Activate test-suite?
--# WARNING: Some of the tests require up to 1700MB of memory to compile.
-+  # Activate test-suite?
-+  # WARNING: Some of the tests require up to 1700MB of memory to compile.
- , doCheck ? true
- }:
- 
-@@ -29,7 +36,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [ gfortran texinfo boost ];
- 
-   configureFlags =
--    [ "--enable-shared"
-+    [
-+      "--enable-shared"
-       "--disable-static"
-       "--enable-fortran"
-       "--enable-optimize"
-@@ -45,6 +53,9 @@ stdenv.mkDerivation rec {
-     ++ optional enableSerialization "--enable-serialization"
-     ++ optional stdenv.is64bit "--enable-64bit";
- 
-+  # skip broken library name detection
-+  ax_boost_user_serialization_lib = lib.optionalString stdenv.isDarwin "boost_serialization";
-+
-   enableParallelBuilding = true;
- 
-   inherit doCheck;
+###### Motivation for this change
+https://github.com/borntyping/python-colorlog/releases/tag/v6.6.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145855
+base-commit: 91137787da325c9b05da41b2fdad2ac0974fcf8a
