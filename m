@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages from `nodePackages_latest` don't result in executables in $PATH.
-Date: Sun, 14 Nov 2021 20:07:57 +0000
-Message-ID: <145432.c968355086@nixpkgs.nixlore.dev>
-In-Reply-To: <145432@nixpkgs.nixlore.dev>
-References: <145432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: 10.6.3 -> 10.6.5
+Date: Sun, 14 Nov 2021 20:21:09 +0000
+Message-ID: <145127.c968357049@nixpkgs.nixlore.dev>
+In-Reply-To: <145127@nixpkgs.nixlore.dev>
+References: <145127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145432#issuecomment-968355086
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145127#issuecomment-968357049
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be a node2nix issue. Cc @svanderburg.
+This (probably) broke on x86_64-darwin and [will block](https://hydra.nixos.org/build/158130091#tabs-constituents) `nixpkgs-unstable`.  I just restarted it to try again to be sure, but the problem didn't seem transient.
