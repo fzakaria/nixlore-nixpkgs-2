@@ -1,21 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "lewalkingdad" <lewalkingdad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia_x11: libPath: add libgbm/libGL libraries
-Date: Sun, 14 Nov 2021 21:34:16 +0000
-Message-ID: <145439.r805519787@nixpkgs.nixlore.dev>
-In-Reply-To: <145439@nixpkgs.nixlore.dev>
-References: <145439@nixpkgs.nixlore.dev>
+Subject: Re: A call for Darwin maintainers
+Date: Sun, 14 Nov 2021 21:42:55 +0000
+Message-ID: <145230.c968369083@nixpkgs.nixlore.dev>
+In-Reply-To: <145230@nixpkgs.nixlore.dev>
+References: <145230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145439#pullrequestreview-805519787
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-968369083
+X-GitHub-Login: lewalkingdad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Makes steam and webgl usable under wayland and nvidia on NixOS.
-
-Tested alongside #145319 and #138180
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+I would be happy to help, I have both M1 and Intel macOS platforms, and NixOS is my daily driver.
