@@ -1,26 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cpython: 3.9.6 -> 3.9.8; init at 3.11.0a2
-Date: Sun, 14 Nov 2021 22:27:38 +0000
-Message-ID: <145752.rc748919583@nixpkgs.nixlore.dev>
-In-Reply-To: <145752@nixpkgs.nixlore.dev>
-References: <145752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tela-icon-theme: remove darwin from platforms
+Date: Sun, 14 Nov 2021 22:28:23 +0000
+Message-ID: <145997.rc748919676@nixpkgs.nixlore.dev>
+In-Reply-To: <145997.rc748915537@nixpkgs.nixlore.dev>
+References: <145997@nixpkgs.nixlore.dev> <145997.rc748915537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145752#discussion_r748919583
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145997#discussion_r748919676
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-> @@ -12,6 +12,11 @@ buildPythonPackage rec {
->      sha256 = "069i9qnfanp7dn8df1vspnqb0flvsszzn22v00vj08nzlnd061yd";
->    };
-> 
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace "typed_ast >= 1.4.0, < 1.5.0" "typed_ast >= 1.4.0, < 2"
+> diff --git a/pkgs/data/icons/tela-icon-theme/default.nix b/pkgs/data/icons/tela-icon-theme/default.nix
+> @@ -36,7 +36,8 @@ stdenvNoCC.mkDerivation rec {
+>      description = "A flat colorful Design icon theme";
+>      homepage = "https://github.com/vinceliuice/tela-icon-theme";
+>      license = licenses.gpl3Only;
+> -    platforms = platforms.unix;
+> +    # darwin systems use case-insensitive filesystems that cause hash mismatches
+> +    platforms = subtractLists platforms.darwin platforms.unix;
 
-Maybe adding a comment that this should be removed on the future `mypy 0.920` release?
-
-https://github.com/python/mypy/issues/11158
+I would prefer to have other unix like systems to still be able to use it
