@@ -1,38 +1,53 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wallutils: 5.9.0 -> 5.10.0
-Date: Sun, 14 Nov 2021 10:07:23 +0000
-Message-ID: <145891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wallutils: 5.9.0 -> 5.10.0
+Date: Sun, 14 Nov 2021 10:07:24 +0000
+Message-ID: <145891.patch.2812d0802acb@nixpkgs.nixlore.dev>
+In-Reply-To: <145891@nixpkgs.nixlore.dev>
+References: <145891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145891/commits/2812d0802acb7f5d15e3a1096fd7ca6c260551c6
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145891
-base-commit: 1217164cb87b7a83ec39c081e6d66a6b1a701f79
+ pkgs/tools/graphics/wallutils/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/graphics/wallutils/default.nix b/pkgs/tools/graphics/wallutils/default.nix
+index 7425056cfae3..9e67319e72fc 100644
+--- a/pkgs/tools/graphics/wallutils/default.nix
++++ b/pkgs/tools/graphics/wallutils/default.nix
+@@ -1,16 +1,17 @@
+ { buildGoPackage, fetchFromGitHub, lib
+-, wayland, libX11, xbitmaps, libXcursor, libXmu, libXpm
++, pkg-config
++, wayland, libX11, xbitmaps, libXcursor, libXmu, libXpm, libheif
+ }:
+ 
+ buildGoPackage rec {
+   pname = "wallutils";
+-  version = "5.9.0";
++  version = "5.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xyproto";
+     repo = "wallutils";
+     rev = version;
+-    sha256 = "17xw1311xpmi5c8mwa9yvn4pxa7g4n09j84lvy61gmxc5m128fwy";
++    sha256 = "1phlkpy8kg4ai2xmachpbbxvl8fga9hqqbad2a2121yl60709l1k";
+   };
+ 
+   goPackagePath = "github.com/xyproto/wallutils";
+@@ -22,7 +23,8 @@ buildGoPackage rec {
+     sed -iE 's/VersionString = "[0-9].[0-9].[0-9]"/VersionString = "${version}"/' wallutils.go
+   '';
+ 
+-  buildInputs = [ wayland libX11 xbitmaps libXcursor libXmu libXpm ];
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ wayland libX11 xbitmaps libXcursor libXmu libXpm libheif ];
+ 
+   meta = with lib; {
+     description = "Utilities for handling monitors, resolutions, and (timed) wallpapers";
