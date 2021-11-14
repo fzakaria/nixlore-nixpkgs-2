@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.castepxbin: 0.1.0 -> 0.2.0
-Date: Sun, 14 Nov 2021 12:35:56 +0000
-Message-ID: <145930.patch.acc45cf8b294@nixpkgs.nixlore.dev>
-In-Reply-To: <145930@nixpkgs.nixlore.dev>
-References: <145930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vehicle: init at 0.2.0
+Date: Sun, 14 Nov 2021 12:37:29 +0000
+Message-ID: <145921.c968283047@nixpkgs.nixlore.dev>
+In-Reply-To: <145921@nixpkgs.nixlore.dev>
+References: <145921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145930/commits/acc45cf8b294cb81d8d475ece963ff66a5fc6ffc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145921#issuecomment-968283047
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/castepxbin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 145921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/castepxbin/default.nix b/pkgs/development/python-modules/castepxbin/default.nix
-index 3c4466648633..993684bd5a38 100644
---- a/pkgs/development/python-modules/castepxbin/default.nix
-+++ b/pkgs/development/python-modules/castepxbin/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "castepxbin";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "zhubonan";
-     repo = "castepxbin";
-     rev = "v${version}";
--    sha256 = "16wnd1mwhl204d1s3har2fhyhyjg86sypg00bj812dxk8zixxszf";
-+    sha256 = "0bqicpdyisbcz8argy4ppm59zzkcn9lcs4y1mh2f31f75x732na3";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built:
+
+- python38Packages.vehicle
+- python39Packages.vehicle
