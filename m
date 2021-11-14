@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 100: glibc-2.32-37: 1 advisory [2.5]
-Date: Mon, 01 Nov 2021 08:26:07 +0000
-Message-ID: <116875.closed.1635755167@nixpkgs.nixlore.dev>
-In-Reply-To: <116875@nixpkgs.nixlore.dev>
-References: <116875@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 100: batik-1.13: 1 advisory [8.2]
+Date: Sun, 14 Nov 2021 16:36:14 +0000
+Message-ID: <116861.c968323971@nixpkgs.nixlore.dev>
+In-Reply-To: <116861@nixpkgs.nixlore.dev>
+References: <116861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116875
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116861#issuecomment-968323971
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This was fixed in #111133.
