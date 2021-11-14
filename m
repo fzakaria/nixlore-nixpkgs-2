@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluetooth_battery: 1.2.0 -> 1.3.1
-Date: Sun, 14 Nov 2021 00:06:12 +0000
-Message-ID: <145825.patch.2110942bca27@nixpkgs.nixlore.dev>
-In-Reply-To: <145825@nixpkgs.nixlore.dev>
-References: <145825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfutils: 0.185 -> 0.186
+Date: Sun, 14 Nov 2021 00:09:48 +0000
+Message-ID: <145782.rc748779713@nixpkgs.nixlore.dev>
+In-Reply-To: <145782.rc748774917@nixpkgs.nixlore.dev>
+References: <145782@nixpkgs.nixlore.dev> <145782.rc748774917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145825/commits/2110942bca27ab12d264980f713e3c45c0f53e2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145782#discussion_r748779713
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/bluetooth_battery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/elfutils/gcc-12-warning-p2.patch b/pkgs/development/tools/misc/elfutils/gcc-12-warning-p2.patch
+> @@ -0,0 +1,27 @@
+> +From 47b0ebe9033daa7ac9c732b25c85520b97f9635a Mon Sep 17 00:00:00 2001
 
-diff --git a/pkgs/applications/misc/bluetooth_battery/default.nix b/pkgs/applications/misc/bluetooth_battery/default.nix
-index 19c2f3b99a4d..d9c3f5bc2a43 100644
---- a/pkgs/applications/misc/bluetooth_battery/default.nix
-+++ b/pkgs/applications/misc/bluetooth_battery/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonApplication rec {
-   pname = "bluetooth_battery";
--  version = "1.2.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "TheWeirdDev";
-     repo = "Bluetooth_Headset_Battery_Level";
-     rev = "v${version}";
--    sha256 = "121pkaq9z8p2i35cqs32aygjvf82r961w0axirpmsrbmrwq2hh6g";
-+    sha256 = "067qfxh228cy1x95bnjp88dx4k00ajj7ay7fz5vr1gkj2yfa203s";
-   };
- 
-   propagatedBuildInputs = [ pybluez ];
+Oh, great catch! I kept those locally before 0.186 release. Dropped unused patches.
