@@ -1,20 +1,31 @@
 From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nfd: init at 0.7.1
-Date: Sun, 14 Nov 2021 19:53:37 +0000
-Message-ID: <144010.c968353060@nixpkgs.nixlore.dev>
-In-Reply-To: <144010@nixpkgs.nixlore.dev>
-References: <144010@nixpkgs.nixlore.dev>
+Date: Sun, 14 Nov 2021 19:54:32 +0000
+Message-ID: <144010.rc748900420@nixpkgs.nixlore.dev>
+In-Reply-To: <144010.patch.47087065bcbc@nixpkgs.nixlore.dev>
+References: <144010@nixpkgs.nixlore.dev> <144010.patch.47087065bcbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010#issuecomment-968353060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010#discussion_r748900420
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have a question about supporting MacOS. I'm building on NixOS and don't have access to a MacOS device.
-From the NFD installation guide the build needs Xcode to be installed. How can I make sure it is in nix? I couldn't find an xcode derivation.
+> diff --git a/pkgs/servers/nfd/default.nix b/pkgs/servers/nfd/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    build/unit-tests-tools
+> +    runHook postCheck
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "http://named-data.net/";
+> +    description = "Named Data Neworking (NDN) Forwarding Daemon";
+> +    license = licenses.gpl3;
 
-We don't have xcode for packaging purposes, I think because it's unfree so we couldn't use it on hydra. We do have a fake xcbuild package which provides some subset of functionality and is sometimes sufficient for packaging purposes.
+```suggestion
+    license = licenses.gpl3Plus;
+```
 
-I wouldn't worry about mac os if you don't have a machine to test on. Enterprising darwin users are free to make the necessary changes if they want to use it.
+https://github.com/named-data/NFD/blob/master/COPYING.md
