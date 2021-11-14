@@ -1,15 +1,23 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/manual: correct gpu acceleration opencl configs
-Date: Sat, 13 Nov 2021 23:19:42 +0000
-Message-ID: <121265.c968173741@nixpkgs.nixlore.dev>
-In-Reply-To: <121265@nixpkgs.nixlore.dev>
-References: <121265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xen: add 4.15 version
+Date: Sun, 14 Nov 2021 17:04:30 +0000
+Message-ID: <121513.rc748881752@nixpkgs.nixlore.dev>
+In-Reply-To: <121513.patch.2f40c4647b1b@nixpkgs.nixlore.dev>
+References: <121513@nixpkgs.nixlore.dev> <121513.patch.2f40c4647b1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121265#issuecomment-968173741
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121513#discussion_r748881752
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, but needs to be rebased and use the new markdown doc files.
+> diff --git a/pkgs/applications/virtualization/xen/4.10.nix b/pkgs/applications/virtualization/xen/4.10.nix
+> @@ -8,6 +8,9 @@
+>  , withOVMF ? false, OVMF
+>  , withLibHVM ? true
+>  
+> +# xen
+> +, lvm2, ncurses, python2Packages
+
+Can we use python3?
