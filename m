@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reveal-md: init at 5.2.0
-Date: Sun, 14 Nov 2021 21:25:13 +0000
-Message-ID: <144918.rc748911696@nixpkgs.nixlore.dev>
-In-Reply-To: <144918.patch.5bb83d04eca6@nixpkgs.nixlore.dev>
-References: <144918@nixpkgs.nixlore.dev> <144918.patch.5bb83d04eca6@nixpkgs.nixlore.dev>
+Date: Sun, 14 Nov 2021 21:28:13 +0000
+Message-ID: <144918.rc748912046@nixpkgs.nixlore.dev>
+In-Reply-To: <144918.rc748911696@nixpkgs.nixlore.dev>
+References: <144918@nixpkgs.nixlore.dev> <144918.rc748911696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144918#discussion_r748911696
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144918#discussion_r748912046
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +    reveal-md = super.reveal-md.override (
 > +      lib.optionalAttrs (!stdenv.isDarwin) {
 
-What happens if I try to build the package on Darwin?
+It builds successfully for me. I found this pattern for other node apps based on puppeteer in default.nix
+
+I don't know why it doesn't work on linux, but on darwin we can't use the chromium package.
