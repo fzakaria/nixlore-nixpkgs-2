@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuzzel: 1.6.4 -> 1.6.5
-Date: Sun, 14 Nov 2021 20:54:22 +0000
-Message-ID: <146000.merged.1636923262@nixpkgs.nixlore.dev>
-In-Reply-To: <146000@nixpkgs.nixlore.dev>
-References: <146000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygame: fix source hash on HFS+ filesystems
+Date: Sun, 14 Nov 2021 21:01:50 +0000
+Message-ID: <145986.c968362519@nixpkgs.nixlore.dev>
+In-Reply-To: <145986@nixpkgs.nixlore.dev>
+References: <145986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146000
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145986#issuecomment-968362519
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 488a5a3787b2b53a991f9554dc9da97951245c77.
+@GrahamcOfBorg build python3Packages.pygame
