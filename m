@@ -1,51 +1,19 @@
-From: "Victor Engmark" <vengmark@linz.govt.nz>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vanity: Indent with spaces part 2
-Date: Sun, 14 Nov 2021 02:59:16 +0000
-Message-ID: <145841.patch.cd838da194ca@nixpkgs.nixlore.dev>
-In-Reply-To: <145841@nixpkgs.nixlore.dev>
-References: <145841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libretro.dolphin: 2020-03-06 -> 2021-11-01
+Date: Sun, 14 Nov 2021 03:00:24 +0000
+Message-ID: <145759.c968195912@nixpkgs.nixlore.dev>
+In-Reply-To: <145759@nixpkgs.nixlore.dev>
+References: <145759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145841/commits/cd838da194ca8aa795c732e330f7634d057da05b
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145759#issuecomment-968195912
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More risky since it affects the inside of strings.
----
- maintainers/scripts/vanity.sh | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 145759` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/maintainers/scripts/vanity.sh b/maintainers/scripts/vanity.sh
-index a6e82e039422..b879488165df 100755
---- a/maintainers/scripts/vanity.sh
-+++ b/maintainers/scripts/vanity.sh
-@@ -76,20 +76,20 @@ echo "$maintainers" | cut -f 2 | sed -e 's@.*@<my://name/&>	<my://is-name>	<my:/
- sparql="$(nix-build '<nixpkgs>' -Q -A apache-jena --no-out-link)/bin/sparql"
- name_list="$(
-     "$sparql" --results=TSV --data="$n3" "
--	select ?x ?y ?g where {
--	  ?x <my://can-be>+ ?y.
--	  ?x <my://is-name> ?g.
-+    select ?x ?y ?g where {
-+      ?x <my://can-be>+ ?y.
-+      ?x <my://is-name> ?g.
-         }
--	" | tail -n +2 |
-+    " | tail -n +2 |
-     sed -re 's@<my://name/@@g; s@<my://@@g; s@>@@g;' |
-     sort -k 2,3 -t '	'
- )"
- github_name_list="$(
-     "$sparql" --results=TSV --data="$n3" "
--	select ?x ?y where {
--	  ?x (<my://can-be>+ / <my://at-github>) ?y.
-+    select ?x ?y where {
-+      ?x (<my://can-be>+ / <my://at-github>) ?y.
-         }
--	" | tail -n +2 |
-+    " | tail -n +2 |
-     sed -re 's@<my://(name|github)/@@g; s@<my://@@g; s@>@@g;'
- )"
- 
+  1 package built:
+
+- libretro.dolphin
