@@ -1,17 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cpython: 3.9.6 -> 3.9.8; init at 3.11.0a2
-Date: Sun, 14 Nov 2021 21:51:17 +0000
-Message-ID: <145752.c968370221@nixpkgs.nixlore.dev>
-In-Reply-To: <145752@nixpkgs.nixlore.dev>
-References: <145752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.gruut-ipa: 0.9.3 -> 0.11.0
+Date: Sun, 14 Nov 2021 21:53:15 +0000
+Message-ID: <146027.r805521787@nixpkgs.nixlore.dev>
+In-Reply-To: <146027@nixpkgs.nixlore.dev>
+References: <146027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145752#issuecomment-968370221
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146027#pullrequestreview-805521787
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofBorg build python39.tests
+regression in down stream packages
 
-`python3Packages.argh` was mentioned as an issue on the 3.9.7 update already, but the package hasn't seen an update since 2016, so not a blocker.
+```
+https://github.com/NixOS/nixpkgs/pull/146027
+
+3 packages failed to build:
+gruut python38Packages.gruut tts
+
+2 packages built:
+gruut-ipa python38Packages.gruut-ipa
+```
