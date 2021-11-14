@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diskus: 0.6.0 -> 0.7.0
-Date: Sun, 14 Nov 2021 12:39:15 +0000
-Message-ID: <145922.merged.1636893555@nixpkgs.nixlore.dev>
-In-Reply-To: <145922@nixpkgs.nixlore.dev>
-References: <145922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-network: 19.2.0 -> 19.3.0
+Date: Sun, 14 Nov 2021 12:40:36 +0000
+Message-ID: <145908.r805467284@nixpkgs.nixlore.dev>
+In-Reply-To: <145908@nixpkgs.nixlore.dev>
+References: <145908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145922
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145908#pullrequestreview-805467284
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17fdea06d8f89c4b05faa354f6561f129640e909.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
