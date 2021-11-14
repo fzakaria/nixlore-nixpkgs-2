@@ -1,15 +1,39 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: add fterm and nvim-lint
-Date: Sun, 14 Nov 2021 17:19:57 +0000
-Message-ID: <145959.merged.1636910397@nixpkgs.nixlore.dev>
-In-Reply-To: <145959@nixpkgs.nixlore.dev>
-References: <145959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aenum: 3.1.3 -> 3.1.5
+Date: Sun, 14 Nov 2021 17:22:31 +0000
+Message-ID: <145734.c968331566@nixpkgs.nixlore.dev>
+In-Reply-To: <145734@nixpkgs.nixlore.dev>
+References: <145734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145959
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145734#issuecomment-968331566
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 645ad3a45772c995a741dcba2238ff051aa01d5d.
+Result of `nixpkgs-review pr 145734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  21 packages built:
+
+- csvkit
+- expliot
+- home-assistant
+- onlykey-agent
+- onlykey-cli
+- python38Packages.aenum
+- python38Packages.agate-dbf
+- python38Packages.can
+- python38Packages.canopen
+- python38Packages.cassandra-driver
+- python38Packages.dbf
+- python38Packages.gremlinpython
+- python38Packages.homematicip
+- python39Packages.aenum
+- python39Packages.agate-dbf
+- python39Packages.can
+- python39Packages.canopen
+- python39Packages.cassandra-driver
+- python39Packages.dbf
+- python39Packages.gremlinpython
+- python39Packages.homematicip
