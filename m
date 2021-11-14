@@ -1,29 +1,20 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.aiocron: init at 1.7
-Date: Sun, 14 Nov 2021 20:03:47 +0000
-Message-ID: <145003.rc748901499@nixpkgs.nixlore.dev>
-In-Reply-To: <145003.rc747700417@nixpkgs.nixlore.dev>
-References: <145003@nixpkgs.nixlore.dev> <145003.rc747700417@nixpkgs.nixlore.dev>
+Date: Sun, 14 Nov 2021 20:04:00 +0000
+Message-ID: <145003.c968354526@nixpkgs.nixlore.dev>
+In-Reply-To: <145003@nixpkgs.nixlore.dev>
+References: <145003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145003#discussion_r748901499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145003#issuecomment-968354526
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiocron/default.nix b/pkgs/development/python-modules/aiocron/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  '';
-> +
-> +  pythonImportsCheck = [ "aiocron" ];
-> +
-> +  meta = with lib; {
-> +    description = "Crontabs for asyncio";
-> +    homepage = "https://github.com/gawel/aiocron/";
-> +    license = licenses.mit;
+Result of `nixpkgs-review pr 145003` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am almost sure that this will default to `lib.platforms.all` though, instead of just the platforms supported by Python itself.
+  2 packages built:
 
-Well, shouldn't be too much an issue though since Python will be a dependency too.
+- python38Packages.aiocron
+- python39Packages.aiocron
