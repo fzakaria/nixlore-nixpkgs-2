@@ -1,38 +1,40 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_lqx: 5.14.16 -> 5.14.18
-Date: Sun, 14 Nov 2021 23:13:18 +0000
-Message-ID: <146044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_lqx: 5.14.16 -> 5.14.17
+Date: Sun, 14 Nov 2021 23:13:19 +0000
+Message-ID: <146044.patch.dd00c495c3b6@nixpkgs.nixlore.dev>
+In-Reply-To: <146044@nixpkgs.nixlore.dev>
+References: <146044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146044/commits/dd00c495c3b63692558235ea0c88e115ae3d6bf1
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146044
-base-commit: c4a110276bd06b03f31f1c1d8669786a1e06404e
+ pkgs/os-specific/linux/kernel/linux-lqx.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-lqx.nix b/pkgs/os-specific/linux/kernel/linux-lqx.nix
+index 98a340cf9480..6b43bea16f51 100644
+--- a/pkgs/os-specific/linux/kernel/linux-lqx.nix
++++ b/pkgs/os-specific/linux/kernel/linux-lqx.nix
+@@ -1,7 +1,7 @@
+ { lib, fetchFromGitHub, buildLinux, linux_zen, ... } @ args:
+ 
+ let
+-  version = "5.14.16";
++  version = "5.14.17";
+   suffix = "lqx1";
+ in
+ 
+@@ -14,7 +14,7 @@ buildLinux (args // {
+     owner = "zen-kernel";
+     repo = "zen-kernel";
+     rev = "v${version}-${suffix}";
+-    sha256 = "sha256-nWeHvKnVo/ln8sTLdFTK1pG09HMTdZ75a+3Ehxjd5pc=";
++    sha256 = "sha256-9njh5J+wMac+fmrHrM93QWjyjyE3iiN0p9/JI7ZoDVI=";
+   };
+ 
+   extraMeta = {
