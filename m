@@ -1,21 +1,19 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.22.2+k3s2 -> 1.22.3+k3s1
-Date: Sun, 14 Nov 2021 04:13:59 +0000
-Message-ID: <145843.r805423689@nixpkgs.nixlore.dev>
-In-Reply-To: <145843@nixpkgs.nixlore.dev>
-References: <145843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: 3.4.1 -> 3.5.0
+Date: Sun, 14 Nov 2021 04:16:31 +0000
+Message-ID: <145837.c968203024@nixpkgs.nixlore.dev>
+In-Reply-To: <145837@nixpkgs.nixlore.dev>
+References: <145837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145843#pullrequestreview-805423689
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145837#issuecomment-968203024
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 145837` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-lgtm.
+  1 package built:
 
-I merged https://github.com/NixOS/nixpkgs/pull/142706 into the auto-update branch and verified the two single node tests passed there.
-
-Reviewed-by: euank <euank@users.noreply.github.com>
+- git-machete
