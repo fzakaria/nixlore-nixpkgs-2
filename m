@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mariadb: 10.6.3 -> 10.6.5
-Date: Sun, 14 Nov 2021 20:21:09 +0000
-Message-ID: <145127.c968357049@nixpkgs.nixlore.dev>
+Date: Sun, 14 Nov 2021 20:23:03 +0000
+Message-ID: <145127.c968357300@nixpkgs.nixlore.dev>
 In-Reply-To: <145127@nixpkgs.nixlore.dev>
 References: <145127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145127#issuecomment-968357049
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145127#issuecomment-968357300
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This (probably) broke on x86_64-darwin and [will block](https://hydra.nixos.org/build/158130091#tabs-constituents) `nixpkgs-unstable`.  I just restarted it to try again to be sure, but the problem didn't seem transient.
+@NixOS/darwin-maintainers  ^
