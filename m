@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.aws-lambda-builders: 1.8.1 -> 1.9.0
-Date: Sun, 14 Nov 2021 10:08:54 +0000
-Message-ID: <145892.patch.34e9d9b2ecf9@nixpkgs.nixlore.dev>
-In-Reply-To: <145892@nixpkgs.nixlore.dev>
-References: <145892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tesseract4: apply patches to fix build on aarch64-darwin
+Date: Sun, 14 Nov 2021 10:09:16 +0000
+Message-ID: <145654.rc748831437@nixpkgs.nixlore.dev>
+In-Reply-To: <145654.patch.e50c9981d329@nixpkgs.nixlore.dev>
+References: <145654@nixpkgs.nixlore.dev> <145654.patch.e50c9981d329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145892/commits/34e9d9b2ecf9d5fbadefcf322b7a69390c0d087d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145654#discussion_r748831437
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/tesseract/tesseract4.nix b/pkgs/applications/graphics/tesseract/tesseract4.nix
+> @@ -12,6 +12,17 @@ stdenv.mkDerivation rec {
+>      sha256 = "1ca27zbjpx35nxh9fha410z3jskwyj06i5hqiqdc08s2d7kdivwn";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/tesseract-ocr/tesseract/commit/dbc79b09d195490dfa3f7d338eadac07ad6683f7.patch";
+> +      sha256 = "sha256-lGlg0etuU4RXfdq1QH2bYObdeGrFHKf9O8zMUAbfNIQ=";
+> +    })
 
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-index b93ba47c72a4..a99be4038b38 100644
---- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "aws-lambda-builders";
--  version = "1.8.1";
-+  version = "1.9.0";
- 
-   # No tests available in PyPI tarball
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-lambda-builders";
-     rev = "v${version}";
--    sha256 = "1avq04hmps2cd33dd5n4bc3lclqg0hv6khn804fbv0hmy7lywp8b";
-+    sha256 = "1ff1hr282snpjs5ggf7agxk5y6nr4xjdahmzq6hv56gj4lcfsq7c";
-   };
- 
-   # Package is not compatible with Python 3.5
+This patch is not necessary for tesseract4 to build. Other than that, it works perfectly (with and without this first patch).
