@@ -1,19 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: 0.185 -> 0.186
-Date: Sun, 14 Nov 2021 00:09:48 +0000
-Message-ID: <145782.rc748779713@nixpkgs.nixlore.dev>
-In-Reply-To: <145782.rc748774917@nixpkgs.nixlore.dev>
-References: <145782@nixpkgs.nixlore.dev> <145782.rc748774917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: avoid extra lines in pam files
+Date: Sun, 14 Nov 2021 00:16:46 +0000
+Message-ID: <145574.c968179768@nixpkgs.nixlore.dev>
+In-Reply-To: <145574@nixpkgs.nixlore.dev>
+References: <145574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145782#discussion_r748779713
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145574#issuecomment-968179768
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/elfutils/gcc-12-warning-p2.patch b/pkgs/development/tools/misc/elfutils/gcc-12-warning-p2.patch
-> @@ -0,0 +1,27 @@
-> +From 47b0ebe9033daa7ac9c732b25c85520b97f9635a Mon Sep 17 00:00:00 2001
+> I would argue that the Nix expression is read more often than the output of the expression. From my point of view, the old code look more appealing to me.
 
-Oh, great catch! I kept those locally before 0.186 release. Dropped unused patches.
+Since there are many more users than developers, I would expect the opposite. But we should definitely work on getting the most appealing code before merging.
+
+That said, this is closer to the approach taken further down in the same file. Consistency would be nice too.
