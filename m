@@ -1,41 +1,52 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] blocksat-cli: 0.4.0 -> 0.4.1
-Date: Sun, 14 Nov 2021 17:34:03 +0000
-Message-ID: <145970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] blocksat-cli: 0.4.0 -> 0.4.1
+Date: Sun, 14 Nov 2021 17:34:04 +0000
+Message-ID: <145970.patch.0d3fcab2a061@nixpkgs.nixlore.dev>
+In-Reply-To: <145970@nixpkgs.nixlore.dev>
+References: <145970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145970/commits/0d3fcab2a0611ec88ee69e9702c85ef37bc5a923
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- version update
-- supersedes https://github.com/NixOS/nixpkgs/pull/145912
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145970
-base-commit: 7ba1fac583f5d75aba7d308c43322da8faef5590
+ pkgs/development/python-modules/blocksat-cli/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/blocksat-cli/default.nix b/pkgs/development/python-modules/blocksat-cli/default.nix
+index 624d4f490e3c..1bba2b30be55 100644
+--- a/pkgs/development/python-modules/blocksat-cli/default.nix
++++ b/pkgs/development/python-modules/blocksat-cli/default.nix
+@@ -13,11 +13,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "blocksat-cli";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-g/V1//Jo8wnoOHEotF2ElVm+vzTIwZ6EzssJg6WJw6g=";
++    sha256 = "96ec5e548dcdb71ada75727d76b34006fe5f6818bd89cf982e15616d41889603";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -35,11 +35,15 @@ buildPythonPackage rec {
+   pytestFlagsArray = [
+     # disable tests which require being connected to the satellite
+     "--ignore=blocksatcli/test_satip.py"
++    "--ignore=blocksatcli/api/test_listen.py"
++    "--ignore=blocksatcli/api/test_msg.py"
+     "--ignore=blocksatcli/api/test_net.py"
+     # disable tests which require being online
+     "--ignore=blocksatcli/api/test_order.py"
+   ];
+ 
++  pythonImportsCheck = [ "blocksatcli" ];
++
+   meta = with lib; {
+     description = "Blockstream Satellite CLI";
+     homepage = "https://github.com/Blockstream/satellite";
