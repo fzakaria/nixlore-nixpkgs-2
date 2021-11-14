@@ -1,15 +1,17 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] igraph: 0.9.4 -> 0.9.5
-Date: Sun, 14 Nov 2021 15:35:22 +0000
-Message-ID: <145592.c968313764@nixpkgs.nixlore.dev>
-In-Reply-To: <145592@nixpkgs.nixlore.dev>
-References: <145592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.praw: 7.4.0 -> 7.5.0
+Date: Sun, 14 Nov 2021 15:39:28 +0000
+Message-ID: <145907.r805486535@nixpkgs.nixlore.dev>
+In-Reply-To: <145907@nixpkgs.nixlore.dev>
+References: <145907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145592#issuecomment-968313764
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145907#pullrequestreview-805486535
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is Cozy broken by this change? This should be fine, although I haven't tested it. As a practical matter, I don't have dependencies on Cozy, so don't let me block this upgrade; you can mark Cozy as broken if necessary.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
