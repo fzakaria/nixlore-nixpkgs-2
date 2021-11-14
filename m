@@ -1,17 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
-Date: Sun, 14 Nov 2021 14:03:16 +0000
-Message-ID: <145382.c968296825@nixpkgs.nixlore.dev>
-In-Reply-To: <145382@nixpkgs.nixlore.dev>
-References: <145382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth: 1.16.0 -> 1.16.1
+Date: Sun, 14 Nov 2021 14:11:24 +0000
+Message-ID: <145464.merged.1636899084@nixpkgs.nixlore.dev>
+In-Reply-To: <145464@nixpkgs.nixlore.dev>
+References: <145464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145382#issuecomment-968296825
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145464
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> disable-unredirect-fullscreen-windows
-
-IMO it makes more sense to call it the same as it is found on <https://extensions.gnome.org>. Since that is the name a user is used to and will probably search for. What would make sense is to create an alias for the other extension and that way we can call the new one `disable-unredirect-fullscreen-windows-2`.
+Merged into master as b3291561183882beec142b18497556a5f112d5e4.
