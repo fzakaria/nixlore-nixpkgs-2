@@ -1,19 +1,40 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: avoid extra lines in pam files
-Date: Sun, 14 Nov 2021 03:10:35 +0000
-Message-ID: <145574.c968197087@nixpkgs.nixlore.dev>
-In-Reply-To: <145574@nixpkgs.nixlore.dev>
-References: <145574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.bistro: unstable-2021-07-13 -> unstable-2021-11-13
+Date: Sun, 14 Nov 2021 03:13:45 +0000
+Message-ID: <145842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145574#issuecomment-968197087
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145842
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> are you familiar with pam? / do you have experience with it
+###### Motivation for this change
 
-Only a couple basic changes to /etc/pam.d files. I think one time I swapped two entries after logging in took a long time, and another time I believe I added a keyword for some LDAP-related reason. I tried to make properly sure only empty lines were removed though, and my (limited) tests bear that out. I don't have flake support enabled, but if you have time to check using [your configuration](https://github.com/NixOS/nixpkgs/pull/145574#discussion_r748642001) that would be useful to make sure we don't deviate semantically.
+Unbreak in ocamlPackages_latest by merging upstream fixes.
 
-Update: If you want to know why I did this, I watched [this video](https://www.youtube.com/watch?v=INjCiHUIjgg) and thought, "Hey, I've looked at PAM files before, I wonder what they're like in NixOS."
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [NA] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [NA] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [NA] (Module updates) Added a release notes entry if the change is significant
+  - [NA] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145842
+base-commit: 546f39c8184e4491fdc717aa22009bd49b64f6a3
