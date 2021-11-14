@@ -1,26 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tribler: 7.4.4 -> 7.10.0
-Date: Thu, 11 Nov 2021 12:23:20 +0000
-Message-ID: <128145.rc747455195@nixpkgs.nixlore.dev>
-In-Reply-To: <128145.rc746075246@nixpkgs.nixlore.dev>
-References: <128145@nixpkgs.nixlore.dev> <128145.rc746075246@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 103: nss-3.53.1: 1 advisory [9.1]
+Date: Sun, 14 Nov 2021 08:47:30 +0000
+Message-ID: <128402.c968248878@nixpkgs.nixlore.dev>
+In-Reply-To: <128402@nixpkgs.nixlore.dev>
+References: <128402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#discussion_r747455195
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128402#issuecomment-968248878
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiohttp-apispec/default.nix b/pkgs/development/python-modules/aiohttp-apispec/default.nix
-> @@ -0,0 +1,38 @@
-> +{ lib, buildPythonPackage, fetchPypi, pythonOlder
-> +, aiohttp, webargs, fetchFromGitHub, callPackage, pytest
-> +}:
-> +
-> +let
-> +  apispec3 = callPackage ../apispec/3.nix {};
-> +  jinja2 = callPackage ../jinja2/2.nix {};
-> +in
-
-The problem is that if we create a python environment with two different versions of jinja and apispec things will fall apart because Python can't handle that. This needs to be done in tribbler itself but the files can be under python-modules as long as they are not references from there.
+Now the only remaining part is `xmlsec` in NixPkgs 21.05:
+> nss_3_53 is used instead of the latest due to a number of issues:
