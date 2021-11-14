@@ -1,41 +1,89 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter: add org grammar
-Date: Sun, 14 Nov 2021 14:08:55 +0000
-Message-ID: <145940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter: add org-nvim grammar
+Date: Sun, 14 Nov 2021 14:08:56 +0000
+Message-ID: <145940.patch.bfd2e2acde64@nixpkgs.nixlore.dev>
+In-Reply-To: <145940@nixpkgs.nixlore.dev>
+References: <145940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145940/commits/bfd2e2acde64020c19ca9cc5cc3f588940f78eca
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this will soon be a dependency of orgmode.nvim; currently, it is an
+This will soon be a dependency of orgmode.nvim. Currently, it is an
 optional dependency.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145940
-base-commit: 7143a8d4ff6b56ade0e1504ee13b35812fe8b8f8
+ .../development/tools/parsing/tree-sitter/default.nix |  3 ++-
+ .../tools/parsing/tree-sitter/grammars/default.nix    |  1 +
+ .../tree-sitter/grammars/tree-sitter-org-nvim.json    | 11 +++++++++++
+ pkgs/development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 4 files changed, 18 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-org-nvim.json
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index 33d440d6d8a4..c5aca563ab09 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -57,7 +57,7 @@ let
+     let
+       change = name: grammar:
+         callPackage ./grammar.nix { } {
+-          language = name;
++          language = if grammar ? language then grammar.language else name;
+           inherit version;
+           source = fetchGrammar grammar;
+           location = if grammar ? location then grammar.location else null;
+@@ -66,6 +66,7 @@ let
+       grammars = grammars' //
+         { tree-sitter-ocaml = grammars'.tree-sitter-ocaml // { location = "ocaml"; }; } //
+         { tree-sitter-ocaml-interface = grammars'.tree-sitter-ocaml // { location = "interface"; }; } //
++        { tree-sitter-org-nvim = grammars'.tree-sitter-org-nvim // { language = "org"; }; } //
+         { tree-sitter-typescript = grammars'.tree-sitter-typescript // { location = "typescript"; }; } //
+         { tree-sitter-tsx = grammars'.tree-sitter-typescript // { location = "tsx"; }; };
+     in
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 2ecb55f5a7ae..289cdd997bb2 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -32,6 +32,7 @@
+   tree-sitter-nix = lib.importJSON ./tree-sitter-nix.json;
+   tree-sitter-norg = lib.importJSON ./tree-sitter-norg.json;
+   tree-sitter-ocaml = lib.importJSON ./tree-sitter-ocaml.json;
++  tree-sitter-org-nvim = lib.importJSON ./tree-sitter-org-nvim.json;
+   tree-sitter-php = lib.importJSON ./tree-sitter-php.json;
+   tree-sitter-python = lib.importJSON ./tree-sitter-python.json;
+   tree-sitter-ql = lib.importJSON ./tree-sitter-ql.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-org-nvim.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-org-nvim.json
+new file mode 100644
+index 000000000000..038a4f51eece
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-org-nvim.json
+@@ -0,0 +1,11 @@
++{
++  "url": "https://github.com/milisims/tree-sitter-org",
++  "rev": "39a377f5072ee9f79884e227dc49d42c2eba67d8",
++  "date": "2021-11-01T23:43:23-04:00",
++  "path": "/nix/store/cgsn53p4gp1ahq2zl38jz51xal60dckf-tree-sitter-org",
++  "sha256": "0vfnph4xxvkalzk3rgvzi6ckqkjg31ddzgh4mwbk7qwsacbq9rss",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index 0f7c61b37bb5..d2c2ce401346 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -114,6 +114,10 @@ let
+       orga = "ikatyang";
+       repo = "tree-sitter-markdown";
+     };
++    "tree-sitter-org-nvim" = {
++      orga = "milisims";
++      repo = "tree-sitter-org";
++    };
+     "tree-sitter-rst" = {
+       orga = "stsewd";
+       repo = "tree-sitter-rst";
