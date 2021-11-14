@@ -1,31 +1,38 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] harfbuzz: add erictapen as maintainer
-Date: Sun, 14 Nov 2021 23:07:07 +0000
-Message-ID: <146043.patch.2be9c8ae55ec@nixpkgs.nixlore.dev>
-In-Reply-To: <146043@nixpkgs.nixlore.dev>
-References: <146043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_lqx: 5.14.16 -> 5.14.18
+Date: Sun, 14 Nov 2021 23:13:18 +0000
+Message-ID: <146044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146043/commits/2be9c8ae55ecef39fe3a2613dd7a0917730ad4f1
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146044
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/harfbuzz/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index ada8153e0332..0ceb2e3c2f10 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -102,7 +102,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "An OpenType text shaping engine";
-     homepage = "https://harfbuzz.github.io/";
--    maintainers = [ maintainers.eelco ];
-+    maintainers = with maintainers; [ eelco erictapen ];
-     license = licenses.mit;
-     platforms = with platforms; linux ++ darwin;
-   };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146044
+base-commit: c4a110276bd06b03f31f1c1d8669786a1e06404e
