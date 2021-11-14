@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: unlock for 5.15
-Date: Sun, 14 Nov 2021 11:21:42 +0000
-Message-ID: <145458.c968271070@nixpkgs.nixlore.dev>
-In-Reply-To: <145458@nixpkgs.nixlore.dev>
-References: <145458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ArchiSteamFarm: 4.3.1.0 -> 5.1.5.3, use buildDotnetModule
+Date: Sun, 14 Nov 2021 11:46:25 +0000
+Message-ID: <145542.c968274891@nixpkgs.nixlore.dev>
+In-Reply-To: <145542@nixpkgs.nixlore.dev>
+References: <145542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145458#issuecomment-968271070
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145542#issuecomment-968274891
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think, disabling the compatibility check without a message in the release notes is a good idea.
-
-I don't understand. This pr does not disable any compatibility checks.
+Marking as "security" since this upgrade includes the fix for https://github.com/JustArchiNET/ArchiSteamFarm/security/advisories/GHSA-wxx4-66c2-vj2v
