@@ -1,38 +1,19 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't change a cursor theme in KDE (Wayland)
-Date: Sun, 14 Nov 2021 03:24:22 +0000
-Message-ID: <145844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cht-sh: unstable-2021-10-20 -> unstable-2021-11-13
+Date: Sun, 14 Nov 2021 03:27:25 +0000
+Message-ID: <145828.c968198860@nixpkgs.nixlore.dev>
+In-Reply-To: <145828@nixpkgs.nixlore.dev>
+References: <145828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145844
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145828#issuecomment-968198860
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KDE settings do not change the cursor theme.
+Result of `nixpkgs-review pr 145828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run Plasma (Wayland) session
-2. Open the settings
-3. Pick a cursor theme
+  1 package built:
 
-### Expected behavior
-A cursor should use the cursor theme selected in the settings.
-
-### Metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.78, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5pre20211007_844dd90`
- - channels(root): `"nixos-21.11pre329879.c5ed8beb478"`
- - channels(suhr): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/145844
+- cht-sh
