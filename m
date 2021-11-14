@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] isl: isl.gforge.inria.fr has been taken offline
-Date: Sun, 14 Nov 2021 02:00:48 +0000
-Message-ID: <145838.merged.1636855248@nixpkgs.nixlore.dev>
-In-Reply-To: <145838@nixpkgs.nixlore.dev>
-References: <145838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrony: Enable signed NTP
+Date: Sun, 14 Nov 2021 02:02:50 +0000
+Message-ID: <145772.r805418542@nixpkgs.nixlore.dev>
+In-Reply-To: <145772@nixpkgs.nixlore.dev>
+References: <145772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145838
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145772#pullrequestreview-805418542
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 195d5816cddc056e07fd2aa3fe81ee6e3f9d96e2.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
