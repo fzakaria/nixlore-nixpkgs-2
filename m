@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.splinter: 0.15.0 -> 0.16.0
-Date: Sun, 14 Nov 2021 12:59:18 +0000
-Message-ID: <145798.merged.1636894758@nixpkgs.nixlore.dev>
-In-Reply-To: <145798@nixpkgs.nixlore.dev>
-References: <145798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 010-editor: init at 12.0.1
+Date: Sun, 14 Nov 2021 13:02:52 +0000
+Message-ID: <145896.c968287101@nixpkgs.nixlore.dev>
+In-Reply-To: <145896@nixpkgs.nixlore.dev>
+References: <145896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145798
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145896#issuecomment-968287101
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b239a479cd2c6246195f76244d0939845f82634.
+Result of `nixpkgs-review pr 145896` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- _010-editor
