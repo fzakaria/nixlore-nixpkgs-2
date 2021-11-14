@@ -1,100 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vehicle: init at 0.2.0
-Date: Sun, 14 Nov 2021 12:04:36 +0000
-Message-ID: <145921.patch.a2a7a3eba7d4@nixpkgs.nixlore.dev>
-In-Reply-To: <145921@nixpkgs.nixlore.dev>
-References: <145921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.blocksat-cli: 0.4.0 -> 0.4.1
+Date: Sun, 14 Nov 2021 12:06:01 +0000
+Message-ID: <145912.c968277754@nixpkgs.nixlore.dev>
+In-Reply-To: <145912@nixpkgs.nixlore.dev>
+References: <145912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145921/commits/a2a7a3eba7d4390650c99594577e208c8faef995
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145912#issuecomment-968277754
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vehicle/default.nix        | 61 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/vehicle/default.nix
-
-diff --git a/pkgs/development/python-modules/vehicle/default.nix b/pkgs/development/python-modules/vehicle/default.nix
-new file mode 100644
-index 000000000000..b7b7fbc32738
---- /dev/null
-+++ b/pkgs/development/python-modules/vehicle/default.nix
-@@ -0,0 +1,61 @@
-+{ lib
-+, aiohttp
-+, aresponses
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, pydantic
-+, pytest-asyncio
-+, pytestCheckHook
-+, pythonOlder
-+, yarl
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "vehicle";
-+  version = "0.2.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "frenck";
-+    repo = "python-vehicle";
-+    rev = "v${version}";
-+    sha256 = "0yiavz5sw8fjrh6m3mr8gyds7h6vaja3xy1516ajgz0qvijhqylg";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    pydantic
-+    yarl
-+  ];
-+
-+  checkInputs = [
-+    aresponses
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    # Upstream doesn't set a version for the pyproject.toml
-+    substituteInPlace pyproject.toml \
-+      --replace "0.0.0" "${version}" \
-+      --replace "--cov" ""
-+  '';
-+
-+  pythonImportsCheck = [
-+    "vehicle"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python client providing RDW vehicle information";
-+    homepage = "https://github.com/frenck/python-wled";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c63a35749259..207fdded2989 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9693,6 +9693,8 @@ in {
- 
-   vdirsyncer = callPackage ../development/python-modules/vdirsyncer { };
- 
-+  vehicle = callPackage ../development/python-modules/vehicle { };
-+
-   vega = callPackage ../development/python-modules/vega { };
- 
-   vega_datasets = callPackage ../development/python-modules/vega_datasets { };
+Looks like zfec (a dependency) is broken:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-145912]$ ./results/blocksat-cli/bin/blocksat-cli --help
+Traceback (most recent call last):
+  File "/nix/store/gv7q22a987ism87js74gnbfqars2w3r2-python3.9-blocksat-cli-0.4.1/bin/.blocksat-cli-wrapped", line 6, in <module>
+    from blocksatcli.main import main
+  File "/nix/store/0s26p3rxpm8cnkzv1sbcwwja9562b103-python3.8-blocksat-cli-0.4.1/lib/python3.8/site-packages/blocksatcli/main.py", line 11, in <module>
+    from . import config, util, instructions, gqrx, bitcoin, sdr, rp, \
+  File "/nix/store/0s26p3rxpm8cnkzv1sbcwwja9562b103-python3.8-blocksat-cli-0.4.1/lib/python3.8/site-packages/blocksatcli/sdr.py", line 9, in <module>
+    from . import config, defs, util, dependencies, monitoring, tsp
+  File "/nix/store/0s26p3rxpm8cnkzv1sbcwwja9562b103-python3.8-blocksat-cli-0.4.1/lib/python3.8/site-packages/blocksatcli/monitoring.py", line 12, in <module>
+    from . import defs, config, monitoring_api
+  File "/nix/store/0s26p3rxpm8cnkzv1sbcwwja9562b103-python3.8-blocksat-cli-0.4.1/lib/python3.8/site-packages/blocksatcli/monitoring_api.py", line 15, in <module>
+    from .api import api
+  File "/nix/store/0s26p3rxpm8cnkzv1sbcwwja9562b103-python3.8-blocksat-cli-0.4.1/lib/python3.8/site-packages/blocksatcli/api/api.py", line 14, in <module>
+    from . import msg as api_msg
+  File "/nix/store/0s26p3rxpm8cnkzv1sbcwwja9562b103-python3.8-blocksat-cli-0.4.1/lib/python3.8/site-packages/blocksatcli/api/msg.py", line 11, in <module>
+    from .fec import Fec
+  File "/nix/store/0s26p3rxpm8cnkzv1sbcwwja9562b103-python3.8-blocksat-cli-0.4.1/lib/python3.8/site-packages/blocksatcli/api/fec.py", line 7, in <module>
+    import zfec
+  File "/nix/store/58ba1x82myvlyhkb2aanrb8mmgh074as-python3.8-zfec-1.5.5/lib/python3.8/site-packages/zfec/__init__.py", line 13, in <module>
+    from ._fec import Encoder, Decoder, Error
+ModuleNotFoundError: No module named 'zfec._fec'
+```
