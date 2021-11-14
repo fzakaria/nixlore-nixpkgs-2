@@ -1,36 +1,69 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ihatemoney: unbreak with flask-wtf 1.0.0
-Date: Sun, 14 Nov 2021 17:19:51 +0000
-Message-ID: <145966.patch.497cc96f323f@nixpkgs.nixlore.dev>
-In-Reply-To: <145966@nixpkgs.nixlore.dev>
-References: <145966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: add fterm and nvim-lint
+Date: Sun, 14 Nov 2021 17:19:55 +0000
+Message-ID: <145959.c968331062@nixpkgs.nixlore.dev>
+In-Reply-To: <145959@nixpkgs.nixlore.dev>
+References: <145959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145966/commits/497cc96f323f15f0e7ad82b645396dc2bd273757
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145959#issuecomment-968331062
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ihatemoney/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Result of `nixpkgs-review pr 145959` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ihatemoney/default.nix b/pkgs/development/python-modules/ihatemoney/default.nix
-index 5d768170d806..2c535ea79b57 100644
---- a/pkgs/development/python-modules/ihatemoney/default.nix
-+++ b/pkgs/development/python-modules/ihatemoney/default.nix
-@@ -132,6 +132,13 @@ buildPythonPackage rec {
-     debts
-   ];
- 
-+  # upstream performed the update without needing to patch the code
-+  # the original patch does not apply, sadly
-+  # https://github.com/spiral-project/ihatemoney/pull/912
-+  postPatch = ''
-+    substituteInPlace setup.cfg --replace "Flask-WTF>=0.14.3,<1" "Flask-WTF>=0.14.3,<2"
-+  '';
-+
-   checkInputs = [
-     flask_testing
-     pytestCheckHook
+  51 packages built:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.FTerm-nvim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.YouCompleteMe
+- vimPlugins.aniseed
+- vimPlugins.aurora
+- vimPlugins.chadtree
+- vimPlugins.conjure
+- vimPlugins.crates-nvim
+- vimPlugins.git-messenger-vim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.hologram-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.lightline-gruvbox-vim
+- vimPlugins.lightspeed-nvim
+- vimPlugins.lir-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.mkdx
+- vimPlugins.neogit
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-gps
+- vimPlugins.nvim-lightbulb
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-web-devicons
+- vimPlugins.orgmode-nvim
+- vimPlugins.package-info-nvim
+- vimPlugins.plenary-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rust-tools-nvim
+- vimPlugins.specs-nvim
+- vimPlugins.stabilize-nvim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.vifm-vim
+- vimPlugins.vim-glsl
+- vimPlugins.vim-kitty-navigator
+- vimPlugins.vimtex
