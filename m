@@ -1,40 +1,56 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "Albert Safin" <xzfcpw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cached-nix-shell: 0.1.4 -> 0.1.5
-Date: Sun, 14 Nov 2021 18:44:30 +0000
-Message-ID: <145992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cached-nix-shell: 0.1.4 -> 0.1.5
+Date: Sun, 14 Nov 2021 18:44:31 +0000
+Message-ID: <145992.patch.cdd3c44bfa67@nixpkgs.nixlore.dev>
+In-Reply-To: <145992@nixpkgs.nixlore.dev>
+References: <145992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145992/commits/cdd3c44bfa6746e47ec3395dd949916f27554b9b
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Nix 2.4 support and various bugfixes.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145992
-base-commit: 7d210bcb4cdb80a54bbbd94598b006d5341b5804
+ pkgs/tools/nix/cached-nix-shell/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/nix/cached-nix-shell/default.nix b/pkgs/tools/nix/cached-nix-shell/default.nix
+index acbb0be3b9cf..3df316ef9e35 100644
+--- a/pkgs/tools/nix/cached-nix-shell/default.nix
++++ b/pkgs/tools/nix/cached-nix-shell/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, openssl, pkg-config, ronn, rustPlatform }:
++{ lib, fetchFromGitHub, nix, openssl, pkg-config, ronn, rustPlatform }:
+ 
+ let
+   blake3-src = fetchFromGitHub {
+@@ -10,23 +10,23 @@ let
+ 
+ in rustPlatform.buildRustPackage rec {
+   pname = "cached-nix-shell";
+-  version = "0.1.4";
++  version = "0.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "xzfc";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0w6khry1ncyqy5h6996xw1f6viw4wdrfji5m8lz9gm487xlq5v0b";
++    sha256 = "17v38llx83mp05a0axjxcd2zyafd57syh7xhx5cq6qibcbha0by9";
+   };
+ 
+-  cargoSha256 = "05lcm5fzsn3h6dl2n2yq52r2vagrgmab08kafinz2kdcvv05wpk5";
++  cargoSha256 = "1jkkwsn3k2anmzf99x99r9zfnf0gpcjbi5pyakh4agiryqcdyg0j";
+ 
+   # The BLAKE3 C library is intended to be built by the project depending on it
+   # rather than as a standalone library.
+   # https://github.com/BLAKE3-team/BLAKE3/blob/0.3.1/c/README.md#building
+   BLAKE3_CSRC = "${blake3-src}/c";
+ 
+-  nativeBuildInputs = [ ronn ];
++  nativeBuildInputs = [ nix ronn ];
+ 
+   postBuild = ''
+     make -f nix/Makefile post-build
