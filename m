@@ -1,27 +1,37 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "zbskii" <zbskii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: add BatmanAdvanced options
-Date: Sun, 14 Nov 2021 22:52:41 +0000
-Message-ID: <145963.rc748923731@nixpkgs.nixlore.dev>
-In-Reply-To: <145963.rc748892936@nixpkgs.nixlore.dev>
-References: <145963@nixpkgs.nixlore.dev> <145963.rc748892936@nixpkgs.nixlore.dev>
+Subject: Installation Iso dropping into grub prompt on boot
+Date: Sun, 14 Nov 2021 22:53:54 +0000
+Message-ID: <146041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145963#discussion_r748923731
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146041
+X-GitHub-Login: zbskii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -381,6 +382,29 @@ let
-> [...]
-> +          "RoutingAlgorithm"
-> +        ])
-> +        (assertValueOneOf "GatewayMode" ["off" "client" "server"])
-> +        (assertValueOneOf "Aggregation" boolValues)
-> +        (assertValueOneOf "BridgeLoopAvoidance" boolValues)
-> +        (assertValueOneOf "DistributedArpTable" boolValues)
-> +        (assertValueOneOf "Fragmentation" boolValues)
-> +        (assertInt "HopPenalty")
+### Describe the bug
+The following installation isos all dropped into the grub prompt on boot.
 
-No, you could do both assertInt and assertRange
+### Steps To Reproduce
+Steps to reproduce the behavior:
+dd any of the following on to a usb stick:
+nixos-gnome-21.05.4044.e74894146a4-x86_64-linux.iso
+nixos-minimal-21.05.4044.e74894146a4-x86_64-linux.iso
+nixos-minimal-21.05.4048.430e190b64d-x86_64-linux.iso
+nixos-minimal-new-kernel-21.05.4049.33c866c82bb-x86_64-linux.iso
+
+### Expected behavior
+Grub boots as normal and shows a grub menu to boot into the installer 
+
+### Additional context
+This was reproducible with all isos I downloaded. I'm on a framework laptop. I was able to boot by setting:
+set root=(hd0,gpt2)
+set prefix=(hd0,gpt2)/boot/grub
+configfile (hd0,gpt2)/boot/grub/loopback.cfg
+
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146041
