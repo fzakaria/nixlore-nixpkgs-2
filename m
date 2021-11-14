@@ -1,49 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httping: pull upstream fix for ncurses-6.3
-Date: Sun, 14 Nov 2021 14:59:13 +0000
-Message-ID: <145944.patch.0935cb7ed72f@nixpkgs.nixlore.dev>
-In-Reply-To: <145944@nixpkgs.nixlore.dev>
-References: <145944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.casbin: 1.9.4 -> 1.9.6
+Date: Sun, 14 Nov 2021 15:02:18 +0000
+Message-ID: <145929.r805482659@nixpkgs.nixlore.dev>
+In-Reply-To: <145929@nixpkgs.nixlore.dev>
+References: <145929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145944/commits/0935cb7ed72fd6ec5df0e790363b3ff6a0123da1
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145929#pullrequestreview-805482659
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the fix build on ncurses-6.3 fails as:
+Approved.
 
-    nc.c:238:17: error: format not a string literal and no format arguments [-Werror=format-security]
-      238 |                 wprintw(w, what);
-          |                 ^~~~~~~
----
- pkgs/tools/networking/httping/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Change looks good to me.
 
-diff --git a/pkgs/tools/networking/httping/default.nix b/pkgs/tools/networking/httping/default.nix
-index 7389c78ef8db..77f2b52890e0 100644
---- a/pkgs/tools/networking/httping/default.nix
-+++ b/pkgs/tools/networking/httping/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, gettext, libintl, ncurses, openssl
-+{ lib, stdenv, fetchurl, fetchpatch, gettext, libintl, ncurses, openssl
- , fftw ? null }:
- 
- stdenv.mkDerivation rec {
-@@ -10,6 +10,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1y7sbgkhgadmd93x1zafqc4yp26ssiv16ni5bbi9vmvvdl55m29y";
-   };
- 
-+  patches = [
-+    # Upstream fix for ncurses-6.3.
-+    (fetchpatch {
-+      name = "ncurses-6.3.patch";
-+      url = "https://github.com/folkertvanheusden/HTTPing/commit/4ea9d5b78540c972e3fe1bf44db9f7b3f87c0ad0.patch";
-+      sha256 = "0w3kdkq6c6hz1d9jjnw0ldvd6dy39yamj8haf0hvcyb1sb67qjmp";
-+    })
-+  ];
-+
-   buildInputs = [ fftw libintl ncurses openssl ];
-   nativeBuildInputs = [ gettext ];
- 
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
