@@ -1,22 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reveal-md: init at 5.2.0
-Date: Sun, 14 Nov 2021 21:43:21 +0000
-Message-ID: <144918.c968369135@nixpkgs.nixlore.dev>
-In-Reply-To: <144918@nixpkgs.nixlore.dev>
-References: <144918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Implement overrideAttrs that composes with buildEnv/withExtensions
+Date: Sun, 14 Nov 2021 21:45:54 +0000
+Message-ID: <144564.rc748914305@nixpkgs.nixlore.dev>
+In-Reply-To: <144564.patch.968d18045263@nixpkgs.nixlore.dev>
+References: <144564@nixpkgs.nixlore.dev> <144564.patch.968d18045263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144918#issuecomment-968369135
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144564#discussion_r748914305
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and the node conflicts begin :(
+> diff --git a/pkgs/test/php/default.nix b/pkgs/test/php/default.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +
+> +    checking "that imagick is not present by default"
+> +    $php/bin/php -r 'exit(extension_loaded("imagick") ? 1 : 0);' && ok || nok
+> +
+> +    phpWithImagick="${php.withExtensions ({ all, ... }: [ all.imagick ])}"
+> +    checking "that imagick extension is present when enabled"
+> +    $phpWithImagick/bin/php -r 'exit(extension_loaded("imagick") ? 0 : 1);' && ok || nok
+> +  '';
 
-```
-CONFLICT (content): Merge conflict in pkgs/development/node-packages/node-packages.nix
-Auto-merging pkgs/development/node-packages/node-packages.json
-Automatic merge failed; fix conflicts and then commit the result.
-https://github.com/NixOS/nixpkgs/pull/144918 failed to build
+```suggestion
+  withExtensions-enables-previously-disabled-extensions = 
+    runTest "php-test-withExtensions-enables-previously-disabled-extensions" ''
+      php="${php}"
+
+      checking "that imagick is not present by default"
+      $php/bin/php -r 'exit(extension_loaded("imagick") ? 1 : 0);' && ok || nok
+
+      phpWithImagick="${php.withExtensions ({ all, ... }: [ all.imagick ])}"
+      checking "that imagick extension is present when enabled"
+      $phpWithImagick/bin/php -r 'exit(extension_loaded("imagick") ? 0 : 1);' && ok || nok
+    '';
 ```
