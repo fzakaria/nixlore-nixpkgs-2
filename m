@@ -1,79 +1,38 @@
-From: "Pasquale" <p3dimaria@hotmail.it>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tuned:init
-Date: Sun, 14 Nov 2021 16:06:24 +0000
-Message-ID: <145949.patch.8b6253aa19af@nixpkgs.nixlore.dev>
-In-Reply-To: <145949@nixpkgs.nixlore.dev>
-References: <145949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trilium: 0.47.8 -> 0.48.6
+Date: Sun, 14 Nov 2021 16:06:28 +0000
+Message-ID: <145950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145949/commits/8b6253aa19afb0d234ad006cdd890aec7fa212a1
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145950
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/tuned.nix | 22 ++++++++++++++++++++++
- pkgs/tools/misc/tuned/default.nix         |  6 +++++-
- 2 files changed, 27 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/services/hardware/tuned.nix
+###### Motivation for this change
+https://github.com/zadam/trilium/wiki/Release-notes-v0.48
 
-diff --git a/nixos/modules/services/hardware/tuned.nix b/nixos/modules/services/hardware/tuned.nix
-new file mode 100644
-index 000000000000..71b0c9d7994f
---- /dev/null
-+++ b/nixos/modules/services/hardware/tuned.nix
-@@ -0,0 +1,22 @@
-+{ config, pkgs, lib, ... }:
-+let
-+  cfg = config.services.tuned;
-+  p = pkgs.python39Packages.tuned;
-+in
-+{
-+  options.services.tuned = {
-+    enable = lib.mkEnableOption "tuned, a performance tuning daemon";
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ p ];
-+    environment.etc.tuned = {
-+      source = "${p}/etc/tuned";
-+      mode = "0600";
-+    };
-+    systemd.packages = [ p ];
-+    systemd.tmpfiles.packages = [ p ];
-+    services.dbus.packages = [ p ];
-+
-+  };
-+}
-diff --git a/pkgs/tools/misc/tuned/default.nix b/pkgs/tools/misc/tuned/default.nix
-index 0b6d977eb073..325c95aed47f 100644
---- a/pkgs/tools/misc/tuned/default.nix
-+++ b/pkgs/tools/misc/tuned/default.nix
-@@ -56,6 +56,10 @@ python.pkgs.buildPythonApplication rec{
-       install -D $i.py bin/$i
-       chmod a+x bin/$i
-     done
-+    for f in tuned/consts.py tuned-adm.bash man/* profiles/*/*
-+    do
-+      substituteInPlace $f --replace /usr/lib $out/lib
-+    done
-   '';
- 
-   postInstall = ''
-@@ -68,7 +72,6 @@ python.pkgs.buildPythonApplication rec{
-     install -Dt $out/share/polkit-1/actions com.redhat.tuned.policy
-     install -Dt $out/share/icons/hicolor/scalable/apps icons/tuned.svg
-     install -D dbus.conf $out/share/dbus-1/system.d/tuned.conf
--    install -D modules.conf $out/etc/modprobe.d/tuned.conf
- 
-     mkdir -p $out/libexec/tuned
-     for i in $libexecNames
-@@ -82,6 +85,7 @@ python.pkgs.buildPythonApplication rec{
-     libTuned=$out/lib/tuned
-     mv profiles $libTuned
-     mv $libTuned/{realtime/realtime,realtime-virtual-guest/realtime-virtual-guest,realtime-virtual-host/realtime-virtual-host,cpu-partitioning/cpu-partitioning}-variables.conf $etcTuned
-+    touch $etcTuned/tuned-main.conf
-     install -D recommend.conf $libTuned/recommend.d/50-tuned.conf
- 
-     #RHEL renamed pyperf to python-perf
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145950
+base-commit: 991b66a5bcd430c24dc90f0c40a2a16b4d00d8a5
