@@ -1,54 +1,40 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.unicorn: fix build on aarch64
-Date: Sun, 14 Nov 2021 17:45:03 +0000
-Message-ID: <145974.patch.eb1aed2a74a0@nixpkgs.nixlore.dev>
-In-Reply-To: <145974@nixpkgs.nixlore.dev>
-References: <145974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xed-editor: 2.8.4 -> 3.0.2
+Date: Sun, 14 Nov 2021 17:45:39 +0000
+Message-ID: <145975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145974/commits/eb1aed2a74a06d9aa00fe39c841b454582013b34
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145975
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/unicorn/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/unicorn/default.nix b/pkgs/development/python-modules/unicorn/default.nix
-index 14988bde2869..1f2876bdc693 100644
---- a/pkgs/development/python-modules/unicorn/default.nix
-+++ b/pkgs/development/python-modules/unicorn/default.nix
-@@ -19,17 +19,13 @@ buildPythonPackage rec {
-     ln -s ${unicorn-emu}/lib/libunicorn.a prebuilt/
-   '';
- 
-+  # needed on non-x86 linux
-+  setupPyBuildFlags = lib.optionals stdenv.isLinux [ "--plat-name" "linux" ];
-+
-   propagatedBuildInputs = [
-     setuptools
-   ];
- 
--  # No tests present
--  doCheck = false;
--
--  pythonImportsCheck = [
--    "unicorn"
--  ];
--
-   checkPhase = ''
-     runHook preCheck
- 
-@@ -40,6 +36,10 @@ buildPythonPackage rec {
-     runHook postCheck
-   '';
- 
-+  pythonImportsCheck = [
-+    "unicorn"
-+  ];
-+
-   meta = with lib; {
-     description = "Python bindings for Unicorn CPU emulator engine";
-     homepage = "https://www.unicorn-engine.org/";
+Package updated.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145975
+base-commit: 1c3f9be38fe88c8b5eff761ad13bb272cdb7c83b
