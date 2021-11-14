@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.qiskit: 0.26.2 -> 0.32.0
-Date: Sun, 14 Nov 2021 07:30:03 +0000
-Message-ID: <145580.merged.1636875003@nixpkgs.nixlore.dev>
-In-Reply-To: <145580@nixpkgs.nixlore.dev>
-References: <145580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-calendar: 41.0 -> 41.1
+Date: Sun, 14 Nov 2021 07:34:12 +0000
+Message-ID: <145839.merged.1636875252@nixpkgs.nixlore.dev>
+In-Reply-To: <145839@nixpkgs.nixlore.dev>
+References: <145839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145580
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145839
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2aeb84a3aac9bba4f9b7aa8731d35f3d6925b40f.
+Merged into master as 83716e5bc7eb42bede3bde6874740b43aa473d57.
