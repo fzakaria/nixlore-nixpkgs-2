@@ -1,20 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/swap: remove fallocate and use dd as the main swap creation method
-Date: Sun, 14 Nov 2021 21:49:06 +0000
-Message-ID: <145758.c968369894@nixpkgs.nixlore.dev>
-In-Reply-To: <145758@nixpkgs.nixlore.dev>
-References: <145758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cpython: 3.9.6 -> 3.9.8; init at 3.11.0a2
+Date: Sun, 14 Nov 2021 21:51:17 +0000
+Message-ID: <145752.c968370221@nixpkgs.nixlore.dev>
+In-Reply-To: <145752@nixpkgs.nixlore.dev>
+References: <145752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145758#issuecomment-968369894
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145752#issuecomment-968370221
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if there's a better way to fix this.
+@ofBorg build python39.tests
 
-this is the best way to fix it
-
-> The most portable solution to create a swap file is to use dd(1) and /dev/zero.
-https://man.archlinux.org/man/swapon.8#Files_with_holes
+`python3Packages.argh` was mentioned as an issue on the 3.9.7 update already, but the package hasn't seen an update since 2016, so not a blocker.
