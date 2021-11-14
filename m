@@ -1,13 +1,13 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Darwin Application Launcher creation expression
-Date: Sat, 13 Nov 2021 13:52:17 +0000
-Message-ID: <131891.rc748725968@nixpkgs.nixlore.dev>
+Date: Sun, 14 Nov 2021 12:00:56 +0000
+Message-ID: <131891.rc748844103@nixpkgs.nixlore.dev>
 In-Reply-To: <131891.rc748068675@nixpkgs.nixlore.dev>
 References: <131891@nixpkgs.nixlore.dev> <131891.rc748068675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131891#discussion_r748725968
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131891#discussion_r748844103
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > ++#if MAC_OS_X_VERSION_MIN_REQUIRED < 1090
 
-10.12 currently.
+It looks like this patch removes these functions as they've been deprecated on later versions of MacOS.  I've changed the patch so it explicitly removes this code rather than using the preprocessor to remove it.
