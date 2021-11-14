@@ -1,21 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bond-api: 0.1.14 -> 0.1.15
-Date: Sun, 14 Nov 2021 19:25:06 +0000
-Message-ID: <145603.c968349197@nixpkgs.nixlore.dev>
-In-Reply-To: <145603@nixpkgs.nixlore.dev>
-References: <145603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jupyter_server: Patch unicode test for Darwin
+Date: Sun, 14 Nov 2021 19:26:37 +0000
+Message-ID: <145993.c968349405@nixpkgs.nixlore.dev>
+In-Reply-To: <145993@nixpkgs.nixlore.dev>
+References: <145993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145603#issuecomment-968349197
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145993#issuecomment-968349405
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 145603` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Nixpkgs-review:
 
-  3 packages built:
+6 packages failed to build:
+python38Packages.jupyterlab python38Packages.jupytext python38Packages.nbclassic python39Packages.jupyterlab python39Packages.jupytext python39Packages.nbclassic
 
-- home-assistant
-- python38Packages.bond-api
-- python39Packages.bond-api
+10 packages built:
+python38Packages.jupyter-server-mathjax python38Packages.jupyter_server python38Packages.jupyterlab-git python38Packages.jupyterlab_server python38Packages.nbdime python39Packages.jupyter-server-mathjax python39Packages.jupyter_server python39Packages.jupyterlab-git python39Packages.jupyterlab_server python39Packages.nbdime
