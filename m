@@ -1,40 +1,39 @@
-From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
+From: "Mark Sagi-Kazar" <mark.sagikazar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lazygit: 0.30.1 -> 0.31.3
-Date: Sun, 14 Nov 2021 13:58:32 +0000
-Message-ID: <145937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazygit: 0.30.1 -> 0.31.3
+Date: Sun, 14 Nov 2021 13:58:33 +0000
+Message-ID: <145937.patch.bcdb9e139966@nixpkgs.nixlore.dev>
+In-Reply-To: <145937@nixpkgs.nixlore.dev>
+References: <145937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145937/commits/bcdb9e139966e95a95c392536716b17b85afd776
 X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update lazygit to the latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Mark Sagi-Kazar <mark.sagikazar@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145937
-base-commit: 312a3d0b76a6025e57b6618900a3da7a8e208561
+ pkgs/development/tools/lazygit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/lazygit/default.nix b/pkgs/development/tools/lazygit/default.nix
+index 7f335d744f69..fa95b2c2b4e8 100644
+--- a/pkgs/development/tools/lazygit/default.nix
++++ b/pkgs/development/tools/lazygit/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "lazygit";
+-  version = "0.30.1";
++  version = "0.31.3";
+ 
+   src = fetchFromGitHub {
+     owner = "jesseduffield";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-8oyUI8jqJOJT1bZE25HlFA39gs3dcZbTL/vrL40K1IM=";
++    sha256 = "sha256-CgWN7xfWX0aSwNAPt2UDftyD0CbQQSUY6SMlyP9TSjc=";
+   };
+ 
+   vendorSha256 = null;
