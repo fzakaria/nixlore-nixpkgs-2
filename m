@@ -1,53 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xknx: 0.18.12 -> 0.18.13
-Date: Sun, 14 Nov 2021 11:47:07 +0000
-Message-ID: <145916.patch.0977a6042f5b@nixpkgs.nixlore.dev>
-In-Reply-To: <145916@nixpkgs.nixlore.dev>
-References: <145916@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gopass:_1.12.8_=E2=86=92_1.13.0?=
+Date: Sun, 14 Nov 2021 11:47:25 +0000
+Message-ID: <145884.merged.1636890445@nixpkgs.nixlore.dev>
+In-Reply-To: <145884@nixpkgs.nixlore.dev>
+References: <145884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145916/commits/0977a6042f5b4c9dcaec2783d958fb71a184e979
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145884
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xknx/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
-index f28a5c6a72a6..d7cf63f003d0 100644
---- a/pkgs/development/python-modules/xknx/default.nix
-+++ b/pkgs/development/python-modules/xknx/default.nix
-@@ -11,14 +11,16 @@
- 
- buildPythonPackage rec {
-   pname = "xknx";
--  version = "0.18.12";
--  disabled = pythonOlder "3.7";
-+  version = "0.18.13";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "XKNX";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Wk6+IRIGMaOPOEVEyzalBKyK88Y2yfKKo6T0fKxeOOE=";
-+    sha256 = "sha256-GZ5FRPQn69+/Fnx10VKWSIAaVXCcVyfvQVH1JaMGRC0=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -32,7 +34,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "xknx" ];
-+  pythonImportsCheck = [
-+    "xknx"
-+  ];
- 
-   meta = with lib; {
-     description = "KNX Library Written in Python";
+Merged into master as 5fde0839ab600c6b71231ae88bb9ff370dad07ab.
