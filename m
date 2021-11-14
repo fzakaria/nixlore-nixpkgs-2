@@ -1,38 +1,71 @@
-From: "luhuaei" <luhuaei@users.noreply.github.com>
+From: "luhuaei" <luhuaei@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kotlin-language-server: init at 1.1.2
-Date: Sun, 14 Nov 2021 09:37:19 +0000
-Message-ID: <145886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add kotlin-language-server
+Date: Sun, 14 Nov 2021 09:37:20 +0000
+Message-ID: <145886.patch.978c08a5dea7@nixpkgs.nixlore.dev>
+In-Reply-To: <145886@nixpkgs.nixlore.dev>
+References: <145886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145886/commits/978c08a5dea7b1c04401f965479b782024fcc7eb
 X-GitHub-Login: luhuaei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145886
-base-commit: 60494245ccf867bcfd234fe5497dc89cffb1e56b
+ .../tools/kotlin-language-server/default.nix  | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/tools/kotlin-language-server/default.nix
+
+diff --git a/pkgs/development/tools/kotlin-language-server/default.nix b/pkgs/development/tools/kotlin-language-server/default.nix
+new file mode 100644
+index 000000000000..510cd1f60f30
+--- /dev/null
++++ b/pkgs/development/tools/kotlin-language-server/default.nix
+@@ -0,0 +1,32 @@
++{ lib, stdenv, fetchurl, unzip, openjdk11, gradle }:
++
++stdenv.mkDerivation rec {
++  pname = "kotlin-language-server";
++  version = "1.1.2";
++  src = fetchurl {
++    url = "https://github.com/fwcd/kotlin-language-server/releases/download/${version}/server.zip";
++    sha256 = "d8850ee2be8c49e5e642c4a41f52304098ae0bcce009e4d91531a9aeecd64916";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/lib
++    mkdir -p $out/bin
++    cp -r lib/* $out/lib
++    cp -r bin/* $out/bin
++  '';
++
++  nativeBuildInputs = [ unzip gradle ];
++  buildInputs = [ openjdk11 gradle ];
++
++  meta = {
++    description = "kotlin language server";
++    longDescription = ''
++      About Kotlin code completion, linting and more for any editor/IDE
++      using the Language Server Protocol Topics'';
++    homepage = "https://github.com/fwcd/kotlin-language-server";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb92dc9a69b1..a52f1dae1517 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12385,6 +12385,8 @@ with pkgs;
+   kotlin = callPackage ../development/compilers/kotlin { };
+   kotlin-native = callPackage ../development/compilers/kotlin/native.nix { };
+ 
++  kotlin-language-server = callPackage ../development/tools/kotlin-language-server {};
++
+   lazarus = callPackage ../development/compilers/fpc/lazarus.nix {
+     fpc = fpc;
+   };
