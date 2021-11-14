@@ -1,19 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-configurable: rename from vim_configurable
-Date: Sun, 14 Nov 2021 03:32:32 +0000
-Message-ID: <145351.c968199366@nixpkgs.nixlore.dev>
-In-Reply-To: <145351@nixpkgs.nixlore.dev>
-References: <145351@nixpkgs.nixlore.dev>
+Subject: Re: Broken kernels cannot be "unbroken" with overlays.
+Date: Sun, 14 Nov 2021 04:03:03 +0000
+Message-ID: <145307.c968201899@nixpkgs.nixlore.dev>
+In-Reply-To: <145307@nixpkgs.nixlore.dev>
+References: <145307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145351#issuecomment-968199366
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145307#issuecomment-968201899
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is there some other motivation?
+@Artturin The problem is that I need to override `linux_testing_bcachefs` because the bcachefs module has `boot.kernelPackages` hard coded to that. If I try the above it throws an error message.
 
-https://github.com/NixOS/nixpkgs/issues/145344#issuecomment-965058781
+Specifying `mkForce 0 customKernelPkg` seems to fix the error, but that seems kinda hacky?
 
-> Then why vim_configurable rather vim.configurable or vim-configurable?
+Upon further inspection, `linux_5_15` isn't exported by nixpkgs, `linux_latest.version` shows v5.15.1.
