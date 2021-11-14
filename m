@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zinit: zdharma/zinit -> zdharma-continuum/zinit
-Date: Sun, 14 Nov 2021 11:54:49 +0000
-Message-ID: <145888.c968276097@nixpkgs.nixlore.dev>
-In-Reply-To: <145888@nixpkgs.nixlore.dev>
-References: <145888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flameshot: 0.10.1 -> 0.10.2
+Date: Sun, 14 Nov 2021 11:55:15 +0000
+Message-ID: <145834.merged.1636890915@nixpkgs.nixlore.dev>
+In-Reply-To: <145834@nixpkgs.nixlore.dev>
+References: <145834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145888#issuecomment-968276097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145834
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's do this in another PR.
+Merged into master as 161f6ec9a50413f61cc626f5dc5118854dafe6fa.
