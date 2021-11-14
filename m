@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-wrapper: 0.0.2 -> 0.1.0
-Date: Sun, 14 Nov 2021 06:11:54 +0000
-Message-ID: <145866.patch.efa7406cc79b@nixpkgs.nixlore.dev>
-In-Reply-To: <145866@nixpkgs.nixlore.dev>
-References: <145866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: unstable-2021-09-21 -> unstable-2021-11-10
+Date: Sun, 14 Nov 2021 06:12:06 +0000
+Message-ID: <145845.merged.1636870326@nixpkgs.nixlore.dev>
+In-Reply-To: <145845@nixpkgs.nixlore.dev>
+References: <145845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145866/commits/efa7406cc79befddc5d731ced046f949fe5068b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145845
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nwg-wrapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/nwg-wrapper/default.nix b/pkgs/applications/misc/nwg-wrapper/default.nix
-index 043ea23e3a73..770227186ff6 100644
---- a/pkgs/applications/misc/nwg-wrapper/default.nix
-+++ b/pkgs/applications/misc/nwg-wrapper/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "nwg-wrapper";
--  version = "0.0.2";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-LkAB0MrwQxP3X7glfSnI0GZMv8tjaeSOz7WSOW33wuo=";
-+    sha256 = "0xkxyfbj8zljx7k5wbniz3x9jg0l4jnbbjv8hy5y5p4l10m0vpjs";
-   };
- 
-   nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
+Merged into master as b71f19e65d8ab819d154a7f304e2297c2143218a.
