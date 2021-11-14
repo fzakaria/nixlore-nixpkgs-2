@@ -1,67 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_libshumate:_unstable-2021-10-06_=E2=86=92_1.0.0.alp?= =?utf-8?q?ha.1?=
-Date: Sun, 14 Nov 2021 03:51:59 +0000
-Message-ID: <145846.patch.ee68e7a2a9c8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_ashpd-demo:_0.0.1-alpha_=E2=86=92_0.2.2?=
+Date: Sun, 14 Nov 2021 03:52:00 +0000
+Message-ID: <145846.patch.a56682b80e51@nixpkgs.nixlore.dev>
 In-Reply-To: <145846@nixpkgs.nixlore.dev>
 References: <145846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145846/commits/ee68e7a2a9c8cc97aae3a5e16b7b3ad5bb273a50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145846/commits/a56682b80e51912c0c0b35e1efdb90c1725d2b47
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libshumate/-/blob/1.0.0.alpha.1/NEWS
+https://github.com/bilelmoussaoui/ashpd/releases/tag/0.2.0
+https://github.com/bilelmoussaoui/ashpd/releases/tag/0.2.1
+https://github.com/bilelmoussaoui/ashpd/releases/tag/0.2.2
 ---
- .../libraries/libshumate/default.nix            | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/development/tools/ashpd-demo/default.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/libshumate/default.nix b/pkgs/development/libraries/libshumate/default.nix
-index e987e5a892c4..7443ec4c502d 100644
---- a/pkgs/development/libraries/libshumate/default.nix
-+++ b/pkgs/development/libraries/libshumate/default.nix
-@@ -13,12 +13,12 @@
- , libsoup
- , gtk4
- , xvfb-run
--, unstableGitUpdater
-+, gnome
- }:
+diff --git a/pkgs/development/tools/ashpd-demo/default.nix b/pkgs/development/tools/ashpd-demo/default.nix
+index a52a6ca8179b..f6842dacec9e 100644
+--- a/pkgs/development/tools/ashpd-demo/default.nix
++++ b/pkgs/development/tools/ashpd-demo/default.nix
+@@ -4,7 +4,6 @@
+ , nix-update-script
+ , meson
+ , ninja
+-, python3
+ , rustPlatform
+ , pkg-config
+ , glib
+@@ -22,7 +21,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "libshumate";
--  version = "unstable-2021-10-06";
-+  version = "1.0.0.alpha.1";
+   pname = "ashpd-demo";
+-  version = "0.0.1-alpha";
++  version = "0.2.2";
  
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "devdoc"; # demo app
-@@ -27,8 +27,8 @@ stdenv.mkDerivation rec {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "libshumate";
--    rev = "7a0a03f299881e8faaac7d904cc47b74795ae5dd";
--    sha256 = "df8ZHn/wmkzaYH0L3E6ULUtqxqU71EqL0jSgKhWqlT8=";
-+    rev = version;
-+    sha256 = "4kCXFUJRglh1aIBk03MNUV8jfx0mJzIFCUDM4g9tzlg=";
+   src =
+     let
+@@ -30,7 +29,7 @@ stdenv.mkDerivation rec {
+         owner = "bilelmoussaoui";
+         repo = "ashpd";
+         rev = version;
+-        sha256 = "Lf3Wj4VTDyJ5a1bJTEI6R6aaeEHZ+4hO+BsD98sKb/s=";
++        sha256 = "9O6XqM4oys/hXgztQQ8tTobJV8U52db/VY6FlTMUvGY=";
+       };
+     in
+     "${share}/ashpd-demo";
+@@ -38,14 +37,13 @@ stdenv.mkDerivation rec {
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-npqC8lu7acAggJyR4iDkcQZYMNNnseV2pB3+j4G/nIk=";
++    hash = "sha256-eFq42m16zzrUBbAqv7BsAf4VxyO93WynLjvIzKbZwnQ=";
    };
  
    nativeBuildInputs = [
-@@ -68,11 +68,14 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
+     pkg-config
+-    python3
+     rustPlatform.rust.cargo
+     rustPlatform.cargoSetupHook
+     rustPlatform.rust.rustc
+@@ -70,13 +68,6 @@ stdenv.mkDerivation rec {
+   # <spa-0.2/spa/utils/defs.h> included by libspa-sys requires <stdbool.h>
+   BINDGEN_EXTRA_CLANG_ARGS = "-I${llvmPackages.libclang.lib}/lib/clang/${lib.getVersion llvmPackages.clang}/include -I${glibc.dev}/include";
  
-   postFixup = ''
-     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
--    moveToOutput share/doc/libshumate-0.0 "$devdoc"
-+    moveToOutput share/doc/libshumate-1.0 "$devdoc"
-   '';
- 
--  passthru.updateScript = unstableGitUpdater {
--    url = meta.homepage;
-+  passthru = {
-+    updateScript = gnome.updateScript {
-+      packageName = pname;
-+      versionPolicy = "none";
-+    };
-   };
- 
+-  postPatch = ''
+-    patchShebangs build-aux/meson_post_install.py
+-    # https://github.com/bilelmoussaoui/ashpd/pull/32
+-    substituteInPlace build-aux/meson_post_install.py \
+-      --replace "gtk-update-icon-cache" "gtk4-update-icon-cache"
+-  '';
+-
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = pname;
+@@ -86,7 +77,6 @@ stdenv.mkDerivation rec {
    meta = with lib; {
+     description = "Tool for playing with XDG desktop portals";
+     homepage = "https://github.com/bilelmoussaoui/ashpd/tree/master/ashpd-demo";
+-    broken = true; # requires older libadwaita
+     license = licenses.mit;
+     maintainers = with maintainers; [ jtojnar ];
+     platforms = platforms.linux;
