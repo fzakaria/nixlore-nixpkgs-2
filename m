@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubelet: Disable cgroupsv2 for kubelet hosts (bug/workaround)
-Date: Sat, 13 Nov 2021 20:21:28 +0000
-Message-ID: <138125.merged.1636834888@nixpkgs.nixlore.dev>
-In-Reply-To: <138125@nixpkgs.nixlore.dev>
-References: <138125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egl-wayland: 1.1.7 -> 1.1.9
+Date: Sun, 14 Nov 2021 21:34:49 +0000
+Message-ID: <138180.r805519850@nixpkgs.nixlore.dev>
+In-Reply-To: <138180@nixpkgs.nixlore.dev>
+References: <138180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138125
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138180#pullrequestreview-805519850
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95382df163ab7418e0941f7f1422a36cdda13791.
+Approved.
+
+Makes steam and webgl usable under wayland and nvidia on NixOS.
+
+Tested alongside #145319 and #145439
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
