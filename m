@@ -1,19 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: openvscode-server
-Date: Sun, 14 Nov 2021 03:16:20 +0000
-Message-ID: <140344.c968197745@nixpkgs.nixlore.dev>
-In-Reply-To: <140344@nixpkgs.nixlore.dev>
-References: <140344@nixpkgs.nixlore.dev>
+Subject: Re: 21.11 Feature Freeze
+Date: Sun, 14 Nov 2021 05:26:37 +0000
+Message-ID: <140168.c968209561@nixpkgs.nixlore.dev>
+In-Reply-To: <140168@nixpkgs.nixlore.dev>
+References: <140168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140344#issuecomment-968197745
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-968209561
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I just *did* notice a difference. OpenVSCode server blocked me from installing extensions that Code-Server allowed (or maybe isn't new enough to try and block?). And I don't have an override but there might exist a way?
-
-Are you on the OpenVSCodeServer Discord @dguenther , or are you both @ghuntley maybe on Matrix? We could spin up a room to share notes?
-
-(EDIT: turns out the one extension it did block was the bracket colorizer, but 1) it wasn't working in code-server anyway, and 2) I think there was a blog post and it's going to become built-in)
+#144960 is a small update to `gnomeExtensions.dash-to-panel` for gnome 41 compatibility, it would be nice to get this merged before the 21.11 release so that it works out of the box.
