@@ -1,40 +1,59 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fuzzel: 1.6.4 -> 1.6.5
-Date: Sun, 14 Nov 2021 19:20:44 +0000
-Message-ID: <146000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fuzzel: 1.6.4 -> 1.6.5
+Date: Sun, 14 Nov 2021 19:20:45 +0000
+Message-ID: <146000.patch.3670a433d2ca@nixpkgs.nixlore.dev>
+In-Reply-To: <146000@nixpkgs.nixlore.dev>
+References: <146000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146000/commits/3670a433d2ca3dd5221d6ee4bb0e0d7059d336a8
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I really want the `--dpi-aware` flag to prevent flickering with my multiple monitors.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146000
-base-commit: 7c5cadc3ce2b9984f7996f794206863487db686c
+ pkgs/applications/misc/fuzzel/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/fuzzel/default.nix b/pkgs/applications/misc/fuzzel/default.nix
+index e099414c0c28..dbc66458a315 100644
+--- a/pkgs/applications/misc/fuzzel/default.nix
++++ b/pkgs/applications/misc/fuzzel/default.nix
+@@ -15,7 +15,7 @@
+ , enableCairo ? true
+ , withPNGBackend ? "libpng"
+ , withSVGBackend ? "librsvg"
+-# Optional dependencies
++  # Optional dependencies
+ , cairo
+ , librsvg
+ , libpng
+@@ -23,14 +23,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fuzzel";
+-  version = "1.6.4";
++  version = "1.6.5";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "dnkl";
+     repo = "fuzzel";
+     rev = version;
+-    sha256 = "sha256-wl3dO6EwLXWf0XtAIml1NlNRIvpIQJuq1pxLmo/pAUE=";
++    sha256 = "SWt46YSXI6Dsv0ed3H4sN8kbEzQDL4U6jxFSbMyspJ0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -49,8 +49,8 @@ stdenv.mkDerivation rec {
+     tllist
+     fcft
+   ] ++ lib.optional enableCairo cairo
+-    ++ lib.optional (withPNGBackend == "libpng") libpng
+-    ++ lib.optional (withSVGBackend == "librsvg") librsvg;
++  ++ lib.optional (withPNGBackend == "libpng") libpng
++  ++ lib.optional (withSVGBackend == "librsvg") librsvg;
+ 
+   mesonBuildType = "release";
+ 
