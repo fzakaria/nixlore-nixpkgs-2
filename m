@@ -1,24 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: add support for io_uring
-Date: Sun, 14 Nov 2021 22:49:54 +0000
-Message-ID: <146036.rc748923363@nixpkgs.nixlore.dev>
-In-Reply-To: <146036.patch.3f772a5f2baf@nixpkgs.nixlore.dev>
-References: <146036@nixpkgs.nixlore.dev> <146036.patch.3f772a5f2baf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: add BatmanAdvanced options
+Date: Sun, 14 Nov 2021 22:52:41 +0000
+Message-ID: <145963.rc748923731@nixpkgs.nixlore.dev>
+In-Reply-To: <145963.rc748892936@nixpkgs.nixlore.dev>
+References: <145963@nixpkgs.nixlore.dev> <145963.rc748892936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146036#discussion_r748923363
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145963#discussion_r748923731
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -1,6 +1,6 @@
->  { lib, stdenv, fetchurl, fetchpatch, python, zlib, pkg-config, glib
->  , perl, pixman, vde2, alsa-lib, texinfo, flex
-> -, bison, lzo, snappy, libaio, libtasn1, gnutls, nettle, curl, ninja, meson, sigtool
-> +, bison, lzo, snappy, libaio, libtasn1, gnutls, nettle, curl, ninja, meson, sigtool, liburing
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -381,6 +382,29 @@ let
+> [...]
+> +          "RoutingAlgorithm"
+> +        ])
+> +        (assertValueOneOf "GatewayMode" ["off" "client" "server"])
+> +        (assertValueOneOf "Aggregation" boolValues)
+> +        (assertValueOneOf "BridgeLoopAvoidance" boolValues)
+> +        (assertValueOneOf "DistributedArpTable" boolValues)
+> +        (assertValueOneOf "Fragmentation" boolValues)
+> +        (assertInt "HopPenalty")
 
-```suggestion
-, bison, lzo, snappy, libaio, libtasn1, gnutls, nettle, curl, ninja, meson, sigtool
-```
+No, you could do both assertInt and assertRange
