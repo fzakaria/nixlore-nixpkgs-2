@@ -1,41 +1,17 @@
-From: "alyaeanyx" <alexandra.hollmeier@mailbox.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] bsdiff: disable bugfix patches for darwin
-Date: Sun, 14 Nov 2021 16:26:45 +0000
-Message-ID: <145955.patch.4d5766664647@nixpkgs.nixlore.dev>
-In-Reply-To: <145955@nixpkgs.nixlore.dev>
-References: <145955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] igraph: 0.9.4 -> 0.9.5
+Date: Sun, 14 Nov 2021 16:27:09 +0000
+Message-ID: <145592.c968322493@nixpkgs.nixlore.dev>
+In-Reply-To: <145592@nixpkgs.nixlore.dev>
+References: <145592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145955/commits/4d57666646477d960610309b00e7883ca09133ba
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145592#issuecomment-968322493
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/bsdiff/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> How is Cozy broken by this change?
 
-diff --git a/pkgs/tools/compression/bsdiff/default.nix b/pkgs/tools/compression/bsdiff/default.nix
-index 8bce8a65a5f9..b8a86eae89bd 100644
---- a/pkgs/tools/compression/bsdiff/default.nix
-+++ b/pkgs/tools/compression/bsdiff/default.nix
-@@ -15,6 +15,9 @@ stdenv.mkDerivation rec {
-       url = "https://sources.debian.org/data/main/b/bsdiff/4.3-22/debian/patches/20-CVE-2014-9862.patch";
-       sha256 = "sha256-3UuUfNvShQ8fLqxCKUTb/n4BmjL4+Nl7aEqCxYrrERQ=";
-     })
-+    ./CVE-2020-14315.patch
-+    ./include-systypes.patch
-+  ] ++ lib.optional stdenv.hostPlatform.isLinux [
-     (fetchpatch {
-       url = "https://sources.debian.org/data/main/b/bsdiff/4.3-22/debian/patches/30-bug-632585-mmap-src-file-instead-of-malloc-read-it.patch";
-       sha256 = "sha256-esbhz2/efUiuQDuF7LGfSeEn3/f1WbqCxQpTs2A0ulI=";
-@@ -27,8 +30,6 @@ stdenv.mkDerivation rec {
-       url = "https://sources.debian.org/data/main/b/bsdiff/4.3-22/debian/patches/32-bug-632585-use-int32_t-instead-off_t-for-file-size.patch";
-       sha256 = "sha256-SooFnFK4uKNXvXQb/LEcH8GocnRtkryExI4b3BZTsAY=";
-     })
--    ./CVE-2020-14315.patch
--    ./include-systypes.patch
-   ];
- 
-   buildPhase = ''
+It's broken by the renaming from python-igraph to igraph.
