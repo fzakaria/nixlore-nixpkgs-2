@@ -1,40 +1,38 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "tu-maurice" <valentin.gehrke@zom.bi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xed-editor: 2.8.4 -> 3.0.2
-Date: Sun, 14 Nov 2021 17:45:39 +0000
-Message-ID: <145975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xed-editor: 2.8.4 -> 3.0.2
+Date: Sun, 14 Nov 2021 17:45:40 +0000
+Message-ID: <145975.patch.39f5afa22902@nixpkgs.nixlore.dev>
+In-Reply-To: <145975@nixpkgs.nixlore.dev>
+References: <145975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145975/commits/39f5afa229022679454f471a41f692bb8689a387
 X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package updated.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145975
-base-commit: 1c3f9be38fe88c8b5eff761ad13bb272cdb7c83b
+ pkgs/applications/editors/xed-editor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/xed-editor/default.nix b/pkgs/applications/editors/xed-editor/default.nix
+index d7b0703b8d5e..b2539e7dac5d 100644
+--- a/pkgs/applications/editors/xed-editor/default.nix
++++ b/pkgs/applications/editors/xed-editor/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xed-editor";
+-  version = "2.8.4";
++  version = "3.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "xed";
+     rev = version;
+-    sha256 = "1hqr4157kp110p01jygqnnzj86zxlfiq4b53j345vqpx0f80c340";
++    sha256 = "sha256-VIudVgENibOz8RK0oK80U74wy592q3vKEnl3zuS7oSI=";
+   };
+ 
+   nativeBuildInputs = [
