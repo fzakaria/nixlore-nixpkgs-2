@@ -1,19 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.packaging: 20.9 -> 21.3
-Date: Sun, 14 Nov 2021 12:56:08 +0000
-Message-ID: <145735.r805468665@nixpkgs.nixlore.dev>
-In-Reply-To: <145735@nixpkgs.nixlore.dev>
-References: <145735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.splinter: 0.15.0 -> 0.16.0
+Date: Sun, 14 Nov 2021 12:58:32 +0000
+Message-ID: <145798.c968286386@nixpkgs.nixlore.dev>
+In-Reply-To: <145798@nixpkgs.nixlore.dev>
+References: <145798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145735#pullrequestreview-805468665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145798#issuecomment-968286386
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to go to `staging` instead of `master`.
+Result of `nixpkgs-review pr 145798` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- `six` seems to be not longer a [requirement](https://github.com/pypa/packaging/blob/main/setup.py#L51).
-- Please add `pythonImportsCheck`
-- `checkInputs` could be removed as the tests are not executed
+  2 packages built:
+
+- python38Packages.splinter
+- python39Packages.splinter
