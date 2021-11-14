@@ -1,40 +1,44 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diskus: 0.6.0 -> 0.7.0
-Date: Sun, 14 Nov 2021 12:10:17 +0000
-Message-ID: <145922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diskus: 0.6.0 -> 0.7.0
+Date: Sun, 14 Nov 2021 12:10:18 +0000
+Message-ID: <145922.patch.8310afeab6fa@nixpkgs.nixlore.dev>
+In-Reply-To: <145922@nixpkgs.nixlore.dev>
+References: <145922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145922/commits/8310afeab6fa526a69d51c4b780f0e0b85e074fd
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates diskus to v0.7.0: https://github.com/sharkdp/diskus/releases/tag/v0.7.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145922
-base-commit: 161f6ec9a50413f61cc626f5dc5118854dafe6fa
+ pkgs/tools/misc/diskus/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/diskus/default.nix b/pkgs/tools/misc/diskus/default.nix
+index a645525da27c..c664de7c5dc6 100644
+--- a/pkgs/tools/misc/diskus/default.nix
++++ b/pkgs/tools/misc/diskus/default.nix
+@@ -2,18 +2,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "diskus";
+-  version = "0.6.0";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sharkdp";
+     repo = "diskus";
+     rev = "v${version}";
+-    sha256 = "087w58q5kd3r23a9qnhqgvq4vhv69b5a6a7n3kh09g5cjszy8s05";
++    sha256 = "sha256-SKd2CU0F2iR4bSHntu2VKvZyjjf2XJeXJG6XS/fIBMU=";
+   };
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
+-  cargoSha256 = "1irgj8kna4mwrp91s3ccbfwv2kdkjl89865y88s8v6zd9wzj3c8q";
++  cargoSha256 = "sha256-qNXv6Z9sKl7rol78UTOSRFML/JCGfOJMGOdt49KHD50=";
+ 
+   meta = with lib; {
+     description = "A minimal, fast alternative to 'du -sh'";
