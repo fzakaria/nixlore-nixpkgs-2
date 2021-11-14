@@ -1,29 +1,40 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.spectral-cube: upgrade and fix build
-Date: Sun, 14 Nov 2021 01:20:49 +0000
-Message-ID: <145774.rc748784234@nixpkgs.nixlore.dev>
-In-Reply-To: <145774.patch.690131976e9a@nixpkgs.nixlore.dev>
-References: <145774@nixpkgs.nixlore.dev> <145774.patch.690131976e9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kn: 0.26.0 -> 0.27.0
+Date: Sun, 14 Nov 2021 01:20:55 +0000
+Message-ID: <145833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145774#discussion_r748784234
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145833
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/casa-formats-io/default.nix b/pkgs/development/python-modules/casa-formats-io/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  # the module is imported correctly.
-> +  pythonImportsCheck = [ "casa_formats_io" ];
-> +
-> +  meta = {
-> +    description = "Dask-based reader for CASA data";
-> +    homepage = "http://radio-astro-tools.github.io";
-> +    license = lib.licenses.lgpl2;
-> +    platforms = lib.platforms.all;
+###### Motivation for this change
 
-The `buildPythonPackage` sets this by default
-```suggestion
-```
+kn: 0.26.0 -> 0.27.0
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145833
+base-commit: e0231dcd7012cb095727056d87d787fa5c080d75
