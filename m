@@ -1,27 +1,19 @@
-From: "n0emis" <n0emis@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: add BatmanAdvanced options
-Date: Sun, 14 Nov 2021 19:08:18 +0000
-Message-ID: <145963.rc748895338@nixpkgs.nixlore.dev>
-In-Reply-To: <145963.rc748892936@nixpkgs.nixlore.dev>
-References: <145963@nixpkgs.nixlore.dev> <145963.rc748892936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: 1.16.4 -> 1.16.5
+Date: Sun, 14 Nov 2021 19:08:32 +0000
+Message-ID: <145988.c968346755@nixpkgs.nixlore.dev>
+In-Reply-To: <145988@nixpkgs.nixlore.dev>
+References: <145988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145963#discussion_r748895338
-X-GitHub-Login: n0emis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145988#issuecomment-968346755
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -381,6 +382,29 @@ let
-> [...]
-> +          "RoutingAlgorithm"
-> +        ])
-> +        (assertValueOneOf "GatewayMode" ["off" "client" "server"])
-> +        (assertValueOneOf "Aggregation" boolValues)
-> +        (assertValueOneOf "BridgeLoopAvoidance" boolValues)
-> +        (assertValueOneOf "DistributedArpTable" boolValues)
-> +        (assertValueOneOf "Fragmentation" boolValues)
-> +        (assertInt "HopPenalty")
+Result of `nixpkgs-review pr 145988` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Does assertRange also check, if it is an Integer?
+  1 package built:
+
+- makemkv
