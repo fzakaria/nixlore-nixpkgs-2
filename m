@@ -1,41 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ocrmypdf: remove meta.platforms
-Date: Sun, 14 Nov 2021 16:24:55 +0000
-Message-ID: <145954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ocrmypdf: remove meta.platforms
+Date: Sun, 14 Nov 2021 16:24:56 +0000
+Message-ID: <145954.patch.3d46ab7b64ba@nixpkgs.nixlore.dev>
+In-Reply-To: <145954@nixpkgs.nixlore.dev>
+References: <145954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145954/commits/3d46ab7b64ba664d8e1f16c09dbe3b91398cf356
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/145028
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @xave
-
+It works on all platforms supported by its dependencies.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145954
-base-commit: 979fef93dbb4e8b5e57abd9678fc1a4865bbcff2
+ pkgs/development/python-modules/ocrmypdf/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
+index 71506e60b60e..74ad7f2d8304 100644
+--- a/pkgs/development/python-modules/ocrmypdf/default.nix
++++ b/pkgs/development/python-modules/ocrmypdf/default.nix
+@@ -94,7 +94,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/jbarlow83/OCRmyPDF";
+     description = "Adds an OCR text layer to scanned PDF files, allowing them to be searched";
+     license = with licenses; [ mpl20 mit ];
+-    platforms = platforms.linux;
+     maintainers = with maintainers; [ kiwi dotlambda ];
+     changelog = "https://github.com/jbarlow83/OCRmyPDF/blob/v${version}/docs/release_notes.rst";
+   };
