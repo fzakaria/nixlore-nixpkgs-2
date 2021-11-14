@@ -1,27 +1,40 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 7zz: don't depend on p7zip for build
-Date: Sun, 14 Nov 2021 18:42:30 +0000
-Message-ID: <145960.c968342947@nixpkgs.nixlore.dev>
-In-Reply-To: <145960@nixpkgs.nixlore.dev>
-References: <145960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cached-nix-shell: 0.1.4 -> 0.1.5
+Date: Sun, 14 Nov 2021 18:44:30 +0000
+Message-ID: <145992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145960#issuecomment-968342947
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145992
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`unar` closure size seems much bigger than `p7zip` too:
+###### Motivation for this change
 
-```
-$ nix path-info -S $(readlink -f $(which unar)) -h
-/nix/store/jxjbz82yk92v0qkb9nls179wkh3cmxki-unar-1.10.7	  1.4G
+Nix 2.4 support and various bugfixes.
 
-$ nix path-info -S $(readlink -f $(which 7z)) -h
-/nix/store/4wxw5dm2b7vzfhw8ha3w7jwns6vrc5rh-p7zip-17.04	 49.7M
-```
+###### Things done
 
-It also depends on things like `GNUstep` that are more difficult to bootstrap, and it is build using `Clang` instead of `GCC`. This all makes its build graph much more complex.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-So in my opinion, I think it is better to continue building `7zz` with `p7zip`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145992
+base-commit: 7d210bcb4cdb80a54bbbd94598b006d5341b5804
