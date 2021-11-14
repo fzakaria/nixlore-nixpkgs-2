@@ -1,27 +1,23 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bullet: 2.87 -> 3.17
-Date: Sun, 14 Nov 2021 09:01:35 +0000
-Message-ID: <145385.rc748823786@nixpkgs.nixlore.dev>
-In-Reply-To: <145385.rc748169338@nixpkgs.nixlore.dev>
-References: <145385@nixpkgs.nixlore.dev> <145385.rc748169338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: disable kernel compatibility checks
+Date: Sun, 14 Nov 2021 10:02:54 +0000
+Message-ID: <145485.c968260240@nixpkgs.nixlore.dev>
+In-Reply-To: <145485@nixpkgs.nixlore.dev>
+References: <145485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145385#discussion_r748823786
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145485#issuecomment-968260240
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/bullet/default.nix b/pkgs/development/libraries/bullet/default.nix
-> @@ -4,21 +4,19 @@
-> [...]
-> +    sha256 = "sha256-uQ4X8F8nmagbcFh0KexrmnhHIXFSB3A1CCnjPVeHL3Q=";
->    };
->  
->    nativeBuildInputs = [ cmake ];
->    buildInputs = lib.optionals stdenv.isLinux [ libGLU libGL freeglut ]
->      ++ lib.optionals stdenv.isDarwin [ Cocoa OpenGL ];
->  
-> -  patches = [ ./gwen-narrowing.patch ];
+Considering how `zfsUnstable` is used (e.g. it points to stable 2.1 on 21.05 because `zfsStable` is still 2.0.5 which doesn't support newer kenrels) I disagree.
 
-It appears the roboschool fork still need the patch file, so I kept it.
+> The version will have already passed an extensive test suite, but it is more likely to hit an undiscovered bug compared to running a released version of ZFS on Linux.
+
+Throwing away all compatibility checks IMHO contradicts with this.
+
+> What kind of flag are you thinking about?
+
+Idk, `linuxPackages.zfs.override { disableCompatibilityCheck = true; }` for instance?
