@@ -1,29 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken kernels cannot be "unbroken" with overlays.
-Date: Sun, 14 Nov 2021 01:41:33 +0000
-Message-ID: <145307.c968187896@nixpkgs.nixlore.dev>
-In-Reply-To: <145307@nixpkgs.nixlore.dev>
-References: <145307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lingeling: pre1_03b4860d -> pre1_708beb26, boolector: fix for aarch64-linux
+Date: Sun, 14 Nov 2021 01:45:46 +0000
+Message-ID: <145447.r805417498@nixpkgs.nixlore.dev>
+In-Reply-To: <145447@nixpkgs.nixlore.dev>
+References: <145447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145307#issuecomment-968187896
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145447#pullrequestreview-805417498
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  boot.kernelPackages = pkgs.linuxPackagesFor (pkgs.linux_5_10.override {
-    argsOverride = rec {
-      src = pkgs.fetchurl {
-        url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
-        sha256 = "sha256-R/zqmWwMAeWKxfhS/Cltd6NJbFUPMDQVL+536Drjj9o=";
-      };
-      version = "5.12.15";
-      modDirVersion = "5.12.15";
-    };
-  });
-```
-have you tried something like this ( used my doc-repos script to find it https://github.com/Artturin/nixos-related-things `doc-repos "linux.+override"` )
+Approved.
 
-https://nixos.wiki/wiki/Nixpkgs/Reviewing_changes#Pre-flakes this may work
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
