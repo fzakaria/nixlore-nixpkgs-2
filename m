@@ -1,20 +1,25 @@
 From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bcompare: add darwin support
-Date: Sun, 14 Nov 2021 06:42:09 +0000
-Message-ID: <141413.rc748805987@nixpkgs.nixlore.dev>
-In-Reply-To: <141413.rc743732562@nixpkgs.nixlore.dev>
-References: <141413@nixpkgs.nixlore.dev> <141413.rc743732562@nixpkgs.nixlore.dev>
+Date: Sun, 14 Nov 2021 07:06:13 +0000
+Message-ID: <141413.c968219244@nixpkgs.nixlore.dev>
+In-Reply-To: <141413@nixpkgs.nixlore.dev>
+References: <141413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141413#discussion_r748805987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141413#issuecomment-968219244
 X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/bcompare/default.nix b/pkgs/applications/version-management/bcompare/default.nix
-> @@ -1,54 +1,26 @@
-> -{ autoPatchelfHook, bzip2, cairo, coreutils, fetchurl, gdk-pixbuf, pango, gtk2, kcoreaddons, ki18n, kio, kservice, lib, qt4, qtbase, stdenv, runtimeShell }:
-> +{ autoPatchelfHook, bzip2, cairo, coreutils, fetchurl, gdk-pixbuf, glibc, pango, gtk2, kcoreaddons, ki18n, kio, kservice, lib, qt4, qtbase, stdenv, runtimeShell, unzip }:
+on darwin, `otool -L ./result/Applications/BCompare.app/Contents/MacOS/BCompare` gives this 
 
-Thanks @ktor. Works on aarch64-darwin.
+```
+...
+	/usr/lib/libbz2.1.0.dylib (compatibility version 1.0.0, current version 1.0.5)
+	/usr/lib/libresolv.9.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)
+	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.11)
+```
+Are these libs allowed to be impure or should we fix it with `install_tool_helper`?
