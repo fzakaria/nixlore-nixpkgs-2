@@ -1,40 +1,29 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt51{4,5}.qtwebengine: mark as broken on darwin
-Date: Sun, 14 Nov 2021 01:15:02 +0000
-Message-ID: <145831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt51{4,5}.qtwebengine: mark as broken on darwin
+Date: Sun, 14 Nov 2021 01:15:03 +0000
+Message-ID: <145831.patch.b507efd2bc5d@nixpkgs.nixlore.dev>
+In-Reply-To: <145831@nixpkgs.nixlore.dev>
+References: <145831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145831/commits/b507efd2bc5d772baf1dcaa4f0313ffdb1e998ad
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Document the status quo
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145831
-base-commit: 899f2d8b7f94ce0b455e0f47bc624d20191d2843
+ pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 03247487749a..b49efa600fa5 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -239,5 +239,6 @@ qtModule {
+     platforms = platforms.unix;
+     # This build takes a long time; particularly on slow architectures
+     timeout = 24 * 3600;
++    broken = stdenv.isDarwin && (lib.versionAtLeast qtCompatVersion "5.14"); # requires a newer SDK
+   };
+ }
