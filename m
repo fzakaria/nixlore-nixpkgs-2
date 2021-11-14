@@ -1,40 +1,103 @@
-From: "n0emis" <n0emis@users.noreply.github.com>
+From: "Ember 'n0emis' Keske" <git@n0emis.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkd: add BatmanAdvanced options
-Date: Sun, 14 Nov 2021 16:55:49 +0000
-Message-ID: <145963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkd: add BatmanAdvanced options
+Date: Sun, 14 Nov 2021 16:55:50 +0000
+Message-ID: <145963.patch.6acddf38a252@nixpkgs.nixlore.dev>
+In-Reply-To: <145963@nixpkgs.nixlore.dev>
+References: <145963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145963/commits/6acddf38a2525cf7216687a54fae5a97b0b37b87
 X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Since systemd v248 networkd supports BatmanAdvanced.
-
-###### Things done
-Add the according config options to the networkd-module
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This adds the according config options to the networkd-module
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/145963
-base-commit: 1872cfa19eccc778a0ce821bd22f4f99f7e8bbb5
+ nixos/modules/system/boot/networkd.nix | 44 ++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 662dfe2db989..2e17bdf6bb65 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -131,6 +131,7 @@ let
+           "fou"
+           "xfrm"
+           "ifb"
++          "batadv"
+         ])
+         (assertByteFormat "MTUBytes")
+         (assertMacAddress "MACAddress")
+@@ -381,6 +382,29 @@ let
+         (assertInt "Table")
+         (assertMinimum "Table" 0)
+       ];
++
++      sectionBatmanAdvanced = checkUnitConfig "BatmanAdvanced" [
++        (assertOnlyFields [
++          "GatewayMode"
++          "Aggregation"
++          "BridgeLoopAvoidance"
++          "DistributedArpTable"
++          "Fragmentation"
++          "HopPenalty"
++          "OriginatorIntervalSec"
++          "GatewayBandwithDown"
++          "GatewayBandwithUp"
++          "RoutingAlgorithm"
++        ])
++        (assertValueOneOf "GatewayMode" ["off" "client" "server"])
++        (assertValueOneOf "Aggregation" boolValues)
++        (assertValueOneOf "BridgeLoopAvoidance" boolValues)
++        (assertValueOneOf "DistributedArpTable" boolValues)
++        (assertValueOneOf "Fragmentation" boolValues)
++        (assertInt "HopPenalty")
++        (assertRange "HopPenalty" 0 255)
++        (assertValueOneOf "RoutingAlgorithm" ["batman-v" "batman-iv"])
++      ];
+     };
+ 
+     network = {
+@@ -473,6 +497,7 @@ let
+           "IgnoreCarrierLoss"
+           "Xfrm"
+           "KeepConfiguration"
++          "BatmanAdvanced"
+         ])
+         # Note: For DHCP the values both, none, v4, v6 are deprecated
+         (assertValueOneOf "DHCP" ["yes" "no" "ipv4" "ipv6"])
+@@ -1056,6 +1081,21 @@ let
+       '';
+     };
+ 
++    batmanAdvancedConfig = mkOption {
++      default = {};
++      example = {
++        GatewayMode = "server";
++        RoutingAlgorithm = "batman-v";
++      };
++      type = types.addCheck (types.attrsOf unitOption) check.netdev.sectionBatmanAdvanced;
++      description = ''
++        Each attribute in this set specifies an option in the
++        <literal>[BatmanAdvanced]</literal> section of the unit. See
++        <citerefentry><refentrytitle>systemd.netdev</refentrytitle>
++        <manvolnum>5</manvolnum></citerefentry> for details.
++      '';
++    };
++
+   };
+ 
+   addressOptions = {
+@@ -1507,6 +1547,10 @@ let
+           [VRF]
+           ${attrsToSection def.vrfConfig}
+         ''
++        + optionalString (def.batmanAdvancedConfig != { }) ''
++          [BatmanAdvanced]
++          ${attrsToSection def.batmanAdvancedConfig}
++        ''
+         + def.extraConfig;
+     };
+ 
