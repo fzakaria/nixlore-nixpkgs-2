@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gamenetworkingsockets: 1.2.0 -> 1.3.0; soldat-unstable: 2021-04-27 -> 2021-10-07
-Date: Sat, 13 Nov 2021 17:49:46 +0000
-Message-ID: <141975.merged.1636825786@nixpkgs.nixlore.dev>
-In-Reply-To: <141975@nixpkgs.nixlore.dev>
-References: <141975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrw: 2018-10-26 -> 2021-10-14
+Date: Sun, 14 Nov 2021 00:47:24 +0000
+Message-ID: <141997.c968182484@nixpkgs.nixlore.dev>
+In-Reply-To: <141997@nixpkgs.nixlore.dev>
+References: <141997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141975
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141997#issuecomment-968182484
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e50d99934fe6cd137738763ce045f4916c5e9ab.
+Result of `nixpkgs-review pr 141997` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- openrw
