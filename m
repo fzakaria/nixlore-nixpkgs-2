@@ -1,15 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carp: 0.5.0 -> 0.5.1_macOS
-Date: Tue, 09 Nov 2021 23:34:57 +0000
-Message-ID: <126025.closed.1636500897@nixpkgs.nixlore.dev>
-In-Reply-To: <126025@nixpkgs.nixlore.dev>
-References: <126025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: normalize the python entrypoint
+Date: Mon, 15 Nov 2021 20:04:15 +0000
+Message-ID: <125979.rc749643363@nixpkgs.nixlore.dev>
+In-Reply-To: <125979.patch.926fb9396881@nixpkgs.nixlore.dev>
+References: <125979@nixpkgs.nixlore.dev> <125979.patch.926fb9396881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126025
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125979#discussion_r749643363
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+> @@ -5,7 +5,7 @@ when developing or debugging a test:
+>  
+>  ```ShellSession
+>  $ nix-build nixos/tests/login.nix -A driverInteractive
+> -$ ./result/bin/nixos-test-driver
+> +$ ./result/bin/nixos-test-driver --interactive
+
+What's the point of having a `driverInteractive` attribute if you still have to pass a flag to make it interactive? At the very least, the `driverInteractive` attribute should add the new `--interactive` flag.
