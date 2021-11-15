@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.22.2+k3s2 -> 1.22.3+k3s1
-Date: Mon, 15 Nov 2021 02:42:34 +0000
-Message-ID: <145843.merged.1636944154@nixpkgs.nixlore.dev>
-In-Reply-To: <145843@nixpkgs.nixlore.dev>
-References: <145843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] processing: 3 -> 4
+Date: Mon, 15 Nov 2021 02:48:50 +0000
+Message-ID: <145778.rc748972336@nixpkgs.nixlore.dev>
+In-Reply-To: <145778.rc748750939@nixpkgs.nixlore.dev>
+References: <145778@nixpkgs.nixlore.dev> <145778.rc748750939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145843
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145778#discussion_r748972336
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e04dd0b1c43f71bb416be2afa55fa54baacb4af.
+> diff --git a/pkgs/applications/graphics/processing/default.nix b/pkgs/applications/graphics/processing/default.nix
+> @@ -1,73 +1,94 @@
+> [...]
+> -    ln -s ${jdk} $out/${pname}/java
+> -
+> +    ln -s ${jdk11} $out/${pname}/java
+>      makeWrapper $out/${pname}/processing      $out/bin/processing \
+> -        --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name} \
+> -        --prefix _JAVA_OPTIONS " " -Dawt.useSystemAAFontSettings=lcd \
+> -        --prefix LD_LIBRARY_PATH : ${libXxf86vm}/lib
+> +      --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name} \
+
+https://nixos.org/manual/nixpkgs/unstable/#ssec-gnome-hooks
