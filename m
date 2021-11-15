@@ -1,22 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/check-meta: add note for Flake usage
-Date: Mon, 15 Nov 2021 02:34:57 +0000
-Message-ID: <145714.rc748968124@nixpkgs.nixlore.dev>
-In-Reply-To: <145714.rc748935687@nixpkgs.nixlore.dev>
-References: <145714@nixpkgs.nixlore.dev> <145714.rc748935687@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_crystal:_1.2.1_=E2=86=92_1.2.2?=
+Date: Mon, 15 Nov 2021 02:37:59 +0000
+Message-ID: <145770.c968464170@nixpkgs.nixlore.dev>
+In-Reply-To: <145770@nixpkgs.nixlore.dev>
+References: <145770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145714#discussion_r748968124
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145770#issuecomment-968464170
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -136,6 +144,14 @@ let
->      '';
->  
->    remediate_insecure = attrs:
-> +    let
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/636
