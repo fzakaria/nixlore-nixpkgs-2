@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marktext: 0.16.2 -> 0.16.3
-Date: Mon, 15 Nov 2021 16:39:12 +0000
-Message-ID: <145754.rc749499009@nixpkgs.nixlore.dev>
-In-Reply-To: <145754.patch.40e650fa3d1e@nixpkgs.nixlore.dev>
-References: <145754@nixpkgs.nixlore.dev> <145754.patch.40e650fa3d1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.packaging: 20.9 -> 21.3
+Date: Mon, 15 Nov 2021 17:04:41 +0000
+Message-ID: <145735.c969118207@nixpkgs.nixlore.dev>
+In-Reply-To: <145735@nixpkgs.nixlore.dev>
+References: <145735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145754#discussion_r749499009
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145735#issuecomment-969118207
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/marktext/default.nix b/pkgs/applications/misc/marktext/default.nix
-> @@ -2,16 +2,21 @@
-> [...]
->    };
->  
-> +  appimageContents = appimageTools.extractType2 {
-> +    inherit name src;
-> +  };
-> +in
-> +appimageTools.wrapType2 rec {
-> +  inherit name src;
+This is a breaking staging change. We will need to wait til after the next staging-next cycle to merge it:
 
-```suggestion
-  inherit pname src;
-```
+https://discourse.nixos.org/t/lets-have-a-great-21-11-release-cycle/15262/3?
