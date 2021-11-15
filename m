@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.nbclient: remove entry point
-Date: Mon, 15 Nov 2021 15:25:37 +0000
-Message-ID: <146151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.nbclient: remove entry point
+Date: Mon, 15 Nov 2021 15:25:38 +0000
+Message-ID: <146151.patch.ee850ef00446@nixpkgs.nixlore.dev>
+In-Reply-To: <146151@nixpkgs.nixlore.dev>
+References: <146151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146151/commits/ee850ef00446a6b5d09812f9f5e981641d904ace
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,25 @@ Content-Transfer-Encoding: 8bit
 that is already defined in the jupyter_client package.
 
 Fixes https://github.com/NixOS/nixpkgs/issues/145968
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146151
-base-commit: 19beab130df8584aba4a34909be10566fa06b150
+ pkgs/development/python-modules/nbclient/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/nbclient/default.nix b/pkgs/development/python-modules/nbclient/default.nix
+index b6cfbc51cac0..caf98c420602 100644
+--- a/pkgs/development/python-modules/nbclient/default.nix
++++ b/pkgs/development/python-modules/nbclient/default.nix
+@@ -18,6 +18,13 @@ buildPythonPackage rec {
+   checkInputs = [ pytest xmltodict nbconvert ipywidgets ];
+   propagatedBuildInputs = [ async_generator traitlets nbformat nest-asyncio jupyter-client ];
+ 
++  postFixup =  ''
++    # Remove until fixed by upstream
++    # https://github.com/jupyter/nbclient/pull/173#issuecomment-968760082
++    rm $out/bin/.jupyter-run-wrapped
++    rm $out/bin/jupyter-run
++  '';
++
+   meta = with lib; {
+     homepage = "https://github.com/jupyter/nbclient";
+     description = "A client library for executing notebooks";
