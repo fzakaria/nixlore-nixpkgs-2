@@ -1,17 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.mne-python: 0.23.4 -> 0.24.0
-Date: Mon, 15 Nov 2021 02:11:57 +0000
-Message-ID: <146053.r805576629@nixpkgs.nixlore.dev>
-In-Reply-To: <146053@nixpkgs.nixlore.dev>
-References: <146053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oauth2-proxy: 7.0.1 -> 7.2.0
+Date: Mon, 15 Nov 2021 02:19:49 +0000
+Message-ID: <145883.merged.1636942789@nixpkgs.nixlore.dev>
+In-Reply-To: <145883@nixpkgs.nixlore.dev>
+References: <145883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146053#pullrequestreview-805576629
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145883
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Merged into master as 500c8bb89dd46bbf5faf73d9c174227eca3c75ad.
