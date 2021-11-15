@@ -1,16 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: add org grammar
-Date: Mon, 15 Nov 2021 20:59:13 +0000
-Message-ID: <145940.c969315022@nixpkgs.nixlore.dev>
-In-Reply-To: <145940@nixpkgs.nixlore.dev>
-References: <145940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: Fix shellcheck lint
+Date: Mon, 15 Nov 2021 21:07:14 +0000
+Message-ID: <145830.rc749681656@nixpkgs.nixlore.dev>
+In-Reply-To: <145830.rc748790980@nixpkgs.nixlore.dev>
+References: <145830@nixpkgs.nixlore.dev> <145830.rc748790980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145940#issuecomment-969315022
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145830#discussion_r749681656
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvim-treesitter/nvim expects a parser with the filetype as name IIRC so you may need to check the installed shared library has the correct name.
-maybe check pkgs/development/tools/parsing/tree-sitter/default.nix  `location = if grammar ? location then grammar.location else null;` ?
+> diff --git a/pkgs/games/keen4/builder.sh b/pkgs/games/keen4/builder.sh
+> @@ -1,10 +1,13 @@
+> [...]
+> -mkdir -p $out/share/keen4
+> -unzip -j $dist -d $out/share/keen4
+> +# shellcheck source=/dev/null
+> +source "${stdenv:?}"/setup
+> 
+> -mkdir -p $out/bin
+> -cat > $out/bin/keen4 <<EOF
+> +mkdir -p "${out:?}"/share/keen4
+
+Used `set -o nounset` instead.
