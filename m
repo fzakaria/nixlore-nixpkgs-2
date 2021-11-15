@@ -1,42 +1,46 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mongodb-tools: 4.2.0 -> 100.5.1
-Date: Mon, 15 Nov 2021 22:01:37 +0000
-Message-ID: <146187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mongodb-tools: 4.2.0 -> 100.5.1
+Date: Mon, 15 Nov 2021 22:01:38 +0000
+Message-ID: <146187.patch.19badcf76fab@nixpkgs.nixlore.dev>
+In-Reply-To: <146187@nixpkgs.nixlore.dev>
+References: <146187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146187/commits/19badcf76fab26e58fcaf856a3e5b78516a309a6
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-mongodb-tools: 4.2.0 -> 100.5.1
-
-NOTE: mongodbreplay is not maintained anymore (https://github.com/mongodb-labs/mongoreplay).
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146187
-base-commit: 4890bee027a805e2265e68f98abd1035b9449609
+ pkgs/tools/misc/mongodb-tools/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/mongodb-tools/default.nix b/pkgs/tools/misc/mongodb-tools/default.nix
+index 7949a82edc48..99809f779f25 100644
+--- a/pkgs/tools/misc/mongodb-tools/default.nix
++++ b/pkgs/tools/misc/mongodb-tools/default.nix
+@@ -16,9 +16,8 @@ let
+     "mongostat"
+     "mongofiles"
+     "mongotop"
+-    "mongoreplay"
+   ];
+-  version = "4.2.0";
++  version = "100.5.1";
+ 
+ in buildGoPackage {
+   pname = "mongo-tools";
+@@ -28,10 +27,10 @@ in buildGoPackage {
+   subPackages = tools;
+ 
+   src = fetchFromGitHub {
+-    rev = "r${version}";
++    rev = version;
+     owner = "mongodb";
+     repo = "mongo-tools";
+-    sha256 = "0mjwvx0cxvb6zam6jyr3753xjnwcygxcjzqhhlsq0b3xnwws9yh7";
++    sha256 = "sha256-Qxtb7DJOgrCUvoGVgmKh4qKS4duvEWwW9BLkdt5M5ZY=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
