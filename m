@@ -1,40 +1,31 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "Claas Augner" <github@caugner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-client: remove caugner (myself) from maintainers
-Date: Mon, 15 Nov 2021 14:16:49 +0000
-Message-ID: <146140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: remove caugner from maintainers
+Date: Mon, 15 Nov 2021 14:16:50 +0000
+Message-ID: <146140.patch.241c93fabe43@nixpkgs.nixlore.dev>
+In-Reply-To: <146140@nixpkgs.nixlore.dev>
+References: <146140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146140/commits/241c93fabe43e1220ce8aebb0b4219ffbb2b9b81
 X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-For some time now, I haven't had capacity to maintain nextcloud-client, and other folks have done an awesome job at keeping it updated and fixing bugs.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146140
-base-commit: d04b41c582c69405f1fb1272711967f777cca883
+ pkgs/applications/networking/nextcloud-client/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index b7ff968f79bd..071f5adfd497 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -73,7 +73,7 @@ mkDerivation rec {
+     description = "Nextcloud themed desktop client";
+     homepage = "https://nextcloud.com";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ caugner kranzes ];
++    maintainers = with maintainers; [ kranzes ];
+     platforms = platforms.linux;
+   };
+ }
