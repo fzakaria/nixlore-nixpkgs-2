@@ -1,31 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zephyr-sdk: init at 0.13.1
-Date: Mon, 15 Nov 2021 10:53:45 +0000
-Message-ID: <141694.rc749210419@nixpkgs.nixlore.dev>
-In-Reply-To: <141694.patch.50ec7a37cdad@nixpkgs.nixlore.dev>
-References: <141694@nixpkgs.nixlore.dev> <141694.patch.50ec7a37cdad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellaris: init at 3.1.2.50367
+Date: Mon, 15 Nov 2021 11:58:11 +0000
+Message-ID: <141610.rc749259151@nixpkgs.nixlore.dev>
+In-Reply-To: <141610.patch.3136cd503f2b@nixpkgs.nixlore.dev>
+References: <141610@nixpkgs.nixlore.dev> <141610.patch.3136cd503f2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141694#discussion_r749210419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141610#discussion_r749259151
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/zephyr-sdk/default.nix b/pkgs/development/embedded/zephyr-sdk/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "zephyr-sdk";
-> +  version = "0.13.1";
-> +
-> +  nativeBuildInputs = [
-> +    python38
-> +    autoPatchelfHook # We can use normal autopatchelf since all the binaries in sysroots are static
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -220,6 +220,9 @@ with pkgs;
+>    buildFHSUserEnvChroot = callPackage ../build-support/build-fhs-userenv { };
+>    buildFHSUserEnvBubblewrap = callPackage ../build-support/build-fhs-userenv-bubblewrap { };
+>  
+> +  buildGOGPackage = callPackage ../build-support/build-gog-package { };
 
-```suggestion
-    autoPatchelfHook
-```
-
-autoPatchelfHook is just the lazy variant of autopatchelf. You can always use it instead.
+I think all the new functions should be nested under buildGOGPackage. There is not real usecase to use them somewhere else.
