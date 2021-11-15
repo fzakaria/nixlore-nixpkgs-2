@@ -1,54 +1,39 @@
-From: "figsoda" <figsoda@pm.me>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hck: 0.6.6 -> 0.6.7
-Date: Mon, 15 Nov 2021 17:30:44 +0000
-Message-ID: <146165.patch.621109350df9@nixpkgs.nixlore.dev>
-In-Reply-To: <146165@nixpkgs.nixlore.dev>
-References: <146165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.teck-programmer: fix build
+Date: Mon, 15 Nov 2021 17:40:45 +0000
+Message-ID: <146166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146165/commits/621109350df973691eec50ba7ad5b022f56c0aab
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146166
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/hck/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+###### Motivation for this change
+Was broken recently by an update
 
-diff --git a/pkgs/tools/text/hck/default.nix b/pkgs/tools/text/hck/default.nix
-index 00ab04a56c66..88ad2308913a 100644
---- a/pkgs/tools/text/hck/default.nix
-+++ b/pkgs/tools/text/hck/default.nix
-@@ -3,27 +3,26 @@
- , fetchFromGitHub
- , cmake
- , stdenv
--, libiconv
- , CoreFoundation
- , Security
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hck";
--  version = "0.6.6";
-+  version = "0.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "sstadick";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-DUFJZEtJM5Sv41zJvSZ8KsNWFzlictM2T1wS7VxPL04=";
-+    sha256 = "sha256-m4YVz3kh4nOkdf6PbbyxjKacUVKdFQet76CMrFYMRHI=";
-   };
- 
--  cargoSha256 = "sha256-kubQL+p7J2koPDOje5wMxKDeCY4yi0kupfHsJCKYf44=";
-+  cargoSha256 = "sha256-4z1kHSev+5+0wpYFEGvvafB50Wz1wr6zObCjvHR9FPU=";
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = lib.optionals stdenv.isDarwin [ libiconv CoreFoundation Security ];
-+  buildInputs = lib.optionals stdenv.isDarwin [ CoreFoundation Security ];
- 
-   meta = with lib; {
-     description = "A close to drop in replacement for cut that can use a regex delimiter instead of a fixed string";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146166
+base-commit: c7e417cb5ae78d4defb1125546541ef3a96e8b36
