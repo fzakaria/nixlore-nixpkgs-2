@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4: 4.4.0 -> 4.4.1
-Date: Mon, 15 Nov 2021 19:36:16 +0000
-Message-ID: <146170.c969251330@nixpkgs.nixlore.dev>
-In-Reply-To: <146170@nixpkgs.nixlore.dev>
-References: <146170@nixpkgs.nixlore.dev>
+Subject: Re: A question about search.nixos.org
+Date: Mon, 15 Nov 2021 19:52:09 +0000
+Message-ID: <146173.c969263601@nixpkgs.nixlore.dev>
+In-Reply-To: <146173@nixpkgs.nixlore.dev>
+References: <146173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146170#issuecomment-969251330
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146173#issuecomment-969263601
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+The search has its own repo at https://github.com/NixOS/nixos-search, and we found an issue discussing the API for the search: https://github.com/NixOS/nixos-search/issues/296
+Apparently, it's mostly just base ElasticSearch, which has an existing API doc. Hopefully the comments there help you out!
