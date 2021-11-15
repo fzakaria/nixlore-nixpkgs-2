@@ -1,87 +1,128 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] linux/hardened/patches/5.15: init at 5.15.2-hardened1
-Date: Mon, 15 Nov 2021 20:08:27 +0000
-Message-ID: <146178.patch.c783c8d8594a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] linux-rt_5_11: remove
+Date: Mon, 15 Nov 2021 20:08:28 +0000
+Message-ID: <146178.patch.f726b6c47689@nixpkgs.nixlore.dev>
 In-Reply-To: <146178@nixpkgs.nixlore.dev>
 References: <146178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146178/commits/c783c8d8594ad43402f4a9a4bacf148381d0baa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146178/commits/f726b6c47689da09e664c173557a53e4467963c9
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/kernel-generic.nix                      |  1 +
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 ++++++++++
- pkgs/top-level/all-packages.nix                     |  2 ++
- pkgs/top-level/linux-kernels.nix                    |  2 ++
- 4 files changed, 15 insertions(+)
+ .../linux/kernel/linux-rt-5.11.nix            | 45 -------------------
+ pkgs/top-level/aliases.nix                    |  2 -
+ pkgs/top-level/linux-kernels.nix              | 11 +----
+ 3 files changed, 1 insertion(+), 57 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/kernel/linux-rt-5.11.nix
 
-diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
-index 3fdd3995b7aa..45c5c1963a0d 100644
---- a/nixos/tests/kernel-generic.nix
-+++ b/nixos/tests/kernel-generic.nix
-@@ -29,6 +29,7 @@ let
-       linux_4_19_hardened
-       linux_5_4_hardened
-       linux_5_10_hardened
-+      linux_5_15_hardened
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.11.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.11.nix
+deleted file mode 100644
+index 5d1b14f1d0f0..000000000000
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.11.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib, buildLinux, fetchurl
+-, kernelPatches ? [ ]
+-, structuredExtraConfig ? {}
+-, extraMeta ? {}
+-, argsOverride ? {}
+-, ... } @ args:
+-
+-let
+-  version = "5.11.4-rt11"; # updated by ./update-rt.sh
+-  branch = lib.versions.majorMinor version;
+-  kversion = builtins.elemAt (lib.splitString "-" version) 0;
+-in buildLinux (args // {
+-  inherit version;
+-
+-  # modDirVersion needs a patch number, change X.Y-rtZ to X.Y.0-rtZ.
+-  modDirVersion = if (builtins.match "[^.]*[.][^.]*-.*" version) == null then version
+-    else lib.replaceStrings ["-"] [".0-"] version;
+-
+-  src = fetchurl {
+-    url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
+-    sha256 = "1i8dfw83ndaylwji7lazfckk113plvnz7kh1yppbfg35r6przrc8";
+-  };
+-
+-  kernelPatches = let rt-patch = {
+-    name = "rt";
+-    patch = fetchurl {
+-      url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+-      sha256 = "1az6cn9jj3bnjgwzzrjy1adnrnn06p2vzsnc1iib4xhs0sfr27hc";
+-    };
+-  }; in [ rt-patch ] ++ kernelPatches;
+-
+-  structuredExtraConfig = with lib.kernel; {
+-    PREEMPT_RT = yes;
+-    # Fix error: unused option: PREEMPT_RT.
+-    EXPERT = yes; # PREEMPT_RT depends on it (in kernel/Kconfig.preempt)
+-    # Fix error: option not set correctly: PREEMPT_VOLUNTARY (wanted 'y', got 'n').
+-    PREEMPT_VOLUNTARY = lib.mkForce no; # PREEMPT_RT deselects it.
+-    # Fix error: unused option: RT_GROUP_SCHED.
+-    RT_GROUP_SCHED = lib.mkForce (option no); # Removed by sched-disable-rt-group-sched-on-rt.patch.
+-  } // structuredExtraConfig;
+-
+-  extraMeta = extraMeta // {
+-    inherit branch;
+-  };
+-} // argsOverride)
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 62efca5b8d00..8dc857e4a985 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -461,7 +461,6 @@ mapAliases ({
+   linuxPackages_rpi0 = linuxKernel.packages.linux_rpi1;
+   linuxPackages_rt_5_4 = linuxKernel.packages.linux_rt_5_4;
+   linuxPackages_rt_5_10 = linuxKernel.packages.linux_rt_5_10;
+-  linuxPackages_rt_5_11 = linuxKernel.packages.linux_rt_5_11;
+   linuxPackages_rpi1 = linuxKernel.packages.linux_rpi1;
+   linuxPackages_rpi2 = linuxKernel.packages.linux_rpi2;
+   linuxPackages_rpi3 = linuxKernel.packages.linux_rpi3;
+@@ -489,7 +488,6 @@ mapAliases ({
+   linux-rt_5_4 = linuxKernel.kernels.linux_rt_5_4;
+   linux_5_10 = linuxKernel.kernels.linux_5_10;
+   linux-rt_5_10 = linuxKernel.kernels.linux_rt_5_10;
+-  linux-rt_5_11 = linuxKernel.kernels.linux_rt_5_11;
+   linux_5_14 = linuxKernel.kernels.linux_5_14;
+   linux_5_15 = linuxKernel.kernels.linux_5_15;
  
-       linux_testing;
-   };
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 0ae863a4347e..1c05b7b77d26 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -39,6 +39,16 @@
-         "sha256": "1pr7qh2wjw7h6r3fixg9ia5r3na7vdb6b4sp9wnbifnqckahzwis",
-         "version": "5.14.18"
-     },
-+    "5.15": {
-+        "patch": {
-+            "extra": "-hardened1",
-+            "name": "linux-hardened-5.15.2-hardened1.patch",
-+            "sha256": "15r7vkflcrj1hxfvhycqfflb3625br10qvn1ixhsv14xxdf3h39c",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.15.2-hardened1/linux-hardened-5.15.2-hardened1.patch"
-+        },
-+        "sha256": "0xdi799k15l7l9kxlq4qbp79mp1c38vxal4z4p9l5gl194x06d2n",
-+        "version": "5.15.2"
-+    },
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 64ad35a31722..a53eb4f83204 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22117,6 +22117,8 @@ with pkgs;
-   linux_5_10_hardened = linuxKernel.kernels.linux_5_10_hardened;
-   linuxPackages_5_14_hardened = linuxKernel.packages.linux_5_14_hardened;
-   linux_5_14_hardened = linuxKernel.kernels.linux_5_14_hardened;
-+  linuxPackages_5_15_hardened = linuxKernel.packages.linux_5_15_hardened;
-+  linux_5_15_hardened = linuxKernel.kernels.linux_5_15_hardened;
- 
-   # Hardkernel (Odroid) kernels.
-   linuxPackages_hardkernel_latest = linuxKernel.packageAliases.linux_hardkernel_latest;
 diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 8c97a418b295..9ee3aa58e955 100644
+index 9ee3aa58e955..e109cca82077 100644
 --- a/pkgs/top-level/linux-kernels.nix
 +++ b/pkgs/top-level/linux-kernels.nix
-@@ -233,6 +233,7 @@ in {
-     linux_5_4_hardened = hardenedKernelFor kernels.linux_5_4 { };
-     linux_5_10_hardened = hardenedKernelFor kernels.linux_5_10 { };
-     linux_5_14_hardened = hardenedKernelFor kernels.linux_5_14 { };
-+    linux_5_15_hardened = hardenedKernelFor kernels.linux_5_15 { };
+@@ -159,14 +159,6 @@ in {
+       ];
+     };
  
-   }));
-   /*  Linux kernel modules are inherently tied to a specific kernel.  So
-@@ -506,6 +507,7 @@ in {
-     linux_5_4_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_4 { });
-     linux_5_10_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_10 { });
-     linux_5_14_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_14 { });
-+    linux_5_15_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_15 { });
+-    linux_rt_5_11 = callPackage ../os-specific/linux/kernel/linux-rt-5.11.nix {
+-      kernelPatches = [
+-        kernelPatches.bridge_stp_helper
+-        kernelPatches.request_key_helper
+-        kernelPatches.export-rt-sched-migrate
+-      ];
+-    };
+-
+     linux_5_14 = callPackage ../os-specific/linux/kernel/linux-5.14.nix {
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+@@ -483,7 +475,6 @@ in {
+      # realtime kernel packages
+      linux_rt_5_4 = packagesFor kernels.linux_rt_5_4;
+      linux_rt_5_10 = packagesFor kernels.linux_rt_5_10;
+-     linux_rt_5_11 = packagesFor kernels.linux_rt_5_11;
+   };
  
-     linux_zen = recurseIntoAttrs (packagesFor kernels.linux_zen);
-     linux_lqx = recurseIntoAttrs (packagesFor kernels.linux_lqx);
+   rpiPackages = {
+@@ -526,7 +517,7 @@ in {
+     linux_latest = packages.linux_5_15;
+     linux_mptcp = packages.linux_mptcp_95;
+     linux_rt_default = packages.linux_rt_5_4;
+-    linux_rt_latest = packages.linux_rt_5_11;
++    linux_rt_latest = packages.linux_rt_5_10;
+     linux_hardkernel_latest = packages.hardkernel_4_14;
+   };
+ 
