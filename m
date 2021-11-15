@@ -1,42 +1,47 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lunatic: fix build, mark broken on darwin
-Date: Mon, 15 Nov 2021 13:49:58 +0000
-Message-ID: <146138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lunatic: fix build
+Date: Mon, 15 Nov 2021 13:49:59 +0000
+Message-ID: <146138.patch.ce6665dceef9@nixpkgs.nixlore.dev>
+In-Reply-To: <146138@nixpkgs.nixlore.dev>
+References: <146138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146138/commits/ce6665dceef9873d1166afa2178b32a947591bf2
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-hydra failure: https://hydra.nixos.org/log/8y6hpjdnbgzwjyyhr8427vpl3q6gq6gm-lunatic-0.6.2.drv
-
-darwin build is still failing: https://github.com/figsoda/nixpkgs-test/runs/4212308704
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146138
-base-commit: d04b41c582c69405f1fb1272711967f777cca883
+ pkgs/development/interpreters/lunatic/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/lunatic/default.nix b/pkgs/development/interpreters/lunatic/default.nix
+index 39e8323e194c..c7c8a928ea8d 100644
+--- a/pkgs/development/interpreters/lunatic/default.nix
++++ b/pkgs/development/interpreters/lunatic/default.nix
+@@ -1,4 +1,4 @@
+-{ cmake, fetchFromGitHub, lib, rustPlatform }:
++{ lib, rustPlatform, fetchFromGitHub, fetchpatch, cmake }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lunatic";
+@@ -11,7 +11,17 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "1dz8v19jw9v55p3mz4932v6z24ihp6wk238n4d4lx9xj91mf3g6r";
+   };
+ 
+-  cargoSha256 = "1rkxl27l6ydmcq3flc6qbnd7zmpkfmyc86b8q4pi7dwhqnd5g70g";
++  cargoPatches = [
++    # NOTE: remove on next update
++    # update dependencies to resolve incompatibility with rust 1.56
++    (fetchpatch {
++      name = "update-wasmtime.patch";
++      url = "https://github.com/lunatic-solutions/lunatic/commit/cd8db51732712c19a8114db290882d1bb6b928c0.patch";
++      sha256 = "sha256-eyoIOTqGSU/XNfF55FG+WrQPSMvt9L/S/KBsUQB5z1k=";
++    })
++  ];
++
++  cargoSha256 = "sha256-yoG4gCk+nHE8pBqV6ND9NCegx4bxbdGEU5hY5JauloM=";
+ 
+   nativeBuildInputs = [ cmake ];
+ 
