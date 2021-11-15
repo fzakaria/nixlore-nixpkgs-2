@@ -1,21 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.multitasking: 0.0.9 -> 0.0.10
-Date: Mon, 15 Nov 2021 23:04:26 +0000
-Message-ID: <146054.r806631273@nixpkgs.nixlore.dev>
-In-Reply-To: <146054@nixpkgs.nixlore.dev>
-References: <146054@nixpkgs.nixlore.dev>
+Subject: Re: qtile missing some modules
+Date: Mon, 15 Nov 2021 23:35:09 +0000
+Message-ID: <146026.c969438500@nixpkgs.nixlore.dev>
+In-Reply-To: <146026@nixpkgs.nixlore.dev>
+References: <146026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146054#pullrequestreview-806631273
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146026#issuecomment-969438500
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review`` on x86-64-linux
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+Do you mind trying https://github.com/NixOS/nixpkgs/pull/146029 ? Should expose mypy commands to qtile
