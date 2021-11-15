@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/libinput: improve docs, add module tests
-Date: Mon, 15 Nov 2021 11:58:00 +0000
-Message-ID: <146123.c968838178@nixpkgs.nixlore.dev>
+Date: Mon, 15 Nov 2021 12:00:40 +0000
+Message-ID: <146123.c968840176@nixpkgs.nixlore.dev>
 In-Reply-To: <146123@nixpkgs.nixlore.dev>
 References: <146123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146123#issuecomment-968838178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146123#issuecomment-968840176
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
