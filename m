@@ -1,27 +1,22 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "sandhose" <sandhose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bsdiff: security and bug fixes
-Date: Mon, 15 Nov 2021 17:31:33 +0000
-Message-ID: <145955.rc749541462@nixpkgs.nixlore.dev>
-In-Reply-To: <145955.rc748902904@nixpkgs.nixlore.dev>
-References: <145955@nixpkgs.nixlore.dev> <145955.rc748902904@nixpkgs.nixlore.dev>
+Subject: Re: (n)vim plugins building does not work on unstable
+Date: Mon, 15 Nov 2021 17:34:59 +0000
+Message-ID: <145980.c969147238@nixpkgs.nixlore.dev>
+In-Reply-To: <145980@nixpkgs.nixlore.dev>
+References: <145980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145955#discussion_r749541462
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145980#issuecomment-969147238
+X-GitHub-Login: sandhose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/bsdiff/default.nix b/pkgs/tools/compression/bsdiff/default.nix
-> @@ -10,7 +10,26 @@ stdenv.mkDerivation rec {
-> [...]
-> +      sha256 = "sha256-Of4aOcI0rsgdRzPqyw2VRn2p9wQuo3hdlgDTBdXGzoc=";
-> +    })
-> +    (fetchpatch {
-> +      url = "https://sources.debian.org/data/main/b/bsdiff/4.3-22/debian/patches/32-bug-632585-use-int32_t-instead-off_t-for-file-size.patch";
-> +      sha256 = "sha256-SooFnFK4uKNXvXQb/LEcH8GocnRtkryExI4b3BZTsAY=";
-> +    })
-> +    ./CVE-2020-14315.patch
-> +    ./include-systypes.patch
+> @sandhose I can reproduce it, but looks like an error with you config, you are installing 2 times the same plugin, `rust-tools-nvim`
+> here:
+> https://github.com/sandhose/nixconf/blob/c684f4c536a656ac4bf5ceb9508159f4b50b093b/profiles/home-manager/vim/default.nix#L120
+> and here:
+> https://github.com/sandhose/nixconf/blob/c684f4c536a656ac4bf5ceb9508159f4b50b093b/profiles/home-manager/vim/default.nix#L133
 
-Hah! It's clearly been too long, and I only did my review in the GitHub UI. Sorry for that!
+That was it 🤦 
+I was able to update nixpkgs, thanks!
