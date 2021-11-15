@@ -1,66 +1,44 @@
 From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] sgx-sdk: rework `installCheckPhase`
-Date: Mon, 15 Nov 2021 01:21:26 +0000
-Message-ID: <146058.patch.e74ffcd3665d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] sgx-sdk: nits
+Date: Mon, 15 Nov 2021 01:21:27 +0000
+Message-ID: <146058.patch.91cd6660108d@nixpkgs.nixlore.dev>
 In-Reply-To: <146058@nixpkgs.nixlore.dev>
 References: <146058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146058/commits/e74ffcd3665dd61965f6040e6ced86b6f9804389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146058/commits/91cd6660108d3ee1d2c98b70726b2531166d39de
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/sgx-sdk/default.nix | 31 +++++++++++++---------
- 1 file changed, 18 insertions(+), 13 deletions(-)
+ pkgs/os-specific/linux/sgx-sdk/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/sgx-sdk/default.nix b/pkgs/os-specific/linux/sgx-sdk/default.nix
-index 3cda94c73862..28af8a32a646 100644
+index 28af8a32a646..bb60af622bc4 100644
 --- a/pkgs/os-specific/linux/sgx-sdk/default.nix
 +++ b/pkgs/os-specific/linux/sgx-sdk/default.nix
-@@ -228,25 +228,30 @@ stdenv.mkDerivation rec {
-   installCheckPhase = ''
-     runHook preInstallCheck
+@@ -135,10 +135,9 @@ stdenv.mkDerivation rec {
  
-+    header "Building and running SGX samples"
-+
-     source $out/share/bin/environment
+     header "Move files created by installer"
  
--    TESTDIR=`mktemp -d`
--    cp -r $out/share/SampleCode $TESTDIR/
-+    TESTDIR=$(mktemp -d)
-+    pushd $TESTDIR
+-    mkdir $out
++    mkdir -p $out/bin
+     pushd $out
  
--    for dir in "Cxx11SGXDemo" "SampleEnclave" "SampleEnclavePCL" "SealUnseal" "Switchless"; do
--      cd $TESTDIR/SampleCode/$dir/
--      make SGX_MODE=SIM
--      ./app
--    done
-+    cp -r $out/share/SampleCode/. ./
+-    mkdir $out/bin
+     mv $installDir/bin/sgx-gdb $out/bin
+     mkdir $out/bin/x64
+     for file in $installDir/bin/x64/*; do
+@@ -192,8 +191,7 @@ stdenv.mkDerivation rec {
  
--    cd $TESTDIR/SampleCode/LocalAttestation
--    make SGX_MODE=SIM
--    cd bin/
--    ./app
-+    for dir in "Cxx11SGXDemo" "LocalAttestation" "SampleEnclave" "SampleEnclavePCL" "SealUnseal" "Switchless"; do
-+      pushd "$dir/"
-+      make -j $NIX_BUILD_CORES SGX_MODE=SIM
-+      ./app || ./bin/app
-+      popd
-+    done
+   preFixup = ''
+     header "Strip sgxsdk prefix"
+-    for path in "$out/share/bin/environment" "$out/bin/sgx-gdb"
+-    do
++    for path in "$out/share/bin/environment" "$out/bin/sgx-gdb"; do
+       substituteInPlace $path --replace "$TMPDIR/sgxsdk" "$out"
+     done
  
--    cd $TESTDIR/SampleCode/RemoteAttestation
--    make SGX_MODE=SIM
-+    pushd "RemoteAttestation"
-+    make -j $NIX_BUILD_CORES SGX_MODE=SIM
-     echo "a" | LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/sample_libcrypto ./app
-+    popd
-+
-+    popd
-+
-+    header "Checking symlink targets"
- 
-     # Make sure all symlinks are valid
-     output=$(find "$out" -type l -exec test ! -e {} \; -print)
