@@ -1,17 +1,16 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build interactive test driver anymore
-Date: Mon, 15 Nov 2021 19:09:05 +0000
-Message-ID: <146169.c969228338@nixpkgs.nixlore.dev>
-In-Reply-To: <146169@nixpkgs.nixlore.dev>
-References: <146169@nixpkgs.nixlore.dev>
+Subject: A question about search.nixos.org
+Date: Mon, 15 Nov 2021 19:09:44 +0000
+Message-ID: <146173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146169#issuecomment-969228338
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146173
+X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly reviews and minor additions though.
+I was wondering if I could acess some sort of api for search.nixos.org. I am writting a wrapper over the nix cli tools in rust, so it would help my project alot. When I use `nix search nixpkgs <query>` I get good json results, but I do not search through haskellPackages, nodePackages, and other package groups. Can I enable this in nix search. Is there an api for search.nixpkgs.org. If there is no solution, it is not a big deal, I was just wondering. I am quite new to NixOS so scream at me :-) if I am stupid!
 
-Maybe #126713 broke it, but that's just a guess. Probably best to bisect with `bisect start -- <paths>` if going back to before that doesn't fix the problem.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146173
