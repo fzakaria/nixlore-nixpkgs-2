@@ -1,15 +1,32 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blitz: fix build for darwin
-Date: Mon, 15 Nov 2021 04:36:15 +0000
-Message-ID: <145854.merged.1636950975@nixpkgs.nixlore.dev>
-In-Reply-To: <145854@nixpkgs.nixlore.dev>
-References: <145854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mautrix-telegram: 0.10.1 -> 0.10.2, mautrix-signal: unstable-2021-08-12 -> unstable-2021-11-12, python3Packages.mautrix: 0.10.11 -> 0.11.3
+Date: Mon, 15 Nov 2021 04:58:57 +0000
+Message-ID: <145757.rc749005329@nixpkgs.nixlore.dev>
+In-Reply-To: <145757.patch.cd75f6b2378f@nixpkgs.nixlore.dev>
+References: <145757@nixpkgs.nixlore.dev> <145757.patch.cd75f6b2378f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145854
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145757#discussion_r749005329
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b83e188dfdefadd38e6bb267ae21cc6cc409b421.
+> diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>  python3.pkgs.buildPythonPackage rec {
+>    pname = "mautrix-signal";
+> -  version = "unstable-2021-08-12";
+> +  version = "unstable-2021-11-12";
+>  
+>    src = fetchFromGitHub {
+>      owner = "tulir";
+>      repo = "mautrix-signal";
+
+moved to https://github.com/mautrix/signal
+
+```suggestion
+    owner = "mautrix";
+    repo = "signal";
+```
