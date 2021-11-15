@@ -1,112 +1,79 @@
 From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/23] sgxsdk: use samples as passthru tests
-Date: Mon, 15 Nov 2021 01:21:29 +0000
-Message-ID: <146058.patch.a25482ffa725@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/23] sgx-sdk: use full version
+Date: Mon, 15 Nov 2021 01:21:30 +0000
+Message-ID: <146058.patch.d6a0da1e5dff@nixpkgs.nixlore.dev>
 In-Reply-To: <146058@nixpkgs.nixlore.dev>
 References: <146058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146058/commits/a25482ffa725d306558d0a88db9aaac29cc54759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146058/commits/d6a0da1e5dff14feb3b783eb1590f92f9725847a
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Actually, 2.14 isn't the full version the Makefile uses for the Debian
+and RPM packages. Also, pkg-config files contain the version 2.14.100.2.
 ---
- pkgs/os-specific/linux/sgx-sdk/default.nix |  4 +-
- pkgs/os-specific/linux/sgx-sdk/samples.nix | 57 ++++++++++++++++++++++
- 2 files changed, 59 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/os-specific/linux/sgx-sdk/samples.nix
+ pkgs/os-specific/linux/sgx-sdk/default.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/sgx-sdk/default.nix b/pkgs/os-specific/linux/sgx-sdk/default.nix
-index 8c6351fb8ee0..7544ac0fed37 100644
+index 7544ac0fed37..c490ead23b02 100644
 --- a/pkgs/os-specific/linux/sgx-sdk/default.nix
 +++ b/pkgs/os-specific/linux/sgx-sdk/default.nix
-@@ -19,7 +19,6 @@
- , python3
- , texinfo
- , validatePkgConfig
--, which
+@@ -22,19 +22,26 @@
  , writeShellScript
  , writeText
  }:
-@@ -218,7 +217,6 @@ stdenv.mkDerivation rec {
-   '';
++with lib;
  
-   doInstallCheck = true;
--  installCheckInputs = [ which ];
+ stdenv.mkDerivation rec {
+   pname = "sgx-sdk";
+-  version = "2.14";
++  version = "2.14.100.2";
  
-   installCheckPhase = ''
-     runHook preInstallCheck
-@@ -242,6 +240,8 @@ stdenv.mkDerivation rec {
-     postHooks+=(sgxsdk)
-   '';
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "linux-sgx";
+-    rev = "sgx_${version}";
++    rev = "sgx_${concatStringsSep "." (take 2 (splitVersion version))}";
+     sha256 = "1cr2mkk459s270ng0yddgcryi0zc3dfmg9rmdrdh9mhy2mc1kx0g";
+     fetchSubmodules = true;
+   };
  
-+  passthru.tests = callPackage ./samples.nix { };
++  postUnpack = ''
++    # Make sure this is the right version
++    grep -q '"${version}"' "$src/common/inc/internal/se_version.h" \
++      || (echo "Could not find expected version ${version} in linux-sgx source" >&2 && exit 1)
++  '';
 +
-   meta = with lib; {
+   postPatch = ''
+     # https://github.com/intel/linux-sgx/pull/730
+     substituteInPlace buildenv.mk --replace '/bin/cp' 'cp'
+@@ -123,14 +130,14 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postBuild = ''
+-    patchShebangs linux/installer/bin/sgx_linux_x64_sdk_*.bin
++    patchShebangs linux/installer/bin/sgx_linux_x64_sdk_${version}.bin
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+     installDir=$TMPDIR
+-    ./linux/installer/bin/sgx_linux_x64_sdk_*.bin -prefix $installDir
++    ./linux/installer/bin/sgx_linux_x64_sdk_${version}.bin -prefix $installDir
+     installDir=$installDir/sgxsdk
+ 
+     header "Move files created by installer"
+@@ -242,7 +249,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru.tests = callPackage ./samples.nix { };
+ 
+-  meta = with lib; {
++  meta = {
      description = "Intel SGX SDK for Linux built with IPP Crypto Library";
      homepage = "https://github.com/intel/linux-sgx";
-diff --git a/pkgs/os-specific/linux/sgx-sdk/samples.nix b/pkgs/os-specific/linux/sgx-sdk/samples.nix
-new file mode 100644
-index 000000000000..2036a1c5d0d4
---- /dev/null
-+++ b/pkgs/os-specific/linux/sgx-sdk/samples.nix
-@@ -0,0 +1,57 @@
-+{ stdenv
-+, sgx-sdk
-+, which
-+}:
-+let
-+  buildSample = name: stdenv.mkDerivation rec {
-+    inherit name;
-+
-+    src = sgx-sdk.out;
-+    sourceRoot = "${sgx-sdk.name}/share/SampleCode/${name}";
-+
-+    buildInputs = [
-+      sgx-sdk
-+    ];
-+
-+    buildFlags = [
-+      "SGX_MODE=SIM"
-+    ];
-+
-+    installPhase = ''
-+      mkdir $out
-+      install -m 755 app $out/app
-+      install *.so $out/
-+    '';
-+
-+    doInstallCheck = true;
-+    installCheckInputs = [ which ];
-+    installCheckPhase = ''
-+      pushd $out
-+      ./app
-+      popd
-+    '';
-+  };
-+in
-+{
-+  cxx11SGXDemo = buildSample "Cxx11SGXDemo";
-+  localAttestation = (buildSample "LocalAttestation").overrideAttrs (oldAttrs: {
-+    installPhase = ''
-+      mkdir $out
-+      cp -r bin/. $out/
-+    '';
-+  });
-+  powerTransition = (buildSample "PowerTransition").overrideAttrs (oldAttrs: {
-+    # Requires interaction
-+    doInstallCheck = false;
-+  });
-+  remoteAttestation = (buildSample "RemoteAttestation").overrideAttrs (oldAttrs: {
-+    dontFixup = true;
-+    installCheckPhase = ''
-+      echo "a" | LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$PWD/sample_libcrypto ./app
-+    '';
-+  });
-+  sampleEnclave = buildSample "SampleEnclave";
-+  sampleEnclavePCL = buildSample "SampleEnclavePCL";
-+  sealUnseal = buildSample "SealUnseal";
-+  switchless = buildSample "Switchless";
-+}
+     maintainers = with maintainers; [ sbellem arturcygan veehaitch ];
