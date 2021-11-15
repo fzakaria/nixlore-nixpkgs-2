@@ -1,41 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grocy: 3.1.2 -> 3.1.3
-Date: Mon, 15 Nov 2021 18:58:38 +0000
-Message-ID: <146172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grocy: 3.1.2 -> 3.1.3
+Date: Mon, 15 Nov 2021 18:58:39 +0000
+Message-ID: <146172.patch.0ea203399b1a@nixpkgs.nixlore.dev>
+In-Reply-To: <146172@nixpkgs.nixlore.dev>
+References: <146172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146172/commits/0ea203399b1aebde7c94cde07bb4e325bc13e5c8
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 ChangeLog: https://github.com/grocy/grocy/releases/tag/v3.1.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146172
-base-commit: 7192c08f93ba2368d0e6e81ed00cfd8d3c5f343e
+ pkgs/servers/grocy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/grocy/default.nix b/pkgs/servers/grocy/default.nix
+index d8c73ad39b90..b1a37c9dd2a4 100644
+--- a/pkgs/servers/grocy/default.nix
++++ b/pkgs/servers/grocy/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "grocy";
+-  version = "3.1.2";
++  version = "3.1.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/grocy/grocy/releases/download/v${version}/grocy_${version}.zip";
+-    sha256 = "sha256-Kw2UA3jJEfGPr9jMnDmJ4GW87fwM80pQpqTz9ugXzow=";
++    sha256 = "sha256-6vgnV9HQHwJGUHGxAMXxXXiEj2kNTWqGcHnpPHvma/Q=";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
