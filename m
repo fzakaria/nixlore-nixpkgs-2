@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytcc: 2.5.2 -> 2.5.3
-Date: Mon, 15 Nov 2021 15:35:07 +0000
-Message-ID: <146155.patch.dcb04673070a@nixpkgs.nixlore.dev>
-In-Reply-To: <146155@nixpkgs.nixlore.dev>
-References: <146155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release: remove mariadb darwin jobs
+Date: Mon, 15 Nov 2021 15:36:42 +0000
+Message-ID: <146139.c969032331@nixpkgs.nixlore.dev>
+In-Reply-To: <146139@nixpkgs.nixlore.dev>
+References: <146139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146155/commits/dcb04673070a9efe38c45ff4bbf9e3feabc24253
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146139#issuecomment-969032331
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ytcc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/ytcc/default.nix b/pkgs/tools/networking/ytcc/default.nix
-index 7b6104e25fc3..9062caa11d58 100644
---- a/pkgs/tools/networking/ytcc/default.nix
-+++ b/pkgs/tools/networking/ytcc/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ytcc";
--  version = "2.5.2";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "woefe";
-     repo = "ytcc";
-     rev = "v${version}";
--    sha256 = "0xpinilb8rnha35laxq076p6v7hdis6davr9ckm5xycs3m4aj7s8";
-+    sha256 = "1skhg8ca2bjjfi02pjsi3w7v3f4xhzg7bqyy0cajxsymzqzqp7lm";
-   };
- 
-   postPatch = ''
+Discussion's been happening in #145127. I'm trying a build on master right now because I'm surprised the private visibility of `rw_lock` isn't a problem on other platforms.
