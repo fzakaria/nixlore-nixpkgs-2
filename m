@@ -1,15 +1,15 @@
-From: "b12f" <b12f@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: telegram-desktop crashes on startup
-Date: Mon, 15 Nov 2021 10:23:45 +0000
-Message-ID: <137659.c968744978@nixpkgs.nixlore.dev>
-In-Reply-To: <137659@nixpkgs.nixlore.dev>
-References: <137659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swtpm: ensure tests run
+Date: Mon, 15 Nov 2021 18:18:36 +0000
+Message-ID: <138034.c969187824@nixpkgs.nixlore.dev>
+In-Reply-To: <138034@nixpkgs.nixlore.dev>
+References: <138034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137659#issuecomment-968744978
-X-GitHub-Login: b12f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138034#issuecomment-969187824
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind, that seems to be this issue https://github.com/NixOS/nixpkgs/issues/131963
+closed in favor of #146124
