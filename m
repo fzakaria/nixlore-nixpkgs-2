@@ -1,31 +1,24 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.python-mapnik: add erictapen as maintainer
-Date: Mon, 15 Nov 2021 00:02:00 +0000
-Message-ID: <146050.patch.ebee81f3c7ed@nixpkgs.nixlore.dev>
-In-Reply-To: <146050@nixpkgs.nixlore.dev>
-References: <146050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: add note for Flake usage
+Date: Mon, 15 Nov 2021 00:02:19 +0000
+Message-ID: <145714.rc748935687@nixpkgs.nixlore.dev>
+In-Reply-To: <145714.patch.36f2aa12e672@nixpkgs.nixlore.dev>
+References: <145714@nixpkgs.nixlore.dev> <145714.patch.36f2aa12e672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146050/commits/ebee81f3c7ed694a59b49cc14330a293458af9f9
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145714#discussion_r748935687
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-mapnik/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -136,6 +144,14 @@ let
+>      '';
+>  
+>    remediate_insecure = attrs:
+> +    let
 
-diff --git a/pkgs/development/python-modules/python-mapnik/default.nix b/pkgs/development/python-modules/python-mapnik/default.nix
-index 3a4e4af54def..2d888518ff45 100644
---- a/pkgs/development/python-modules/python-mapnik/default.nix
-+++ b/pkgs/development/python-modules/python-mapnik/default.nix
-@@ -68,7 +68,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Python bindings for Mapnik";
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ erictapen ];
-     homepage = "https://mapnik.org";
-     license = licenses.lgpl21;
-   };
+One last little note: can we move this one or more levels up to dedupe it?
+
+Other than that LGTM
