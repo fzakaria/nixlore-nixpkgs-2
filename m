@@ -1,16 +1,15 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimwiki-markdown: 0.3.3 -> 0.4.0
-Date: Mon, 15 Nov 2021 15:13:39 +0000
-Message-ID: <146148.c969009302@nixpkgs.nixlore.dev>
-In-Reply-To: <146148@nixpkgs.nixlore.dev>
-References: <146148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visidata: 2.6.1 -> 2.7
+Date: Mon, 15 Nov 2021 15:14:29 +0000
+Message-ID: <146104.merged.1636989269@nixpkgs.nixlore.dev>
+In-Reply-To: <146104@nixpkgs.nixlore.dev>
+References: <146104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146148#issuecomment-969009302
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146104
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
-Not so important, but there is a deprecation which will effect the configuration of the plugin. Not sure if we have a way to notify users like home-manager though.
+Merged into master as 19beab130df8584aba4a34909be10566fa06b150.
