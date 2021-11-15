@@ -1,16 +1,15 @@
-From: "pecigonzalo" <pecigonzalo@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The commit for teleport 7.3.2 seems stuck
-Date: Mon, 15 Nov 2021 20:02:05 +0000
-Message-ID: <146175@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build interactive test driver anymore
+Date: Mon, 15 Nov 2021 20:02:42 +0000
+Message-ID: <146169.c969271533@nixpkgs.nixlore.dev>
+In-Reply-To: <146169@nixpkgs.nixlore.dev>
+References: <146169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146175
-X-GitHub-Login: pecigonzalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146169#issuecomment-969271533
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not really a package bug, but rather to report that it seems like this build https://github.com/NixOS/nixpkgs/runs/4034687795 is stuck. 18d running.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/146175
+Ah, it was broken by https://github.com/NixOS/nixpkgs/pull/125979.
