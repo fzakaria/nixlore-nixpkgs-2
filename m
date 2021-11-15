@@ -1,15 +1,15 @@
-From: "maydayv7" <maydayv7@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchzip does not work correctly with unicode file names
-Date: Sun, 07 Nov 2021 13:36:07 +0000
-Message-ID: <118612.c962611859@nixpkgs.nixlore.dev>
-In-Reply-To: <118612@nixpkgs.nixlore.dev>
-References: <118612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add OverlayFs Multiple lower layers support
+Date: Mon, 15 Nov 2021 16:43:12 +0000
+Message-ID: <118573.c969097768@nixpkgs.nixlore.dev>
+In-Reply-To: <118573@nixpkgs.nixlore.dev>
+References: <118573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118612#issuecomment-962611859
-X-GitHub-Login: maydayv7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118573#issuecomment-969097768
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, actually it's for the same (`gnomeExtensions.fly-pie`)
+@cole-h @samueldr @flokli please take a look at this. I don't know enough about the boot stage to review this.
