@@ -1,45 +1,38 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nwg-wrapper: 0.0.2 -> 0.1.0
-Date: Mon, 15 Nov 2021 22:48:08 +0000
-Message-ID: <146196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwg-wrapper: 0.0.2 -> 0.1.0
+Date: Mon, 15 Nov 2021 22:48:09 +0000
+Message-ID: <146196.patch.28d6e6ffd624@nixpkgs.nixlore.dev>
+In-Reply-To: <146196@nixpkgs.nixlore.dev>
+References: <146196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146196/commits/28d6e6ffd624c4ef6effeea33d3db4744477ef30
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update nwg-wrapper to 0.1.0.
-
-Changelog for 0.0.3 and 0.1.0:
-> - Different layer switching: the signal specified with the `--sig_layer` argument will switch to the overlay layer, and back to what you selected with the `--layer` argument;
-> - added the `-sq` | `--sig_quit` argument, which allows to define a custom signal to terminate a certain wrapper instance, w/o killing the others.
-> - Added support for switching layers (top/bottom) and toggling visibility with signals
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146196
-base-commit: 4890bee027a805e2265e68f98abd1035b9449609
+ pkgs/applications/misc/nwg-wrapper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/nwg-wrapper/default.nix b/pkgs/applications/misc/nwg-wrapper/default.nix
+index 043ea23e3a73..b273dd11d21c 100644
+--- a/pkgs/applications/misc/nwg-wrapper/default.nix
++++ b/pkgs/applications/misc/nwg-wrapper/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "nwg-wrapper";
+-  version = "0.0.2";
++  version = "0.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nwg-piotr";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-LkAB0MrwQxP3X7glfSnI0GZMv8tjaeSOz7WSOW33wuo=";
++    sha256 = "sha256-Wt4NKgiU3OKLh2jLtawkFDyZ+vjRLl7m6ZJ+JJfzfXY=";
+   };
+ 
+   nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
