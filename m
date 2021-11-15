@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mandoc: allow makewhatis(8) to index the nix store
-Date: Mon, 15 Nov 2021 12:14:43 +0000
-Message-ID: <146119.c968852473@nixpkgs.nixlore.dev>
-In-Reply-To: <146119@nixpkgs.nixlore.dev>
-References: <146119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GNOME Updates
+Date: Mon, 15 Nov 2021 12:15:11 +0000
+Message-ID: <146078.merged.1636978511@nixpkgs.nixlore.dev>
+In-Reply-To: <146078@nixpkgs.nixlore.dev>
+References: <146078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146119#issuecomment-968852473
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146078
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mandoc
+Merged into staging as bb61b6aaef2f5740e04a48851f5586324f238f41.
