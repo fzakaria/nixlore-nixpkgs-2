@@ -1,15 +1,17 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] processing: 3 -> 4
-Date: Mon, 15 Nov 2021 02:25:00 +0000
-Message-ID: <145778.r805571978@nixpkgs.nixlore.dev>
-In-Reply-To: <145778@nixpkgs.nixlore.dev>
-References: <145778@nixpkgs.nixlore.dev>
+Subject: Re: Installation Iso dropping into grub prompt on boot
+Date: Mon, 15 Nov 2021 02:26:54 +0000
+Message-ID: <146041.c968460731@nixpkgs.nixlore.dev>
+In-Reply-To: <146041@nixpkgs.nixlore.dev>
+References: <146041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145778#pullrequestreview-805571978
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146041#issuecomment-968460731
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and opens on my machine
+Please test a unstable channel iso https://releases.nixos.org/?prefix=nixos/unstable/
+
+https://releases.nixos.org/nixos/unstable/nixos-21.11pre330462.2fa862644fc
