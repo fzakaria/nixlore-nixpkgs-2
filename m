@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morgen: init at 2.3.2
-Date: Mon, 15 Nov 2021 04:05:00 +0000
-Message-ID: <142697.c968516783@nixpkgs.nixlore.dev>
-In-Reply-To: <142697@nixpkgs.nixlore.dev>
-References: <142697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] werf: init at 1.2.55
+Date: Mon, 15 Nov 2021 09:32:23 +0000
+Message-ID: <142597.c968700647@nixpkgs.nixlore.dev>
+In-Reply-To: <142597@nixpkgs.nixlore.dev>
+References: <142597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142697#issuecomment-968516783
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142597#issuecomment-968700647
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+@Flakebi I've bumped the version, `nixpkgs-fmt`'d and resolved maintainer conflicts.
