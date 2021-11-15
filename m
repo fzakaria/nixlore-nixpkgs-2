@@ -1,38 +1,39 @@
-From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
+From: "James Landrein" <github@j4m3s.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tea: 0.7.1 -> 0.8.0
-Date: Mon, 15 Nov 2021 15:12:39 +0000
-Message-ID: <146150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tea: 0.7.1 -> 0.8.0
+Date: Mon, 15 Nov 2021 15:12:40 +0000
+Message-ID: <146150.patch.383cef41ed7f@nixpkgs.nixlore.dev>
+In-Reply-To: <146150@nixpkgs.nixlore.dev>
+References: <146150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146150/commits/383cef41ed7fa97078e06c390c2abce0b5673313
 X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146150
-base-commit: 501e9601af58766edea5673fe86bbb04b51796f5
+ pkgs/tools/misc/tea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/tea/default.nix b/pkgs/tools/misc/tea/default.nix
+index c968b57c60ad..5ff739c46ba5 100644
+--- a/pkgs/tools/misc/tea/default.nix
++++ b/pkgs/tools/misc/tea/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildGoModule rec {
+   pname = "tea";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitea {
+     domain = "gitea.com";
+     owner = "gitea";
+     repo = "tea";
+     rev = "v${version}";
+-    sha256 = "sha256-Y/Znj8vVjVt+rs+n8JRQsptq5u17G2D7r98PDxPLyd4=";
++    sha256 = "sha256-LtLel6JfmYr2Zu7g7oBjAqDcl5y7tJL3XGL7gw+kHxU=";
+   };
+ 
+   vendorSha256 = null;
