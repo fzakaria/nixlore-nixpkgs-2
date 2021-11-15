@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.multitasking: 0.0.9 -> 0.0.10
-Date: Mon, 15 Nov 2021 00:31:58 +0000
-Message-ID: <146054.patch.7cca177876ea@nixpkgs.nixlore.dev>
-In-Reply-To: <146054@nixpkgs.nixlore.dev>
-References: <146054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cpython: 3.9.6 -> 3.9.8; init at 3.11.0a2
+Date: Mon, 15 Nov 2021 00:32:56 +0000
+Message-ID: <145752.rc748940430@nixpkgs.nixlore.dev>
+In-Reply-To: <145752.rc748919583@nixpkgs.nixlore.dev>
+References: <145752@nixpkgs.nixlore.dev> <145752.rc748919583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146054/commits/7cca177876ea4e9668e64dfe192b000ea303c727
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145752#discussion_r748940430
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/multitasking/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+> @@ -12,6 +12,11 @@ buildPythonPackage rec {
+>      sha256 = "069i9qnfanp7dn8df1vspnqb0flvsszzn22v00vj08nzlnd061yd";
+>    };
+> 
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace "typed_ast >= 1.4.0, < 1.5.0" "typed_ast >= 1.4.0, < 2"
 
-diff --git a/pkgs/development/python-modules/multitasking/default.nix b/pkgs/development/python-modules/multitasking/default.nix
-index 8ea4d633f662..2784a0d2e2ee 100644
---- a/pkgs/development/python-modules/multitasking/default.nix
-+++ b/pkgs/development/python-modules/multitasking/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "multitasking";
--  version = "0.0.9";
-+  version = "0.0.10";
- 
-   # GitHub source releases aren't tagged
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b59d99f709d2e17d60ccaa2be09771b6e9ed9391c63f083c0701e724f624d2e0";
-+    sha256 = "810640fa6670be41f4a712b287d9307a14ad849d966f06a17d2cf1593b66c3cd";
-   };
- 
-   doCheck = false;  # No tests included
+We need to fetch unstable mypy because we need another patch to allows loading types in packages that use mypy and I don't have the time to rebase that patch on the latest release. Currently no hunk of the patch applies cleanly.
