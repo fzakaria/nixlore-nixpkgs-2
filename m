@@ -1,34 +1,15 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision between nbclient and jupyter_client
-Date: Mon, 15 Nov 2021 08:56:19 +0000
-Message-ID: <145968.c968668365@nixpkgs.nixlore.dev>
-In-Reply-To: <145968@nixpkgs.nixlore.dev>
-References: <145968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymysensors: 0.22.0 -> 0.22.1
+Date: Mon, 15 Nov 2021 08:57:48 +0000
+Message-ID: <145915.merged.1636966668@nixpkgs.nixlore.dev>
+In-Reply-To: <145915@nixpkgs.nixlore.dev>
+References: <145915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145968#issuecomment-968668365
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145915
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just hit this problem in a flake : 
-
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-21.05";
-  };
-
-  outputs = { self, nixpkgs }:
-    let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system;  };
-    in
-      {
-        devShell.${system} = (pkgs.python3.withPackages (p: [
-          p.jupyter
-        ])).env;
-      };
-}
-```
+Merged into master as 36a614fe6631f18468c1f588be9ff9f29729c65a.
