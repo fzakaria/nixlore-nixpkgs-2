@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: 590 -> 596
-Date: Mon, 15 Nov 2021 13:33:18 +0000
-Message-ID: <146034.merged.1636983198@nixpkgs.nixlore.dev>
-In-Reply-To: <146034@nixpkgs.nixlore.dev>
-References: <146034@nixpkgs.nixlore.dev>
+Subject: Re: (n)vim plugins building does not work on unstable
+Date: Mon, 15 Nov 2021 13:35:49 +0000
+Message-ID: <145980.c968917192@nixpkgs.nixlore.dev>
+In-Reply-To: <145980@nixpkgs.nixlore.dev>
+References: <145980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146034
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145980#issuecomment-968917192
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d04b41c582c69405f1fb1272711967f777cca883.
+It would be nice to reproduce it locally, to find a proper fix. @matthiasbeyer @sandhose are you doing anything special to install the vim plugins? Do you have your configuration somewhere online?
