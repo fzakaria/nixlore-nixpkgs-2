@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuid: 20211031 -> 20211114
-Date: Mon, 15 Nov 2021 12:08:36 +0000
-Message-ID: <146114.merged.1636978116@nixpkgs.nixlore.dev>
-In-Reply-To: <146114@nixpkgs.nixlore.dev>
-References: <146114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mandoc: allow makewhatis(8) to index the nix store
+Date: Mon, 15 Nov 2021 12:14:43 +0000
+Message-ID: <146119.c968852473@nixpkgs.nixlore.dev>
+In-Reply-To: <146119@nixpkgs.nixlore.dev>
+References: <146119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146114
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146119#issuecomment-968852473
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4aa774626a76fd20e25d3edade35daa725d03daf.
+@ofborg build mandoc
