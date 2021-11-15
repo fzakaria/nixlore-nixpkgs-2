@@ -1,42 +1,94 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] la-capitaine-icon-theme: init at 0.6.2
-Date: Mon, 15 Nov 2021 16:17:32 +0000
-Message-ID: <146163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] la-capitaine-icon-theme: init at 0.6.2
+Date: Mon, 15 Nov 2021 16:17:33 +0000
+Message-ID: <146163.patch.6d4e3069fc18@nixpkgs.nixlore.dev>
+In-Reply-To: <146163@nixpkgs.nixlore.dev>
+References: <146163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146163/commits/6d4e3069fc180a75e3172ccfa5a1da3b0927f724
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [la-capitaine-icon-theme](https://github.com/keeferrourke/la-capitaine-icon-theme).
-
-> La Capitaine is an icon pack designed to integrate with most desktop environments. The set of icons takes inspiration from the latest iterations of macOS and Google's Material Design.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146163
-base-commit: 5d668532817efe26c693479b14076b7f3a6c40d4
+ .../icons/la-capitaine-icon-theme/default.nix | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 ++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/data/icons/la-capitaine-icon-theme/default.nix
+
+diff --git a/pkgs/data/icons/la-capitaine-icon-theme/default.nix b/pkgs/data/icons/la-capitaine-icon-theme/default.nix
+new file mode 100644
+index 000000000000..b7febabacd5f
+--- /dev/null
++++ b/pkgs/data/icons/la-capitaine-icon-theme/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, breeze-icons
++, elementary-icon-theme
++, gnome-icon-theme
++, hicolor-icon-theme
++}:
++
++stdenv.mkDerivation rec {
++  pname = "la-capitaine-icon-theme";
++  version = "0.6.2";
++
++  src = fetchFromGitHub {
++    owner = "keeferrourke";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0id2dddx6rl71472l47vafx968wnklmq6b980br68w82kcvqczzs";
++  };
++
++  propagatedBuildInputs = [
++    breeze-icons
++    elementary-icon-theme
++    gnome-icon-theme
++    hicolor-icon-theme
++  ];
++
++  dontDropIconThemeCache = true;
++
++  postPatch = ''
++    patchShebangs configure
++
++    substituteInPlace configure \
++      --replace 'DISTRO=$(format "$(lsb_release -si 2>/dev/null)")' 'DISTRO=nixos'
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/icons/$pname
++    cp -a * $out/share/icons/$pname
++    rm $out/share/icons/$pname/{configure,COPYING,LICENSE,*.md}
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Icon theme inspired by macOS and Google's Material Design";
++    homepage = "https://github.com/keeferrourke/la-capitaine-icon-theme";
++    license = with licenses; [ gpl3Plus mit ];
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b176e38afe28..ea63a23ab769 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23179,6 +23179,11 @@ with pkgs;
+ 
+   kreative-square-fonts = callPackage ../data/fonts/kreative-square-fonts { };
+ 
++  la-capitaine-icon-theme = callPackage ../data/icons/la-capitaine-icon-theme {
++    inherit (plasma5Packages) breeze-icons;
++    inherit (pantheon) elementary-icon-theme;
++  };
++
+   layan-gtk-theme = callPackage ../data/themes/layan-gtk-theme { };
+ 
+   lato = callPackage ../data/fonts/lato {};
