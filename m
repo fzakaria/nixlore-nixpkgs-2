@@ -1,24 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jmgao" <jmgao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cpython: 3.9.6 -> 3.9.8; init at 3.11.0a2
-Date: Mon, 15 Nov 2021 00:53:14 +0000
-Message-ID: <145752.rc748943817@nixpkgs.nixlore.dev>
-In-Reply-To: <145752.rc748919583@nixpkgs.nixlore.dev>
-References: <145752@nixpkgs.nixlore.dev> <145752.rc748919583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add support for io_uring
+Date: Mon, 15 Nov 2021 01:31:29 +0000
+Message-ID: <146036.rc748952608@nixpkgs.nixlore.dev>
+In-Reply-To: <146036.rc748923341@nixpkgs.nixlore.dev>
+References: <146036@nixpkgs.nixlore.dev> <146036.rc748923341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145752#discussion_r748943817
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146036#discussion_r748952608
+X-GitHub-Login: jmgao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-> @@ -12,6 +12,11 @@ buildPythonPackage rec {
->      sha256 = "069i9qnfanp7dn8df1vspnqb0flvsszzn22v00vj08nzlnd061yd";
->    };
-> 
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace "typed_ast >= 1.4.0, < 1.5.0" "typed_ast >= 1.4.0, < 2"
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -23,6 +23,7 @@
+>  , libiscsiSupport ? true, libiscsi
+>  , smbdSupport ? false, samba
+>  , tpmSupport ? true
+> +, uringSupport ? stdenv.isLinux
 
-https://github.com/NixOS/nixpkgs/pull/146055
+Done.
