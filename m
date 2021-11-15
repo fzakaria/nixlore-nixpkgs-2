@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urlwatch: 2.23 -> 2.24
-Date: Mon, 15 Nov 2021 21:50:11 +0000
-Message-ID: <146186.c969354287@nixpkgs.nixlore.dev>
-In-Reply-To: <146186@nixpkgs.nixlore.dev>
-References: <146186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 95.0.4638.69 -> 96.0.4664.45
+Date: Mon, 15 Nov 2021 21:57:20 +0000
+Message-ID: <146184.merged.1637013440@nixpkgs.nixlore.dev>
+In-Reply-To: <146184@nixpkgs.nixlore.dev>
+References: <146184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146186#issuecomment-969354287
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146184
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146186` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- urlwatch
+Merged into master as 508ff6dc6732d78e9c2af9459fbf8636d142e459.
