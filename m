@@ -1,34 +1,26 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "vim-utils: create less symlinks"
-Date: Mon, 15 Nov 2021 08:58:22 +0000
-Message-ID: <146099.patch.cfffa8b28a5c@nixpkgs.nixlore.dev>
-In-Reply-To: <146099@nixpkgs.nixlore.dev>
-References: <146099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.environs: 9.3.4 -> 9.3.5
+Date: Mon, 15 Nov 2021 08:58:51 +0000
+Message-ID: <146091.rc749117225@nixpkgs.nixlore.dev>
+In-Reply-To: <146091.patch.6997347f4542@nixpkgs.nixlore.dev>
+References: <146091@nixpkgs.nixlore.dev> <146091.patch.6997347f4542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146099/commits/cfffa8b28a5cf9f6124b7d73023c32f861d472cf
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146091#discussion_r749117225
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 8605fbd737e526c40ff8f01219db42b5d0076e23.
----
- pkgs/misc/vim-plugins/vim-utils.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/environs/default.nix b/pkgs/development/python-modules/environs/default.nix
+> @@ -12,7 +12,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "environs";
+> -  version = "9.3.4";
+> +  version = "9.3.5";
+>    format = "setuptools";
+>  
+>    disabled = pythonOlder "3.6";
 
-diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
-index aa97f6b60985..01c32b2a3996 100644
---- a/pkgs/misc/vim-plugins/vim-utils.nix
-+++ b/pkgs/misc/vim-plugins/vim-utils.nix
-@@ -198,8 +198,8 @@ let
-     '';
- 
-     linkVimlPlugin = plugin: packageName: dir: ''
--      mkdir -p $out/pack/${packageName}/${dir}
--      ln -sf ${plugin}/${rtpPath} $out/pack/${packageName}/${dir}/${lib.getName plugin}
-+      mkdir -p $out/pack/${packageName}/${dir}/${lib.getName plugin}
-+      ln -sf ${plugin}/${rtpPath}/* $out/pack/${packageName}/${dir}/${lib.getName plugin}
-     '';
- 
-     link = pluginPath: if hasLuaModule pluginPath
+I'm not sure this is needed, because the oldest Python3 version in nixpkgs is 3.7.
