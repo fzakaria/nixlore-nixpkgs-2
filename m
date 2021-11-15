@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next: 21.11 iteration 1
-Date: Mon, 15 Nov 2021 10:57:43 +0000
-Message-ID: <144730.merged.1636973863@nixpkgs.nixlore.dev>
-In-Reply-To: <144730@nixpkgs.nixlore.dev>
-References: <144730@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: nix-autobahn
+Date: Mon, 15 Nov 2021 13:21:35 +0000
+Message-ID: <145015.c968905091@nixpkgs.nixlore.dev>
+In-Reply-To: <145015@nixpkgs.nixlore.dev>
+References: <145015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145015#issuecomment-968905091
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64065d76f434457073f5d255a3246658119e08ed.
+I've packaged nix-autobahn from Lassulus in my dotfiles: https://github.com/legendofmiracles/dotnix/blob/9ed9beef65af0c2350da121396e2d5ca62d0b90a/overlays/autobahn/default.nix. I could also try my hands at the rust rewrite, but can't promise anything soon.
