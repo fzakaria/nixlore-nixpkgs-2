@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfarranger: 1.7.1 -> 1.8.0
-Date: Mon, 15 Nov 2021 23:04:06 +0000
-Message-ID: <146028.merged.1637017446@nixpkgs.nixlore.dev>
-In-Reply-To: <146028@nixpkgs.nixlore.dev>
-References: <146028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.multitasking: 0.0.9 -> 0.0.10
+Date: Mon, 15 Nov 2021 23:04:26 +0000
+Message-ID: <146054.r806631273@nixpkgs.nixlore.dev>
+In-Reply-To: <146054@nixpkgs.nixlore.dev>
+References: <146054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146028
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146054#pullrequestreview-806631273
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 269c2a2283d5aa3de77cf284c36d99dd4b84c003.
+Approved.
+
+* [x] Diff LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review`` on x86-64-linux
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
