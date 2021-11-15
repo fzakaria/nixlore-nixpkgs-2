@@ -1,15 +1,15 @@
-From: "shadowrylander" <shadowrylander@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99
-Date: Mon, 15 Nov 2021 20:04:28 +0000
-Message-ID: <110473.c969273128@nixpkgs.nixlore.dev>
+Date: Mon, 15 Nov 2021 20:18:46 +0000
+Message-ID: <110473.c969285274@nixpkgs.nixlore.dev>
 In-Reply-To: <110473@nixpkgs.nixlore.dev>
 References: <110473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#issuecomment-969273128
-X-GitHub-Login: shadowrylander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110473#issuecomment-969285274
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So close! 😹 Neither do I, but I thought for nix itself it may prove useful! Otherwise I'd have to install it from the distro's official repositories. Which is fine, but I enjoy the uniformity of using a single package manager.
+This will likely never work reliably with your distro, as the last think I had left to do was add a systemd service to update all containers glibc bind mounts on rebuild (or patch toolbox to do so)
