@@ -1,42 +1,49 @@
-From: "tu-maurice" <valentin.gehrke@zom.bi>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: make buildShellExtension visible
-Date: Mon, 15 Nov 2021 21:08:17 +0000
-Message-ID: <146183.patch.a19640fb8126@nixpkgs.nixlore.dev>
-In-Reply-To: <146183@nixpkgs.nixlore.dev>
-References: <146183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 95.0.4638.69 -> 96.0.4664.45
+Date: Mon, 15 Nov 2021 21:13:10 +0000
+Message-ID: <146184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146183/commits/a19640fb81269efe44491c7ac7f0db015630aa35
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146184
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simply inheriting does not work because all-packages.nix explicitly inherits
-only gnomeExtensions and gnome*Extensions.
----
- pkgs/desktops/gnome/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://chromereleases.googleblog.com/2021/11/stable-channel-update-for-desktop.html
 
-diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
-index f4f6fba89c2f..2ba640a514ff 100644
---- a/pkgs/desktops/gnome/extensions/default.nix
-+++ b/pkgs/desktops/gnome/extensions/default.nix
-@@ -55,8 +55,6 @@ let
-   ];
- 
- in rec {
--  inherit buildShellExtension;
--
-   gnome38Extensions = mapUuidNames (produceExtensionsList "38");
-   gnome40Extensions = mapUuidNames (produceExtensionsList "40");
-   gnome41Extensions = mapUuidNames (produceExtensionsList "41");
-@@ -78,6 +76,8 @@ in rec {
-       mediaplayer = throw "gnomeExtensions.mediaplayer deprecated since 2019-09-23: retired upstream https://github.com/JasonLG1979/gnome-shell-extensions-mediaplayer/blob/master/README.md";
-       remove-dropdown-arrows = throw "gnomeExtensions.remove-dropdown-arrows removed since 2021-05-25: The extensions has not seen an update sine GNOME 3.34. Furthermore, the functionality it provides is obsolete as of GNOME 40.";
-     })
-+    # Export buildShellExtension function
-+    (extensions: extensions // { inherit buildShellExtension; })
-     # Make the set "public"
-     lib.recurseIntoAttrs
-   ];
+This update includes 25 security fixes.
+
+CVEs:
+CVE-2021-38007 CVE-2021-38008 CVE-2021-38009 CVE-2021-38006
+CVE-2021-38005 CVE-2021-38010 CVE-2021-38011 CVE-2021-38012
+CVE-2021-38013 CVE-2021-38014 CVE-2021-38015 CVE-2021-38016
+CVE-2021-38017 CVE-2021-38018 CVE-2021-38019 CVE-2021-38020
+CVE-2021-38021 CVE-2021-38022
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146184
+base-commit: 5e15d5da4abb74f0dd76967044735c70e94c5af1
