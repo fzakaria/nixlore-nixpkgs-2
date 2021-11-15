@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.traits: 6.3.0 -> 6.3.2
-Date: Mon, 15 Nov 2021 16:22:19 +0000
-Message-ID: <146117.merged.1636993339@nixpkgs.nixlore.dev>
-In-Reply-To: <146117@nixpkgs.nixlore.dev>
-References: <146117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.torchvision: 0.10.1 -> 0.11.1
+Date: Mon, 15 Nov 2021 16:22:27 +0000
+Message-ID: <146116.c969078129@nixpkgs.nixlore.dev>
+In-Reply-To: <146116@nixpkgs.nixlore.dev>
+References: <146116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146116#issuecomment-969078129
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30f77bbd7621ab29d2d8e88b986f0dd121dce4a0.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 146116` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages marked as broken and skipped:
+
+- python38Packages.pywick
+- python39Packages.pywick
+
+1 package built:
+
+- python38Packages.ignite
