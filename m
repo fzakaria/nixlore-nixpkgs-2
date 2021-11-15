@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyyaml: 5.4.1.1 -> 6.0
-Date: Mon, 15 Nov 2021 18:02:28 +0000
-Message-ID: <145807.c969174086@nixpkgs.nixlore.dev>
-In-Reply-To: <145807@nixpkgs.nixlore.dev>
-References: <145807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jupyter_server: Patch unicode test for Darwin
+Date: Mon, 15 Nov 2021 18:11:45 +0000
+Message-ID: <145993.c969182365@nixpkgs.nixlore.dev>
+In-Reply-To: <145993@nixpkgs.nixlore.dev>
+References: <145993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145807#issuecomment-969174086
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145993#issuecomment-969182365
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably be done as part of a `python-unstable` jobset. This will likely cause alot of regressions
+cc @NixOS/darwin-maintainers
