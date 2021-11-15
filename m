@@ -1,40 +1,39 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wesnoth: remove enableTools option as it was removed from wesnoth
-Date: Mon, 15 Nov 2021 09:07:03 +0000
-Message-ID: <146102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wesnoth: remove enableTools option as it was removed from wesnoth
+Date: Mon, 15 Nov 2021 09:07:04 +0000
+Message-ID: <146102.patch.8c2acce1d64f@nixpkgs.nixlore.dev>
+In-Reply-To: <146102@nixpkgs.nixlore.dev>
+References: <146102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146102/commits/8c2acce1d64f97f49147784c638b506951a935e0
 X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It was removed from wesnoth long ago in https://github.com/wesnoth/wesnoth/pull/2241
-cc @abbradar
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146102
-base-commit: 36a614fe6631f18468c1f588be9ff9f29729c65a
+ pkgs/games/wesnoth/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
+index 265b193193e8..fa6b8cb631fc 100644
+--- a/pkgs/games/wesnoth/default.nix
++++ b/pkgs/games/wesnoth/default.nix
+@@ -1,7 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, cmake, pkg-config, SDL2, SDL2_image, SDL2_mixer, SDL2_net, SDL2_ttf
+ , pango, gettext, boost, libvorbis, fribidi, dbus, libpng, pcre, openssl, icu
+ , Cocoa, Foundation
+-, enableTools ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -21,8 +20,6 @@ stdenv.mkDerivation rec {
+                   libvorbis fribidi dbus libpng pcre openssl icu ]
+                 ++ lib.optionals stdenv.isDarwin [ Cocoa Foundation];
+ 
+-  cmakeFlags = [ "-DENABLE_TOOLS=${if enableTools then "ON" else "OFF"}" ];
+-
+   meta = with lib; {
+     description = "The Battle for Wesnoth, a free, turn-based strategy game with a fantasy theme";
+     longDescription = ''
