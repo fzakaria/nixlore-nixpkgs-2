@@ -1,34 +1,39 @@
 From: "Daniel Poelzleithner" <poelzleithner@b1-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ceph-client: fix copy of python modules
-Date: Mon, 15 Nov 2021 09:42:58 +0000
-Message-ID: <146108.patch.f95c6d611200@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ceph-client: install sbin binaries into bin, link sbin to bin
+Date: Mon, 15 Nov 2021 09:42:59 +0000
+Message-ID: <146108.patch.f74c838dbff7@nixpkgs.nixlore.dev>
 In-Reply-To: <146108@nixpkgs.nixlore.dev>
 References: <146108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146108/commits/f95c6d611200153e73bac4a4b4c91fa2d45b3709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146108/commits/f74c838dbff7c8e508513af86c6e640aaa481eb0
 X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the site-packages content was wrongly copied, causing a
-.../site-packages/site-packages/... in the ceph-client packages.
-This renders thi ceph tool unusable.
 ---
- pkgs/tools/filesystems/ceph/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/filesystems/ceph/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index 04774e851b3e..eea867afdfc5 100644
+index eea867afdfc5..913367084ed2 100644
 --- a/pkgs/tools/filesystems/ceph/default.nix
 +++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -247,7 +247,7 @@ in rec {
+@@ -241,12 +241,13 @@ in rec {
+   ceph-client = runCommand "ceph-client-${version}" {
+       meta = getMeta "Tools needed to mount Ceph's RADOS Block Devices/Cephfs";
+     } ''
+-      mkdir -p $out/{bin,sbin,etc,${sitePackages},share/bash-completion/completions}
++      mkdir -p $out/{bin,etc,${sitePackages},share/bash-completion/completions}
+       cp -r ${ceph}/bin/{ceph,.ceph-wrapped,rados,rbd,rbdmap} $out/bin
+       cp -r ${ceph}/bin/ceph-{authtool,conf,dencoder,rbdnamer,syn} $out/bin
        cp -r ${ceph}/bin/rbd-replay* $out/bin
-       cp -r ${ceph}/sbin/mount.ceph $out/sbin
-       cp -r ${ceph}/sbin/mount.fuse.ceph $out/sbin
--      cp -r ${ceph}/${sitePackages} $out/${sitePackages}
-+      cp -r ${ceph}/${sitePackages}/* $out/${sitePackages}
+-      cp -r ${ceph}/sbin/mount.ceph $out/sbin
+-      cp -r ${ceph}/sbin/mount.fuse.ceph $out/sbin
++      cp -r ${ceph}/sbin/mount.ceph $out/bin
++      cp -r ${ceph}/sbin/mount.fuse.ceph $out/bin
++      ln -s bin $out/sbin
+       cp -r ${ceph}/${sitePackages}/* $out/${sitePackages}
        cp -r ${ceph}/etc/bash_completion.d $out/share/bash-completion/completions
        # wrapPythonPrograms modifies .ceph-wrapped, so lets just update its paths
-       substituteInPlace $out/bin/ceph          --replace ${ceph} $out
