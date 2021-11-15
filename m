@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "klDen" <klDen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pygame-gui: 0.5.7 -> 057
-Date: Mon, 15 Nov 2021 03:35:10 +0000
-Message-ID: <146067.patch.ae0a99014586@nixpkgs.nixlore.dev>
-In-Reply-To: <146067@nixpkgs.nixlore.dev>
-References: <146067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] beyond-identity: init at 2.45.0-0
+Date: Mon, 15 Nov 2021 03:39:16 +0000
+Message-ID: <146068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146067/commits/ae0a99014586dbe7ccf734a9a44b5cee0efd8028
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146068
+X-GitHub-Login: klDen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygame-gui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Port [Beyond Identity](https://www.beyondidentity.com/) .deb to NixOS.
 
-diff --git a/pkgs/development/python-modules/pygame-gui/default.nix b/pkgs/development/python-modules/pygame-gui/default.nix
-index 58f65b6d0f41..84bdbbef1a58 100644
---- a/pkgs/development/python-modules/pygame-gui/default.nix
-+++ b/pkgs/development/python-modules/pygame-gui/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "pygame-gui";
--  version = "0.5.7";
-+  version = "057";
- 
-   src = fetchFromGitHub {
-     owner = "MyreMylar";
-     repo = "pygame_gui";
--    rev = "v_${lib.replaceStrings ["."] [""] version}";
--    sha256 = "4P2PT8/7oA5Q7H4+pm7BOET7w05pQYQltXVV3+YVrVE=";
-+    rev = "v_${version}";
-+    sha256 = "0ldd2pkdymbmnljq8hb99v1zni1qq5pacgkyxi80x87vrx7qzzg0";
-   };
- 
-   propagatedBuildInputs = [ pygame ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146068
+base-commit: 01486b481a250aa82a696d3ee8ce8154019e5d20
