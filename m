@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] publicsuffix-list: 2019-05-24 -> 2021-09-03
-Date: Mon, 15 Nov 2021 10:35:16 +0000
-Message-ID: <136680.merged.1636972516@nixpkgs.nixlore.dev>
-In-Reply-To: <136680@nixpkgs.nixlore.dev>
-References: <136680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/sane: cleanup & new option
+Date: Mon, 15 Nov 2021 20:28:40 +0000
+Message-ID: <137028.c969293009@nixpkgs.nixlore.dev>
+In-Reply-To: <137028@nixpkgs.nixlore.dev>
+References: <137028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136680
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137028#issuecomment-969293009
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7481bc7a31658b955fea01e836b0a0791a339897.
+First of all this looks like a large breaking change. Please don't merge before branch off.
+
+HonestIy I'd rather have programs using sane work out of the box. Therefore I'm not sure this PR is a good direction. One possibility to ensure hot reload is to do like graphics driver to have a symlink in /run/opengl-driver. We could
+- make a symlink of the sane backends /run/sane
+- add /run/sane to the RPATH of libsane.so
+
+Another thing I have thought, but I'm far from sure it works at all, is to do like we do with nscd:
+- configure sane backends only within saned (whose env we easily control)
+- for user programs, link a version of libsane that only has saned as backend.
+When changing the configuration, programs can still use their own version of libsane.so, we only need to restart saned.
+
+What do you think ?
