@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] fetchurl: Support URLs with spaces in them
-Date: Mon, 15 Nov 2021 13:23:24 +0000
-Message-ID: <146118.c968906622@nixpkgs.nixlore.dev>
-In-Reply-To: <146118@nixpkgs.nixlore.dev>
-References: <146118@nixpkgs.nixlore.dev>
+Subject: Re: R is broken on darwin
+Date: Mon, 15 Nov 2021 13:23:37 +0000
+Message-ID: <146131.c968906801@nixpkgs.nixlore.dev>
+In-Reply-To: <146131@nixpkgs.nixlore.dev>
+References: <146131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146118#issuecomment-968906622
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146131#issuecomment-968906801
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't have to go into staging, because it won't cause rebuilds.
+I believe @TyberiusPrime may know more about this. They've been talking about R packages and TCL and Rust lately.
