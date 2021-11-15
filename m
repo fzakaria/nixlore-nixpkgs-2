@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enforce that package argument defaults are applied, cleans up optional dependency convention
-Date: Thu, 11 Nov 2021 00:56:18 +0000
-Message-ID: <131271.c965896427@nixpkgs.nixlore.dev>
-In-Reply-To: <131271@nixpkgs.nixlore.dev>
-References: <131271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/minidlna: convert to structural settings
+Date: Mon, 15 Nov 2021 07:45:06 +0000
+Message-ID: <131261.rc749069658@nixpkgs.nixlore.dev>
+In-Reply-To: <131261.rc676145200@nixpkgs.nixlore.dev>
+References: <131261@nixpkgs.nixlore.dev> <131261.rc676145200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131271#issuecomment-965896427
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131261#discussion_r749069658
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything blocking this?
+> diff --git a/nixos/modules/services/networking/minidlna.nix b/nixos/modules/services/networking/minidlna.nix
+> @@ -108,6 +108,31 @@ in
+> [...]
+> +          Instead of waiting on announces, one can open the port UDP 1900
+> +          to use SSDP discovery. Furthermore setting announce interval
+> +          to 90000 may be a solution if you are experiencing disconnects
+> +          with certain clients.
+> +        '';
+> +    };
+> +
+> +    services.minidlna.inotify = mkOption {
+
+Can you merge this for the time being? I am planning to create another PR to address structural settings.
