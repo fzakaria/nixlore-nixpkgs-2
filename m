@@ -1,19 +1,18 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbe: unstable-2021-10-28 -> unstable-2021-11-10
-Date: Mon, 15 Nov 2021 14:05:40 +0000
-Message-ID: <146130.c968943032@nixpkgs.nixlore.dev>
-In-Reply-To: <146130@nixpkgs.nixlore.dev>
-References: <146130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] fetchurl: Support URLs with spaces in them
+Date: Mon, 15 Nov 2021 14:06:40 +0000
+Message-ID: <146118.c968943991@nixpkgs.nixlore.dev>
+In-Reply-To: <146118@nixpkgs.nixlore.dev>
+References: <146118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146130#issuecomment-968943032
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146118#issuecomment-968943991
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+`fetchurl` is usually used in a FOD context which is why nothing really changes.
 
----
-
-test failed on [aarch64-linux](https://logs.nix.ci/?key=nixos/nixpkgs.146130&attempt_id=f012cc33-01d9-495f-b8b5-cc4b2366bd5d), but not a regression
+@roberth I wanted to place this against staging so it's more likely for problems to get discovered without actually breaking master. Also I didn't want this to go into 21.11 because I would call `fetchurl` a release-critical package and those don't accept changes anymore iirc ;)
+The test case is something I will do (although I'm kind of opposed to it because I'm too lazy ;)). The structured attrs will probably not work here because they generate JSON and I can already smell a cyclic dependency between `jq` and `fetchurl`.
