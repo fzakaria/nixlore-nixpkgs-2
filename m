@@ -1,17 +1,21 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build `darwin.diskdev_cmds` on M1 macbook
-Date: Mon, 15 Nov 2021 13:09:06 +0000
-Message-ID: <145168.c968894068@nixpkgs.nixlore.dev>
-In-Reply-To: <145168@nixpkgs.nixlore.dev>
-References: <145168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyflunearyou: 2.0.2 -> 2021.10.0
+Date: Mon, 15 Nov 2021 13:16:42 +0000
+Message-ID: <145340.c968900953@nixpkgs.nixlore.dev>
+In-Reply-To: <145340@nixpkgs.nixlore.dev>
+References: <145340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145168#issuecomment-968894068
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145340#issuecomment-968900953
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the way forward here is to conditionally merge in parts of the attrset depending on the architecture. `macosPackages_11_0_1` already defines a more recent version of `diskdev_cmds` for aarch64-darwin.
+Result of `nixpkgs-review pr 145340` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Parts of this attrset are very interconnected though so I'm not sure whether it's going to be so easy to bump parts of it.
+  3 packages built:
+
+- home-assistant
+- python38Packages.pyflunearyou
+- python39Packages.pyflunearyou
