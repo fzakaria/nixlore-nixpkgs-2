@@ -1,37 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimwiki-markdown: 0.3.3 -> 0.4.0
-Date: Mon, 15 Nov 2021 15:03:48 +0000
-Message-ID: <146148.patch.0aa439baee02@nixpkgs.nixlore.dev>
-In-Reply-To: <146148@nixpkgs.nixlore.dev>
-References: <146148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typos: 1.2.0 -> 1.3.0
+Date: Mon, 15 Nov 2021 15:05:50 +0000
+Message-ID: <146149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146148/commits/0aa439baee0284e1a600a6e8cc8829ebdb7d6f1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146149
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vimwiki-markdown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+1.3.0 was published: https://github.com/crate-ci/typos/releases/tag/v1.3.0
 
-diff --git a/pkgs/tools/misc/vimwiki-markdown/default.nix b/pkgs/tools/misc/vimwiki-markdown/default.nix
-index 18adf99b9c99..3375b86df0fc 100644
---- a/pkgs/tools/misc/vimwiki-markdown/default.nix
-+++ b/pkgs/tools/misc/vimwiki-markdown/default.nix
-@@ -6,12 +6,12 @@
- }:
- 
- buildPythonApplication rec {
--  version = "0.3.3";
-+  version = "0.4.0";
-   pname = "vimwiki-markdown";
- 
-   src = fetchPypi {
-     inherit version pname;
--    sha256 = "ee4ef08f7e4df27f67ffebb5fa413a7cf4fad967a248c1c75d48b00122a5b945";
-+    sha256 = "e898c58fa6ecbb7474738d79c44db2b6ab3adfa958bffe80089194c2a70b1ec0";
-   };
- 
-   propagatedBuildInputs= [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146149
+base-commit: 93fdfcba6396fef7b5cd890b17144776ad0e5a00
