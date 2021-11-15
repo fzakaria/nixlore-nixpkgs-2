@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnd: 0.13.3-beta -> 0.13.4-beta
-Date: Mon, 15 Nov 2021 14:42:39 +0000
-Message-ID: <145535.merged.1636987359@nixpkgs.nixlore.dev>
-In-Reply-To: <145535@nixpkgs.nixlore.dev>
-References: <145535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probe-run: 0.2.5 -> 0.3.0
+Date: Mon, 15 Nov 2021 15:00:25 +0000
+Message-ID: <145440.c968995253@nixpkgs.nixlore.dev>
+In-Reply-To: <145440@nixpkgs.nixlore.dev>
+References: <145440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145535
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145440#issuecomment-968995253
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea9bc265b7501b61dce14ba731d09f34895cd2be.
+Closing to re-target for master now that staging-next is merged.
