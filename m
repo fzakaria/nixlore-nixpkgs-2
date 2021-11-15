@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.6.6 -> 1.7.1
-Date: Mon, 15 Nov 2021 17:03:06 +0000
-Message-ID: <146128.r806331605@nixpkgs.nixlore.dev>
-In-Reply-To: <146128@nixpkgs.nixlore.dev>
-References: <146128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elan: wrap embedded linker
+Date: Mon, 15 Nov 2021 17:07:14 +0000
+Message-ID: <146162.merged.1636996034@nixpkgs.nixlore.dev>
+In-Reply-To: <146162@nixpkgs.nixlore.dev>
+References: <146162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146128#pullrequestreview-806331605
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146162
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as f4e3542f5d71d7ac1b8fc8ddf0c84f1bbb0de099.
