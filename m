@@ -1,27 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/attrsets: add mapAttrByPath function
-Date: Mon, 15 Nov 2021 14:43:17 +0000
-Message-ID: <145952.rc749389513@nixpkgs.nixlore.dev>
-In-Reply-To: <145952.rc749344299@nixpkgs.nixlore.dev>
-References: <145952@nixpkgs.nixlore.dev> <145952.rc749344299@nixpkgs.nixlore.dev>
+Subject: Re: Collision between nbclient and jupyter_client
+Date: Mon, 15 Nov 2021 15:05:44 +0000
+Message-ID: <145968.c969000838@nixpkgs.nixlore.dev>
+In-Reply-To: <145968@nixpkgs.nixlore.dev>
+References: <145968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145952#discussion_r749389513
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145968#issuecomment-969000838
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -74,10 +74,34 @@ rec {
-> [...]
-> +     Example:
-> +       mapAttrByPath ["a"] { a = { b = 5; }; } (x: { c = x.b - 2; })
-> +       => {a = { c = 3; }; }
-> +  */
-> +  mapAttrByPath = attrPath: set: f:
-> +    let
-> +      errorMsg = "cannot find attribute `${concatStringsSep "." attrPath}`";
-> +      recur = attrPath: set:
+> Reopening, as python3.withPackages is inside Nixpkgs. I'm somewhat surprised that it doesn't ignoreCollisions.
 
-In other words: Does it really matter whether we fail to find the attribute at the path because the attribute does not exist in an attribute set or because some prefix of the path is not an attribute set?
+That's on purpose, so we can find packaging mistakes.
+
+The version bump 214033c0840d2fe5e1294ac8bbb55af2bb87b39d introduced the regression.
+
+Upstream https://github.com/jupyter/nbclient/pull/173#issuecomment-968292909
