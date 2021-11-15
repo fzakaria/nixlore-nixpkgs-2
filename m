@@ -1,16 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: nss-3.53.1: 1 advisory [9.1]
-Date: Sun, 14 Nov 2021 08:47:30 +0000
-Message-ID: <128402.c968248878@nixpkgs.nixlore.dev>
-In-Reply-To: <128402@nixpkgs.nixlore.dev>
-References: <128402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] imapsync: 1.727 -> 2.140
+Date: Mon, 15 Nov 2021 12:10:28 +0000
+Message-ID: <128462.rc749269059@nixpkgs.nixlore.dev>
+In-Reply-To: <128462.patch.ce75072b80cf@nixpkgs.nixlore.dev>
+References: <128462@nixpkgs.nixlore.dev> <128462.patch.ce75072b80cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128402#issuecomment-968248878
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128462#discussion_r749269059
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now the only remaining part is `xmlsec` in NixPkgs 21.05:
-> nss_3_53 is used instead of the latest due to a number of issues:
+> diff --git a/pkgs/tools/networking/imapsync/default.nix b/pkgs/tools/networking/imapsync/default.nix
+> @@ -1,35 +1,67 @@
+> [...]
+>    pname = "imapsync";
+> -  version = "1.727";
+> -
+> -  src = fetchurl {
+> -    url = "https://releases.pagure.org/imapsync/imapsync-${version}.tgz";
+> -    sha256 = "1axacjw2wyaphczfw3kfmi5cl83fyr8nb207nks40fxkbs8q5dlr";
+> +  version = "2.140";
+> +  src = fetchFromGitHub {
+
+```suggestion
+  version = "2.140";
+
+  src = fetchFromGitHub {
+```
