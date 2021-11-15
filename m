@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxlsxwriter: 1.1.3 -> 1.1.4
-Date: Mon, 15 Nov 2021 17:21:57 +0000
-Message-ID: <145561.merged.1636996917@nixpkgs.nixlore.dev>
-In-Reply-To: <145561@nixpkgs.nixlore.dev>
-References: <145561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bsdiff: security and bug fixes
+Date: Mon, 15 Nov 2021 17:31:33 +0000
+Message-ID: <145955.rc749541462@nixpkgs.nixlore.dev>
+In-Reply-To: <145955.rc748902904@nixpkgs.nixlore.dev>
+References: <145955@nixpkgs.nixlore.dev> <145955.rc748902904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145561
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145955#discussion_r749541462
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 258ae34a99e8e4c7773d6cf86a27fecfa9f31028.
+> diff --git a/pkgs/tools/compression/bsdiff/default.nix b/pkgs/tools/compression/bsdiff/default.nix
+> @@ -10,7 +10,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +      sha256 = "sha256-Of4aOcI0rsgdRzPqyw2VRn2p9wQuo3hdlgDTBdXGzoc=";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://sources.debian.org/data/main/b/bsdiff/4.3-22/debian/patches/32-bug-632585-use-int32_t-instead-off_t-for-file-size.patch";
+> +      sha256 = "sha256-SooFnFK4uKNXvXQb/LEcH8GocnRtkryExI4b3BZTsAY=";
+> +    })
+> +    ./CVE-2020-14315.patch
+> +    ./include-systypes.patch
+
+Hah! It's clearly been too long, and I only did my review in the GitHub UI. Sorry for that!
