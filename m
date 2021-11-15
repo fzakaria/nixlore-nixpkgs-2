@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] stdenv: single make jobserver across multiple nix builds
-Date: Mon, 15 Nov 2021 12:56:10 +0000
-Message-ID: <143820.c968883286@nixpkgs.nixlore.dev>
+Date: Mon, 15 Nov 2021 18:57:45 +0000
+Message-ID: <143820.c969218110@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820#issuecomment-968883286
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820#issuecomment-969218110
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, in an ideal world we'd have the jobserver as part of nix-daemon and have nix-daemon itself pull tokens for the jobs it starts. that's a whole lot of work we're not willing to do yet though while it's not proven that there's interest in this feature :D
+I am not sure I am for this patch. This has the potential to introduce many subtle reproducibility issues, not to mention it's not very pure. Since we're so close, an approach that utilises Nix as explained in RFC 92 is much better IMO.
