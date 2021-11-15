@@ -1,47 +1,41 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt512: Make apps work on macOS Big Sur
-Date: Mon, 15 Nov 2021 20:55:07 +0000
-Message-ID: <146181.patch.3582493242eb@nixpkgs.nixlore.dev>
-In-Reply-To: <146181@nixpkgs.nixlore.dev>
-References: <146181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 2.0.571 -> 2.0.574
+Date: Mon, 15 Nov 2021 20:55:44 +0000
+Message-ID: <146182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146181/commits/3582493242eba4acd5c736b69836a8d469d51054
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146182
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make Qt applications work on macOS Big Sur even if they're built with
-an older version of the macOS SDK (<10.14 - we're currently using
-10.12). This issue is fixed in 5.12.11, but it requires macOS SDK
-10.13 to build. See https://bugreports.qt.io/browse/QTBUG-87014 for
-more info.
+###### Motivation for this change
+Update to latest upstream release 2.0.573
 
-(cherry picked from commit 39ce18a7ecb76d15f646d735fd65257b8ad5aa27)
+Change log: https://github.com/bridgecrewio/checkov/releases/tag/2.0.573
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/qt-5/5.12/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-index 38389346e33a..e7be4ed6d7ac 100644
---- a/pkgs/development/libraries/qt-5/5.12/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.12/default.nix
-@@ -74,6 +74,17 @@ let
-         # Ensure -I${includedir} is added to Cflags in pkg-config files.
-         # See https://github.com/NixOS/nixpkgs/issues/52457
-         ./qtbase.patch.d/0014-qtbase-pkg-config.patch
-+
-+        # Make Qt applications work on macOS Big Sur even if they're
-+        # built with an older version of the macOS SDK (<10.14). This
-+        # issue is fixed in 5.12.11, but it requires macOS SDK 10.13 to
-+        # build. See https://bugreports.qt.io/browse/QTBUG-87014 for
-+        # more info.
-+        (fetchpatch {
-+          name = "big_sur_layer_backed_views.patch";
-+          url = "https://codereview.qt-project.org/gitweb?p=qt/qtbase.git;a=patch;h=c5d904639dbd690a36306e2b455610029704d821";
-+          sha256 = "0crkw3j1iwdc1pbf5dhar0b4q3h5gs2q1sika8m12y02yk3ns697";
-+        })
-       ];
-     qtdeclarative = [ ./qtdeclarative.patch ];
-     qtlocation = [ ./qtlocation-gcc-9.patch ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/146182
+base-commit: e0747954e604a9955b08ba7c8397b40fdd2b947b
