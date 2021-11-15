@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lunatic: fix build, mark broken on darwin
-Date: Mon, 15 Nov 2021 14:34:56 +0000
-Message-ID: <146138.merged.1636986896@nixpkgs.nixlore.dev>
-In-Reply-To: <146138@nixpkgs.nixlore.dev>
-References: <146138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] sgx-sdk: improve derivation
+Date: Mon, 15 Nov 2021 14:38:25 +0000
+Message-ID: <146058.c968974355@nixpkgs.nixlore.dev>
+In-Reply-To: <146058@nixpkgs.nixlore.dev>
+References: <146058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146138
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146058#issuecomment-968974355
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20d6600e8ad1f1bd0e373346f88b4fed11325030.
+Result of `nixpkgs-review pr 146058` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sgx-sdk
