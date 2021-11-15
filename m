@@ -1,18 +1,38 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] fetchurl: Support URLs with spaces in them
-Date: Mon, 15 Nov 2021 14:06:40 +0000
-Message-ID: <146118.c968943991@nixpkgs.nixlore.dev>
-In-Reply-To: <146118@nixpkgs.nixlore.dev>
-References: <146118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release: remove mariadb darwin jobs
+Date: Mon, 15 Nov 2021 14:13:40 +0000
+Message-ID: <146139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146118#issuecomment-968943991
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146139
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fetchurl` is usually used in a FOD context which is why nothing really changes.
+###### Motivation for this change
+unblock nixpkgs-unstable channel
 
-@roberth I wanted to place this against staging so it's more likely for problems to get discovered without actually breaking master. Also I didn't want this to go into 21.11 because I would call `fetchurl` a release-critical package and those don't accept changes anymore iirc ;)
-The test case is something I will do (although I'm kind of opposed to it because I'm too lazy ;)). The structured attrs will probably not work here because they generate JSON and I can already smell a cyclic dependency between `jq` and `fetchurl`.
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146139
+base-commit: d04b41c582c69405f1fb1272711967f777cca883
