@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] steam: 1.0.0.72 -> 1.0.0.73
-Date: Mon, 15 Nov 2021 20:02:44 +0000
-Message-ID: <146176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: 1.0.0.72 -> 1.0.0.73
+Date: Mon, 15 Nov 2021 20:02:45 +0000
+Message-ID: <146106.c969271573@nixpkgs.nixlore.dev>
+In-Reply-To: <146106@nixpkgs.nixlore.dev>
+References: <146106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146106#issuecomment-969271573
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #146106.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/146176
-base-commit: 0a8bc59854397f48461bf043c5f61d90e170755d
+Successfully created backport PR #146176 for `release-21.05`.
