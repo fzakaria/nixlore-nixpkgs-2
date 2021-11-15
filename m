@@ -1,20 +1,32 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elan: wrap embedded linker
-Date: Mon, 15 Nov 2021 17:00:54 +0000
-Message-ID: <146162.c969114473@nixpkgs.nixlore.dev>
-In-Reply-To: <146162@nixpkgs.nixlore.dev>
-References: <146162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.6.6 -> 1.7.1
+Date: Mon, 15 Nov 2021 17:03:01 +0000
+Message-ID: <146128.rc749519685@nixpkgs.nixlore.dev>
+In-Reply-To: <146128.patch.d25def1a8472@nixpkgs.nixlore.dev>
+References: <146128@nixpkgs.nixlore.dev> <146128.patch.d25def1a8472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146162#issuecomment-969114473
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146128#discussion_r749519685
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me.  If anybody wants to test this (it would be great if someone could test this on darwin), this is what you should try:
-```
-echo 'int main() { return 42; }' >main.c
-nix shell .#elan -c leanc +Kha/lean4:4.0.0-bundle-rc main.c
-./a.out
+> diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
+> @@ -9,27 +9,30 @@
+> [...]
+>      makeWrapper
+>      pkg-config
+>    ];
+>  
+> -  buildInputs = [ libgit2 oniguruma ] ++ lib.optionals stdenv.isDarwin [
+> +  buildInputs = [ libgit2 oniguruma ] ++ (with xorg; [
+> +    libxcb
+> +  ]) ++ lib.optionals stdenv.isDarwin [
+
+please inherit libxcb inside `all-packages.nix`
+Also, are you sure libxcb is needed on darwin too?
+
+```suggestion
+  buildInputs = [ libgit2 libxcb oniguruma ] ++ lib.optionals stdenv.isDarwin [
 ```
