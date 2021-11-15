@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] appimageTools.wrapAppImage: Fix passing arguments to wrapped executable
-Date: Mon, 15 Nov 2021 16:13:04 +0000
-Message-ID: <139975.merged.1636992784@nixpkgs.nixlore.dev>
-In-Reply-To: <139975@nixpkgs.nixlore.dev>
-References: <139975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.warcio: init at 1.7.4
+Date: Mon, 15 Nov 2021 17:49:23 +0000
+Message-ID: <139766.rc749554062@nixpkgs.nixlore.dev>
+In-Reply-To: <139766.rc747671992@nixpkgs.nixlore.dev>
+References: <139766@nixpkgs.nixlore.dev> <139766.rc747671992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139975
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139766#discussion_r749554062
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 32954394c67106e4257dde331e19a7f9b7c75416.
+> diff --git a/pkgs/development/python-modules/warcio/default.nix b/pkgs/development/python-modules/warcio/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    six
+> +    setuptools # needs pkg_resources at runtime to get the version
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytestCheckHook
+> +    pytest-cov
+
+Done.
