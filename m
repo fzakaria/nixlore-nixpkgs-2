@@ -1,104 +1,43 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/libinput: add module tests
-Date: Mon, 15 Nov 2021 11:50:08 +0000
-Message-ID: <146123.patch.63b4b8616b69@nixpkgs.nixlore.dev>
-In-Reply-To: <146123@nixpkgs.nixlore.dev>
-References: <146123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swtpm: 0.6.1 -> 0.7.0
+Date: Mon, 15 Nov 2021 11:57:25 +0000
+Message-ID: <146124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146123/commits/63b4b8616b69dd1ee0be4b3d2098d9332ceee357
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146124
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                     |  3 +-
- nixos/tests/libinput.nix                      | 38 +++++++++++++++++++
- .../libraries/libinput/default.nix            |  5 +++
- 3 files changed, 45 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/libinput.nix
+###### Motivation for this change
+https://github.com/stefanberger/swtpm/releases/tag/v0.7.0
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 985dbd3b6767..a74792d3d2eb 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -228,9 +228,10 @@ in
-   kubernetes = handleTestOn ["x86_64-linux"] ./kubernetes {};
-   latestKernel.login = handleTest ./login.nix { latestKernel = true; };
-   leaps = handleTest ./leaps.nix {};
-+  libinput = handleTest ./libinput.nix {};
-   libreddit = handleTest ./libreddit.nix {};
--  lidarr = handleTest ./lidarr.nix {};
-   libreswan = handleTest ./libreswan.nix {};
-+  lidarr = handleTest ./lidarr.nix {};
-   lightdm = handleTest ./lightdm.nix {};
-   limesurvey = handleTest ./limesurvey.nix {};
-   litestream = handleTest ./litestream.nix {};
-diff --git a/nixos/tests/libinput.nix b/nixos/tests/libinput.nix
-new file mode 100644
-index 000000000000..2f84aaadcd0b
---- /dev/null
-+++ b/nixos/tests/libinput.nix
-@@ -0,0 +1,38 @@
-+import ./make-test-python.nix ({ ... }:
-+
-+{
-+  name = "libinput";
-+
-+  machine = { ... }:
-+    {
-+      imports = [
-+        ./common/x11.nix
-+        ./common/user-account.nix
-+      ];
-+
-+      test-support.displayManager.auto.user = "alice";
-+
-+      services.xserver.libinput = {
-+        enable = true;
-+        mouse = {
-+          naturalScrolling = true;
-+          leftHanded = true;
-+          middleEmulation = false;
-+          horizontalScrolling = false;
-+        };
-+      };
-+    };
-+
-+  testScript = ''
-+    def expect_xserver_option(option, value):
-+        machine.succeed(f"""cat /var/log/X.0.log | grep -F 'Option "{option}" "{value}"'""")
-+
-+    machine.start()
-+    machine.wait_for_x()
-+    machine.succeed("""cat /var/log/X.0.log | grep -F "Using input driver 'libinput'" """)
-+    expect_xserver_option("NaturalScrolling", "on")
-+    expect_xserver_option("LeftHanded", "on")
-+    expect_xserver_option("MiddleEmulation", "off")
-+    expect_xserver_option("HorizontalScrolling", "off")
-+  '';
-+})
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index baee67cb826d..54843486e137 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -3,6 +3,7 @@
- , documentationSupport ? false, doxygen, graphviz # Documentation
- , eventGUISupport ? false, cairo, glib, gtk3 # GUI event viewer support
- , testsSupport ? false, check, valgrind, python3
-+, nixosTests
- }:
- 
- let
-@@ -76,6 +77,10 @@ stdenv.mkDerivation rec {
- 
-   doCheck = testsSupport && stdenv.hostPlatform == stdenv.buildPlatform;
- 
-+  passthru.tests = {
-+    libinput-module = nixosTests.libinput;
-+  };
-+
-   meta = with lib; {
-     description = "Handles input devices in Wayland compositors and provides a generic X.Org input driver";
-     homepage    = "https://www.freedesktop.org/wiki/Software/libinput/";
+The file `swtpm_localca.c` was moved to a different directory, so I had to adjust the `postPatch`.
+I had to also include the commit from #138034 as the patch no longer applied cleanly.
+@baloo I kept you as the author of the commit but modified it slightly. Please take a look at it.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146124
+base-commit: 931ab058daa7e4cd539533963f95e2bb0dbd41e6
