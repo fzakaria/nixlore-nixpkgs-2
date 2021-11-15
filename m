@@ -1,15 +1,17 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "vim-utils: create less symlinks"
-Date: Mon, 15 Nov 2021 18:15:02 +0000
-Message-ID: <146099.c969185015@nixpkgs.nixlore.dev>
-In-Reply-To: <146099@nixpkgs.nixlore.dev>
-References: <146099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swtpm: 0.6.1 -> 0.7.0
+Date: Mon, 15 Nov 2021 18:18:16 +0000
+Message-ID: <146124.r806405097@nixpkgs.nixlore.dev>
+In-Reply-To: <146124@nixpkgs.nixlore.dev>
+References: <146124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146099#issuecomment-969185015
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146124#pullrequestreview-806405097
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following the discussion in #145980 , let's clarify the real reason before reverting the commit, could be caused by a mistake in the user configuration
+Approved.
+
+Reviewed-by: baloo <baloo@users.noreply.github.com>
