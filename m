@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xterm: 369 -> 370
-Date: Mon, 15 Nov 2021 15:27:19 +0000
-Message-ID: <146152.patch.b608867a248c@nixpkgs.nixlore.dev>
-In-Reply-To: <146152@nixpkgs.nixlore.dev>
-References: <146152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.total-connect-client: 2021.11.2 -> 2021.11.4
+Date: Mon, 15 Nov 2021 15:30:13 +0000
+Message-ID: <146153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146152/commits/b608867a248c62f4ba6b9ef402ac33784bf3b418
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146153
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/xterm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 2021.11.4
 
-diff --git a/pkgs/applications/terminal-emulators/xterm/default.nix b/pkgs/applications/terminal-emulators/xterm/default.nix
-index 4bb9386a112a..738260646f20 100644
---- a/pkgs/applications/terminal-emulators/xterm/default.nix
-+++ b/pkgs/applications/terminal-emulators/xterm/default.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xterm";
--  version = "369";
-+  version = "370";
- 
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.invisible-island.net/xterm/${pname}-${version}.tgz"
-       "https://invisible-mirror.net/archives/xterm/${pname}-${version}.tgz"
-     ];
--    sha256 = "ce1qSNBkiT0hSXQaACeBqXNJb9JNUtrdNk9jQ5p2TiY=";
-+    sha256 = "ljxdhAoPD0wHf/KEWG6LH4Pz+YPcpvdPSzYZdbU4jII=";
-   };
- 
-   strictDeps = true;
+Change log: https://github.com/craigjmidwinter/total-connect-client/releases/tag/2021.11.4
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146153
+base-commit: 19beab130df8584aba4a34909be10566fa06b150
