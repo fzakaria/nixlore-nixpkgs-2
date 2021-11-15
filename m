@@ -1,50 +1,51 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.johnnycanencrypt: fix build with newer maturin
-Date: Mon, 15 Nov 2021 22:31:22 +0000
-Message-ID: <146194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.johnnycanencrypt: fix build with newer maturin
+Date: Mon, 15 Nov 2021 22:31:23 +0000
+Message-ID: <146194.patch.f0358795ff55@nixpkgs.nixlore.dev>
+In-Reply-To: <146194@nixpkgs.nixlore.dev>
+References: <146194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146194/commits/f0358795ff55575c58346fde261064ddbfea1680
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #144627 @NixOS/nixos-release-managers
-
-Fixes build on nixos x86_64 and macos 10.15, but **not** linux aarch64. There is an unusual error there:
-```
-🍹 Building a mixed python/rust project
-🔗 Found pyo3 bindings
-
-💥 maturin failed
-  Caused by: Finding python interpreters failed
-  Caused by: Trying to get metadata from the python interpreter 'python3.7' failed
-```
-This is from a `python38Packages` build - I'm not sure where it's getting python 3.7 from. Open invitation to fix it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146194
-base-commit: 4890bee027a805e2265e68f98abd1035b9449609
+ .../python-modules/johnnycanencrypt/default.nix           | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/johnnycanencrypt/default.nix b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+index a8ce23d371f8..2f7921374e75 100644
+--- a/pkgs/development/python-modules/johnnycanencrypt/default.nix
++++ b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+@@ -13,6 +13,7 @@
+ , pytestCheckHook
+ , pythonOlder
+ , PCSC
++, libiconv
+ }:
+ 
+ buildPythonPackage rec {
+@@ -55,7 +56,10 @@ buildPythonPackage rec {
+   buildInputs = [
+     pcsclite
+     nettle
+-  ] ++ lib.optionals stdenv.isDarwin [ PCSC ];
++  ] ++ lib.optionals stdenv.isDarwin [
++    PCSC
++    libiconv
++  ];
+ 
+   # Needed b/c need to check AFTER python wheel is installed (using Rust Build, not buildPythonPackage)
+   doCheck = false;
+@@ -70,6 +74,8 @@ buildPythonPackage rec {
+   # for compatibility with maturin 0.9.0.
+   postPatch = ''
+     sed '/project-url = /d' -i Cargo.toml
++    substituteInPlace pyproject.toml \
++      --replace 'manylinux = "off"' 'skip-auditwheel = true'
+   '';
+ 
+   preCheck = ''
