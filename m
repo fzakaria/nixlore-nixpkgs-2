@@ -1,40 +1,42 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.oath: add pythonImportsCheck
-Date: Mon, 15 Nov 2021 01:06:11 +0000
-Message-ID: <146057.patch.83a0dc6961b3@nixpkgs.nixlore.dev>
-In-Reply-To: <146057@nixpkgs.nixlore.dev>
-References: <146057@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] sgx-sdk: improve derivation
+Date: Mon, 15 Nov 2021 01:21:12 +0000
+Message-ID: <146058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146057/commits/83a0dc6961b3de0ecdd2ab769f2c650feee80fdc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146058
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oath/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/oath/default.nix b/pkgs/development/python-modules/oath/default.nix
-index 2a8bff29cb3a..ae1fea80842f 100644
---- a/pkgs/development/python-modules/oath/default.nix
-+++ b/pkgs/development/python-modules/oath/default.nix
-@@ -6,12 +6,17 @@
- buildPythonPackage rec {
-   pname = "oath";
-   version = "1.4.4";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "bd6b20d20f2c4e3f53523ee900211dca75aeeca72f4f5a9fd8dcacc175fe1c0b";
-   };
- 
-+  pythonImportsCheck = [
-+    "oath"
-+  ];
-+
-   meta = with lib; {
-     description = "Python implementation of the three main OATH specifications: HOTP, TOTP and OCRA";
-     homepage = "https://github.com/bdauvergne/python-oath";
+Follow up for #126990
+
+Feel free to squash on merge.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146058
+base-commit: e87baa1e83af55cd385d4ce82671c53aea53a326
