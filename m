@@ -1,19 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] egl-wayland: 1.1.7 -> 1.1.9
-Date: Mon, 15 Nov 2021 15:59:08 +0000
-Message-ID: <138180.r806253913@nixpkgs.nixlore.dev>
+Date: Mon, 15 Nov 2021 17:39:22 +0000
+Message-ID: <138180.c969150944@nixpkgs.nixlore.dev>
 In-Reply-To: <138180@nixpkgs.nixlore.dev>
 References: <138180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138180#pullrequestreview-806253913
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138180#issuecomment-969150944
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-fabian has been using it for 10 days
-
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+due to the nature of NVIDIA/egl-wayland#40, it is import somebody test this on plasma if you really want to merge before release. @fabianhjr if you have already done so, please make that explicit
