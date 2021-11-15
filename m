@@ -1,19 +1,27 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jupyter: fix missing logos in the default kernel
-Date: Sat, 13 Nov 2021 16:58:08 +0000
-Message-ID: <134870.r805385127@nixpkgs.nixlore.dev>
-In-Reply-To: <134870@nixpkgs.nixlore.dev>
-References: <134870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cnping: init at 2021-04-04
+Date: Mon, 15 Nov 2021 10:22:53 +0000
+Message-ID: <135026.rc749185860@nixpkgs.nixlore.dev>
+In-Reply-To: <135026.patch.fd5a074a9b69@nixpkgs.nixlore.dev>
+References: <135026@nixpkgs.nixlore.dev> <135026.patch.fd5a074a9b69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134870#pullrequestreview-805385127
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135026#discussion_r749185860
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/cnping/default.nix b/pkgs/tools/networking/cnping/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  buildInputs = [ libglvnd xorg.libXinerama xorg.libXext xorg.libX11 ];
+> +
+> +  # The "linuxinstall" target won't work for us:
+> +  # it tries to setcap and copy to a FHS directory
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,share/man/man1}
+> +    cp cnping $out/bin/cnping
+> +    cp cnping.1 $out/share/man/man1/cnping.1
 
-Looks good, I can confirm that this fixes the Python logo in notebooks.
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+This should use installManPage.
