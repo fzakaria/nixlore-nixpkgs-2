@@ -1,16 +1,15 @@
-From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: A question about search.nixos.org
-Date: Mon, 15 Nov 2021 19:09:44 +0000
-Message-ID: <146173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: 4.4.0 -> 4.4.1
+Date: Mon, 15 Nov 2021 19:09:52 +0000
+Message-ID: <146170.c969229124@nixpkgs.nixlore.dev>
+In-Reply-To: <146170@nixpkgs.nixlore.dev>
+References: <146170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146173
-X-GitHub-Login: jakobneufeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146170#issuecomment-969229124
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was wondering if I could acess some sort of api for search.nixos.org. I am writting a wrapper over the nix cli tools in rust, so it would help my project alot. When I use `nix search nixpkgs <query>` I get good json results, but I do not search through haskellPackages, nodePackages, and other package groups. Can I enable this in nix search. Is there an api for search.nixpkgs.org. If there is no solution, it is not a big deal, I was just wondering. I am quite new to NixOS so scream at me :-) if I am stupid!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/146173
+Good catch
