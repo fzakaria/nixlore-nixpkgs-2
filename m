@@ -1,84 +1,53 @@
-From: "Cody Hiar" <cody@hiar.ca>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mani: init at 0.10.0
-Date: Mon, 15 Nov 2021 15:43:06 +0000
-Message-ID: <146157.patch.fb2b2f8ab27f@nixpkgs.nixlore.dev>
-In-Reply-To: <146157@nixpkgs.nixlore.dev>
-References: <146157@nixpkgs.nixlore.dev>
+Subject: `tree` fails to build on unstable
+Date: Mon, 15 Nov 2021 15:46:34 +0000
+Message-ID: <146158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146157/commits/fb2b2f8ab27f872d088b25e25056d7f5e71b3907
-X-GitHub-Login: thornycrackers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146158
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/mani/default.nix | 45 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/tools/mani/default.nix
+```
+unpacking channels...
+building the system configuration...
+error: builder for '/nix/store/c27fyvh22d9midb5mnhfm6nmb3crlci6-tree-1.8.0.drv' failed with exit code 2;
+last 10 log lines:
+> source root is tree-1.8.0
+> setting SOURCE_DATE_EPOCH to timestamp 1542381138 of file tree-1.8.0/CHANGES
+> patching sources
+> configuring
+> no configure script, doing nothing
+> building
+> build flags: SHELL=/nix/store/phqa311klldrcbwid1i22dwnpfc9dnma-bash-5.1-p8/bin/bash prefix=/nix/store/lcbszzq9a20i74xddzdblz8rawnnlmz1-tree-1.8.0 MANDIR=/nix/store/lcbszzq9a20i74xddzdblz8rawnnlmz1-tree-1.8.0/share/man/man1 CC=\$CC
+> C -ggdb -pedantic -Wall -DLINUX -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -c -o tree.o tree.c
+> /nix/store/phqa311klldrcbwid1i22dwnpfc9dnma-bash-5.1-p8/bin/bash: line 1: C: command not found
+> make: *** [Makefile:104: tree.o] Error 127
+For full logs, run 'nix log /nix/store/c27fyvh22d9midb5mnhfm6nmb3crlci6-tree-1.8.0.drv'.
+error: 1 dependencies of derivation '/nix/store/8j9bfgsi95irl6li23mcfsnkyy4l5mhh-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/hkhz6984gwnni578bv8b6p6nw6wr0p1b-nixos-system-pavel-nix-21.11.20211113.2fa8626.drv' failed to build
+```
+```
+❯ nix log /nix/store/c27fyvh22d9midb5mnhfm6nmb3crlci6-tree-1.8.0.drv
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/yksivrsn7ya9ccfq80zxvl7dy76y7liq-tree-1.8.0.tgz
+source root is tree-1.8.0
+setting SOURCE_DATE_EPOCH to timestamp 1542381138 of file tree-1.8.0/CHANGES
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+build flags: SHELL=/nix/store/phqa311klldrcbwid1i22dwnpfc9dnma-bash-5.1-p8/bin/bash prefix=/nix/store/lcbszzq9a20i74xddzdblz8rawnnlmz1-tree-1.8.0 MANDIR=/nix/store/lcbszzq9a20i74xddzdblz8rawnnlmz1-tree-1.8.0/share/man/man1 CC=\$CC
+C -ggdb -pedantic -Wall -DLINUX -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -c -o tree.o tree.c
+/nix/store/phqa311klldrcbwid1i22dwnpfc9dnma-bash-5.1-p8/bin/bash: line 1: C: command not found
+make: *** [Makefile:104: tree.o] Error 127
+```
 
-diff --git a/pkgs/development/tools/mani/default.nix b/pkgs/development/tools/mani/default.nix
-new file mode 100644
-index 000000000000..8cfebb34861e
---- /dev/null
-+++ b/pkgs/development/tools/mani/default.nix
-@@ -0,0 +1,45 @@
-+{ buildGoModule, fetchFromGitHub, lib, installShellFiles, git, makeWrapper}:
-+
-+buildGoModule rec {
-+  pname = "mani";
-+  version = "0.10.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "alajmo";
-+    repo = "mani";
-+    rev = "v${version}";
-+    sha256 = "sha256-9rcgPeYFHdIN73K0zGPEHqFFLFkVYkNYRXJ+0/Zo4zI=";
-+  };
-+
-+  vendorSha256 = "sha256-ZivzDfjx2djzS0Xm3GISK3zpB5fUUMgy2o4Ti1Z9wMM=";
-+
-+  nativeBuildInputs = [ installShellFiles makeWrapper ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd mani \
-+      --bash <($out/bin/mani completion bash) \
-+      --fish <($out/bin/mani completion fish) \
-+      --zsh <($out/bin/mani completion zsh)
-+
-+    wrapProgram $out/bin/mani \
-+      --prefix PATH : ${lib.makeBinPath [ git ]}
-+  '';
-+
-+  # Skip tests
-+  # The repo's test folder has a README.md with detailed information. I don't
-+  # know how to wrap the dependencies for these integration tests so skip for now.
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "CLI tool to help you manage multiple repositories";
-+    longDescription = ''
-+      mani is a CLI tool that helps you manage multiple repositories. It's useful
-+      when you are working with microservices, multi-project systems, many
-+      libraries or just a bunch of repositories and want a central place for
-+      pulling all repositories and running commands over them.
-+    '';
-+    homepage = "https://manicli.com/";
-+    changelog = "https://github.com/alajmo/mani/releases/tag/v${version}";
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 551cb4e01572..00080918ab0d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6904,6 +6904,8 @@ with pkgs;
- 
-   makebootfat = callPackage ../tools/misc/makebootfat { };
- 
-+  mani = callPackage ../development/tools/mani { };
-+
-   mapcache = callPackage ../servers/mapcache { };
- 
-   mapserver = callPackage ../servers/mapserver { };
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146158
