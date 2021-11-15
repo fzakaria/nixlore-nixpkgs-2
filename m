@@ -1,15 +1,19 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libinput: improve docs, add module tests
-Date: Mon, 15 Nov 2021 12:00:40 +0000
-Message-ID: <146123.c968840176@nixpkgs.nixlore.dev>
-In-Reply-To: <146123@nixpkgs.nixlore.dev>
-References: <146123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuid: 20211031 -> 20211114
+Date: Mon, 15 Nov 2021 12:08:31 +0000
+Message-ID: <146114.c968846958@nixpkgs.nixlore.dev>
+In-Reply-To: <146114@nixpkgs.nixlore.dev>
+References: <146114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146123#issuecomment-968840176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146114#issuecomment-968846958
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test libinput
+Result of `nixpkgs-review pr 146114` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cpuid
