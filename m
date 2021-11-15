@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.ntc-templates: 2.3.2 -> 3.0.0
-Date: Mon, 15 Nov 2021 00:59:11 +0000
-Message-ID: <146056.patch.b004c68f5698@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ntc-templates: switch to use pythonOlder
+Date: Mon, 15 Nov 2021 00:59:12 +0000
+Message-ID: <146056.patch.659392fe20a5@nixpkgs.nixlore.dev>
 In-Reply-To: <146056@nixpkgs.nixlore.dev>
 References: <146056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146056/commits/b004c68f5698fc255a6f1df3d2fd76d24c432ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146056/commits/659392fe20a5582cc118b0072099a95a7f0689c6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ntc-templates/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ntc-templates/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ntc-templates/default.nix b/pkgs/development/python-modules/ntc-templates/default.nix
-index d7b3db1f452a..9e8601dfd069 100644
+index 9e8601dfd069..28125e54edbf 100644
 --- a/pkgs/development/python-modules/ntc-templates/default.nix
 +++ b/pkgs/development/python-modules/ntc-templates/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
+@@ -1,7 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy27
++, pythonOlder
+ , poetry-core
+ , textfsm
+ , pytestCheckHook
+@@ -13,7 +13,8 @@ buildPythonPackage rec {
    pname = "ntc-templates";
--  version = "2.3.2";
-+  version = "3.0.0";
+   version = "3.0.0";
    format = "pyproject";
-   disabled = isPy27;
+-  disabled = isPy27;
++
++  disabled = pythonOlder "3.6";
  
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "networktocode";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0sga86ajbh3a8wsb7q5mxzxhlg4fds8pr33ybjgi1sda4bvp2dvp";
-+    sha256 = "0kijzmmvq2rw7ima19w7lyb2p26a5w52k70fzbkaqqw78qzw8178";
-   };
- 
-   nativeBuildInputs = [
