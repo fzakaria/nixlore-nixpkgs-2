@@ -1,43 +1,136 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging] fetchurl: Support URLs with spaces in them
-Date: Mon, 15 Nov 2021 10:55:38 +0000
-Message-ID: <146118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchurl: Add support for URLs with spaces + test
+Date: Mon, 15 Nov 2021 10:55:39 +0000
+Message-ID: <146118.patch.ca893a86f427@nixpkgs.nixlore.dev>
+In-Reply-To: <146118@nixpkgs.nixlore.dev>
+References: <146118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146118/commits/ca893a86f42764240ba78f43d8441f1b7571451d
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is accomplished by switching to arrays instead of using
-space-separated strings.
-
-###### Motivation for this change
-
-Download URLs with spaces from mirrors
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146118
-base-commit: c6f07eae0b0e07dd4a75880aa2f4db369b5e3c17
+ pkgs/build-support/fetchurl/builder.sh         | 18 +++++++++++-------
+ pkgs/build-support/fetchurl/default.nix        |  6 ++++--
+ .../fetchurl/test-urls-with-spaces.nix         | 11 +++++++++++
+ pkgs/test/default.nix                          |  2 ++
+ 4 files changed, 28 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/build-support/fetchurl/test-urls-with-spaces.nix
+
+diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+index 5b04a702aff4..47450c076a64 100644
+--- a/pkgs/build-support/fetchurl/builder.sh
++++ b/pkgs/build-support/fetchurl/builder.sh
+@@ -1,3 +1,4 @@
++# shellcheck shell=bash
+ source $stdenv/setup
+ 
+ source $mirrorsFile
+@@ -102,10 +103,14 @@ tryHashedMirrors() {
+ # URL list may contain ?. No glob expansion for that, please
+ set -o noglob
+ 
+-urls2=
+-for url in $urls; do
++# Convert the newline-separated list to an array
++IFS=$'\n' read -r -a urls_ <<< "${urls}"
++urls=("${urls_[@]}")
++
++urls2=()
++for url in "${urls[@]}"; do
+     if test "${url:0:9}" != "mirror://"; then
+-        urls2="$urls2 $url"
++        urls2+=("$url")
+     else
+         url2="${url:9}"; echo "${url2/\// }" > split; read site fileName < split
+         #varName="mirror_$site"
+@@ -120,18 +125,17 @@ for url in $urls; do
+             if test -n "${!varName}"; then mirrors="${!varName}"; fi
+ 
+             for url3 in $mirrors; do
+-                urls2="$urls2 $url3$fileName";
++                urls2+=("$url3$fileName")
+             done
+         fi
+     fi
+ done
+-urls="$urls2"
+ 
+ # Restore globbing settings
+ set +o noglob
+ 
+ if test -n "$showURLs"; then
+-    echo "$urls" > $out
++    echo "${urls2[*]}" > "$out"
+     exit 0
+ fi
+ 
+@@ -143,7 +147,7 @@ fi
+ set -o noglob
+ 
+ success=
+-for url in $urls; do
++for url in "${urls2[@]}"; do
+     if [ -z "$postFetch" ]; then
+        case "$url" in
+            https://github.com/*/archive/*)
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index 8ce69a7f1878..0280f6f645b4 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -118,19 +118,21 @@ let
+     else if sha1   != "" then { outputHashAlgo = "sha1";   outputHash = sha1; }
+     else if cacert != null then { outputHashAlgo = "sha256"; outputHash = ""; }
+     else throw "fetchurl requires a hash for fixed-output derivation: ${lib.concatStringsSep ", " urls_}";
++
++  escapeUrl = builtins.replaceStrings [ " " ] [ "%20" ];
+ in
+ 
+ stdenvNoCC.mkDerivation {
+   name =
+     if showURLs then "urls"
+     else if name != "" then name
+-    else baseNameOf (toString (builtins.head urls_));
++    else escapeUrl (baseNameOf (toString (builtins.head urls_)));
+ 
+   builder = ./builder.sh;
+ 
+   nativeBuildInputs = [ curl ];
+ 
+-  urls = urls_;
++  urls = lib.concatMapStringsSep "\n" escapeUrl urls_;
+ 
+   # If set, prefer the content-addressable mirrors
+   # (http://tarballs.nixos.org) over the original URLs.
+diff --git a/pkgs/build-support/fetchurl/test-urls-with-spaces.nix b/pkgs/build-support/fetchurl/test-urls-with-spaces.nix
+new file mode 100644
+index 000000000000..1bea0bd44ff5
+--- /dev/null
++++ b/pkgs/build-support/fetchurl/test-urls-with-spaces.nix
+@@ -0,0 +1,11 @@
++{ fetchurl, invalidateFetcherByDrvHash, writeTextFile }:
++
++invalidateFetcherByDrvHash fetchurl {
++  name = "test";
++  url = "file://" + (writeTextFile {
++    name = "derivation-with-a-file-with-spaces";
++    text = "this is some content";
++    destination = "/file with spaces";
++  }) + "/file with spaces";
++  sha256 = "sha256:1jk4zjmgab4yh5ifzfnz43sapiv5mifjdblasid4z8vm0wqr6f9p";
++}
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index e3ef7839c4b4..1ceb796aa0d6 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -61,5 +61,7 @@ with pkgs;
+ 
+   writers = callPackage ../build-support/writers/test.nix {};
+ 
++  fetchurlWithSpaces = callPackage ../build-support/fetchurl/test-urls-with-spaces.nix;
++
+   dhall = callPackage ./dhall { };
+ }
