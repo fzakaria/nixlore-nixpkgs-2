@@ -1,27 +1,30 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.6.6 -> 1.7.1
-Date: Mon, 15 Nov 2021 18:31:31 +0000
-Message-ID: <146128.rc749582397@nixpkgs.nixlore.dev>
-In-Reply-To: <146128.rc749519685@nixpkgs.nixlore.dev>
-References: <146128@nixpkgs.nixlore.dev> <146128.rc749519685@nixpkgs.nixlore.dev>
+Subject: Cannot build interactive test driver anymore
+Date: Mon, 15 Nov 2021 18:31:55 +0000
+Message-ID: <146169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146128#discussion_r749582397
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146169
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-> @@ -9,27 +9,30 @@
-> [...]
->      makeWrapper
->      pkg-config
->    ];
->  
-> -  buildInputs = [ libgit2 oniguruma ] ++ lib.optionals stdenv.isDarwin [
-> +  buildInputs = [ libgit2 oniguruma ] ++ (with xorg; [
-> +    libxcb
-> +  ]) ++ lib.optionals stdenv.isDarwin [
+### Describe the bug
+When building an interactive test driver with `driverInteractive` and running the generated binary, the test just runs without an interactivity.
 
-apparently libxcb is needed on darwin too
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-build nixos/tests/abc.nix -A driverInteractive`
+2. `result/bin/nixos-test-driver`
+3. Observe that the test just starts instead of displaying the interactive prompt.
+
+### Expected behavior
+
+I'd expect to be dropped into the interactive prompt.
+
+### Notify maintainers
+cc @roberth as someone who's touched `testing-python.nix` a lot.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146169
