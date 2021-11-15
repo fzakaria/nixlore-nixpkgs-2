@@ -1,66 +1,39 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python39Packages.types-typed-ast: init 1.4.4
-Date: Mon, 15 Nov 2021 00:40:56 +0000
-Message-ID: <146055.patch.5f2f409a2649@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python39Packages.mypy_extensions: little cleanup, add SuperSandro2000 as maintainer
+Date: Mon, 15 Nov 2021 00:40:57 +0000
+Message-ID: <146055.patch.a5691cfc9a57@nixpkgs.nixlore.dev>
 In-Reply-To: <146055@nixpkgs.nixlore.dev>
 References: <146055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146055/commits/5f2f409a2649da5b011ae8e490fe023657384bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146055/commits/a5691cfc9a577ebfa05b7b5c847db5f41de052c4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: @jnetod @veehaitch @nbraud
 ---
- .../types-typed-ast/default.nix               | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-typed-ast/default.nix
+ pkgs/development/python-modules/mypy/extensions.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-typed-ast/default.nix b/pkgs/development/python-modules/types-typed-ast/default.nix
-new file mode 100644
-index 000000000000..2ba006b578c4
---- /dev/null
-+++ b/pkgs/development/python-modules/types-typed-ast/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "types-typed-ast";
-+  version = "1.4.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "ffa0471e0ba19c4ea0cba0436d660871b5f5215854ea9ead3cb5b60f525af75a";
-+  };
-+
-+  # Module doesn't have tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "typed_ast-stubs" ];
-+
-+  meta = with lib; {
-+    description = "Typing stubs for typed-ast";
-+    homepage = "https://github.com/python/typeshed";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ superherointj veehaitch ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 10f51ae57722..791638675d27 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9534,6 +9534,8 @@ in {
+diff --git a/pkgs/development/python-modules/mypy/extensions.nix b/pkgs/development/python-modules/mypy/extensions.nix
+index 5992a6815d8e..e62fa4230fff 100644
+--- a/pkgs/development/python-modules/mypy/extensions.nix
++++ b/pkgs/development/python-modules/mypy/extensions.nix
+@@ -13,12 +13,12 @@ buildPythonPackage rec {
+     sha256 = "2d82818f5bb3e369420cb3c4060a7970edba416647068eb4c5343488a6c604a8";
+   };
  
-   types-toml = callPackage ../development/python-modules/types-toml { };
+-  propagatedBuildInputs = if pythonOlder "3.5" then [ typing ] else [ ];
++  propagatedBuildInputs = lib.optional (pythonOlder "3.5") typing;
  
-+  types-typed-ast = callPackage ../development/python-modules/types-typed-ast { };
-+
-   typesentry = callPackage ../development/python-modules/typesentry { };
- 
-   typesystem = callPackage ../development/python-modules/typesystem { };
+   meta = with lib; {
+     description = "Experimental type system extensions for programs checked with the mypy typechecker";
+-    homepage    = "http://www.mypy-lang.org";
+-    license     = licenses.mit;
+-    maintainers = with maintainers; [ martingms lnl7 ];
++    homepage = "http://www.mypy-lang.org";
++    license = licenses.mit;
++    maintainers = with maintainers; [ martingms lnl7 SuperSandro2000 ];
+   };
+ }
