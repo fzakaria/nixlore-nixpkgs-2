@@ -1,62 +1,41 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 95.0.4638.69 -> 96.0.4664.45
-Date: Mon, 15 Nov 2021 21:13:11 +0000
-Message-ID: <146184.patch.a39908a7cb0e@nixpkgs.nixlore.dev>
-In-Reply-To: <146184@nixpkgs.nixlore.dev>
-References: <146184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cbqn-standalone: fix installPhase on darwin
+Date: Mon, 15 Nov 2021 21:19:45 +0000
+Message-ID: <146185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146184/commits/a39908a7cb0e01c7d3c2f8a9199b14de6209f687
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146185
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/11/stable-channel-update-for-desktop.html
+###### Motivation for this change
+ZHF: #144627 @NixOS/nixos-release-managers
 
-This update includes 25 security fixes.
+I was extremely tempted to change the version string too to the standard `unstable-xxxx-xx-xx` but I'm sure it's weird for some reason. Problem is it includes characters that require escapes which is nasty.
 
-CVEs:
-CVE-2021-38007 CVE-2021-38008 CVE-2021-38009 CVE-2021-38006
-CVE-2021-38005 CVE-2021-38010 CVE-2021-38011 CVE-2021-38012
-CVE-2021-38013 CVE-2021-38014 CVE-2021-38015 CVE-2021-38016
-CVE-2021-38017 CVE-2021-38018 CVE-2021-38019 CVE-2021-38020
-CVE-2021-38021 CVE-2021-38022
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../browsers/chromium/upstream-info.json       | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 624dde9e1702..ca73b620cfbb 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,20 +1,20 @@
- {
-   "stable": {
--    "version": "95.0.4638.69",
--    "sha256": "1rzg48mbd5n75nq2rfwknyxpmfrddds199ic82c736kcgirpv8rq",
--    "sha256bin64": "1jhxm12sdlgvgnny0p56xsfyxd78mwn9qwc20c33qfvwxrzp9ajp",
-+    "version": "96.0.4664.45",
-+    "sha256": "01q4fsf2cbx6g9nnaihvc5jj3ap8jq2gf16pnhf7ixzbhgcnm328",
-+    "sha256bin64": "0546i4yd1jahv088hjxpq0jc393pscvl5ap3s2qw5jrybliyfd2g",
-     "deps": {
-       "gn": {
--        "version": "2021-08-11",
-+        "version": "2021-09-24",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "69ec4fca1fa69ddadae13f9e6b7507efa0675263",
--        "sha256": "031znmkbm504iim5jvg3gmazj4qnkfc7zg8aymjsij18fhf7piz0"
-+        "rev": "0153d369bbccc908f4da4993b1ba82728055926a",
-+        "sha256": "0y4414h8jqsbz5af6pn91c0vkfp4s281s85g992xfyl785c5zbsi"
-       }
-     },
-     "chromedriver": {
--      "version": "95.0.4638.54",
--      "sha256_linux": "0p228x7w423p3zqwfdba2jj4x4gkxz4267qzzswpba335p3k1nyk",
--      "sha256_darwin": "1yxi8c18fa07w8kdm63v4663lhgx1y56957bkqb7hf459bzz594l"
-+      "version": "96.0.4664.35",
-+      "sha256_linux": "0iq129a4mj4sjs08s68n82wd8563sw8196xda27wk3pfpprr23db",
-+      "sha256_darwin": "1prc7zbgnljqz2d89clpk5c0y48r79zmb9in4vinf3j6p2rxn0vy"
-     }
-   },
-   "beta": {
+GitHub: https://github.com/NixOS/nixpkgs/pull/146185
+base-commit: 5e15d5da4abb74f0dd76967044735c70e94c5af1
