@@ -1,22 +1,21 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parquet-tools: init at 0.2.9
-Date: Sun, 14 Nov 2021 20:56:48 +0000
-Message-ID: <142562.rc748907820@nixpkgs.nixlore.dev>
-In-Reply-To: <142562.patch.c63fe7393151@nixpkgs.nixlore.dev>
-References: <142562@nixpkgs.nixlore.dev> <142562.patch.c63fe7393151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: init at 2.3.2
+Date: Mon, 15 Nov 2021 04:05:00 +0000
+Message-ID: <142697.c968516783@nixpkgs.nixlore.dev>
+In-Reply-To: <142697@nixpkgs.nixlore.dev>
+References: <142697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142562#discussion_r748907820
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142697#issuecomment-968516783
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5465,6 +5465,8 @@ in {
->  
->    parquet = callPackage ../development/python-modules/parquet { };
->  
-> +  parquet-tools = callPackage ../development/python-modules/parquet-tools { };
+**Reminder: Please review!**
 
-Sorry for not realizing this earlier, but this piece of software is unlikely to be useful as a library. So it should be using `buildPythonApplication`, the `pythonPackages.parquet-tools` attribute should be removed and the nix file moved out of pkgs/development/python-modules.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
