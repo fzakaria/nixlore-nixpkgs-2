@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] wrapFirefox: fix icon linking for Thunderbird
-Date: Mon, 15 Nov 2021 15:57:57 +0000
-Message-ID: <146160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrapFirefox: fix icon linking for Thunderbird
+Date: Mon, 15 Nov 2021 15:57:58 +0000
+Message-ID: <146160.patch.0e321435644f@nixpkgs.nixlore.dev>
+In-Reply-To: <146160@nixpkgs.nixlore.dev>
+References: <146160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146160/commits/0e321435644fbe3c482677507869adb0c40522c7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #145858.
+Firefox has its icons in
+`/lib/firefox-bin-*/browser/chrome/icons/default` while Thunderbird has
+`/lib/thunderbird/chrome/icons/default`.
 
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+Fixes https://github.com/NixOS/nixpkgs/pull/143942#issuecomment-963418080.
 
+(cherry picked from commit 881d3fae720f51142cc0f0f5f9bc533b6e83af23)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146160
-base-commit: 3766a8f7f41158ac37595466b8d58d4f3d7c39dc
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index f338a41be716..ab85fa5648a7 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -285,7 +285,7 @@ let
+         else
+             for res in 16 32 48 64 128; do
+             mkdir -p "$out/share/icons/hicolor/''${res}x''${res}/apps"
+-            icon=( "${browser}/lib/"*"/browser/chrome/icons/default/default''${res}.png" )
++            icon=$( find "${browser}/lib/" -name "default''${res}.png" )
+               if [ -e "$icon" ]; then ln -s "$icon" \
+                 "$out/share/icons/hicolor/''${res}x''${res}/apps/${browserName}.png"
+               fi
