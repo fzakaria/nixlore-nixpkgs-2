@@ -1,27 +1,17 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.6.6 -> 1.7.1
-Date: Mon, 15 Nov 2021 18:42:55 +0000
-Message-ID: <146128.rc749589828@nixpkgs.nixlore.dev>
-In-Reply-To: <146128.rc749519685@nixpkgs.nixlore.dev>
-References: <146128@nixpkgs.nixlore.dev> <146128.rc749519685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: 4.4.0 -> 4.4.1
+Date: Mon, 15 Nov 2021 18:54:09 +0000
+Message-ID: <146170.r806436452@nixpkgs.nixlore.dev>
+In-Reply-To: <146170@nixpkgs.nixlore.dev>
+References: <146170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146128#discussion_r749589828
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146170#pullrequestreview-806436452
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-> @@ -9,27 +9,30 @@
-> [...]
->      makeWrapper
->      pkg-config
->    ];
->  
-> -  buildInputs = [ libgit2 oniguruma ] ++ lib.optionals stdenv.isDarwin [
-> +  buildInputs = [ libgit2 oniguruma ] ++ (with xorg; [
-> +    libxcb
-> +  ]) ++ lib.optionals stdenv.isDarwin [
+Changes requested.
 
-made both changes: `all-packages.nix` and the respective build input list.
+GTK 4.5 is an unstable version and IIRC, there is a serious regression breaking layout of labels.
