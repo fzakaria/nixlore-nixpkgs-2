@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.qcs-api-client: 0.15.0 -> 0.16.0
-Date: Mon, 15 Nov 2021 06:17:15 +0000
-Message-ID: <146083.patch.9c33e5aad9fb@nixpkgs.nixlore.dev>
-In-Reply-To: <146083@nixpkgs.nixlore.dev>
-References: <146083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/tests/mtp: init
+Date: Mon, 15 Nov 2021 06:24:44 +0000
+Message-ID: <146084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146083/commits/9c33e5aad9fbae6b716afb1e196ed32171beed40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146084
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qcs-api-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/qcs-api-client/default.nix b/pkgs/development/python-modules/qcs-api-client/default.nix
-index e1f09a28c23c..8477ce29b745 100644
---- a/pkgs/development/python-modules/qcs-api-client/default.nix
-+++ b/pkgs/development/python-modules/qcs-api-client/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "qcs-api-client";
--  version = "0.15.0";
-+  version = "0.16.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-NzfHemIYQq2quYs3RNKF7NHfR6Vi8Sx4eRTVT2pTEYk=";
-+    sha256 = "4ac6cf55e414494095ac1e1258f5700fed8eefa37d3b8da80264bd674cbfac43";
-   };
- 
-   propagatedBuildInputs = [
+Adds a fully fledged NixOS VM integration test which uses jmtpfs and gvfs to test the functionality of MTP inside of NixOS. It uses USB device emulation in QEMU to create MTP device(s) which can be tested against.
+
+This was motivated by https://github.com/NixOS/nixpkgs/issues/145824, since MTP broke and my friend was unable to interact with his Android Phone in NixOS, seemingly due to the libmtp 1.1.19 upgrade.
+
+This NixOS test proves that upgrading to libmtp 1.1.19 is not the cause of the regression, as the test will fail on 7b06961 (the commit that introduced 1.1.19), and also fail on 946ea034cdd7d948119486f1f7726b4c8a937a88 (the commit prior to the upgrade to 1.1.19)
+
+I have prepared three branches so that viewers of this PR can test for themselves:
+
+##### Running this test on `nixos-21.05` (working)
+`nix build github:matthewcroughan/nixpkgs/basedOn21.05#nixosTests.mtp -L`
+##### Before the update to libmtp-1.1.19 (broken)
+`nix build github:matthewcroughan/nixpkgs/before-libmtp-1.1.19#nixosTests.mtp -L`
+##### After the update to libmtp-1.1.19 (broken)
+`nix build github:matthewcroughan/nixpkgs/after-libmtp-1.1.19#nixosTests.mtp -L`
+
+Co-authored-by: nixinator <33lockdown33@protonmail.com>
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146084
+base-commit: 33d85a8e2468f7bbda6ec86b01429cab67559360
