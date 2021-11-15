@@ -1,39 +1,31 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.pylsp_mypy: disable test test_multiple_workspaces
-Date: Mon, 15 Nov 2021 00:41:02 +0000
-Message-ID: <146055.patch.b6e1eeb9e4cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python39Packages.python-language-server: mark broken
+Date: Mon, 15 Nov 2021 00:41:03 +0000
+Message-ID: <146055.patch.8af91e5588a9@nixpkgs.nixlore.dev>
 In-Reply-To: <146055@nixpkgs.nixlore.dev>
 References: <146055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146055/commits/b6e1eeb9e4cdf71d89439215bf0a61c7a37ba33a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146055/commits/8af91e5588a9ecbe9e39d4a1d6c50ee9d1847d6a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylsp-mypy/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/python-language-server/default.nix           | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pylsp-mypy/default.nix b/pkgs/development/python-modules/pylsp-mypy/default.nix
-index a7d13bb32a2f..e1d7ddff298d 100644
---- a/pkgs/development/python-modules/pylsp-mypy/default.nix
-+++ b/pkgs/development/python-modules/pylsp-mypy/default.nix
-@@ -20,10 +20,16 @@ buildPythonPackage rec {
-     sha256 = "1d119csj1k5m9j0f7wdvpvnd02h548css6ybxqah92nk2v0rjscr";
+diff --git a/pkgs/development/python-modules/python-language-server/default.nix b/pkgs/development/python-modules/python-language-server/default.nix
+index f022eba58571..a201633e0633 100644
+--- a/pkgs/development/python-modules/python-language-server/default.nix
++++ b/pkgs/development/python-modules/python-language-server/default.nix
+@@ -84,6 +84,8 @@ buildPythonPackage rec {
+     homepage = "https://github.com/palantir/python-language-server";
+     description = "An implementation of the Language Server Protocol for Python";
+     license = licenses.mit;
++    # not compatible with jedi 0.18.0
++    broken = true;
+     maintainers = [ ];
    };
- 
-+  disabledTests = [
-+    "test_multiple_workspaces"
-+  ];
-+
-   checkInputs = [ pytestCheckHook mock ];
- 
-   propagatedBuildInputs = [ mypy python-lsp-server ];
- 
-+  pythonImportsCheck = [ "pylsp_mypy" ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/Richardk2n/pylsp-mypy";
-     description = "Mypy plugin for the Python LSP Server";
+ }
