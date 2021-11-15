@@ -1,124 +1,42 @@
-From: "Sebastian Ullrich" <sebasti@nullri.ch>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elan: wrap embedded linker
-Date: Mon, 15 Nov 2021 16:17:19 +0000
-Message-ID: <146162.patch.f8bbc587eb2d@nixpkgs.nixlore.dev>
-In-Reply-To: <146162@nixpkgs.nixlore.dev>
-References: <146162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] la-capitaine-icon-theme: init at 0.6.2
+Date: Mon, 15 Nov 2021 16:17:32 +0000
+Message-ID: <146163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146162/commits/f8bbc587eb2dbd1e7168b59cd0bb0d5aef89d2da
-X-GitHub-Login: Kha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146163
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-dynamically-patchelf-binaries.patch  | 43 ++++++++-----------
- .../science/logic/elan/default.nix            | 14 ++----
- 2 files changed, 23 insertions(+), 34 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch b/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch
-index 48b1263e7961..dc76305bd749 100644
---- a/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch
-+++ b/pkgs/applications/science/logic/elan/0001-dynamically-patchelf-binaries.patch
-@@ -1,24 +1,19 @@
- diff --git a/src/elan-dist/src/component/package.rs b/src/elan-dist/src/component/package.rs
--index c51e76d..d0a26d7 100644
-+index c51e76d..ae8159e 100644
- --- a/src/elan-dist/src/component/package.rs
- +++ b/src/elan-dist/src/component/package.rs
--@@ -56,11 +56,35 @@ fn unpack_without_first_dir<R: Read>(archive: &mut tar::Archive<R>, path: &Path)
-+@@ -56,6 +56,30 @@ fn unpack_without_first_dir<R: Read>(archive: &mut tar::Archive<R>, path: &Path)
-          entry
-              .unpack(&full_path)
-              .chain_err(|| ErrorKind::ExtractingPackage)?;
--+        nix_patchelf_if_needed(&full_path);
--     }
-- 
--     Ok(())
-- }
-- 
--+fn nix_patchelf_if_needed(dest_path: &Path) {
--+    let (is_bin, is_lib) = if let Some(p) = dest_path.parent() {
--+        (p.ends_with("bin"), p.ends_with("lib"))
--+    } else {
--+        (false, false)
--+    };
-++        nix_patch_if_needed(&full_path)?;
-++    }
-++
-++    Ok(())
-++}
- +
-++fn nix_patch_if_needed(dest_path: &Path) -> Result<()> {
-++    let is_bin = matches!(dest_path.parent(), Some(p) if p.ends_with("bin"));
- +    if is_bin {
- +        let _ = ::std::process::Command::new("@patchelf@/bin/patchelf")
- +            .arg("--set-interpreter")
-@@ -26,15 +21,15 @@ index c51e76d..d0a26d7 100644
- +            .arg(dest_path)
- +            .output();
- +    }
--+    else if is_lib {
--+        let _ = ::std::process::Command::new("@patchelf@/bin/patchelf")
--+            .arg("--set-rpath")
--+            .arg("@libPath@")
--+            .arg(dest_path)
--+            .output();
--+    }
--+}
- +
-- #[derive(Debug)]
-- pub struct ZipPackage<'a>(temp::Dir<'a>);
-++    if dest_path.extension() == Some(::std::ffi::OsStr::new("lld")) {
-++        use std::os::unix::fs::PermissionsExt;
-++        let new_path = dest_path.with_extension("orig");
-++        ::std::fs::rename(dest_path, &new_path)?;
-++        ::std::fs::write(dest_path, format!(r#"#! @shell@
-++exec -a "$0" {} "$@" --dynamic-linker=@dynamicLinker@
-++"#, new_path.to_str().unwrap()))?;
-++        ::std::fs::set_permissions(dest_path, ::std::fs::Permissions::from_mode(0o755))?;
-+     }
-  
-+     Ok(())
-diff --git a/pkgs/applications/science/logic/elan/default.nix b/pkgs/applications/science/logic/elan/default.nix
-index a5709b69fbb8..cc4f0680de3e 100644
---- a/pkgs/applications/science/logic/elan/default.nix
-+++ b/pkgs/applications/science/logic/elan/default.nix
-@@ -1,9 +1,5 @@
--{ stdenv, lib, runCommand, patchelf, makeWrapper, pkg-config, curl
--, openssl, gmp, zlib, fetchFromGitHub, rustPlatform, libiconv }:
--
--let
--  libPath = lib.makeLibraryPath [ gmp ];
--in
-+{ stdenv, lib, runCommand, patchelf, makeWrapper, pkg-config, curl, runtimeShell
-+, openssl, zlib, fetchFromGitHub, rustPlatform, libiconv }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "elan";
-@@ -32,13 +28,13 @@ rustPlatform.buildRustPackage rec {
-     (runCommand "0001-dynamically-patchelf-binaries.patch" {
-         CC = stdenv.cc;
-         patchelf = patchelf;
--        libPath = "$ORIGIN/../lib:${libPath}";
-+        shell = runtimeShell;
-       } ''
-      export dynamicLinker=$(cat $CC/nix-support/dynamic-linker)
-      substitute ${./0001-dynamically-patchelf-binaries.patch} $out \
-        --subst-var patchelf \
-        --subst-var dynamicLinker \
--       --subst-var libPath
-+       --subst-var shell
-     '')
-   ];
- 
-@@ -50,8 +46,6 @@ rustPlatform.buildRustPackage rec {
-     done
-     popd
- 
--    wrapProgram $out/bin/elan --prefix "LD_LIBRARY_PATH" : "${libPath}"
--
-     # tries to create .elan
-     export HOME=$(mktemp -d)
-     mkdir -p "$out/share/"{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
+Add [la-capitaine-icon-theme](https://github.com/keeferrourke/la-capitaine-icon-theme).
+
+> La Capitaine is an icon pack designed to integrate with most desktop environments. The set of icons takes inspiration from the latest iterations of macOS and Google's Material Design.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146163
+base-commit: 5d668532817efe26c693479b14076b7f3a6c40d4
