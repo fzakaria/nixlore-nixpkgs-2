@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] google-cloud-sdk: 362.0.0 -> 365.0.0 and add update script
-Date: Mon, 15 Nov 2021 17:34:50 +0000
-Message-ID: <145346.rc749543742@nixpkgs.nixlore.dev>
-In-Reply-To: <145346.rc747474892@nixpkgs.nixlore.dev>
-References: <145346@nixpkgs.nixlore.dev> <145346.rc747474892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flex-ndax: 0.1-20210714.0 -> 0.2-20211111.0
+Date: Mon, 15 Nov 2021 17:36:38 +0000
+Message-ID: <145500.merged.1636997798@nixpkgs.nixlore.dev>
+In-Reply-To: <145500@nixpkgs.nixlore.dev>
+References: <145500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145346#discussion_r749543742
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145500
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-> @@ -17,39 +17,15 @@ let
-> [...]
-> +  data = import ./data.nix { };
-> +  sources = system:
-> +    data.googleCloudSdkPkgs.${system} or (throw "Unsupported system: ${system}");
->  
->  in stdenv.mkDerivation rec {
->    pname = "google-cloud-sdk";
-> -  version = "362.0.0";
-> +  version = data.version;
-
-other than this, the diff LGTM
+Merged into master as b0657ddc91101c625d2cba64b6b3d22350062f39.
