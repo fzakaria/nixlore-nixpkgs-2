@@ -1,56 +1,27 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_sysprof:_3.42.0_=E2=86=92_3.42.1?=
-Date: Mon, 15 Nov 2021 05:28:34 +0000
-Message-ID: <146078.patch.b3139e4e9e49@nixpkgs.nixlore.dev>
-In-Reply-To: <146078@nixpkgs.nixlore.dev>
-References: <146078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GNOME Updates
+Date: Mon, 15 Nov 2021 05:29:14 +0000
+Message-ID: <146078.rc749014203@nixpkgs.nixlore.dev>
+In-Reply-To: <146078.patch.9e2114fadef8@nixpkgs.nixlore.dev>
+References: <146078@nixpkgs.nixlore.dev> <146078.patch.9e2114fadef8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146078/commits/b3139e4e9e4928ef6728402bee9fc152de7ec009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146078#discussion_r749014203
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/profiling/sysprof/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+> @@ -31,27 +30,20 @@
+> [...]
+>      })
+> -  ] ++ lib.optionals (stdenv.hostPlatform.isi686) [
+> -    # Upstream: https://gitlab.gnome.org/GNOME/tracker/-/issues/332
+> -    (fetchpatch {
+> -      name = "i686-test.patch";
+> -      url = "https://gitlab.gnome.org/GNOME/tracker/-/commit/af707181a2c492a794daec7ce3f3062d67ffd9dc.patch";
+> -      sha256 = "sha256-KOdkTy79w3oiQILrPG00UVrv+VBjAk4Y868I8jtifqk=";
+> -    })
 
-diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
-index 7bcf387202ef..319212da7705 100644
---- a/pkgs/development/tools/profiling/sysprof/default.nix
-+++ b/pkgs/development/tools/profiling/sysprof/default.nix
-@@ -2,7 +2,6 @@
- , lib
- , desktop-file-utils
- , fetchurl
--, fetchpatch
- , gettext
- , glib
- , gtk3
-@@ -22,23 +21,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sysprof";
--  version = "3.42.0";
-+  version = "3.42.1";
- 
-   outputs = [ "out" "lib" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "PBbgPv3+XT5xxNI5xndBrTf3LOiXHi9/rxaNvV6T6IY=";
-+    sha256 = "F5a4FATudf0eus9URkrXr/6/YvKFHu9STZ+OrAxKIAE=";
-   };
- 
--  patches = [
--    # Fix missing unistd.h include.
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/sysprof/commit/b113c89af1de2f87589175795a197f6384852a78.patch";
--      sha256 = "3Q8d6IZYNJl/vbyzRgoRR2sdl4aRkbcKPeVjSSqxb98=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     desktop-file-utils
-     gettext
+Upstreamed and part of 3.2.1
