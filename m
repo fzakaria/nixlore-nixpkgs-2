@@ -1,20 +1,17 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimwiki-markdown: 0.3.3 -> 0.4.0
+Subject: Re: [PATCH 0/1] tea: 0.7.1 -> 0.8.0
 Date: Mon, 15 Nov 2021 15:18:38 +0000
-Message-ID: <146148.r806200655@nixpkgs.nixlore.dev>
-In-Reply-To: <146148@nixpkgs.nixlore.dev>
-References: <146148@nixpkgs.nixlore.dev>
+Message-ID: <146150.c969014332@nixpkgs.nixlore.dev>
+In-Reply-To: <146150@nixpkgs.nixlore.dev>
+References: <146150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146148#pullrequestreview-806200655
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146150#issuecomment-969014332
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-(looks like I commented faster than ofborg)
-Not so important, but there is a deprecation which will effect the configuration of the plugin. Not sure if we have a way to notify users like home-manager though.
-
-Reviewed-by: seqizz <seqizz@users.noreply.github.com>
+Result of nixpkgs-review run on x86_64-linux
+1 package built:
+- tea
