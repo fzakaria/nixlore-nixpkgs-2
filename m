@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.packaging: 20.9 -> 21.3
-Date: Mon, 15 Nov 2021 17:04:41 +0000
-Message-ID: <145735.c969118207@nixpkgs.nixlore.dev>
-In-Reply-To: <145735@nixpkgs.nixlore.dev>
-References: <145735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxlsxwriter: 1.1.3 -> 1.1.4
+Date: Mon, 15 Nov 2021 17:21:57 +0000
+Message-ID: <145561.merged.1636996917@nixpkgs.nixlore.dev>
+In-Reply-To: <145561@nixpkgs.nixlore.dev>
+References: <145561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145735#issuecomment-969118207
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145561
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a breaking staging change. We will need to wait til after the next staging-next cycle to merge it:
-
-https://discourse.nixos.org/t/lets-have-a-great-21-11-release-cycle/15262/3?
+Merged into master as 258ae34a99e8e4c7773d6cf86a27fecfa9f31028.
