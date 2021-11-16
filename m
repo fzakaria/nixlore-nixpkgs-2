@@ -1,74 +1,40 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] libretro.play: fix build
-Date: Tue, 16 Nov 2021 20:11:19 +0000
-Message-ID: <146295.patch.1bf3720f78f0@nixpkgs.nixlore.dev>
-In-Reply-To: <146295@nixpkgs.nixlore.dev>
-References: <146295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.0-13 -> 7.1.0-14
+Date: Tue, 16 Nov 2021 20:23:49 +0000
+Message-ID: <146296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146295/commits/1bf3720f78f06c7a7db90bce5fd2c4774ced8ddd
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146296
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/retroarch/cores.nix   | 1 -
- pkgs/misc/emulators/retroarch/hashes.json | 6 +++---
- pkgs/misc/emulators/retroarch/update.py   | 6 ++----
- 3 files changed, 5 insertions(+), 8 deletions(-)
+[Changelog](https://github.com/ImageMagick/ImageMagick/blob/main/ChangeLog)
 
-diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index 8880ef46798c..c7b94e29589a 100644
---- a/pkgs/misc/emulators/retroarch/cores.nix
-+++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -612,7 +612,6 @@ in
-     makefile = "Makefile";
-     cmakeFlags = [ "-DBUILD_PLAY=OFF -DBUILD_LIBRETRO_CORE=ON" ];
-     postBuild = "mv Source/ui_libretro/play_libretro${stdenv.hostPlatform.extensions.sharedLibrary} play_libretro${stdenv.hostPlatform.extensions.sharedLibrary}";
--    broken = true; # since 2021-01-03
-   };
- 
-   ppsspp = mkLibRetroCore {
-diff --git a/pkgs/misc/emulators/retroarch/hashes.json b/pkgs/misc/emulators/retroarch/hashes.json
-index 541881c9ed0e..a849a37bfab4 100644
---- a/pkgs/misc/emulators/retroarch/hashes.json
-+++ b/pkgs/misc/emulators/retroarch/hashes.json
-@@ -357,10 +357,10 @@
-         "fetchSubmodules": true
-     },
-     "play": {
--        "owner": "libretro",
-+        "owner": "jpd002",
-         "repo": "Play-",
--        "rev": "884ae3b96c631f235cd18b2643d1f318fa6951fb",
--        "sha256": "zK1GRt3Rp9DsGmr0EvRfI/F1FzHc/afjFsATKIGYN1U=",
-+        "rev": "b8e16159734c2068db0f2f12b11bc16ef55058ce",
-+        "sha256": "qjp1rEjmDAAB2wXITA3lAS+ERJuZinoneJToYiYRi/w=",
-         "fetchSubmodules": true
-     },
-     "ppsspp": {
-diff --git a/pkgs/misc/emulators/retroarch/update.py b/pkgs/misc/emulators/retroarch/update.py
-index f560420c38bf..db43db13575f 100755
---- a/pkgs/misc/emulators/retroarch/update.py
-+++ b/pkgs/misc/emulators/retroarch/update.py
-@@ -61,7 +61,7 @@ CORES = {
-     "parallel-n64": {"repo": "parallel-n64"},
-     "pcsx_rearmed": {"repo": "pcsx_rearmed"},
-     "picodrive": {"repo": "picodrive", "fetch_submodules": True},
--    "play": {"repo": "Play-", "fetch_submodules": True},
-+    "play": {"repo": "Play-", "owner": "jpd002", "fetch_submodules": True},
-     "ppsspp": {"repo": "ppsspp", "owner": "hrydgard", "fetch_submodules": True},
-     "prboom": {"repo": "libretro-prboom"},
-     "prosystem": {"repo": "prosystem-libretro"},
-@@ -116,9 +116,7 @@ def get_repo_hashes():
-     repo_hashes = {}
- 
-     for core, repo in CORES.items():
--        info(
--            f"Getting repo hash for '{core}'...",
--        )
-+        info(f"Getting repo hash for '{core}'...")
-         repo_hashes[core] = get_repo_hash(**repo)
- 
-     return repo_hashes
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146296
+base-commit: c3660247776a57e788e848a2b2f20f5d23ef9c91
