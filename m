@@ -1,23 +1,23 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/35] stdenv: enable failglob
-Date: Tue, 16 Nov 2021 13:13:43 +0000
-Message-ID: <142860.rc750259401@nixpkgs.nixlore.dev>
-In-Reply-To: <142860.rc748323974@nixpkgs.nixlore.dev>
-References: <142860@nixpkgs.nixlore.dev> <142860.rc748323974@nixpkgs.nixlore.dev>
+Date: Tue, 16 Nov 2021 13:14:04 +0000
+Message-ID: <142860.rc750259717@nixpkgs.nixlore.dev>
+In-Reply-To: <142860.rc736611076@nixpkgs.nixlore.dev>
+References: <142860@nixpkgs.nixlore.dev> <142860.rc736611076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860#discussion_r750259401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860#discussion_r750259717
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-> @@ -341,11 +341,12 @@ stdenv.mkDerivation {
->        echo "-no_uuid" >> $out/nix-support/libc-ldflags-before
->      ''
->  
-> -    + ''
-> +    + optionalString (!stdenv.targetPlatform.isMusl) ''
+> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+> @@ -80,7 +80,7 @@ stdenv.mkDerivation (rec {
+>      # Darwin; others time it installs as a .dylib.  I haven't yet figured out
+>      # what causes this difference.
+>    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> -    for file in $out/lib/*.so* $out/lib/*.dylib* ; do
+> +    for file in $out/lib/*.dylib* ; do
 
-trying to remove this completely for now.
+I tried removing the trailing *
