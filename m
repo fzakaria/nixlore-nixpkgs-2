@@ -1,45 +1,38 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "zfs: unlock for 5.15"
-Date: Tue, 16 Nov 2021 22:13:51 +0000
-Message-ID: <146310.patch.28289f34ece9@nixpkgs.nixlore.dev>
-In-Reply-To: <146310@nixpkgs.nixlore.dev>
-References: <146310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.uamqp: 1.4.1 -> 1.4.3
+Date: Tue, 16 Nov 2021 22:14:51 +0000
+Message-ID: <146311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146310/commits/28289f34ece9ba0cd1524b6f3f84fff4f09e3d35
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146311
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 86e057aa5b6b44aa20b65ed194ec359e897bd89d.
----
- pkgs/os-specific/linux/zfs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 818452ba2013..8e2345ec3a4e 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -215,8 +215,8 @@ in {
-   # to be adapted
-   zfsStable = common {
-     # check the release notes for compatible kernels
--    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.16";
--    latestCompatibleLinuxPackages = linuxPackages_5_15;
-+    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.15";
-+    latestCompatibleLinuxPackages = linuxPackages_5_14;
- 
-     # this package should point to the latest release.
-     version = "2.1.1";
-@@ -226,8 +226,8 @@ in {
- 
-   zfsUnstable = common {
-     # check the release notes for compatible kernels
--    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.16";
--    latestCompatibleLinuxPackages = linuxPackages_5_15;
-+    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.15";
-+    latestCompatibleLinuxPackages = linuxPackages_5_14;
- 
-     # this package should point to a version / git revision compatible with the latest kernel release
-     # IMPORTANT: Always use a tagged release candidate or commits from the
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146311
+base-commit: 59e5ab0290d338f6613506bf8445c7be972d1e8d
