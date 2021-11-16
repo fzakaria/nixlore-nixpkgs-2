@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: add passthru.dart
-Date: Tue, 16 Nov 2021 21:45:34 +0000
-Message-ID: <146280.merged.1637099134@nixpkgs.nixlore.dev>
-In-Reply-To: <146280@nixpkgs.nixlore.dev>
-References: <146280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seexpr: 2.11 -> 3.0.1
+Date: Tue, 16 Nov 2021 21:48:51 +0000
+Message-ID: <146264.c970708767@nixpkgs.nixlore.dev>
+In-Reply-To: <146264@nixpkgs.nixlore.dev>
+References: <146264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146280
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146264#issuecomment-970708767
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 369948117f3aa91914ebb0f72b6619fdb6586089.
+```
+cmakeFlags = [ "-DENABLE_SSE4=OFF" ];
+```
+
+Fixes things on aarch64. TBH you may as well set it universally, because we can't guarantee the target system will have sse4 (I think our compiler wrappers might strip the sse4 enablement anyway)
