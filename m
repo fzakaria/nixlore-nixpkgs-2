@@ -1,50 +1,33 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/43] vaultwarden: use buildFeatures
-Date: Tue, 16 Nov 2021 13:40:17 +0000
-Message-ID: <146243.patch.b356c37023a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/43] selene: use buildNoDefaultFeatures
+Date: Tue, 16 Nov 2021 13:40:18 +0000
+Message-ID: <146243.patch.6189ca3ad4bd@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/b356c37023a7015133fd0746f51b9b470338bc4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/6189ca3ad4bda88fbb392684f569c1b505a09de9
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/vaultwarden/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/development/tools/selene/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
-index 6bdf428b199b..77ec5a1e8132 100644
---- a/pkgs/tools/security/vaultwarden/default.nix
-+++ b/pkgs/tools/security/vaultwarden/default.nix
-@@ -3,10 +3,7 @@
- , libiconv, Security, CoreServices
- , dbBackend ? "sqlite", libmysqlclient, postgresql }:
+diff --git a/pkgs/development/tools/selene/default.nix b/pkgs/development/tools/selene/default.nix
+index 2f6e731ea332..dd936781d9d9 100644
+--- a/pkgs/development/tools/selene/default.nix
++++ b/pkgs/development/tools/selene/default.nix
+@@ -26,9 +26,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = lib.optional robloxSupport openssl
+     ++ lib.optional (robloxSupport && stdenv.isDarwin) Security;
  
--let
--  featuresFlag = "--features ${dbBackend}";
+-  cargoBuildFlags = lib.optional (!robloxSupport) "--no-default-features";
 -
--in rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
-   version = "1.23.0";
+-  cargoTestFlags = cargoBuildFlags;
++  buildNoDefaultFeatures = !robloxSupport;
  
-@@ -35,14 +32,7 @@ in rustPlatform.buildRustPackage rec {
-   # This may be removed if https://github.com/dani-garcia/vaultwarden/issues/712 is fixed.
-   RUSTC_BOOTSTRAP = 1;
- 
--  cargoBuildFlags = [ featuresFlag ];
--
--  checkPhase = ''
--    runHook preCheck
--    echo "Running cargo cargo test ${featuresFlag} -- ''${checkFlags} ''${checkFlagsArray+''${checkFlagsArray[@]}}"
--    cargo test ${featuresFlag} -- ''${checkFlags} ''${checkFlagsArray+"''${checkFlagsArray[@]}"}
--    runHook postCheck
--  '';
-+  buildFeatures = dbBackend;
- 
-   passthru.tests = nixosTests.vaultwarden;
- 
+   meta = with lib; {
+     description = "A blazing-fast modern Lua linter written in Rust";
