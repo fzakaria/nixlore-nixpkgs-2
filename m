@@ -1,27 +1,17 @@
-From: "thornycrackers" <thornycrackers@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add mani cli tool
-Date: Tue, 16 Nov 2021 21:06:31 +0000
-Message-ID: <146157.rc750661908@nixpkgs.nixlore.dev>
-In-Reply-To: <146157.rc750640609@nixpkgs.nixlore.dev>
-References: <146157@nixpkgs.nixlore.dev> <146157.rc750640609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] retroarch: 1.8.5 -> 1.9.2
+Date: Tue, 16 Nov 2021 21:09:54 +0000
+Message-ID: <146295.c970681235@nixpkgs.nixlore.dev>
+In-Reply-To: <146295@nixpkgs.nixlore.dev>
+References: <146295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146157#discussion_r750661908
-X-GitHub-Login: thornycrackers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146295#issuecomment-970681235
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/mani/default.nix b/pkgs/development/tools/mani/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  nativeBuildInputs = [ installShellFiles makeWrapper ];
-> +
-> +  postInstall = ''
-> +    installShellCompletion --cmd dyff \
-> +      --bash <($out/bin/dyff completion bash) \
-> +      --fish <($out/bin/dyff completion fish) \
-> +      --zsh <($out/bin/dyff completion zsh)
-> +    wrapProgram $out/bin/mani \
-
-updated.
+Need some help here:
+- The cores appear on the `retroarch` (after doing a `retroarch.override { cores = with libretro; [...] };` but I can't them to start a game (they don't appear on the available cores).
+- ~~`retroarch` itself is missing resource files (so no icons, wrong font, etc)~~ (also happening on `master`, using `Update Assets` from the menu fixes it).
