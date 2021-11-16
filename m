@@ -1,19 +1,23 @@
-From: "thornycrackers" <thornycrackers@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add mani cli tool
-Date: Tue, 16 Nov 2021 18:34:12 +0000
-Message-ID: <146157.c970556321@nixpkgs.nixlore.dev>
-In-Reply-To: <146157@nixpkgs.nixlore.dev>
-References: <146157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: automatically enable microcode updates
+Date: Tue, 16 Nov 2021 18:36:17 +0000
+Message-ID: <146179.rc750557559@nixpkgs.nixlore.dev>
+In-Reply-To: <146179.rc750209097@nixpkgs.nixlore.dev>
+References: <146179@nixpkgs.nixlore.dev> <146179.rc750209097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146157#issuecomment-970556321
-X-GitHub-Login: thornycrackers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146179#discussion_r750557559
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto That's a great suggestion. I added a snippet that I found in another go package called `jump` to generate the autocomplete.
+> diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+> @@ -111,6 +116,9 @@ sub hasCPUFeature {
+>  push @kernelModules, "kvm-intel" if hasCPUFeature "vmx";
+>  push @kernelModules, "kvm-amd" if hasCPUFeature "svm";
+>  
+> +push @attrs, "hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;" if cpuManufacturer "AuthenticAMD";
+> +push @attrs, "hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;" if cpuManufacturer "GenuineIntel";
 
-@legendofmiracles  Updates applied from your suggestions.
-
-Thank you both for the review. I am struggling to verify that the changes work correctly though. For the autocomplete I tried `nix-env -f $NIXPKGS -iA mani` but I wasn't able to get the autocomplete to work. To test the git change I tried uninstalling git locally and then adding the `buildInputs` but mani wouldn't actually clone repos unless I specifically had git installed. I'm still fairly new to packaging so your feedback is appreciated.
+Agreed, right now we assume that all intel CPUs are desktop cpus but than there are xeons
