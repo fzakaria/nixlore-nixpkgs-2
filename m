@@ -1,19 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 91.3.0 -> 91.3.1
-Date: Tue, 16 Nov 2021 12:28:10 +0000
-Message-ID: <146143.r807232572@nixpkgs.nixlore.dev>
-In-Reply-To: <146143@nixpkgs.nixlore.dev>
-References: <146143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tailscale: init at 0.1.2
+Date: Tue, 16 Nov 2021 12:29:13 +0000
+Message-ID: <146236.c970225688@nixpkgs.nixlore.dev>
+In-Reply-To: <146236@nixpkgs.nixlore.dev>
+References: <146236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146143#pullrequestreview-807232572
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146236#issuecomment-970225688
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 146236` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No issues encountered so far.
+  2 packages built:
 
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+- python38Packages.tailscale
+- python39Packages.tailscale
