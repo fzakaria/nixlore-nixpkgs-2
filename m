@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] TEST: reformat all nix files with nixpkgs-fmt
-Date: Tue, 16 Nov 2021 12:21:05 +0000
-Message-ID: <121490.c970217993@nixpkgs.nixlore.dev>
-In-Reply-To: <121490@nixpkgs.nixlore.dev>
-References: <121490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/contributing: clarify pname in package naming
+Date: Tue, 16 Nov 2021 12:21:07 +0000
+Message-ID: <121249.c970218012@nixpkgs.nixlore.dev>
+In-Reply-To: <121249@nixpkgs.nixlore.dev>
+References: <121249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121490#issuecomment-970217993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121249#issuecomment-970218012
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
