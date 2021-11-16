@@ -1,62 +1,39 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jboss-mysql-jdbc: remove build.sh
-Date: Tue, 16 Nov 2021 15:20:24 +0000
-Message-ID: <146253.patch.1e498cb0286c@nixpkgs.nixlore.dev>
-In-Reply-To: <146253@nixpkgs.nixlore.dev>
-References: <146253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tomcat-mysql-jdbc: remove build.sh
+Date: Tue, 16 Nov 2021 15:24:45 +0000
+Message-ID: <146254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146253/commits/1e498cb0286ca624d161c7607e363182962dc57c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146254
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/jboss/jdbc/mysql/builder.sh  |  5 -----
- pkgs/servers/http/jboss/jdbc/mysql/default.nix | 18 +++++++++++++-----
- 2 files changed, 13 insertions(+), 10 deletions(-)
- delete mode 100644 pkgs/servers/http/jboss/jdbc/mysql/builder.sh
+###### Motivation for this change
+"builder.sh" should be deprecated.
 
-diff --git a/pkgs/servers/http/jboss/jdbc/mysql/builder.sh b/pkgs/servers/http/jboss/jdbc/mysql/builder.sh
-deleted file mode 100644
-index 6af39a0cb633..000000000000
---- a/pkgs/servers/http/jboss/jdbc/mysql/builder.sh
-+++ /dev/null
-@@ -1,5 +0,0 @@
--buildInputs="$mysql_jdbc"
--source $stdenv/setup
--
--mkdir -p $out/server/default/lib
--ln -s $mysql_jdbc/share/java/mysql-connector-java.jar $out/server/default/lib/mysql-connector-java.jar
-diff --git a/pkgs/servers/http/jboss/jdbc/mysql/default.nix b/pkgs/servers/http/jboss/jdbc/mysql/default.nix
-index 8db1b7a2d04d..078ae4d51149 100644
---- a/pkgs/servers/http/jboss/jdbc/mysql/default.nix
-+++ b/pkgs/servers/http/jboss/jdbc/mysql/default.nix
-@@ -2,13 +2,21 @@
- 
- stdenv.mkDerivation {
-   pname = "jboss-mysql-jdbc";
-+  inherit (mysql_jdbc) version;
- 
--  builder = ./builder.sh;
-+  dontUnpack = true;
- 
--  inherit mysql_jdbc;
--  version = mysql_jdbc.version;
-+  installPhase = ''
-+    runHook preInstall
- 
--  meta = {
--    platforms = lib.platforms.unix;
-+    mkdir -p $out/server/default/lib
-+    ln -s $mysql_jdbc/share/java/mysql-connector-java.jar $out/server/default/lib/mysql-connector-java.jar
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    inherit (mysql_jdbc.meta) description license platforms homepage;
-+    maintainers = with maintainers; [ ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146254
+base-commit: 5e39986fe26e20207aebd46ce4b1f12ec0488aa1
