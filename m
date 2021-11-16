@@ -1,76 +1,38 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/43] vector: use buildFeatures, clean up
-Date: Tue, 16 Nov 2021 13:40:00 +0000
-Message-ID: <146243.patch.5999944ad06c@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/43] xidlehook: use buildFeatures
+Date: Tue, 16 Nov 2021 13:40:01 +0000
+Message-ID: <146243.patch.fb3de84fb3af@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/5999944ad06c8015430fddaecee700fcfdb29148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/fb3de84fb3af6326d49a889490a9ef54f1e281fa
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/vector/default.nix | 36 +++++++++++++++++-------------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+ pkgs/tools/X11/xidlehook/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-index 495884194847..9f06c858b48a 100644
---- a/pkgs/tools/misc/vector/default.nix
-+++ b/pkgs/tools/misc/vector/default.nix
-@@ -22,8 +22,8 @@
- , features ? ([ "sinks" "sources" "transforms" ]
-     # the second feature flag is passed to the rdkafka dependency
-     # building on linux fails without this feature flag (both x86_64 and AArch64)
--    ++ (lib.optionals enableKafka [ "rdkafka-plain" "rdkafka/dynamic_linking" ])
--    ++ (lib.optional stdenv.targetPlatform.isUnix "unix"))
-+    ++ lib.optionals enableKafka [ "rdkafka-plain" "rdkafka/dynamic_linking" ]
-+    ++ lib.optional stdenv.targetPlatform.isUnix "unix")
- }:
+diff --git a/pkgs/tools/X11/xidlehook/default.nix b/pkgs/tools/X11/xidlehook/default.nix
+index ac5d6fc964bb..a19de0530bd1 100644
+--- a/pkgs/tools/X11/xidlehook/default.nix
++++ b/pkgs/tools/X11/xidlehook/default.nix
+@@ -25,12 +25,14 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "1pl7f8fhxfcy0c6c08vkagp0x1ak96vc5wgamigrk1nkd6l371lb";
+   };
  
- let
-@@ -51,24 +51,28 @@ rustPlatform.buildRustPackage {
-   RUSTONIG_SYSTEM_LIBONIG = true;
-   LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+-  cargoBuildFlags = lib.optionals (!stdenv.isLinux) [ "--no-default-features" "--features" "pulse" ];
+   cargoSha256 = "1y7m61j07gvqfqz97mda39nc602sv7a826c06m8l22i7z380xfms";
  
--  cargoBuildFlags = [ "--no-default-features" "--features" (lib.concatStringsSep "," features) ];
-+  TZDIR = "${tzdata}/share/zoneinfo";
-+
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = features;
-+
-   # TODO investigate compilation failure for tests
-   # dev dependency includes httpmock which depends on iashc which depends on curl-sys with http2 feature enabled
-   # compilation fails because of a missing http2 include
-   doCheck = !stdenv.isDarwin;
--  # healthcheck_grafana_cloud is trying to make a network access
--  # test_stream_errors is flaky on linux-aarch64
--  # tcp_with_tls_intermediate_ca is flaky on linux-x86_64
--  checkPhase = ''
--    TZDIR=${tzdata}/share/zoneinfo cargo test \
--      --no-default-features \
--      --features ${lib.concatStringsSep "," features} \
--      -- --test-threads 1 \
--      --skip=sinks::loki::tests::healthcheck_grafana_cloud \
--      --skip=kubernetes::api_watcher::tests::test_stream_errors \
--      --skip=sources::socket::test::tcp_with_tls_intermediate_ca \
--      --skip=sources::host_metrics::cgroups::tests::generates_cgroups_metrics
--  '';
-+
-+  checkFlags = [
-+    # tries to make a network access
-+    "--skip=sinks::loki::tests::healthcheck_grafana_cloud"
-+
-+    # flaky on linux-aarch64
-+    "--skip=kubernetes::api_watcher::tests::test_stream_errors"
-+
-+    # flaky on linux-x86_64
-+    "--skip=sources::socket::test::tcp_with_tls_intermediate_ca"
-+
-+    "--skip=sources::host_metrics::cgroups::tests::generates_cgroups_metrics"
-+  ];
+   buildInputs = [ xlibsWrapper xorg.libXScrnSaver libpulseaudio ] ++ lib.optional stdenv.isDarwin Security;
+   nativeBuildInputs = [ pkg-config patchelf python3 ];
  
-   # recent overhauls of DNS support in 0.9 mean that we try to resolve
-   # vector.dev during the checkPhase, which obviously isn't going to work.
++  buildNoDefaultFeatures = !stdenv.isLinux;
++  buildFeatures = lib.optional (!stdenv.isLinux) "pulse";
++
+   postFixup = lib.optionalString stdenv.isLinux ''
+     RPATH="$(patchelf --print-rpath $out/bin/xidlehook)"
+     patchelf --set-rpath "$RPATH:${libpulseaudio}/lib" $out/bin/xidlehook
