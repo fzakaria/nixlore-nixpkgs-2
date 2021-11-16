@@ -1,41 +1,33 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/43] rust-analyzer: use buildFeature
-Date: Tue, 16 Nov 2021 13:40:15 +0000
-Message-ID: <146243.patch.478acf788b62@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/43] bore: use checkFeatures
+Date: Tue, 16 Nov 2021 13:40:16 +0000
+Message-ID: <146243.patch.84361e0a989a@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/478acf788b629118d1272e0da21888cfe6df96fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/84361e0a989a23acc9a80fa0ef4b66558cdba02f
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/rust-analyzer/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/bore/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-index 91eea15867e9..7e69f18e124f 100644
---- a/pkgs/development/tools/rust/rust-analyzer/default.nix
-+++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
-@@ -56,9 +56,6 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/tools/networking/bore/default.nix b/pkgs/tools/networking/bore/default.nix
+index b22cdb0c2ae4..cfe78590483f 100644
+--- a/pkgs/tools/networking/bore/default.nix
++++ b/pkgs/tools/networking/bore/default.nix
+@@ -15,7 +15,9 @@ rustPlatform.buildRustPackage rec {
+   cargoBuildFlags = "-p ${pname}";
  
-   buildAndTestSubdir = "crates/rust-analyzer";
- 
--  cargoBuildFlags = lib.optional useMimalloc "--features=mimalloc";
--  cargoTestFlags = lib.optional useMimalloc "--features=mimalloc";
--
-   nativeBuildInputs = lib.optional useMimalloc cmake;
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-@@ -66,6 +63,8 @@ rustPlatform.buildRustPackage rec {
-     libiconv
-   ];
- 
-+  buildFeatures = lib.optional useMimalloc "mimalloc";
+   # FIXME can’t test --all-targets and --doc in a single invocation
+-  cargoTestFlags = "--features std --all-targets --workspace";
++  checkFeatures = [ "std" ];
 +
-   RUST_ANALYZER_REV = version;
++  cargoTestFlags = [ "--all-targets" "--workspace" ];
  
-   inherit doCheck;
+   nativeBuildInputs = [ installShellFiles ]
+     ++ lib.optional stdenv.isDarwin llvmPackages.libclang;
