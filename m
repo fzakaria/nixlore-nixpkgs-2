@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvd-slideshow: use ffmpeg instead of ffmpeg_3
-Date: Sun, 14 Nov 2021 00:48:05 +0000
-Message-ID: <123489.c968182543@nixpkgs.nixlore.dev>
-In-Reply-To: <123489@nixpkgs.nixlore.dev>
-References: <123489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-theme: install AUTORS again
+Date: Tue, 16 Nov 2021 12:20:50 +0000
+Message-ID: <123533.c970217784@nixpkgs.nixlore.dev>
+In-Reply-To: <123533@nixpkgs.nixlore.dev>
+References: <123533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123489#issuecomment-968182543
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123533#issuecomment-970217784
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #145829 for `release-21.05`.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
