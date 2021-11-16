@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libupnp: 1.14.10 -> 1.14.12
-Date: Tue, 16 Nov 2021 02:49:55 +0000
-Message-ID: <144430.merged.1637030995@nixpkgs.nixlore.dev>
-In-Reply-To: <144430@nixpkgs.nixlore.dev>
-References: <144430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: fix --install-bootloader
+Date: Tue, 16 Nov 2021 04:03:41 +0000
+Message-ID: <144429.c969837299@nixpkgs.nixlore.dev>
+In-Reply-To: <144429@nixpkgs.nixlore.dev>
+References: <144429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144430
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144429#issuecomment-969837299
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fafa7a337fa44ef3ebdb8de7e3231b94e7f57e95.
+@Artturin is there anything left to do but press merge?
