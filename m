@@ -1,59 +1,39 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vaultwarden: fix the build for rustc 1.56
-Date: Tue, 16 Nov 2021 08:00:52 +0000
-Message-ID: <146217.patch.a153ef57e0a3@nixpkgs.nixlore.dev>
-In-Reply-To: <146217@nixpkgs.nixlore.dev>
-References: <146217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: 2021.11.3 -> 2021.11.4
+Date: Tue, 16 Nov 2021 08:25:40 +0000
+Message-ID: <146218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146217/commits/a153ef57e0a36f5fc908ab0e7d65f0fb4ac667d4
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146218
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rustc 1.55 was ignoring vaultwarden's `rust-version = 1.57`, causing
-the build to succeed. rustc 1.56 was erroring out because it does not
-ignore the minimum `rust-version`.
+###### Motivation for this change
+https://github.com/home-assistant/core/releases/tag/2021.11.4
 
-Patch out the `rust-version` because we do not really need 1.57;
-rustc 1.56 with RUSTC_BOOTSTRAP=1 produces a working vaultwarden.
+###### Things done
 
-This fixes https://github.com/NixOS/nixpkgs/issues/146215
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/vaultwarden/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
-index 2d2816dac0f0..6bdf428b199b 100644
---- a/pkgs/tools/security/vaultwarden/default.nix
-+++ b/pkgs/tools/security/vaultwarden/default.nix
-@@ -19,12 +19,20 @@ in rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "sha256-ViXpoPkBznB0o/dc/l1r3m0y+z2w58wqlU8/cg8u7tI=";
- 
-+  postPatch = ''
-+    # Upstream specifies 1.57; nixpkgs has 1.56 which also produces a working
-+    # vaultwarden when using RUSTC_BOOTSTRAP=1
-+    sed -ri 's/^rust-version = .*//g' Cargo.toml
-+  '';
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = with lib; [ openssl ]
-     ++ optionals stdenv.isDarwin [ libiconv Security CoreServices ]
-     ++ optional (dbBackend == "mysql") libmysqlclient
-     ++ optional (dbBackend == "postgresql") postgresql;
- 
-+  # vaultwarden depends on rocket v0.5.0-dev, which requires nightly features.
-+  # This may be removed if https://github.com/dani-garcia/vaultwarden/issues/712 is fixed.
-   RUSTC_BOOTSTRAP = 1;
- 
-   cargoBuildFlags = [ featuresFlag ];
-@@ -42,6 +50,6 @@ in rustPlatform.buildRustPackage rec {
-     description = "Unofficial Bitwarden compatible server written in Rust";
-     homepage = "https://github.com/dani-garcia/vaultwarden";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ msteen ];
-+    maintainers = with maintainers; [ msteen ivan ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/146218
+base-commit: 6b68d74f036def3d48a23969edfd0fa47f34af3e
