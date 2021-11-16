@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimpager: minor formatting, don#t overwrite buildPhase, update meta
-Date: Tue, 16 Nov 2021 23:55:41 +0000
-Message-ID: <146283.closed.1637106941@nixpkgs.nixlore.dev>
+Date: Tue, 16 Nov 2021 23:55:55 +0000
+Message-ID: <146283.reopened.1637106955@nixpkgs.nixlore.dev>
 In-Reply-To: <146283@nixpkgs.nixlore.dev>
 References: <146283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
