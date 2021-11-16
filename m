@@ -1,38 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.graphql-subscription-manager: 0.4.0 -> 0.4.3
-Date: Tue, 16 Nov 2021 22:26:28 +0000
-Message-ID: <146313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.graphql-subscription-manager: 0.4.0 -> 0.4.3
+Date: Tue, 16 Nov 2021 22:26:29 +0000
+Message-ID: <146313.patch.8c79017ad7f6@nixpkgs.nixlore.dev>
+In-Reply-To: <146313@nixpkgs.nixlore.dev>
+References: <146313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146313/commits/8c79017ad7f680c4d30600a976ecc634f3a34f8d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146313
-base-commit: c69f32ea3003a4c4fe3f4117fa05a58be1a04a5d
+ .../python-modules/graphql-subscription-manager/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/graphql-subscription-manager/default.nix b/pkgs/development/python-modules/graphql-subscription-manager/default.nix
+index 1a3c32e04d44..6ae0dce79cee 100644
+--- a/pkgs/development/python-modules/graphql-subscription-manager/default.nix
++++ b/pkgs/development/python-modules/graphql-subscription-manager/default.nix
+@@ -8,7 +8,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "graphql-subscription-manager";
+-  version = "0.4.0";
++  version = "0.4.3";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "PyGraphqlWebsocketManager";
+     rev = version;
+-    sha256 = "1176xzr9fa7gl5cm0pcv5lb45d2ms5awi601rjcr3a0a14a1i8fz";
++    sha256 = "sha256-+LP+MDeHo0svoN/o0in6xtIqrfxs+UCBQRtBe4lZt+4=";
+   };
+ 
+   propagatedBuildInputs = [
