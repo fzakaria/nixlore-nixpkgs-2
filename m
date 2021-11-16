@@ -1,33 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: thunderbird: huge closure size
-Date: Tue, 16 Nov 2021 08:33:31 +0000
-Message-ID: <146219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] mariadb: cleanup build configuration
+Date: Tue, 16 Nov 2021 08:33:58 +0000
+Message-ID: <146220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146219
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146220
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It got a huge closure size.  Jump happened here:
-- 91.1.0: 0.5 G
-- 91.1.1: 3+ G
+###### Motivation for this change
+Add PMEM support.
+Move fix mytop to common stage.
+Cleanup build configuration.
+Update mariadb-galera to version 26.4.10.
 
-https://hydra.nixos.org/job/nixpkgs/trunk/thunderbirdPackages.thunderbird.x86_64-linux#tabs-charts
+cc @ajs124
+###### Things done
 
-On a quick glance, it's mainly due to dragging lots of toolchain packages, rustc in particular:
-```
-63992   /nix/store/9wxxikq0iqsq3jig60yzal77z2q2w2xv-llvm-13.0.0
-85376   /nix/store/fkzla307l4mlcvfyshsrccwl7szihx2z-python3-3.9.6
-180124  /nix/store/a87yinndp3fgpxxfxb9fyr9aln5yzsr7-gcc-10.3.0
-197504  /nix/store/n3gwwqwpsimwmzgj5pfqbl6ypf2mqxqp-thunderbird-unwrapped-91.3.1
-300648  /nix/store/jicwsjh2r4s2048i1manh4403mzijls9-clang-13.0.0-lib
-370932  /nix/store/rn4hqvzb9w4ks83cf6lxpwqr97sqkqf0-llvm-13.0.0-lib
-797792  /nix/store/449lmdsx8dv2q5fn4xbkxk51d4cg2zih-rustc-1.56.1
-```
-
-/cc other likely interested people: @lovesegfault, @taku0.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146219
+GitHub: https://github.com/NixOS/nixpkgs/pull/146220
+base-commit: bb553ddce58785da0291d94de86f7ca1d929775d
