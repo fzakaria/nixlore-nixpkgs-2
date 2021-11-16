@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.cupy: 9.5.0 -> 9.6.0
-Date: Tue, 16 Nov 2021 05:37:13 +0000
-Message-ID: <145942.merged.1637041033@nixpkgs.nixlore.dev>
-In-Reply-To: <145942@nixpkgs.nixlore.dev>
-References: <145942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apr: fix cross
+Date: Tue, 16 Nov 2021 05:43:20 +0000
+Message-ID: <145740.r806842931@nixpkgs.nixlore.dev>
+In-Reply-To: <145740@nixpkgs.nixlore.dev>
+References: <145740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145942
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145740#pullrequestreview-806842931
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3db690fe70be6f8327ba390c49b70670679afbd8.
+Approved.
+
+Yep, changes look good and apr cross-builds now. Upstream patches should be included in the next release.
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
