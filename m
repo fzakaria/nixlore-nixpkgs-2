@@ -1,27 +1,40 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "rgrunbla" <rgrunbla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] sgx-sdk: improve derivation
-Date: Tue, 16 Nov 2021 12:48:06 +0000
-Message-ID: <146058.rc750238029@nixpkgs.nixlore.dev>
-In-Reply-To: <146058.rc749218460@nixpkgs.nixlore.dev>
-References: <146058@nixpkgs.nixlore.dev> <146058.rc749218460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpa_supplicant: prevent writing non-writable configuration
+Date: Tue, 16 Nov 2021 12:56:33 +0000
+Message-ID: <146241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146058#discussion_r750238029
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146241
+X-GitHub-Login: rgrunbla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sgx-sdk/default.nix b/pkgs/os-specific/linux/sgx-sdk/default.nix
-> @@ -84,75 +80,189 @@ stdenv.mkDerivation rec {
-> [...]
-> -    # Build the SDK installation package.
-> -    cd ../..
-> +      popd
-> +    '';
->  
-> -    # Nix patches make so that $(SHELL) defaults to "sh" instead of "/bin/sh".
-> -    # The build uses $(SHELL) as an argument to file -L which requires a path.
-> -    make SHELL=$SHELL sdk_install_pkg
+###### Motivation for this change
 
-I double checked and the build fails for me after removing `SHELL=$SHELL`. Maybe the default build script sets that up so after you moved things around it's no longer needed?
+Currently, the pre-start scripts from the networking.supplicant try to touch the configuration file even if it is marked as being non writable, which fails when the path is located in the nix store. This should prevent such a behaviour.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146241
+base-commit: 8267af946d4708e898bf1083381b81e10e643c40
