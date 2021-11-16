@@ -1,59 +1,31 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ueforth: implement PR feedback
-Date: Tue, 16 Nov 2021 12:03:55 +0000
-Message-ID: <146235.patch.3ebae8161d26@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ueforth: put derivation inputs on a single line
+Date: Tue, 16 Nov 2021 12:03:56 +0000
+Message-ID: <146235.patch.e680e4d44041@nixpkgs.nixlore.dev>
 In-Reply-To: <146235@nixpkgs.nixlore.dev>
 References: <146235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146235/commits/3ebae8161d26272a6a80318d50b2d8deec38192c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146235/commits/e680e4d44041a22a6e60200df9400ed63cc430cf
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Ben Siraphob <bensiraphob@gmail.com>
 ---
- pkgs/development/interpreters/ueforth/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/development/interpreters/ueforth/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/development/interpreters/ueforth/default.nix b/pkgs/development/interpreters/ueforth/default.nix
-index 25aeb4ea03e5..4ccb943ea944 100644
+index 4ccb943ea944..e7cda7b734f9 100644
 --- a/pkgs/development/interpreters/ueforth/default.nix
 +++ b/pkgs/development/interpreters/ueforth/default.nix
-@@ -1,15 +1,14 @@
- { lib, stdenv, fetchFromGitHub
- , nodejs, python
- }:
--let
--  REVISION = "830e6b40d7d3a4c67302c65359c4989e2ff5a5de";
--in stdenv.mkDerivation {
--  name = "ueforth";
--  inherit REVISION;
-+
-+stdenv.mkDerivation rec {
-+  pname = "ueforth";
-+  version = "unstable-2021-09-20";
-   src = fetchFromGitHub {
-     owner = "flagxor";
-     repo = "eforth";
--    rev = REVISION;
-+    rev = "830e6b40d7d3a4c67302c65359c4989e2ff5a5de";
-     sha256 = "0xc5s3vyq3h5xjkvdxrq3fklg6pq1xsq7gy1p7aih937x4vcrlgh";
-   };
+@@ -1,6 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub
+-, nodejs, python
+-}:
++{ lib, stdenv, fetchFromGitHub, nodejs, python }:
  
-@@ -17,13 +16,13 @@ in stdenv.mkDerivation {
-     sourceRoot=$sourceRoot/ueforth
-   '';
- 
--  patchPhase = ''
-+  postPatch = ''
-     sed -i 's_/usr/bin/env nodejs_${nodejs}/bin/node_' **/*.js
-     sed -i 's_/usr/bin/env python_${python}/bin/python_' **/*.py
-   '';
- 
-   buildPhase = ''
--    make "REVISION=$REVISION" out/posix/ueforth
-+    make "REVISION=${src.rev}" out/posix/ueforth
-   '';
- 
-   installPhase = ''
+ stdenv.mkDerivation rec {
+   pname = "ueforth";
