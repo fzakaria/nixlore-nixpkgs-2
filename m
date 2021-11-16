@@ -1,15 +1,17 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden: fix the build for rustc 1.56
-Date: Tue, 16 Nov 2021 08:47:56 +0000
-Message-ID: <146217.c970050565@nixpkgs.nixlore.dev>
-In-Reply-To: <146217@nixpkgs.nixlore.dev>
-References: <146217@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config doesn't "respect" mount options
+Date: Tue, 16 Nov 2021 08:48:55 +0000
+Message-ID: <146177.c970051237@nixpkgs.nixlore.dev>
+In-Reply-To: <146177@nixpkgs.nixlore.dev>
+References: <146177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146217#issuecomment-970050565
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146177#issuecomment-970051237
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have now tested this on my x86_64 NixOS 21.11-pre server, and vaultwarden seems to function properly, as before.
+In systemd-boot-builder I added `fsyncfs` to flush as fast as possible after new boot entries and kernels are written: https://github.com/NixOS/nixpkgs/blob/6b68d74f036def3d48a23969edfd0fa47f34af3e/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py#L300
+
+We should potentially do the same for grub - my expectation was that `grub-install` is already doing the flush.
