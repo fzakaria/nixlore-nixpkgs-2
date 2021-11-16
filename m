@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] nss: 3.71 -> 3.72
-Date: Tue, 16 Nov 2021 15:53:54 +0000
-Message-ID: <146259.patch.f0b1f93f1d89@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] eksctl: 0.70.0 -> 0.71.0
+Date: Tue, 16 Nov 2021 15:53:55 +0000
+Message-ID: <146259.patch.4a49d5f72cd3@nixpkgs.nixlore.dev>
 In-Reply-To: <146259@nixpkgs.nixlore.dev>
 References: <146259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259/commits/f0b1f93f1d89222a9ffb960113c28f141fa90521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259/commits/4a49d5f72cd3cdddca80311020f731241452ab2b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/eksctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 9d85515e2faf..ad212e1b1d78 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -27,7 +27,7 @@ let
-   #       It will rebuild itself using the version of this package (NSS) and if
-   #       an update is required do the required changes to the expression.
-   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
--  version = "3.71";
-+  version = "3.72";
+diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
+index 80e091845ce2..c7b459cb2b6c 100644
+--- a/pkgs/tools/admin/eksctl/default.nix
++++ b/pkgs/tools/admin/eksctl/default.nix
+@@ -2,16 +2,16 @@
  
- in
- stdenv.mkDerivation rec {
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+ buildGoModule rec {
+   pname = "eksctl";
+-  version = "0.70.0";
++  version = "0.71.0";
  
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings [ "." ] [ "_" ] version}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "0ly2l3dv6z5hlxs72h5x6796ni3x1bq60saavaf42ddgv4ax7b4r";
-+    sha256 = "bqYKn/ET5JPqKrJfQep1qfvRCveQPyb3A9rIaAcy0C4=";
+   src = fetchFromGitHub {
+     owner = "weaveworks";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-wBDG6um7HCFAEyiubnkCxg91sQ6HX0CTpYItwVkMx28=";
++    sha256 = "sha256-tXsMBry7KtzIhKFOjx30YhyXo2T+oA2RiKf1Yr2uWOI=";
    };
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  vendorSha256 = "sha256-cUo+tcHhnbJbn3HS/I8lnkvfv+6+htIs1dMtKuEArQg=";
++  vendorSha256 = "sha256-6egcoQEUe9OU5k0m8GVMU3EMStA9ICE7GiBSOj0olmY=";
+ 
+   doCheck = false;
+ 
