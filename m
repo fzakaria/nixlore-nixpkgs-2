@@ -1,27 +1,20 @@
-From: "thornycrackers" <thornycrackers@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add mani cli tool
-Date: Tue, 16 Nov 2021 18:19:49 +0000
-Message-ID: <146157.rc750545305@nixpkgs.nixlore.dev>
-In-Reply-To: <146157.rc749758708@nixpkgs.nixlore.dev>
-References: <146157@nixpkgs.nixlore.dev> <146157.rc749758708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pdfkit: 0.6.1 -> 1.0.0
+Date: Tue, 16 Nov 2021 18:20:57 +0000
+Message-ID: <146059.c970541632@nixpkgs.nixlore.dev>
+In-Reply-To: <146059@nixpkgs.nixlore.dev>
+References: <146059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146157#discussion_r750545305
-X-GitHub-Login: thornycrackers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146059#issuecomment-970541632
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/mani/default.nix b/pkgs/development/tools/mani/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +      when you are working with microservices, multi-project systems, many
-> +      libraries or just a bunch of repositories and want a central place for
-> +      pulling all repositories and running commands over them.
-> +    '';
-> +    homepage = "https://manicli.com/";
-> +    changelog = "https://github.com/alajmo/mani/releases/tag/v${version}";
-> +    license = licenses.mit;
-> +    platforms = platforms.unix;
+Result of `nixpkgs-review pr 146059` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-updated
+  2 packages built:
+
+- python38Packages.pdfkit
+- python39Packages.pdfkit
