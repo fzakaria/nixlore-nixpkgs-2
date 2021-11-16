@@ -1,15 +1,20 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumDev: 97.0.4692.8 -> 97.0.4692.20
-Date: Tue, 16 Nov 2021 21:42:56 +0000
-Message-ID: <146300.merged.1637098976@nixpkgs.nixlore.dev>
-In-Reply-To: <146300@nixpkgs.nixlore.dev>
-References: <146300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uptime-kuma-monitor: init at 1.0.0
+Date: Tue, 16 Nov 2021 21:44:22 +0000
+Message-ID: <146303.c970705637@nixpkgs.nixlore.dev>
+In-Reply-To: <146303@nixpkgs.nixlore.dev>
+References: <146303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146300
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146303#issuecomment-970705637
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 898fd10ee89c767ec1c151c6ee9c781de2402df2.
+Result of `nixpkgs-review pr 146303` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.uptime-kuma-monitor
+- python39Packages.uptime-kuma-monitor
