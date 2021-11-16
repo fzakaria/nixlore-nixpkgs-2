@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.11 Feature Freeze
-Date: Tue, 16 Nov 2021 11:18:50 +0000
-Message-ID: <140168.c970172153@nixpkgs.nixlore.dev>
-In-Reply-To: <140168@nixpkgs.nixlore.dev>
-References: <140168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ponyc: 0.42.0 -> 0.44.0, pony-corral: 0.5.3 -> 0.5.4, pony-stable: removal
+Date: Tue, 16 Nov 2021 16:05:16 +0000
+Message-ID: <140189.rc750428807@nixpkgs.nixlore.dev>
+In-Reply-To: <140189.rc720875348@nixpkgs.nixlore.dev>
+References: <140189@nixpkgs.nixlore.dev> <140189.rc720875348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-970172153
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140189#discussion_r750428807
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to get https://github.com/NixOS/nixpkgs/pull/142319 in. Rebasing changes to node-packages.nix sparks no joy. That will eventually allow us to fix zigbee2mqtt to be compatible with recent home-assistant releases..
+> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+> @@ -26,22 +26,23 @@ stdenv.mkDerivation (rec {
+> [...]
+>      (substituteAll {
+>        src = ./make-safe-for-sandbox.patch;
+> -      googletest = fetchurl {
+> -        url = "https://github.com/google/googletest/archive/release-1.8.1.tar.gz";
+> -        sha256 = "17147961i01fl099ygxjx4asvjanwdd446nwbq9v8156h98zxwcv";
+> +      googletest = fetchFromGitHub {
+> +        owner = "google";
+> +        repo = "googletest";
+
+bsd support is not really fleshed out for nix yet. I would worry about that when it is here.
