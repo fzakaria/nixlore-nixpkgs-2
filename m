@@ -1,40 +1,40 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/43] treewide: use buildFeatures and checkFeatures for rust packages
-Date: Tue, 16 Nov 2021 13:39:38 +0000
-Message-ID: <146243@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/43] pijul: use buildFeatures
+Date: Tue, 16 Nov 2021 13:39:39 +0000
+Message-ID: <146243.patch.eb97241d7cd5@nixpkgs.nixlore.dev>
+In-Reply-To: <146243@nixpkgs.nixlore.dev>
+References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/eb97241d7cd5c4a590b36171e0eaeff5ef63799e
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Follow up to #143069
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146243
-base-commit: b464f0573e4e67978ed00a4bbab567a9bd08fc3c
+ pkgs/applications/version-management/pijul/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+index 32126c7ce663..f558eab6b61f 100644
+--- a/pkgs/applications/version-management/pijul/default.nix
++++ b/pkgs/applications/version-management/pijul/default.nix
+@@ -22,8 +22,6 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "sha256-j9xf97qPdhtakIwhAql0/Go5fPxlyWKAVLk5CMBfAbs=";
+ 
+-  cargoBuildFlags = lib.optional gitImportSupport "--features=git";
+-
+   doCheck = false;
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl libsodium xxHash zstd ]
+@@ -32,6 +30,8 @@ rustPlatform.buildRustPackage rec {
+       CoreServices Security SystemConfiguration
+     ]));
+ 
++  buildFeatures = lib.optional gitImportSupport "git";
++
+   meta = with lib; {
+     description = "A distributed version control system";
+     homepage = "https://pijul.org";
