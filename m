@@ -1,56 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] opensp: minor formatting
-Date: Tue, 16 Nov 2021 15:54:57 +0000
-Message-ID: <146259.patch.2689de0cc663@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] Merge pull request #144780 from SuperSandro2000/opensp
+Date: Tue, 16 Nov 2021 15:54:58 +0000
+Message-ID: <146259.patch.30cb0d70ef72@nixpkgs.nixlore.dev>
 In-Reply-To: <146259@nixpkgs.nixlore.dev>
 References: <146259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259/commits/2689de0cc66321471945f47275f4a0ce7c55b444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259/commits/30cb0d70ef72fd4540defcbf09e2432f9ec111e2
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/sgml/opensp/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/text/sgml/opensp/default.nix b/pkgs/tools/text/sgml/opensp/default.nix
-index a2ad5e4993bb..d55afbc5dd9b 100644
---- a/pkgs/tools/text/sgml/opensp/default.nix
-+++ b/pkgs/tools/text/sgml/opensp/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchurl, fetchpatch, xmlto, docbook_xml_dtd_412
--, libxslt, docbook_xsl, autoconf, automake, gettext, libiconv, libtool}:
-+, libxslt, docbook_xsl, autoconf, automake, gettext, libiconv, libtool
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "opensp";
-@@ -30,7 +31,9 @@ stdenv.mkDerivation rec {
-     sed -i -e 's/name="idm.*"//g' $out/share/doc/OpenSP/releasenotes.html
-     '';
- 
--  preConfigure = if stdenv.isCygwin then "autoreconf -fi" else null;
-+  preConfigure = lib.optionalString stdenv.isCygwin ''
-+    autoreconf -fi
-+  '';
- 
-   strictDeps = true;
- 
-@@ -42,10 +45,11 @@ stdenv.mkDerivation rec {
- 
-   doCheck = false; # fails
- 
--  meta = {
-+  meta = with lib; {
-     description = "A suite of SGML/XML processing tools";
--    license = lib.licenses.mit;
-+    license = licenses.mit;
-     homepage = "http://openjade.sourceforge.net/";
--    platforms = lib.platforms.unix;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ ];
-   };
- }
+[nixlore: commit 30cb0d70ef72fd4540defcbf09e2432f9ec111e2 is a merge and has no patch of its own.]
