@@ -1,41 +1,62 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mockobjects: remove builder.sh
-Date: Tue, 16 Nov 2021 15:09:49 +0000
-Message-ID: <146252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mockobjects: remove builder.sh
+Date: Tue, 16 Nov 2021 15:09:50 +0000
+Message-ID: <146252.patch.bde93173ddc6@nixpkgs.nixlore.dev>
+In-Reply-To: <146252@nixpkgs.nixlore.dev>
+References: <146252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146252/commits/bde93173ddc6d213dbb52be3fdd20bb244b809b5
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-"builder.sh" should be deprecated.
-
-Additionally I think the output is different. It used to output directly without the folders "/share/java"
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146252
-base-commit: 57c90b8956cd00b35c56b92fcb857116631d5d5d
+ .../libraries/java/mockobjects/builder.sh           |  6 ------
+ .../libraries/java/mockobjects/default.nix          | 13 ++++++++++++-
+ 2 files changed, 12 insertions(+), 7 deletions(-)
+ delete mode 100755 pkgs/development/libraries/java/mockobjects/builder.sh
+
+diff --git a/pkgs/development/libraries/java/mockobjects/builder.sh b/pkgs/development/libraries/java/mockobjects/builder.sh
+deleted file mode 100755
+index fd5d1a20869c..000000000000
+--- a/pkgs/development/libraries/java/mockobjects/builder.sh
++++ /dev/null
+@@ -1,6 +0,0 @@
+-set -e
+-source $stdenv/setup
+-
+-tar xvf $src
+-mkdir -p $out
+-mv * $out
+diff --git a/pkgs/development/libraries/java/mockobjects/default.nix b/pkgs/development/libraries/java/mockobjects/default.nix
+index e20d7e707e71..3780ef4abed2 100644
+--- a/pkgs/development/libraries/java/mockobjects/default.nix
++++ b/pkgs/development/libraries/java/mockobjects/default.nix
+@@ -2,13 +2,24 @@
+ 
+ stdenv.mkDerivation {
+   name = "mockobjects-0.09";
+-  builder = ./builder.sh;
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/mockobjects/mockobjects-bin-0.09.tar";
+     sha256 = "18rnyqfcyh0s3dwkkaszdd50ssyjx5fa1y3ii309ldqg693lfgnz";
+   };
+ 
++  # Work around the "unpacker appears to have produced no directories"
++  setSourceRoot = "sourceRoot=`pwd`";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/java
++    cp mockobjects-*.jar $out/share/java
++
++    runHook postInstall
++  '';
++
+   meta = with lib; {
+     description = "Generic unit testing framework and methodology for testing any kind of code";
+     platforms = platforms.unix;
