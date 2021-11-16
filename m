@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikit-misc: init at 0.1.4
-Date: Tue, 16 Nov 2021 17:49:18 +0000
-Message-ID: <137464.rc750523247@nixpkgs.nixlore.dev>
-In-Reply-To: <137464.patch.60553d262c5a@nixpkgs.nixlore.dev>
-References: <137464@nixpkgs.nixlore.dev> <137464.patch.60553d262c5a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/modules/hardware/video/nvidia:_Fix_incorr?= =?utf-8?q?ect_reference_to_'nvid=E2=80=A6?=
+Date: Tue, 16 Nov 2021 18:18:16 +0000
+Message-ID: <137157.merged.1637086696@nixpkgs.nixlore.dev>
+In-Reply-To: <137157@nixpkgs.nixlore.dev>
+References: <137157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137464#discussion_r750523247
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137157
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-misc/default.nix b/pkgs/development/python-modules/scikit-misc/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    sha256 = "1h8lxyazvq3b2c8blj131zn8wkbzjb8ynpr2a7yaanblfsbzdv92";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace pytest.ini --replace "--cov --cov-report=xml" ""
-> +  '';
-> +
-> +  nativeBuildInputs = [ cython gfortran numpy ];
-
-numpy is a runtime dependency https://github.com/has2k1/scikit-misc/search?q=numpy
+Merged into master as cf0e83f5c4b1f63a151b09b426257886b1639f9d.
