@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.libcloud: 3.3.1 -> 3.4.0
-Date: Tue, 16 Nov 2021 18:40:40 +0000
-Message-ID: <146047.merged.1637088040@nixpkgs.nixlore.dev>
-In-Reply-To: <146047@nixpkgs.nixlore.dev>
-References: <146047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 010-editor: init at 12.0.1
+Date: Tue, 16 Nov 2021 18:46:37 +0000
+Message-ID: <145896.rc750565223@nixpkgs.nixlore.dev>
+In-Reply-To: <145896.patch.a7db7804185e@nixpkgs.nixlore.dev>
+References: <145896@nixpkgs.nixlore.dev> <145896.patch.a7db7804185e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146047
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145896#discussion_r750565223
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60ed570cad815e61401956c54addc2c503e59193.
+> diff --git a/pkgs/applications/editors/010-editor/default.nix b/pkgs/applications/editors/010-editor/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    cp -ra install_dir/010editor $out
+> +
+> +    mkdir $out/bin
+> +    ln -s $out/010editor $out/bin/010editor
+
+Why does the binary need to be in /?
