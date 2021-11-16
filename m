@@ -1,31 +1,39 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/43] todiff: use checkFeatures
-Date: Tue, 16 Nov 2021 13:39:41 +0000
-Message-ID: <146243.patch.2d358196f06c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/43] meli: use buildFeatures
+Date: Tue, 16 Nov 2021 13:39:42 +0000
+Message-ID: <146243.patch.eaeed5920f8c@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/2d358196f06cf7cb1cfe403be2f3320dcde94931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/eaeed5920f8ccaeddbabe6b828f32fa662531f64
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/todiff/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/mailreaders/meli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/todiff/default.nix b/pkgs/applications/misc/todiff/default.nix
-index 752ab35461ea..14f03cdc8cef 100644
---- a/pkgs/applications/misc/todiff/default.nix
-+++ b/pkgs/applications/misc/todiff/default.nix
-@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/applications/networking/mailreaders/meli/default.nix b/pkgs/applications/networking/mailreaders/meli/default.nix
+index d0575b60653b..d4076c88bb8f 100644
+--- a/pkgs/applications/networking/mailreaders/meli/default.nix
++++ b/pkgs/applications/networking/mailreaders/meli/default.nix
+@@ -25,14 +25,14 @@ rustPlatform.buildRustPackage rec {
  
-   cargoSha256 = "0vrn1vc3rwabv6l2r1qb7mkcxbp75q79bfl3rxhyi51ra3ij507r";
+   cargoSha256 = "sha256-ZE653OtXyZ9454bKPApmuL2kVko/hGBWEAya1L1KIoc=";
  
--  checkPhase = "cargo test --features=integration_tests";
-+  checkFeatures = [ "integration_tests" ];
+-  cargoBuildFlags = lib.optional withNotmuch "--features=notmuch";
+-
+   nativeBuildInputs = [ pkg-config gzip makeWrapper ];
  
-   meta = with lib; {
-     description = "Human-readable diff for todo.txt files";
+   buildInputs = [ openssl dbus sqlite ] ++ lib.optional withNotmuch notmuch;
+ 
+   checkInputs = [ file ];
+ 
++  buildFeatures = lib.optional withNotmuch [ "notmuch" ];
++
+   postInstall = ''
+     mkdir -p $out/share/man/man1
+     gzip < docs/meli.1 > $out/share/man/man1/meli.1.gz
