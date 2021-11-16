@@ -1,26 +1,21 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dogecoin: cleanup and fix darwin build
-Date: Tue, 16 Nov 2021 08:37:12 +0000
-Message-ID: <146197.rc750032082@nixpkgs.nixlore.dev>
-In-Reply-To: <146197.rc749937779@nixpkgs.nixlore.dev>
-References: <146197@nixpkgs.nixlore.dev> <146197.rc749937779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mp3blaster: pull pending upstream inclusion fix for ncurses-6.3
+Date: Tue, 16 Nov 2021 08:41:49 +0000
+Message-ID: <146221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146197#discussion_r750032082
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146221
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29495,7 +29495,7 @@ with pkgs;
->    digibyte = libsForQt514.callPackage ../applications/blockchains/digibyte { withGui = true; };
->    digibyted = callPackage ../applications/blockchains/digibyte { withGui = false; };
->  
-> -  dogecoin  = callPackage ../applications/blockchains/dogecoin {
-> +  dogecoin  = libsForQt5.callPackage ../applications/blockchains/dogecoin {
->      boost = boost165;
->      withGui = true;
->    };
+Without the fix build on ncurses-6.3 fails as:
 
-`dogecoind` is just a daemon without GUI, so it shouldn't require this. It's the same situation as with the `bitcoin` and `bitcoind`
+    nmixer.cc:219:26: error: format not a string literal and no format arguments [-Werror=format-security]
+      219 |                 mvwprintw(mixwin, my_y - 1, my_x, (char*)source);
+          |                 ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146221
+base-commit: 6b68d74f036def3d48a23969edfd0fa47f34af3e
