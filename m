@@ -1,35 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] hubstaff: 1.6.2-328c666b -> 1.6.3-b75e2da6
-Date: Tue, 16 Nov 2021 15:53:53 +0000
-Message-ID: <146259.patch.22f57bf7c45d@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nss: 3.71 -> 3.72
+Date: Tue, 16 Nov 2021 15:53:54 +0000
+Message-ID: <146259.patch.f0b1f93f1d89@nixpkgs.nixlore.dev>
 In-Reply-To: <146259@nixpkgs.nixlore.dev>
 References: <146259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259/commits/22f57bf7c45d28553de8f7ac5969ee5334cb837a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259/commits/f0b1f93f1d89222a9ffb960113c28f141fa90521
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/hubstaff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/nss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/hubstaff/default.nix b/pkgs/applications/misc/hubstaff/default.nix
-index 797dfe504cae..ad40f6c83894 100644
---- a/pkgs/applications/misc/hubstaff/default.nix
-+++ b/pkgs/applications/misc/hubstaff/default.nix
-@@ -4,9 +4,9 @@
- , curl, writeShellScript, common-updater-scripts }:
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 9d85515e2faf..ad212e1b1d78 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -27,7 +27,7 @@ let
+   #       It will rebuild itself using the version of this package (NSS) and if
+   #       an update is required do the required changes to the expression.
+   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+-  version = "3.71";
++  version = "3.72";
  
- let
--  url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/1.6.2-328c666b/Hubstaff-1.6.2-328c666b.sh";
--  version = "1.6.2-328c666b";
--  sha256 = "0fmlblw19qk9s9xsl0dl705cnns825wrlc7navii4bvbsn6ycl5v";
-+  url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/1.6.3-b75e2da6/Hubstaff-1.6.3-b75e2da6.sh";
-+  version = "1.6.3-b75e2da6";
-+  sha256 = "0p77182p5rqbng8j6ndijq5br9hiwcmblpw8j5nc26m5w45jfspw";
+ in
+ stdenv.mkDerivation rec {
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
  
-   rpath = lib.makeLibraryPath
-     [ libX11 zlib libSM libICE libXext freetype libXrender fontconfig libXft
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings [ "." ] [ "_" ] version}_RTM/src/${pname}-${version}.tar.gz";
+-    sha256 = "0ly2l3dv6z5hlxs72h5x6796ni3x1bq60saavaf42ddgv4ax7b4r";
++    sha256 = "bqYKn/ET5JPqKrJfQep1qfvRCveQPyb3A9rIaAcy0C4=";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
