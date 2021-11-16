@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] eksctl: 0.70.0 -> 0.71.0
-Date: Tue, 16 Nov 2021 15:53:55 +0000
-Message-ID: <146259.patch.4a49d5f72cd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] gitMinimal: Fix wrong shell for cross compiled package
+Date: Tue, 16 Nov 2021 15:53:56 +0000
+Message-ID: <146259.patch.7bfd3a845483@nixpkgs.nixlore.dev>
 In-Reply-To: <146259@nixpkgs.nixlore.dev>
 References: <146259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259/commits/4a49d5f72cd3cdddca80311020f731241452ab2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259/commits/7bfd3a8454834170035b6034ec37029e1cf3f1f1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/eksctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../version-management/git-and-tools/git/default.nix      | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index 80e091845ce2..c7b459cb2b6c 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 521e42e845f2..156bf1fb3cd5 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -97,8 +97,10 @@ stdenv.mkDerivation {
  
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.70.0";
-+  version = "0.71.0";
+   makeFlags = [
+     "prefix=\${out}"
+-    "SHELL_PATH=${stdenv.shell}"
+   ]
++  # Git does not allow setting a shell separately for building and run-time.
++  # Therefore lets leave it at the default /bin/sh when cross-compiling
++  ++ lib.optional (stdenv.buildPlatform == stdenv.hostPlatform) "SHELL_PATH=${stdenv.shell}"
+   ++ (if perlSupport then ["PERL_PATH=${perlPackages.perl}/bin/perl"] else ["NO_PERL=1"])
+   ++ (if pythonSupport then ["PYTHON_PATH=${python3}/bin/python"] else ["NO_PYTHON=1"])
+   ++ lib.optionals stdenv.isSunOS ["INSTALL=install" "NO_INET_NTOP=" "NO_INET_PTON="]
+@@ -115,6 +117,10 @@ stdenv.mkDerivation {
+   # See https://github.com/Homebrew/homebrew-core/commit/dfa3ccf1e7d3901e371b5140b935839ba9d8b706
+   ++ lib.optional stdenv.isDarwin "TKFRAMEWORK=/nonexistent";
  
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-wBDG6um7HCFAEyiubnkCxg91sQ6HX0CTpYItwVkMx28=";
-+    sha256 = "sha256-tXsMBry7KtzIhKFOjx30YhyXo2T+oA2RiKf1Yr2uWOI=";
-   };
++  disallowedReferences = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    stdenv.shellPackage
++  ];
++
  
--  vendorSha256 = "sha256-cUo+tcHhnbJbn3HS/I8lnkvfv+6+htIs1dMtKuEArQg=";
-+  vendorSha256 = "sha256-6egcoQEUe9OU5k0m8GVMU3EMStA9ICE7GiBSOj0olmY=";
- 
-   doCheck = false;
- 
+   postBuild = ''
+     make -C contrib/subtree
