@@ -1,33 +1,31 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/43] selene: use buildNoDefaultFeatures
-Date: Tue, 16 Nov 2021 13:40:18 +0000
-Message-ID: <146243.patch.6189ca3ad4bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/43] lucky-commit: use buildNoDefaultFeatures
+Date: Tue, 16 Nov 2021 13:40:19 +0000
+Message-ID: <146243.patch.94e7e21452ca@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/6189ca3ad4bda88fbb392684f569c1b505a09de9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/94e7e21452ca8138f21f28a54802ca0929742477
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/selene/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ .../version-management/git-and-tools/lucky-commit/default.nix   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/selene/default.nix b/pkgs/development/tools/selene/default.nix
-index 2f6e731ea332..dd936781d9d9 100644
---- a/pkgs/development/tools/selene/default.nix
-+++ b/pkgs/development/tools/selene/default.nix
-@@ -26,9 +26,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = lib.optional robloxSupport openssl
-     ++ lib.optional (robloxSupport && stdenv.isDarwin) Security;
+diff --git a/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix b/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix
+index b58e192e391e..7d91fb775425 100644
+--- a/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix
+@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
  
--  cargoBuildFlags = lib.optional (!robloxSupport) "--no-default-features";
--
--  cargoTestFlags = cargoBuildFlags;
-+  buildNoDefaultFeatures = !robloxSupport;
+   buildInputs = lib.optional withOpenCL (if stdenv.isDarwin then OpenCL else ocl-icd);
  
-   meta = with lib; {
-     description = "A blazing-fast modern Lua linter written in Rust";
+-  cargoBuildFlags = lib.optional (!withOpenCL) "--no-default-features";
++  buildNoDefaultFeatures = !withOpenCL;
+ 
+   # disable tests that require gpu
+   checkNoDefaultFeatures = true;
