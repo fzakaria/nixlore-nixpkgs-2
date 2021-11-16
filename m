@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-outdated: 0.9.18 -> 0.10.1
-Date: Tue, 16 Nov 2021 22:34:29 +0000
-Message-ID: <145390.merged.1637102069@nixpkgs.nixlore.dev>
-In-Reply-To: <145390@nixpkgs.nixlore.dev>
-References: <145390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add a simple builder for merging self-contained NixOS modules
+Date: Tue, 16 Nov 2021 22:56:33 +0000
+Message-ID: <145507.c970772335@nixpkgs.nixlore.dev>
+In-Reply-To: <145507@nixpkgs.nixlore.dev>
+References: <145507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145390
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145507#issuecomment-970772335
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5335c7b5a09164d88e4f095b7849f8c426380a8.
+It does seem to be about serialization, so how about `serializeModules`?
+
+I would suggest to remove NixOS from the name, because it can be used with any application of the module system, like home-manager, nix-darwin, arion, etc.
