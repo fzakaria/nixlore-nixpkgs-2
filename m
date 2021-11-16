@@ -1,65 +1,38 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] mariadb: move fix mytop to common stage
-Date: Tue, 16 Nov 2021 08:33:59 +0000
-Message-ID: <146220.patch.be52b4640f72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mariadb: add pmem support
+Date: Tue, 16 Nov 2021 08:34:00 +0000
+Message-ID: <146220.patch.cff899a95978@nixpkgs.nixlore.dev>
 In-Reply-To: <146220@nixpkgs.nixlore.dev>
 References: <146220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146220/commits/be52b4640f72d5489407728983dcca236affba72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146220/commits/cff899a959785e507f3443211ba8d5d92c8437ba
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/mariadb/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/servers/sql/mariadb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index a46fdd1ee36d..ce592eb457db 100644
+index ce592eb457db..540382a27c41 100644
 --- a/pkgs/servers/sql/mariadb/default.nix
 +++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -30,7 +30,8 @@ common = rec { # attributes common to both builds
-   };
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, fetchFromGitHub, cmake, pkg-config, makeWrapper, ncurses, nixosTests
+-, libiconv, openssl, pcre2, boost, judy, bison, libxml2, libkrb5, linux-pam, curl
++, libiconv, openssl, pcre2, boost, judy, bison, libxml2, libkrb5, linux-pam, pmdk, curl
+ , liburing, libevent, jemalloc, cracklib, systemd, perl
+ , bzip2, lz4, lzo, snappy, xz, zlib, zstd
+ , fixDarwinDylibNames, cctools, CoreServices, less
+@@ -159,7 +159,7 @@ server = stdenv.mkDerivation (common // {
+     libxml2 judy libevent cracklib
+   ] ++ optional (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAarch32) numactl
+     ++ optionals withStorageMroonga [ kytea libsodium msgpack zeromq ]
+-    ++ optional stdenv.hostPlatform.isLinux linux-pam
++    ++ optionals stdenv.hostPlatform.isLinux [ linux-pam pmdk.dev ]
+     ++ optional (!stdenv.hostPlatform.isDarwin) mytopEnv;
  
-   nativeBuildInputs = [ cmake pkg-config ]
--    ++ optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-+    ++ optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
-+    ++ optional (!stdenv.hostPlatform.isDarwin) makeWrapper;
- 
-   buildInputs = [
-     ncurses openssl zlib pcre2 libiconv curl
-@@ -96,6 +97,11 @@ common = rec { # attributes common to both builds
-     rm -r $out/lib/pkgconfig
-   '';
- 
-+  # perlPackages.DBDmysql is broken on darwin
-+  postFixup = optionalString (!stdenv.hostPlatform.isDarwin) ''
-+    wrapProgram $out/bin/mytop --set PATH ${makeBinPath [ less ncurses ]}
-+  '';
-+
-   passthru.mysqlVersion = "5.7";
- 
-   passthru.tests = {
-@@ -146,7 +152,7 @@ server = stdenv.mkDerivation (common // {
- 
-   outputs = [ "out" "man" ];
- 
--  nativeBuildInputs = common.nativeBuildInputs ++ [ bison boost.dev ] ++ optional (!stdenv.hostPlatform.isDarwin) makeWrapper;
-+  nativeBuildInputs = common.nativeBuildInputs ++ [ bison boost.dev ];
- 
-   buildInputs = common.buildInputs ++ [
-     bzip2 lz4 lzo snappy xz zstd
-@@ -207,11 +213,6 @@ server = stdenv.mkDerivation (common // {
-     rm -r "$out"/OFF
-   '';
- 
--  # perlPackages.DBDmysql is broken on darwin
--  postFixup = optionalString (!stdenv.hostPlatform.isDarwin) ''
--    wrapProgram $out/bin/mytop --set PATH ${makeBinPath [ less ncurses ]}
--  '';
--
-   CXXFLAGS = optionalString stdenv.hostPlatform.isi686 "-fpermissive";
- });
- in mariadb
+   patches = common.patches;
