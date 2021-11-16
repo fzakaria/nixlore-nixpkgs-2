@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hidapi: 0.10.1 -> 0.11.0
-Date: Mon, 15 Nov 2021 19:51:21 +0000
-Message-ID: <142016.c969263009@nixpkgs.nixlore.dev>
-In-Reply-To: <142016@nixpkgs.nixlore.dev>
-References: <142016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fossil: 2.16 -> 2.17
+Date: Tue, 16 Nov 2021 11:48:46 +0000
+Message-ID: <142010.merged.1637063326@nixpkgs.nixlore.dev>
+In-Reply-To: <142010@nixpkgs.nixlore.dev>
+References: <142010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142016#issuecomment-969263009
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142010
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was trying to run a nixpkgs-review on x86_64-darwin but it looked like I had to build 11k+ packages? One of my substituters has been timing out though, maybe that's the cause?
+Merged into master as 84c4d0ce8724e56a54e15e0df92cf2f7168e2a3f.
