@@ -1,25 +1,26 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dogecoin: cleanup and fix darwin build
-Date: Tue, 16 Nov 2021 06:03:34 +0000
-Message-ID: <146197.rc749933426@nixpkgs.nixlore.dev>
-In-Reply-To: <146197.rc749811639@nixpkgs.nixlore.dev>
-References: <146197@nixpkgs.nixlore.dev> <146197.rc749811639@nixpkgs.nixlore.dev>
+Date: Tue, 16 Nov 2021 06:14:28 +0000
+Message-ID: <146197.rc749937779@nixpkgs.nixlore.dev>
+In-Reply-To: <146197.patch.c2472d03bc8b@nixpkgs.nixlore.dev>
+References: <146197@nixpkgs.nixlore.dev> <146197.patch.c2472d03bc8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146197#discussion_r749933426
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146197#discussion_r749937779
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/dogecoin/default.nix b/pkgs/applications/blockchains/dogecoin/default.nix
-> @@ -1,12 +1,14 @@
->  { lib, stdenv , fetchFromGitHub
->  , pkg-config, autoreconfHook
->  , db5, openssl, boost, zlib, miniupnpc, libevent
-> -, protobuf, util-linux, qt4, qrencode
-> -, withGui }:
-> +, protobuf, qtbase ? null
-> +, wrapQtAppsHook ? null, qttools, qmake ? null, qrencode
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29495,7 +29495,7 @@ with pkgs;
+>    digibyte = libsForQt514.callPackage ../applications/blockchains/digibyte { withGui = true; };
+>    digibyted = callPackage ../applications/blockchains/digibyte { withGui = false; };
+>  
+> -  dogecoin  = callPackage ../applications/blockchains/dogecoin {
+> +  dogecoin  = libsForQt5.callPackage ../applications/blockchains/dogecoin {
+>      boost = boost165;
+>      withGui = true;
+>    };
 
-Ah, I didn't check that, my bad. Dunno why it's not being found then. I'll have to take another look later.
+There is `dogecoind` on the next line, it needs `libsForQt5.callPackage` as well
