@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] online-judge-tools: init at 11.5.1
-Date: Tue, 16 Nov 2021 16:50:08 +0000
-Message-ID: <146267.rc750472436@nixpkgs.nixlore.dev>
-In-Reply-To: <146267.rc750460766@nixpkgs.nixlore.dev>
-References: <146267@nixpkgs.nixlore.dev> <146267.rc750460766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.8.3.145 -> 5.8.4.210
+Date: Tue, 16 Nov 2021 16:51:48 +0000
+Message-ID: <146245.c970465098@nixpkgs.nixlore.dev>
+In-Reply-To: <146245@nixpkgs.nixlore.dev>
+References: <146245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146267#discussion_r750472436
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146245#issuecomment-970465098
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/online-judge-tools/default.nix b/pkgs/tools/misc/online-judge-tools/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    makeWrapperArgs=(
-> +      --prefix PATH : ${lib.makeBinPath [ git ]}
-> +      --prefix PYTHONPATH : ${
-> +        with python3Packages;
-> +        python3Packages.makePythonPath [ colorlog jinja2 markdown toml ]
-> +      }
-> +    )
-> +  '';
-
-`propagatedBuildInputs` should work
+`nixpkgs-review pr 146245` passed here (x86_64-linux), and the app starts up.
