@@ -1,31 +1,41 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/43] nushell: use buildFeatures
-Date: Tue, 16 Nov 2021 13:40:14 +0000
-Message-ID: <146243.patch.009c1d5b6d8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/43] rust-analyzer: use buildFeature
+Date: Tue, 16 Nov 2021 13:40:15 +0000
+Message-ID: <146243.patch.478acf788b62@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/009c1d5b6d8f88faded1d6962d9661dc67cee61c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/478acf788b629118d1272e0da21888cfe6df96fa
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/nushell/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/rust/rust-analyzer/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 7a07c4ffdc4d..ffc93bff6b73 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage rec {
-     ++ lib.optionals (withExtraFeatures && stdenv.isLinux) [ xorg.libX11 ]
-     ++ lib.optionals (withExtraFeatures && stdenv.isDarwin) [ AppKit nghttp2 libgit2 ];
+diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
+index 91eea15867e9..7e69f18e124f 100644
+--- a/pkgs/development/tools/rust/rust-analyzer/default.nix
++++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
+@@ -56,9 +56,6 @@ rustPlatform.buildRustPackage rec {
  
--  cargoBuildFlags = lib.optional withExtraFeatures "--features=extra";
-+  buildFeatures = lib.optional withExtraFeatures "extra";
+   buildAndTestSubdir = "crates/rust-analyzer";
  
-   # Since 0.34, nu has an indirect dependency on `zstd-sys` (via `polars` and
-   # `parquet`, for dataframe support), which by default has an impure build
+-  cargoBuildFlags = lib.optional useMimalloc "--features=mimalloc";
+-  cargoTestFlags = lib.optional useMimalloc "--features=mimalloc";
+-
+   nativeBuildInputs = lib.optional useMimalloc cmake;
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+@@ -66,6 +63,8 @@ rustPlatform.buildRustPackage rec {
+     libiconv
+   ];
+ 
++  buildFeatures = lib.optional useMimalloc "mimalloc";
++
+   RUST_ANALYZER_REV = version;
+ 
+   inherit doCheck;
