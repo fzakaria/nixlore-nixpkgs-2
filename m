@@ -1,38 +1,33 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/43] xidlehook: use buildFeatures
-Date: Tue, 16 Nov 2021 13:40:01 +0000
-Message-ID: <146243.patch.fb3de84fb3af@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/43] ouch: use buildFeatures
+Date: Tue, 16 Nov 2021 13:40:02 +0000
+Message-ID: <146243.patch.44c0a3a626df@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/fb3de84fb3af6326d49a889490a9ef54f1e281fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/44c0a3a626dfed575b23ce1795ccdc42d8b0200e
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/xidlehook/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/compression/ouch/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/X11/xidlehook/default.nix b/pkgs/tools/X11/xidlehook/default.nix
-index ac5d6fc964bb..a19de0530bd1 100644
---- a/pkgs/tools/X11/xidlehook/default.nix
-+++ b/pkgs/tools/X11/xidlehook/default.nix
-@@ -25,12 +25,14 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "1pl7f8fhxfcy0c6c08vkagp0x1ak96vc5wgamigrk1nkd6l371lb";
-   };
+diff --git a/pkgs/tools/compression/ouch/default.nix b/pkgs/tools/compression/ouch/default.nix
+index c9ffaef4b76c..3051c705c5fe 100644
+--- a/pkgs/tools/compression/ouch/default.nix
++++ b/pkgs/tools/compression/ouch/default.nix
+@@ -27,9 +27,7 @@ rustPlatform.buildRustPackage rec {
  
--  cargoBuildFlags = lib.optionals (!stdenv.isLinux) [ "--no-default-features" "--features" "pulse" ];
-   cargoSha256 = "1y7m61j07gvqfqz97mda39nc602sv7a826c06m8l22i7z380xfms";
+   buildInputs = [ bzip2 xz zlib zstd ];
  
-   buildInputs = [ xlibsWrapper xorg.libXScrnSaver libpulseaudio ] ++ lib.optional stdenv.isDarwin Security;
-   nativeBuildInputs = [ pkg-config patchelf python3 ];
+-  cargoBuildFlags = [ "--features" "zstd/pkg-config" ];
+-
+-  cargoTestFlags = cargoBuildFlags;
++  buildFeatures = [ "zstd/pkg-config" ];
  
-+  buildNoDefaultFeatures = !stdenv.isLinux;
-+  buildFeatures = lib.optional (!stdenv.isLinux) "pulse";
-+
-   postFixup = lib.optionalString stdenv.isLinux ''
-     RPATH="$(patchelf --print-rpath $out/bin/xidlehook)"
-     patchelf --set-rpath "$RPATH:${libpulseaudio}/lib" $out/bin/xidlehook
+   postInstall = ''
+     help2man $out/bin/ouch > ouch.1
