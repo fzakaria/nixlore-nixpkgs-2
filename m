@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cardpeek: fix build on darwin
-Date: Tue, 16 Nov 2021 15:26:57 +0000
-Message-ID: <146210.c970384714@nixpkgs.nixlore.dev>
-In-Reply-To: <146210@nixpkgs.nixlore.dev>
-References: <146210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/libinput: improve docs, add module tests
+Date: Tue, 16 Nov 2021 15:31:45 +0000
+Message-ID: <146123.rc750393885@nixpkgs.nixlore.dev>
+In-Reply-To: <146123.rc750366951@nixpkgs.nixlore.dev>
+References: <146123@nixpkgs.nixlore.dev> <146123.rc750366951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146210#issuecomment-970384714
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146123#discussion_r750393885
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, seems to be failing for linux
+> diff --git a/nixos/tests/libinput.nix b/nixos/tests/libinput.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +          accelSpeed = "-0.5";
+> +        };
+> +      };
+> +    };
+> +
+> +  testScript = ''
+> +    def expect_xserver_option(option, value):
+> +        machine.succeed(f"""cat /var/log/X.0.log | grep -F 'Option "{option}" "{value}"'""")
+
+Done.
