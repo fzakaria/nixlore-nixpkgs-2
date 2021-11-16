@@ -1,35 +1,36 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/43] vscode-extensions.vadimcn.vscode-lldb: use buildFeatures
-Date: Tue, 16 Nov 2021 13:39:47 +0000
-Message-ID: <146243.patch.94eee0a20b6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/43] tiny: use buildFeatures
+Date: Tue, 16 Nov 2021 13:39:48 +0000
+Message-ID: <146243.patch.d05ccea21344@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/94eee0a20b6bf04f93694cd196c8df4ebbf67812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/d05ccea21344b77c7e0dedeb3cd54023b626d8cc
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/vscode-lldb/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/irc/tiny/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/default.nix b/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
-index 3a01058c99c2..2bc9321353d2 100644
---- a/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
-+++ b/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
-@@ -31,10 +31,11 @@ let
+diff --git a/pkgs/applications/networking/irc/tiny/default.nix b/pkgs/applications/networking/irc/tiny/default.nix
+index fde521c53d58..e102b1077a38 100644
+--- a/pkgs/applications/networking/irc/tiny/default.nix
++++ b/pkgs/applications/networking/irc/tiny/default.nix
+@@ -21,11 +21,11 @@ rustPlatform.buildRustPackage rec {
  
-     buildAndTestSubdir = "adapter";
+   cargoSha256 = "05q3f1wp48mwkz8n0102rwb6jzrgpx3dlbxzf3zcw8r1mblgzim1";
  
-+    buildFeatures = [ "weak-linkage" ];
+-  cargoBuildFlags = lib.optionals stdenv.isLinux [ "--features=desktop-notifications" ];
+-
+   nativeBuildInputs = lib.optional stdenv.isLinux pkg-config;
+   buildInputs = lib.optionals stdenv.isLinux [ dbus openssl ] ++ lib.optional stdenv.isDarwin Foundation;
+ 
++  buildFeatures = lib.optional stdenv.isLinux "desktop-notifications";
 +
-     cargoBuildFlags = [
-       "--lib"
-       "--bin=codelldb"
--      "--features=weak-linkage"
-     ];
- 
-     # Tests are linked to liblldb but it is not available here.
+   meta = with lib; {
+     description = "A console IRC client";
+     homepage = "https://github.com/osa1/tiny";
