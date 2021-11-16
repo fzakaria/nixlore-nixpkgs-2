@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dogecoin: cleanup and fix darwin build
-Date: Tue, 16 Nov 2021 06:00:02 +0000
-Message-ID: <146197.rc749930984@nixpkgs.nixlore.dev>
+Date: Tue, 16 Nov 2021 06:03:34 +0000
+Message-ID: <146197.rc749933426@nixpkgs.nixlore.dev>
 In-Reply-To: <146197.rc749811639@nixpkgs.nixlore.dev>
 References: <146197@nixpkgs.nixlore.dev> <146197.rc749811639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146197#discussion_r749930984
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146197#discussion_r749933426
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +, protobuf, qtbase ? null
 > +, wrapQtAppsHook ? null, qttools, qmake ? null, qrencode
 
-This is why `libsForQt5.callPackage` is used
+Ah, I didn't check that, my bad. Dunno why it's not being found then. I'll have to take another look later.
