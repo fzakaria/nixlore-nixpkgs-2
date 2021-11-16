@@ -1,39 +1,49 @@
-From: "Ptival" <Ptival@users.noreply.github.com>
+From: "Valentin Robert" <val@MacBook-Pro.local>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coq-bits: 1.0.0 -> 1.1.0
-Date: Tue, 16 Nov 2021 21:52:42 +0000
-Message-ID: <146305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coq-bits: 1.0.0 -> 1.1.0
+Date: Tue, 16 Nov 2021 21:52:43 +0000
+Message-ID: <146305.patch.30c56e2e1004@nixpkgs.nixlore.dev>
+In-Reply-To: <146305@nixpkgs.nixlore.dev>
+References: <146305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146305/commits/30c56e2e10046e255050d7b4b8c07b3b5f1f368a
 X-GitHub-Login: Ptival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add release 1.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146305
-base-commit: 609af42a9db2730937076a636df900b7c89ccf3b
+ .../coq-modules/coq-bits/default.nix          | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/coq-bits/default.nix b/pkgs/development/coq-modules/coq-bits/default.nix
+index 410280925dcc..1da0a0d17ea9 100644
+--- a/pkgs/development/coq-modules/coq-bits/default.nix
++++ b/pkgs/development/coq-modules/coq-bits/default.nix
+@@ -4,10 +4,23 @@ with lib; mkCoqDerivation {
+   pname = "coq-bits";
+   repo = "bits";
+   inherit version;
+-  defaultVersion = if versions.isGe "8.7" coq.version then "20190812" else null;
++  defaultVersion =
++    if versions.isGe "8.10" coq.version
++    then "1.1.0"
++    else if versions.isGe "8.7" coq.version
++    then "1.0.0"
++    else null;
+ 
+-  release."20190812".rev    = "1.0.0";
+-  release."20190812".sha256 = "0nv5mdgrd075dpd8bc7h0xc5i95v0pkm0bfyq5rj6ii1s54dwcjl";
++  release = {
++    "1.0.0" = {
++      rev = "1.0.0";
++      sha256 = "0nv5mdgrd075dpd8bc7h0xc5i95v0pkm0bfyq5rj6ii1s54dwcjl";
++    };
++    "1.1.0" = {
++      rev = "1.1.0";
++      sha256 = "sha256-TCw1kSXeW0ysIdLeNr+EGmpGumEE9i8tinEMp57UXaE=";
++    };
++  };
+ 
+   propagatedBuildInputs = [ mathcomp.algebra ];
+ 
