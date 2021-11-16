@@ -1,17 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A call for Darwin maintainers
-Date: Tue, 16 Nov 2021 17:19:07 +0000
-Message-ID: <145230.c970490743@nixpkgs.nixlore.dev>
-In-Reply-To: <145230@nixpkgs.nixlore.dev>
-References: <145230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.qiling: 1.3.0 -> 1.4.0, unicorn: 1.0.3 -> 2.0.0-rc4
+Date: Tue, 16 Nov 2021 18:59:30 +0000
+Message-ID: <145273.merged.1637089170@nixpkgs.nixlore.dev>
+In-Reply-To: <145273@nixpkgs.nixlore.dev>
+References: <145273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-970490743
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145273
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have access to neither `aarch64-darwin` nor `x84_x64-darwin` and other people in this situation could tag issues/pr with the appropriate tag or join [#macos:nixos.org (matrix)](https://matrix.to/#/#macos:nixos.org) and ask for assistance.
-
-That helped me in at least one occasion. Thanks for working on Darwin. :heart:
+Merged into master as f140fdb18de9f833d6ff0e7cd934232032a2b958.
