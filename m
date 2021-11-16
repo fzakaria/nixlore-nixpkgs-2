@@ -1,17 +1,20 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 SD card image broken on master
-Date: Mon, 15 Nov 2021 01:51:19 +0000
-Message-ID: <111683.c968437197@nixpkgs.nixlore.dev>
-In-Reply-To: <111683@nixpkgs.nixlore.dev>
-References: <111683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krb5: 1.18 -> 1.19.2
+Date: Tue, 16 Nov 2021 16:13:57 +0000
+Message-ID: <111945.c970430006@nixpkgs.nixlore.dev>
+In-Reply-To: <111945@nixpkgs.nixlore.dev>
+References: <111945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111683#issuecomment-968437197
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111945#issuecomment-970430006
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anandsuresh please open a new issue and ping this issue with the specific problem you're observing detailed. Please detail what you are attempting to do (e.g. whether it's booting through SD or USB), and as much information as you can.
+@ofborg eval
+@ofborg build
 
-Note that there is a known issue (totally unrelated to this one) about **USB boot**, (#143885).
+----
+
+I will merge this when 21.11 branched off that we don't introduce any new bugs by accident.
