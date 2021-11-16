@@ -1,45 +1,32 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/43] alfis: use buildFeatures
-Date: Tue, 16 Nov 2021 13:39:57 +0000
-Message-ID: <146243.patch.c07e2bf52e04@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/43] xxv: use buildFeatures
+Date: Tue, 16 Nov 2021 13:39:58 +0000
+Message-ID: <146243.patch.0b95da347434@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/c07e2bf52e04b8d5b755eed68029d0885ff053a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/0b95da347434d04379cd9c70138518796bd2543b
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/alfis/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/xxv/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/blockchains/alfis/default.nix b/pkgs/applications/blockchains/alfis/default.nix
-index 0738661c0596..e1fd262eb772 100644
---- a/pkgs/applications/blockchains/alfis/default.nix
-+++ b/pkgs/applications/blockchains/alfis/default.nix
-@@ -14,12 +14,6 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/tools/misc/xxv/default.nix b/pkgs/tools/misc/xxv/default.nix
+index 99a8193c6ca7..e5852e5f51b0 100644
+--- a/pkgs/tools/misc/xxv/default.nix
++++ b/pkgs/tools/misc/xxv/default.nix
+@@ -25,7 +25,8 @@ rustPlatform.buildRustPackage rec {
  
-   cargoSha256 = "1n7kb1lyghpkgdgd58pw8ldvfps30rnv5niwx35pkdg74h59hqgj";
+   # I'm picking pancurses for Windows simply because that's the example given in Cursive's
+   # documentation for picking an alternative backend. We could just as easily pick crossterm.
+-  cargoBuildFlags = lib.optionals (!useNcurses) [ "--no-default-features" "--features pancurses-backend" ];
++  buildNoDefaultFeatures = !useNcurses;
++  buildFeatures = lib.optional (!useNcurses) "pancurses-backend";
  
--  cargoBuildFlags = [ "--no-default-features" ]
--    ++ lib.optional withGui "--features webgui";
--
--  cargoTestFlags = [ "--no-default-features" ]
--    ++ lib.optional withGui "--features webgui";
--
-   checkFlags = [
-     # these want internet access, disable them
-     "--skip=dns::client::tests::test_tcp_client"
-@@ -30,6 +24,9 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = lib.optional (withGui && stdenv.isLinux) webkitgtk
-     ++ lib.optionals (withGui && stdenv.isDarwin) [ Cocoa WebKit ];
- 
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = lib.optional withGui "webgui";
-+
-   postInstall = lib.optionalString (withGui && stdenv.isLinux) ''
-     wrapProgram $out/bin/alfis \
-       --prefix PATH : ${lib.makeBinPath [ zenity ]}
+   meta = with lib; {
+     description = "A visual hex viewer for the terminal";
