@@ -1,36 +1,33 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/43] sccache: use buildFeatures
-Date: Tue, 16 Nov 2021 13:40:08 +0000
-Message-ID: <146243.patch.5a1b5f86d581@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/43] stylua: use buildFeatures
+Date: Tue, 16 Nov 2021 13:40:09 +0000
+Message-ID: <146243.patch.231a2134c0ff@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/5a1b5f86d5814d095d8dbc5f04ebbc1f133a9ab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/231a2134c0ffb7c481c850a66418332b9231a290
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/sccache/default.nix | 4 ++--
+ pkgs/development/tools/stylua/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
-index cbdee69ce2ce..d2833ce9da62 100644
---- a/pkgs/development/tools/misc/sccache/default.nix
-+++ b/pkgs/development/tools/misc/sccache/default.nix
-@@ -13,11 +13,11 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/development/tools/stylua/default.nix b/pkgs/development/tools/stylua/default.nix
+index d0b7bbdca9db..8d0625d7bea1 100644
+--- a/pkgs/development/tools/stylua/default.nix
++++ b/pkgs/development/tools/stylua/default.nix
+@@ -19,8 +19,8 @@ rustPlatform.buildRustPackage rec {
  
-   cargoSha256 = "1f42cqaqnjwi9k4ihqil6z2dqh5dnf76x54gk7mndzkrfg3rl573";
+   cargoSha256 = "sha256-/4ZW1FIfK51ak2EIV6dYY3XpucPPR+OZySPWwcKP4v0=";
  
--  cargoBuildFlags = lib.optionals (!stdenv.isDarwin) [ "--features=dist-client,dist-server" ];
--
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
+-  cargoBuildFlags = lib.optionals lua52Support [ "--features" "lua52" ]
+-    ++ lib.optionals luauSupport [ "--features" "luau" ];
++  buildFeatures = lib.optional lua52Support "lua52"
++    ++ lib.optional luauSupport "luau";
  
-+  buildFeatures = lib.optionals (!stdenv.isDarwin) [ "dist-client" "dist-server" ];
-+
-   # Tests fail because of client server setup which is not possible inside the pure environment,
-   # see https://github.com/mozilla/sccache/issues/460
-   doCheck = false;
+   # test_standard fails on darwin
+   doCheck = !stdenvNoCC.isDarwin;
