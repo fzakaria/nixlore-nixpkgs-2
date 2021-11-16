@@ -1,39 +1,34 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/43] meli: use buildFeatures
-Date: Tue, 16 Nov 2021 13:39:42 +0000
-Message-ID: <146243.patch.eaeed5920f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/43] routinator: use buildFeatures
+Date: Tue, 16 Nov 2021 13:39:43 +0000
+Message-ID: <146243.patch.08e50b55cbf9@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/eaeed5920f8ccaeddbabe6b828f32fa662531f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/08e50b55cbf966d0f254d08ddfd726f2f457c640
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mailreaders/meli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/routinator/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/meli/default.nix b/pkgs/applications/networking/mailreaders/meli/default.nix
-index d0575b60653b..d4076c88bb8f 100644
---- a/pkgs/applications/networking/mailreaders/meli/default.nix
-+++ b/pkgs/applications/networking/mailreaders/meli/default.nix
-@@ -25,14 +25,14 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/servers/routinator/default.nix b/pkgs/servers/routinator/default.nix
+index edff95d2e11b..cb2c68d6c2d7 100644
+--- a/pkgs/servers/routinator/default.nix
++++ b/pkgs/servers/routinator/default.nix
+@@ -20,9 +20,8 @@ rustPlatform.buildRustPackage rec {
  
-   cargoSha256 = "sha256-ZE653OtXyZ9454bKPApmuL2kVko/hGBWEAya1L1KIoc=";
+   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
  
--  cargoBuildFlags = lib.optional withNotmuch "--features=notmuch";
+-  cargoBuildFlags = [ "--no-default-features" "--features=socks" ];
 -
-   nativeBuildInputs = [ pkg-config gzip makeWrapper ];
+-  cargoTestFlags = cargoBuildFlags;
++  buildNoDefaultFeatures = true;
++  buildFeatures = [ "socks" ];
  
-   buildInputs = [ openssl dbus sqlite ] ++ lib.optional withNotmuch notmuch;
- 
-   checkInputs = [ file ];
- 
-+  buildFeatures = lib.optional withNotmuch [ "notmuch" ];
-+
-   postInstall = ''
-     mkdir -p $out/share/man/man1
-     gzip < docs/meli.1 > $out/share/man/man1/meli.1.gz
+   meta = with lib; {
+     description = "An RPKI Validator written in Rust";
