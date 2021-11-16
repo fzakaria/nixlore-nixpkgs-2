@@ -1,27 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.databricks-connect. Split into major versions
-Date: Tue, 16 Nov 2021 15:37:30 +0000
-Message-ID: <146250.rc750400001@nixpkgs.nixlore.dev>
-In-Reply-To: <146250.patch.63fc10b78d6d@nixpkgs.nixlore.dev>
-References: <146250@nixpkgs.nixlore.dev> <146250.patch.63fc10b78d6d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-msrv: add rustup to propagatedBuildInputs
+Date: Tue, 16 Nov 2021 15:38:42 +0000
+Message-ID: <146258.rc750401253@nixpkgs.nixlore.dev>
+In-Reply-To: <146258.patch.ddb000cb1137@nixpkgs.nixlore.dev>
+References: <146258@nixpkgs.nixlore.dev> <146258.patch.ddb000cb1137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146250#discussion_r750400001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146258#discussion_r750401253
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
-> @@ -1,37 +1,52 @@
-> [...]
-> +        --replace find_spark_home.py .find_spark_home.py-wrapped
-> +    '';
+> diff --git a/pkgs/development/tools/rust/cargo-msrv/default.nix b/pkgs/development/tools/rust/cargo-msrv/default.nix
+> @@ -37,6 +38,9 @@ rustPlatform.buildRustPackage rec {
 >  
-> -  preFixup = ''
-> -    substituteInPlace "$out/bin/find-spark-home" \
-> -      --replace find_spark_home.py .find_spark_home.py-wrapped
-> -  '';
-> +    pythonImportsCheck = [ "pyspark" "six" "py4j" ];
+>    nativeBuildInputs = [ pkg-config ];
+>  
+> +  # Depends at run-time on having this in PATH
+> +  propagatedBuildInputs = [ rustup ];
 
-This should only check databricks-connect. Checking dependencies is pointless.
+Then please use makeWrapper.
