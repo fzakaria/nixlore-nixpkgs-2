@@ -1,80 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] graphviz: remove xorg null override
-Date: Tue, 16 Nov 2021 15:54:43 +0000
-Message-ID: <146259.patch.41892fdd64ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] dbus: remove broken X11 autolaunch hack
+Date: Tue, 16 Nov 2021 15:54:44 +0000
+Message-ID: <146259.patch.f7d585f7cab9@nixpkgs.nixlore.dev>
 In-Reply-To: <146259@nixpkgs.nixlore.dev>
 References: <146259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259/commits/41892fdd64eaa3f78661d003aa087791f94cf9f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259/commits/f7d585f7cab9fb7053b9b8de3673bf63008285c4
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/graphviz/base.nix | 13 +++++++------
- pkgs/top-level/all-packages.nix       |  2 +-
- 2 files changed, 8 insertions(+), 7 deletions(-)
+This hack was added so that X11 autolaunch support could be enabled
+even when building without X11.  At the time, it was possible to have
+the autolaunch support without X11 support.  But later, this stopped
+being possible, and so the derivation was changed to only apply the
+hack when X11 support was enabled.  But in that case, the same flag
+would be added by the build system.
 
-diff --git a/pkgs/tools/graphics/graphviz/base.nix b/pkgs/tools/graphics/graphviz/base.nix
-index b98c55384996..424158813a58 100644
---- a/pkgs/tools/graphics/graphviz/base.nix
-+++ b/pkgs/tools/graphics/graphviz/base.nix
-@@ -2,7 +2,8 @@
+So in summary, this hack is only enabled in the case where it's a
+no-op.  Therefore, it can be safely removed.
+---
+ pkgs/development/libraries/dbus/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index a1e42a435ab4..22798fb1d845 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -86,10 +86,6 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optional (!x11Support) "--without-x"
+   ++ lib.optionals stdenv.isLinux [ "--enable-apparmor" "--enable-libaudit" ];
  
- { lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config, cairo, expat, flex
- , fontconfig, gd, gettext, gts, libdevil, libjpeg, libpng, libtool, pango, bash
--, bison, fetchpatch, xorg, ApplicationServices, python3 }:
-+, bison, fetchpatch, xorg, ApplicationServices, python3, withXorg ? true
-+}:
+-  # Enable X11 autolaunch support in libdbus. This doesn't actually depend on X11
+-  # (it just execs dbus-launch in dbus.tools), contrary to what the configure script demands.
+-  # problems building without x11Support so disabled in that case for now
+-  NIX_CFLAGS_COMPILE = lib.optionalString x11Support "-DDBUS_ENABLE_X11_AUTOLAUNCH=1";
+   NIX_CFLAGS_LINK = lib.optionalString (!stdenv.isDarwin) "-Wl,--as-needed";
  
- let
-   inherit (lib) optional optionals optionalString;
-@@ -12,7 +13,7 @@ let
-       name = "CVE-2018-10196.patch";
-       url = "https://gitlab.com/graphviz/graphviz/uploads/30f8f0b00e357c112ac35fb20241604a/p.diff";
-       sha256 = "074qx6ch9blrnlilmz7p96fkiz2va84x2fbqdza5k4808rngirc7";
--      excludes = ["tests/*"]; # we don't run them and they don't apply
-+      excludes = [ "tests/*" ]; # we don't run them and they don't apply
-     };
-   # the patch needs a small adaption for older versions
-   patchToUse = if lib.versionAtLeast version "2.37" then raw_patch else
-@@ -51,12 +52,12 @@ stdenv.mkDerivation {
- 
-   buildInputs = [
-     libpng libjpeg expat fontconfig gd gts libdevil pango bash
--  ] ++ optionals (xorg != null) (with xorg; [ libXrender libXaw libXpm ])
--    ++ optionals (stdenv.isDarwin) [ ApplicationServices ];
-+  ] ++ optionals withXorg (with xorg; [ libXrender libXaw libXpm ])
-+    ++ optionals stdenv.isDarwin [ ApplicationServices ];
- 
-   hardeningDisable = [ "fortify" ];
- 
--  CPPFLAGS = lib.optionalString (xorg != null && stdenv.isDarwin)
-+  CPPFLAGS = lib.optionalString (withXorg && stdenv.isDarwin)
-     "-I${cairo.dev}/include/cairo";
- 
-   configureFlags = [
-@@ -81,7 +82,7 @@ stdenv.mkDerivation {
- 
-   preAutoreconf = "./autogen.sh";
- 
--  postFixup = optionalString (xorg != null) ''
-+  postFixup = optionalString withXorg ''
-     substituteInPlace $out/bin/dotty --replace '`which lefty`' $out/bin/lefty
-     substituteInPlace $out/bin/vimdot \
-       --replace /usr/bin/vi '$(command -v vi)' \
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0d4a976501d9..ce38ccc5a8a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5893,7 +5893,7 @@ with pkgs;
-   };
- 
-   graphviz-nox = graphviz.override {
--    xorg = null;
-+    withXorg = false;
-     libdevil = libdevil-nox;
-   };
- 
+   enableParallelBuilding = true;
