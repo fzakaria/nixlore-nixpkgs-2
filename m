@@ -1,49 +1,19 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] linux-rt_5_10: 5.10.65-rt53 -> 5.10.73-rt54
-Date: Tue, 16 Nov 2021 10:55:16 +0000
-Message-ID: <146225.patch.bfb0f099f0ad@nixpkgs.nixlore.dev>
-In-Reply-To: <146225@nixpkgs.nixlore.dev>
-References: <146225@nixpkgs.nixlore.dev>
+Subject: nixos-generate-config: generate DHCP config in hardware-configuration.nix instead
+Date: Tue, 16 Nov 2021 10:57:03 +0000
+Message-ID: <146226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146225/commits/bfb0f099f0ad98819088ca8f47f103237d15bdec
-X-GitHub-Login: thielema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146226
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8b9b630e101b25e971cbffaf0287fa1cf2a86720)
----
- pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
+The [function that generates the DHCP configuration](https://github.com/NixOS/nixpkgs/blob/6abc7cd907ea06424e7963e949cf554a6b3914c2/nixos/modules/installer/tools/nixos-generate-config.pl#L570-L586), which is hardware specific since the network interfaces are not the same on every computer, [is called](https://github.com/NixOS/nixpkgs/blob/6abc7cd907ea06424e7963e949cf554a6b3914c2/nixos/modules/installer/tools/nixos-generate-config.pl#L647) during the generation of `configuration.nix`.
+If one leaves it there and later transfers `configuration.nix` to another computer, the person will be in for a nasty surprise.
+I thus suggest that the generation of the DHCP configuration is moved to `hardware-configuration.nix`, where I think it should belong.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-index 7368f77c4d35..78d1155e8ed7 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "5.10.65-rt53"; # updated by ./update-rt.sh
-+  version = "5.10.73-rt54"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -18,14 +18,14 @@ in buildLinux (args // {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--    sha256 = "0riyq1gdm18642fpnhpcw8hspcjqzprzhqnygjxabjjvrvdxxlzd";
-+    sha256 = "0xhf0g5pra27hnavpy0y3mn05m5hqn5rd3d6fx0a3vr35c1jicpd";
-   };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "1sxyic3895dch3x7cabiip5lxv9wqypn22hcy02jg9825260cmd3";
-+      sha256 = "0szqm9f939p9z701i5hj881nf5bhfa0a6037bbcz974y0x8g9nmk";
-     };
-   }; in [ rt-patch ] ++ lib.remove rt-patch kernelPatches;
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146226
