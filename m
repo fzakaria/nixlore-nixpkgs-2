@@ -1,51 +1,38 @@
-From: "dwagenk" <dwagenk@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sd-image-aarch64 should respect boot.loader.raspberrypi.* options
-Date: Tue, 16 Nov 2021 00:00:35 +0000
-Message-ID: <146199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rivet: add a patch fix build
+Date: Tue, 16 Nov 2021 00:02:27 +0000
+Message-ID: <146200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146199
-X-GitHub-Login: dwagenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146200
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Building an sd-image for the raspberrypi (3B in my case) by including the file `<nixpkgs/nixos/modules/installer/sd-card/sd-image-aarch64.nix>` in a configuration that also sets any of the `boot.loader.raspberrypi.*` has unexpected results.
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build with configuration
-```nix
-{ config, ... }:
+###### Things done
 
-{
-  imports = [
-    <nixpkgs/nixos/modules/installer/sd-card/sd-image-aarch64.nix>
-  ];
-
-  boot.loader.raspberryPi = {
-      enable = true;
-      uboot.enable = false;
-      version = 3;
-  };
-  
-}
-```
-### Expected behavior
-The `FIRMWARE` partition of the generated image should contain a boot loader matching the configuration given above. In this case:
-- u-boot is NOT installed
-- `config.txt` contains `kernel=kernel.img`
-
-### Additional context
-I cross-compiled and pre-configured an image for the raspberrypi. It took quite some time until I figured out that the `boot.loader.raspberryPi.*` options were ignored. I think the sd-image should respect those settings.
-
-I've started work on a patch. Since it wouldn't be completely backwards compatible (options that are currently being ignored would suddenly be respected) I wanted to start a discussion before finishing this up. Would a warning be a good way to deal with this? How is this generally handled?
-
- This would also need transformation of the enum `boot.loader.raspberryPi.version` into a list and corresponding adaptions in the builder. This brings up the question, whether the builder should prevent incompatible combinations (e.g. an image for both raspberrypi 2 and 4)
-
-### Notify maintainers
-@tkerber @bkchr @lopsided98
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146199
+GitHub: https://github.com/NixOS/nixpkgs/pull/146200
+base-commit: e31f392946cfce8a6ded8716f438bf670b0ce0da
