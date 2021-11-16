@@ -1,33 +1,49 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/43] ouch: use buildFeatures
-Date: Tue, 16 Nov 2021 13:40:02 +0000
-Message-ID: <146243.patch.44c0a3a626df@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/43] wasmer: use buildFeatures and checkFeatures
+Date: Tue, 16 Nov 2021 13:40:03 +0000
+Message-ID: <146243.patch.43333d3c6e24@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/44c0a3a626dfed575b23ce1795ccdc42d8b0200e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/43333d3c6e249e477ce898e6e8aa0e65cb53818e
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/ouch/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/interpreters/wasmer/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/compression/ouch/default.nix b/pkgs/tools/compression/ouch/default.nix
-index c9ffaef4b76c..3051c705c5fe 100644
---- a/pkgs/tools/compression/ouch/default.nix
-+++ b/pkgs/tools/compression/ouch/default.nix
-@@ -27,9 +27,7 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
+index 4dcb70bd3ec7..6c714bc3de5f 100644
+--- a/pkgs/development/interpreters/wasmer/default.nix
++++ b/pkgs/development/interpreters/wasmer/default.nix
+@@ -22,20 +22,18 @@ rustPlatform.buildRustPackage rec {
  
-   buildInputs = [ bzip2 xz zlib zstd ];
+   nativeBuildInputs = [ cmake pkg-config ];
  
--  cargoBuildFlags = [ "--features" "zstd/pkg-config" ];
--
--  cargoTestFlags = cargoBuildFlags;
-+  buildFeatures = [ "zstd/pkg-config" ];
++  # cranelift+jit works everywhere, see:
++  # https://github.com/wasmerio/wasmer/blob/master/Makefile#L22
++  buildFeatures = [ "cranelift" "jit" ];
+   cargoBuildFlags = [
+-    # cranelift+jit works everywhere, see:
+-    # https://github.com/wasmerio/wasmer/blob/master/Makefile#L22
+-    "--features" "cranelift,jit"
+     # must target manifest and desired output bin, otherwise output is empty
+     "--manifest-path" "lib/cli/Cargo.toml"
+     "--bin" "wasmer"
+   ];
  
-   postInstall = ''
-     help2man $out/bin/ouch > ouch.1
+-  cargoTestFlags = [
+-    "--features" "test-cranelift"
+-    # Can't use test-jit :
+-    # error: Package `wasmer-workspace v2.0.0 (/build/source)` does not have the feature `test-jit`
+-  ];
++  # Can't use test-jit:
++  # error: Package `wasmer-workspace v2.0.0 (/build/source)` does not have the feature `test-jit`
++  checkFeatures = [ "test-cranelift" ];
+ 
+   LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+ 
