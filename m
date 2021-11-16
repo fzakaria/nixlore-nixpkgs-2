@@ -1,44 +1,38 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.helbling@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/test-driver: add execute_with_timeout, add (functional) timeouts to more functions
-Date: Tue, 16 Nov 2021 16:39:39 +0000
-Message-ID: <146271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/test-driver: add timeout parameter to execute
+Date: Tue, 16 Nov 2021 16:39:40 +0000
+Message-ID: <146271.patch.363d7f3ae857@nixpkgs.nixlore.dev>
+In-Reply-To: <146271@nixpkgs.nixlore.dev>
+References: <146271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146271/commits/363d7f3ae857aeb863bc2e00fb487591b7d5db2b
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/test-driver/test-driver.py | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-TODO: write release notes after all potential reviewers are satisfied with how I've approached this
-
-Note: I tested a few different tests to make sure there were no regressions, but obviously it's not easy / possible to check them all...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/146271
-base-commit: 8ea3df51cd106cbde64692a7a54783758288e6db
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index a7c0484060f2..1d45e001bb4c 100755
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -597,9 +597,14 @@ class Machine:
+                 break
+         return "".join(output_buffer)
+ 
+-    def execute(self, command: str, check_return: bool = True) -> Tuple[int, str]:
++    def execute(
++        self, command: str, check_return: bool = True, timeout: Optional[int] = 900
++    ) -> Tuple[int, str]:
+         self.connect()
+ 
++        if timeout is not None:
++            command = "timeout {} sh -c {}".format(timeout, shlex.quote(command))
++
+         out_command = f"( set -euo pipefail; {command} ) | (base64 --wrap 0; echo)\n"
+         assert self.shell
+         self.shell.send(out_command.encode())
