@@ -1,31 +1,31 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/43] lucky-commit: use buildNoDefaultFeatures
-Date: Tue, 16 Nov 2021 13:40:19 +0000
-Message-ID: <146243.patch.94e7e21452ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/43] menyoki: use buildNoDefaultFeatures
+Date: Tue, 16 Nov 2021 13:40:20 +0000
+Message-ID: <146243.patch.104fd24044e9@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/94e7e21452ca8138f21f28a54802ca0929742477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/104fd24044e93a8b6dfd908efd14851c080ed524
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-and-tools/lucky-commit/default.nix   | 2 +-
+ pkgs/applications/graphics/menyoki/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix b/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix
-index b58e192e391e..7d91fb775425 100644
---- a/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/applications/graphics/menyoki/default.nix b/pkgs/applications/graphics/menyoki/default.nix
+index c454fc2ad611..77d1fd230726 100644
+--- a/pkgs/applications/graphics/menyoki/default.nix
++++ b/pkgs/applications/graphics/menyoki/default.nix
+@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage rec {
  
-   buildInputs = lib.optional withOpenCL (if stdenv.isDarwin then OpenCL else ocl-icd);
+   buildInputs = lib.optionals stdenv.isLinux [ libX11 libXrandr ];
  
--  cargoBuildFlags = lib.optional (!withOpenCL) "--no-default-features";
-+  buildNoDefaultFeatures = !withOpenCL;
+-  cargoBuildFlags = lib.optional (!withSki) "--no-default-features";
++  buildNoDefaultFeatures = !withSki;
  
-   # disable tests that require gpu
-   checkNoDefaultFeatures = true;
+   postInstall = ''
+     installManPage man/*
