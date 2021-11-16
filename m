@@ -1,55 +1,39 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [HBase module] Unrecognized VM option 'UseConcMarkSweepGC'
-Date: Tue, 16 Nov 2021 14:03:33 +0000
-Message-ID: <146246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weather-icons: use mkDerivation & fetchFromGitHub
+Date: Tue, 16 Nov 2021 14:03:48 +0000
+Message-ID: <146247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146246
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146247
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After enable HBase module `services.hbase.enable = true;`, and rebuild.
-The service unit cannot start, it says JVM option `UseConcMarkSweepGC` not exists.
+###### Motivation for this change
+personally I think this is better to read and maintain. I know more packages that use a similar structure, but first of all I want to hear some comments about the changes.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable HBase by adding config `services.hbase.enable = true;`.
-2. Do `nixos-rebuild switch`, it should be failed.
-3. Error shows VM option is Unrecognized.
+###### Things done
 
-### Additional context
-I found the same issues on the StackOverFlow, it seems jre 15 dropped the option:
-https://stackoverflow.com/questions/65465889/hbase-error-unrecognized-vm-option-useconcmarksweepgc
-
-I fixes this by adding this line, but it should be fixed in module.
-`systemd.services."hbase".environment."JAVA_HOME" = lib.mkForce "${pkgs.jre8}";`
-
-### Notify maintainers
-@ocharles I can do the fixes PR if you want.
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.14.16-xanmod1-cacule, NixOS, 21.05.20211115.46251a7 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"agenix, nixos-21.05.4116.46251a79f75, nixos-hardware, nixos-unstable-21.11pre330462.2fa862644fc"`
- - channels(vanilla): `"home-manager, nixpkgs-21.11pre330462.2fa862644fc"`
- - nixpkgs: `/home/vanilla/.nix-defexpr/channels/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146246
+GitHub: https://github.com/NixOS/nixpkgs/pull/146247
+base-commit: b464f0573e4e67978ed00a4bbab567a9bd08fc3c
