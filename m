@@ -1,38 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python39Packages.tensorflow: cleanups
-Date: Tue, 16 Nov 2021 18:23:33 +0000
-Message-ID: <146285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python39Packages.tensorflow: remove ? null from inputs
+Date: Tue, 16 Nov 2021 18:23:34 +0000
+Message-ID: <146285.patch.c46f9c42b8f0@nixpkgs.nixlore.dev>
+In-Reply-To: <146285@nixpkgs.nixlore.dev>
+References: <146285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146285/commits/c46f9c42b8f0508bfccd96a75e7ff4ad920d594e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146285
-base-commit: 087657bbf0a1335627aaa56c376cd149d8e97b11
+ pkgs/development/python-modules/tensorflow/bin.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+index aae4406d0d79..6d4df4eb2c8e 100644
+--- a/pkgs/development/python-modules/tensorflow/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/bin.nix
+@@ -20,8 +20,8 @@
+ , tensorflow-estimator_2
+ , tensorflow-tensorboard_2
+ , cudaSupport ? false
+-, cudatoolkit ? null
+-, cudnn ? null
++, cudatoolkit
++, cudnn
+ , zlib
+ , python
+ , keras-applications
+@@ -37,9 +37,6 @@
+ # - the source build doesn't work on Darwin.
+ # - the source build is currently brittle and not easy to maintain
+ 
+-assert cudaSupport -> cudatoolkit != null
+-                   && cudnn != null;
+-
+ # unsupported combination
+ assert ! (stdenv.isDarwin && cudaSupport);
+ 
