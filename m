@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gforth: fix cross-compilation
-Date: Mon, 15 Nov 2021 22:23:27 +0000
-Message-ID: <104778.c969378797@nixpkgs.nixlore.dev>
-In-Reply-To: <104778@nixpkgs.nixlore.dev>
-References: <104778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
+Date: Tue, 16 Nov 2021 12:20:53 +0000
+Message-ID: <104712.c970217833@nixpkgs.nixlore.dev>
+In-Reply-To: <104712@nixpkgs.nixlore.dev>
+References: <104712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104778#issuecomment-969378797
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#issuecomment-970217833
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin you might be interested in this cross-compilation issue also
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
