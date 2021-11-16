@@ -1,27 +1,29 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jigasi: init at 1.1-311-g3de47d0 + module
-Date: Tue, 16 Nov 2021 12:21:25 +0000
-Message-ID: <137003.rc750215767@nixpkgs.nixlore.dev>
-In-Reply-To: <137003.patch.c84f3a33b4cb@nixpkgs.nixlore.dev>
-References: <137003@nixpkgs.nixlore.dev> <137003.patch.c84f3a33b4cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] publicsuffix-list: 2019-05-24 -> 2021-09-03
+Date: Tue, 16 Nov 2021 14:47:34 +0000
+Message-ID: <136680.c970345566@nixpkgs.nixlore.dev>
+In-Reply-To: <136680@nixpkgs.nixlore.dev>
+References: <136680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137003#discussion_r750215767
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136680#issuecomment-970345566
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/jigasi.nix b/nixos/modules/services/networking/jigasi.nix
-> @@ -0,0 +1,230 @@
-> [...]
-> +      type = types.nullOr types.path;
-> +      default = null;
-> +      description = ''
-> +        File containing environment variables to be passed to the jigasi service,
-> +        in which secret tokens can be specified securely by defining values for
-> +        <literal>JIGASI_SIPUSER</literal>,
-> +        <literal>JIGASI_SIPPWD</literal> and
-> +        <literal>JIGASI_SIPSERVER</literal>.
+Broke `libpsl`'s tests. Looks like `.sh` changed domain status?
 
-While testing my setup with my own Asterisk I noticed this module is missing a way to specify the server name, server port and username to authenticate against. Marking as draft again.
+```
+$ nix build -f. -L libpsl
+...
+libpsl> FAIL: test-is-public-builtin
+...
+libpsl> have 9184 suffixes and 8 exceptions
+libpsl> psl_is_public_suffix(whatever.platform.sh)=0 (expected 1)
+libpsl> psl_is_public_suffix(.platform.sh)=0 (expected 1)
+libpsl> psl_is_public_suffix2(whatever.platform.sh, NO_STAR_RULE)=0 (expected 1)
+libpsl> psl_is_public_suffix2(.platform.sh, NO_STAR_RULE)=0 (expected 1)
+libpsl> psl_builtin_file_time()=1
+libpsl> psl_builtin_sha1sum()=a596eaf9f72870f1e0c6ffa89eaa12252aab2ccc
+```
