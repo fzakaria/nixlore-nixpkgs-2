@@ -1,25 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-13 -> 7.1.0-14
-Date: Tue, 16 Nov 2021 20:34:21 +0000
-Message-ID: <146297.c970656740@nixpkgs.nixlore.dev>
-In-Reply-To: <146297@nixpkgs.nixlore.dev>
-References: <146297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] python3Packages.angr: 9.0.10534 -> 9.0.10576
+Date: Tue, 16 Nov 2021 20:39:27 +0000
+Message-ID: <146298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146297#issuecomment-970656740
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-21.11`, because it was unable to create/access the git worktree directory.
+###### Motivation for this change
+Update `angr` stack to 9.0.10576
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin staging-21.11
-git worktree add -d .worktree/backport-146297-to-staging-21.11 origin/staging-21.11
-cd .worktree/backport-146297-to-staging-21.11
-git checkout -b backport-146297-to-staging-21.11
-ancref=$(git merge-base 205a9b03c0c47ffe60b1c1a3109a2a584742ed26 a8b8707b96f76fb7c233b37fb60e57ec42eec9cc)
-git cherry-pick -x $ancref..a8b8707b96f76fb7c233b37fb60e57ec42eec9cc
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146298
+base-commit: c3660247776a57e788e848a2b2f20f5d23ef9c91
