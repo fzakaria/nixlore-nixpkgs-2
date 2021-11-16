@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-socketio: 5.4.1 -> 5.5.0
-Date: Tue, 16 Nov 2021 07:38:43 +0000
-Message-ID: <146195.merged.1637048323@nixpkgs.nixlore.dev>
-In-Reply-To: <146195@nixpkgs.nixlore.dev>
-References: <146195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.33.1 -> 2.34.0
+Date: Tue, 16 Nov 2021 07:46:27 +0000
+Message-ID: <146188.c969968246@nixpkgs.nixlore.dev>
+In-Reply-To: <146188@nixpkgs.nixlore.dev>
+References: <146188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146195
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146188#issuecomment-969968246
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b68d74f036def3d48a23969edfd0fa47f34af3e.
+@primeos Thanks for the swift update!  Pretty stocked to finally get support for signing commits with SSH keys.
