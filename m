@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamPackages: make customisable
-Date: Tue, 16 Nov 2021 17:16:25 +0000
-Message-ID: <141220.c970488310@nixpkgs.nixlore.dev>
-In-Reply-To: <141220@nixpkgs.nixlore.dev>
-References: <141220@nixpkgs.nixlore.dev>
+Subject: Re: Vendored crates with known vulnerabilities in Rust packages
+Date: Tue, 16 Nov 2021 20:10:04 +0000
+Message-ID: <141368.c970639311@nixpkgs.nixlore.dev>
+In-Reply-To: <141368@nixpkgs.nixlore.dev>
+References: <141368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141220#issuecomment-970488310
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141368#issuecomment-970639311
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amazing!
-
-Are there comprehensive docs of what you did and why somewhere?
+`python3{8,9}Packages.skytemple-rust` can be marked as solved.
