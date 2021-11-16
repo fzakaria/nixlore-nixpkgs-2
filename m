@@ -1,55 +1,115 @@
-From: "tavi-vi" <tavi-vi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Service ordering issue, NFS services start before sssd
-Date: Tue, 16 Nov 2021 16:29:21 +0000
-Message-ID: <146265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/profiles/minimal: disable command-not-found
+Date: Tue, 16 Nov 2021 16:29:58 +0000
+Message-ID: <146266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146265
-X-GitHub-Login: tavi-vi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146266
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using both NFS and sssd, the service for sssd starts after NFS services that may depend on it, which causes rpc.gssd and rpc.idmap to not use sssd.
+reduces size by about 1M
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Configure sssd for authentication and nss user/group resolving
-2. Configure NFS share to use kerberos
-3. Reboot
-4. Connect to NFS share from client
-5. List files in share (will show they're owned by nobody:nogroup) or try to create files, with authorized user (will fail, permission denied)
-
-### Expected behavior
-sssd should either be configured to start before NFS, or NFS should recognize when it starts
-
-### Additional context
-I added `systemd.services.sssd.before = [ "nfs-idmapd.service" "rpc-gssd.service" "rpc-svcgssd.service" ];` to my config, and it seems to have fixed the issue. I'm sure there's a more correct solution since, for instance, CentOS doesn't do anything like that, though I can't tell what they are doing to not cause this issue.
-
-### Notify maintainers
-@bbigras
-@abbradar
-@e-user
-
-### Metadata
-```console
-[root@fileserver:/home/tavi]# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.74, NixOS, 21.05.3892.70904d4a992 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+tested with this flake
 ```
+{
+  inputs = {
+    #nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "/home/artturin/nixgits/my-nixpkgs";
+  };
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nfs-utils sssd
-# a list of nixos modules affected by the problem
-module: services.nfs.server services.sssd
+  outputs = inputs@{ self, nixpkgs }: {
+
+    nixosConfigurations.vm = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        ({ pkgs, lib, modulesPath, ... }: {
+          documentation.enable = false;
+          users.mutableUsers = false;
+          users.users.root = {
+            password = "root";
+          };
+          users.users.user = {
+            password = "user";
+            isNormalUser = true;
+            extraGroups = [ "wheel" ];
+          };
+
+          imports = [
+            (modulesPath + "/profiles/minimal.nix")
+          ];
+        })
+      ];
+    };
+    # So that we can just run 'nix run' instead of
+    # 'nix build ".#nixosConfigurations.vm.config.system.build.vm" && ./result/bin/run-nixos-vm'
+    defaultPackage.x86_64-linux = self.nixosConfigurations.vm.config.system.build.vm;
+    defaultApp.x86_64-linux = {
+      type = "app";
+      program = "${self.defaultPackage.x86_64-linux}/bin/run-nixos-vm";
+    };
+  };
+}
 ```
+###### Motivation for this change
+```diff
+24d23
+< 1,1M    perl5.34.0-DBI-1.643
+56a56
+> 13K /nix-dbus.socket
+88d87
+< 13K /nix-systemd-journal-gatewayd.socket
+118d116
+< 159K    perl5.34.0-String-ShellQuote-1.04
+180d177
+< 22K /nixand-not-found
+235d231
+< 302K    perl5.34.0-DBD-SQLite-1.66
+270d265
+< 383K    perl-5.34.0-env
+280d274
+< 407K    perl-5.34.0-env
+376c370
+< 485M    total
+---
+> 484M    total
+378c372
+< 4,9M    boost-1.69.0
+---
+> 501K    perl-5.34.0-env
+380a375
+> 5,0M    boost-1.69.0
+447d441
+< 8,5K    unit-dbus.socket
+452a447
+> 8,5K    unit-systemd-journal-gatewayd.socket
+```
+btw its easy to see why a nixos flake depends on something
+```nix why-depends ./result ".#nixosConfigurations.vm.pkgs.rsync"```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146265
+GitHub: https://github.com/NixOS/nixpkgs/pull/146266
+base-commit: b964655a7d2ab1dcff46aa73d5510239bd193c88
