@@ -1,40 +1,42 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gildas: 20200901_a -> 20211101_a
-Date: Tue, 16 Nov 2021 10:14:25 +0000
-Message-ID: <146224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gildas: 20200901_a -> 20211101_a
+Date: Tue, 16 Nov 2021 10:14:26 +0000
+Message-ID: <146224.patch.fd72b5245fdd@nixpkgs.nixlore.dev>
+In-Reply-To: <146224@nixpkgs.nixlore.dev>
+References: <146224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146224/commits/fd72b5245fddfd2b17b9fdee13ec4eb8b3684a0b
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `gildas` to the latest upstream.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146224
-base-commit: a40917f3c0cc56d46ad12ab16fbeb00489a2bcef
+ pkgs/applications/science/astronomy/gildas/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
+index b716b0f2f90f..beb3bd92ea5e 100644
+--- a/pkgs/applications/science/astronomy/gildas/default.nix
++++ b/pkgs/applications/science/astronomy/gildas/default.nix
+@@ -7,8 +7,8 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  srcVersion = "sep20a";
+-  version = "20200901_a";
++  srcVersion = "nov21a";
++  version = "20211101_a";
+   pname = "gildas";
+ 
+   src = fetchurl {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     # source code of the previous release to a different directory
+     urls = [ "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.xz"
+       "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.xz" ];
+-    sha256 = "9faa0b3e674b5ffe5b1aee88027d7401a46ae28cd0b306595300547605d6222a";
++    sha256 = "0fb6iqwh4hm7v7sib7sx98vxdavn3d6q2gq6y6vxg2z29g31f8g2";
+   };
+ 
+   nativeBuildInputs = [ pkg-config groff perl getopt gfortran which ];
