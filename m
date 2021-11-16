@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xknx: 0.18.12 -> 0.18.13
-Date: Tue, 16 Nov 2021 20:46:08 +0000
-Message-ID: <145916.merged.1637095568@nixpkgs.nixlore.dev>
-In-Reply-To: <145916@nixpkgs.nixlore.dev>
-References: <145916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.sound-output-device-chooser: 38 -> 39
+Date: Tue, 16 Nov 2021 21:50:23 +0000
+Message-ID: <145982.merged.1637099423@nixpkgs.nixlore.dev>
+In-Reply-To: <145982@nixpkgs.nixlore.dev>
+References: <145982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145916
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145982
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1755ea28b04b896996cda136109471f57af9dee7.
+Merged into master as 609af42a9db2730937076a636df900b7c89ccf3b.
