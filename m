@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lapack: include lapacke_utils.h in alternatives/lapack
-Date: Tue, 16 Nov 2021 08:41:23 +0000
-Message-ID: <145736.closed.1637052083@nixpkgs.nixlore.dev>
-In-Reply-To: <145736@nixpkgs.nixlore.dev>
-References: <145736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vehicle: init at 0.2.0
+Date: Tue, 16 Nov 2021 08:56:44 +0000
+Message-ID: <145921.merged.1637053004@nixpkgs.nixlore.dev>
+In-Reply-To: <145921@nixpkgs.nixlore.dev>
+References: <145921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145736
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145921
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 9502678f32605bf678ece208671f9fdcb5e92a67.
