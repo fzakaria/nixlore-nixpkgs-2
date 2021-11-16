@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: add org grammar
-Date: Tue, 16 Nov 2021 16:42:30 +0000
-Message-ID: <145940.c970457039@nixpkgs.nixlore.dev>
-In-Reply-To: <145940@nixpkgs.nixlore.dev>
-References: <145940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psi-plus: 1.5.1556-2 -> 1.5.1576
+Date: Tue, 16 Nov 2021 16:47:03 +0000
+Message-ID: <145889.c970460915@nixpkgs.nixlore.dev>
+In-Reply-To: <145889@nixpkgs.nixlore.dev>
+References: <145889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145940#issuecomment-970457039
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145889#issuecomment-970460915
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conflicitng filenames can be solved in nix by setting priorities (look for lowPrio) for instance. So that's a non-issue. I mean even if you were not using nix, one would have to choose wich parser to use for org.
+> If it's not tagged - it's not a release.
+
+This is true because the devs kind of have said that. Though I wouldn’t take this as a default for everything. I mean some projects may have weird versioning strategies or just not following them. Or they can have some occasional release made few years ago but being in active development. That’s not good for the project but still can be a valid case for packaging concerns.
