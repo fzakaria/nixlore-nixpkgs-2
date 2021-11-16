@@ -1,39 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.angrop: 9.0.10534 -> 9.0.10576
-Date: Tue, 16 Nov 2021 20:39:34 +0000
-Message-ID: <146298.patch.328404935b14@nixpkgs.nixlore.dev>
-In-Reply-To: <146298@nixpkgs.nixlore.dev>
-References: <146298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add mani cli tool
+Date: Tue, 16 Nov 2021 20:39:44 +0000
+Message-ID: <146157.r807806737@nixpkgs.nixlore.dev>
+In-Reply-To: <146157@nixpkgs.nixlore.dev>
+References: <146157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146298/commits/328404935b1480151b7dd2ef1b15601a11c851a0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146157#pullrequestreview-807806737
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/angrop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/angrop/default.nix b/pkgs/development/python-modules/angrop/default.nix
-index 35f98a172c7c..7dc8d583958d 100644
---- a/pkgs/development/python-modules/angrop/default.nix
-+++ b/pkgs/development/python-modules/angrop/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "angrop";
--  version = "9.0.10534";
-+  version = "9.0.10576";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "angr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-PaAhEn/eJg1qfuq2sHWTGTiJKNfs60NJuvfS9hVObX4=";
-+    sha256 = "sha256-i4F6VyJYJ6XON9G43Z2VwWAPHGRxR9DzxnEDGiJ8LSE=";
-   };
- 
-   propagatedBuildInputs = [
+> I thought that's what buildInputs was for? how do I know in the future when to use buildInputs and when to wrap with wrapProgram?
+
+You can actually not specify runtime dependencies via nixpkgs (at least not without makeWrapper). What you are specifying are libraries to be linked, and it only differs from nativeBuildInputs (which is often conceived as build dependencies) in a cross compiling sense.
+
+Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
