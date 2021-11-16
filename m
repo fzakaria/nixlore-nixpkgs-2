@@ -1,38 +1,54 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.vilfo-api-client: 0.3.3 -> 0.4.1
-Date: Tue, 16 Nov 2021 22:54:19 +0000
-Message-ID: <146318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.vilfo-api-client: 0.3.3 -> 0.4.1
+Date: Tue, 16 Nov 2021 22:54:20 +0000
+Message-ID: <146318.patch.5b6133b57611@nixpkgs.nixlore.dev>
+In-Reply-To: <146318@nixpkgs.nixlore.dev>
+References: <146318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146318/commits/5b6133b57611c359d3139996b4ac193b5663c76f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146318
-base-commit: eeac1c543d398f167f8886883824fc99266aad40
+ .../python-modules/vilfo-api-client/default.nix           | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/vilfo-api-client/default.nix b/pkgs/development/python-modules/vilfo-api-client/default.nix
+index cdc01d93a856..05ce50199708 100644
+--- a/pkgs/development/python-modules/vilfo-api-client/default.nix
++++ b/pkgs/development/python-modules/vilfo-api-client/default.nix
+@@ -4,19 +4,20 @@
+ , setuptools-scm
+ , getmac
+ , requests
++, semver
+ , pytestCheckHook
+ , responses
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "vilfo-api-client";
+-  version = "0.3.3";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ManneW";
+     repo = "vilfo-api-client-python";
+-    rev = "v${version}";
+-    sha256 = "1gy5gpsg99rcm1cc3m30232za00r9i46sp74zpd12p3vzz1wyyqf";
++    rev = version;
++    sha256 = "sha256-j06Bbv0hWSmrlCv8RfgvfGTyOF+vSX+zZnX3AvG5Hys=";
+   };
+ 
+   postPatch = ''
+@@ -33,6 +34,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     getmac
+     requests
++    semver
+   ];
+ 
+   checkInputs = [
