@@ -1,15 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.asyncssh: 2.8.0 -> 2.8.1
-Date: Tue, 16 Nov 2021 11:04:16 +0000
-Message-ID: <145890.merged.1637060656@nixpkgs.nixlore.dev>
-In-Reply-To: <145890@nixpkgs.nixlore.dev>
-References: <145890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lscolors: 0.8.0 -> 0.8.1
+Date: Tue, 16 Nov 2021 11:09:30 +0000
+Message-ID: <145958.c970164916@nixpkgs.nixlore.dev>
+In-Reply-To: <145958@nixpkgs.nixlore.dev>
+References: <145958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145890
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145958#issuecomment-970164916
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdf190f80357419e9eadf164e541e824c1217f19.
+> > Disables tests since they now attempt to create and set permissions on temporary files: [sharkdp/lscolors@`c6e191b`/src/lib.rs#L577](https://github.com/sharkdp/lscolors/blob/c6e191b91f637058ba932a4f7b065f2e19d8a1ba/src/lib.rs#L577)
+> 
+> Can't we `export TMPDIR=$(mktemp -d)` or something similar? Then the tests should have write-access inside, right?
+
+I tried implementing it like this but the tests still fail. Is there something here I'm doing wrong?
+
+```diff
+-  # Tests attempt to create and set permissions on files
+-  doCheck = false;
++  checkPhase = ''
++    export TMPDIR="$(mktemp -d)"
++    cargoCheckHook
++  '';
+```
