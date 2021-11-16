@@ -1,40 +1,95 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beret: remove
-Date: Tue, 16 Nov 2021 22:23:20 +0000
-Message-ID: <146312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beret: remove
+Date: Tue, 16 Nov 2021 22:23:21 +0000
+Message-ID: <146312.patch.922661273c38@nixpkgs.nixlore.dev>
+In-Reply-To: <146312@nixpkgs.nixlore.dev>
+References: <146312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146312/commits/922661273c38d8fe34a8b2abf6b8d49b32d7c3ec
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Was broken for 6 years
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146312
-base-commit: c69f32ea3003a4c4fe3f4117fa05a58be1a04a5d
+ pkgs/games/beret/default.nix    | 42 ---------------------------------
+ pkgs/top-level/aliases.nix      |  1 +
+ pkgs/top-level/all-packages.nix |  2 --
+ 3 files changed, 1 insertion(+), 44 deletions(-)
+ delete mode 100644 pkgs/games/beret/default.nix
+
+diff --git a/pkgs/games/beret/default.nix b/pkgs/games/beret/default.nix
+deleted file mode 100644
+index 5d1bf0dd47c8..000000000000
+--- a/pkgs/games/beret/default.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ lib, stdenv, fetchurl, SDL, SDL_image, SDL_ttf, SDL_mixer }:
+-
+-stdenv.mkDerivation {
+-  pname = "beret";
+-  version = "1.2.0";
+-
+-  buildInputs = [ SDL SDL_image SDL_ttf SDL_mixer ];
+-
+-  NIX_CFLAGS_COMPILE = "-I${SDL.dev}/include/SDL";
+-  NIX_CFLAGS_LINK = lib.optionalString (!stdenv.isDarwin) "-lgcc_s";
+-  NIX_LDFLAGS = lib.optionalString stdenv.isDarwin
+-    "-framework CoreFoundation -framework OpenGL -framework Cocoa";
+-
+-  patches = [ ./use-home-dir.patch ];
+-
+-  postPatch = ''
+-    sed -i 's@RESOURCE_PATH ""@RESOURCE_PATH "'$out'/share/"@' game.c
+-  '';
+-
+-  src = fetchurl {
+-    url = "https://gitorious.org/beret/beret/archive-tarball/ae029777";
+-    name = "beret-1.2.0.tar.gz";
+-    sha256 = "1rx9z72id1810fgv8mizk8qxwd1kh5xi07fdhmjc62mh3fn38szc";
+-  };
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    install -v -m755 beret $out/bin
+-    mkdir -p $out/share
+-    cp -av tahoma.ttf images music rooms sfx $out/share
+-  '';
+-
+-  meta = with lib; {
+-    description = "A 2D puzzle-platformer game about a scientist with telekinetic abilities";
+-    homepage    = "http://kiwisauce.com/beret/";
+-    license     = licenses.lgpl2;
+-    maintainers = with maintainers; [ lovek323 ];
+-    platforms   = platforms.all;
+-    broken = true; # source won't download, and no replacement is visible
+-  };
+-}
+-
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 99f66c938e32..6fac1340ff04 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -76,6 +76,7 @@ mapAliases ({
+   bazaarTools = throw "bazaar has been deprecated by breezy."; # added 2020-04-19
+   bcat = throw "bcat has been removed because upstream is dead"; # added 2021-08-22
+   beegfs = throw "beegfs has been removed."; # added 2019-11-24
++  beret = throw "beret has been removed"; # added 2021-11-16
+   bluezFull = bluez; # Added 2019-12-03
+   bpftool = bpftools; # Added 2021-05-03
+   brackets = throw "brackets has been removed, it was unmaintained and had open vulnerabilities"; # added 2021-01-24
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ed21c6a3140..8713dab69625 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29848,8 +29848,6 @@ with pkgs;
+ 
+   bench = haskell.lib.compose.justStaticExecutables haskellPackages.bench;
+ 
+-  beret = callPackage ../games/beret { };
+-
+   black-hole-solver = callPackage ../games/black-hole-solver {
+     inherit (perlPackages) PathTiny;
+   };
