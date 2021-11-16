@@ -1,60 +1,66 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] online-judge-tools: init at 11.5.1
-Date: Tue, 16 Nov 2021 17:20:57 +0000
-Message-ID: <146267.rc750499985@nixpkgs.nixlore.dev>
-In-Reply-To: <146267.rc750460766@nixpkgs.nixlore.dev>
-References: <146267@nixpkgs.nixlore.dev> <146267.rc750460766@nixpkgs.nixlore.dev>
+Subject: Jupyterlab fails to install, giving a collision error
+Date: Tue, 16 Nov 2021 17:22:48 +0000
+Message-ID: <146277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146267#discussion_r750499985
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146277
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/online-judge-tools/default.nix b/pkgs/tools/misc/online-judge-tools/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    makeWrapperArgs=(
-> +      --prefix PATH : ${lib.makeBinPath [ git ]}
-> +      --prefix PYTHONPATH : ${
-> +        with python3Packages;
-> +        python3Packages.makePythonPath [ colorlog jinja2 markdown toml ]
-> +      }
-> +    )
-> +  '';
+## Issue description
 
-@jonringer I tried again, and it didn't work.
+When trying to start an environment containing `jupyterlab`, l get this error: 
+
+```
+error: builder for '/nix/store/cmszap7yyc8rjqh3zdbd5sq2r49dl3rx-python3-3.8.12-env.drv' failed with exit code 25;
+       last 1 log lines:
+       > error: collision between `/nix/store/ib7dzl0k2s42q26r241yy86kpxr60fyz-python3.8-nbclient-0.5.8/bin/jupyter-run' and `/nix/store/55fgahw5l4g69y3gvm300693g8vrjk4w-python3.8-jupyter_client-7.0.6/bin/jupyter-run'
+```
+
+### Steps to reproduce
+
+Use this `default.nix`: 
+
 ```nix
-  propagatedBuildInputs =
-    [ colorama colorlog jinja2 markdown online-judge-api-client requests toml ];
+with import (builtins.fetchGit {
+  # Descriptive name to make the store path easier to identify
+  name = "nixos-unstable-2021-11-16";
+  url = "https://github.com/nixos/nixpkgs/";
+  # Commit hash for nixos-unstable as of 2021-05-17
+  # `git ls-remote https://github.com/nixos/nixpkgs nixos-unstable`
+  ref = "refs/heads/nixos-unstable";
+  rev = "931ab058daa7e4cd539533963f95e2bb0dbd41e6"; # 2021-11-16
+}) {};
+let
+  pythonEnv = python38.withPackages (ps: [
+    ps.jupyterlab
+  ]);
+in mkShell {
+  packages = [
+    pythonEnv
+  ];
+}
 ```
+
+Run `nix-shell`. Notice that you get an error about a collision. 
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```yaml
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `"nixos-20.09.4393.068984c00e0"`
+ - channels(jon): `"home-manager, nixpkgs-21.05pre276604.8e1891d5b8d"`
+ - nixpkgs: `/home/jon/.nix-defexpr/channels/nixpkgs`
 ```
-$ ./result/bin/oj dl https://judge.yosupo.jp/problem/predecessor_problem
-[INFO] online-judge-tools 11.5.1 (+ online-judge-api-client 10.10.0)
-[INFO] load cookie from: /home/sei40kr/.local/share/online-judge-tools/cookie.jar
-git version 2.33.1
-[INFO] $ /nix/store/zhf7xxp7k1605wirn29kylg1x2bl4pq3-git-2.33.1/bin/git -C /home/sei40kr/.cache/online-judge-tools/library-checker-problems pull
-Already up to date.
-[INFO] $ /nix/store/8dxxjbiyxwkvh53q5kh6nydla2anacgi-python3-3.9.6/bin/python3.9 /home/sei40kr/.cache/online-judge-tools/library-checker-problems/generate.py /home/sei40kr/.cache/online-judge-tools/library-checker-problems/datastructure/predecessor_problem/info.toml
-Traceback (most recent call last):
-  File "/home/sei40kr/.cache/online-judge-tools/library-checker-problems/generate.py", line 20, in <module>
-    import toml
-ModuleNotFoundError: No module named 'toml'
-[ERROR] the generate.py failed: check https://github.com/yosupo06/library-checker-problems/issues
-[ERROR] Command '['/nix/store/8dxxjbiyxwkvh53q5kh6nydla2anacgi-python3-3.9.6/bin/python3.9', '/home/sei40kr/.cache/online-judge-tools/library-checker-problems/generate.py', '/home/sei40kr/.cache/online-judge-tools/library-checker-problems/datastructure/predecessor_problem/info.toml']' returned non-zero exit status 1.
-Traceback (most recent call last):
-  File "/nix/store/2hwcphm0fbsia17frii22nac3z6cj1s3-online-judge-tools-11.5.1/lib/python3.9/site-packages/onlinejudge_command/main.py", line 101, in main
-    sys.exit(run_program(parsed, parser=parser))
-  File "/nix/store/2hwcphm0fbsia17frii22nac3z6cj1s3-online-judge-tools-11.5.1/lib/python3.9/site-packages/onlinejudge_command/main.py", line 61, in run_program
-    if not subcommand_download.run(args):
-  File "/nix/store/2hwcphm0fbsia17frii22nac3z6cj1s3-online-judge-tools-11.5.1/lib/python3.9/site-packages/onlinejudge_command/subcommand/download.py", line 120, in run
-    samples = problem.download_sample_cases(session=sess)
-  File "/nix/store/vsz2g3a9hvbax771kicngc7yqc0pcppw-python3.9-online-judge-api-client-10.10.0/lib/python3.9/site-packages/onlinejudge/service/library_checker.py", line 78, in download_sample_cases
-    self._generate_test_cases_in_cloned_repository()
-  File "/nix/store/vsz2g3a9hvbax771kicngc7yqc0pcppw-python3.9-online-judge-api-client-10.10.0/lib/python3.9/site-packages/onlinejudge/service/library_checker.py", line 108, in _generate_test_cases_in_cloned_repository
-    subprocess.check_call(command, stdout=sys.stderr, stderr=sys.stderr)
-  File "/nix/store/8dxxjbiyxwkvh53q5kh6nydla2anacgi-python3-3.9.6/lib/python3.9/subprocess.py", line 373, in check_call
-    raise CalledProcessError(retcode, cmd)
-subprocess.CalledProcessError: Command '['/nix/store/8dxxjbiyxwkvh53q5kh6nydla2anacgi-python3-3.9.6/bin/python3.9', '/home/sei40kr/.cache/online-judge-tools/library-checker-problems/generate.py', '/home/sei40kr/.cache/online-judge-tools/library-checker-problems/datastructure/predecessor_problem/info.toml']' returned non-zero exit status 1.
-```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146277
