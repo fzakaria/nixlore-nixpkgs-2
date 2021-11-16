@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corectrl: 1.1.4 -> 1.2.2
-Date: Tue, 16 Nov 2021 17:36:28 +0000
-Message-ID: <146270.merged.1637084188@nixpkgs.nixlore.dev>
-In-Reply-To: <146270@nixpkgs.nixlore.dev>
-References: <146270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: make buildShellExtension visible
+Date: Tue, 16 Nov 2021 17:36:50 +0000
+Message-ID: <146183.c970506339@nixpkgs.nixlore.dev>
+In-Reply-To: <146183@nixpkgs.nixlore.dev>
+References: <146183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146270
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146183#issuecomment-970506339
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ec646400f95bbfccb4594ebf0551111792ccd85.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/637
