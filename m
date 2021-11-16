@@ -1,19 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-11-13 -> 2021-11-16
-Date: Tue, 16 Nov 2021 11:25:09 +0000
-Message-ID: <146230.c970177111@nixpkgs.nixlore.dev>
-In-Reply-To: <146230@nixpkgs.nixlore.dev>
-References: <146230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree(fix): repair makeFlags to properly reference available C compiler (nixos-unstable fix)
+Date: Tue, 16 Nov 2021 11:25:28 +0000
+Message-ID: <146227.c970177355@nixpkgs.nixlore.dev>
+In-Reply-To: <146227@nixpkgs.nixlore.dev>
+References: <146227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146230#issuecomment-970177111
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146227#issuecomment-970177355
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- exploitdb
+Apparently `master` has fixes for this too: https://github.com/NixOS/nixpkgs/tree/master/pkgs/tools/system/tree . They look different and I'm not sure if my solution will work across host systems or for cross-compilation. I'll leave the best solution to the package maintainer.
