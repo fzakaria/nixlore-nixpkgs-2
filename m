@@ -1,98 +1,42 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/{startx,xserver,sx}: make it possible to use both a gui dm
-Date: Tue, 16 Nov 2021 20:17:47 +0000
-Message-ID: <131416.c970644936@nixpkgs.nixlore.dev>
-In-Reply-To: <131416@nixpkgs.nixlore.dev>
-References: <131416@nixpkgs.nixlore.dev>
+Date: Tue, 16 Nov 2021 20:39:33 +0000
+Message-ID: <131416.rc750644027@nixpkgs.nixlore.dev>
+In-Reply-To: <131416.patch.670f5474b955@nixpkgs.nixlore.dev>
+References: <131416@nixpkgs.nixlore.dev> <131416.patch.670f5474b955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131416#issuecomment-970644936
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131416#discussion_r750644027
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to test with a flake
+> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+> @@ -591,8 +591,23 @@ in
+> [...]
+> +    # so that the service won't be enabled when only startx is used
+> +    systemd.services.display-manager.enable  =
+> +      let dmconf = cfg.displayManager;
+> +          nodmUsed = !(dmconf.gdm.enable
+> +                    || dmconf.sddm.enable
+> +                    || dmconf.xpra.enable
+> +                    || dmconf.lightdm.enable);
+> +      in mkIf (nodmUsed) (mkDefault false);
 
-`nix run`
-```nix
-{
-  inputs = {
-    #nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs.url = "github:Artturin/nixpkgs/x11-module-fixes";
-  };
+```suggestion
+                    || dmConf.xpra.enable
+                    || dmConf.sx.enable
+                    || dmConf.startx.enable);
+      in mkIf (default) (mkDefault true);
 
-  outputs = inputs@{ self, nixpkgs }: {
-
-    nixosConfigurations.vm = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ({ pkgs, ... }: {
-          services.xserver = {
-            enable = true;
-            displayManager.startx.enable = true;
-            displayManager.lightdm.enable = true;
-            #desktopManager.gnome = {
-            #  enable = true;
-            #};
-            desktopManager.xfce = {
-              enable = true;
-            };
-          };
-
-          documentation.enable = false;
-          users.mutableUsers = false;
-          users.defaultUserShell = pkgs.zsh;
-          users.users.root = {
-            password = "root";
-          };
-          users.users.user = {
-            password = "user";
-            isNormalUser = true;
-            extraGroups = [ "wheel" ];
-          };
-
-          environment.gnome.excludePackages = with pkgs.gnome; [
-            gnome-weather
-            gnome-calendar
-            gnome-maps
-            gnome-contacts
-            gnome-software
-            gnome-calculator
-            gnome-calendar
-            gnome-characters
-            gnome-clocks
-            gnome-font-viewer
-            gnome-logs
-            gnome-maps
-            gnome-music
-            pkgs.gnome-photos
-            totem
-            epiphany
-            geary
-            gnome-disk-utility
-            seahorse
-            sushi
-            evince
-            gedit
-            cheese
-            file-roller
-            eog
-            baobab
-            pkgs.evolution
-            gnome-backgrounds
-          ];
-        })
-      ];
-    };
-    # So that we can just run 'nix run' instead of
-    # 'nix build ".#nixosConfigurations.vm.config.system.build.vm" && ./result/bin/run-nixos-vm'
-    defaultPackage.x86_64-linux = self.nixosConfigurations.vm.config.system.build.vm;
-    defaultApp.x86_64-linux = {
-      type = "app";
-      program = "${self.defaultPackage.x86_64-linux}/bin/run-nixos-vm";
-    };
-  };
-}
+    # so that the service won't be enabled when only startx is used
+    systemd.services.display-manager.enable  =
+      let dmConf = cfg.displayManager;
+          noDmUsed = !(dmconf.gdm.enable
+                    || dmConf.sddm.enable
+                    || dmConf.xpra.enable
+                    || dmConf.lightdm.enable);
+      in mkIf (noDmUsed) (mkDefault false);
 ```
+lets use camelCase to make it easier to read.
