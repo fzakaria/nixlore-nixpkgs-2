@@ -1,52 +1,33 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/43] diesel-cli: use buildFeatures
-Date: Tue, 16 Nov 2021 13:40:12 +0000
-Message-ID: <146243.patch.fdf41beab13b@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/43] rustup: use buildFeatures
+Date: Tue, 16 Nov 2021 13:40:13 +0000
+Message-ID: <146243.patch.314d6b8c3514@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/fdf41beab13b969e2feb18fd29a04bfa4c4f7a5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/314d6b8c35145945bf6055e43a0e73282141b381
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/diesel-cli/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/tools/rust/rustup/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/diesel-cli/default.nix b/pkgs/development/tools/diesel-cli/default.nix
-index 211993d2d7e6..b964262f56c3 100644
---- a/pkgs/development/tools/diesel-cli/default.nix
-+++ b/pkgs/development/tools/diesel-cli/default.nix
-@@ -21,9 +21,6 @@ assert lib.assertMsg (sqliteSupport == true || postgresqlSupport == true || mysq
+diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
+index f5e3b9ac4c2f..3d137f58414e 100644
+--- a/pkgs/development/tools/rust/rustup/default.nix
++++ b/pkgs/development/tools/rust/rustup/default.nix
+@@ -40,7 +40,9 @@ rustPlatform.buildRustPackage rec {
+     zlib
+   ] ++ lib.optionals stdenv.isDarwin [ CoreServices Security libiconv xz ];
  
- let
-   inherit (lib) optional optionals optionalString;
--  features = optional sqliteSupport "sqlite"
--    ++ optional postgresqlSupport "postgres"
--    ++ optional mysqlSupport "mysql";
- in
- 
- rustPlatform.buildRustPackage rec {
-@@ -36,7 +33,6 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-mRdDc4fHMkwkszY+2l8z1RSNMEQnrWI5/Y0Y2W+guQE=";
-   };
- 
--  cargoBuildFlags = [ "--no-default-features" "--features" "${lib.concatStringsSep "," features}" ];
-   cargoSha256 = "sha256-sQ762Ss31sA5qALHzwkvwbfRXo00cCtqzQyoz3/zf6I=";
- 
-   nativeBuildInputs = [ installShellFiles pkg-config ];
-@@ -48,6 +44,11 @@ rustPlatform.buildRustPackage rec {
-     ++ optional postgresqlSupport postgresql
-     ++ optionals mysqlSupport [ mariadb zlib ];
- 
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = optional sqliteSupport "sqlite"
-+    ++ optional postgresqlSupport "postgres"
-+    ++ optional mysqlSupport "mysql";
+-  cargoBuildFlags = [ "--features no-self-update" ];
++  buildFeatures = [ "no-self-update" ];
 +
-   checkPhase = ''
-     runHook preCheck
-   '' + optionalString sqliteSupport ''
++  checkFeatures = [ ];
+ 
+   patches = lib.optionals stdenv.isLinux [
+     (runCommand "0001-dynamically-patchelf-binaries.patch" { CC = stdenv.cc; patchelf = patchelf; libPath = "$ORIGIN/../lib:${libPath}"; } ''
