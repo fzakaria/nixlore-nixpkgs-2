@@ -1,43 +1,65 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mariadb: cleanup build configuration
-Date: Tue, 16 Nov 2021 08:33:58 +0000
-Message-ID: <146220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mariadb: move fix mytop to common stage
+Date: Tue, 16 Nov 2021 08:33:59 +0000
+Message-ID: <146220.patch.be52b4640f72@nixpkgs.nixlore.dev>
+In-Reply-To: <146220@nixpkgs.nixlore.dev>
+References: <146220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146220/commits/be52b4640f72d5489407728983dcca236affba72
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add PMEM support.
-Move fix mytop to common stage.
-Cleanup build configuration.
-Update mariadb-galera to version 26.4.10.
-
-cc @ajs124
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146220
-base-commit: bb553ddce58785da0291d94de86f7ca1d929775d
+ pkgs/servers/sql/mariadb/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index a46fdd1ee36d..ce592eb457db 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -30,7 +30,8 @@ common = rec { # attributes common to both builds
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ]
+-    ++ optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
++    ++ optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
++    ++ optional (!stdenv.hostPlatform.isDarwin) makeWrapper;
+ 
+   buildInputs = [
+     ncurses openssl zlib pcre2 libiconv curl
+@@ -96,6 +97,11 @@ common = rec { # attributes common to both builds
+     rm -r $out/lib/pkgconfig
+   '';
+ 
++  # perlPackages.DBDmysql is broken on darwin
++  postFixup = optionalString (!stdenv.hostPlatform.isDarwin) ''
++    wrapProgram $out/bin/mytop --set PATH ${makeBinPath [ less ncurses ]}
++  '';
++
+   passthru.mysqlVersion = "5.7";
+ 
+   passthru.tests = {
+@@ -146,7 +152,7 @@ server = stdenv.mkDerivation (common // {
+ 
+   outputs = [ "out" "man" ];
+ 
+-  nativeBuildInputs = common.nativeBuildInputs ++ [ bison boost.dev ] ++ optional (!stdenv.hostPlatform.isDarwin) makeWrapper;
++  nativeBuildInputs = common.nativeBuildInputs ++ [ bison boost.dev ];
+ 
+   buildInputs = common.buildInputs ++ [
+     bzip2 lz4 lzo snappy xz zstd
+@@ -207,11 +213,6 @@ server = stdenv.mkDerivation (common // {
+     rm -r "$out"/OFF
+   '';
+ 
+-  # perlPackages.DBDmysql is broken on darwin
+-  postFixup = optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    wrapProgram $out/bin/mytop --set PATH ${makeBinPath [ less ncurses ]}
+-  '';
+-
+   CXXFLAGS = optionalString stdenv.hostPlatform.isi686 "-fpermissive";
+ });
+ in mariadb
