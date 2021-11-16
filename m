@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/{startx,xserver,sx}: make it possible to use both a gui dm
-Date: Tue, 16 Nov 2021 21:06:38 +0000
-Message-ID: <131416.rc750662013@nixpkgs.nixlore.dev>
+Date: Tue, 16 Nov 2021 21:32:20 +0000
+Message-ID: <131416.rc750678525@nixpkgs.nixlore.dev>
 In-Reply-To: <131416.rc750645685@nixpkgs.nixlore.dev>
 References: <131416@nixpkgs.nixlore.dev> <131416.rc750645685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131416#discussion_r750662013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131416#discussion_r750678525
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # error: The option `services.xserver.displayManager.job.execCmd' is used but not defined.
 
-seems that it is this https://github.com/NixOS/nixpkgs/blob/75b645529450fd4bac3b897dc1fab1701ade3465/nixos/modules/services/x11/xserver.nix#L705
+i've added a workaround and a fixme to that line for now but to fix it properly we need to move declaring the systemd service to a separate mkIf
