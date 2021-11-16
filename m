@@ -1,48 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlroots: remove ? null from inputs
-Date: Tue, 16 Nov 2021 12:46:50 +0000
-Message-ID: <146240.patch.e7589a169304@nixpkgs.nixlore.dev>
-In-Reply-To: <146240@nixpkgs.nixlore.dev>
-References: <146240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] sgx-sdk: improve derivation
+Date: Tue, 16 Nov 2021 12:48:06 +0000
+Message-ID: <146058.rc750238029@nixpkgs.nixlore.dev>
+In-Reply-To: <146058.rc749218460@nixpkgs.nixlore.dev>
+References: <146058@nixpkgs.nixlore.dev> <146058.rc749218460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146240/commits/e7589a169304988daa9a1d08d2517aa1d83e97c6
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146058#discussion_r750238029
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wlroots/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/os-specific/linux/sgx-sdk/default.nix b/pkgs/os-specific/linux/sgx-sdk/default.nix
+> @@ -84,75 +80,189 @@ stdenv.mkDerivation rec {
+> [...]
+> -    # Build the SDK installation package.
+> -    cd ../..
+> +      popd
+> +    '';
+>  
+> -    # Nix patches make so that $(SHELL) defaults to "sh" instead of "/bin/sh".
+> -    # The build uses $(SHELL) as an argument to file -L which requires a path.
+> -    make SHELL=$SHELL sdk_install_pkg
 
-diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-index cf188756ffde..2eeca5e28c51 100644
---- a/pkgs/development/libraries/wlroots/default.nix
-+++ b/pkgs/development/libraries/wlroots/default.nix
-@@ -2,8 +2,7 @@
- , libGL, wayland, wayland-protocols, libinput, libxkbcommon, pixman
- , xcbutilwm, libX11, libcap, xcbutilimage, xcbutilerrors, mesa
- , libpng, ffmpeg, xcbutilrenderutil, seatd
--
--, enableXWayland ? true, xwayland ? null
-+, enableXWayland ? true, xwayland
- }:
- 
- stdenv.mkDerivation rec {
-@@ -28,13 +27,9 @@ stdenv.mkDerivation rec {
-     libGL wayland wayland-protocols libinput libxkbcommon pixman
-     xcbutilwm libX11 libcap xcbutilimage xcbutilerrors mesa
-     libpng ffmpeg xcbutilrenderutil seatd
--  ]
--    ++ lib.optional enableXWayland xwayland
--  ;
-+  ] ++ lib.optional enableXWayland xwayland;
- 
--  mesonFlags =
--    lib.optional (!enableXWayland) "-Dxwayland=disabled"
--  ;
-+  mesonFlags = lib.optional (!enableXWayland) "-Dxwayland=disabled";
- 
-   postFixup = ''
-     # Install ALL example programs to $examples:
+I double checked and the build fails for me after removing `SHELL=$SHELL`. Maybe the default build script sets that up so after you moved things around it's no longer needed?
