@@ -1,36 +1,74 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kdash: init at 0.3.1
-Date: Tue, 16 Nov 2021 16:03:46 +0000
-Message-ID: <146263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kdash: init at 0.2.4
+Date: Tue, 16 Nov 2021 16:03:47 +0000
+Message-ID: <146263.patch.01ede6f1baec@nixpkgs.nixlore.dev>
+In-Reply-To: <146263@nixpkgs.nixlore.dev>
+References: <146263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146263/commits/01ede6f1baec0ac450832cd80b571425a791f6f3
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146263
-base-commit: 9b1d57f7773c4c80d1b930a89c198679ec88a9c4
+ pkgs/development/tools/kdash/default.nix | 34 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/tools/kdash/default.nix
+
+diff --git a/pkgs/development/tools/kdash/default.nix b/pkgs/development/tools/kdash/default.nix
+new file mode 100644
+index 000000000000..79beb161b58a
+--- /dev/null
++++ b/pkgs/development/tools/kdash/default.nix
+@@ -0,0 +1,34 @@
++{ lib, stdenv
++, fetchFromGitHub
++, rustPlatform
++, pkg-config
++, perl
++, python3
++, openssl
++, xorg
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "kdash";
++  version = "0.2.4";
++
++  src = fetchFromGitHub {
++    owner = "kdash-rs";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "09f9qkab2scass4p2vxkhyqslcf32kvpxi1zfa23p72v681jp0c8";
++  };
++
++  nativeBuildInputs = [ perl python3 pkg-config ];
++
++  buildInputs = [ openssl xorg.xcbutil ];
++
++  cargoSha256 = "0jbyvjgxcjw610nd2i6d3jfmhv1lwsl8ss4fd3kwczsms28frx5c";
++
++  meta = with lib; {
++    description = "A simple and fast dashboard for Kubernetes";
++    homepage = "https://github.com/kdash-rs/kdash";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ matthiasbeyer ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0d185b129095..058e9bb4647d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6686,6 +6686,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) AppKit;
+   };
+ 
++  kdash = callPackage ../development/tools/kdash { };
++
+   kdbplus = pkgsi686Linux.callPackage ../applications/misc/kdbplus { };
+ 
+   keepalived = callPackage ../tools/networking/keepalived { };
