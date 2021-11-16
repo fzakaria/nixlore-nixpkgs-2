@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: add alsa-lib to LD_LIBRARY_PATH
-Date: Tue, 16 Nov 2021 09:33:10 +0000
-Message-ID: <146214.merged.1637055190@nixpkgs.nixlore.dev>
-In-Reply-To: <146214@nixpkgs.nixlore.dev>
-References: <146214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] sgx-sdk: improve derivation
+Date: Tue, 16 Nov 2021 09:39:52 +0000
+Message-ID: <146058.c970092741@nixpkgs.nixlore.dev>
+In-Reply-To: <146058@nixpkgs.nixlore.dev>
+References: <146058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146214
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146058#issuecomment-970092741
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8aa00d40a9e39d2bd2bc07ac1118c22fe4e902d.
+Instead of building the samples as part of the `installCheckPhase`, I created individual derivations for each sample. Those derivations use `sgx-sdk` as a build input. The setup hook makes sure the environment of the downstream derivation is initialized appropriately. 
+
+I added the samples to `passthru.tests` of the `sgx-sdk` derivation. @GrahamcOfBorg runs those tests automatically. To run them manually, execute the following command from the root of your `nixpkgs` checkout: `nix-build -A sgx-sdk.tests`.
+
+I guess that's it. I'd suggest we do the update to `2.15` in another PR following this one. Would appreciate it if you, @sbellem and @arcz, could take a look.
