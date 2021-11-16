@@ -1,22 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "thornycrackers" <thornycrackers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seexpr: 2.11 -> 3.0.1
-Date: Tue, 16 Nov 2021 20:05:17 +0000
-Message-ID: <146264.c970635704@nixpkgs.nixlore.dev>
-In-Reply-To: <146264@nixpkgs.nixlore.dev>
-References: <146264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add mani cli tool
+Date: Tue, 16 Nov 2021 20:09:45 +0000
+Message-ID: <146157.c970639086@nixpkgs.nixlore.dev>
+In-Reply-To: <146157@nixpkgs.nixlore.dev>
+References: <146157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146264#issuecomment-970635704
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146157#issuecomment-970639086
+X-GitHub-Login: thornycrackers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails on aarch64-linux:
+Updated with the diff and tested mani and it does work now with git not installed, thankyou. I thought that's what `buildInputs` was for? how do I know in the future when to use buildInputs and when to wrap with wrapProgram?
 
-```
- [ 12%] Building CXX object src/SeExpr2/CMakeFiles/SeExpr2.dir/Context.cpp.o
-  g++: error: unrecognized command line option '-msse4.1'
-```
+Commits squashed and message updated.
 
-but probably not too hard to fix...
+Also updated the completions to use `installShellCompletion` instead of what I copied previously
+
+again, thank you for the review.
