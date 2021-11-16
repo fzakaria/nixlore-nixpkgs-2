@@ -1,31 +1,15 @@
-From: "Dmitry Bogatov" <kaction@disroot.org>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] Update pkgs/development/tools/misc/indent/default.nix
-Date: Tue, 16 Nov 2021 15:55:13 +0000
-Message-ID: <146259.patch.4802e8085d2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] Merge pull request #144957 from KAction/static/indent
+Date: Tue, 16 Nov 2021 15:55:14 +0000
+Message-ID: <146259.patch.aa1277c25853@nixpkgs.nixlore.dev>
 In-Reply-To: <146259@nixpkgs.nixlore.dev>
 References: <146259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259/commits/4802e8085d2ffe3f3b6c0b8321d70ad34aff2ba2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259/commits/aa1277c258538a1195c3be0dc92a58d390869502
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Ryan Burns <52847440+r-burns@users.noreply.github.com>
----
- pkgs/development/tools/misc/indent/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/tools/misc/indent/default.nix b/pkgs/development/tools/misc/indent/default.nix
-index b6b9cdd305c5..ce8ce9d8a48b 100644
---- a/pkgs/development/tools/misc/indent/default.nix
-+++ b/pkgs/development/tools/misc/indent/default.nix
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
-   patches = [ ./darwin.patch ];
-   makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" ];
- 
-+  strictDeps = true;
-   nativeBuildInputs = [ texinfo ];
-   pkgsBuildBuild = [ buildPackages.stdenv.cc ]; # needed when cross-compiling
- 
+[nixlore: commit aa1277c258538a1195c3be0dc92a58d390869502 is a merge and has no patch of its own.]
