@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ponyc: 0.42.0 -> 0.44.0, pony-corral: 0.5.3 -> 0.5.4, pony-stable: removal
-Date: Tue, 16 Nov 2021 16:05:16 +0000
-Message-ID: <140189.rc750428807@nixpkgs.nixlore.dev>
-In-Reply-To: <140189.rc720875348@nixpkgs.nixlore.dev>
-References: <140189@nixpkgs.nixlore.dev> <140189.rc720875348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-jellyfin: Init at 1.0.2
+Date: Tue, 16 Nov 2021 16:19:53 +0000
+Message-ID: <140131.c970435829@nixpkgs.nixlore.dev>
+In-Reply-To: <140131@nixpkgs.nixlore.dev>
+References: <140131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140189#discussion_r750428807
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140131#issuecomment-970435829
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-> @@ -26,22 +26,23 @@ stdenv.mkDerivation (rec {
-> [...]
->      (substituteAll {
->        src = ./make-safe-for-sandbox.patch;
-> -      googletest = fetchurl {
-> -        url = "https://github.com/google/googletest/archive/release-1.8.1.tar.gz";
-> -        sha256 = "17147961i01fl099ygxjx4asvjanwdd446nwbq9v8156h98zxwcv";
-> +      googletest = fetchFromGitHub {
-> +        owner = "google";
-> +        repo = "googletest";
-
-bsd support is not really fleshed out for nix yet. I would worry about that when it is here.
+looks fine by me but I don't have perms to submit it. As a final nit, i'd suggest changing the PR subject from 1.0.0 to reflect the new version
