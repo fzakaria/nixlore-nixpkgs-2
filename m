@@ -1,15 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.databricks-connect. Split into major versions
-Date: Tue, 16 Nov 2021 15:36:34 +0000
-Message-ID: <146250.c970394162@nixpkgs.nixlore.dev>
-In-Reply-To: <146250@nixpkgs.nixlore.dev>
-References: <146250@nixpkgs.nixlore.dev>
+Date: Tue, 16 Nov 2021 15:37:03 +0000
+Message-ID: <146250.rc750399529@nixpkgs.nixlore.dev>
+In-Reply-To: <146250.patch.63fc10b78d6d@nixpkgs.nixlore.dev>
+References: <146250@nixpkgs.nixlore.dev> <146250.patch.63fc10b78d6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146250#issuecomment-970394162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146250#discussion_r750399529
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If a python env ever has two of those 3 packages everything will fall apart. I don't think we can/should do this.
+> diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
+> @@ -1,37 +1,52 @@
+> [...]
+>  
+> -  propagatedBuildInputs = [ py4j six jdk8 ];
+> +    # requires network access
+> +    doCheck = false;
+>  
+> -  # requires network access
+> -  doCheck = false;
+> +    prePatch = ''
+
+```suggestion
+    postPatch = ''
+```
+Doing this in prePatch is wrong and breaks patches.
