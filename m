@@ -1,89 +1,47 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nodePackages.node2nix: backport patch to reduce derivation sizes
-Date: Tue, 16 Nov 2021 14:16:04 +0000
-Message-ID: <142319.c970316387@nixpkgs.nixlore.dev>
+Date: Tue, 16 Nov 2021 14:19:19 +0000
+Message-ID: <142319.c970319439@nixpkgs.nixlore.dev>
 In-Reply-To: <142319@nixpkgs.nixlore.dev>
 References: <142319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142319#issuecomment-970316387
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142319#issuecomment-970319439
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing `writeShellScript` from zigbee2mqtt's arguments leads to this error. Same for isso.
+I mean to remove it from the node-env.nix and the node.nix
 
 ```
-❯ nom-build -A zigbee2mqtt --show-trace
-error: anonymous function at /home/hexa/git/nixos/master/pkgs/servers/zigbee2mqtt/node-env.nix:3:1 called with unexpected argument 'writeShellScript'
+❯ git diff | cat
+diff --git a/pkgs/servers/zigbee2mqtt/node-env.nix b/pkgs/servers/zigbee2mqtt/node-env.nix
+index 1d21b22f873..9af216ad1df 100644
+--- a/pkgs/servers/zigbee2mqtt/node-env.nix
++++ b/pkgs/servers/zigbee2mqtt/node-env.nix
+@@ -1,6 +1,6 @@
+ # This file originates from node2nix
 
-       at /home/hexa/git/nixos/master/pkgs/servers/zigbee2mqtt/node.nix:8:13:
+-{lib, stdenv, nodejs, python2, util-linux, libtool, runCommand, writeTextFile, writeShellScript}:
++{lib, stdenv, nodejs, python2, util-linux, libtool, runCommand, writeTextFile}:
 
-            7| let
-            8|   nodeEnv = import ./node-env.nix {
-             |             ^
-            9|     inherit (pkgs) lib stdenv python2 util-linux runCommand writeTextFile writeShellScript;
+ let
+   python = if nodejs ? python then nodejs.python else python2;
+diff --git a/pkgs/servers/zigbee2mqtt/node.nix b/pkgs/servers/zigbee2mqtt/node.nix
+index 7cef1ef8cfe..0769168a78f 100644
+--- a/pkgs/servers/zigbee2mqtt/node.nix
++++ b/pkgs/servers/zigbee2mqtt/node.nix
+@@ -6,7 +6,7 @@
 
-       … while evaluating the attribute 'package'
-
-       at /home/hexa/git/nixos/master/pkgs/servers/zigbee2mqtt/node-packages.nix:10091:3:
-
-        10090|   tarball = nodeEnv.buildNodeSourceDist args;
-        10091|   package = nodeEnv.buildNodePackage args;
-             |   ^
-        10092|   shell = nodeEnv.buildNodeShell args;
-
-       … while evaluating anonymous lambda
-
-       at /home/hexa/git/nixos/master/pkgs/servers/zigbee2mqtt/default.nix:1:1:
-
-            1| { pkgs, stdenv, dataDir ? "/opt/zigbee2mqtt/data", nixosTests }:
-             | ^
-            2| let
-
-       … from call site
-
-       at /home/hexa/git/nixos/master/lib/customisation.nix:69:16:
-
-           68|     let
-           69|       result = f origArgs;
-             |                ^
-           70|
-
-       … while evaluating 'makeOverridable'
-
-       at /home/hexa/git/nixos/master/lib/customisation.nix:67:24:
-
-           66|   */
-           67|   makeOverridable = f: origArgs:
-             |                        ^
-           68|     let
-
-       … from call site
-
-       at /home/hexa/git/nixos/master/lib/customisation.nix:121:8:
-
-          120|       auto = builtins.intersectAttrs (lib.functionArgs f) autoArgs;
-          121|     in makeOverridable f (auto // args);
-             |        ^
-          122|
-
-       … while evaluating 'callPackageWith'
-
-       at /home/hexa/git/nixos/master/lib/customisation.nix:117:35:
-
-          116|   */
-          117|   callPackageWith = autoArgs: fn: args:
-             |                                   ^
-          118|     let
-
-       … from call site
-
-       at /home/hexa/git/nixos/master/pkgs/top-level/all-packages.nix:33316:17:
-
-        33315|
-        33316|   zigbee2mqtt = callPackage ../servers/zigbee2mqtt { };
-             |                 ^
-        33317|
+ let
+   nodeEnv = import ./node-env.nix {
+-    inherit (pkgs) lib stdenv python2 util-linux runCommand writeTextFile writeShellScript;
++    inherit (pkgs) lib stdenv python2 util-linux runCommand writeTextFile;
+     inherit nodejs;
+     libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
+   };
+❯ nix-instantiate --argstr system x86_64-linux -A zigbee2mqtt
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+/nix/store/cq5w0nbpivwmhy4fgf562w4276ghpvlg-node_zigbee2mqtt-1.16.2.drv
 ```
