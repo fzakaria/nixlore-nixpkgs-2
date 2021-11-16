@@ -1,15 +1,15 @@
-From: "dguenther" <dguenther@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: openvscode-server
-Date: Mon, 15 Nov 2021 22:44:24 +0000
-Message-ID: <140344.c969392428@nixpkgs.nixlore.dev>
-In-Reply-To: <140344@nixpkgs.nixlore.dev>
-References: <140344@nixpkgs.nixlore.dev>
+Subject: Re: 21.11 Feature Freeze
+Date: Tue, 16 Nov 2021 00:55:29 +0000
+Message-ID: <140168.c969556219@nixpkgs.nixlore.dev>
+In-Reply-To: <140168@nixpkgs.nixlore.dev>
+References: <140168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140344#issuecomment-969392428
-X-GitHub-Login: dguenther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-969556219
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not in either yet, but I'll hop in the OpenVSCodeServer/Gitpod Discord at least! I know at least one improvement that would be nice to make would be adding back the built-in extensions -- I saw there's a `vscode-extensions` directory in nixpkgs that might work for building the extensions.
+Could I please get these in? They're just some additional packages. https://github.com/NixOS/nixpkgs/pull/144454 and  https://github.com/NixOS/nixpkgs/pull/144449.
