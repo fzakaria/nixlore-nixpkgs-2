@@ -1,29 +1,68 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 010-editor: init at 12.0.1
-Date: Tue, 16 Nov 2021 19:04:39 +0000
-Message-ID: <145896.rc750578388@nixpkgs.nixlore.dev>
-In-Reply-To: <145896.rc750565223@nixpkgs.nixlore.dev>
-References: <145896@nixpkgs.nixlore.dev> <145896.rc750565223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: avoid extra lines in pam files
+Date: Tue, 16 Nov 2021 19:12:59 +0000
+Message-ID: <145574.c970587048@nixpkgs.nixlore.dev>
+In-Reply-To: <145574@nixpkgs.nixlore.dev>
+References: <145574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145896#discussion_r750578388
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145574#issuecomment-970587048
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/010-editor/default.nix b/pkgs/applications/editors/010-editor/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    cp -ra install_dir/010editor $out
-> +
-> +    mkdir $out/bin
-> +    ln -s $out/010editor $out/bin/010editor
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/master";
+  };
 
-The other way around. I symlinked it to `$out/bin` to make it end up in `PATH`.
+  outputs = inputs@{ self, nixpkgs }: {
 
-I left the rest of the package untouched, that is, when using the GUI installer it will create the same directory structure. The main executable just doesn't end up in `PATH`.
+    nixosConfigurations.vm = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        ({ pkgs, lib, modulesPath, ... }: {
+          krb5.enable = true;
+          users.mutableUsers = false;
+          users.users.root = {
+            password = "root";
+          };
+          users.users.user = {
+            password = "user";
+            isNormalUser = true;
+            extraGroups = [ "wheel" ];
+          };
+
+          imports = [
+            (modulesPath + "/profiles/minimal.nix")
+          ];
+        })
+      ];
+    };
+    # So that we can just run 'nix run' instead of
+    # 'nix build ".#nixosConfigurations.vm.config.system.build.vm" && ./result/bin/run-nixos-vm'
+    defaultPackage.x86_64-linux = self.nixosConfigurations.vm.config.system.build.vm;
+    defaultApp.x86_64-linux = {
+      type = "app";
+      program = "${self.defaultPackage.x86_64-linux}/bin/run-nixos-vm";
+    };
+  };
+}
+```
+
+```
+#!/usr/bin/env bash
+
+nix build -o resultNoFix
+nix build --override-input nixpkgs "github:l0b0/nixpkgs/refactor/avoid-extra-empty-lines-in-etc-pamd-files" -o resultFix
+
+files=$(ls resultNoFix/system/etc/pam.d/)
+
+for f in $files; do 
+    diff --ignore-blank-lines $(chase resultNoFix/system/etc/pam.d/$f) $(chase resultFix/system/etc/pam.d/$f)
+done
+```
+no output so there are no differences other than blank line changes
