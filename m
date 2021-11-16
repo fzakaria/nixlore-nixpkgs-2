@@ -1,33 +1,31 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/43] rustup: use buildFeatures
-Date: Tue, 16 Nov 2021 13:40:13 +0000
-Message-ID: <146243.patch.314d6b8c3514@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/43] nushell: use buildFeatures
+Date: Tue, 16 Nov 2021 13:40:14 +0000
+Message-ID: <146243.patch.009c1d5b6d8f@nixpkgs.nixlore.dev>
 In-Reply-To: <146243@nixpkgs.nixlore.dev>
 References: <146243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/314d6b8c35145945bf6055e43a0e73282141b381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146243/commits/009c1d5b6d8f88faded1d6962d9661dc67cee61c
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/rustup/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/shells/nushell/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
-index f5e3b9ac4c2f..3d137f58414e 100644
---- a/pkgs/development/tools/rust/rustup/default.nix
-+++ b/pkgs/development/tools/rust/rustup/default.nix
-@@ -40,7 +40,9 @@ rustPlatform.buildRustPackage rec {
-     zlib
-   ] ++ lib.optionals stdenv.isDarwin [ CoreServices Security libiconv xz ];
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index 7a07c4ffdc4d..ffc93bff6b73 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage rec {
+     ++ lib.optionals (withExtraFeatures && stdenv.isLinux) [ xorg.libX11 ]
+     ++ lib.optionals (withExtraFeatures && stdenv.isDarwin) [ AppKit nghttp2 libgit2 ];
  
--  cargoBuildFlags = [ "--features no-self-update" ];
-+  buildFeatures = [ "no-self-update" ];
-+
-+  checkFeatures = [ ];
+-  cargoBuildFlags = lib.optional withExtraFeatures "--features=extra";
++  buildFeatures = lib.optional withExtraFeatures "extra";
  
-   patches = lib.optionals stdenv.isLinux [
-     (runCommand "0001-dynamically-patchelf-binaries.patch" { CC = stdenv.cc; patchelf = patchelf; libPath = "$ORIGIN/../lib:${libPath}"; } ''
+   # Since 0.34, nu has an indirect dependency on `zstd-sys` (via `polars` and
+   # `parquet`, for dataframe support), which by default has an impure build
