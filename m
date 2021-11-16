@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.mne-python: 0.23.4 -> 0.24.0
-Date: Tue, 16 Nov 2021 18:38:51 +0000
-Message-ID: <146053.merged.1637087931@nixpkgs.nixlore.dev>
-In-Reply-To: <146053@nixpkgs.nixlore.dev>
-References: <146053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.libcloud: 3.3.1 -> 3.4.0
+Date: Tue, 16 Nov 2021 18:40:33 +0000
+Message-ID: <146047.r807697674@nixpkgs.nixlore.dev>
+In-Reply-To: <146047@nixpkgs.nixlore.dev>
+References: <146047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146047#pullrequestreview-807697674
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bc2c281ea4d75ff380711f07746e58a5d06d06d.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
