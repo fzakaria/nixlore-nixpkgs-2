@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-utils: minor cleanup
-Date: Tue, 16 Nov 2021 23:55:01 +0000
-Message-ID: <146282.closed.1637106901@nixpkgs.nixlore.dev>
-In-Reply-To: <146282@nixpkgs.nixlore.dev>
-References: <146282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmid: fix cross-compilation
+Date: Tue, 16 Nov 2021 23:55:11 +0000
+Message-ID: <146229.c970875126@nixpkgs.nixlore.dev>
+In-Reply-To: <146229@nixpkgs.nixlore.dev>
+References: <146229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146282
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146229#issuecomment-970875126
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+LGTM, `nix build .#pkgsCross.aarch64-multiplatform.gmid` builds on x86_64-linux
