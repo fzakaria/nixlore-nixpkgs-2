@@ -1,22 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: added variant with Wayland support (Ozone flags)
-Date: Tue, 16 Nov 2021 15:15:45 +0000
-Message-ID: <142042.rc750376727@nixpkgs.nixlore.dev>
-In-Reply-To: <142042.rc731316394@nixpkgs.nixlore.dev>
-References: <142042@nixpkgs.nixlore.dev> <142042.rc731316394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snis: init at 20211017
+Date: Tue, 16 Nov 2021 15:18:22 +0000
+Message-ID: <142034.rc750379533@nixpkgs.nixlore.dev>
+In-Reply-To: <142034.patch.2c3ee2223917@nixpkgs.nixlore.dev>
+References: <142034@nixpkgs.nixlore.dev> <142034.patch.2c3ee2223917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142042#discussion_r750376727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142034#discussion_r750379533
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9242,6 +9242,10 @@ with pkgs;
->  
->    signal-desktop = callPackage ../applications/networking/instant-messengers/signal-desktop { };
->  
-> +  signal-desktop-wayland = signal-desktop.override {
+> diff --git a/pkgs/games/snis/default.nix b/pkgs/games/snis/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  buildInputs = [ coreutils portaudio libbsd libpng libvorbis SDL2 lua5_2 glew openssl picotts sox alsa-utils libopus.dev ];
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    make
+> +    make models
+> +    runHook postBuild
+> +  '';
 
-``config.wayland`` are undocumented flaks from either nixpkgs.config or ~/.config/nixpkgs/config.nix. This should be some nixos option, right?
+```suggestion
+  postBuild = ''
+    make models -j$NIX_BUILD_CORES
+  '';
+```
