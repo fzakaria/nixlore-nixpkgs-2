@@ -1,13 +1,13 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/minidlna: convert to structural settings
-Date: Mon, 15 Nov 2021 07:45:06 +0000
-Message-ID: <131261.rc749069658@nixpkgs.nixlore.dev>
+Date: Tue, 16 Nov 2021 12:32:29 +0000
+Message-ID: <131261.rc750224153@nixpkgs.nixlore.dev>
 In-Reply-To: <131261.rc676145200@nixpkgs.nixlore.dev>
 References: <131261@nixpkgs.nixlore.dev> <131261.rc676145200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131261#discussion_r749069658
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131261#discussion_r750224153
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    services.minidlna.inotify = mkOption {
 
-Can you merge this for the time being? I am planning to create another PR to address structural settings.
+Once we add the options we shouldn't go and remove them immediately. Are you saying you want these options even if we add a `settings` option as well?
