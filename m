@@ -1,31 +1,38 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: 1.25.0 -> 1.29.4
-Date: Tue, 16 Nov 2021 14:12:38 +0000
-Message-ID: <146193.rc750311930@nixpkgs.nixlore.dev>
-In-Reply-To: <146193.patch.d9673a6e90fe@nixpkgs.nixlore.dev>
-References: <146193@nixpkgs.nixlore.dev> <146193.patch.d9673a6e90fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hbase: use jre8 instead of latest.
+Date: Tue, 16 Nov 2021 14:16:37 +0000
+Message-ID: <146248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146193#discussion_r750311930
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146248
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mongodb-compass/default.nix b/pkgs/tools/misc/mongodb-compass/default.nix
-> @@ -42,14 +75,15 @@ let
->      xorg.libXrandr
->      xorg.libXrender
->      xorg.libXtst
-> -    xorg.libXScrnSaver
-> +    xorg.libxkbfile
-> +    xorg.libxshmfence
->    ] + ":${stdenv.cc.cc.lib}/lib64";
+###### Motivation for this change
+Closed #146246
 
-Does this work :thinking: ?
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```suggestion
-    xorg.libxshmfence
-    (lib.getLib stdenv.cc.cc)
-  ];
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146248
+base-commit: 1b2a061c87fd079f57a05c5390a42dcc777498f0
