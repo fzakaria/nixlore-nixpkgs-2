@@ -1,730 +1,584 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] libretro: clean-up
-Date: Tue, 16 Nov 2021 20:11:15 +0000
-Message-ID: <146295.patch.bbf12f11ca9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] libretro: update core licenses
+Date: Tue, 16 Nov 2021 20:11:16 +0000
+Message-ID: <146295.patch.e9bbcb7f1623@nixpkgs.nixlore.dev>
 In-Reply-To: <146295@nixpkgs.nixlore.dev>
 References: <146295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146295/commits/bbf12f11ca9d45049ead289975c8bc702b826677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146295/commits/e9bbcb7f1623b63465adc246b8e7d965c4b3b663
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/retroarch/cores.nix | 278 ++++++++++--------------
- 1 file changed, 114 insertions(+), 164 deletions(-)
+ pkgs/misc/emulators/retroarch/cores.nix | 129 ++++++++++++------------
+ 1 file changed, 64 insertions(+), 65 deletions(-)
 
 diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index 171374c95a8b..08142c14aca9 100644
+index 08142c14aca9..4dac92a996e2 100644
 --- a/pkgs/misc/emulators/retroarch/cores.nix
 +++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , SDL
--, SDL2
- , alsa-lib
- , boost
- , buildPackages
-@@ -43,68 +42,73 @@
- let
-   d2u = lib.replaceChars [ "-" ] [ "_" ];
- 
-+  hashesFile = builtins.fromJSON (builtins.readFile ./hashes.json);
-+
-+  getCoreSrc = core:
-+    fetchFromGitHub (builtins.getAttr core hashesFile);
-+
-   mkLibRetroCore =
-     { core
--    , src
-     , description
-     , license
-+    , src ? null
-     , broken ? false
-     , version ? "unstable-2021-11-16"
-     , ...
-     }@args:
--    lib.makeOverridable stdenv.mkDerivation ((rec {
--      pname = "libretro-${core}";
--      inherit src version;
--
--      buildInputs = [ zlib ] ++ args.extraBuildInputs or [ ];
--      nativeBuildInputs = [ makeWrapper ] ++ args.extraNativeBuildInputs or [ ];
--
--      makefile = "Makefile.libretro";
--      makeFlags = [
--        "platform=${{
--        linux = "unix";
--        darwin = "osx";
--        windows = "win";
--      }.${stdenv.hostPlatform.parsed.kernel.name} or stdenv.hostPlatform.parsed.kernel.name}"
--        "ARCH=${{
--        armv7l = "arm";
--        armv6l = "arm";
--        i686 = "x86";
--      }.${stdenv.hostPlatform.parsed.cpu.name} or stdenv.hostPlatform.parsed.cpu.name}"
--      ] ++ (args.makeFlags or [ ]);
--
--      installPhase = ''
--        COREDIR="$out/lib/retroarch/cores"
--        mkdir -p $out/bin
--        mkdir -p $COREDIR
--        mv ${d2u args.core}_libretro${stdenv.hostPlatform.extensions.sharedLibrary} $COREDIR
--        makeWrapper ${retroarch}/bin/retroarch $out/bin/retroarch-${core} \
--          --add-flags "-L $COREDIR/${d2u core}_libretro${stdenv.hostPlatform.extensions.sharedLibrary} $@"
--      '';
--
--      passthru = {
--        inherit core;
--        libretroCore = "/lib/retroarch/cores";
--      };
--
--      meta = with lib; {
--        inherit broken description license;
--        homepage = "https://www.libretro.com/";
--        maintainers = with maintainers; [ edwtjo hrdinka MP2E ];
--        platforms = platforms.unix;
--      };
--    }) // builtins.removeAttrs args [ "core" "src" "description" "license" "makeFlags" ]);
--
--  hashesFile = builtins.fromJSON (builtins.readFile ./hashes.json);
--
--  getCoreSrc = core:
--    fetchFromGitHub (builtins.getAttr core hashesFile);
-+    lib.makeOverridable stdenv.mkDerivation (
-+      let
-+        finalSrc = if src == null then getCoreSrc core else src;
-+      in
-+      (rec {
-+        pname = "libretro-${core}";
-+        inherit version;
-+        src = finalSrc;
-+
-+        buildInputs = [ zlib ] ++ args.extraBuildInputs or [ ];
-+        nativeBuildInputs = [ makeWrapper ] ++ args.extraNativeBuildInputs or [ ];
-+
-+        makefile = "Makefile.libretro";
-+        makeFlags = [
-+          "platform=${{
-+            linux = "unix";
-+            darwin = "osx";
-+            windows = "win";
-+          }.${stdenv.hostPlatform.parsed.kernel.name} or stdenv.hostPlatform.parsed.kernel.name}"
-+          "ARCH=${{
-+            armv7l = "arm";
-+            armv6l = "arm";
-+            i686 = "x86";
-+          }.${stdenv.hostPlatform.parsed.cpu.name} or stdenv.hostPlatform.parsed.cpu.name}"
-+        ] ++ (args.makeFlags or [ ]);
-+
-+        installPhase = ''
-+          COREDIR="$out/lib/retroarch/cores"
-+          mkdir -p $out/bin
-+          mkdir -p $COREDIR
-+          mv ${d2u args.core}_libretro${stdenv.hostPlatform.extensions.sharedLibrary} $COREDIR
-+          makeWrapper ${retroarch}/bin/retroarch $out/bin/retroarch-${core} \
-+            --add-flags "-L $COREDIR/${d2u core}_libretro${stdenv.hostPlatform.extensions.sharedLibrary} $@"
-+        '';
-+
-+        passthru = {
-+          inherit core;
-+          libretroCore = "/lib/retroarch/cores";
-+        };
-+
-+        meta = with lib; {
-+          inherit broken description license;
-+          homepage = "https://www.libretro.com/";
-+          maintainers = with maintainers; [ edwtjo hrdinka MP2E ];
-+          platforms = platforms.unix;
-+        };
-+      }) // builtins.removeAttrs args [ "core" "src" "description" "license" "makeFlags" ]
-+    );
+@@ -105,12 +105,11 @@ let
+       }) // builtins.removeAttrs args [ "core" "src" "description" "license" "makeFlags" ]
+     );
  in
- with lib.licenses;
+-with lib.licenses;
  {
--  atari800 = mkLibRetroCore rec {
-+  atari800 = mkLibRetroCore {
+   atari800 = mkLibRetroCore {
      core = "atari800";
--    src = getCoreSrc core;
      description = "Port of Atari800 to libretro";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      makefile = "Makefile";
-@@ -151,7 +155,7 @@ with lib.licenses;
+     makeFlags = [ "GIT_VERSION=" ];
+   };
+@@ -119,7 +118,7 @@ with lib.licenses;
+     core = "mednafen-snes";
+     src = getCoreSrc "beetle-snes";
+     description = "Port of Mednafen's SNES core to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      makefile = "Makefile";
    };
  
--  beetle-pcfx = mkLibRetroCore rec {
-+  beetle-pcfx = mkLibRetroCore {
+@@ -127,7 +126,7 @@ with lib.licenses;
+     core = "mednafen-gba";
+     src = getCoreSrc "beetle-gba";
+     description = "Port of Mednafen's GameBoy Advance core to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+     makefile = "Makefile";
+   };
+ 
+@@ -135,7 +134,7 @@ with lib.licenses;
+     core = "mednafen-lynx";
+     src = getCoreSrc "beetle-lynx";
+     description = "Port of Mednafen's Lynx core to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+     makefile = "Makefile";
+   };
+ 
+@@ -143,7 +142,7 @@ with lib.licenses;
+     core = "mednafen-ngp";
+     src = getCoreSrc "beetle-ngp";
+     description = "Port of Mednafen's NeoGeo Pocket core to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+     makefile = "Makefile";
+   };
+ 
+@@ -151,7 +150,7 @@ with lib.licenses;
+     core = "mednafen-pce-fast";
+     src = getCoreSrc "beetle-pce-fast";
+     description = "Port of Mednafen's PC Engine core to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+     makefile = "Makefile";
+   };
+ 
+@@ -159,7 +158,7 @@ with lib.licenses;
      core = "mednafen-pcfx";
      src = getCoreSrc "beetle-pcfx";
      description = "Port of Mednafen's PCFX core to libretro";
-@@ -223,9 +227,8 @@ with lib.licenses;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      makefile = "Makefile";
    };
  
--  bluemsx = mkLibRetroCore rec {
-+  bluemsx = mkLibRetroCore {
-     core = "bluemsx";
--    src = getCoreSrc core;
-     description = "Port of BlueMSX to libretro";
-     license = gpl2;
+@@ -167,7 +166,7 @@ with lib.licenses;
+     core = "mednafen-psx";
+     src = getCoreSrc "beetle-psx";
+     description = "Port of Mednafen's PSX Engine core to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+     makefile = "Makefile";
+     makeFlags = [ "HAVE_HW=0" "HAVE_LIGHTREC=1" ];
    };
-@@ -239,7 +242,7 @@ with lib.licenses;
+@@ -176,7 +175,7 @@ with lib.licenses;
+     core = "mednafen-psx-hw";
+     src = getCoreSrc "beetle-psx";
+     description = "Port of Mednafen's PSX Engine (with HW accel) core to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+     extraBuildInputs = [ libGL libGLU ];
+     makefile = "Makefile";
+     makeFlags = [ "HAVE_VULKAN=1" "HAVE_OPENGL=1" "HAVE_HW=1" "HAVE_LIGHTREC=1" ];
+@@ -186,7 +185,7 @@ with lib.licenses;
+     core = "mednafen-saturn";
+     src = getCoreSrc "beetle-saturn";
+     description = "Port of Mednafen's Saturn core to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+     makefile = "Makefile";
+     makeFlags = [ "HAVE_HW=0" ];
+     meta.platforms = [ "x86_64-linux" "aarch64-linux" ];
+@@ -196,7 +195,7 @@ with lib.licenses;
+     core = "mednafen-saturn-hw";
+     src = getCoreSrc "beetle-saturn";
+     description = "Port of Mednafen's Saturn core to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+     extraBuildInputs = [ libGL libGLU ];
+     makefile = "Makefile";
+     makeFlags = [ "HAVE_OPENGL=1" "HAVE_HW=1" ];
+@@ -207,7 +206,7 @@ with lib.licenses;
+     core = "mednafen-supergrafx";
+     src = getCoreSrc "beetle-supergrafx";
+     description = "Port of Mednafen's SuperGrafx core to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+     makefile = "Makefile";
+   };
+ 
+@@ -215,7 +214,7 @@ with lib.licenses;
+     core = "mednafen-wswan";
+     src = getCoreSrc "beetle-wswan";
+     description = "Port of Mednafen's WonderSwan core to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+     makefile = "Makefile";
+   };
+ 
+@@ -223,21 +222,21 @@ with lib.licenses;
+     core = "mednafen-vb";
+     src = getCoreSrc "beetle-vb";
+     description = "Port of Mednafen's VirtualBoy core to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+     makefile = "Makefile";
+   };
+ 
+   bluemsx = mkLibRetroCore {
+     core = "bluemsx";
+     description = "Port of BlueMSX to libretro";
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+   };
+ 
+   bsnes-mercury = mkLibRetroCore {
+     core = "bsnes-mercury-accuracy";
+     src = getCoreSrc "bsnes-mercury";
+     description = "Fork of bsnes with HLE DSP emulation restored";
+-    license = gpl3;
++    license = lib.licenses.gpl3Only;
+     makefile = "Makefile";
      makeFlags = [ "PROFILE=accuracy" ];
    };
- 
--  citra = mkLibRetroCore rec {
-+  citra = mkLibRetroCore {
-     core = "citra";
-     # `nix-prefetch-github` doesn't support `deepClone`, necessary for citra
-     # https://github.com/seppeljordan/nix-prefetch-github/issues/41
-@@ -264,9 +267,8 @@ with lib.licenses;
-     postBuild = "cd src/citra_libretro";
-   };
- 
--  desmume = mkLibRetroCore rec {
-+  desmume = mkLibRetroCore {
+@@ -252,7 +251,7 @@ with lib.licenses;
+       sha256 = "sha256-bwnYkMvbtRF5bGZRYVtMWxnCu9P45qeX4+ntOj9eRds=";
+     };
+     description = "Port of Citra to libretro";
+-    license = gpl2Plus;
++    license = lib.licenses.gpl2Plus;
+     extraNativeBuildInputs = [ cmake pkg-config ];
+     extraBuildInputs = [ libGLU libGL boost ];
+     makefile = "Makefile";
+@@ -270,7 +269,7 @@ with lib.licenses;
+   desmume = mkLibRetroCore {
      core = "desmume";
--    src = getCoreSrc core;
      description = "libretro wrapper for desmume NDS emulator";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Plus;
      extraBuildInputs = [ libpcap libGLU libGL xorg.libX11 ];
-@@ -275,9 +277,8 @@ with lib.licenses;
-       ++ lib.optional (!stdenv.hostPlatform.isx86) "DESMUME_JIT=0";
-   };
- 
--  desmume2015 = mkLibRetroCore rec {
-+  desmume2015 = mkLibRetroCore {
+     preBuild = "cd desmume/src/frontend/libretro";
+     makeFlags = lib.optional stdenv.hostPlatform.isAarch32 "platform=armv-unix"
+@@ -280,7 +279,7 @@ with lib.licenses;
+   desmume2015 = mkLibRetroCore {
      core = "desmume2015";
--    src = getCoreSrc core;
      description = "libretro wrapper for desmume NDS emulator from 2015";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Plus;
      extraBuildInputs = [ libpcap libGLU libGL xorg.libX11 ];
-@@ -286,9 +287,8 @@ with lib.licenses;
-     preBuild = "cd desmume";
-   };
- 
--  dolphin = mkLibRetroCore rec {
-+  dolphin = mkLibRetroCore {
+     makeFlags = lib.optional stdenv.hostPlatform.isAarch32 "platform=armv-unix"
+       ++ lib.optional (!stdenv.hostPlatform.isx86) "DESMUME_JIT=0";
+@@ -290,7 +289,7 @@ with lib.licenses;
+   dolphin = mkLibRetroCore {
      core = "dolphin";
--    src = getCoreSrc core;
      description = "Port of Dolphin to libretro";
-     license = gpl2Plus;
+-    license = gpl2Plus;
++    license = lib.licenses.gpl2Plus;
  
-@@ -316,32 +316,29 @@ with lib.licenses;
-     dontUseCmakeBuildDir = true;
-   };
- 
--  dosbox = mkLibRetroCore rec {
-+  dosbox = mkLibRetroCore {
+     extraNativeBuildInputs = [ cmake curl pkg-config ];
+     extraBuildInputs = [
+@@ -319,14 +318,14 @@ with lib.licenses;
+   dosbox = mkLibRetroCore {
      core = "dosbox";
--    src = getCoreSrc core;
      description = "Port of DOSBox to libretro";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
    };
  
--  eightyone = mkLibRetroCore rec {
-+  eightyone = mkLibRetroCore {
+   eightyone = mkLibRetroCore {
      core = "81";
      src = getCoreSrc "eightyone";
      description = "Port of EightyOne to libretro";
-     license = gpl3;
+-    license = gpl3;
++    license = lib.licenses.gpl3Only;
    };
  
--  fbalpha2012 = mkLibRetroCore rec {
-+  fbalpha2012 = mkLibRetroCore {
-     core = "fbalpha2012";
--    src = getCoreSrc core;
-     description = "Port of Final Burn Alpha ~2012 to libretro";
-     license = "Non-commercial";
-     makefile = "makefile.libretro";
-     preBuild = "cd svn-current/trunk";
-   };
- 
--  fbneo = mkLibRetroCore rec {
-+  fbneo = mkLibRetroCore {
-     core = "fbneo";
--    src = getCoreSrc core;
-     description = "Port of FBNeo to libretro";
-     license = "Non-commercial";
-     makefile = "Makefile";
-@@ -352,16 +349,14 @@ with lib.licenses;
-     makeFlags = [ "USE_EXPERIMENTAL_FLAGS=1" ];
-   };
- 
--  fceumm = mkLibRetroCore rec {
-+  fceumm = mkLibRetroCore {
+   fbalpha2012 = mkLibRetroCore {
+@@ -352,13 +351,13 @@ with lib.licenses;
+   fceumm = mkLibRetroCore {
      core = "fceumm";
--    src = getCoreSrc core;
      description = "FCEUmm libretro port";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
    };
  
--  flycast = mkLibRetroCore rec {
-+  flycast = mkLibRetroCore {
+   flycast = mkLibRetroCore {
      core = "flycast";
--    src = getCoreSrc core;
      description = "Flycast libretro port";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      extraBuildInputs = [ libGL libGLU ];
-@@ -370,63 +365,55 @@ with lib.licenses;
-     meta.platforms = [ "aarch64-linux" "x86_64-linux" ];
-   };
- 
--  fmsx = mkLibRetroCore rec {
-+  fmsx = mkLibRetroCore {
-     core = "fmsx";
--    src = getCoreSrc core;
-     description = "FMSX libretro port";
-     license = "Non-commercial";
      makefile = "Makefile";
-   };
- 
--  freeintv = mkLibRetroCore rec {
-+  freeintv = mkLibRetroCore {
+     makeFlags = lib.optional stdenv.hostPlatform.isAarch64 [ "platform=arm64" ];
+@@ -375,14 +374,14 @@ with lib.licenses;
+   freeintv = mkLibRetroCore {
      core = "freeintv";
--    src = getCoreSrc core;
      description = "FreeIntv libretro port";
-     license = gpl3;
+-    license = gpl3;
++    license = lib.licenses.gpl3Only;
      makefile = "Makefile";
    };
  
--  gambatte = mkLibRetroCore rec {
-+  gambatte = mkLibRetroCore {
+   gambatte = mkLibRetroCore {
      core = "gambatte";
--    src = getCoreSrc core;
      description = "Gambatte libretro port";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
    };
  
--  genesis-plus-gx = mkLibRetroCore rec {
-+  genesis-plus-gx = mkLibRetroCore {
-     core = "genesis-plus-gx";
--    src = getCoreSrc core;
-     description = "Enhanced Genesis Plus libretro port";
-     license = "Non-commercial";
-   };
- 
--  gpsp = mkLibRetroCore rec {
-+  gpsp = mkLibRetroCore {
+   genesis-plus-gx = mkLibRetroCore {
+@@ -394,7 +393,7 @@ with lib.licenses;
+   gpsp = mkLibRetroCore {
      core = "gpsp";
--    src = getCoreSrc core;
      description = "Port of gpSP to libretro";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      makefile = "Makefile";
    };
  
--  gw = mkLibRetroCore rec {
-+  gw = mkLibRetroCore {
-     core = "gw";
--    src = getCoreSrc core;
-     description = "Port of Game and Watch to libretro";
-     license = lib.licenses.zlib;
-     makefile = "Makefile";
-   };
- 
--  handy = mkLibRetroCore rec {
-+  handy = mkLibRetroCore {
+@@ -408,14 +407,14 @@ with lib.licenses;
+   handy = mkLibRetroCore {
      core = "handy";
--    src = getCoreSrc core;
      description = "Port of Handy to libretro";
-     license = "Handy-License";
+-    license = "Handy-License";
++    license = lib.licenses.zlib;
      makefile = "Makefile";
    };
  
--  hatari = mkLibRetroCore rec {
-+  hatari = mkLibRetroCore {
+   hatari = mkLibRetroCore {
      core = "hatari";
--    src = getCoreSrc core;
      description = "Port of Hatari to libretro";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      extraBuildInputs = [ SDL zlib ];
-@@ -437,9 +424,8 @@ with lib.licenses;
-     depsBuildBuild = [ buildPackages.stdenv.cc ];
-   };
- 
--  mame = mkLibRetroCore rec {
-+  mame = mkLibRetroCore {
+     extraNativeBuildInputs = [ cmake which ];
+     dontUseCmakeConfigure = true;
+@@ -427,7 +426,7 @@ with lib.licenses;
+   mame = mkLibRetroCore {
      core = "mame";
--    src = getCoreSrc core;
      description = "Port of MAME to libretro";
-     license = gpl2Plus;
+-    license = gpl2Plus;
++    license = with lib.licenses; [ bsd3 gpl2Plus ];
  
-@@ -452,43 +438,38 @@ with lib.licenses;
-     makefile = "Makefile.libretro";
-   };
- 
--  mame2000 = mkLibRetroCore rec {
-+  mame2000 = mkLibRetroCore {
+     extraBuildInputs = [ alsa-lib libGLU libGL portaudio python3 xorg.libX11 ];
+     postPatch = ''
+@@ -441,7 +440,7 @@ with lib.licenses;
+   mame2000 = mkLibRetroCore {
      core = "mame2000";
--    src = getCoreSrc core;
      description = "Port of MAME ~2000 to libretro";
-     license = gpl2Plus;
+-    license = gpl2Plus;
++    license = "MAME";
      makefile = "Makefile";
      makeFlags = lib.optional (!stdenv.hostPlatform.isx86) "IS_X86=0";
    };
- 
--  mame2003 = mkLibRetroCore rec {
-+  mame2003 = mkLibRetroCore {
+@@ -449,21 +448,21 @@ with lib.licenses;
+   mame2003 = mkLibRetroCore {
      core = "mame2003";
--    src = getCoreSrc core;
      description = "Port of MAME ~2003 to libretro";
-     license = gpl2Plus;
+-    license = gpl2Plus;
++    license = "MAME";
      makefile = "Makefile";
    };
  
--  mame2003-plus = mkLibRetroCore rec {
-+  mame2003-plus = mkLibRetroCore {
+   mame2003-plus = mkLibRetroCore {
      core = "mame2003-plus";
--    src = getCoreSrc core;
      description = "Port of MAME ~2003+ to libretro";
-     license = gpl2Plus;
+-    license = gpl2Plus;
++    license = "MAME";
      makefile = "Makefile";
    };
  
--  mame2010 = mkLibRetroCore rec {
-+  mame2010 = mkLibRetroCore {
+   mame2010 = mkLibRetroCore {
      core = "mame2010";
--    src = getCoreSrc core;
      description = "Port of MAME ~2010 to libretro";
-     license = gpl2Plus;
+-    license = gpl2Plus;
++    license = "MAME";
      makefile = "Makefile";
      makeFlags = lib.optionals stdenv.hostPlatform.isAarch64 [ "PTR64=1" "ARM_ENABLED=1" "X86_SH2DRC=0" "FORCE_DRC_C_BACKEND=1" ];
    };
- 
--  mame2015 = mkLibRetroCore rec {
-+  mame2015 = mkLibRetroCore {
+@@ -471,7 +470,7 @@ with lib.licenses;
+   mame2015 = mkLibRetroCore {
      core = "mame2015";
--    src = getCoreSrc core;
      description = "Port of MAME ~2015 to libretro";
-     license = gpl2Plus;
+-    license = gpl2Plus;
++    license = "MAME";
      extraNativeBuildInputs = [ python27 ];
-@@ -496,9 +477,8 @@ with lib.licenses;
+     extraBuildInputs = [ alsa-lib ];
      makefile = "Makefile";
-   };
- 
--  mame2016 = mkLibRetroCore rec {
-+  mame2016 = mkLibRetroCore {
-     core = "mame2016";
--    src = getCoreSrc core;
-     patches = [
-       (fetchpatch {
-         name = "fix_mame_build_on_make-4.3.patch";
-@@ -517,27 +497,24 @@ with lib.licenses;
-     '';
-   };
- 
--  mesen = mkLibRetroCore rec {
-+  mesen = mkLibRetroCore {
+@@ -487,7 +486,7 @@ with lib.licenses;
+       })
+     ];
+     description = "Port of MAME ~2016 to libretro";
+-    license = gpl2Plus;
++    license = with lib.licenses; [ bsd3 gpl2Plus ];
+     extraNativeBuildInputs = [ python27 ];
+     extraBuildInputs = [ alsa-lib ];
+     postPatch = ''
+@@ -500,7 +499,7 @@ with lib.licenses;
+   mesen = mkLibRetroCore {
      core = "mesen";
--    src = getCoreSrc core;
      description = "Port of Mesen to libretro";
-     license = gpl3;
+-    license = gpl3;
++    license = lib.licenses.gpl3Only;
      makefile = "Makefile";
      preBuild = "cd Libretro";
    };
- 
--  meteor = mkLibRetroCore rec {
-+  meteor = mkLibRetroCore {
+@@ -508,7 +507,7 @@ with lib.licenses;
+   meteor = mkLibRetroCore {
      core = "meteor";
--    src = getCoreSrc core;
      description = "Port of Meteor to libretro";
-     license = gpl3;
+-    license = gpl3;
++    license = lib.licenses.gpl3Only;
      makefile = "Makefile";
      preBuild = "cd libretro";
    };
- 
--  mgba = mkLibRetroCore rec {
-+  mgba = mkLibRetroCore {
+@@ -516,14 +515,14 @@ with lib.licenses;
+   mgba = mkLibRetroCore {
      core = "mgba";
--    src = getCoreSrc core;
      description = "Port of mGBA to libretro";
-     license = mpl20;
-   };
-@@ -552,17 +529,15 @@ with lib.licenses;
-     makefile = "Makefile";
+-    license = mpl20;
++    license = lib.licenses.mpl20;
    };
  
--  neocd = mkLibRetroCore rec {
-+  neocd = mkLibRetroCore {
+   mupen64plus = mkLibRetroCore {
+     core = "mupen64plus-next";
+     src = getCoreSrc "mupen64plus";
+     description = "Libretro port of Mupen64 Plus, GL only";
+-    license = gpl2;
++    license = lib.licenses.gpl3Only;
+ 
+     extraBuildInputs = [ libGLU libGL libpng nasm xorg.libX11 ];
+     makefile = "Makefile";
+@@ -532,14 +531,14 @@ with lib.licenses;
+   neocd = mkLibRetroCore {
      core = "neocd";
--    src = getCoreSrc core;
      description = "NeoCD libretro port";
-     license = gpl3;
+-    license = gpl3;
++    license = lib.licenses.lgpl3Only;
      makefile = "Makefile";
    };
  
--  nestopia = mkLibRetroCore rec {
-+  nestopia = mkLibRetroCore {
+   nestopia = mkLibRetroCore {
      core = "nestopia";
--    src = getCoreSrc core;
      description = "Nestopia libretro port";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      makefile = "Makefile";
-@@ -583,26 +558,23 @@ with lib.licenses;
-     preBuild = "cd sdl";
+     preBuild = "cd libretro";
    };
- 
--  o2em = mkLibRetroCore rec {
-+  o2em = mkLibRetroCore {
+@@ -548,7 +547,7 @@ with lib.licenses;
+     core = "np2kai";
+     src = getCoreSrc core;
+     description = "Neko Project II kai libretro port";
+-    license = mit;
++    license = lib.licenses.mit;
+     makefile = "Makefile.libretro";
+     makeFlags = [
+       # See https://github.com/AZO234/NP2kai/tags
+@@ -561,7 +560,7 @@ with lib.licenses;
+   o2em = mkLibRetroCore {
      core = "o2em";
--    src = getCoreSrc core;
      description = "Port of O2EM to libretro";
-     license = artistic1;
+-    license = artistic1;
++    license = lib.licenses.artistic1;
      makefile = "Makefile";
    };
  
--  opera = mkLibRetroCore rec {
-+  opera = mkLibRetroCore {
-     core = "opera";
--    src = getCoreSrc core;
-     description = "Opera is a port of 4DO/libfreedo to libretro";
-     license = "Non-commercial";
-     makefile = "Makefile";
-     makeFlags = [ "CC_PREFIX=${stdenv.cc.targetPrefix}" ];
-   };
- 
--  parallel-n64 = mkLibRetroCore rec {
-+  parallel-n64 = mkLibRetroCore {
+@@ -576,7 +575,7 @@ with lib.licenses;
+   parallel-n64 = mkLibRetroCore {
      core = "parallel-n64";
--    src = getCoreSrc core;
      description = "Parallel Mupen64plus rewrite for libretro.";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl3Only;
      extraBuildInputs = [ libGLU libGL libpng ];
-@@ -613,17 +585,15 @@ with lib.licenses;
-     '';
-   };
- 
--  pcsx_rearmed = mkLibRetroCore rec {
-+  pcsx_rearmed = mkLibRetroCore {
+     makefile = "Makefile";
+     postPatch = lib.optionalString stdenv.hostPlatform.isAarch64 ''
+@@ -588,7 +587,7 @@ with lib.licenses;
+   pcsx_rearmed = mkLibRetroCore {
      core = "pcsx_rearmed";
--    src = getCoreSrc core;
      description = "Port of PCSX ReARMed with GNU lightning to libretro";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      dontConfigure = true;
    };
  
--  picodrive = mkLibRetroCore rec {
-+  picodrive = mkLibRetroCore {
-     core = "picodrive";
--    src = getCoreSrc core;
-     description = "Fast MegaDrive/MegaCD/32X emulator";
-     license = "MAME";
- 
-@@ -634,9 +604,8 @@ with lib.licenses;
-     makeFlags = lib.optional stdenv.hostPlatform.isAarch64 [ "platform=aarch64" ];
-   };
- 
--  play = mkLibRetroCore rec {
-+  play = mkLibRetroCore {
+@@ -607,7 +606,7 @@ with lib.licenses;
+   play = mkLibRetroCore {
      core = "play";
--    src = getCoreSrc core;
      description = "Port of Play! to libretro";
-     license = bsd2;
+-    license = bsd2;
++    license = lib.licenses.bsd2;
      extraBuildInputs = [ boost ];
-@@ -647,9 +616,8 @@ with lib.licenses;
-     broken = true; # since 2021-01-03
-   };
- 
--  ppsspp = mkLibRetroCore rec {
-+  ppsspp = mkLibRetroCore {
+     extraNativeBuildInputs = [ cmake openssl curl icu libGL libGLU xorg.libX11 ];
+     makefile = "Makefile";
+@@ -619,7 +618,7 @@ with lib.licenses;
+   ppsspp = mkLibRetroCore {
      core = "ppsspp";
--    src = getCoreSrc core;
      description = "ppsspp libretro port";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Plus;
      extraNativeBuildInputs = [ cmake pkg-config python3 ];
-@@ -659,33 +627,29 @@ with lib.licenses;
-     postBuild = "mv lib/ppsspp_libretro${stdenv.hostPlatform.extensions.sharedLibrary} ppsspp_libretro${stdenv.hostPlatform.extensions.sharedLibrary}";
-   };
- 
--  prboom = mkLibRetroCore rec {
-+  prboom = mkLibRetroCore {
+     extraBuildInputs = [ libGLU libGL libzip ffmpeg snappy xorg.libX11 ];
+     makefile = "Makefile";
+@@ -630,28 +629,28 @@ with lib.licenses;
+   prboom = mkLibRetroCore {
      core = "prboom";
--    src = getCoreSrc core;
      description = "Prboom libretro port";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      makefile = "Makefile";
    };
  
--  prosystem = mkLibRetroCore rec {
-+  prosystem = mkLibRetroCore {
+   prosystem = mkLibRetroCore {
      core = "prosystem";
--    src = getCoreSrc core;
      description = "Port of ProSystem to libretro";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      makefile = "Makefile";
    };
  
--  quicknes = mkLibRetroCore rec {
-+  quicknes = mkLibRetroCore {
+   quicknes = mkLibRetroCore {
      core = "quicknes";
--    src = getCoreSrc core;
      description = "QuickNES libretro port";
-     license = lgpl21Plus;
+-    license = lgpl21Plus;
++    license = lib.licenses.lgpl21Plus;
      makefile = "Makefile";
    };
  
--  sameboy = mkLibRetroCore rec {
-+  sameboy = mkLibRetroCore {
+   sameboy = mkLibRetroCore {
      core = "sameboy";
--    src = getCoreSrc core;
      description = "SameBoy libretro port";
-     license = mit;
+-    license = mit;
++    license = lib.licenses.mit;
      extraNativeBuildInputs = [ which hexdump ];
-@@ -693,9 +657,8 @@ with lib.licenses;
+     preBuild = "cd libretro";
      makefile = "Makefile";
-   };
- 
--  scummvm = mkLibRetroCore rec {
-+  scummvm = mkLibRetroCore {
+@@ -660,7 +659,7 @@ with lib.licenses;
+   scummvm = mkLibRetroCore {
      core = "scummvm";
--    src = getCoreSrc core;
      description = "Libretro port of ScummVM";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      extraBuildInputs = [ fluidsynth libjpeg libvorbis libGLU libGL SDL ];
-@@ -703,33 +666,30 @@ with lib.licenses;
+     makefile = "Makefile";
      preConfigure = "cd backends/platform/libretro/build";
-   };
- 
--  smsplus-gx = mkLibRetroCore rec {
-+  smsplus-gx = mkLibRetroCore {
+@@ -670,7 +669,7 @@ with lib.licenses;
      core = "smsplus";
      src = getCoreSrc "smsplus-gx";
      description = "SMS Plus GX libretro port";
-     license = gpl2Plus;
+-    license = gpl2Plus;
++    license = lib.licenses.gpl2Plus;
    };
  
--  snes9x = mkLibRetroCore rec {
-+  snes9x = mkLibRetroCore {
-     core = "snes9x";
--    src = getCoreSrc core;
-     description = "Port of SNES9x git to libretro";
-     license = "Non-commercial";
-     makefile = "Makefile";
-     preBuild = "cd libretro";
-   };
- 
--  snes9x2002 = mkLibRetroCore rec {
-+  snes9x2002 = mkLibRetroCore {
-     core = "snes9x2002";
--    src = getCoreSrc core;
-     description = "Optimized port/rewrite of SNES9x 1.39 to Libretro";
-     license = "Non-commercial";
-     makefile = "Makefile";
-   };
- 
--  snes9x2005 = mkLibRetroCore rec {
-+  snes9x2005 = mkLibRetroCore {
-     core = "snes9x2005";
--    src = getCoreSrc core;
-     description = "Optimized port/rewrite of SNES9x 1.43 to Libretro";
-     license = "Non-commercial";
-     makefile = "Makefile";
-@@ -737,16 +697,14 @@ with lib.licenses;
-     postBuild = "mv snes9x2005_plus_libretro${stdenv.hostPlatform.extensions.sharedLibrary} snes9x2005_libretro${stdenv.hostPlatform.extensions.sharedLibrary}";
-   };
- 
--  snes9x2010 = mkLibRetroCore rec {
-+  snes9x2010 = mkLibRetroCore {
-     core = "snes9x2010";
--    src = getCoreSrc core;
-     description = "Optimized port/rewrite of SNES9x 1.52+ to Libretro";
-     license = "Non-commercial";
-   };
- 
--  stella = mkLibRetroCore rec {
-+  stella = mkLibRetroCore {
+   snes9x = mkLibRetroCore {
+@@ -706,7 +705,7 @@ with lib.licenses;
+   stella = mkLibRetroCore {
      core = "stella";
--    src = getCoreSrc core;
      description = "Port of Stella to libretro";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      extraBuildInputs = [ libpng pkg-config SDL ];
-@@ -755,25 +713,22 @@ with lib.licenses;
-     dontConfigure = true;
-   };
- 
--  stella2014 = mkLibRetroCore rec {
-+  stella2014 = mkLibRetroCore {
+     makefile = "Makefile";
+     preBuild = "cd src/libretro";
+@@ -716,21 +715,21 @@ with lib.licenses;
+   stella2014 = mkLibRetroCore {
      core = "stella2014";
--    src = getCoreSrc core;
      description = "Port of Stella to libretro";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      makefile = "Makefile";
    };
  
--  tgbdual = mkLibRetroCore rec {
-+  tgbdual = mkLibRetroCore {
+   tgbdual = mkLibRetroCore {
      core = "tgbdual";
--    src = getCoreSrc core;
      description = "Port of TGBDual to libretro";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      makefile = "Makefile";
    };
  
--  thepowdertoy = mkLibRetroCore rec {
-+  thepowdertoy = mkLibRetroCore {
+   thepowdertoy = mkLibRetroCore {
      core = "thepowdertoy";
--    src = getCoreSrc core;
      description = "Port of The Powder Toy to libretro";
-     license = gpl3Only;
+-    license = gpl3Only;
++    license = lib.licenses.gpl3Only;
      extraNativeBuildInputs = [ cmake ];
-@@ -781,9 +736,8 @@ with lib.licenses;
+     makefile = "Makefile";
      postBuild = "cd src/";
-   };
- 
--  tic80 = mkLibRetroCore rec {
-+  tic80 = mkLibRetroCore {
+@@ -739,7 +738,7 @@ with lib.licenses;
+   tic80 = mkLibRetroCore {
      core = "tic80";
--    src = getCoreSrc core;
      description = "Port of TIC-80 to libretro";
-     license = mit;
+-    license = mit;
++    license = lib.licenses.mit;
      extraNativeBuildInputs = [ cmake pkg-config libGL libGLU ];
-@@ -799,14 +753,13 @@ with lib.licenses;
-     postBuild = "cd lib";
-   };
- 
--  vba-next = mkLibRetroCore rec {
-+  vba-next = mkLibRetroCore {
+     makefile = "Makefile";
+     cmakeFlags = [
+@@ -756,14 +755,14 @@ with lib.licenses;
+   vba-next = mkLibRetroCore {
      core = "vba-next";
--    src = getCoreSrc core;
      description = "VBA-M libretro port with modifications for speed";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
    };
  
--  vba-m = mkLibRetroCore rec {
-+  vba-m = mkLibRetroCore {
+   vba-m = mkLibRetroCore {
      core = "vbam";
      src = getCoreSrc "vba-m";
      description = "vanilla VBA-M libretro port";
-@@ -815,25 +768,22 @@ with lib.licenses;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
+     makefile = "Makefile";
      preBuild = "cd src/libretro";
    };
- 
--  vecx = mkLibRetroCore rec {
-+  vecx = mkLibRetroCore {
+@@ -771,21 +770,21 @@ with lib.licenses;
+   vecx = mkLibRetroCore {
      core = "vecx";
--    src = getCoreSrc core;
      description = "Port of Vecx to libretro";
-     license = gpl3;
+-    license = gpl3;
++    license = lib.licenses.gpl3Only;
      extraBuildInputs = [ libGL libGLU ];
    };
  
--  virtualjaguar = mkLibRetroCore rec {
-+  virtualjaguar = mkLibRetroCore {
+   virtualjaguar = mkLibRetroCore {
      core = "virtualjaguar";
--    src = getCoreSrc core;
      description = "Port of VirtualJaguar to libretro";
-     license = gpl3;
+-    license = gpl3;
++    license = lib.licenses.gpl3Only;
      makefile = "Makefile";
    };
  
--  yabause = mkLibRetroCore rec {
-+  yabause = mkLibRetroCore {
+   yabause = mkLibRetroCore {
      core = "yabause";
--    src = getCoreSrc core;
      description = "Port of Yabause to libretro";
-     license = gpl2;
+-    license = gpl2;
++    license = lib.licenses.gpl2Only;
      makefile = "Makefile";
+     # Disable SSE for non-x86. DYNAREC doesn't build on either Aarch64 or x86_64.
+     makeFlags = lib.optional (!stdenv.hostPlatform.isx86) "HAVE_SSE=0";
