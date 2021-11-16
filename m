@@ -1,17 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39Packages.tensorflow: cleanups
-Date: Tue, 16 Nov 2021 23:09:17 +0000
-Message-ID: <146285.r807931342@nixpkgs.nixlore.dev>
-In-Reply-To: <146285@nixpkgs.nixlore.dev>
-References: <146285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: remove myself as maintainer
+Date: Tue, 16 Nov 2021 23:10:19 +0000
+Message-ID: <146314.rc750734422@nixpkgs.nixlore.dev>
+In-Reply-To: <146314.rc750717216@nixpkgs.nixlore.dev>
+References: <146314@nixpkgs.nixlore.dev> <146314.rc750717216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146285#pullrequestreview-807931342
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146314#discussion_r750734422
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -202,7 +202,7 @@ let
+>          changelog = "https://github.com/openzfs/zfs/releases/tag/zfs-${version}";
+>          license = licenses.cddl;
+>          platforms = platforms.linux;
+> -        maintainers = with maintainers; [ hmenke jcumming jonringer wizeman fpletz globin mic92 ];
+> +        maintainers = with maintainers; [ hmenke jcumming jonringer wizeman fpletz globin ];
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+I am not sure about this one but the PR itself gets a ✅ from me.
