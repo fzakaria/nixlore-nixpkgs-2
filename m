@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [HBase module] Unrecognized VM option 'UseConcMarkSweepGC'
-Date: Tue, 16 Nov 2021 15:42:53 +0000
-Message-ID: <146246.closed.1637077373@nixpkgs.nixlore.dev>
-In-Reply-To: <146246@nixpkgs.nixlore.dev>
-References: <146246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.databricks-connect. Split into major versions
+Date: Tue, 16 Nov 2021 15:43:05 +0000
+Message-ID: <146250.c970400492@nixpkgs.nixlore.dev>
+In-Reply-To: <146250@nixpkgs.nixlore.dev>
+References: <146250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146246
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146250#issuecomment-970400492
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We don't allow multiple versions in `python-packages.nix`. Anyway, you should use `packageOverrides` if you want to override a Python package because its reverse dependencies have to use the same version.
