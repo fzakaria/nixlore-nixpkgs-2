@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit (Part 1)
-Date: Tue, 16 Nov 2021 17:36:48 +0000
-Message-ID: <144553.c970506311@nixpkgs.nixlore.dev>
-In-Reply-To: <144553@nixpkgs.nixlore.dev>
-References: <144553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findimagedupes: init at 2.19.1
+Date: Tue, 16 Nov 2021 17:47:10 +0000
+Message-ID: <144306.c970514854@nixpkgs.nixlore.dev>
+In-Reply-To: <144306@nixpkgs.nixlore.dev>
+References: <144306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144553#issuecomment-970506311
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144306#issuecomment-970514854
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hi! Not really sure if I qualify as a maintainer here :-). I don't have much knowledge about Perl.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/637
+I tried to `nixpkgs-review` this PR, but it pulls in 2000 packages, no idea why (it seems it builds the complete `octave` stack?). So I stopped. I ran it on `nixos-unstable`.
+
+Further, I cannot find the `dev` attribute of `pkgs.graphicsmagic` in my local `nixos-unstable` checkout. Am I missing something?
