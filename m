@@ -1,66 +1,40 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "onthestairs" <onthestairs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Jupyterlab fails to install, giving a collision error
-Date: Tue, 16 Nov 2021 17:22:48 +0000
-Message-ID: <146277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssm-session-manager-plugin: add "aarch64-darwin" support
+Date: Tue, 16 Nov 2021 17:27:08 +0000
+Message-ID: <146278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146277
-X-GitHub-Login: JonathanReeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146278
+X-GitHub-Login: onthestairs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
 
-When trying to start an environment containing `jupyterlab`, l get this error: 
+###### Motivation for this change
+Allow support for `aarch64-darwin` platforms.
 
-```
-error: builder for '/nix/store/cmszap7yyc8rjqh3zdbd5sq2r49dl3rx-python3-3.8.12-env.drv' failed with exit code 25;
-       last 1 log lines:
-       > error: collision between `/nix/store/ib7dzl0k2s42q26r241yy86kpxr60fyz-python3.8-nbclient-0.5.8/bin/jupyter-run' and `/nix/store/55fgahw5l4g69y3gvm300693g8vrjk4w-python3.8-jupyter_client-7.0.6/bin/jupyter-run'
-```
+###### Things done
 
-### Steps to reproduce
-
-Use this `default.nix`: 
-
-```nix
-with import (builtins.fetchGit {
-  # Descriptive name to make the store path easier to identify
-  name = "nixos-unstable-2021-11-16";
-  url = "https://github.com/nixos/nixpkgs/";
-  # Commit hash for nixos-unstable as of 2021-05-17
-  # `git ls-remote https://github.com/nixos/nixpkgs nixos-unstable`
-  ref = "refs/heads/nixos-unstable";
-  rev = "931ab058daa7e4cd539533963f95e2bb0dbd41e6"; # 2021-11-16
-}) {};
-let
-  pythonEnv = python38.withPackages (ps: [
-    ps.jupyterlab
-  ]);
-in mkShell {
-  packages = [
-    pythonEnv
-  ];
-}
-```
-
-Run `nix-shell`. Notice that you get an error about a collision. 
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```yaml
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"nixos-20.09.4393.068984c00e0"`
- - channels(jon): `"home-manager, nixpkgs-21.05pre276604.8e1891d5b8d"`
- - nixpkgs: `/home/jon/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146277
+GitHub: https://github.com/NixOS/nixpkgs/pull/146278
+base-commit: 194628e4040a59fd7afbbab14074e3f4f74be957
