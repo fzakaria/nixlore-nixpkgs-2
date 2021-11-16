@@ -1,79 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uptime-kuma-monitor: init at 1.0.0
-Date: Tue, 16 Nov 2021 21:39:20 +0000
-Message-ID: <146303.patch.ea81ce6ff5f7@nixpkgs.nixlore.dev>
-In-Reply-To: <146303@nixpkgs.nixlore.dev>
-References: <146303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] retroarch: 1.8.5 -> 1.9.2
+Date: Tue, 16 Nov 2021 21:39:28 +0000
+Message-ID: <146295.c970702139@nixpkgs.nixlore.dev>
+In-Reply-To: <146295@nixpkgs.nixlore.dev>
+References: <146295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146303/commits/ea81ce6ff5f700f77c0f2d08e375a0301583d118
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146295#issuecomment-970702139
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../uptime-kuma-monitor/default.nix           | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/uptime-kuma-monitor/default.nix
+@thiagokokada I recently started working on `retroarch` and was splitting each of the cores out into their own file. Each core can have any number of customizations and I think it makes sense to treat them separately.
 
-diff --git a/pkgs/development/python-modules/uptime-kuma-monitor/default.nix b/pkgs/development/python-modules/uptime-kuma-monitor/default.nix
-new file mode 100644
-index 000000000000..f689942abf93
---- /dev/null
-+++ b/pkgs/development/python-modules/uptime-kuma-monitor/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, requests
-+, buildPythonPackage
-+, fetchPypi
-+, prometheus-client
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "uptime-kuma-monitor";
-+  version = "1.0.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchPypi {
-+    pname = "uptime_kuma_monitor";
-+    inherit version;
-+    sha256 = "0zi4856hj5ar4yidh7366kx3xnh8qzydw9z8vlalcn98jf3jlnk9";
-+  };
-+
-+  propagatedBuildInputs = [
-+    requests
-+    prometheus-client
-+  ];
-+
-+  # Project has no test
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "uptime_kuma_monitor"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python wrapper around UptimeKuma /metrics endpoint";
-+    homepage = "https://github.com/meichthys/utptime_kuma_monitor";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e7b7e9017fac..9c241c939c9f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9634,6 +9634,8 @@ in {
- 
-   uptime = callPackage ../development/python-modules/uptime { };
- 
-+  uptime-kuma-monitor = callPackage ../development/python-modules/uptime-kuma-monitor { };
-+
-   uranium = callPackage ../development/python-modules/uranium { };
- 
-   uritemplate = callPackage ../development/python-modules/uritemplate { };
+I'll post some of my initial work soon for discussion if that sounds good to you.
