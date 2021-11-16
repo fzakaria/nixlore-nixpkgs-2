@@ -1,22 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 010-editor: init at 12.0.1
-Date: Tue, 16 Nov 2021 18:48:44 +0000
-Message-ID: <145896.rc750566847@nixpkgs.nixlore.dev>
-In-Reply-To: <145896.patch.a7db7804185e@nixpkgs.nixlore.dev>
-References: <145896@nixpkgs.nixlore.dev> <145896.patch.a7db7804185e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.ibm-cloud-sdk-core: 3.12.0 -> 3.13.0
+Date: Tue, 16 Nov 2021 18:52:02 +0000
+Message-ID: <146032.r807708904@nixpkgs.nixlore.dev>
+In-Reply-To: <146032@nixpkgs.nixlore.dev>
+References: <146032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145896#discussion_r750566847
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146032#pullrequestreview-807708904
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/010-editor/default.nix b/pkgs/applications/editors/010-editor/default.nix
-> @@ -0,0 +1,83 @@
-> +{ lib, stdenv, fetchFromGitHub, fetchurl, makeDesktopItem, autoPatchelfHook, copyDesktopItems, perlPackages, zlib, fontconfig, freetype, libxkbcommon, cups, ... }:
-> +
-> +let
-> +  extract = fetchFromGitHub {
+Approved.
 
-Maybe we want to move that into its own package.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
