@@ -1,19 +1,15 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findimagedupes: init at 2.19.1
-Date: Tue, 16 Nov 2021 17:47:10 +0000
-Message-ID: <144306.c970514854@nixpkgs.nixlore.dev>
-In-Reply-To: <144306@nixpkgs.nixlore.dev>
-References: <144306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] imagemagick: 7.1.0-9 -> 7.1.0-13
+Date: Tue, 16 Nov 2021 19:53:45 +0000
+Message-ID: <144090.merged.1637092425@nixpkgs.nixlore.dev>
+In-Reply-To: <144090@nixpkgs.nixlore.dev>
+References: <144090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144306#issuecomment-970514854
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144090
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Not really sure if I qualify as a maintainer here :-). I don't have much knowledge about Perl.
-
-I tried to `nixpkgs-review` this PR, but it pulls in 2000 packages, no idea why (it seems it builds the complete `octave` stack?). So I stopped. I ran it on `nixos-unstable`.
-
-Further, I cannot find the `dev` attribute of `pkgs.graphicsmagic` in my local `nixos-unstable` checkout. Am I missing something?
+Merged into release-21.05 as 63ea979ddbd8c62f1ef1f971e8e1e3224257f146.
