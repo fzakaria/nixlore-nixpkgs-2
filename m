@@ -1,23 +1,40 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-utils: better error message if duplicates
-Date: Tue, 16 Nov 2021 16:53:14 +0000
-Message-ID: <146237.rc750475253@nixpkgs.nixlore.dev>
-In-Reply-To: <146237.patch.fdfb9cd7c322@nixpkgs.nixlore.dev>
-References: <146237@nixpkgs.nixlore.dev> <146237.patch.fdfb9cd7c322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meilisearch: 0.23.1 -> 0.24.0
+Date: Tue, 16 Nov 2021 16:54:45 +0000
+Message-ID: <146273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146237#discussion_r750475253
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146273
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
-> @@ -199,6 +199,10 @@ let
->  
->      linkVimlPlugin = plugin: packageName: dir: ''
->        mkdir -p $out/pack/${packageName}/${dir}
-> +      if test -e "$out/pack/${packageName}/${dir}/${lib.getName plugin}"; then
-> +        echo -e "\nERROR - Duplicated vim plugin: ${lib.getName plugin}\n"
+###### Motivation for this change
 
-Please use `printf` instead of `echo -e`. (printf is POSIX standard, echo with args is not.)
+upstream update https://github.com/meilisearch/MeiliSearch/releases/tag/v0.24.0
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146273
+base-commit: 715f63411952c86c8f57ab9e3e3cb866a015b5f2
