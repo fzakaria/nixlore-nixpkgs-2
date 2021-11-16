@@ -1,38 +1,36 @@
-From: "honza" <honza@users.noreply.github.com>
+From: "Honza Pokorny" <honza@pokorny.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python38Packages.celery: 5.1.2 -> 5.2.0
-Date: Tue, 16 Nov 2021 14:24:43 +0000
-Message-ID: <146249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python38Packages.celery: 5.1.2 -> 5.2.0
+Date: Tue, 16 Nov 2021 14:24:44 +0000
+Message-ID: <146249.patch.d45b0b0f05cd@nixpkgs.nixlore.dev>
+In-Reply-To: <146249@nixpkgs.nixlore.dev>
+References: <146249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146249/commits/d45b0b0f05cd04f00c4f18b0ae3d44492c2a3992
 X-GitHub-Login: honza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146249
-base-commit: 010258a61eb88417c74ab6e79eb6deaa2da647b2
+ pkgs/development/python-modules/celery/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index cd6d21b7c651..eda5f0467a34 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -5,11 +5,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "celery";
+-  version = "5.1.2";
++  version = "5.2.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "8d9a3de9162965e97f8e8cc584c67aad83b3f7a267584fa47701ed11c3e0d4b0";
++    sha256 = "4d858a8fe53c07a9f0cbf8cf1da28e8abe5464d0aba5713bf83908e74277734b";
+   };
+ 
+   # click  is only used for the repl, in most cases this shouldn't impact
