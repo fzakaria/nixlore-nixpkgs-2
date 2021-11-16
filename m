@@ -1,12 +1,12 @@
 From: "thornycrackers" <thornycrackers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add mani cli tool
-Date: Tue, 16 Nov 2021 18:19:38 +0000
-Message-ID: <146157.rc750545178@nixpkgs.nixlore.dev>
-In-Reply-To: <146157.rc749758632@nixpkgs.nixlore.dev>
-References: <146157@nixpkgs.nixlore.dev> <146157.rc749758632@nixpkgs.nixlore.dev>
+Date: Tue, 16 Nov 2021 18:19:49 +0000
+Message-ID: <146157.rc750545305@nixpkgs.nixlore.dev>
+In-Reply-To: <146157.rc749758708@nixpkgs.nixlore.dev>
+References: <146157@nixpkgs.nixlore.dev> <146157.rc749758708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146157#discussion_r750545178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146157#discussion_r750545305
 X-GitHub-Login: thornycrackers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/mani/default.nix b/pkgs/development/tools/mani/default.nix
 > @@ -0,0 +1,32 @@
 > [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-9rcgPeYFHdIN73K0zGPEHqFFLFkVYkNYRXJ+0/Zo4zI=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-ZivzDfjx2djzS0Xm3GISK3zpB5fUUMgy2o4Ti1Z9wMM=";
-> +
-> +  # Skip tests
-> +  checkPhase = null;
+> +      when you are working with microservices, multi-project systems, many
+> +      libraries or just a bunch of repositories and want a central place for
+> +      pulling all repositories and running commands over them.
+> +    '';
+> +    homepage = "https://manicli.com/";
+> +    changelog = "https://github.com/alajmo/mani/releases/tag/v${version}";
+> +    license = licenses.mit;
+> +    platforms = platforms.unix;
 
-Updated
+updated
