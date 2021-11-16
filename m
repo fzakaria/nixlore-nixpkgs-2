@@ -1,43 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.uptime-kuma-monitor: init at 1.0.0
-Date: Tue, 16 Nov 2021 21:39:19 +0000
-Message-ID: <146303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.uptime-kuma-monitor: init at 1.0.0
+Date: Tue, 16 Nov 2021 21:39:20 +0000
+Message-ID: <146303.patch.ea81ce6ff5f7@nixpkgs.nixlore.dev>
+In-Reply-To: <146303@nixpkgs.nixlore.dev>
+References: <146303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146303/commits/ea81ce6ff5f700f77c0f2d08e375a0301583d118
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python wrapper around UptimeKuma /metrics endpoint
-
-https://github.com/meichthys/utptime_kuma_monitor
-
-This could become a HOme Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146303
-base-commit: 75b645529450fd4bac3b897dc1fab1701ade3465
+ .../uptime-kuma-monitor/default.nix           | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uptime-kuma-monitor/default.nix
+
+diff --git a/pkgs/development/python-modules/uptime-kuma-monitor/default.nix b/pkgs/development/python-modules/uptime-kuma-monitor/default.nix
+new file mode 100644
+index 000000000000..f689942abf93
+--- /dev/null
++++ b/pkgs/development/python-modules/uptime-kuma-monitor/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, requests
++, buildPythonPackage
++, fetchPypi
++, prometheus-client
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "uptime-kuma-monitor";
++  version = "1.0.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    pname = "uptime_kuma_monitor";
++    inherit version;
++    sha256 = "0zi4856hj5ar4yidh7366kx3xnh8qzydw9z8vlalcn98jf3jlnk9";
++  };
++
++  propagatedBuildInputs = [
++    requests
++    prometheus-client
++  ];
++
++  # Project has no test
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "uptime_kuma_monitor"
++  ];
++
++  meta = with lib; {
++    description = "Python wrapper around UptimeKuma /metrics endpoint";
++    homepage = "https://github.com/meichthys/utptime_kuma_monitor";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e7b7e9017fac..9c241c939c9f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9634,6 +9634,8 @@ in {
+ 
+   uptime = callPackage ../development/python-modules/uptime { };
+ 
++  uptime-kuma-monitor = callPackage ../development/python-modules/uptime-kuma-monitor { };
++
+   uranium = callPackage ../development/python-modules/uranium { };
+ 
+   uritemplate = callPackage ../development/python-modules/uritemplate { };
