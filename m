@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_auto_failover: 1.6.2 -> 1.6.3
-Date: Tue, 16 Nov 2021 04:20:21 +0000
-Message-ID: <146064.merged.1637036421@nixpkgs.nixlore.dev>
-In-Reply-To: <146064@nixpkgs.nixlore.dev>
-References: <146064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cardpeek: fix build on darwin
+Date: Tue, 16 Nov 2021 04:23:02 +0000
+Message-ID: <146209.c969845759@nixpkgs.nixlore.dev>
+In-Reply-To: <146209@nixpkgs.nixlore.dev>
+References: <146209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146064
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146209#issuecomment-969845759
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 600a7d19c991108ff1d178bb815b43debf39b05c.
+stripped the Xcode.app check out and tested in sandbox build
