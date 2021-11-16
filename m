@@ -1,27 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] time-ghc-modules: init at 1.0.0
-Date: Tue, 16 Nov 2021 16:14:36 +0000
-Message-ID: <140847.rc750437985@nixpkgs.nixlore.dev>
-In-Reply-To: <140847.rc750429943@nixpkgs.nixlore.dev>
-References: <140847@nixpkgs.nixlore.dev> <140847.rc750429943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init: libbde at 20210605
+Date: Tue, 16 Nov 2021 17:35:16 +0000
+Message-ID: <140684.rc750512087@nixpkgs.nixlore.dev>
+In-Reply-To: <140684.rc725676321@nixpkgs.nixlore.dev>
+References: <140684@nixpkgs.nixlore.dev> <140684.rc725676321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140847#discussion_r750437985
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140684#discussion_r750512087
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/time-ghc-modules/default.nix b/pkgs/development/tools/time-ghc-modules/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/development/libraries/libbde/default.nix b/pkgs/development/libraries/libbde/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "codedownio";
-> +    repo = "time-ghc-modules";
-> +    rev = version;
-> +    sha256 = "0s6540gllhjn7366inhwa70rdnngnhbi07jn1h6x8a0pi71wdfm9";
-> +  };
-> +
-> +  nativeBuildInputs = [makeWrapper];
+> +, python3
+> +}:
+> +let
+> +  datestamp = "2021-06-05";
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "libbde";
+> +  version = "0.pre+unstable=${datestamp}";
 
-if we were to enforce formatting, we would have a check as part of GHA. Otherwise I think we can ignore this kind of detail.
+We only do this if upstream does not tag anything.
