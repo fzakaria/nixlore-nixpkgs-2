@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xmrig: add kernel module msr
-Date: Wed, 17 Nov 2021 21:00:51 +0000
-Message-ID: <146422.rc751632657@nixpkgs.nixlore.dev>
+Date: Wed, 17 Nov 2021 21:01:58 +0000
+Message-ID: <146422.rc751633393@nixpkgs.nixlore.dev>
 In-Reply-To: <146422.rc751560367@nixpkgs.nixlore.dev>
 References: <146422@nixpkgs.nixlore.dev> <146422.rc751560367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146422#discussion_r751632657
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146422#discussion_r751633393
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          ExecStart = "${cfg.package}/bin/xmrig --config=${configFile}";
 > -        DynamicUser = true;
 
-According to the [documentation](https://www.freedesktop.org/software/systemd/man/systemd.service.html#id-1.8.3.6.2.4), something like this:
-
-```
-ExecStartPre = "!${pkgs.xmrig}/scripts/randomx_boost.sh"
-``` 
-
-However, this is assuming the scripts are in the package. Also, it is probably better to patch out the `modprobe msr` part.
+I feel that putting this script is not a good idea as it has some imperative commands in it. As @thiagokokada already mentioned I also think that the hardening might cause some problems later...
