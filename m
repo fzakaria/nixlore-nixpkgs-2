@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq-bits: 1.0.0 -> 1.1.0
-Date: Wed, 17 Nov 2021 00:17:01 +0000
-Message-ID: <146305.merged.1637108221@nixpkgs.nixlore.dev>
-In-Reply-To: <146305@nixpkgs.nixlore.dev>
-References: <146305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] imagemagick: 7.1.0-13 -> 7.1.0-14
+Date: Wed, 17 Nov 2021 00:24:25 +0000
+Message-ID: <146309.c970920030@nixpkgs.nixlore.dev>
+In-Reply-To: <146309@nixpkgs.nixlore.dev>
+References: <146309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146305
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146309#issuecomment-970920030
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15e5f8ba8ea99e41414c3e47e495769265b63d60.
+~~I think rebasing to staging won't work here, as 3c07885b3a427b1cecb294064796aaa8a9f73c15 was merged to `release-21.05` only a few hours ago.~~
