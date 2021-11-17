@@ -1,57 +1,37 @@
 From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] etcd: move tests to 3.5
-Date: Wed, 17 Nov 2021 01:06:37 +0000
-Message-ID: <146331.patch.f9a63c711c2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] etcd: use new env vars on tests
+Date: Wed, 17 Nov 2021 01:06:38 +0000
+Message-ID: <146331.patch.8cb726d74655@nixpkgs.nixlore.dev>
 In-Reply-To: <146331@nixpkgs.nixlore.dev>
 References: <146331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146331/commits/f9a63c711c2d150dade92c0d5b1a3fc5013d0397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146331/commits/8cb726d746552872ee1e7bb84455b8f033f04b60
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/etcd/3.3.nix | 4 +---
- pkgs/servers/etcd/3.5.nix | 4 +++-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ nixos/tests/etcd-cluster.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/etcd/3.3.nix b/pkgs/servers/etcd/3.3.nix
-index 4dbe69329725..2f2519efc9a8 100644
---- a/pkgs/servers/etcd/3.3.nix
-+++ b/pkgs/servers/etcd/3.3.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoPackage, fetchFromGitHub, nixosTests }:
-+{ lib, buildGoPackage, fetchFromGitHub }:
+diff --git a/nixos/tests/etcd-cluster.nix b/nixos/tests/etcd-cluster.nix
+index 410cb654794f..784a5f0f4de7 100644
+--- a/nixos/tests/etcd-cluster.nix
++++ b/nixos/tests/etcd-cluster.nix
+@@ -86,10 +86,11 @@ import ./make-test-python.nix ({ pkgs, ... } : let
+     };
  
- buildGoPackage rec {
-   pname = "etcd";
-@@ -24,8 +24,6 @@ buildGoPackage rec {
-     install -Dm755 bin/* bin/functional/cmd/* -t $out/bin
-   '';
+     environment.variables = {
+-      ETCDCTL_CERT_FILE = "${etcd_client_cert}";
+-      ETCDCTL_KEY_FILE = "${etcd_client_key}";
+-      ETCDCTL_CA_FILE = "${ca_pem}";
++      ETCDCTL_CERT = "${etcd_client_cert}";
++      ETCDCTL_KEY = "${etcd_client_key}";
++      ETCDCTL_CACERT = "${ca_pem}";
+       ETCDCTL_PEERS = "https://127.0.0.1:2379";
++      ETCDCTL_API = "3";
+     };
  
--  passthru.tests = { inherit (nixosTests) etcd etcd-cluster; };
--
-   meta = with lib; {
-     description = "Distributed reliable key-value store for the most critical data of a distributed system";
-     license = licenses.asl20;
-diff --git a/pkgs/servers/etcd/3.5.nix b/pkgs/servers/etcd/3.5.nix
-index ff07116e2bd2..643eafaa3534 100644
---- a/pkgs/servers/etcd/3.5.nix
-+++ b/pkgs/servers/etcd/3.5.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, symlinkJoin }:
-+{ lib, buildGoModule, fetchFromGitHub, symlinkJoin, nixosTests }:
- 
- let
-   etcdVersion = "3.5.4";
-@@ -39,6 +39,8 @@ let
-     ldflags = [ "-X go.etcd.io/etcd/api/v3/version.GitSHA=GitNotFound" ];
- 
-     meta = commonMeta;
-+
-+    passthru.tests = { inherit (nixosTests) etcd etcd-cluster; };
-   };
- 
-   etcdutl = buildGoModule rec {
+     networking.firewall.allowedTCPPorts = [ 2380 ];
