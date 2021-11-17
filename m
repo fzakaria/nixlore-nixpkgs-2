@@ -1,39 +1,36 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zabbixServer: explicitely set security.wrappers ownership
-Date: Wed, 17 Nov 2021 17:12:50 +0000
-Message-ID: <146409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zabbixServer: explicitely set security.wrappers ownership
+Date: Wed, 17 Nov 2021 17:12:51 +0000
+Message-ID: <146409.patch.ebbf93136f9c@nixpkgs.nixlore.dev>
+In-Reply-To: <146409@nixpkgs.nixlore.dev>
+References: <146409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146409/commits/ebbf93136f9ca5e4e900541b50d6154e98efcd38
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/126289
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146409
-base-commit: 80e6ae766ae5d928da056dee74b747660f6c1178
+ nixos/modules/services/monitoring/zabbix-server.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/zabbix-server.nix b/nixos/modules/services/monitoring/zabbix-server.nix
+index 9b0fd9dbff13..0141c073da25 100644
+--- a/nixos/modules/services/monitoring/zabbix-server.nix
++++ b/nixos/modules/services/monitoring/zabbix-server.nix
+@@ -250,7 +250,12 @@ in
+     };
+ 
+     security.wrappers = {
+-      fping.source = "${pkgs.fping}/bin/fping";
++      fping =
++        { setuid = true;
++          owner = "root";
++          group = "root";
++          source = "${pkgs.fping}/bin/fping";
++        };
+     };
+ 
+     systemd.services.zabbix-server = {
