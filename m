@@ -1,10 +1,12 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hercules-ci-{agent,cnix-expr}: Force use of propagated boehmgc
-Date: Wed, 17 Nov 2021 13:02:13 +0000
-Message-ID: <146388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hercules-ci-{agent,cnix-expr}: Force use of propagated boehmgc
+Date: Wed, 17 Nov 2021 13:02:14 +0000
+Message-ID: <146388.patch.ddf8c095a913@nixpkgs.nixlore.dev>
+In-Reply-To: <146388@nixpkgs.nixlore.dev>
+References: <146388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146388/commits/ddf8c095a913bfebdadb487fb037f0e7dc544b3d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,35 +19,28 @@ code by fixing the pkg-config to nixpkgs mapping.
 This commit should counteract that, or, in case of a rename,
 cause an evaluation error so that it can be fixed, instead of
 building and crashing at runtime.
-
-###### Motivation for this change
-
-Make hercules-ci-cnix-expr and hercules-ci-agent packages robust against a potentially disastrous cabal2nix _improvement_.
-
-`bdw-gc = null` in the generated hackage-packages code is technically a bug, but required for nix bindings to work correctly.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] _should produce no rebuilds_
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146388
-base-commit: 20091ed20532dd21110968c48a7b215aa777d1b4
+ pkgs/development/haskell-modules/configuration-nix.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index fb08481a39de..a8cc966de02e 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -938,8 +938,14 @@ self: super: builtins.intersectAttrs super {
+ 
+   cachix = generateOptparseApplicativeCompletion "cachix" (super.cachix.override { nix = pkgs.nix_2_4; });
+ 
+-  hercules-ci-agent = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-agent.override { nix = pkgs.nix_2_4; });
+-  hercules-ci-cnix-expr = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-cnix-expr.override { nix = pkgs.nix_2_4; });
++  hercules-ci-agent = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-agent.override {
++    nix = pkgs.nix_2_4;
++    bdw-gc = null; # must be propagated from Nix instead.
++  });
++  hercules-ci-cnix-expr = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-cnix-expr.override {
++    nix = pkgs.nix_2_4;
++    bdw-gc = null; # must be propagated from Nix instead.
++  });
+   hercules-ci-cnix-store = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-cnix-store.override { nix = pkgs.nix_2_4; });
+ 
+   # Enable extra optimisations which increase build time, but also
