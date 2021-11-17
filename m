@@ -1,27 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rtsp-simple-server: init
-Date: Wed, 17 Nov 2021 17:22:07 +0000
-Message-ID: <146329.rc751463009@nixpkgs.nixlore.dev>
-In-Reply-To: <146329.rc750792062@nixpkgs.nixlore.dev>
-References: <146329@nixpkgs.nixlore.dev> <146329.rc750792062@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser-bundle-bin segmentation fault
+Date: Wed, 17 Nov 2021 17:23:38 +0000
+Message-ID: <146401.c971794409@nixpkgs.nixlore.dev>
+In-Reply-To: <146401@nixpkgs.nixlore.dev>
+References: <146401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146329#discussion_r751463009
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146401#issuecomment-971794409
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/rtsp-simple-server.nix b/nixos/modules/services/video/rtsp-simple-server.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf (cfg.enable) {
-> +    environment.etc."rtsp-simple-server.yaml".source = format.generate "rtsp-simple-server.yaml" cfg.settings;
-> +
-> +    systemd.services.rtsp-simple-server = {
-> +      environment = cfg.env;
-> +      reloadIfChanged = true;
-
-`reloadIfChanged` prevents a service from restarting when your `.service` file changes and instead causes the service to reload.
+Thanks, tor-browser starts with `useHardenedMalloc = false`! My graphics card is a
+`00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 01)`, it might be related  to the "crashing tabs" problem mentioned in https://github.com/NixOS/nixpkgs/commit/5499f32f080874af2b88e691c349aad913e8267e
