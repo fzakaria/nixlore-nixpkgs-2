@@ -1,38 +1,44 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyperscan: fix build
-Date: Wed, 17 Nov 2021 12:35:41 +0000
-Message-ID: <146386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyperscan: fix build
+Date: Wed, 17 Nov 2021 12:35:42 +0000
+Message-ID: <146386.patch.76c1bb810606@nixpkgs.nixlore.dev>
+In-Reply-To: <146386@nixpkgs.nixlore.dev>
+References: <146386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146386/commits/76c1bb81060673f9c2e6991a95f85aa0840758e3
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146386
-base-commit: 72ab57a1680364e5918fe50fc68d386c60fc3d5e
+ pkgs/development/libraries/hyperscan/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/hyperscan/default.nix b/pkgs/development/libraries/hyperscan/default.nix
+index 4093578156a6..10a53ff1d98f 100644
+--- a/pkgs/development/libraries/hyperscan/default.nix
++++ b/pkgs/development/libraries/hyperscan/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, cmake, ragel, python3
+-, coreutils, gnused, util-linux
++, coreutils, gnused, util-linux, fetchpatch
+ , boost
+ , withStatic ? false # build only shared libs by default, build static+shared if true
+ }:
+@@ -37,6 +37,14 @@ stdenv.mkDerivation rec {
+   ++ lib.optional (withStatic) "-DBUILD_STATIC_AND_SHARED=ON"
+   ++ lib.optional (!withStatic) "-DBUILD_SHARED_LIBS=ON";
+ 
++  patches = [
++    (fetchpatch {
++      # part of https://github.com/intel/hyperscan/pull/336
++      url = "https://github.com/intel/hyperscan/commit/e2c4010b1fc1272cab816ba543940b3586e68a0c.patch";
++      sha256 = "sha256-doVNwROL6MTcgOW8jBwGTnxe0zvxjawiob/g6AvXLak=";
++    })
++  ];
++
+   postPatch = ''
+     sed -i '/examples/d' CMakeLists.txt
+     substituteInPlace libhs.pc.in \
