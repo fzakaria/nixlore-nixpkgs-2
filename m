@@ -1,39 +1,22 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.qiskit-aer: disable failing test
-Date: Wed, 17 Nov 2021 21:50:44 +0000
-Message-ID: <146434.patch.c2542026ca54@nixpkgs.nixlore.dev>
-In-Reply-To: <146434@nixpkgs.nixlore.dev>
-References: <146434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.cvxpy: 1.1.13 -> 1.1.17, scs: 2.1.1 -> 3.0.0, python3Packages.scs: 2.1.1 -> 3.0.0
+Date: Wed, 17 Nov 2021 21:53:08 +0000
+Message-ID: <146434.rc751666355@nixpkgs.nixlore.dev>
+In-Reply-To: <146434.patch.8b96a43bcbd4@nixpkgs.nixlore.dev>
+References: <146434@nixpkgs.nixlore.dev> <146434.patch.8b96a43bcbd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146434/commits/c2542026ca5437e3f6e0911cfd0b75df144b8eef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146434#discussion_r751666355
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails on cvxpy >= 1.1.15
----
- pkgs/development/python-modules/qiskit-aer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/scs/default.nix b/pkgs/development/python-modules/scs/default.nix
+> @@ -5,26 +5,22 @@
+>  , lapack
+>  , numpy
+>  , scipy
+> -, scs
 
-diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-index a550ea4b3cf4..b2e708d586f7 100644
---- a/pkgs/development/python-modules/qiskit-aer/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aer/default.nix
-@@ -88,6 +88,7 @@ buildPythonPackage rec {
-   ];
-   # Slow tests
-   disabledTests = [
-+    "test_clifford" # fails on cvxpy >= 1.1.15. https://github.com/Qiskit/qiskit-aer/pull/1318. Remove in future.
-     "test_snapshot" # TODO: these ~30 tests fail on setup due to pytest fixture issues?
-     "test_initialize_2" # TODO: simulations appear incorrect, off by >10%.
- 
-@@ -111,7 +112,6 @@ buildPythonPackage rec {
-     "_144"
-     "test_sparse_output_probabilities"
-     "test_reset_2_qubit"
--    # "test_clifford"
-   ];
-   checkInputs = [
-     pytestCheckHook
+I removed the scs dependency because the python package uses a different commit for the scs library (as a git submodule) than the official v3.0.0 tag. Otherwise, I would have to re-fetch/override the source. The official scs v3.0.0 tagged-source doesn't work in this package (fails test), needs the submodule's commit.
