@@ -1,29 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rtsp-simple-server: init
-Date: Wed, 17 Nov 2021 12:50:09 +0000
-Message-ID: <146329.rc751208891@nixpkgs.nixlore.dev>
-In-Reply-To: <146329.rc750792062@nixpkgs.nixlore.dev>
-References: <146329@nixpkgs.nixlore.dev> <146329.rc750792062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.niko-home-control: init at 0.2.2
+Date: Wed, 17 Nov 2021 12:54:26 +0000
+Message-ID: <146360.c971551911@nixpkgs.nixlore.dev>
+In-Reply-To: <146360@nixpkgs.nixlore.dev>
+References: <146360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146329#discussion_r751208891
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146360#issuecomment-971551911
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/rtsp-simple-server.nix b/nixos/modules/services/video/rtsp-simple-server.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf (cfg.enable) {
-> +    environment.etc."rtsp-simple-server.yaml".source = format.generate "rtsp-simple-server.yaml" cfg.settings;
-> +
-> +    systemd.services.rtsp-simple-server = {
-> +      environment = cfg.env;
-> +      reloadIfChanged = true;
+Result of `nixpkgs-review pr 146360` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If you don't place the file under `/etc` then this will just magically work. By referencing the path in the nix store in `ExecStart` that gives your `.service` file a string that changes whenever the configuration file changes.
+  2 packages built:
 
-Please note that `reloadIfChanged` is usually a "bad idea" from a security standpoint. When a new version is released because of a major security vulnerability users don't get the update unless they reboot/manually restart the service.
+- python38Packages.niko-home-control
+- python39Packages.niko-home-control
