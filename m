@@ -1,21 +1,21 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyscard: fix tests on darwin
-Date: Wed, 17 Nov 2021 21:43:23 +0000
-Message-ID: <146428.r809170520@nixpkgs.nixlore.dev>
-In-Reply-To: <146428@nixpkgs.nixlore.dev>
-References: <146428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.motionblinds: init at 0.5.8.2
+Date: Wed, 17 Nov 2021 21:45:15 +0000
+Message-ID: <146429.c972092010@nixpkgs.nixlore.dev>
+In-Reply-To: <146429@nixpkgs.nixlore.dev>
+References: <146429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146428#pullrequestreview-809170520
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146429#issuecomment-972092010
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 146429` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM. The patch will fail with the next update, which is a good way to ensure that it gets removed. And the patch content is innocuous, especially as it is located in the tests.
+  3 packages built:
 
-Thanks for the PR, I hope it gets merged soon :)
-
-Reviewed-by: layus <layus@users.noreply.github.com>
+- home-assistant
+- python38Packages.motionblinds
+- python39Packages.motionblinds
