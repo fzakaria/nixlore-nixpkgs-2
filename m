@@ -1,31 +1,17 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpd: disable pipewire for all but linux
-Date: Wed, 17 Nov 2021 18:06:35 +0000
-Message-ID: <146412.patch.6bb5bcd6f50b@nixpkgs.nixlore.dev>
-In-Reply-To: <146412@nixpkgs.nixlore.dev>
-References: <146412@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpxsee:_9.11_=E2=86=92_9.12?=
+Date: Wed, 17 Nov 2021 18:11:42 +0000
+Message-ID: <146404.r808971800@nixpkgs.nixlore.dev>
+In-Reply-To: <146404@nixpkgs.nixlore.dev>
+References: <146404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146412/commits/6bb5bcd6f50b84a8632a0efa9c2fd6cdc4271e4b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146404#pullrequestreview-808971800
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mpd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index 7c2f2ca98989..8f1a407bf56d 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -98,7 +98,7 @@ let
-       # using libmad to decode mp3 files on darwin is causing a segfault -- there
-       # is probably a solution, but I'm disabling it for now
-       platformMask = lib.optionals stdenv.isDarwin [ "mad" "pulse" "jack" "nfs" "smbclient" ]
--                  ++ lib.optionals (!stdenv.isLinux) [ "alsa" "io_uring" "systemd" "syslog" ];
-+                  ++ lib.optionals (!stdenv.isLinux) [ "alsa" "pipewire" "io_uring" "systemd" "syslog" ];
- 
-       knownFeatures = builtins.attrNames featureDependencies ++ builtins.attrNames nativeFeatureDependencies;
-       platformFeatures = lib.subtractLists platformMask knownFeatures;
+Surely there should be a hash update along with the version update?
