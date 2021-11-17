@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.clize: 4.2.0 -> 4.2.1
-Date: Wed, 17 Nov 2021 08:37:33 +0000
-Message-ID: <145933.merged.1637138253@nixpkgs.nixlore.dev>
-In-Reply-To: <145933@nixpkgs.nixlore.dev>
-References: <145933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blocksat-cli: 0.4.0 -> 0.4.1
+Date: Wed, 17 Nov 2021 09:27:36 +0000
+Message-ID: <145970.rc751052063@nixpkgs.nixlore.dev>
+In-Reply-To: <145970.rc750846325@nixpkgs.nixlore.dev>
+References: <145970@nixpkgs.nixlore.dev> <145970.rc750846325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145933
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145970#discussion_r751052063
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2203c418821037b4321a01aa7ac052e4a0da6359.
+> diff --git a/pkgs/development/python-modules/blocksat-cli/default.nix b/pkgs/development/python-modules/blocksat-cli/default.nix
+> @@ -35,11 +35,15 @@ buildPythonPackage rec {
+> [...]
+>      # disable tests which require being connected to the satellite
+>      "--ignore=blocksatcli/test_satip.py"
+> +    "--ignore=blocksatcli/api/test_listen.py"
+> +    "--ignore=blocksatcli/api/test_msg.py"
+>      "--ignore=blocksatcli/api/test_net.py"
+>      # disable tests which require being online
+>      "--ignore=blocksatcli/api/test_order.py"
+>    ];
+
+Thanks, PR in https://github.com/NixOS/nixpkgs/pull/146369
