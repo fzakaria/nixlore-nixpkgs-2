@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.bcc: 0.22.0 -> 0.23.0
-Date: Wed, 17 Nov 2021 02:36:14 +0000
-Message-ID: <146223.c971119763@nixpkgs.nixlore.dev>
-In-Reply-To: <146223@nixpkgs.nixlore.dev>
-References: <146223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbftp: fix build on darwin
+Date: Wed, 17 Nov 2021 02:38:13 +0000
+Message-ID: <146334.merged.1637116693@nixpkgs.nixlore.dev>
+In-Reply-To: <146334@nixpkgs.nixlore.dev>
+References: <146334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146223#issuecomment-971119763
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146334
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 12b0fcffab8d41e70e69d8997f65b03685250d09.
