@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.update_installed_exts.sh: add usage with vscode, make shellcheck happy
-Date: Wed, 17 Nov 2021 12:32:37 +0000
-Message-ID: <145961.merged.1637152357@nixpkgs.nixlore.dev>
-In-Reply-To: <145961@nixpkgs.nixlore.dev>
-References: <145961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferdi: 5.6.2 -> 5.6.3
+Date: Wed, 17 Nov 2021 12:34:13 +0000
+Message-ID: <145569.c971537877@nixpkgs.nixlore.dev>
+In-Reply-To: <145569@nixpkgs.nixlore.dev>
+References: <145569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145961
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145569#issuecomment-971537877
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72ab57a1680364e5918fe50fc68d386c60fc3d5e.
+OK, it doesn't seem as if there's a reasonable way to "inject" the patch into the binary, so I agree that we should wait for the next release.
