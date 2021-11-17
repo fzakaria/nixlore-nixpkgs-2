@@ -1,17 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix indentation
-Date: Wed, 17 Nov 2021 21:54:43 +0000
-Message-ID: <145841.c972108348@nixpkgs.nixlore.dev>
-In-Reply-To: <145841@nixpkgs.nixlore.dev>
-References: <145841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.mautrix: 0.10.11 -> 0.11.3
+Date: Wed, 17 Nov 2021 21:58:25 +0000
+Message-ID: <146049.closed.1637186305@nixpkgs.nixlore.dev>
+In-Reply-To: <146049@nixpkgs.nixlore.dev>
+References: <146049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145841#issuecomment-972108348
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146049
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ci fails. `vanity.sh` is not completely fixed.
-
-I originally left it like that because the "indentation" is inside strings. I've added a separate commit changing that, but it's more risky. We shouldn't really use literal tabs inside Bash scripts in any case; it's really easy to mess up without noticing.
+Closed without merging.
