@@ -1,17 +1,35 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mdns resolution only works on the second try
-Date: Wed, 17 Nov 2021 19:17:14 +0000
-Message-ID: <146406.c971895383@nixpkgs.nixlore.dev>
-In-Reply-To: <146406@nixpkgs.nixlore.dev>
-References: <146406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: let overrideAttrs accept attrset OR function
+Date: Wed, 17 Nov 2021 19:18:13 +0000
+Message-ID: <146347.rc751562758@nixpkgs.nixlore.dev>
+In-Reply-To: <146347.rc751227229@nixpkgs.nixlore.dev>
+References: <146347@nixpkgs.nixlore.dev> <146347.rc751227229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146406#issuecomment-971895383
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146347#discussion_r751562758
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is a weird thing: if I try to resolve a name for a device that does not exist in the network, I do see an ordinary mdns name resolution query as the first thing. (Then it returns nothing, the nscd socket read times out, and the same thing happens: NSS, error).
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -378,7 +378,12 @@ in
+> [...]
+>    ({
+> -     overrideAttrs = f: stdenv.mkDerivation (attrs // (f attrs));
+> +      overrideAttrs = f: let
+> +        f' =
+> +          if builtins.typeOf f == "set"
+> +          then (if lib.hasAttr "__functor" f then f else (_: f))
+> +          else f;
+> +      in stdenv.mkDerivation (attrs // (f' attrs));
 
-So, it looks like the mdns module somehow _knows_ that this device exists, so it does not try to resolve its name with an `A` query. Instead, as one can see in the tcpdump, it verifies(?) the address by making reverse `PTR` query (which, apparently, `umdns` on my router ignores).
+Oh and use builtins.isAttrs to save another application and equality
+
+```
+      overrideAttrs = f: stdenv.mkDerivation (attrs // (
+          if builtins.isAttrs f
+          then (if f?__functor then f attrs else f)
+          else f attrs));
+
+```
