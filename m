@@ -1,62 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-gammu: 3.2.3 -> 3.2.4
-Date: Wed, 17 Nov 2021 09:30:10 +0000
-Message-ID: <146370.patch.61b069b46dbb@nixpkgs.nixlore.dev>
-In-Reply-To: <146370@nixpkgs.nixlore.dev>
-References: <146370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.simplejson: 3.17.5 -> 3.17.6
+Date: Wed, 17 Nov 2021 09:33:37 +0000
+Message-ID: <146371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146370/commits/61b069b46dbbfcf66ebb97e31c36cb64a48f594f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146371
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-gammu/default.nix   | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+###### Motivation for this change
+Update to latest upstream releae 3.17.6
 
-diff --git a/pkgs/development/python-modules/python-gammu/default.nix b/pkgs/development/python-modules/python-gammu/default.nix
-index d61512bd6b1f..ec8d5841bafd 100644
---- a/pkgs/development/python-modules/python-gammu/default.nix
-+++ b/pkgs/development/python-modules/python-gammu/default.nix
-@@ -9,25 +9,34 @@
- 
- buildPythonPackage rec {
-   pname = "python-gammu";
--  version = "3.2.3";
-+  version = "3.2.4";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.5";
- 
-   src = fetchFromGitHub {
-     owner = "gammu";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-MtFxKRE6CB/LZq9McMyYhjwfs/Rdke9gsNUqbOQdWYQ=";
-+    sha256 = "sha256-lFQBrKWwdvUScwsBva08izZVeVDn1u+ldzixtL9YTpA=";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
- 
--  buildInputs = [ gammu ];
-+  buildInputs = [
-+    gammu
-+  ];
- 
-   # Check with the next release if tests could be run with pytest
-   # checkInputs = [ pytestCheckHook ];
-   # Don't run tests for now
-   doCheck = false;
--  pythonImportsCheck = [ "gammu" ];
-+
-+  pythonImportsCheck = [
-+    "gammu"
-+  ];
- 
-   meta = with lib; {
-     description = "Python bindings for Gammu";
+Change log: https://github.com/simplejson/simplejson/releases/tag/v3.17.6
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146371
+base-commit: 2203c418821037b4321a01aa7ac052e4a0da6359
