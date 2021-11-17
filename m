@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.574 -> 2.0.580
-Date: Wed, 17 Nov 2021 19:12:53 +0000
-Message-ID: <146284.merged.1637176373@nixpkgs.nixlore.dev>
-In-Reply-To: <146284@nixpkgs.nixlore.dev>
-References: <146284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xmrig: add kernel module msr
+Date: Wed, 17 Nov 2021 19:14:56 +0000
+Message-ID: <146422.rc751560367@nixpkgs.nixlore.dev>
+In-Reply-To: <146422.patch.47f638403e3d@nixpkgs.nixlore.dev>
+References: <146422@nixpkgs.nixlore.dev> <146422.patch.47f638403e3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146284
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146422#discussion_r751560367
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3ed6248b89b8507780208bc8088bb0d58ef1972.
+> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
+> @@ -51,14 +51,15 @@ with lib;
+> [...]
+>      systemd.services.xmrig = {
+>        wantedBy = [ "multi-user.target" ];
+>        after = [ "network.target" ];
+>        description = "XMRig Mining Software Service";
+>        serviceConfig = {
+>          ExecStartPre = "${cfg.package}/bin/xmrig --config=${configFile} --dry-run";
+>          ExecStart = "${cfg.package}/bin/xmrig --config=${configFile}";
+> -        DynamicUser = true;
+
+Can we add some capabilities instead of running as `root`?
