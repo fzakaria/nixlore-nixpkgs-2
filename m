@@ -1,39 +1,53 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "spease" <spease@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.hypothesis:_6.23.2_=E2=86=92_6.24.5?=
-Date: Wed, 17 Nov 2021 02:33:47 +0000
-Message-ID: <146339.patch.89d3273d8d27@nixpkgs.nixlore.dev>
-In-Reply-To: <146339@nixpkgs.nixlore.dev>
-References: <146339@nixpkgs.nixlore.dev>
+Subject: Software making use of mariadb-connector can't find my_config.h
+Date: Wed, 17 Nov 2021 02:35:37 +0000
+Message-ID: <146340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146339/commits/89d3273d8d279ed85f7eafcc1f77961b2815acfb
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146340
+X-GitHub-Login: spease
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hypothesis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Software making use of mariadb-connector can't find my_config.h
 
-diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-index ee3778685905..799d7e0702fe 100644
---- a/pkgs/development/python-modules/hypothesis/default.nix
-+++ b/pkgs/development/python-modules/hypothesis/default.nix
-@@ -18,14 +18,14 @@ buildPythonPackage rec {
-   # If you need these, you can just add them to your environment.
- 
-   pname = "hypothesis";
--  version = "6.23.2";
-+  version = "6.24.5";
- 
-   # Use github tarballs that includes tests
-   src = fetchFromGitHub {
-     owner = "HypothesisWorks";
-     repo = "hypothesis-python";
-     rev = "hypothesis-python-${version}";
--    sha256 = "1mdygyq6ra4kysi0y2g3a4bgpqrcb8ci2061117zyms419qwwh4l";
-+    sha256 = "+pPnMgbLdYbh0xqPewNOJRaL7VtxeN73wbHHuK0fNYo=";
-   };
- 
-   postUnpack = "sourceRoot=$sourceRoot/hypothesis-python";
+### Steps To Reproduce
+Something like this:
+```
+      mach-nix.buildPythonPackage {
+        pname = "mysql-python";
+        version = "1.2.5";
+        requirements = "";
+        src = "https://github.com/farcepest/MySQLdb1/archive/refs/tags/MySQLdb-1.2.5.tar.gz";
+        propagatedBuildInputs = [ pkgs.mariadb.client pkgs.mariadb-connector-c ];
+        configurePhase = ''
+          export PATH="${pkgs.mariadb-connector-c.dev}/bin:$PATH"
+          mysql_config --help
+          bash
+        '';
+      }
+```
+### Expected behavior
+Builds successfully
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+I tried building mariadb on my own, and this file seems to exist in mariadb/include/my_config.h . My attempts to patch mariadb with an overlay to not delete include files to get it to be found has failed.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+Maintainer information:
+@thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146340
