@@ -1,39 +1,74 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Vanilla" <osu_Vanilla@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hbase: add settings option for hbase-site.xml
-Date: Wed, 17 Nov 2021 03:05:09 +0000
-Message-ID: <146343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hbase: add settings option for hbase-site.xml
+Date: Wed, 17 Nov 2021 03:05:10 +0000
+Message-ID: <146343.patch.cb5f41a0678b@nixpkgs.nixlore.dev>
+In-Reply-To: <146343@nixpkgs.nixlore.dev>
+References: <146343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146343/commits/cb5f41a0678b1dd628148cdd281c698e238ae635
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-HBase master info port is the Web UI used.
-If not specify in config, it will use the random one.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146343
-base-commit: a8076300647187e6383ed63894e4d98fd596f2bd
+ nixos/modules/services/databases/hbase.nix | 38 +++++++++++++++-------
+ 1 file changed, 26 insertions(+), 12 deletions(-)
+
+diff --git a/nixos/modules/services/databases/hbase.nix b/nixos/modules/services/databases/hbase.nix
+index ff01a1bcd98b..183c8a2f46d5 100644
+--- a/nixos/modules/services/databases/hbase.nix
++++ b/nixos/modules/services/databases/hbase.nix
+@@ -5,18 +5,24 @@ with lib;
+ let
+   cfg = config.services.hbase;
+ 
+-  configFile = pkgs.writeText "hbase-site.xml" ''
+-    <configuration>
+-      <property>
+-        <name>hbase.rootdir</name>
+-        <value>file://${cfg.dataDir}/hbase</value>
+-      </property>
+-      <property>
+-        <name>hbase.zookeeper.property.dataDir</name>
+-        <value>${cfg.dataDir}/zookeeper</value>
+-      </property>
+-    </configuration>
+-  '';
++  defaultConfig = {
++    "hbase.rootdir" = "file://${cfg.dataDir}/hbase";
++    "hbase.zookeeper.property.dataDir" = "${cfg.dataDir}/zookeeper";
++  };
++
++  buildProperty = configAttr:
++    (builtins.concatStringsSep "\n"
++      (lib.mapAttrsToList
++        (name: value: ''
++          <property>
++            <name>${name}</name>
++            <value>${builtins.toString value}</value>
++          </property>
++        '')
++        configAttr));
++
++  configFile = pkgs.writeText "hbase-site.xml"
++    (buildProperty (defaultConfig // cfg.settings));
+ 
+   configDir = pkgs.runCommand "hbase-config-dir" { preferLocalBuild = true; } ''
+     mkdir -p $out
+@@ -85,6 +91,14 @@ in {
+         '';
+       };
+ 
++      settings = mkOption {
++        type = with lib.types; attrsOf (oneOf [ str int bool ]);
++        default = defaultConfig;
++        description = ''
++          configurations in hbase-site.xml, see <link xlink:href="https://github.com/apache/hbase/blob/master/hbase-server/src/test/resources/hbase-site.xml"/> for details.
++        '';
++      };
++
+     };
+ 
+   };
