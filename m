@@ -1,15 +1,15 @@
-From: "endorama" <endorama@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docopts: 0.6.3 -> 0.6.4
-Date: Wed, 17 Nov 2021 10:43:11 +0000
-Message-ID: <146233.c971453185@nixpkgs.nixlore.dev>
-In-Reply-To: <146233@nixpkgs.nixlore.dev>
-References: <146233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxStable: 1.20.1 -> 1.20.2
+Date: Wed, 17 Nov 2021 11:02:51 +0000
+Message-ID: <146268.merged.1637146971@nixpkgs.nixlore.dev>
+In-Reply-To: <146268@nixpkgs.nixlore.dev>
+References: <146268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146233#issuecomment-971453185
-X-GitHub-Login: endorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146268
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! I'll work on backporting this to 21.05.
+Merged into master as ba34952f0d63e634975124da1b1f4474846908a8.
