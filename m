@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mautrix-telegram: 0.10.1 -> 0.10.2, mautrix-signal: unstable-2021-08-12 -> unstable-2021-11-12, python3Packages.mautrix: 0.10.11 -> 0.11.3
-Date: Wed, 17 Nov 2021 16:17:15 +0000
-Message-ID: <145757.merged.1637165835@nixpkgs.nixlore.dev>
-In-Reply-To: <145757@nixpkgs.nixlore.dev>
-References: <145757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: add note for Flake usage
+Date: Wed, 17 Nov 2021 16:22:53 +0000
+Message-ID: <145714.rc751408948@nixpkgs.nixlore.dev>
+In-Reply-To: <145714.rc751192759@nixpkgs.nixlore.dev>
+References: <145714@nixpkgs.nixlore.dev> <145714.rc751192759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145757
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145714#discussion_r751408948
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7f74f982f5ddf12273cf14cfcdb48a1c6412831.
+> diff --git a/lib/trivial.nix b/lib/trivial.nix
+> @@ -205,6 +205,13 @@ rec {
+> [...]
+>  
+> +  /* Determine whether the function is being called from inside pure-eval mode
+> +     by seeing whether `builtins` contains `currentSystem`. If not, we must be in
+> +     pure-eval mode. This also implies we are in a Flake.
+> +
+> +     Type: inPureEvalMode :: bool
+> +  */
+> +  inPureEvalMode = ! builtins ? currentSystem;
+
+It's my view that `builtins.inFlake` or `builtins.inPureEvalMode` should exist and be a primop, having looked at some of the Nix code. I would not know how to implement it, but it's the only way to guarantee that these things will continue working.
