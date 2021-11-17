@@ -1,41 +1,21 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmrig: add kernel module msr
-Date: Wed, 17 Nov 2021 19:24:03 +0000
-Message-ID: <146422.rc751566966@nixpkgs.nixlore.dev>
-In-Reply-To: <146422.rc751560367@nixpkgs.nixlore.dev>
-References: <146422@nixpkgs.nixlore.dev> <146422.rc751560367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypinyin: 0.43.0 -> 0.44.0
+Date: Wed, 17 Nov 2021 19:34:26 +0000
+Message-ID: <146377.c971908043@nixpkgs.nixlore.dev>
+In-Reply-To: <146377@nixpkgs.nixlore.dev>
+References: <146377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146422#discussion_r751566966
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146377#issuecomment-971908043
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
-> @@ -51,14 +51,15 @@ with lib;
-> [...]
->      systemd.services.xmrig = {
->        wantedBy = [ "multi-user.target" ];
->        after = [ "network.target" ];
->        description = "XMRig Mining Software Service";
->        serviceConfig = {
->          ExecStartPre = "${cfg.package}/bin/xmrig --config=${configFile} --dry-run";
->          ExecStart = "${cfg.package}/bin/xmrig --config=${configFile}";
-> -        DynamicUser = true;
+Result of `nixpkgs-review pr 146377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I tried the code below and it didn't work properly. I used [this link as a reference](https://man7.org/linux/man-pages/man7/capabilities.7.html)
+  3 packages built:
 
-```nix
-systemd.services.xmrig = {
-  wantedBy = [ "multi-user.target" ];
-  after = [ "network.target" ];
-  description = "XMRig Mining Software Service";
-  serviceConfig = {
-    ExecStartPre = "${cfg.package}/bin/xmrig --config=${configFile} --dry-run";
-    ExecStart = "${cfg.package}/bin/xmrig --config=${configFile}";
-    DynamicUser = true;
-    AmbientCapabilities = "CAP_SYS_RAWIO";
-  };
-};
- ```
+- python38Packages.pypinyin
+- python39Packages.pypinyin
+- tts
