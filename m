@@ -1,93 +1,79 @@
 From: "Dzmitry Malyshau" <kvark@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.glean-sdk: init at 42.2.0
-Date: Wed, 17 Nov 2021 20:39:14 +0000
-Message-ID: <146430.patch.a811dea815a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] moz-phab: init at 0.1.99
+Date: Wed, 17 Nov 2021 20:39:15 +0000
+Message-ID: <146430.patch.51324da2e029@nixpkgs.nixlore.dev>
 In-Reply-To: <146430@nixpkgs.nixlore.dev>
 References: <146430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430/commits/a811dea815a5494928c46851cc149f91133b0721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430/commits/51324da2e02964d9ed2fe24413d138f57abde1fb
 X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for moz-phab.
+The official Mozilla tool for code submissions. Needed to do anything
+useful on NixOS with Mozilla code.
 ---
- .../python-modules/glean-sdk/default.nix      | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  6 +++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/glean-sdk/default.nix
+ pkgs/applications/misc/moz-phab/default.nix | 38 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/misc/moz-phab/default.nix
 
-diff --git a/pkgs/development/python-modules/glean-sdk/default.nix b/pkgs/development/python-modules/glean-sdk/default.nix
+diff --git a/pkgs/applications/misc/moz-phab/default.nix b/pkgs/applications/misc/moz-phab/default.nix
 new file mode 100644
-index 000000000000..926bf01308d5
+index 000000000000..217bbe537083
 --- /dev/null
-+++ b/pkgs/development/python-modules/glean-sdk/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, pkgs
-+, python3Packages
-+, rustPlatform
-+, setuptools-rust
-+}:
++++ b/pkgs/applications/misc/moz-phab/default.nix
+@@ -0,0 +1,38 @@
++{ lib, python3Packages, pkgs }:
 +
-+python3Packages.buildPythonPackage rec {
-+  pname = "glean-sdk";
-+  version = "42.2.0";
++python3Packages.buildPythonApplication rec {
++  pname = "MozPhab";
++  version = "0.1.99";
 +
 +  src = python3Packages.fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-X2p6KQnEB6ZHdCHGFVEoEMiI+0R2vfGqel+jFKTcx74=";
++    sha256 = "sha256-uKoMMSp5AIvB1qTRYAh7n1+2dDLneFbssfkfTTshfcs=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    sha256 = "sha256-/+rKGPYTLovgjTGL2F/pWzlUy1tY207yuJz3Xdhm1hg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkgs.rustc
-+    pkgs.cargo
-+    setuptools-rust
-+    rustPlatform.cargoSetupHook
-+  ];
 +  propagatedBuildInputs = with python3Packages; [
-+    cffi
-+    glean-parser
++    distro
++    glean-sdk
++    python-hglib
++    sentry-sdk
++    setuptools
++  ];
++  buildInputs = [
++    pkgs.mercurial
 +  ];
 +
-+  pythonImportsCheck = [ "glean" ];
++  # https://bugzilla.mozilla.org/show_bug.cgi?id=1741683
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Modern cross-platform telemetry client libraries and are a part of the Glean project";
-+    homepage = "https://mozilla.github.io/glean/book/index.html";
++    description = "Phabricator CLI from Mozilla to support submission of a series of commits";
++    longDescription = ''
++      moz-phab is a custom command-line tool, which communicates to
++      Phabricator’s API, providing several conveniences, including support for
++      submitting series of commits.
++    '';
++    homepage = "https://moz-conduit.readthedocs.io/en/latest/phabricator-user.html";
 +    license = licenses.mpl20;
 +    maintainers = [ maintainers.kvark ];
++    platforms = platforms.all;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 87b06b9eb148..6e733af61eed 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3126,6 +3126,10 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 94c1272776df..184f3696834e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7047,6 +7047,8 @@ with pkgs;
  
-   glcontext = callPackage ../development/python-modules/glcontext { };
+   motion = callPackage ../applications/video/motion { };
  
-+  glean-parser = callPackage ../development/python-modules/glean-parser { };
++  moz-phab = callPackage ../applications/misc/moz-phab { };
 +
-+  glean-sdk = callPackage ../development/python-modules/glean-sdk { };
-+
-   glfw = callPackage ../development/python-modules/glfw { };
+   mtail = callPackage ../servers/monitoring/mtail { };
  
-   glob2 = callPackage ../development/python-modules/glob2 { };
-@@ -7533,6 +7537,8 @@ in {
- 
-   python-gvm = callPackage ../development/python-modules/python-gvm { };
- 
-+  python-hglib = callPackage ../development/python-modules/python-hglib { };
-+
-   python-hosts = callPackage ../development/python-modules/python-hosts { };
- 
-   python-hpilo = callPackage ../development/python-modules/python-hpilo { };
+   multitail = callPackage ../tools/misc/multitail { };
