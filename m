@@ -1,16 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `cargo-watch` build failure on aarch64-darwin
-Date: Wed, 17 Nov 2021 07:25:54 +0000
-Message-ID: <146349.c971307951@nixpkgs.nixlore.dev>
-In-Reply-To: <146349@nixpkgs.nixlore.dev>
-References: <146349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: revert bad update
+Date: Wed, 17 Nov 2021 07:27:52 +0000
+Message-ID: <146342.c971309018@nixpkgs.nixlore.dev>
+In-Reply-To: <146342@nixpkgs.nixlore.dev>
+References: <146342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146349#issuecomment-971307951
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146342#issuecomment-971309018
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/b45b1d643907e5a323d712cddab49f1988b0f97f/pkgs/development/tools/rust/cargo-watch/default.nix#L16
-`Foundation` is already in `buildInputs`. I just tried adding `CoreFoundation` as well but that didn't seem to make any difference.
+> Weird, why revert it instead of fixing the hash?
+
+Cause this makes me distrust the auto-generated update commit. Maybe it was altered by hand?
