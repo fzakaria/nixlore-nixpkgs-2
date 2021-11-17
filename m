@@ -1,32 +1,17 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidious: unstable-2021-11-08 -> unstable-2021-11-13
-Date: Wed, 17 Nov 2021 21:51:50 +0000
-Message-ID: <145882.c972104021@nixpkgs.nixlore.dev>
-In-Reply-To: <145882@nixpkgs.nixlore.dev>
-References: <145882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix indentation
+Date: Wed, 17 Nov 2021 21:54:43 +0000
+Message-ID: <145841.c972108348@nixpkgs.nixlore.dev>
+In-Reply-To: <145841@nixpkgs.nixlore.dev>
+References: <145841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145882#issuecomment-972104021
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145841#issuecomment-972108348
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't yet tested this PR, but I was able to get the latest version of Invidious working with the following override. It seems to work to set the `SSL_CERT_FILE` env var instead of patching BoringSSL.
+> ci fails. `vanity.sh` is not completely fixed.
 
-```
-invidious.overrideAttrs (old: {
-      src = fetchFromGitHub {
-        owner = "iv-org";
-        repo = "invidious";
-        rev = "be1a390b505487aa2a2c9f1790cb9a80b6ca7fae";
-        sha256 = "0jzmd1rvax4f6ppxgw63qc5gnbdzc7ivwk0w8m1116ny62bjlb2s";
-      };
-      nativeBuildInputs = old.nativeBuildInputs ++ [ makeWrapper ];
-      postInstall = ''
-        ${old.postInstall}
-        wrapProgram $out/bin/invidious \
-          --set SSL_CERT_FILE "${cacert}/etc/ssl/certs/ca-bundle.crt" \
-      '';
-    });
-```
+I originally left it like that because the "indentation" is inside strings. I've added a separate commit changing that, but it's more risky. We shouldn't really use literal tabs inside Bash scripts in any case; it's really easy to mess up without noticing.
