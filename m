@@ -1,15 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: revert bad update
-Date: Wed, 17 Nov 2021 17:20:15 +0000
-Message-ID: <146342.c971791624@nixpkgs.nixlore.dev>
-In-Reply-To: <146342@nixpkgs.nixlore.dev>
-References: <146342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rtsp-simple-server: init
+Date: Wed, 17 Nov 2021 17:22:07 +0000
+Message-ID: <146329.rc751463009@nixpkgs.nixlore.dev>
+In-Reply-To: <146329.rc750792062@nixpkgs.nixlore.dev>
+References: <146329@nixpkgs.nixlore.dev> <146329.rc750792062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146342#issuecomment-971791624
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146329#discussion_r751463009
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, indeed. I have no idea what happened then.
+> diff --git a/nixos/modules/services/video/rtsp-simple-server.nix b/nixos/modules/services/video/rtsp-simple-server.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  };
+> +
+> +  config = mkIf (cfg.enable) {
+> +    environment.etc."rtsp-simple-server.yaml".source = format.generate "rtsp-simple-server.yaml" cfg.settings;
+> +
+> +    systemd.services.rtsp-simple-server = {
+> +      environment = cfg.env;
+> +      reloadIfChanged = true;
+
+`reloadIfChanged` prevents a service from restarting when your `.service` file changes and instead causes the service to reload.
