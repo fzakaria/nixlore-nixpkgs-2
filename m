@@ -1,27 +1,81 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmrig: add kernel module msr
-Date: Wed, 17 Nov 2021 19:14:56 +0000
-Message-ID: <146422.rc751560367@nixpkgs.nixlore.dev>
-In-Reply-To: <146422.patch.47f638403e3d@nixpkgs.nixlore.dev>
-References: <146422@nixpkgs.nixlore.dev> <146422.patch.47f638403e3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: let overrideAttrs accept attrset OR function
+Date: Wed, 17 Nov 2021 19:15:54 +0000
+Message-ID: <146347.rc751561062@nixpkgs.nixlore.dev>
+In-Reply-To: <146347.rc751227229@nixpkgs.nixlore.dev>
+References: <146347@nixpkgs.nixlore.dev> <146347.rc751227229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146422#discussion_r751560367
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146347#discussion_r751561062
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
-> @@ -51,14 +51,15 @@ with lib;
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -378,7 +378,12 @@ in
 > [...]
->      systemd.services.xmrig = {
->        wantedBy = [ "multi-user.target" ];
->        after = [ "network.target" ];
->        description = "XMRig Mining Software Service";
->        serviceConfig = {
->          ExecStartPre = "${cfg.package}/bin/xmrig --config=${configFile} --dry-run";
->          ExecStart = "${cfg.package}/bin/xmrig --config=${configFile}";
-> -        DynamicUser = true;
+>    ({
+> -     overrideAttrs = f: stdenv.mkDerivation (attrs // (f attrs));
+> +      overrideAttrs = f: let
+> +        f' =
+> +          if builtins.typeOf f == "set"
+> +          then (if lib.hasAttr "__functor" f then f else (_: f))
+> +          else f;
+> +      in stdenv.mkDerivation (attrs // (f' attrs));
 
-Can we add some capabilities instead of running as `root`?
+Actually it won't let me, so I'll just go old school.
+
+Starting with
+
+```
+      overrideAttrs = f: let
+        f' =
+          if builtins.typeOf f == "set"
+          then (if lib.hasAttr "__functor" f then f else (_: f))
+          else f;
+      in stdenv.mkDerivation (attrs // (f' attrs));
+```
+
+then inline `f'`, saving a scope (envs in the perf report)
+
+```
+      overrideAttrs = f: stdenv.mkDerivation (attrs // ((if builtins.typeOf f == "set"
+          then (if lib.hasAttr "__functor" f then f else (_: f))
+          else f) attrs));
+```
+
+then apply arg `attrs`
+
+```
+      overrideAttrs = f: stdenv.mkDerivation (attrs // ((if builtins.typeOf f == "set"
+          then (if lib.hasAttr "__functor" f then f attrs else (_: f) attrs)
+          else f attrs)));
+```
+
+apply the constant function
+
+```
+      overrideAttrs = f: stdenv.mkDerivation (attrs // ((if builtins.typeOf f == "set"
+          then (if lib.hasAttr "__functor" f then f attrs else f)
+          else f attrs)));
+```
+
+remove redundant parentheses, format
+
+```
+      overrideAttrs = f: stdenv.mkDerivation (attrs // (
+          if builtins.typeOf f == "set"
+          then (if lib.hasAttr "__functor" f then f attrs else f)
+          else f attrs));
+```
+
+avoid an attr selection `lib.hasAttr`
+
+
+```
+      overrideAttrs = f: stdenv.mkDerivation (attrs // (
+          if builtins.typeOf f == "set"
+          then (if f?__functor then f attrs else f)
+          else f attrs));
+```
