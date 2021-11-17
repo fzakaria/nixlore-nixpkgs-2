@@ -1,18 +1,27 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] etcd: 3.4.16 -> 3.4.18, 3.3.25 -> 3.3.27, init 3.5.1
-Date: Wed, 17 Nov 2021 01:10:13 +0000
-Message-ID: <145795.c971007277@nixpkgs.nixlore.dev>
-In-Reply-To: <145795@nixpkgs.nixlore.dev>
-References: <145795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] _7zz: 22.00 -> 22.01; build on macOS
+Date: Wed, 17 Nov 2021 01:12:44 +0000
+Message-ID: <146010.rc750807847@nixpkgs.nixlore.dev>
+In-Reply-To: <146010.rc748899687@nixpkgs.nixlore.dev>
+References: <146010@nixpkgs.nixlore.dev> <146010.rc748899687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145795#issuecomment-971007277
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146010#discussion_r750807847
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq here it is:
+> diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
+> @@ -1,23 +1,30 @@
+> [...]
+> -  # to build with the optimized assembler but that doesn't support building with
+> -  # GCC: https://github.com/nidud/asmc/issues/8
+> -  makefile = "../../cmpl_gcc.mak"; # "../../cmpl_gcc_x64.mak";
+> +  inherit makefile;
+>  
+> -  NIX_CFLAGS_COMPILE = [ "-Wno-error=maybe-uninitialized" ];
+> +  NIX_CFLAGS_COMPILE = [ "-Wno-error=maybe-uninitialized" ] ++
+> +    lib.optional stdenv.cc.isClang "-Wno-unknown-warning-option";
 
-- https://github.com/NixOS/nixpkgs/pull/146331 (nixos module and tests)
-- https://github.com/NixOS/nixpkgs/pull/146327 (etcd_3_5)
+Please put this comment in
