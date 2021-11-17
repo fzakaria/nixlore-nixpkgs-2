@@ -1,80 +1,43 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: proj: broken on darwin
-Date: Wed, 17 Nov 2021 08:40:39 +0000
-Message-ID: <146358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.nessclient: init at 0.9.16b2
+Date: Wed, 17 Nov 2021 08:44:45 +0000
+Message-ID: <146359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146358
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somehow it's broken again on Hydra:
-https://hydra.nixos.org/build/158008126
-```
-      Start 48: proj_context_test
-48/55 Test #48: proj_context_test ................***Failed    0.03 sec
-[==========] Running 4 tests from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 4 tests from proj_context
-[ RUN      ] proj_context.proj_context_set_file_finder
-proj_create: Cannot find proj.db
-pj_obj_create: Cannot find proj.db
-[       OK ] proj_context.proj_context_set_file_finder (1 ms)
-[ RUN      ] proj_context.proj_context_set_search_paths
-proj_create: Cannot find proj.db
-pj_obj_create: Cannot find proj.db
-[       OK ] proj_context.proj_context_set_search_paths (0 ms)
-[ RUN      ] proj_context.read_grid_from_user_writable_directory
-/tmp/nix-build-proj-8.1.1.drv-0/source/test/unit/proj_context_test.cpp:161: Failure
-Value of: createTmpFile(filename)
-  Actual: false
-Expected: true
-Cannot open temp_proj_dic3
-proj_create: cannot expand +init=temp_proj_dic3:MY_PIPELINE
-Cannot open temp_proj_dic3
-proj_create: cannot expand +init=temp_proj_dic3:MY_PIPELINE
-/tmp/nix-build-proj-8.1.1.drv-0/source/test/unit/proj_context_test.cpp:173: Failure
-Expected: (P) != (nullptr), actual: NULL vs (nullptr)
-[  FAILED  ] proj_context.read_grid_from_user_writable_directory (9 ms)
-[ RUN      ] proj_context.proj_context_set_ca_bundle_path
-[       OK ] proj_context.proj_context_set_ca_bundle_path (0 ms)
-[----------] 4 tests from proj_context (11 ms total)
+###### Motivation for this change
+Python implementation/abstraction of the Ness D8x / D16x Serial Interface ASCII protocol
 
-[----------] Global test environment tear-down
-[==========] 4 tests from 1 test suite ran. (11 ms total)
-[  PASSED  ] 3 tests.
-[  FAILED  ] 1 test, listed below:
-[  FAILED  ] proj_context.read_grid_from_user_writable_directory
+https://github.com/nickw444/nessclient
 
- 1 FAILED TEST
+This is a Home Assistant dependency.
 
-      Start 49: pj_phi2_test
-49/55 Test #49: pj_phi2_test .....................   Passed    0.02 sec
-      Start 50: proj_test_cpp_api
-50/55 Test #50: proj_test_cpp_api ................   Passed   25.25 sec
-      Start 51: gie_self_tests
-51/55 Test #51: gie_self_tests ...................   Passed    0.45 sec
-      Start 52: test_network
-52/55 Test #52: test_network .....................   Passed    0.31 sec
-      Start 53: test_defmodel
-53/55 Test #53: test_defmodel ....................   Passed    0.05 sec
-      Start 54: test_tinshift
-54/55 Test #54: test_tinshift ....................   Passed    0.02 sec
-      Start 55: test_misc
-55/55 Test #55: test_misc ........................   Passed    0.02 sec
+###### Things done
 
-98% tests passed, 1 tests failed out of 55
-
-Total Test time (real) =  54.64 sec
-
-The following tests FAILED:
-         48 - proj_context_test (Failed)
-Errors while running CTest
-make: *** [Makefile:136: test] Error 8
-builder for '/nix/store/4js5pf04v88ffbg06aznqxschj8284j0-proj-8.1.1.drv' failed with exit code 2
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146358
+GitHub: https://github.com/NixOS/nixpkgs/pull/146359
+base-commit: 2203c418821037b4321a01aa7ac052e4a0da6359
