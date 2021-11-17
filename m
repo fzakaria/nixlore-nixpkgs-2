@@ -1,38 +1,15 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoneminder: 1.36.8 -> 1.36.10
-Date: Wed, 17 Nov 2021 03:58:00 +0000
-Message-ID: <146348.patch.3fd2a1aa397e@nixpkgs.nixlore.dev>
-In-Reply-To: <146348@nixpkgs.nixlore.dev>
-References: <146348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 5.14.16 -> 5.15.2
+Date: Wed, 17 Nov 2021 04:14:21 +0000
+Message-ID: <146304.c971164424@nixpkgs.nixlore.dev>
+In-Reply-To: <146304@nixpkgs.nixlore.dev>
+References: <146304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146348/commits/3fd2a1aa397ed2116f4e287813f140b4b5604e5f
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146304#issuecomment-971164424
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/zoneminder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
-index 3aed72eb8b8d..b0828de006f7 100644
---- a/pkgs/servers/zoneminder/default.nix
-+++ b/pkgs/servers/zoneminder/default.nix
-@@ -78,13 +78,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "zoneminder";
--  version = "1.36.8";
-+  version = "1.36.10";
- 
-   src = fetchFromGitHub {
-     owner  = "ZoneMinder";
-     repo   = "zoneminder";
-     rev    = version;
--    sha256 = "sha256-UUpq4CCZq+EwVNGsLCQuVWdY3yoGw977AaMk1iJ6a5U=";
-+    sha256 = "sha256-MmBnbVDitKOctPe2dNe1sMNNs/qEYGVq3UMJxAkLlCc=";
-     fetchSubmodules = true;
-   };
- 
+I'm working on the fix, will push to this branch soon
