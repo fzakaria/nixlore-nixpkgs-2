@@ -1,32 +1,15 @@
-From: "Emil Karlson" <jekarlson@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wezterm: Mark build broken for Darwin
-Date: Wed, 17 Nov 2021 08:16:16 +0000
-Message-ID: <146355.patch.b3c72ce7c67b@nixpkgs.nixlore.dev>
-In-Reply-To: <146355@nixpkgs.nixlore.dev>
-References: <146355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libcloud: 3.4.0 -> 3.4.1
+Date: Wed, 17 Nov 2021 08:18:51 +0000
+Message-ID: <146292.merged.1637137131@nixpkgs.nixlore.dev>
+In-Reply-To: <146292@nixpkgs.nixlore.dev>
+References: <146292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146355/commits/b3c72ce7c67b388d4834ff6ae319d76136ac09b1
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146292
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linking fails on Darwin with
-ld: framework not found UserNotifications
----
- pkgs/applications/terminal-emulators/wezterm/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-index 5b38354b1e97..0483f5b753a2 100644
---- a/pkgs/applications/terminal-emulators/wezterm/default.nix
-+++ b/pkgs/applications/terminal-emulators/wezterm/default.nix
-@@ -103,5 +103,7 @@ rustPlatform.buildRustPackage rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ SuperSandro2000 ];
-     platforms = platforms.unix;
-+    # Fails on missing UserNotifications framework while linking
-+    broken = stdenv.isDarwin;
-   };
- }
+Merged into master as 701428e96bd2cb8934d5aac42d2116d6833b4399.
