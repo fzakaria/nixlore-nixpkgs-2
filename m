@@ -1,36 +1,47 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/locate: PRUNE_BIND_MOUNTSFR -> PRUNE_BIND_MOUNTS
-Date: Wed, 17 Nov 2021 03:28:12 +0000
-Message-ID: <146345.patch.5287d0146d0c@nixpkgs.nixlore.dev>
-In-Reply-To: <146345@nixpkgs.nixlore.dev>
-References: <146345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unicorn: fix darwin build
+Date: Wed, 17 Nov 2021 03:28:15 +0000
+Message-ID: <146346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146345/commits/5287d0146d0cab7ef0186cf26835be296d0470aa
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146346
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PRUNE_BIND_MOUNTSFR seems to be a typo.
-The man page only mentions it in a header and further in the paragraph
-it is PRUNE_BIND_MOUNTS.
+###### Motivation for this change
 
-Also breaks plocate which complains about the unknown option.
+Build fix after #145273, see error in the comment at https://github.com/NixOS/nixpkgs/pull/145273#issuecomment-964643835
+
+The cause seems be the configure phase failing, with this error from `config.log`:
+```
+ld: framework not found IOKit
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+```
+cc @risicle @fabaff
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/misc/locate.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
-index 2f2986c2fec5..6ee66d5da128 100644
---- a/nixos/modules/misc/locate.nix
-+++ b/nixos/modules/misc/locate.nix
-@@ -202,7 +202,7 @@ in {
-           PRUNEFS="${lib.concatStringsSep " " cfg.pruneFS}"
-           PRUNENAMES="${lib.concatStringsSep " " cfg.pruneNames}"
-           PRUNEPATHS="${lib.concatStringsSep " " cfg.prunePaths}"
--          PRUNE_BIND_MOUNTSFR="${lib.boolToString cfg.pruneBindMounts}"
-+          PRUNE_BIND_MOUNTS="${if cfg.pruneBindMounts then "yes" else "no"}"
-         '';
-       };
-     };
+GitHub: https://github.com/NixOS/nixpkgs/pull/146346
+base-commit: 1553a73ffa81c87d110c9a108446d21ab3168d8c
