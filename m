@@ -1,51 +1,21 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix eval with `nix-env -qas`
-Date: Wed, 17 Nov 2021 15:30:29 +0000
-Message-ID: <146403.patch.b8c07facaa57@nixpkgs.nixlore.dev>
-In-Reply-To: <146403@nixpkgs.nixlore.dev>
-References: <146403@nixpkgs.nixlore.dev>
+Subject: Re: create a libretro maintainers team?
+Date: Wed, 17 Nov 2021 15:33:08 +0000
+Message-ID: <146402.c971694761@nixpkgs.nixlore.dev>
+In-Reply-To: <146402@nixpkgs.nixlore.dev>
+References: <146402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146403/commits/b8c07facaa578c05af95fb4b2479bdfd9a433e31
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146402#issuecomment-971694761
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least on NixOS, it fails to evaluate as follows:
+Yeah, this would be good.
 
-	$ nix-env -qaPs -f .
-	error: attribute '__propagatedImpureHostDeps' missing
----
- pkgs/os-specific/darwin/apple-sdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
-index 56b77fbf2148..0cf95cbe9c56 100644
---- a/pkgs/os-specific/darwin/apple-sdk/default.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
-@@ -271,7 +271,7 @@ in rec {
- 
-   overrides = super: {
-     AppKit = lib.overrideDerivation super.AppKit (drv: {
--      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps ++ [
-+      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps or [] ++ [
-         "/System/Library/PrivateFrameworks/"
-       ];
-     });
-@@ -285,13 +285,13 @@ in rec {
-     });
- 
-     CoreMedia = lib.overrideDerivation super.CoreMedia (drv: {
--      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps ++ [
-+      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps or [] ++ [
-         "/System/Library/Frameworks/CoreImage.framework"
-       ];
-     });
- 
-     CoreMIDI = lib.overrideDerivation super.CoreMIDI (drv: {
--      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps ++ [
-+      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps or [] ++ [
-         "/System/Library/PrivateFrameworks/"
-       ];
-       setupHook = ./private-frameworks-setup-hook.sh;
+Our current `retroarch` derivation also has many issues:
+- Can't upgrade to latest version because of an issue: https://github.com/NixOS/nixpkgs/pull/146295#issuecomment-971536194
+- There are no core metadata (e.g.: https://github.com/libretro/libretro-super/blob/master/dist/info/mame_libretro.info). This is probably related to the issue above
+- There are no assets by default (needs to download it using `Update Assets`, not really the way we do it on Nix)
+- Before #146295 it was quite a while since the last bump of libretro cores (the last one was 2020-03-06)
