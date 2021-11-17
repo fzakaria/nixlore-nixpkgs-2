@@ -1,15 +1,15 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ledger: apple-silicon
-Date: Wed, 17 Nov 2021 18:57:22 +0000
-Message-ID: <142946.c971878122@nixpkgs.nixlore.dev>
-In-Reply-To: <142946@nixpkgs.nixlore.dev>
-References: <142946@nixpkgs.nixlore.dev>
+Subject: Re: Opengl/3D Rendering on slic3r, super-slicer and super-slicer-staging broken
+Date: Wed, 17 Nov 2021 20:27:52 +0000
+Message-ID: <142937.c971964385@nixpkgs.nixlore.dev>
+In-Reply-To: <142937@nixpkgs.nixlore.dev>
+References: <142937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142946#issuecomment-971878122
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142937#issuecomment-971964385
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe a compiler issue?  Has anyone else seen issues with boost on apple silicon? @NixOS/darwin-maintainers ?
+What did cause that? I would have guessed that there was an issue with your graphics driver but I'd still be interested what causes that error.
