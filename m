@@ -1,38 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 2.0.580 -> 2.0.582
-Date: Wed, 17 Nov 2021 19:19:00 +0000
-Message-ID: <146423.patch.123ba3ac6253@nixpkgs.nixlore.dev>
-In-Reply-To: <146423@nixpkgs.nixlore.dev>
-References: <146423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xmrig: add kernel module msr
+Date: Wed, 17 Nov 2021 19:24:03 +0000
+Message-ID: <146422.rc751566966@nixpkgs.nixlore.dev>
+In-Reply-To: <146422.rc751560367@nixpkgs.nixlore.dev>
+References: <146422@nixpkgs.nixlore.dev> <146422.rc751560367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146423/commits/123ba3ac62535d3ee75d4b86b2ac5b01915f2f3f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146422#discussion_r751566966
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
+> @@ -51,14 +51,15 @@ with lib;
+> [...]
+>      systemd.services.xmrig = {
+>        wantedBy = [ "multi-user.target" ];
+>        after = [ "network.target" ];
+>        description = "XMRig Mining Software Service";
+>        serviceConfig = {
+>          ExecStartPre = "${cfg.package}/bin/xmrig --config=${configFile} --dry-run";
+>          ExecStart = "${cfg.package}/bin/xmrig --config=${configFile}";
+> -        DynamicUser = true;
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 3fd81c749a42..3b70bd0ce6e9 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -56,13 +56,13 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.0.580";
-+  version = "2.0.582";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-GnEXGXJCI9VIOKJbGjTppum6j/uwX4m4ytaZqvpfl7Q=";
-+    sha256 = "sha256-25RT70HyOyfdg2jWLKMnEVgvNdlZuJ0e6eajlU486IQ=";
-   };
- 
-   nativeBuildInputs = with py.pkgs; [
+I tried the code below and it didn't work properly. I used [this link as a reference](https://man7.org/linux/man-pages/man7/capabilities.7.html)
+
+```nix
+systemd.services.xmrig = {
+  wantedBy = [ "multi-user.target" ];
+  after = [ "network.target" ];
+  description = "XMRig Mining Software Service";
+  serviceConfig = {
+    ExecStartPre = "${cfg.package}/bin/xmrig --config=${configFile} --dry-run";
+    ExecStart = "${cfg.package}/bin/xmrig --config=${configFile}";
+    DynamicUser = true;
+    AmbientCapabilities = "CAP_SYS_RAWIO";
+  };
+};
+ ```
