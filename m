@@ -1,27 +1,19 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmrig: add kernel module msr
-Date: Wed, 17 Nov 2021 21:01:58 +0000
-Message-ID: <146422.rc751633393@nixpkgs.nixlore.dev>
-In-Reply-To: <146422.rc751560367@nixpkgs.nixlore.dev>
-References: <146422@nixpkgs.nixlore.dev> <146422.rc751560367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zabbixServer: explicitely set security.wrappers ownership
+Date: Wed, 17 Nov 2021 21:04:58 +0000
+Message-ID: <146409.r809137137@nixpkgs.nixlore.dev>
+In-Reply-To: <146409@nixpkgs.nixlore.dev>
+References: <146409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146422#discussion_r751633393
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146409#pullrequestreview-809137137
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
-> @@ -51,14 +51,15 @@ with lib;
-> [...]
->      systemd.services.xmrig = {
->        wantedBy = [ "multi-user.target" ];
->        after = [ "network.target" ];
->        description = "XMRig Mining Software Service";
->        serviceConfig = {
->          ExecStartPre = "${cfg.package}/bin/xmrig --config=${configFile} --dry-run";
->          ExecStart = "${cfg.package}/bin/xmrig --config=${configFile}";
-> -        DynamicUser = true;
+Approved.
 
-I feel that putting this script is not a good idea as it has some imperative commands in it. As @thiagokokada already mentioned I also think that the hardening might cause some problems later...
+Thanks, I missed this one.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
