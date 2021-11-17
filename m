@@ -1,21 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: set PYTHONPATH before launching command
-Date: Wed, 17 Nov 2021 15:16:45 +0000
-Message-ID: <146290.c971679727@nixpkgs.nixlore.dev>
-In-Reply-To: <146290@nixpkgs.nixlore.dev>
-References: <146290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modules/zabbix-agent: Added an option to specify UserParameters
+Date: Wed, 17 Nov 2021 15:18:38 +0000
+Message-ID: <146291.c971681512@nixpkgs.nixlore.dev>
+In-Reply-To: <146291@nixpkgs.nixlore.dev>
+References: <146291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146290#issuecomment-971679727
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146291#issuecomment-971681512
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually do:
+> Would it be possible to add something like this as an example for `services.zabbixAgent.settings`?
 
-```
-cd nixpkgs
-hub pr checkout  146290
-sudo nixos-rebuild -I nixpkgs=$PWD switch
-```
+Definitely! Are you able/willing to write up a PR to add this?
