@@ -1,43 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.motionblinds: init at 0.5.8.2
-Date: Wed, 17 Nov 2021 20:24:48 +0000
-Message-ID: <146429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.motionblinds: init at 0.5.8.2
+Date: Wed, 17 Nov 2021 20:24:49 +0000
+Message-ID: <146429.patch.0fda4083ea86@nixpkgs.nixlore.dev>
+In-Reply-To: <146429@nixpkgs.nixlore.dev>
+References: <146429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146429/commits/0fda4083ea86e93e9d37464b6f1a4d3e1099eafd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library for interfacing with Motion Blinds
-
-https://github.com/starkillerOG/motion-blinds
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146429
-base-commit: d01431f9104c9bd0177911c7743da50c95041b39
+ .../python-modules/motionblinds/default.nix   | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/motionblinds/default.nix
+
+diff --git a/pkgs/development/python-modules/motionblinds/default.nix b/pkgs/development/python-modules/motionblinds/default.nix
+new file mode 100644
+index 000000000000..a8fb0ae58dd4
+--- /dev/null
++++ b/pkgs/development/python-modules/motionblinds/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pycryptodomex
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "motionblinds";
++  version = "0.5.8.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "starkillerOG";
++    repo = "motion-blinds";
++    rev = version;
++    sha256 = "6aSwUuH5IpfcuVGXWVmb0DHglsUtGh/ATOe6iih6fXk=";
++  };
++
++  propagatedBuildInputs = [
++    pycryptodomex
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "motionblinds"
++  ];
++
++  meta = with lib; {
++    description = "Python library for interfacing with Motion Blinds";
++    homepage = "https://github.com/starkillerOG/motion-blinds";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e7b7e9017fac..6d65322eda5b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4866,6 +4866,8 @@ in {
+ 
+   mortgage = callPackage ../development/python-modules/mortgage { };
+ 
++  motionblinds = callPackage ../development/python-modules/motionblinds { };
++
+   motioneye-client = callPackage ../development/python-modules/motioneye-client { };
+ 
+   moto = callPackage ../development/python-modules/moto { };
