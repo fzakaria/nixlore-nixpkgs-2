@@ -1,15 +1,20 @@
-From: "loafofpiecrust" <loafofpiecrust@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: create a graphical configuration module which is enabled when wayland and or xserver is enabled
-Date: Wed, 17 Nov 2021 03:20:11 +0000
-Message-ID: <139984.c971138505@nixpkgs.nixlore.dev>
-In-Reply-To: <139984@nixpkgs.nixlore.dev>
-References: <139984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automake: 1.16.3 -> 1.16.5
+Date: Wed, 17 Nov 2021 10:41:36 +0000
+Message-ID: <139808.rc751115195@nixpkgs.nixlore.dev>
+In-Reply-To: <139808.rc729014902@nixpkgs.nixlore.dev>
+References: <139808@nixpkgs.nixlore.dev> <139808.rc729014902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139984#issuecomment-971138505
-X-GitHub-Login: loafofpiecrust
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139808#discussion_r751115195
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I guess I agree with you. I just picked up the term from the existing NixOS options `services.xserver.desktopManager.*`. I find these "desktop manager" / "desktop environment" / "window manager" / "compositor" terminologies unhelpful when we are really talking about whatever program is launched by a session file. That's why I'd rather call the option `sessions` or similar.
+> diff --git a/pkgs/development/tools/misc/automake/automake-1.16.x.nix b/pkgs/development/tools/misc/automake/automake-1.16.x.nix
+> @@ -3,13 +3,25 @@
+>  stdenv.mkDerivation rec {
+>    # When updating, beware of https://github.com/NixOS/nixpkgs/pull/131928#issuecomment-896614165
+
+You didn't push the change.
