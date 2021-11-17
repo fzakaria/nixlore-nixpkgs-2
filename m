@@ -1,56 +1,75 @@
 From: "Dzmitry Malyshau" <kvark@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python3Packages.python-hglib: init at 2.6.1
-Date: Wed, 17 Nov 2021 20:39:12 +0000
-Message-ID: <146430.patch.634d44ab55ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python3Packages.glean-parser: init at 4.3.1
+Date: Wed, 17 Nov 2021 20:39:13 +0000
+Message-ID: <146430.patch.313f74cd7392@nixpkgs.nixlore.dev>
 In-Reply-To: <146430@nixpkgs.nixlore.dev>
 References: <146430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430/commits/634d44ab55add35de6b12fb8d2b8288c40d50560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430/commits/313f74cd73924b4b7dfc6f519cbc3f4db7c6c13b
 X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required for glean-sdk python module. It uses 2.6.1 specifically.
-We'd need to relax the requirement and update it to 2.6.2 later.
+Needed as a dependency of glean-sdk, which is needed for moz-phab.
 ---
- .../python-modules/python-hglib/default.nix   | 29 +++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-hglib/default.nix
+ .../python-modules/glean-parser/default.nix   | 49 +++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/glean-parser/default.nix
 
-diff --git a/pkgs/development/python-modules/python-hglib/default.nix b/pkgs/development/python-modules/python-hglib/default.nix
+diff --git a/pkgs/development/python-modules/glean-parser/default.nix b/pkgs/development/python-modules/glean-parser/default.nix
 new file mode 100644
-index 000000000000..cf0cf42124ab
+index 000000000000..4b631a45ded0
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-hglib/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/glean-parser/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
++, pkgs
 +, python3Packages
++, setuptools-scm
 +}:
 +
 +python3Packages.buildPythonPackage rec {
-+  pname = "python-hglib";
-+  # https://bugzilla.mozilla.org/show_bug.cgi?id=1741686
-+  version = "2.6.1";
++  pname = "glean_parser";
++  version = "4.3.1";
++
++  disabled = python3Packages.pythonOlder "3.6";
 +
 +  src = python3Packages.fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-fB+gy00zLdbshAmwR4fOukYj6X+zeGVvfKsLmWxso7I=";
++    sha256 = "sha256-wZSro1pX/50TlSfFMh71JlmXlJlONVutTDFL06tkw+s=";
 +  };
 +
-+  buildInputs = [
++  propagatedBuildInputs = with python3Packages; [
++    appdirs
++    click
++    diskcache
++    jinja2
++    jsonschema
++    pytest
++    pytest-runner
++    pyyaml
++    yamllint
++  ];
++  nativeBuildInputs = [
++    setuptools-scm
 +  ];
 +
-+  # attempts to create a temporary `HGTMP` folder
-+  doCheck = false;
++  checkInputs = [
++    python3Packages.pytestCheckHook
++  ];
++  disabledTests = [
++    # https://bugzilla.mozilla.org/show_bug.cgi?id=1741668
++    "test_validate_ping"
++  ];
 +
-+  pythonImportsCheck = [ "hglib" ];
++  pythonImportsCheck = [ "glean_parser" ];
 +
 +  meta = with lib; {
-+    description = "Library with a fast, convenient interface to Mercurial. It uses Mercurial’s command server for communication with hg.";
-+    homepage = "https://www.mercurial-scm.org/wiki/PythonHglibs";
-+    license = licenses.mit;
++    description = "Tools for parsing the metadata for Mozilla's glean telemetry SDK";
++    homepage = "https://github.com/mozilla/glean_parser";
++    license = licenses.mpl20;
 +    maintainers = [ maintainers.kvark ];
 +  };
 +}
