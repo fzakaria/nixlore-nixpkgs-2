@@ -1,19 +1,25 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "calebmer" <calebmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] retroarch: 1.8.5 -> 1.9.2
-Date: Wed, 17 Nov 2021 17:04:27 +0000
-Message-ID: <146295.r808876229@nixpkgs.nixlore.dev>
-In-Reply-To: <146295@nixpkgs.nixlore.dev>
-References: <146295@nixpkgs.nixlore.dev>
+Subject: Packaging request: Vitess
+Date: Wed, 17 Nov 2021 17:05:57 +0000
+Message-ID: <146408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146295#pullrequestreview-808876229
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146408
+X-GitHub-Login: calebmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-It worked correctly here! Thank you for your contribution!
+Vitess is a database clustering system for horizontal scaling of MySQL originally built at YouTube.
 
-Reviewed-by: ratsclub <ratsclub@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://vitess.io/
+* source URL: https://github.com/vitessio/vitess
+* license: Apache License 2.0
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146408
