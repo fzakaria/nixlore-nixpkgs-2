@@ -1,21 +1,30 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stdenv: single make jobserver across multiple nix builds
-Date: Tue, 16 Nov 2021 13:44:49 +0000
-Message-ID: <143820.c970288628@nixpkgs.nixlore.dev>
-In-Reply-To: <143820@nixpkgs.nixlore.dev>
-References: <143820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nfd: init at 0.7.1
+Date: Wed, 17 Nov 2021 02:53:21 +0000
+Message-ID: <144010.rc750843142@nixpkgs.nixlore.dev>
+In-Reply-To: <144010.patch.47087065bcbc@nixpkgs.nixlore.dev>
+References: <144010@nixpkgs.nixlore.dev> <144010.patch.47087065bcbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820#issuecomment-970288628
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010#discussion_r750843142
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a patch for GHC adding jobserver support: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/7000. Hopefully I can get some encouraging performance numbers with nix soon.
+> diff --git a/pkgs/servers/nfd/default.nix b/pkgs/servers/nfd/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  buildInputs = [ libpcap ndn-cxx openssl websocketpp ] ++ lib.optional withSystemd systemd;
+> +
+> +  wafConfigureFlags = [
+> +    "--boost-includes=${boost.dev}/include"
+> +    "--boost-libs=${boost.out}/lib"
+> +    "--with-tests"
+> +    (lib.optionalString (!withWebSocket) "--without-websocket")
+> +  ];
 
-> I am not sure I am for this patch. This has the potential to introduce many subtle reproducibility issues, not to mention it's not very pure. Since we're so close, an approach that utilises Nix as explained in RFC 92 is much better IMO.
-
-We allow NIX_BUILD_CORES in, and that probably has similar scope for reproducibility issues, right?
-
-@pennae's patch is very much opt in, if the user isn't running a job-server then it's do-nothing. It also has to be enabled explicitly for any tool, which can hopefully be verified to not behave improperly.
+```suggestion
+    "--with-tests"
+  ] ++ lib.optional (!withWebSocket) "--without-websocket";
+```
