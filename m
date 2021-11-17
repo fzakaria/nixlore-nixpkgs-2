@@ -1,42 +1,64 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tumpa: wrapQtAppsHook
-Date: Wed, 17 Nov 2021 22:02:45 +0000
-Message-ID: <146437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tumpa: wrapQtAppsHook
+Date: Wed, 17 Nov 2021 22:02:46 +0000
+Message-ID: <146437.patch.eecd76013cb9@nixpkgs.nixlore.dev>
+In-Reply-To: <146437@nixpkgs.nixlore.dev>
+References: <146437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146437/commits/eecd76013cb9d471318e28e5c0bcdae1f77eb206
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 - fix `qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""`
   with wrapQtAppsHook
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146437
-base-commit: fdd6f7cc531722705141120dff6bc024e55d435c
+ pkgs/development/python-modules/tumpa/default.nix | 10 ++++++++++
+ pkgs/top-level/python-packages.nix                |  4 +++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/tumpa/default.nix b/pkgs/development/python-modules/tumpa/default.nix
+index 6d953740eb80..236cfbb7ba0c 100644
+--- a/pkgs/development/python-modules/tumpa/default.nix
++++ b/pkgs/development/python-modules/tumpa/default.nix
+@@ -5,6 +5,7 @@
+ , pyside2
+ , johnnycanencrypt
+ , pythonOlder
++, wrapQtAppsHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -25,6 +26,15 @@ buildPythonPackage rec {
+     pyside2
+   ];
+ 
++  nativeBuildInputs = [
++    wrapQtAppsHook
++  ];
++
++  dontWrapQtApps = true;
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
+   doCheck = false;
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e7b7e9017fac..f6a082082739 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9430,7 +9430,9 @@ in {
+ 
+   tubeup = callPackage ../development/python-modules/tubeup { };
+ 
+-  tumpa = callPackage ../development/python-modules/tumpa { };
++  tumpa = callPackage ../development/python-modules/tumpa {
++    inherit (pkgs.libsForQt5) wrapQtAppsHook;
++  };
+ 
+   tuya-iot-py-sdk = callPackage ../development/python-modules/tuya-iot-py-sdk { };
+ 
