@@ -1,45 +1,36 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb-connector-c: install my_config.h
-Date: Wed, 17 Nov 2021 23:24:49 +0000
-Message-ID: <146442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb-connector-c: install my_config.h
+Date: Wed, 17 Nov 2021 23:24:50 +0000
+Message-ID: <146442.patch.e148f5ff46eb@nixpkgs.nixlore.dev>
+In-Reply-To: <146442@nixpkgs.nixlore.dev>
+References: <146442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146442/commits/e148f5ff46ebd8e420896d9cac1d311311b8eed8
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/bmwiedemann/openSUSE/blob/master/packages/m/mariadb-connector-c/mariadb-connector-c.spec#L152
-Closes https://github.com/NixOS/nixpkgs/issues/146340
+https://github.com/NixOS/nixpkgs/issues/146340
 
 arch, however, packages it in their mariadb-libs package which provides
 connector-c so a nixpkgs mariadb maintainer may want to look into that
 https://archlinux.org/packages/extra/x86_64/mariadb-libs/files/
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146442
-base-commit: 6233e02dfd2b447eb0e6d90e83e769ffc9ae6a48
+ pkgs/servers/sql/mariadb/connector-c/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
+index 0767828461fe..1db496d8e8da 100644
+--- a/pkgs/servers/sql/mariadb/connector-c/default.nix
++++ b/pkgs/servers/sql/mariadb/connector-c/default.nix
+@@ -52,6 +52,7 @@ stdenv.mkDerivation {
+     ln -sv mariadb $dev/include/mysql
+     ln -sv mariadb_version.h $dev/include/mariadb/mysql_version.h
+     ln -sv libmariadb.pc $dev/lib/pkgconfig/mysqlclient.pc
++    install -Dm644 include/ma_config.h $dev/include/mariadb/my_config.h
+   '';
+ 
+   meta = {
