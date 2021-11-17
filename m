@@ -1,19 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-depgraph: init at 1.2.2
-Date: Wed, 17 Nov 2021 01:30:41 +0000
-Message-ID: <145972.r808027989@nixpkgs.nixlore.dev>
-In-Reply-To: <145972@nixpkgs.nixlore.dev>
-References: <145972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logseq: 0.4.5 -> 0.4.6
+Date: Wed, 17 Nov 2021 01:40:06 +0000
+Message-ID: <145848.c971056714@nixpkgs.nixlore.dev>
+In-Reply-To: <145848@nixpkgs.nixlore.dev>
+References: <145848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145972#pullrequestreview-808027989
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145848#issuecomment-971056714
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The issue does indeed seem to be a general one, not related to nix: https://github.com/jplatte/cargo-depgraph/issues/10
-
-Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
+@ofborg build logseq
