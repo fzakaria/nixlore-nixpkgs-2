@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: YouTube tab crashes in recent Firefox (nixpkgs build only)
-Date: Wed, 17 Nov 2021 21:31:11 +0000
-Message-ID: <146382.c972065415@nixpkgs.nixlore.dev>
-In-Reply-To: <146382@nixpkgs.nixlore.dev>
-References: <146382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trytond: 6.0.8 -> 6.2.0
+Date: Wed, 17 Nov 2021 21:34:09 +0000
+Message-ID: <146432.c972070467@nixpkgs.nixlore.dev>
+In-Reply-To: <146432@nixpkgs.nixlore.dev>
+References: <146432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146382#issuecomment-972065415
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146432#issuecomment-972070467
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also works on firefox-bin 94.0.1 (master is on 94.0).
+Result of `nixpkgs-review pr 146432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.trytond
+- trytond (python39Packages.trytond)
