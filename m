@@ -1,15 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.atomman: 1.3.0 -> 1.4.2
-Date: Wed, 17 Nov 2021 08:19:02 +0000
-Message-ID: <146276.merged.1637137142@nixpkgs.nixlore.dev>
-In-Reply-To: <146276@nixpkgs.nixlore.dev>
-References: <146276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mariadb: fix darwin build
+Date: Wed, 17 Nov 2021 08:27:39 +0000
+Message-ID: <146352.c971345584@nixpkgs.nixlore.dev>
+In-Reply-To: <146352@nixpkgs.nixlore.dev>
+References: <146352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146276
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146352#issuecomment-971345584
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f6f30ffbb2e48e329de882cf52c8707ba20a61e.
+Result of `nixpkgs-review pr 146352` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- zoneminder
+
+  8 packages built:
+
+- diesel-cli
+- lua51Packages.luadbi-mysql
+- luaPackages.luadbi-mysql (lua52Packages.luadbi-mysql)
+- lua53Packages.luadbi-mysql
+- luajitPackages.luadbi-mysql
+- mariadb
+- perl532Packages.MySQLDiff
+- perl534Packages.MySQLDiff
