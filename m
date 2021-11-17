@@ -1,20 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywizlight: 0.4.10 -> 0.4.13
-Date: Wed, 17 Nov 2021 19:49:22 +0000
-Message-ID: <146424.c971918497@nixpkgs.nixlore.dev>
-In-Reply-To: <146424@nixpkgs.nixlore.dev>
-References: <146424@nixpkgs.nixlore.dev>
+Subject: Re: YouTube tab crashes in recent Firefox (nixpkgs build only)
+Date: Wed, 17 Nov 2021 19:54:02 +0000
+Message-ID: <146382.c971921765@nixpkgs.nixlore.dev>
+In-Reply-To: <146382@nixpkgs.nixlore.dev>
+References: <146382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146424#issuecomment-971918497
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146382#issuecomment-971921765
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146424` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Hotlinking directly to webp files also recreates the issue. That should narrow it down a bit.
+https://i.ytimg.com/an_webp/cNBtDstOTmA/mqdefault_6s.webp?du=3000&sqp=CICO1YwG&rs=AOn4CLDU7s6d_2AZp9_hdiGA4JFjPxjiqw
 
-  2 packages built:
-
-- python38Packages.pywizlight
-- python39Packages.pywizlight
+[edit: I guess these links expire after some time, but its just the url to an animated youtube thumbnail]
