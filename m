@@ -1,10 +1,12 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zookeeper: jdk8 -> jdk11_headless
-Date: Wed, 17 Nov 2021 12:58:35 +0000
-Message-ID: <146387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zookeeper: jdk8 -> jdk11_headless
+Date: Wed, 17 Nov 2021 12:58:36 +0000
+Message-ID: <146387.patch.555ebb077e7d@nixpkgs.nixlore.dev>
+In-Reply-To: <146387@nixpkgs.nixlore.dev>
+References: <146387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146387/commits/555ebb077e7d8c7278e203632c5d632ce66e6d53
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,30 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Put the specific version in the zookeeper derivation to try and stay in
 line with requisite versions as per zookeeper admin docs
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146387
-base-commit: 20091ed20532dd21110968c48a7b215aa777d1b4
+ pkgs/servers/zookeeper/default.nix | 8 ++++++--
+ pkgs/top-level/all-packages.nix    | 4 +---
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/zookeeper/default.nix b/pkgs/servers/zookeeper/default.nix
+index becd765fd8de..78ee5c34007b 100644
+--- a/pkgs/servers/zookeeper/default.nix
++++ b/pkgs/servers/zookeeper/default.nix
+@@ -1,5 +1,9 @@
+-{ lib, stdenv, fetchurl, jre, makeWrapper, bash, coreutils }:
+-
++{ lib, stdenv, fetchurl, jdk11_headless, makeWrapper, bash, coreutils }:
++let
++  # Latest supported LTS JDK for Zookeeper 3.6:
++  # https://zookeeper.apache.org/doc/r3.6.3/zookeeperAdmin.html#sc_requiredSoftware
++  jre = jdk11_headless;
++in
+ stdenv.mkDerivation rec {
+   pname = "zookeeper";
+   version = "3.6.3";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b19e97f089b..d443f88150c0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21578,9 +21578,7 @@ with pkgs;
+ 
+   xinetd = callPackage ../servers/xinetd { };
+ 
+-  zookeeper = callPackage ../servers/zookeeper {
+-    jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+-  };
++  zookeeper = callPackage ../servers/zookeeper { };
+ 
+   zookeeper_mt = callPackage ../development/libraries/zookeeper_mt { };
+ 
