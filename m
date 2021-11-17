@@ -1,15 +1,20 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "thielema" <thielema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mdns resolution only works on the second try
-Date: Wed, 17 Nov 2021 16:31:56 +0000
-Message-ID: <146406.c971748920@nixpkgs.nixlore.dev>
-In-Reply-To: <146406@nixpkgs.nixlore.dev>
-References: <146406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.lapack: re-enabled
+Date: Wed, 17 Nov 2021 16:34:37 +0000
+Message-ID: <146231.c971751428@nixpkgs.nixlore.dev>
+In-Reply-To: <146231@nixpkgs.nixlore.dev>
+References: <146231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146406#issuecomment-971748920
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146231#issuecomment-971751428
+X-GitHub-Login: thielema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-uggggggh ok, now that I have taken a closer look at the tcpdump output... The very first request that happens is a PTR request to the upstream dns server(?) with the ip address of the ap(???). So, it knows the address already?
+
+On Wed, 17 Nov 2021, maralorn wrote:
+
+> @thielema On which platform is this?
+
+This is Debian 11/Bullseye running the nix-bin package.
