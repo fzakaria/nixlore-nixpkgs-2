@@ -1,25 +1,33 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mdns resolution only works on the second try
-Date: Wed, 17 Nov 2021 20:57:59 +0000
-Message-ID: <146406.c972010695@nixpkgs.nixlore.dev>
-In-Reply-To: <146406@nixpkgs.nixlore.dev>
-References: <146406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xmrig: add kernel module msr
+Date: Wed, 17 Nov 2021 21:00:51 +0000
+Message-ID: <146422.rc751632657@nixpkgs.nixlore.dev>
+In-Reply-To: <146422.rc751560367@nixpkgs.nixlore.dev>
+References: <146422@nixpkgs.nixlore.dev> <146422.rc751560367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146406#issuecomment-972010695
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146422#discussion_r751632657
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I think the issue is indeed the of the PTR record. And the reason I did not see any queries is that a lot of stuff gets cached in Avahi. So, I shouldn’t have focused on nscd so much, but rater on Avahi.
+> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
+> @@ -51,14 +51,15 @@ with lib;
+> [...]
+>      systemd.services.xmrig = {
+>        wantedBy = [ "multi-user.target" ];
+>        after = [ "network.target" ];
+>        description = "XMRig Mining Software Service";
+>        serviceConfig = {
+>          ExecStartPre = "${cfg.package}/bin/xmrig --config=${configFile} --dry-run";
+>          ExecStart = "${cfg.package}/bin/xmrig --config=${configFile}";
+> -        DynamicUser = true;
+
+According to the [documentation](https://www.freedesktop.org/software/systemd/man/systemd.service.html#id-1.8.3.6.2.4), something like this:
 
 ```
-› avahi-resolve -a $ap
-```
+ExecStartPre = "!${pkgs.xmrig}/scripts/randomx_boost.sh"
+``` 
 
-returns immediately when Avahi is running on the router, since it publishes its PTR record, which gets cached by Avahi on the laptop. With `umdns` no PTR record is published, so this command times out.
-
-My guess is that, for some reason, when glibc asks nscd to resolve a name, nscd goes ahead and also looks for a PTR record, which times out in Avahi. This is a bit weird, since I never asked for the reverse mapping and now I end up with an unresolved name, which could have been resolved easily.
-
-I don’t think the mDNS RFC requires responding to PTR records, so I would say it is a bug either in nscd or in the mdns nss module?
+However, this is assuming the scripts are in the package. Also, it is probably better to patch out the `modprobe msr` part.
