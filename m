@@ -1,15 +1,15 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] Revert "python39: 3.9.6 -> 3.9.7"
-Date: Wed, 17 Nov 2021 19:49:05 +0000
-Message-ID: <141105.c971918311@nixpkgs.nixlore.dev>
-In-Reply-To: <141105@nixpkgs.nixlore.dev>
-References: <141105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcompare: add darwin support
+Date: Wed, 17 Nov 2021 21:49:26 +0000
+Message-ID: <141413.c972100659@nixpkgs.nixlore.dev>
+In-Reply-To: <141413@nixpkgs.nixlore.dev>
+References: <141413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141105#issuecomment-971918311
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141413#issuecomment-972100659
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A downside of this revert is that [this patch](https://github.com/python/cpython/pull/28053) is not included (the first release containing it is Python 3.9.7). Which means `pkgs.python39` can't really be used reliably on macOS Big Sur right now.
+@SuperSandro2000 @ktor any thoughts on the macos libraries requirement?
