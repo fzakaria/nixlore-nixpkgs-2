@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nfd: init at 0.7.1
-Date: Wed, 17 Nov 2021 02:53:21 +0000
-Message-ID: <144010.rc750843142@nixpkgs.nixlore.dev>
-In-Reply-To: <144010.patch.47087065bcbc@nixpkgs.nixlore.dev>
-References: <144010@nixpkgs.nixlore.dev> <144010.patch.47087065bcbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.stanza: init 1.3.0
+Date: Wed, 17 Nov 2021 21:25:38 +0000
+Message-ID: <143679.r809154924@nixpkgs.nixlore.dev>
+In-Reply-To: <143679@nixpkgs.nixlore.dev>
+References: <143679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010#discussion_r750843142
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143679#pullrequestreview-809154924
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nfd/default.nix b/pkgs/servers/nfd/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  buildInputs = [ libpcap ndn-cxx openssl websocketpp ] ++ lib.optional withSystemd systemd;
-> +
-> +  wafConfigureFlags = [
-> +    "--boost-includes=${boost.dev}/include"
-> +    "--boost-libs=${boost.out}/lib"
-> +    "--with-tests"
-> +    (lib.optionalString (!withWebSocket) "--without-websocket")
-> +  ];
+Approved.
 
-```suggestion
-    "--with-tests"
-  ] ++ lib.optional (!withWebSocket) "--without-websocket";
-```
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
