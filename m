@@ -1,106 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins: update
-Date: Wed, 17 Nov 2021 18:46:48 +0000
-Message-ID: <146411.c971869721@nixpkgs.nixlore.dev>
+Date: Wed, 17 Nov 2021 18:46:49 +0000
+Message-ID: <146411.r809006833@nixpkgs.nixlore.dev>
 In-Reply-To: <146411@nixpkgs.nixlore.dev>
 References: <146411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146411#issuecomment-971869721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146411#pullrequestreview-809006833
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146411` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  88 packages built:
-
-- spacevim
-- vimPlugins.Coqtail
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.YouCompleteMe
-- vimPlugins.ale
-- vimPlugins.aniseed
-- vimPlugins.aurora
-- vimPlugins.bufferline-nvim
-- vimPlugins.chadtree
-- vimPlugins.cmp-buffer
-- vimPlugins.coc-fzf
-- vimPlugins.coc-lua
-- vimPlugins.conjure
-- vimPlugins.crates-nvim
-- vimPlugins.ctrlp-vim
-- vimPlugins.diffview-nvim
-- vimPlugins.friendly-snippets
-- vimPlugins.git-messenger-vim
-- vimPlugins.gitlinker-nvim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.goto-preview
-- vimPlugins.gruvbox-nvim
-- vimPlugins.hologram-nvim
-- vimPlugins.hop-nvim
-- vimPlugins.indent-blankline-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.lightline-gruvbox-vim
-- vimPlugins.lightspeed-nvim
-- vimPlugins.lir-nvim
-- vimPlugins.lsp_signature-nvim
-- vimPlugins.lualine-nvim
-- vimPlugins.luasnip
-- vimPlugins.minimap-vim
-- vimPlugins.mkdx
-- vimPlugins.neogit
-- vimPlugins.nui-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-cmp
-- vimPlugins.nvim-code-action-menu
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-gps
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-lightbulb
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lsp-ts-utils
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-spectre
-- vimPlugins.nvim-web-devicons
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.orgmode-nvim
-- vimPlugins.package-info-nvim
-- vimPlugins.plenary-nvim
-- vimPlugins.presence-nvim
-- vimPlugins.rainbow
-- vimPlugins.refactoring-nvim
-- vimPlugins.rust-tools-nvim
-- vimPlugins.scrollbar-nvim
-- vimPlugins.specs-nvim
-- vimPlugins.srcery-vim
-- vimPlugins.stabilize-nvim
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.toggleterm-nvim
-- vimPlugins.traces-vim
-- vimPlugins.vifm-vim
-- vimPlugins.vim-airline
-- vimPlugins.vim-fireplace
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-glsl
-- vimPlugins.vim-illuminate
-- vimPlugins.vim-javacomplete2
-- vimPlugins.vim-kitty-navigator
-- vimPlugins.vim-tpipeline
-- vimPlugins.vim-vsnip
-- vimPlugins.vim-wakatime
-- vimPlugins.vim-which-key
-- vimPlugins.vimspector
-- vimPlugins.vimtex
-- vimPlugins.vista-vim
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
