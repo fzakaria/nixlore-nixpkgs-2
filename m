@@ -1,35 +1,41 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: let overrideAttrs accept attrset OR function
-Date: Wed, 17 Nov 2021 19:18:13 +0000
-Message-ID: <146347.rc751562758@nixpkgs.nixlore.dev>
-In-Reply-To: <146347.rc751227229@nixpkgs.nixlore.dev>
-References: <146347@nixpkgs.nixlore.dev> <146347.rc751227229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 2.0.580 -> 2.0.582
+Date: Wed, 17 Nov 2021 19:18:59 +0000
+Message-ID: <146423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146347#discussion_r751562758
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146423
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -378,7 +378,12 @@ in
-> [...]
->    ({
-> -     overrideAttrs = f: stdenv.mkDerivation (attrs // (f attrs));
-> +      overrideAttrs = f: let
-> +        f' =
-> +          if builtins.typeOf f == "set"
-> +          then (if lib.hasAttr "__functor" f then f else (_: f))
-> +          else f;
-> +      in stdenv.mkDerivation (attrs // (f' attrs));
+###### Motivation for this change
+Update to latest upstream release 2.0.582
 
-Oh and use builtins.isAttrs to save another application and equality
+Change log: https://github.com/bridgecrewio/checkov/releases/tag/2.0.582
 
-```
-      overrideAttrs = f: stdenv.mkDerivation (attrs // (
-          if builtins.isAttrs f
-          then (if f?__functor then f attrs else f)
-          else f attrs));
+###### Things done
 
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146423
+base-commit: e3ed6248b89b8507780208bc8088bb0d58ef1972
