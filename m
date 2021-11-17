@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roomeqwizard: init at 5.20.4
-Date: Wed, 17 Nov 2021 18:48:24 +0000
-Message-ID: <145322.r809008309@nixpkgs.nixlore.dev>
-In-Reply-To: <145322@nixpkgs.nixlore.dev>
-References: <145322@nixpkgs.nixlore.dev>
+Subject: Re: Avoid lots of empty lines in /etc/pam.d/ files
+Date: Wed, 17 Nov 2021 19:20:43 +0000
+Message-ID: <145286.closed.1637176843@nixpkgs.nixlore.dev>
+In-Reply-To: <145286@nixpkgs.nixlore.dev>
+References: <145286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145322#pullrequestreview-809008309
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145286
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Closed.
