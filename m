@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] automake: 1.16.3 -> 1.16.5
-Date: Wed, 17 Nov 2021 10:41:36 +0000
-Message-ID: <139808.rc751115195@nixpkgs.nixlore.dev>
+Date: Wed, 17 Nov 2021 14:14:23 +0000
+Message-ID: <139808.rc751281261@nixpkgs.nixlore.dev>
 In-Reply-To: <139808.rc729014902@nixpkgs.nixlore.dev>
 References: <139808@nixpkgs.nixlore.dev> <139808.rc729014902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139808#discussion_r751115195
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139808#discussion_r751281261
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 >  stdenv.mkDerivation rec {
 >    # When updating, beware of https://github.com/NixOS/nixpkgs/pull/131928#issuecomment-896614165
 
-You didn't push the change.
+Pushed now.
