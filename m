@@ -1,39 +1,51 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zookeeper: Add tests.nixos
-Date: Wed, 17 Nov 2021 12:58:37 +0000
-Message-ID: <146387.patch.7a30dd25fcbb@nixpkgs.nixlore.dev>
-In-Reply-To: <146387@nixpkgs.nixlore.dev>
-References: <146387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hercules-ci-{agent,cnix-expr}: Force use of propagated boehmgc
+Date: Wed, 17 Nov 2021 13:02:13 +0000
+Message-ID: <146388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146387/commits/7a30dd25fcbba6af9cb0bdb47eeb65bccc80ed09
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146388
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/zookeeper/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+This was already in effect, but only by coincidence. A direct
+boehmgc could presumably be added implicitly in the generated
+code by fixing the pkg-config to nixpkgs mapping.
 
-diff --git a/pkgs/servers/zookeeper/default.nix b/pkgs/servers/zookeeper/default.nix
-index 78ee5c34007b..f00c749557f1 100644
---- a/pkgs/servers/zookeeper/default.nix
-+++ b/pkgs/servers/zookeeper/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, jdk11_headless, makeWrapper, bash, coreutils }:
-+{ lib, stdenv, fetchurl, jdk11_headless, makeWrapper, nixosTests, bash, coreutils }:
- let
-   # Latest supported LTS JDK for Zookeeper 3.6:
-   # https://zookeeper.apache.org/doc/r3.6.3/zookeeperAdmin.html#sc_requiredSoftware
-@@ -37,6 +37,10 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru.tests = {
-+    nixos = nixosTests.zookeeper;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://zookeeper.apache.org";
-     description = "Apache Zookeeper";
+This commit should counteract that, or, in case of a rename,
+cause an evaluation error so that it can be fixed, instead of
+building and crashing at runtime.
+
+###### Motivation for this change
+
+Make hercules-ci-cnix-expr and hercules-ci-agent packages robust against a potentially disastrous cabal2nix _improvement_.
+
+`bdw-gc = null` in the generated hackage-packages code is technically a bug, but required for nix bindings to work correctly.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] _should produce no rebuilds_
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146388
+base-commit: 20091ed20532dd21110968c48a7b215aa777d1b4
