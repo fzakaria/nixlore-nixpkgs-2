@@ -1,75 +1,93 @@
 From: "Dzmitry Malyshau" <kvark@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.glean-parser: init at 4.3.1
-Date: Wed, 17 Nov 2021 20:39:13 +0000
-Message-ID: <146430.patch.313f74cd7392@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.glean-sdk: init at 42.2.0
+Date: Wed, 17 Nov 2021 20:39:14 +0000
+Message-ID: <146430.patch.a811dea815a5@nixpkgs.nixlore.dev>
 In-Reply-To: <146430@nixpkgs.nixlore.dev>
 References: <146430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430/commits/313f74cd73924b4b7dfc6f519cbc3f4db7c6c13b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430/commits/a811dea815a5494928c46851cc149f91133b0721
 X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed as a dependency of glean-sdk, which is needed for moz-phab.
+Needed for moz-phab.
 ---
- .../python-modules/glean-parser/default.nix   | 49 +++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/glean-parser/default.nix
+ .../python-modules/glean-sdk/default.nix      | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 +++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/glean-sdk/default.nix
 
-diff --git a/pkgs/development/python-modules/glean-parser/default.nix b/pkgs/development/python-modules/glean-parser/default.nix
+diff --git a/pkgs/development/python-modules/glean-sdk/default.nix b/pkgs/development/python-modules/glean-sdk/default.nix
 new file mode 100644
-index 000000000000..4b631a45ded0
+index 000000000000..926bf01308d5
 --- /dev/null
-+++ b/pkgs/development/python-modules/glean-parser/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/glean-sdk/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, pkgs
 +, python3Packages
-+, setuptools-scm
++, rustPlatform
++, setuptools-rust
 +}:
 +
 +python3Packages.buildPythonPackage rec {
-+  pname = "glean_parser";
-+  version = "4.3.1";
-+
-+  disabled = python3Packages.pythonOlder "3.6";
++  pname = "glean-sdk";
++  version = "42.2.0";
 +
 +  src = python3Packages.fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-wZSro1pX/50TlSfFMh71JlmXlJlONVutTDFL06tkw+s=";
++    sha256 = "sha256-X2p6KQnEB6ZHdCHGFVEoEMiI+0R2vfGqel+jFKTcx74=";
 +  };
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    appdirs
-+    click
-+    diskcache
-+    jinja2
-+    jsonschema
-+    pytest
-+    pytest-runner
-+    pyyaml
-+    yamllint
-+  ];
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    sha256 = "sha256-/+rKGPYTLovgjTGL2F/pWzlUy1tY207yuJz3Xdhm1hg=";
++  };
++
 +  nativeBuildInputs = [
-+    setuptools-scm
++    pkgs.rustc
++    pkgs.cargo
++    setuptools-rust
++    rustPlatform.cargoSetupHook
++  ];
++  propagatedBuildInputs = with python3Packages; [
++    cffi
++    glean-parser
 +  ];
 +
-+  checkInputs = [
-+    python3Packages.pytestCheckHook
-+  ];
-+  disabledTests = [
-+    # https://bugzilla.mozilla.org/show_bug.cgi?id=1741668
-+    "test_validate_ping"
-+  ];
-+
-+  pythonImportsCheck = [ "glean_parser" ];
++  pythonImportsCheck = [ "glean" ];
 +
 +  meta = with lib; {
-+    description = "Tools for parsing the metadata for Mozilla's glean telemetry SDK";
-+    homepage = "https://github.com/mozilla/glean_parser";
++    description = "Modern cross-platform telemetry client libraries and are a part of the Glean project";
++    homepage = "https://mozilla.github.io/glean/book/index.html";
 +    license = licenses.mpl20;
 +    maintainers = [ maintainers.kvark ];
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 87b06b9eb148..6e733af61eed 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3126,6 +3126,10 @@ in {
+ 
+   glcontext = callPackage ../development/python-modules/glcontext { };
+ 
++  glean-parser = callPackage ../development/python-modules/glean-parser { };
++
++  glean-sdk = callPackage ../development/python-modules/glean-sdk { };
++
+   glfw = callPackage ../development/python-modules/glfw { };
+ 
+   glob2 = callPackage ../development/python-modules/glob2 { };
+@@ -7533,6 +7537,8 @@ in {
+ 
+   python-gvm = callPackage ../development/python-modules/python-gvm { };
+ 
++  python-hglib = callPackage ../development/python-modules/python-hglib { };
++
+   python-hosts = callPackage ../development/python-modules/python-hosts { };
+ 
+   python-hpilo = callPackage ../development/python-modules/python-hpilo { };
