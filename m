@@ -1,29 +1,19 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] retroarch: 1.8.5 -> 1.9.2
-Date: Wed, 17 Nov 2021 16:01:24 +0000
-Message-ID: <146295.rc751388329@nixpkgs.nixlore.dev>
-In-Reply-To: <146295.rc751368064@nixpkgs.nixlore.dev>
-References: <146295@nixpkgs.nixlore.dev> <146295.rc751368064@nixpkgs.nixlore.dev>
+Subject: Re: create a libretro maintainers team?
+Date: Wed, 17 Nov 2021 16:03:38 +0000
+Message-ID: <146402.c971723223@nixpkgs.nixlore.dev>
+In-Reply-To: <146402@nixpkgs.nixlore.dev>
+References: <146402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146295#discussion_r751388329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146402#issuecomment-971723223
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-> @@ -558,77 +437,47 @@ in with lib.licenses;
-> [...]
-> -    src = fetchRetro {
-> -      repo = core + "-libretro";
-> -      rev = "e5d4a934c60adc6d42a3f87319312aad89595a15";
-> -      sha256 = "1zn63yqyrsnsk196v5f3nm7cx41mvsm3icpis1yxbma2r3dk3f89";
-> -    };
->      description = "Port of MAME ~2000 to libretro";
-> -    license = gpl2Plus;
-> +    license = "MAME";
+> I started working on standardizing how cores are included in `retroarch` as well, using `withPackages` instead of config options. I thought this would be a good idea.
 
-This is also how other cores not affected by this PR is using it: https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/emulators/retroarch/cores.nix#L808
+Nice. I was going to do it on #146295 too but since there is already so many changes happening on it I decided to not do and leave for another PR.
 
-Also, AFAIK `lib.licenses` only includes open-source licenses. So MAME license is a no-go.
+Gladly to know that someone else is doing it.
