@@ -1,42 +1,54 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mariadb: revert to using fetchurl
-Date: Wed, 17 Nov 2021 07:47:21 +0000
-Message-ID: <146352.patch.6253ab088a21@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mariadb: fix darwin build
+Date: Wed, 17 Nov 2021 07:47:22 +0000
+Message-ID: <146352.patch.86db5fef7bfd@nixpkgs.nixlore.dev>
 In-Reply-To: <146352@nixpkgs.nixlore.dev>
 References: <146352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146352/commits/6253ab088a212aefd8ead666241b051e48bf2aaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146352/commits/86db5fef7bfdfaca6055b1242a7265ab4436b11f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unlike the `fetchzip`, the `fetchurl` allows for tarballs to be backed
-up to tarballs.nixos.org.
 ---
- pkgs/servers/sql/mariadb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/sql/mariadb/default.nix                 |  5 ++++-
+ .../mariadb/macos-MDEV-26769-regression-fix.patch    | 12 ++++++++++++
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/servers/sql/mariadb/macos-MDEV-26769-regression-fix.patch
 
 diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 0034a831bfe2..c1e97a81c741 100644
+index c1e97a81c741..90fa78351286 100644
 --- a/pkgs/servers/sql/mariadb/default.nix
 +++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchzip, fetchFromGitHub, cmake, pkg-config, makeWrapper, ncurses, nixosTests
-+{ lib, stdenv, fetchurl, fetchFromGitHub, cmake, pkg-config, makeWrapper, ncurses, nixosTests
- , libiconv, openssl, pcre2, boost, judy, bison, libxml2, libkrb5, linux-pam, curl
- , libaio, libevent, jemalloc, cracklib, systemd, perl
- , bzip2, lz4, lzo, snappy, xz, zlib, zstd
-@@ -24,9 +24,9 @@ mariadb = server // {
- common = rec { # attributes common to both builds
-   version = "10.6.5";
+@@ -44,7 +44,10 @@ common = rec { # attributes common to both builds
  
--  src = fetchzip {
-+  src = fetchurl {
-     url = "https://downloads.mariadb.com/MariaDB/mariadb-${version}/source/mariadb-${version}.tar.gz";
--    sha256 = "0rvcllbplgn92kr5n3qxfasnsqc8cn9ijm01fb7i7j2p9zxnfhig";
-+    sha256 = "sha256-4L4EBCjZpCqLtL0iG1Z/8lIs1vqJBjhic9pPA8XCCo8=";
-   };
+   patches = [
+     ./cmake-includedir.patch
+-  ];
++  ]
++  # Fixes a build issue as documented on
++  # https://jira.mariadb.org/browse/MDEV-26769?focusedCommentId=206073&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-206073
++  ++ lib.optional (!stdenv.isLinux) ./macos-MDEV-26769-regression-fix.patch;
  
-   nativeBuildInputs = [ cmake pkg-config ]
+   cmakeFlags = [
+     "-DBUILD_CONFIG=mysql_release"
+diff --git a/pkgs/servers/sql/mariadb/macos-MDEV-26769-regression-fix.patch b/pkgs/servers/sql/mariadb/macos-MDEV-26769-regression-fix.patch
+new file mode 100644
+index 000000000000..8c0e6f78e287
+--- /dev/null
++++ b/pkgs/servers/sql/mariadb/macos-MDEV-26769-regression-fix.patch
+@@ -0,0 +1,12 @@
++diff -ru a/storage/innobase/include/buf0types.h b/storage/innobase/include/buf0types.h
++--- a/storage/innobase/include/buf0types.h	2021-11-17 02:37:32.000000000 -0500
+++++ b/storage/innobase/include/buf0types.h	2021-11-17 02:38:50.000000000 -0500
++@@ -179,7 +179,7 @@
++ #include "sux_lock.h"
++ 
++ #ifdef SUX_LOCK_GENERIC
++-class page_hash_latch : private rw_lock
+++class page_hash_latch : public rw_lock
++ {
++   /** Wait for a shared lock */
++   void read_lock_wait();
