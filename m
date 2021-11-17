@@ -1,24 +1,17 @@
-From: "gergelyfabian" <gergelyfabian@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Bazel: PATH differs between ctx.actions.run and ctx.actions.run_shell
-Date: Wed, 17 Nov 2021 10:29:49 +0000
-Message-ID: <94222.c971443279@nixpkgs.nixlore.dev>
+Date: Wed, 17 Nov 2021 11:41:00 +0000
+Message-ID: <94222.c971495344@nixpkgs.nixlore.dev>
 In-Reply-To: <94222@nixpkgs.nixlore.dev>
 References: <94222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94222#issuecomment-971443279
-X-GitHub-Login: gergelyfabian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94222#issuecomment-971495344
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In our case, we had an implementation of the following rule:
+>  There is a parameter for `run()`, called `use_default_shell_env` that you can set to `True`:
 
-https://github.com/lucidsoftware/rules_play_routes/blob/9e425415f60035fd23ec3b275d94d33208d1796e/play-routes/play-routes.bzl#L50-L62
-
-This rule uses `run()` instead of `run_shell()`, but it does not have access to shell environment (I guess this is expected, but only made evident when using Nix).
-There is a parameter for `run()`, called `use_default_shell_env` that you can set to `True`:
-
-https://docs.bazel.build/versions/main/skylark/lib/actions.html#run
-
-Once this is True, Nix doesn't experience the reported problem any more. I guess any rule implementations, that use `run()` and also depend on the shell environment should set this option.
+We have found in the past that `use_default_shell_env = True` causes frequent cache invalidation as it invalidates build actions whenever an env-var like `PATH` changes. See e.g. https://github.com/tweag/rules_haskell/issues/1096. In that specific case we worked around the issue by providing standard shell tools through a Bazel toolchain that is imported from Nix in a controlled way using `rules_sh`. See https://github.com/tweag/rules_haskell/pull/1136 and https://github.com/tweag/rules_haskell/pull/1143. `rules_sh` has since been factored out into a standalone rule set https://github.com/tweag/rules_sh with Nix integration implemented in [`rules_nixpkgs`](https://github.com/tweag/rules_nixpkgs/#nixpkgs_sh_posix_configure).
