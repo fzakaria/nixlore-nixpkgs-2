@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: YouTube tab crashes in recent Firefox (nixpkgs build only)
-Date: Wed, 17 Nov 2021 13:15:12 +0000
-Message-ID: <146382.c971570535@nixpkgs.nixlore.dev>
-In-Reply-To: <146382@nixpkgs.nixlore.dev>
-References: <146382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/locate: exclude by default version control systems and .cache
+Date: Wed, 17 Nov 2021 13:17:01 +0000
+Message-ID: <146344.r808572431@nixpkgs.nixlore.dev>
+In-Reply-To: <146344@nixpkgs.nixlore.dev>
+References: <146344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146382#issuecomment-971570535
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146344#pullrequestreview-808572431
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly this bug? https://bugzilla.mozilla.org/show_bug.cgi?id=1682698
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
