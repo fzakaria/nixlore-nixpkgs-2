@@ -1,65 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heisenbridge: relax mautrix constraint, enable tests
-Date: Wed, 17 Nov 2021 22:01:54 +0000
-Message-ID: <146436.patch.c6aad1b6d377@nixpkgs.nixlore.dev>
-In-Reply-To: <146436@nixpkgs.nixlore.dev>
-References: <146436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tumpa: wrapQtAppsHook
+Date: Wed, 17 Nov 2021 22:02:45 +0000
+Message-ID: <146437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146436/commits/c6aad1b6d37754fa8fe1378b6d13918e6ee4e3b1
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146437
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And migrate to buildPythonApplication, as heisenbridge is not a library.
----
- pkgs/servers/heisenbridge/default.nix | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
-index c03b0ba8846d..f9f2c1ce7bf7 100644
---- a/pkgs/servers/heisenbridge/default.nix
-+++ b/pkgs/servers/heisenbridge/default.nix
-@@ -1,16 +1,23 @@
--{ lib, fetchurl, python3Packages }:
-+{ lib, fetchFromGitHub, python3Packages }:
- 
--python3Packages.buildPythonPackage rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "heisenbridge";
-   version = "1.6.0";
- 
--  # Use the release tarball because it has the version set correctly using the
--  # version.txt file.
--  src = fetchurl {
--    url = "https://github.com/hifi/heisenbridge/releases/download/v${version}/heisenbridge-${version}.tar.gz";
--    sha256 = "sha256-NhHMReY48lg1FhJlCRjRiSpy+9bDLtIV+j+zX8GZcL4=";
-+  src = fetchFromGitHub {
-+    owner = "hifi";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-Q7xqKjAUBHh87VAgsgDOCPDINDh0yUdr3UoUlLqJr5k=";
-   };
- 
-+  postPatch = ''
-+    echo "${version}" > heisenbridge/version.txt
-+
-+    substituteInPlace setup.cfg \
-+      --replace "mautrix >=0.10.5, <0.11" "mautrix >=0.10.5, <0.12"
-+  '';
-+
-   propagatedBuildInputs = with python3Packages; [
-     aiohttp
-     irc
-@@ -19,6 +26,10 @@ python3Packages.buildPythonPackage rec {
-     pyyaml
-   ];
- 
-+  checkInputs = with python3Packages; [
-+    pytestCheckHook
-+  ];
-+
-   meta = with lib; {
-     description = "A bouncer-style Matrix-IRC bridge.";
-     homepage = "https://github.com/hifi/heisenbridge";
+###### Motivation for this change
+
+- fix `qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""`
+  with wrapQtAppsHook
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146437
+base-commit: fdd6f7cc531722705141120dff6bc024e55d435c
