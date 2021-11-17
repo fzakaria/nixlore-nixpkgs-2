@@ -1,42 +1,39 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] R: fix build on Darwin
-Date: Wed, 17 Nov 2021 10:05:30 +0000
-Message-ID: <146378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] R: fix build on Darwin
+Date: Wed, 17 Nov 2021 10:05:31 +0000
+Message-ID: <146378.patch.7a5f0ec2d11c@nixpkgs.nixlore.dev>
+In-Reply-To: <146378@nixpkgs.nixlore.dev>
+References: <146378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146378/commits/7a5f0ec2d11cd715acb05d4634e8d28c17811c75
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix build on Darwin (see #146131).
-
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes #146131.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146378
-base-commit: 406ecf60740b3d5f4841d49e4b84d59943cfdc92
+ pkgs/applications/science/math/R/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 0a9a976f18a3..815d108ce412 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -33,11 +33,15 @@ stdenv.mkDerivation rec {
+     ./no-usr-local-search-paths.patch
+   ];
+ 
++  # Test of the examples for package 'tcltk' fails in Darwin sandbox. See:
++  # https://github.com/NixOS/nixpkgs/issues/146131
+   prePatch = lib.optionalString stdenv.isDarwin ''
+     substituteInPlace configure \
+       --replace "-install_name libRblas.dylib" "-install_name $out/lib/R/lib/libRblas.dylib" \
+       --replace "-install_name libRlapack.dylib" "-install_name $out/lib/R/lib/libRlapack.dylib" \
+       --replace "-install_name libR.dylib" "-install_name $out/lib/R/lib/libR.dylib"
++    substituteInPlace tests/Examples/Makefile.in \
++      --replace "test-Examples: test-Examples-Base" "test-Examples:" # do not test the examples
+   '';
+ 
+   dontDisableStatic = static;
