@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome2.ORBit2: explicitly disable build parallelism due to missing depends
-Date: Wed, 17 Nov 2021 01:00:16 +0000
-Message-ID: <142605.merged.1637110816@nixpkgs.nixlore.dev>
-In-Reply-To: <142605@nixpkgs.nixlore.dev>
-References: <142605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ascii-image-converter: init at 1.11.0
+Date: Wed, 17 Nov 2021 01:05:18 +0000
+Message-ID: <142643.c971000012@nixpkgs.nixlore.dev>
+In-Reply-To: <142643@nixpkgs.nixlore.dev>
+References: <142643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142605
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142643#issuecomment-971000012
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1914e823d379d2c062d79467c63abf59d5ffecd0.
+Result of `nixpkgs-review pr 142643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ascii-image-converter
