@@ -1,40 +1,38 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoneminder: 1.36.8 -> 1.36.10
-Date: Wed, 17 Nov 2021 03:57:59 +0000
-Message-ID: <146348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoneminder: 1.36.8 -> 1.36.10
+Date: Wed, 17 Nov 2021 03:58:00 +0000
+Message-ID: <146348.patch.3fd2a1aa397e@nixpkgs.nixlore.dev>
+In-Reply-To: <146348@nixpkgs.nixlore.dev>
+References: <146348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146348/commits/3fd2a1aa397ed2116f4e287813f140b4b5604e5f
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146348
-base-commit: 7a9682ad1283e41353ef35e93faeb26b4e43104a
+ pkgs/servers/zoneminder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
+index 3aed72eb8b8d..b0828de006f7 100644
+--- a/pkgs/servers/zoneminder/default.nix
++++ b/pkgs/servers/zoneminder/default.nix
+@@ -78,13 +78,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "zoneminder";
+-  version = "1.36.8";
++  version = "1.36.10";
+ 
+   src = fetchFromGitHub {
+     owner  = "ZoneMinder";
+     repo   = "zoneminder";
+     rev    = version;
+-    sha256 = "sha256-UUpq4CCZq+EwVNGsLCQuVWdY3yoGw977AaMk1iJ6a5U=";
++    sha256 = "sha256-MmBnbVDitKOctPe2dNe1sMNNs/qEYGVq3UMJxAkLlCc=";
+     fetchSubmodules = true;
+   };
+ 
