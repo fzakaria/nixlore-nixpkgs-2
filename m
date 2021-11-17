@@ -1,64 +1,38 @@
-From: "GTrunSec" <gtrunsec@hardenedlinux.org>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nomad: add flag of plugin-dir
-Date: Wed, 17 Nov 2021 23:43:16 +0000
-Message-ID: <146445.patch.6a1fdd60e6e7@nixpkgs.nixlore.dev>
-In-Reply-To: <146445@nixpkgs.nixlore.dev>
-References: <146445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-facebook: 0.3.1 -> 0.3.2
+Date: Wed, 17 Nov 2021 23:47:05 +0000
+Message-ID: <146446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146445/commits/6a1fdd60e6e74f7ae85a647eb7552fd9591640ab
-X-GitHub-Login: GTrunSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146446
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/nomad.nix | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
-index 3bd15bd5c808..43333af5e2fe 100644
---- a/nixos/modules/services/networking/nomad.nix
-+++ b/nixos/modules/services/networking/nomad.nix
-@@ -51,7 +51,7 @@ in
- 
-       extraSettingsPaths = mkOption {
-         type = types.listOf types.path;
--        default = [];
-+        default = [ ];
-         description = ''
-           Additional settings paths used to configure nomad. These can be files or directories.
-         '';
-@@ -60,9 +60,21 @@ in
-         '';
-       };
- 
-+      extraSettingsPlugins = mkOption {
-+        type = types.listOf (types.either types.package types.path);
-+        default = [ ];
-+        description = ''
-+          Additional plugins dir used to configure nomad.
-+        '';
-+        example = literalExpression ''
-+          [ "<pluginDir>" "pkgs.<plugins-name>"]
-+        '';
-+      };
-+
-+
-       settings = mkOption {
-         type = format.type;
--        default = {};
-+        default = { };
-         description = ''
-           Configuration for Nomad. See the <link xlink:href="https://www.nomadproject.io/docs/configuration">documentation</link>
-           for supported values.
-@@ -128,7 +140,8 @@ in
-           DynamicUser = cfg.dropPrivileges;
-           ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-           ExecStart = "${cfg.package}/bin/nomad agent -config=/etc/nomad.json" +
--            concatMapStrings (path: " -config=${path}") cfg.extraSettingsPaths;
-+            concatMapStrings (path: " -config=${path}") cfg.extraSettingsPaths +
-+            concatMapStrings (path: " -plugin-dir=${path}/bin") cfg.extraSettingsPlugins;
-           KillMode = "process";
-           KillSignal = "SIGINT";
-           LimitNOFILE = 65536;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146446
+base-commit: b3ab506e72f8cd627e3ab9068eb1c5ce561ce681
