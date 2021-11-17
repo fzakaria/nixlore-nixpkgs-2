@@ -1,15 +1,17 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmrig: add kernel module msr
-Date: Wed, 17 Nov 2021 21:21:19 +0000
-Message-ID: <146422.c972049545@nixpkgs.nixlore.dev>
-In-Reply-To: <146422@nixpkgs.nixlore.dev>
-References: <146422@nixpkgs.nixlore.dev>
+Subject: Re: mdns resolution only works on the second try
+Date: Wed, 17 Nov 2021 21:27:53 +0000
+Message-ID: <146406.c972060038@nixpkgs.nixlore.dev>
+In-Reply-To: <146406@nixpkgs.nixlore.dev>
+References: <146406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146422#issuecomment-972049545
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146406#issuecomment-972060038
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed the hardening and added a comment explaining why it runs as `root`. Talking with members of the monero mining community I was informed that most of them just run the software as `sudo`, so I guess that it might be nice to leverage the responsibility to the end-user.
+omg, here is another completely crazy fact:
+
+If, when calling `getaddrinfo`, I hint `ai_family = AF_INET` instead of `AF_UNSPEC`, everything starts to work. Why? Because there is a special case in glibc for when `ai_family = AF_INET` and `AI_CANONNAME` unset – instead of sending `GETAI` to nscd, it sends `GETHOSTBYNAME`, which succeeds, even without a PTR record.
