@@ -1,17 +1,15 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: add support for custom scanners
-Date: Tue, 16 Nov 2021 18:45:49 +0000
-Message-ID: <139553.c970564663@nixpkgs.nixlore.dev>
-In-Reply-To: <139553@nixpkgs.nixlore.dev>
-References: <139553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polylith: 0.1.0-alpha9 -> 0.2.12-alpha
+Date: Wed, 17 Nov 2021 00:19:43 +0000
+Message-ID: <139463.c970912294@nixpkgs.nixlore.dev>
+In-Reply-To: <139463@nixpkgs.nixlore.dev>
+References: <139463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139553#issuecomment-970564663
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139463#issuecomment-970912294
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there was a literalExample here so eval fails
-
-🤦‍♂️ nice catch, thanks!
+Closing as this was already made on https://github.com/NixOS/nixpkgs/commit/063fde88482a8c78205e16f8dc4d29b3f98857dd
