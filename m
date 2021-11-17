@@ -1,15 +1,39 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mdns resolution only works on the second try
-Date: Wed, 17 Nov 2021 20:29:11 +0000
-Message-ID: <146406.c971966357@nixpkgs.nixlore.dev>
-In-Reply-To: <146406@nixpkgs.nixlore.dev>
-References: <146406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.weasyprint: 52 -> 53.4
+Date: Wed, 17 Nov 2021 20:32:37 +0000
+Message-ID: <146315.c971971607@nixpkgs.nixlore.dev>
+In-Reply-To: <146315@nixpkgs.nixlore.dev>
+References: <146315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146406#issuecomment-971966357
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146315#issuecomment-971971607
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest news is that I replaced umdns with avahi on the router and it all... seems to work somehow? Although there are still no mdns queries whatsoever :/.
+I can't explain why it's happening now but wasn't before:
+```______________________________ test_font_stretch _______________________________
+
+    @assert_no_logs
+    def test_font_stretch():
+        page, = render_pages('''
+          <style>
+            p { float: left; font-family: %s }
+          </style>
+          <p>Hello, world!</p>
+          <p style="font-stretch: condensed">Hello, world!</p>
+        ''' % SANS_FONTS)
+        html, = page.children
+        body, = html.children
+        p_1, p_2 = body.children
+        normal = p_1.width
+        condensed = p_2.width
+>       assert condensed < normal
+E       assert 101.1953125 < 101.1953125
+
+/build/weasyprint-53.4/tests/layout/test_inline.py:654: AssertionError
+```
+`python38Packages.weasyprint` on nixos x86_64.
+
+Edit: and macos 10.15
