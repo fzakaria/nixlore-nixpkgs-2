@@ -1,27 +1,21 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Package the (Pop!_OS) COSMIC Desktop Environment
-Date: Tue, 16 Nov 2021 20:49:15 +0000
-Message-ID: <144411.rc750650456@nixpkgs.nixlore.dev>
-In-Reply-To: <144411.rc746095836@nixpkgs.nixlore.dev>
-References: <144411@nixpkgs.nixlore.dev> <144411.rc746095836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-language-server: 2021-05-20 -> 2021-09-08, use buildDotnetModule
+Date: Wed, 17 Nov 2021 03:36:15 +0000
+Message-ID: <144165.c971144701@nixpkgs.nixlore.dev>
+In-Reply-To: <144165@nixpkgs.nixlore.dev>
+References: <144165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144411#discussion_r750650456
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144165#issuecomment-971144701
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/core/pop-desktop-widget/default.nix b/pkgs/desktops/gnome/core/pop-desktop-widget/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    name = "${pname}-${version}";
-> +    hash = "sha256-/Sa/eImZZ+XeeCJueZOEhAmz0MA9yjW58jbFmXk4HL0=";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config glib rustPlatform.cargoSetupHook rustPlatform.rust.cargo ];
-> +  buildInputs = [ gst_all_1.gstreamer gtk3 libhandy ];
-> +
-> +  installFlags = [ "prefix=" "DESTDIR=$(out)" ];
+**Reminder: Please review!**
 
-Fixed :+1:
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
