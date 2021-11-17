@@ -1,15 +1,29 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 5.14.16 -> 5.15.2
-Date: Wed, 17 Nov 2021 04:14:21 +0000
-Message-ID: <146304.c971164424@nixpkgs.nixlore.dev>
-In-Reply-To: <146304@nixpkgs.nixlore.dev>
-References: <146304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ueforth: init
+Date: Wed, 17 Nov 2021 04:24:33 +0000
+Message-ID: <146235.rc750871917@nixpkgs.nixlore.dev>
+In-Reply-To: <146235.patch.e680e4d44041@nixpkgs.nixlore.dev>
+References: <146235@nixpkgs.nixlore.dev> <146235.patch.e680e4d44041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146304#issuecomment-971164424
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146235#discussion_r750871917
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm working on the fix, will push to this branch soon
+> diff --git a/pkgs/development/interpreters/ueforth/default.nix b/pkgs/development/interpreters/ueforth/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  REVISION = "830e6b40d7d3a4c67302c65359c4989e2ff5a5de";
+> +in stdenv.mkDerivation {
+> +  name = "ueforth";
+> +  inherit REVISION;
+> +  src = fetchFromGitHub {
+> +    owner = "flagxor";
+> +    repo = "eforth";
+> +    rev = REVISION;
+
+```suggestion
+    rev = "830e6b40d7d3a4c67302c65359c4989e2ff5a5de";
+```
