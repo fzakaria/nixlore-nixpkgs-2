@@ -1,17 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] retroarch: 1.8.5 -> 1.9.2
-Date: Wed, 17 Nov 2021 23:09:41 +0000
-Message-ID: <146295.c972243307@nixpkgs.nixlore.dev>
-In-Reply-To: <146295@nixpkgs.nixlore.dev>
-References: <146295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trytond: 6.0.8 -> 6.2.0
+Date: Wed, 17 Nov 2021 23:12:10 +0000
+Message-ID: <146432.r809245514@nixpkgs.nixlore.dev>
+In-Reply-To: <146432@nixpkgs.nixlore.dev>
+References: <146432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146295#issuecomment-972243307
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146432#pullrequestreview-809245514
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Got `play` to build. Tried to run a game and it simply locked up my desktop, but maybe someone else will have more luck.
+Approved.
 
-Should fix this issue: https://github.com/NixOS/nixpkgs/issues/108988
+LGTM
+
+Result of nixpkgs-review pr 146432 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.trytond
+- trytond (python39Packages.trytond)
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
