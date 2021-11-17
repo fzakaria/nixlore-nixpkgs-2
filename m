@@ -1,18 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hercules-ci-agent: 0.8.3 -> 0.8.4
-Date: Wed, 17 Nov 2021 17:02:20 +0000
-Message-ID: <146398.c971775948@nixpkgs.nixlore.dev>
-In-Reply-To: <146398@nixpkgs.nixlore.dev>
-References: <146398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/rtsp-simple-server: init
+Date: Wed, 17 Nov 2021 17:03:32 +0000
+Message-ID: <146329.rc751446909@nixpkgs.nixlore.dev>
+In-Reply-To: <146329.rc750792062@nixpkgs.nixlore.dev>
+References: <146329@nixpkgs.nixlore.dev> <146329.rc750792062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146398#issuecomment-971775948
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146329#discussion_r751446909
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @maralorn.
-(2) seems likely, so it seems best to wait for the next haskell-updates cycle.
+> diff --git a/nixos/modules/services/video/rtsp-simple-server.nix b/nixos/modules/services/video/rtsp-simple-server.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  };
+> +
+> +  config = mkIf (cfg.enable) {
+> +    environment.etc."rtsp-simple-server.yaml".source = format.generate "rtsp-simple-server.yaml" cfg.settings;
+> +
+> +    systemd.services.rtsp-simple-server = {
+> +      environment = cfg.env;
+> +      reloadIfChanged = true;
 
-If anyone is in a hurry, they can pin the branch or cherry-pick the changes.
+> By referencing the path in the nix store in ExecStart that gives your .service file a string that changes whenever the configuration file changes.
+
+yes but wouldn't that restart the app instead of reloading it?
+
+also need to check again if app might actually be smart enough to figure out the symlink changed
