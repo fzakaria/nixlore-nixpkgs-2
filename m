@@ -1,15 +1,15 @@
-From: "mourogurt" <mourogurt@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: YouTube tab crashes in recent Firefox (nixpkgs build only)
-Date: Wed, 17 Nov 2021 18:44:42 +0000
-Message-ID: <146382.c971868023@nixpkgs.nixlore.dev>
-In-Reply-To: <146382@nixpkgs.nixlore.dev>
-References: <146382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmp: use pname and version
+Date: Wed, 17 Nov 2021 18:45:59 +0000
+Message-ID: <146306.c971869001@nixpkgs.nixlore.dev>
+In-Reply-To: <146306@nixpkgs.nixlore.dev>
+References: <146306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146382#issuecomment-971868023
-X-GitHub-Login: mourogurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146306#issuecomment-971869001
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also happening for me (using nixpkgs.firefox).
+Here you go, that's also valid IMO
