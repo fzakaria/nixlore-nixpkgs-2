@@ -1,15 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmrig: add services.xmrig to module-list.nix
-Date: Wed, 17 Nov 2021 16:05:48 +0000
-Message-ID: <146400.merged.1637165148@nixpkgs.nixlore.dev>
-In-Reply-To: <146400@nixpkgs.nixlore.dev>
-References: <146400@nixpkgs.nixlore.dev>
+Subject: Re: zram: modprobe: ERROR: could not insert 'zram': Invalid argument
+Date: Wed, 17 Nov 2021 16:11:25 +0000
+Message-ID: <146383.c971730285@nixpkgs.nixlore.dev>
+In-Reply-To: <146383@nixpkgs.nixlore.dev>
+References: <146383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146400
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146383#issuecomment-971730285
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d3404ac25e47a3f8dc516a0c65c15ad47e28d45.
+find doesn't work with symlinks
+
+fd with -L does 
+```
+fd -L "zram" /run/booted-system/kernel-modules
+/run/booted-system/kernel-modules/lib/modules/5.14.14-xanmod2-cacule/kernel/drivers/block/zram
+/run/booted-system/kernel-modules/lib/modules/5.14.14-xanmod2-cacule/kernel/drivers/block/zram/zram.ko.xz
+```
