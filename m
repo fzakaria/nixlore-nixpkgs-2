@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libdeltachat: 1.64.0 -> 1.65.0
-Date: Wed, 17 Nov 2021 02:55:48 +0000
-Message-ID: <146201.rc750843987@nixpkgs.nixlore.dev>
-In-Reply-To: <146201.patch.83e069f05caa@nixpkgs.nixlore.dev>
-References: <146201@nixpkgs.nixlore.dev> <146201.patch.83e069f05caa@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_krane:_2.3.0_=E2=86=92_2.3.1?=
+Date: Wed, 17 Nov 2021 02:57:24 +0000
+Message-ID: <146204.merged.1637117844@nixpkgs.nixlore.dev>
+In-Reply-To: <146204@nixpkgs.nixlore.dev>
+References: <146204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146201#discussion_r750843987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146204
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/update.sh b/pkgs/applications/networking/instant-messengers/deltachat-desktop/update.sh
-> @@ -13,17 +13,20 @@ rev=$(
-> [...]
-> -sed -e "s#\\bversion = \".*\"#version = \"$ver\"#" \
-> -    -e "s#\\bsha256 = \".*\"#sha256 = \"$sha256\"#" \
-> -    -i default.nix
-> +tac default.nix \
-> +    | sed -e "0,/version = \".*\"/s//version = \"$ver\"/" \
-> +          -e "0,/sha256 = \".*\"/s//sha256 = \"$sha256\"/" \
-> +    | tac \
-> +    | sponge default.nix
-
-Sponge is missing in the nix-shell.
+Merged into master as 0bc9b346ca48a550e8b71599b2b3aa9dd523b8be.
