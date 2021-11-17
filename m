@@ -1,42 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gau: 1.2.0 -> 2.0.6
-Date: Wed, 17 Nov 2021 09:50:12 +0000
-Message-ID: <146375.patch.98e19d03331e@nixpkgs.nixlore.dev>
-In-Reply-To: <146375@nixpkgs.nixlore.dev>
-References: <146375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.plugwise: 0.14.5 -> 0.15.2
+Date: Wed, 17 Nov 2021 09:57:21 +0000
+Message-ID: <146376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146375/commits/98e19d03331e311516e5800a0c4776e88faa656a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146376
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gau/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.15.2
 
-diff --git a/pkgs/tools/security/gau/default.nix b/pkgs/tools/security/gau/default.nix
-index fec4e4e013b5..95d5f228c803 100644
---- a/pkgs/tools/security/gau/default.nix
-+++ b/pkgs/tools/security/gau/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "gau";
--  version = "1.2.0";
-+  version = "2.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "lc";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-hUIUDDP9NtMmJXj5GCD/ISUUcx5prKCVVFztff9txoU=";
-+    sha256 = "sha256-d9Cfd2KD+ymGnzOjlVQkSm3XBamoJIUKQLnRZzSDBtk=";
-   };
- 
--  vendorSha256 = "sha256-WMoFbqtBMcjTWX51mEMzpgDEAndCElldNqjG27yXd2w=";
-+  vendorSha256 = "sha256-u5ketxHPwZN2mV0uTgwJbY+ImusGZ9GTTmFAGvdH5yA=";
- 
-   meta = with lib; {
-     description = "Tool to fetch known URLs";
+https://github.com/plugwise/python-plugwise/releases/tag/v0.15.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146376
+base-commit: 754a73ae320587e988ac8b1e1896ec1a03b9cc43
