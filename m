@@ -1,19 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "tomhoule" <tomhoule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: create a libretro maintainers team?
-Date: Wed, 17 Nov 2021 16:03:38 +0000
-Message-ID: <146402.c971723223@nixpkgs.nixlore.dev>
-In-Reply-To: <146402@nixpkgs.nixlore.dev>
-References: <146402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma: 3.4.0 -> 3.5.0
+Date: Wed, 17 Nov 2021 16:03:39 +0000
+Message-ID: <146244.r808797755@nixpkgs.nixlore.dev>
+In-Reply-To: <146244@nixpkgs.nixlore.dev>
+References: <146244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146402#issuecomment-971723223
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146244#pullrequestreview-808797755
+X-GitHub-Login: tomhoule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I started working on standardizing how cores are included in `retroarch` as well, using `withPackages` instead of config options. I thought this would be a good idea.
+Approved.
 
-Nice. I was going to do it on #146295 too but since there is already so many changes happening on it I decided to not do and leave for another PR.
-
-Gladly to know that someone else is doing it.
+Reviewed-by: tomhoule <tomhoule@users.noreply.github.com>
