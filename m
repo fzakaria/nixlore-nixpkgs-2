@@ -1,29 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: let overrideAttrs accept attrset OR function
-Date: Wed, 17 Nov 2021 13:13:09 +0000
-Message-ID: <146347.rc751227229@nixpkgs.nixlore.dev>
-In-Reply-To: <146347.patch.074d047507f8@nixpkgs.nixlore.dev>
-References: <146347@nixpkgs.nixlore.dev> <146347.patch.074d047507f8@nixpkgs.nixlore.dev>
+Subject: Re: YouTube tab crashes in recent Firefox (nixpkgs build only)
+Date: Wed, 17 Nov 2021 13:15:12 +0000
+Message-ID: <146382.c971570535@nixpkgs.nixlore.dev>
+In-Reply-To: <146382@nixpkgs.nixlore.dev>
+References: <146382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146347#discussion_r751227229
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146382#issuecomment-971570535
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -378,7 +378,12 @@ in
-> [...]
->    ({
-> -     overrideAttrs = f: stdenv.mkDerivation (attrs // (f attrs));
-> +      overrideAttrs = f: let
-> +        f' =
-> +          if builtins.typeOf f == "set"
-> +          then (if lib.hasAttr "__functor" f then f else (_: f))
-> +          else f;
-> +      in stdenv.mkDerivation (attrs // (f' attrs));
-
-If you inline `f' attrs`, you can save some envs and closures.
-According to the performance [report](https://github.com/NixOS/nixpkgs/pull/146347/checks?check_run_id=4235404519), `gc-heapSize` is up by 0.09%.
-It seems fairly minor but these things add up, so I like to keep an eye out for changes to frequently called code.
+Possibly this bug? https://bugzilla.mozilla.org/show_bug.cgi?id=1682698
