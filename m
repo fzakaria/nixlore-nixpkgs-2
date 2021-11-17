@@ -1,27 +1,15 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmrig: add kernel module msr
-Date: Wed, 17 Nov 2021 20:55:03 +0000
-Message-ID: <146422.rc751628909@nixpkgs.nixlore.dev>
-In-Reply-To: <146422.rc751560367@nixpkgs.nixlore.dev>
-References: <146422@nixpkgs.nixlore.dev> <146422.rc751560367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpd: 0.23.2 -> 0.23.4
+Date: Wed, 17 Nov 2021 20:57:24 +0000
+Message-ID: <146412.c972009890@nixpkgs.nixlore.dev>
+In-Reply-To: <146412@nixpkgs.nixlore.dev>
+References: <146412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146422#discussion_r751628909
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146412#issuecomment-972009890
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
-> @@ -51,14 +51,15 @@ with lib;
-> [...]
->      systemd.services.xmrig = {
->        wantedBy = [ "multi-user.target" ];
->        after = [ "network.target" ];
->        description = "XMRig Mining Software Service";
->        serviceConfig = {
->          ExecStartPre = "${cfg.package}/bin/xmrig --config=${configFile} --dry-run";
->          ExecStart = "${cfg.package}/bin/xmrig --config=${configFile}";
-> -        DynamicUser = true;
-
-I'm not sure how I'd go about implementing this... Should I copy-paste this snippet or include from the source code?
+Here: 00e9a2b17a9b4112e59768dc11381f525e90fa84
