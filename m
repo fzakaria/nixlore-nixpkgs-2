@@ -1,40 +1,44 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyscard: fix tests on darwin
-Date: Wed, 17 Nov 2021 20:23:52 +0000
-Message-ID: <146428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyscard: fix tests on darwin
+Date: Wed, 17 Nov 2021 20:23:53 +0000
+Message-ID: <146428.patch.3fa96c615f60@nixpkgs.nixlore.dev>
+In-Reply-To: <146428@nixpkgs.nixlore.dev>
+References: <146428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146428/commits/3fa96c615f600b979f0f65387746e8fcd661b09f
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #144627 @NixOS/nixos-release-managers
-
-Responsive upstream fixed this: https://github.com/LudovicRousseau/pyscard/issues/120
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146428
-base-commit: d01431f9104c9bd0177911c7743da50c95041b39
+ pkgs/development/python-modules/pyscard/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
+index caa5e4e24405..9efc461cec2b 100644
+--- a/pkgs/development/python-modules/pyscard/default.nix
++++ b/pkgs/development/python-modules/pyscard/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchPypi, buildPythonPackage, swig, pcsclite, PCSC }:
++{ lib, stdenv, fetchpatch, fetchPypi, buildPythonPackage, swig, pcsclite, PCSC }:
+ 
+ let
+   # Package does not support configuring the pcsc library.
+@@ -14,6 +14,15 @@ buildPythonPackage rec {
+     sha256 = "05de0579c42b4eb433903aa2fb327d4821ebac262434b6584da18ed72053fd9e";
+   };
+ 
++  patches = [
++    # present in master - remove after 2.0.2
++    (fetchpatch {
++      name = "darwin-typo-test-fix.patch";
++      url = "https://github.com/LudovicRousseau/pyscard/commit/ce842fcc76fd61b8b6948d0b07306d82ad1ec12a.patch";
++      sha256 = "0wsaj87wp9d2vnfzwncfxp2w95m0zhr7zpkmg5jccn06z52ihis3";
++    })
++  ];
++
+   postPatch = if withApplePCSC then ''
+     substituteInPlace smartcard/scard/winscarddll.c \
+       --replace "/System/Library/Frameworks/PCSC.framework/PCSC" \
