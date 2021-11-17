@@ -1,40 +1,32 @@
 From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] etcd: set nixos tests at symlinkjoin
-Date: Wed, 17 Nov 2021 01:06:39 +0000
-Message-ID: <146331.patch.94750bb69f70@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] etcd: fix ref in module
+Date: Wed, 17 Nov 2021 01:06:40 +0000
+Message-ID: <146331.patch.ed77d4e233bd@nixpkgs.nixlore.dev>
 In-Reply-To: <146331@nixpkgs.nixlore.dev>
 References: <146331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146331/commits/94750bb69f70b8a6b0bfc462f9225a71a31cdd6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146331/commits/ed77d4e233bd8daf245b4d0f1800c4822166bc92
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/etcd/3.5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/etcd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/etcd/3.5.nix b/pkgs/servers/etcd/3.5.nix
-index 643eafaa3534..6420ca87f3a5 100644
---- a/pkgs/servers/etcd/3.5.nix
-+++ b/pkgs/servers/etcd/3.5.nix
-@@ -39,8 +39,6 @@ let
-     ldflags = [ "-X go.etcd.io/etcd/api/v3/version.GitSHA=GitNotFound" ];
+diff --git a/nixos/modules/services/misc/etcd.nix b/nixos/modules/services/misc/etcd.nix
+index 6e165328bfb8..2658a31350fd 100644
+--- a/nixos/modules/services/misc/etcd.nix
++++ b/nixos/modules/services/misc/etcd.nix
+@@ -17,8 +17,8 @@ in {
  
-     meta = commonMeta;
--
--    passthru.tests = { inherit (nixosTests) etcd etcd-cluster; };
-   };
+     package = mkOption {
+       description = "Which etcd derivation to use.";
+-      default = pkgs.etcd;
+       type = types.package;
++      example = literalExpression "pkgs.etcd_3_5";
+     };
  
-   etcdutl = buildGoModule rec {
-@@ -76,6 +74,8 @@ symlinkJoin {
-   version = etcdVersion;
-   meta = commonMeta;
- 
-+  passthru.tests = { inherit (nixosTests) etcd etcd-cluster; };
-+
-   paths = [
-     etcdserver
-     etcdutl
+     name = mkOption {
