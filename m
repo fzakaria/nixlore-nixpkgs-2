@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/acme: 20.03 -> 20.09 regression with opensmtpd
-Date: Tue, 16 Nov 2021 12:22:26 +0000
-Message-ID: <101389.c970219012@nixpkgs.nixlore.dev>
-In-Reply-To: <101389@nixpkgs.nixlore.dev>
-References: <101389@nixpkgs.nixlore.dev>
+Subject: Re: "Bad file descriptor" and "Too many open files"
+Date: Wed, 17 Nov 2021 00:23:16 +0000
+Message-ID: <101459.c970917697@nixpkgs.nixlore.dev>
+In-Reply-To: <101459@nixpkgs.nixlore.dev>
+References: <101459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101389#issuecomment-970219012
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101459#issuecomment-970917697
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Fixed in https://github.com/NixOS/nixpkgs/commit/56d7e7492cbf2d61bd570f5b0a8015040e80aae9#diff-13a08bcc3b07f25e2a556c8a2bc57422cebb5657df91cb222e3d0b9645e99174
+
+We probably can't do anything about the macos issue
