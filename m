@@ -1,28 +1,40 @@
-From: "dejanr" <dejanr@users.noreply.github.com>
+From: "spacekookie" <spacekookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libx52: Saitek X52 Joystick driver
-Date: Wed, 17 Nov 2021 14:42:10 +0000
-Message-ID: <146396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs.pkgs.melpa-packages: 2021-11-17
+Date: Wed, 17 Nov 2021 14:48:32 +0000
+Message-ID: <146397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146396
-X-GitHub-Login: dejanr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146397
+X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Motivation for this change
 
-With the rise of gaming on linux. It would be great to add this joystick driver. 
+Updating melpa-packages to get access to the newly packaged `org-roam-ui`. I couldn't run the elpa update script because of a certificate error :thinking:
 
-I am not sure where to start from or how hard would it be to packaage this? Would it work something similar to this: [Packaging out-of-tree kernel modules
-](https://nixos.wiki/wiki/Linux_kernel)
+###### Things done
 
-**Metadata**
-
-* homepage URL: https://nirenjan.github.io/libx52/
-* source URL: https://github.com/nirenjan/libx52
-* license: gpl2
-* platforms: linux
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146396
+GitHub: https://github.com/NixOS/nixpkgs/pull/146397
+base-commit: 12fc0f19fefa9dff68bc3e0938b815ab8d89df90
