@@ -1,42 +1,64 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dendrite update to 0.5.1
-Date: Wed, 17 Nov 2021 18:20:30 +0000
-Message-ID: <146415@nixpkgs.nixlore.dev>
+Subject: nixos/xmrig: FAILED TO APPLY MSR MOD, HASHRATE WILL BE LOW
+Date: Wed, 17 Nov 2021 18:23:22 +0000
+Message-ID: <146416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146415
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146416
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+### Describe the bug
+When setting up the xmrig service, It displays the message `FAILED TO APPLY MSR MOD, HASHRATE WILL BE LOW`.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. 
+```nix
+services.xmrig = {
+  enable = true;
+  settings = {
+    "autosave" = true;
+    "cpu" = true;
+    "opencl" = false;
+    "cuda" = false;
+    "pools" = [
+      {
+        "url" = "pool.supportxmr.com:443";
+        # this wallet was created for this test
+        "user" = "42NedUjDoofPSLsras4DChFVgVVonqXFo7iVau6DcxQDKWWSracWfB1XtEprm1PyKw1BXLSkPcHcvjcddVDWSZBD5ZKTiEg";
+        "keepalive" = true;
+        "tls" = true;
+      }
+    ];
+  };
+};
+ ```
+2. `journalctl -u xmrig.service`
+3. See the output.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+### Expected behavior
+Not show this message.
 
-###### Project name
-`nix search` name: dendrite
+### Additional context
+I've tried the following:
 
-current version: 0.5.0
-desired version: 0.5.1
+1. Removing the `DynamicUser` attribute of the service;
+2. Adding both `boot.kernelParams = [ "msr.allow_writes=on" ];` and `environment.systemPackages = [ pkgs.msr-tools ];`
 
-###### Notify maintainers
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
-maintainers:
-@ma27
-@fadenb
-@mguentner
-@ekleog
-@ralith
-@mjlbach
-@dandellion
-@sumnerevans
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.2, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5pre20211007_844dd90`
+ - nixpkgs: `/etc/nix/channels/nixpkgs`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146415
+GitHub: https://github.com/NixOS/nixpkgs/issues/146416
