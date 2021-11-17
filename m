@@ -1,51 +1,65 @@
-From: "ylecornec" <ylecornec@users.noreply.github.com>
+From: "Yves-Stan Le Cornec" <yves.stan.lecornec@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Consistent PATH between ctx.actions.run and ctx.actions.run_shell
-Date: Wed, 17 Nov 2021 13:03:29 +0000
-Message-ID: <146389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] bazel_4: add default PATH for local actions if it is not set.
+Date: Wed, 17 Nov 2021 13:03:30 +0000
+Message-ID: <146389.patch.0cff50f78e53@nixpkgs.nixlore.dev>
+In-Reply-To: <146389@nixpkgs.nixlore.dev>
+References: <146389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146389/commits/0cff50f78e53bf557af7d0673c21d9916afaebc0
 X-GitHub-Login: ylecornec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR addresses issue #94222.
-It adds a Bazel patch that sets the `PATH` variable to `defaultShellPath` for local actions, when `PATH` is not set.
- 
-The second commit removes the `customBash` script in order to remove duplicates in `PATH` when `run_shell` is used. 
-(Since the `customBash` script always appends the `defaultShellPath` to `PATH`).
-
-###### We do not append things to `PATH` if it is already set anymore. 
-
-This is consistent with how other platforms behave (only use the default system environment if PATH is not set).
-
-So it may break builds that explicitly expect a different local environment (by setting `PATH` to `/usr/bin` for instance), but is more hermetic as we are less likely to accidentally use the `defaultShellPath` when developing on nix.
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/issues/94222
+fixup1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146389
-base-commit: 7f1a335b9a015e26106d7d9dfd413726c93292a3
+ .../bazel/bazel_4/actions_path.patch          | 21 +++++++++++++++++++
+ .../build-managers/bazel/bazel_4/default.nix  |  5 +++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_4/actions_path.patch
+
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_4/actions_path.patch b/pkgs/development/tools/build-managers/bazel/bazel_4/actions_path.patch
+new file mode 100644
+index 000000000000..bade7fdb7165
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/bazel/bazel_4/actions_path.patch
+@@ -0,0 +1,21 @@
++diff --git a/src/main/java/com/google/devtools/build/lib/exec/local/PosixLocalEnvProvider.java b/src/main/java/com/google/devtools/build/lib/exec/local/PosixLocalEnvProvider.java
++index 6fff2af..7e2877e 100755
++--- a/src/main/java/com/google/devtools/build/lib/exec/local/PosixLocalEnvProvider.java
+++++ b/src/main/java/com/google/devtools/build/lib/exec/local/PosixLocalEnvProvider.java
++@@ -47,6 +47,16 @@ public final class PosixLocalEnvProvider implements LocalEnvProvider {
++       Map<String, String> env, BinTools binTools, String fallbackTmpDir) {
++     ImmutableMap.Builder<String, String> result = ImmutableMap.builder();
++     result.putAll(Maps.filterKeys(env, k -> !k.equals("TMPDIR")));
+++
+++    // In case we are running on NixOS.
+++    // If bash is called with an unset PATH on this platform,
+++    // it will set it to /no-such-path and default tools will be missings.
+++    // See, https://github.com/NixOS/nixpkgs/issues/94222
+++    // So we ensure that minimal dependencies are present.
+++    if (!env.containsKey("PATH")){
+++        result.put("PATH", "@actionsPathPatch@");
+++    }
+++ 
++     String p = clientEnv.get("TMPDIR");
++     if (Strings.isNullOrEmpty(p)) {
++       // Do not use `fallbackTmpDir`, use `/tmp` instead. This way if the user didn't export TMPDIR
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
+index 3dd40ad1f8a4..09d967a599ae 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
+@@ -208,6 +208,11 @@ stdenv.mkDerivation rec {
+       strictActionEnvPatch = defaultShellPath;
+     })
+ 
++    (substituteAll {
++      src = ./actions_path.patch;
++      actionsPathPatch = defaultShellPath;
++    })
++
+     # bazel reads its system bazelrc in /etc
+     # override this path to a builtin one
+     (substituteAll {
