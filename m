@@ -1,17 +1,15 @@
-From: "tomhoule" <tomhoule@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma: 3.4.0 -> 3.5.0
-Date: Wed, 17 Nov 2021 16:03:39 +0000
-Message-ID: <146244.r808797755@nixpkgs.nixlore.dev>
-In-Reply-To: <146244@nixpkgs.nixlore.dev>
-References: <146244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.lapack: re-enabled
+Date: Wed, 17 Nov 2021 16:03:44 +0000
+Message-ID: <146231.c971723306@nixpkgs.nixlore.dev>
+In-Reply-To: <146231@nixpkgs.nixlore.dev>
+References: <146231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146244#pullrequestreview-808797755
-X-GitHub-Login: tomhoule
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146231#issuecomment-971723306
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tomhoule <tomhoule@users.noreply.github.com>
+hmm, doesn't look like it. Mine was to do with allowbroken or some such. No idea what this is....
