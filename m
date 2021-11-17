@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] la-capitaine-icon-theme: init at 0.6.2
-Date: Wed, 17 Nov 2021 15:39:16 +0000
-Message-ID: <146163.merged.1637163556@nixpkgs.nixlore.dev>
-In-Reply-To: <146163@nixpkgs.nixlore.dev>
-References: <146163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zookeeper: jdk8 -> jdk11_headless
+Date: Wed, 17 Nov 2021 15:39:39 +0000
+Message-ID: <146387.r808764267@nixpkgs.nixlore.dev>
+In-Reply-To: <146387@nixpkgs.nixlore.dev>
+References: <146387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146163
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146387#pullrequestreview-808764267
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34fdd877ea9cca8bc21edf557ae2ed7690a29bf3.
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
