@@ -1,58 +1,41 @@
-From: "rkjnsn" <rkjnsn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Redshift tray applet has no icon in Xfce
-Date: Wed, 17 Nov 2021 21:58:40 +0000
-Message-ID: <146435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heisenbridge: relax mautrix constraint, enable tests
+Date: Wed, 17 Nov 2021 22:01:53 +0000
+Message-ID: <146436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146435
-X-GitHub-Login: rkjnsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146436
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+And migrate to buildPythonApplication, as heisenbridge is not a library.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Log into an Xfce session. (I have not tested other environments, so this may reproduce elsewhere, as well.)
-2. Install redshift. (I've tested installing both as a system package and as a user package.)
-3. Launch redshift-gtk. (Tested both manually and via the home-manager service.)
-4. Observe that a blank space appears in the tray. Clicking it shows the redshift menu, which works, but there is no indicator icon.
+###### Motivation for this change
+Breakage due to mautrix version bump.
 
-### Expected behavior
-The tray applet should have an indicator icon showing whether redshift is currently enabled.
+###### Things done
 
-### Screenshots
-![Screenshot_2021-11-17_13-13-09-cropped](https://user-images.githubusercontent.com/7364197/142285002-89103678-1334-494e-b760-397e31f47c3b.png)
-
-### Additional information
-I also tried installed the package from the unstable channel under my user, with the same result.
-
-### Notify maintainers
-
-@yegortimoshenko @globin
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[rkjnsn@rkjnsn-laptop-nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.79, NixOS, 21.05.4116.46251a79f75 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"home-manager-21.05, nixos-21.05.4116.46251a79f75"`
- - channels(rkjnsn): `"nixos-unstable-21.11pre331460.931ab058daa"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146435
+GitHub: https://github.com/NixOS/nixpkgs/pull/146436
+base-commit: 7fad01d9d5a3f82081c00fb57918d64145dc904c
