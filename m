@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-msrv: add rustup to propagatedBuildInputs
-Date: Wed, 17 Nov 2021 16:36:06 +0000
-Message-ID: <146258.r808840199@nixpkgs.nixlore.dev>
-In-Reply-To: <146258@nixpkgs.nixlore.dev>
-References: <146258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 190 -> 192
+Date: Wed, 17 Nov 2021 16:36:10 +0000
+Message-ID: <146167.merged.1637166970@nixpkgs.nixlore.dev>
+In-Reply-To: <146167@nixpkgs.nixlore.dev>
+References: <146167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146258#pullrequestreview-808840199
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146167
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Merged into master as 80e6ae766ae5d928da056dee74b747660f6c1178.
