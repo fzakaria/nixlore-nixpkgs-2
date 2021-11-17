@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: revert bad update
-Date: Wed, 17 Nov 2021 15:19:37 +0000
-Message-ID: <146342.c971682368@nixpkgs.nixlore.dev>
-In-Reply-To: <146342@nixpkgs.nixlore.dev>
-References: <146342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] retroarch: 1.8.5 -> 1.9.2
+Date: Wed, 17 Nov 2021 15:21:35 +0000
+Message-ID: <146295.c971684128@nixpkgs.nixlore.dev>
+In-Reply-To: <146295@nixpkgs.nixlore.dev>
+References: <146295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146342#issuecomment-971682368
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146295#issuecomment-971684128
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps it'll be better to run `update.py` again?
+> retroarch,libretro: add myself as maintainer
 
-Does `update.py` redownload everything to compute the hash or only the plugins that were actually updated?
+Can we spark up a `libretro` team of maintainers? I'd join that.
