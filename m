@@ -1,40 +1,65 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotify-desktop: init at 1.2.0
-Date: Wed, 17 Nov 2021 02:50:13 +0000
-Message-ID: <146341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotify-desktop: init at 1.2.0
+Date: Wed, 17 Nov 2021 02:50:14 +0000
+Message-ID: <146341.patch.38f51c213c83@nixpkgs.nixlore.dev>
+In-Reply-To: <146341@nixpkgs.nixlore.dev>
+References: <146341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146341/commits/38f51c213c83eeb4cf5bdecfe442c19be2ca8181
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes https://github.com/NixOS/nixpkgs/issues/141552
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146341
-base-commit: 6601a9e3855876bbddccff692ff5216444a99bc7
+ pkgs/tools/misc/gotify-desktop/default.nix | 26 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/misc/gotify-desktop/default.nix
+
+diff --git a/pkgs/tools/misc/gotify-desktop/default.nix b/pkgs/tools/misc/gotify-desktop/default.nix
+new file mode 100644
+index 000000000000..350f29ec52b0
+--- /dev/null
++++ b/pkgs/tools/misc/gotify-desktop/default.nix
+@@ -0,0 +1,26 @@
++{ lib, fetchFromGitHub, rustPlatform, openssl, pkg-config}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "gotify-desktop";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "desbma";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-QQpZeXFv8BqFOQ+7ANWmtsgNlMakAL2ML4rlG2cFZJE=";
++  };
++
++  cargoSha256 = "sha256-zcSAsI/yGGJer7SPKDKZ6NQ3UgTdBcDighS6VTNITMo=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  meta = with lib; {
++    description = "Small Gotify daemon to send messages as desktop notifications";
++    homepage = "https://github.com/desbma/gotify-desktop";
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.bryanasdev000 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 06b7f496ace6..e90acd721f07 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3068,6 +3068,8 @@ with pkgs;
+ 
+   gotify-cli = callPackage ../tools/misc/gotify-cli { };
+ 
++  gotify-desktop = callPackage ../tools/misc/gotify-desktop { };
++
+   gping = callPackage ../tools/networking/gping { };
+ 
+   gpu-burn = callPackage ../applications/misc/gpu-burn { };
