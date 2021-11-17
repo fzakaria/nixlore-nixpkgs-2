@@ -1,133 +1,45 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups-brother-hll2350dw: init at 4.0.0-1
-Date: Wed, 17 Nov 2021 18:38:22 +0000
-Message-ID: <146417.patch.d367848af117@nixpkgs.nixlore.dev>
-In-Reply-To: <146417@nixpkgs.nixlore.dev>
-References: <146417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/mtp: init
+Date: Wed, 17 Nov 2021 18:40:37 +0000
+Message-ID: <146084.c971865114@nixpkgs.nixlore.dev>
+In-Reply-To: <146084@nixpkgs.nixlore.dev>
+References: <146084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146417/commits/d367848af1178432dfb4fd54c07d16f63f891ec3
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146084#issuecomment-971865114
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/drivers/hll2350dw/default.nix | 94 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 96 insertions(+)
- create mode 100644 pkgs/misc/cups/drivers/hll2350dw/default.nix
+> Approach & implementation seem reasonable, however the test is currently failing for me (on your branch):
+>
+> ```
+> client # qemu-system-x86_64: usb-mtp: file monitoring init failed: File monitoring not available on this platform
+> client # 10+0 records in
+> client # 10+0 records out
+> client # 10485760 bytes (10 MB, 10 MiB) copied, 0.181539 s, 57.8 MB/s
+> client # ls: cannot access '/run/user/0/gvfs/*/testFile10M': No such file or directory
+> client: output:
+> cleanup
+> kill machine (pid 6)
+> client # qemu-system-x86_64: terminating on signal 15 from pid 4 (/nix/store/8dxxjbiyxwkvh53q5kh6nydla2anacgi-python3-3.9.6/bin/python3)
+> (0.01 seconds)
+> Traceback (most recent call last):
+>   File "/nix/store/6w9rwx6y58r9i3jfh8lq7fi6gdbq59bg-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 1334, in <module>
+>     driver.run_tests()
+>   File "/nix/store/6w9rwx6y58r9i3jfh8lq7fi6gdbq59bg-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 1210, in run_tests
+>     self.test_script()
+>   File "/nix/store/6w9rwx6y58r9i3jfh8lq7fi6gdbq59bg-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 1206, in test_script
+>     exec(self.tests, symbols, None)
+>   File "<string>", line 4, in <module>
+>   File "/nix/store/6w9rwx6y58r9i3jfh8lq7fi6gdbq59bg-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 640, in succeed
+>     raise Exception(
+> Exception: command `/nix/store/822ngckji6dyy597fy10b7wxvv8yysc3-gvfsTest.sh >&2` failed (exit code 2)
+> error: build of '/nix/store/nqwag7rjm8r3mn6smzfa7gs22p1fk54w-vm-test-run-mtp.drv' on 'ssh-ng://builder-ng' failed: error: builder for '/nix/store/nqwag7rjm8r3mn6smzfa7gs22p1fk54w-vm-test-run-mtp.drv' failed with exit code 1
+> error: builder for '/nix/store/nqwag7rjm8r3mn6smzfa7gs22p1fk54w-vm-test-run-mtp.drv' failed with exit code 1
+> ```
+>
+> @ofborg test mtp
 
-diff --git a/pkgs/misc/cups/drivers/hll2350dw/default.nix b/pkgs/misc/cups/drivers/hll2350dw/default.nix
-new file mode 100644
-index 000000000000..3fd0c0fbac09
---- /dev/null
-+++ b/pkgs/misc/cups/drivers/hll2350dw/default.nix
-@@ -0,0 +1,94 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, dpkg
-+, autoPatchelfHook
-+, makeWrapper
-+, perl
-+, gnused
-+, ghostscript
-+, file
-+, coreutils
-+, gnugrep
-+, which
-+}:
-+
-+let
-+  arches = [ "x86_64" "i686" "armv7l" ];
-+
-+  runtimeDeps = [
-+    ghostscript
-+    file
-+    gnused
-+    gnugrep
-+    coreutils
-+    which
-+  ];
-+in
-+
-+stdenv.mkDerivation rec {
-+  pname = "cups-brother-hll2350dw";
-+  version = "4.0.0-1";
-+
-+  nativeBuildInputs = [ dpkg makeWrapper autoPatchelfHook ];
-+  buildInputs = [ perl ];
-+
-+  dontUnpack = true;
-+
-+  src = fetchurl {
-+    url = "https://download.brother.com/welcome/dlf103566/hll2350dwpdrv-${version}.i386.deb";
-+    sha256 = "0b7hhln105agc3rwpi7cjlx5nf4d2yk9iksahdv3725nnd06lg46";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    dpkg-deb -x $src $out
-+
-+    # delete unnecessary files for the current architecture
-+  '' + lib.concatMapStrings (arch: ''
-+    echo Deleting files for ${arch}
-+    rm -r "$out/opt/brother/Printers/HLL2350DW/lpd/${arch}"
-+  '') (builtins.filter (arch: arch != stdenv.hostPlatform.linuxArch) arches) + ''
-+
-+      # bundled scripts don't understand the arch subdirectories for some reason
-+      ln -s \
-+        "$out/opt/brother/Printers/HLL2350DW/lpd/${stdenv.hostPlatform.linuxArch}/"* \
-+        "$out/opt/brother/Printers/HLL2350DW/lpd/"
-+
-+      # Fix global references and replace auto discovery mechanism with hardcoded values
-+      substituteInPlace $out/opt/brother/Printers/HLL2350DW/lpd/lpdfilter \
-+        --replace /opt "$out/opt" \
-+        --replace "my \$BR_PRT_PATH =" "my \$BR_PRT_PATH = \"$out/opt/brother/Printers/HLL2350DW\"; #" \
-+        --replace "PRINTER =~" "PRINTER = \"HLL2350DW\"; #"
-+
-+      # Make sure all executables have the necessary runtime dependencies available
-+      find "$out" -executable -and -type f | while read file; do
-+        wrapProgram "$file" --prefix PATH : "${lib.makeBinPath runtimeDeps}"
-+      done
-+
-+      # Symlink filter and ppd into a location where CUPS will discover it
-+      mkdir -p $out/lib/cups/filter
-+      mkdir -p $out/share/cups/model
-+
-+      ln -s \
-+        $out/opt/brother/Printers/HLL2350DW/lpd/lpdfilter \
-+        $out/lib/cups/filter/brother_lpdwrapper_HLL2350DW
-+
-+      ln -s \
-+        $out/opt/brother/Printers/HLL2350DW/cupswrapper/brother-HLL2350DW-cups-en.ppd \
-+        $out/share/cups/model/
-+
-+      runHook postInstall
-+    '';
-+
-+  meta = with lib; {
-+    homepage = "http://www.brother.com/";
-+    description = "Brother HL-L2350DW printer driver";
-+    license = licenses.unfree;
-+    platforms = builtins.map (arch: "${arch}-linux") arches;
-+    downloadPage = "https://support.brother.com/g/b/downloadlist.aspx?c=us_ot&lang=en&prod=hll2350dw_us_eu_as&os=128";
-+    maintainers = [ maintainers.sternenseemann ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1775134c2bde..d7041c1c05ba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32095,6 +32095,8 @@ with pkgs;
- 
-   cups-brother-hll2340dw = pkgsi686Linux.callPackage  ../misc/cups/drivers/hll2340dw { };
- 
-+  cups-brother-hll2350dw = callPackage  ../misc/cups/drivers/hll2350dw { };
-+
-   cups-drv-rastertosag-gdi = callPackage ../misc/cups/drivers/cups-drv-rastertosag-gdi { };
- 
-   # this driver ships with pre-compiled 32-bit binary libraries
+Yes, it fails because MTP functionality is broken in NixOS thanks to some regression, which is why I made this test. The breakage is expected. It will not break if you cherry-pick this commit into nixos-21.05.
