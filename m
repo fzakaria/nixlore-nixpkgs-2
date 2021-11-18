@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jgarte" <jgarte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update Electron
-Date: Thu, 18 Nov 2021 00:36:41 +0000
-Message-ID: <146356.merged.1637195801@nixpkgs.nixlore.dev>
-In-Reply-To: <146356@nixpkgs.nixlore.dev>
-References: <146356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svgcleaner: Remove deprecated package.
+Date: Thu, 18 Nov 2021 00:38:59 +0000
+Message-ID: <146452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146356
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146452
+X-GitHub-Login: jgarte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33af16dff4638aeaadf5a508f63a5bdadaa5d4d8.
+https://github.com/RazrFalcon/svgcleaner
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146452
+base-commit: a8076300647187e6383ed63894e4d98fd596f2bd
