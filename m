@@ -1,50 +1,63 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] stella: 6.5.3 -> 6.6
-Date: Thu, 18 Nov 2021 21:01:37 +0000
-Message-ID: <146535.patch.0d38cca78a57@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] wxSVG: 1.5.22 -> 1.5.23
+Date: Thu, 18 Nov 2021 21:01:38 +0000
+Message-ID: <146535.patch.2b310dd32bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <146535@nixpkgs.nixlore.dev>
 References: <146535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146535/commits/0d38cca78a576417f3fbcdb5921d28443399b2e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146535/commits/2b310dd32bf4dd984a5a0b9e6e026ac6a6c282c5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/stella/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/wxSVG/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix              | 2 +-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/emulators/stella/default.nix b/pkgs/misc/emulators/stella/default.nix
-index 73e5990e112e..212c06690468 100644
---- a/pkgs/misc/emulators/stella/default.nix
-+++ b/pkgs/misc/emulators/stella/default.nix
-@@ -7,19 +7,22 @@
+diff --git a/pkgs/development/libraries/wxSVG/default.nix b/pkgs/development/libraries/wxSVG/default.nix
+index f83f7e408977..05a4655b800f 100644
+--- a/pkgs/development/libraries/wxSVG/default.nix
++++ b/pkgs/development/libraries/wxSVG/default.nix
+@@ -11,16 +11,17 @@
  
  stdenv.mkDerivation rec {
-   pname = "stella";
--  version = "6.5.3";
-+  version = "6.6";
+   pname = "wxSVG";
+-  version = "1.5.22";
++  version = "1.5.23";
  
-   src = fetchFromGitHub {
-     owner = "stella-emu";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Y9rEh9PZalQNj+d7OXN/8z5P8Hti4R3c2RL1BY+J1y4=";
-+    hash = "sha256-+ZvSCnnoKGyToSFqUQOArolFdgUcBBFNjFw8aoVDkYI=";
+   src = fetchurl {
+     url = "mirror://sourceforge/project/wxsvg/wxsvg/${version}/wxsvg-${version}.tar.bz2";
+-    hash = "sha256-DeFozZ8MzTCbhkDBtuifKpBpg7wS7+dbDFzTDx6v9Sk=";
++    hash = "sha256-Pwc2H6zH0YzBmpQN1zx4FC7V7sOMFNmTqFvwwGHcq7k=";
    };
  
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ SDL2 ];
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
+   nativeBuildInputs = [
+     pkg-config
+   ];
++
+   buildInputs = [
+     cairo
+     ffmpeg
+@@ -39,5 +40,6 @@ stdenv.mkDerivation rec {
+     license = with licenses; gpl2Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = wxGTK.meta.platforms;
++    broken = stdenv.isDarwin;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 38f71bc5e163..6b63e5211c13 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20112,7 +20112,7 @@ with pkgs;
+   };
  
--  enableParallelBuilding = true;
-+  buildInputs = [
-+    SDL2
-+  ];
+   wxSVG = callPackage ../development/libraries/wxSVG {
+-    wxGTK = wxGTK30;
++    wxGTK = wxGTK30-gtk3;
+   };
  
-   meta = with lib;{
-     homepage = "https://stella-emu.github.io/";
+   wtk = callPackage ../development/libraries/wtk { };
