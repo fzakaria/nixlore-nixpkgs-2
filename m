@@ -1,56 +1,40 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/custom-ca: fix firefox test
-Date: Thu, 18 Nov 2021 21:50:03 +0000
-Message-ID: <146545.patch.a19b4efc77b7@nixpkgs.nixlore.dev>
-In-Reply-To: <146545@nixpkgs.nixlore.dev>
-References: <146545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mate.mozo: 1.26.0 -> 1.26.1
+Date: Thu, 18 Nov 2021 21:50:57 +0000
+Message-ID: <146546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146545/commits/a19b4efc77b76d5c66edb31e2ae285f5c1c3ca17
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146546
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- allocate more memory (yay!)
-- fix processes not being really killed
-- fix firefox process hanging
-- remove the p11-kit log: it's not really useful
----
- nixos/tests/custom-ca.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/custom-ca.nix b/nixos/tests/custom-ca.nix
-index 4480519c7edc..6ed3510dd2cc 100644
---- a/nixos/tests/custom-ca.nix
-+++ b/nixos/tests/custom-ca.nix
-@@ -82,7 +82,7 @@ in
-       # chromium-based browsers refuse to run as root
-       test-support.displayManager.auto.user = "alice";
-       # browsers may hang with the default memory
--      virtualisation.memorySize = 500;
-+      virtualisation.memorySize = 600;
- 
-       networking.hosts."127.0.0.1" = [ "good.example.com" "bad.example.com" ];
-       security.pki.certificateFiles = [ "${example-good-cert}/ca.crt" ];
-@@ -162,7 +162,7 @@ in
-         browser = command.split()[0]
-         with subtest("Good certificate is trusted in " + browser):
-             execute_as(
--                "alice", f"env P11_KIT_DEBUG=trust {command} https://good.example.com & >&2"
-+                "alice", f"{command} https://good.example.com >&2 &"
-             )
-             wait_for_window_as("alice", browser)
-             machine.wait_for_text("It works!")
-@@ -170,9 +170,9 @@ in
-             execute_as("alice", "xdotool key ctrl+w")  # close tab
- 
-         with subtest("Unknown CA is untrusted in " + browser):
--            execute_as("alice", f"{command} https://bad.example.com & >&2")
-+            execute_as("alice", f"{command} https://bad.example.com >&2 &")
-             machine.wait_for_text(error)
-             machine.screenshot("bad" + browser)
--            machine.succeed("pkill " + browser)
-+            machine.succeed("pkill -f " + browser)
-   '';
- })
+Update to version [1.26.1](https://github.com/mate-desktop/mozo/releases/tag/v1.26.1)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146546
+base-commit: aa64f174795bea025eb45b6c665d5cc9ceca24ee
