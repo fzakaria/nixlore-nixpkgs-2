@@ -1,25 +1,35 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetch-kde-qt.sh: use mirrorlist files to get sha256 sums
-Date: Thu, 18 Nov 2021 11:07:26 +0000
-Message-ID: <141876.c972764575@nixpkgs.nixlore.dev>
-In-Reply-To: <141876@nixpkgs.nixlore.dev>
-References: <141876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/agate: init
+Date: Thu, 18 Nov 2021 12:00:44 +0000
+Message-ID: <141650.c972801112@nixpkgs.nixlore.dev>
+In-Reply-To: <141650@nixpkgs.nixlore.dev>
+References: <141650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141876#issuecomment-972764575
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141650#issuecomment-972801112
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> example package?
-
+I've added this to my configuration:
 ```
-cd nixpkgs/pkgs
+imports = [ ./agate.nix ];
+services.agate.enable = true;
+services.agate.contentDir = "/path/to/gemini";
+services.agate.hostnames = [ "myhost.com" ];
+```
+But agate failed to start:
+```
+$ systemctl status agate
+● agate.service - Agate
+     Loaded: loaded (/etc/systemd/system/agate.service; enabled; vendor preset: enabled)
+     Active: activating (auto-restart) (Result: exit-code) since Thu 2021-11-18 10:58:08 MSK; 2s ago
+    Process: 235029 ExecStart=/nix/store/8wh259r9zs38yg0ilr2wd52f4x16wnfh-unit-script-agate-start/bin/agate-start (code=exited, status=1/FAILURE)
+   Main PID: 235029 (code=exited, status=1/FAILURE)
+         IP: 0B in, 0B out
+        CPU: 75ms
 
-grep -r -F -l fetch-kde-qt.sh | grep -v development/libraries/qt- | grep srcs.nix
-desktops/plasma-5/srcs.nix
-development/libraries/kde-frameworks/srcs.nix
-applications/kde/srcs.nix
-applications/plasma-mobile/srcs.nix
+Nov 18 10:58:08 hostname systemd[1]: agate.service: Main process exited, code=exited, status=1/FAILURE
+Nov 18 10:58:08 hostname systemd[1]: agate.service: Failed with result 'exit-code'.
 ```
