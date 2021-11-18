@@ -1,43 +1,31 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang: 24.1.5 -> 24.1.6
-Date: Thu, 18 Nov 2021 16:24:15 +0000
-Message-ID: <146496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang: 24.1.5 -> 24.1.6
+Date: Thu, 18 Nov 2021 16:24:16 +0000
+Message-ID: <146496.patch.cee13e210158@nixpkgs.nixlore.dev>
+In-Reply-To: <146496@nixpkgs.nixlore.dev>
+References: <146496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146496/commits/cee13e2101584591236ddf3ccef9c5b86290ceab
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-upstream update looks like an ssl update
-https://github.com/erlang/otp/releases/tag/OTP-24.1.6
-
-@NixOS/beam might be interested.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146496
-base-commit: 8ea3df51cd106cbde64692a7a54783758288e6db
+ pkgs/development/interpreters/erlang/R24.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/R24.nix b/pkgs/development/interpreters/erlang/R24.nix
+index 199189740c53..544bfbec5305 100644
+--- a/pkgs/development/interpreters/erlang/R24.nix
++++ b/pkgs/development/interpreters/erlang/R24.nix
+@@ -3,6 +3,6 @@
+ # How to obtain `sha256`:
+ # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
+ mkDerivation {
+-  version = "24.1.5";
+-  sha256 = "sha256-MSPoJpbL9WeERqCSh9fiw9jhJGssqolxudyURpiypb0=";
++  version = "24.1.6";
++  sha256 = "sha256-Jh9w3+ft1RZjmb4PriCmHPj0tgkx8LBFjsg1s4BGojs=";
+ }
