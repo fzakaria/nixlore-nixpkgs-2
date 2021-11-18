@@ -1,75 +1,39 @@
-From: "Sibi Prabakaran" <sibi@psibi.in>
+From: "ondt" <ondt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tgswitch: init at 0.5.378
-Date: Thu, 18 Nov 2021 17:02:37 +0000
-Message-ID: <146501.patch.a6abef6ed259@nixpkgs.nixlore.dev>
-In-Reply-To: <146501@nixpkgs.nixlore.dev>
-References: <146501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-crev: 0.20.1 -> 0.21.3
+Date: Thu, 18 Nov 2021 17:03:07 +0000
+Message-ID: <146502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146501/commits/a6abef6ed259cf2090b06470a6ad3d139e52417d
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146502
+X-GitHub-Login: ondt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add tgswitch which allows to easily manage different terragrunt
-versions for different projects.
+###### Motivation for this change
+Upstream fixed compatibility with Rust 2021 edition (https://github.com/crev-dev/cargo-crev/issues/422).
 
-Tested it locally on a NixOS machine:
+###### Things done
 
-```
-❯ tgswitch --help
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Usage: tgswitch [-hv] [-b value] [parameters ...]
- -b, --bin=value  Custom binary path. For example:
-                  /Users/username/bin/terragrunt
- -h, --help       displays help message
- -v, --version    displays the version of tgswitch
-Supply the terragrunt version as an argument, or choose from a menu
-```
 ---
- .../networking/cluster/tgswitch/default.nix   | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/tgswitch/default.nix
-
-diff --git a/pkgs/applications/networking/cluster/tgswitch/default.nix b/pkgs/applications/networking/cluster/tgswitch/default.nix
-new file mode 100644
-index 000000000000..9a1652f25d36
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/tgswitch/default.nix
-@@ -0,0 +1,21 @@
-+{ buildGoPackage, lib, fetchFromGitHub }:
-+buildGoPackage rec {
-+  pname = "tgswitch";
-+  version = "0.5.378";
-+
-+  src = fetchFromGitHub {
-+    owner = "warrensbox";
-+    repo = "tgswitch";
-+    rev = version;
-+    sha256 = "0q2aqh75acbpkmvkws0rl3d5dzq3sisy637c0x6cnc88h34g3n3i";
-+  };
-+
-+  goPackagePath = "github.com/warrensbox/tgswitch";
-+
-+  meta = with lib; {
-+    description = "A command line tool to switch between different versions of terragrunt";
-+    homepage = "https://github.com/warrensbox/tgswitch";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ psibi ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 54e162ecdcda..c6610810a2b1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33011,6 +33011,8 @@ with pkgs;
- 
-   tfswitch = callPackage ../applications/networking/cluster/tfswitch {};
- 
-+  tgswitch = callPackage ../applications/networking/cluster/tgswitch {};
-+
-   tilt = callPackage ../applications/networking/cluster/tilt {};
- 
-   timeular = callPackage ../applications/office/timeular {};
+GitHub: https://github.com/NixOS/nixpkgs/pull/146502
+base-commit: 7d2c9796cc30ae1bc3c41e6bc794581e57ace45a
