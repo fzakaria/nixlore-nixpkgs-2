@@ -1,22 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kristall: fix build on darwin
-Date: Thu, 18 Nov 2021 21:48:23 +0000
-Message-ID: <146531.c973299457@nixpkgs.nixlore.dev>
-In-Reply-To: <146531@nixpkgs.nixlore.dev>
-References: <146531@nixpkgs.nixlore.dev>
+Date: Thu, 18 Nov 2021 21:49:18 +0000
+Message-ID: <146531.rc752651265@nixpkgs.nixlore.dev>
+In-Reply-To: <146531.patch.e40599d46b5e@nixpkgs.nixlore.dev>
+References: <146531@nixpkgs.nixlore.dev> <146531.patch.e40599d46b5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146531#issuecomment-973299457
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146531#discussion_r752651265
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't build for me on nixos x86_64 now:
+> diff --git a/pkgs/applications/networking/browsers/kristall/default.nix b/pkgs/applications/networking/browsers/kristall/default.nix
+> @@ -1,31 +1,44 @@
+> [...]
+>    };
+> 
+> -  buildInputs = [ qtbase qtmultimedia ];
+> +  postPatch = lib.optionalString stdenv.cc.isClang ''
+> +    sed -i '1i #include <errno.h>' src/browsertab.cpp
+> +  '';
+> +
+> +  nativeBuildInputs = [ qmake ];
 
-```
-builder for '/nix/store/gcqv40a037lm05a8jqv62yjizm2cp6ka-kristall-0.3.drv' failed with exit code 1; last 3 log lines:
-  qmakePrePhase
-  qtPreHook
-  Error: wrapQtAppsHook is not used, and dontWrapQtApps is not set.
+```suggestion
+  nativeBuildInputs = [ wrapQtAppsHook qmake ];
 ```
