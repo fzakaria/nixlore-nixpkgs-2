@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.importlib-metadata: 4.8.1 -> 4.8.2
-Date: Thu, 18 Nov 2021 18:40:53 +0000
-Message-ID: <146489.c973151693@nixpkgs.nixlore.dev>
-In-Reply-To: <146489@nixpkgs.nixlore.dev>
-References: <146489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/libinput: improve docs, add module tests
+Date: Thu, 18 Nov 2021 18:43:50 +0000
+Message-ID: <146123.c973153985@nixpkgs.nixlore.dev>
+In-Reply-To: <146123@nixpkgs.nixlore.dev>
+References: <146123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146489#issuecomment-973151693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146123#issuecomment-973153985
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cole-h ofborg didn't go off here. Is this any help for you or should I just start it manually?
+Sorry, I was quite busy. Since no one else looked at this my limited knowledge about tests needs to be enough that this is looking good.
