@@ -1,31 +1,17 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "titanous" <titanous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bash: update patches
-Date: Thu, 18 Nov 2021 04:45:39 +0000
-Message-ID: <146463.patch.2ef62520d125@nixpkgs.nixlore.dev>
-In-Reply-To: <146463@nixpkgs.nixlore.dev>
-References: <146463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccextractor: fix build on x86_64-darwin
+Date: Thu, 18 Nov 2021 04:45:52 +0000
+Message-ID: <146462.r809465096@nixpkgs.nixlore.dev>
+In-Reply-To: <146462@nixpkgs.nixlore.dev>
+References: <146462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146463/commits/2ef62520d12591c7639bd293a6defed422b43936
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146462#pullrequestreview-809465096
+X-GitHub-Login: titanous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/bash/bash-5.1-patches.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/shells/bash/bash-5.1-patches.nix b/pkgs/shells/bash/bash-5.1-patches.nix
-index aa5ad75fbc70..e6e9461bcbef 100644
---- a/pkgs/shells/bash/bash-5.1-patches.nix
-+++ b/pkgs/shells/bash/bash-5.1-patches.nix
-@@ -9,4 +9,8 @@ patch: [
- (patch "006" "051x8wlwrqk0yr0zg378vh824iklfl5g9pkmcdf62qp8gn9pvqbm")
- (patch "007" "0fir80pp1gmlpadmqcgkrv4y119pc7xllchjzg05fd7px73viz5c")
- (patch "008" "1lfjgshk8i9vch92p5wgc9r90j3phw79aa7gbai89w183b2z6b7j")
-+(patch "009" "1vn36dzd9g4y1h3jiss6418crla0rbcd0d6wwsyv9d5l7aaxlp74")
-+(patch "010" "0amfmvbzsand7bdypylkjdpcp88fa3cplfshn7vyzv2ff2rdgj52")
-+(patch "011" "0yq24abb4fzfxqnwl20b330sxl9lr9ds0nc4yi30f81l94b1y6aq")
-+(patch "012" "165bff97ffih49vfs4mkr5w3z5gn1w6zfyrf773iajkw6v48kw8h")
- ]
+Reviewed-by: titanous <titanous@users.noreply.github.com>
