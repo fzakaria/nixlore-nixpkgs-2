@@ -1,40 +1,58 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python39Packages.{pydyf,weasyprint}: remove extra pytest, remove linting only tests, format to standard pythonPackages layout
-Date: Thu, 18 Nov 2021 17:51:06 +0000
-Message-ID: <146516@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Support XDG-conformant locations for the nix channels list
+Date: Thu, 18 Nov 2021 17:51:07 +0000
+Message-ID: <146515.patch.4229a068ff14@nixpkgs.nixlore.dev>
+In-Reply-To: <146515@nixpkgs.nixlore.dev>
+References: <146515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146516
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146515/commits/4229a068ff1409a7e5d8fa15f5091b3f6c8819d6
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-make python-unstable easier by not relying on linters for tests
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Ref: https://github.com/NixOS/nix/pull/5588
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146516
-base-commit: 479715923b1fde5b4abfd7851f88f1bf04f2e0db
+ nixos/modules/services/misc/nix-daemon.nix          | 2 +-
+ nixos/modules/virtualisation/amazon-init.nix        | 1 +
+ nixos/modules/virtualisation/digital-ocean-init.nix | 1 +
+ 3 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 4ea45888e5fc..7d6fd92163ba 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -636,7 +636,7 @@ in
+         install -m 0755 -d /nix/var/nix/{gcroots,profiles}/per-user
+ 
+         # Subscribe the root user to the NixOS channel by default.
+-        if [ ! -e "/root/.nix-channels" ]; then
++        if [ ! -e "/root/.nix-channels" ] && [ ! -e /root/.local/share/nix/channels ]; then
+             echo "${config.system.defaultChannel} nixos" > "/root/.nix-channels"
+         fi
+       '';
+diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
+index 4f2f8df90eb8..a13a9903dcb4 100644
+--- a/nixos/modules/virtualisation/amazon-init.nix
++++ b/nixos/modules/virtualisation/amazon-init.nix
+@@ -37,6 +37,7 @@ let
+         done < <(printf "%s\n" "$channels")
+ 
+         if [[ -n "$channels" ]]; then
++          # We don't use the new XDG location here to stay compatible with old Nix
+           printf "%s" "$channels" > /root/.nix-channels
+           nix-channel --update
+         fi
+diff --git a/nixos/modules/virtualisation/digital-ocean-init.nix b/nixos/modules/virtualisation/digital-ocean-init.nix
+index 4339d91de168..5b1067df3ed2 100644
+--- a/nixos/modules/virtualisation/digital-ocean-init.nix
++++ b/nixos/modules/virtualisation/digital-ocean-init.nix
+@@ -70,6 +70,7 @@ in {
+             done
+ 
+             if [[ -n "$channels" ]]; then
++              # We don't use the new XDG location here to stay compatible with old Nix
+               printf "%s" "$channels" > /root/.nix-channels
+               nix-channel --update
+             fi
