@@ -1,27 +1,19 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trinsic-cli: init at 1.1.0
-Date: Thu, 18 Nov 2021 13:51:58 +0000
-Message-ID: <146458.rc752260702@nixpkgs.nixlore.dev>
-In-Reply-To: <146458.patch.d87cb1d3c8e4@nixpkgs.nixlore.dev>
-References: <146458@nixpkgs.nixlore.dev> <146458.patch.d87cb1d3c8e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidy-viewer: 1.4.2 -> 1.4.3
+Date: Thu, 18 Nov 2021 13:55:49 +0000
+Message-ID: <146438.c972887285@nixpkgs.nixlore.dev>
+In-Reply-To: <146438@nixpkgs.nixlore.dev>
+References: <146438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146458#discussion_r752260702
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146438#issuecomment-972887285
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/trinsic-cli/default.nix b/pkgs/tools/admin/trinsic-cli/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    owner = "trinsic-id";
-> +    repo = "sdk";
-> +    sha256 = "sha256:04lq2yv8ifh75wl63g03yh7rw6i83vsrn5g6injqjlsa4g4c928d";
-> +  };
-> +
-> +  cargoSha256 = "b932fe848c9400f803cc242c6febd3119f3e2b5e4bdb1ed0ef9100b811e217fb";
-> +
-> +  preBuild = "cd ./cli";
+Result of `nixpkgs-review pr 146438` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If we are no longer extracting the source manually then it's cleaner to use `sourceRoot = "cli"`
+  1 package built:
+
+- tidy-viewer
