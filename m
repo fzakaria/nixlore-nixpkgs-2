@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qcs-api-client: 0.16.0 -> 0.18.0
-Date: Thu, 18 Nov 2021 21:14:09 +0000
-Message-ID: <146536.c973276555@nixpkgs.nixlore.dev>
-In-Reply-To: <146536@nixpkgs.nixlore.dev>
-References: <146536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] terraform-providers: various updates
+Date: Thu, 18 Nov 2021 21:16:13 +0000
+Message-ID: <146330.merged.1637270173@nixpkgs.nixlore.dev>
+In-Reply-To: <146330@nixpkgs.nixlore.dev>
+References: <146330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146536#issuecomment-973276555
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146330
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146536` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python38Packages.cirq
-- python38Packages.cirq-rigetti
-- python38Packages.pyquil
-- python38Packages.qcs-api-client
-- python39Packages.cirq
-- python39Packages.cirq-rigetti
-- python39Packages.pyquil
-- python39Packages.qcs-api-client
+Merged into master as 546a756e6868210f7d382b56e1148855e3097e4e.
