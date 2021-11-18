@@ -1,49 +1,25 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "HollowMan6" <HollowMan6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghcWithPackages: list missing targets with NCG available
-Date: Thu, 18 Nov 2021 15:34:59 +0000
-Message-ID: <146493.patch.571f3e504bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <146493@nixpkgs.nixlore.dev>
-References: <146493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.customize-ibus: init at 78
+Date: Thu, 18 Nov 2021 15:37:30 +0000
+Message-ID: <146353.rc752365123@nixpkgs.nixlore.dev>
+In-Reply-To: <146353.rc752223672@nixpkgs.nixlore.dev>
+References: <146353@nixpkgs.nixlore.dev> <146353.rc752223672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146493/commits/571f3e504bf504844e8705d52f8552d6b6d115d4
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146353#discussion_r752365123
+X-GitHub-Login: HollowMan6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on https://gitlab.haskell.org/ghc/ghc/-/wikis/platforms, although
-it sadly doesn't list when the backends were introduced.
+> diff --git a/pkgs/desktops/gnome/extensions/customize-ibus/default.nix b/pkgs/desktops/gnome/extensions/customize-ibus/default.nix
+> @@ -0,0 +1,41 @@
+> +{ lib, stdenv, fetchFromGitHub, gnome, gettext, glib, ibus }:
 
-* PowerPC, x86 (and x86_64) and Sparc have been supported for longer.
+> You need to somehow use it to have an effect (Nix is lazy). 
 
-* aarch64-darwin is new in 9.2.1 and backported to 8.10.5, 8.10.6 and
-  8.10.7 (check is dumb here since we'll grep for 8.10.7 anyways when
-  upgrading)
+OK, I see.
 
-Fixes ghcWithPackages failing to evaluate on aarch64-darwin because of
-missing support for the platform in LLVM 9's compiler-rt.
----
- .../haskell-modules/with-packages-wrapper.nix         | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+> On the other hand, we have little options other thane patching the source.
 
-diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-index 464590fde38c..7b85d01876ed 100644
---- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
-+++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-@@ -1,5 +1,14 @@
- { lib, stdenv, ghc, llvmPackages, packages, symlinkJoin, makeWrapper
--, withLLVM ? !(stdenv.targetPlatform.isx86_64 || stdenv.targetPlatform.isPowerPC)
-+# Include LLVM by default if GHC doesn't have native code generation support
-+# See https://gitlab.haskell.org/ghc/ghc/-/wikis/platforms
-+, withLLVM ? !(lib.any lib.id ([
-+    stdenv.targetPlatform.isx86
-+    stdenv.targetPlatform.isPowerPC
-+    stdenv.targetPlatform.isSparc
-+  ] ++ lib.optionals (lib.versionAtLeast ghc.version "9.2" || ghc.version == "8.10.7") [
-+    (stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isDarwin)
-+    # TODO(@sternenseemann): Is armv7a supported for iOS?
-+  ]))
- , postBuild ? ""
- , ghcLibdir ? null # only used by ghcjs, when resolving plugins
- }:
+Will look into it later, or just use a workaround to use IBus in the source code :-)
