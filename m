@@ -1,31 +1,39 @@
-From: "Igor Sharonov" <igsha@users.noreply.github.com>
+From: "GWspekulatius" <GWspekulatius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchgitlab: fix unexpected argument
-Date: Thu, 18 Nov 2021 19:34:48 +0000
-Message-ID: <146524.patch.80a1a44c70a9@nixpkgs.nixlore.dev>
-In-Reply-To: <146524@nixpkgs.nixlore.dev>
-References: <146524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/getty: remove serialSpeed option
+Date: Thu, 18 Nov 2021 19:40:52 +0000
+Message-ID: <146525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146524/commits/80a1a44c70a99e1f563be2659921962fb5c6432d
-X-GitHub-Login: igsha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146525
+X-GitHub-Login: GWspekulatius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchgitlab/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+In https://github.com/NixOS/nixpkgs/commit/ba42d639f16dc774f4fa661243b640b034d7be0a `--keep-baud` was added to the serial getty because it is expected that the baudrate is already initialized before the getty is started. Since then the `serialSpeed` option has no effect anymore. Therefore this PR removes it.
 
-diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
-index 9ee0b3ca3686..5c82a8f8587d 100644
---- a/pkgs/build-support/fetchgitlab/default.nix
-+++ b/pkgs/build-support/fetchgitlab/default.nix
-@@ -10,7 +10,7 @@ let
-   slug = lib.concatStringsSep "/" ((lib.optional (group != null) group) ++ [ owner repo ]);
-   escapedSlug = lib.replaceStrings [ "." "/" ] [ "%2E" "%2F" ] slug;
-   escapedRev = lib.replaceStrings [ "+" "%" "/" ] [ "%2B" "%25" "%2F" ] rev;
--  passthruAttrs = removeAttrs args [ "domain" "owner" "group" "repo" "rev" ];
-+  passthruAttrs = removeAttrs args [ "protocol" "domain" "owner" "group" "repo" "rev" ];
- 
-   useFetchGit = deepClone || fetchSubmodules || leaveDotGit;
-   fetcher = if useFetchGit then fetchgit else fetchzip;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146525
+base-commit: e4806bb4416f88c20f8be0b8ef9b5b09ff9022a6
