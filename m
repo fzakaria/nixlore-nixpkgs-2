@@ -1,43 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: fix start when recommendedOptimisation is off
-Date: Thu, 18 Nov 2021 20:48:32 +0000
-Message-ID: <146533.patch.9cb930ff687a@nixpkgs.nixlore.dev>
-In-Reply-To: <146533@nixpkgs.nixlore.dev>
-References: <146533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libphonenumber, pn: bump and fix build on darwin
+Date: Thu, 18 Nov 2021 20:49:42 +0000
+Message-ID: <146508.c973255527@nixpkgs.nixlore.dev>
+In-Reply-To: <146508@nixpkgs.nixlore.dev>
+References: <146508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146533/commits/9cb930ff687a6f5dc9d37477e50ad24aea38fd5f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146508#issuecomment-973255527
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also done by other distros for example Fedora https://bodhi.fedoraproject.org/updates/FEDORA-2020-78690e2cdd
----
- nixos/modules/services/web-servers/nginx/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 5717b86b3bea..96e45cfc4f77 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -79,6 +79,11 @@ let
-       # we use a list of mime types from the mailcap package, which is also
-       # used by most other Linux distributions by default.
-       include ${pkgs.mailcap}/etc/nginx/mime.types;
-+      # When recommendedOptimisation is disabled nginx fails to start because the mailmap mime.types database
-+      # contains 1026 enries and the default is only 1024. Setting to a higher number to remove the need to
-+      # overwrite it because nginx does not allow duplicated settings.
-+      types_hash_max_size 4096;
-+
-       include ${cfg.package}/conf/fastcgi.conf;
-       include ${cfg.package}/conf/uwsgi_params;
- 
-@@ -113,7 +118,6 @@ let
-         tcp_nopush on;
-         tcp_nodelay on;
-         keepalive_timeout 65;
--        types_hash_max_size 4096;
-       ''}
- 
-       ssl_protocols ${cfg.sslProtocols};
+Hmm... I think this might break `evolution-data-server` for me on aarch64-linux.
