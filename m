@@ -1,41 +1,40 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix Darwin build for cmigemo and skk-dict
-Date: Thu, 18 Nov 2021 18:52:09 +0000
-Message-ID: <146521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skk-dicts: fix Darwin build
+Date: Thu, 18 Nov 2021 18:52:10 +0000
+Message-ID: <146521.patch.443bb33421dc@nixpkgs.nixlore.dev>
+In-Reply-To: <146521@nixpkgs.nixlore.dev>
+References: <146521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146521/commits/443bb33421dc33ff8723b1de3a394f0553a71eb9
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes incorrect path to the `iconv` command.
-
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146521
-base-commit: da059cffc1eada2d25a7ef61a73597fc617f9337
+ pkgs/tools/inputmethods/skk/skk-dicts/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/inputmethods/skk/skk-dicts/default.nix b/pkgs/tools/inputmethods/skk/skk-dicts/default.nix
+index 385806e444c0..f20e2899f185 100644
+--- a/pkgs/tools/inputmethods/skk/skk-dicts/default.nix
++++ b/pkgs/tools/inputmethods/skk/skk-dicts/default.nix
+@@ -25,6 +25,8 @@ let
+     url = "https://raw.githubusercontent.com/skk-dev/dict/8b35d07a7d2044d48b063d2774d9f9d00bb7cb48/SKK-JISYO.assoc";
+     sha256 = "1smcbyv6srrhnpl7ic9nqds9nz3g2dgqngmhzkrdlwmvcpvakp1v";
+   };
++
++  iconvBin = if stdenv.isDarwin then libiconv else  buildPackages.stdenv.cc.libc;
+ in
+ 
+ stdenv.mkDerivation {
+@@ -49,7 +51,7 @@ stdenv.mkDerivation {
+     for src in $srcs; do
+       dst=$out/share/$(dictname $src)
+       echo ";;; -*- coding: utf-8 -*-" > $dst  # libskk requires this on the first line
+-      ${lib.getBin buildPackages.stdenv.cc.libc}/bin/iconv \
++      ${lib.getBin iconvBin}/bin/iconv \
+         -f EUC-JP -t UTF-8 $src | skkdic-expr2 >> $dst
+     done
+ 
