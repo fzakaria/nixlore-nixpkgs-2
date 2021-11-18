@@ -1,15 +1,26 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libphonenumber, pn: bump and fix build on darwin
-Date: Thu, 18 Nov 2021 21:13:26 +0000
-Message-ID: <146508.c973276028@nixpkgs.nixlore.dev>
-In-Reply-To: <146508@nixpkgs.nixlore.dev>
-References: <146508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qcs-api-client: 0.16.0 -> 0.18.0
+Date: Thu, 18 Nov 2021 21:14:09 +0000
+Message-ID: <146536.c973276555@nixpkgs.nixlore.dev>
+In-Reply-To: <146536@nixpkgs.nixlore.dev>
+References: <146536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146508#issuecomment-973276028
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146536#issuecomment-973276555
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope don't worry the version on `master` hates my machine too. False alarm.
+Result of `nixpkgs-review pr 146536` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python38Packages.cirq
+- python38Packages.cirq-rigetti
+- python38Packages.pyquil
+- python38Packages.qcs-api-client
+- python39Packages.cirq
+- python39Packages.cirq-rigetti
+- python39Packages.pyquil
+- python39Packages.qcs-api-client
