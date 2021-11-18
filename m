@@ -1,52 +1,22 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No icon with thunderbird 91.x
-Date: Thu, 18 Nov 2021 10:26:09 +0000
-Message-ID: <146478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pacvim: pull pending upstream inclusion fix for ncurses-6.3
+Date: Thu, 18 Nov 2021 10:34:33 +0000
+Message-ID: <146479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146478
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146479
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After migrating from thunderbird 78.14.0 to 91.2.1, the thunderbird icon in the task manager bar was replaced by a generic icon.
+Without the fix build on ncurses-6.3 fails as:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Migrating from thunderbird 78.14.0 to 91.2.1
-2. Restart machine
-
-### Expected behavior
-The task manager bar icon should remain.
-
-### Screenshots
-See the generic icon in the bottom left corner (between KeePassX and Firefox icons):
-![Screenshot_20211118_112240](https://user-images.githubusercontent.com/34766150/142397604-85ce3e7c-8055-438f-aafc-4225ba66f4b0.png)
-
-### Notify maintainers
-@yu-re-ka @taku0 @r-ryantm 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.79, NixOS, 21.05.4116.46251a79f75 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(myuser): `"home-manager-21.05"`
- - channels(root): `"nixos-21.05.4116.46251a79f75"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixos modules affected by the problem
-module: thunderbird
-```
+    src/helperFns.cpp:103:17:
+      error: format not a string literal and no format arguments [-Werror=format-security]
+      103 |         mvprintw(TOP+5, 0, (x).c_str());
+          |         ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146478
+GitHub: https://github.com/NixOS/nixpkgs/pull/146479
+base-commit: cb22860dfb7981399b1d6fe754d88815372911b2
