@@ -1,62 +1,98 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pam: Verify /etc/pam.d/* file contents
-Date: Thu, 18 Nov 2021 07:51:56 +0000
-Message-ID: <146467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tests: Verify /etc/pam.d/chfn file contents
+Date: Thu, 18 Nov 2021 07:51:57 +0000
+Message-ID: <146467.patch.595543a3149b@nixpkgs.nixlore.dev>
+In-Reply-To: <146467@nixpkgs.nixlore.dev>
+References: <146467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146467/commits/595543a3149b64a809da8fb4fdabbd6800d29ad4
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-PAM file contents are critical for system security, and verifying their contents with a reasonable configuration can go a long way towards avoiding syntax or semantic errors.
-
-Based on the work mostly by @Artturin in #145574, and inspired by @Xe's [The Surreal Horror of PAM](https://www.youtube.com/watch?v=INjCiHUIjgg).
-
-###### Current approach
-
-(Thanks for the tips, @Artturin and @thiagokokada!):
-
-1. Read a file into a Python `set`.
-2. Verify that all the expected functional lines are there. Ensures that changes to any of the existing lines require changing the test, making any breakage much more visible.
-3. Verify that all the rest of the lines are non-functional, that is, either a comment line or empty. Ensures that additions to the file isn't overlooked.
-4. (TBD): Concatenate tests for each of the relevant files, and include the filename in the error message.
-
-This approach makes TDD easy (change the expected lines, see the test fail, then change the production code), and should make any breakage really easy to spot.
-
-###### Questions
-
-- [ ] How do you like the current approach?
-- [ ] Is this sufficiently granular? That is, would you rather have separate tests for each of the conditionals in `nixos/modules/security/pam.nix` instead of one per `/etc/pam.d/*` file? This would make it harder to verify that there are no unexpected functional lines in the files. A hybrid approach which verifies the default contents and checks how the output differs based on various settings could work, but could also end up being fairly complex.
-- [ ] Should I verify that the lines occur in a specific sequence? That is, does PAM care about the sequence?
-- [ ] Is this sufficiently complete? I might need more than one configuration to test all the possible PAM file contents.
-
-@mkg20001 @ju1m You've both done some non-trivial changes to pam.nix relatively recently. What do you think of the above/the work so far?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file)) *N/A*
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage) *N/A*
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`) *N/A*
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146467
-base-commit: 9c191ebcdfe917043195c54ab6ae8e934434fe7b
+ nixos/tests/all-tests.nix    |  1 +
+ nixos/tests/pam/default.nix  | 25 +++++++++++++++++++++++++
+ nixos/tests/pam/test_chfn.py | 27 +++++++++++++++++++++++++++
+ 3 files changed, 53 insertions(+)
+ create mode 100644 nixos/tests/pam/default.nix
+ create mode 100644 nixos/tests/pam/test_chfn.py
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index b8219416dc42..fdd751c5516b 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -343,6 +343,7 @@ in
+   osrm-backend = handleTest ./osrm-backend.nix {};
+   overlayfs = handleTest ./overlayfs.nix {};
+   packagekit = handleTest ./packagekit.nix {};
++  pam = handleTest ./pam/default.nix {};
+   pam-oath-login = handleTest ./pam-oath-login.nix {};
+   pam-u2f = handleTest ./pam-u2f.nix {};
+   pantalaimon = handleTest ./matrix/pantalaimon.nix {};
+diff --git a/nixos/tests/pam/default.nix b/nixos/tests/pam/default.nix
+new file mode 100644
+index 000000000000..86c61003aeb6
+--- /dev/null
++++ b/nixos/tests/pam/default.nix
+@@ -0,0 +1,25 @@
++let
++  name = "pam";
++in
++import ../make-test-python.nix ({ pkgs, ... }: {
++
++  nodes.machine = { ... }: {
++    imports = [ ../../modules/profiles/minimal.nix ];
++
++    krb5.enable = true;
++
++    users = {
++      mutableUsers = false;
++      users = {
++        user = {
++          isNormalUser = true;
++        };
++      };
++    };
++  };
++
++  testScript = builtins.replaceStrings
++    [ "@@pam_ccreds@@" "@@pam_krb5@@" ]
++    [ pkgs.pam_ccreds.outPath pkgs.pam_krb5.outPath ]
++    (builtins.readFile ./test_chfn.py);
++})
+diff --git a/nixos/tests/pam/test_chfn.py b/nixos/tests/pam/test_chfn.py
+new file mode 100644
+index 000000000000..b108a9423caf
+--- /dev/null
++++ b/nixos/tests/pam/test_chfn.py
+@@ -0,0 +1,27 @@
++expected_lines = {
++    "account required pam_unix.so",
++    "account sufficient @@pam_krb5@@/lib/security/pam_krb5.so",
++    "auth [default=die success=done] @@pam_ccreds@@/lib/security/pam_ccreds.so action=validate use_first_pass",
++    "auth [default=ignore success=1 service_err=reset] @@pam_krb5@@/lib/security/pam_krb5.so use_first_pass",
++    "auth required pam_deny.so",
++    "auth sufficient @@pam_ccreds@@/lib/security/pam_ccreds.so action=store use_first_pass",
++    "auth sufficient pam_rootok.so",
++    "auth sufficient pam_unix.so   likeauth try_first_pass",
++    "password sufficient @@pam_krb5@@/lib/security/pam_krb5.so use_first_pass",
++    "password sufficient pam_unix.so nullok sha512",
++    "session optional @@pam_krb5@@/lib/security/pam_krb5.so",
++    "session required pam_env.so conffile=/etc/pam/environment readenv=0",
++    "session required pam_unix.so",
++}
++actual_lines = set(machine.succeed("cat /etc/pam.d/chfn").splitlines())
++
++missing_lines = expected_lines - actual_lines
++extra_lines = actual_lines - expected_lines
++non_functional_lines = set([line for line in extra_lines if (line == "" or line.startswith("#"))])
++unexpected_functional_lines = extra_lines - non_functional_lines
++
++with subtest("All expected lines are in the file"):
++    assert not missing_lines, f"Missing lines: {missing_lines}"
++
++with subtest("All remaining lines are empty or comments"):
++    assert not unexpected_functional_lines, f"Unexpected lines: {unexpected_functional_lines}"
