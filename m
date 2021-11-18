@@ -1,19 +1,27 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heisenbridge: 1.6.0 -> 1.7.0
-Date: Thu, 18 Nov 2021 17:14:50 +0000
-Message-ID: <146505.r810222770@nixpkgs.nixlore.dev>
-In-Reply-To: <146505@nixpkgs.nixlore.dev>
-References: <146505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Register moz-phab package and dependencies
+Date: Thu, 18 Nov 2021 17:15:32 +0000
+Message-ID: <146430.rc752458088@nixpkgs.nixlore.dev>
+In-Reply-To: <146430.patch.ca7a71747d19@nixpkgs.nixlore.dev>
+References: <146430@nixpkgs.nixlore.dev> <146430.patch.ca7a71747d19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146505#pullrequestreview-810222770
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430#discussion_r752458088
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/python-hglib/default.nix b/pkgs/development/python-modules/python-hglib/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib
+> +, python3Packages
+> +}:
+> +
+> +python3Packages.buildPythonPackage rec {
 
-Amazing, thank you! (I had opened a PR that does almost exactly the same thing as this, but you did it faster & better!) (:
+```suggestion
+buildPythonPackage rec {
+```
 
-Reviewed-by: antifuchs <antifuchs@users.noreply.github.com>
+This is not allowed for pythonpackages because otherwise we would mix python versions.
