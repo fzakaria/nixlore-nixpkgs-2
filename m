@@ -1,13 +1,13 @@
-From: "KyleOndy" <KyleOndy@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nzbget: add declarative configuration
-Date: Thu, 18 Nov 2021 14:35:27 +0000
-Message-ID: <134252.rc752301702@nixpkgs.nixlore.dev>
+Date: Thu, 18 Nov 2021 14:43:56 +0000
+Message-ID: <134252.rc752310115@nixpkgs.nixlore.dev>
 In-Reply-To: <134252.rc689649299@nixpkgs.nixlore.dev>
 References: <134252@nixpkgs.nixlore.dev> <134252.rc689649299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134252#discussion_r752301702
-X-GitHub-Login: KyleOndy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134252#discussion_r752310115
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,21 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      '' else ''
 > +        set -u
 
-💡 That should would work. I'm still getting used to some of the patterns in NixOS. So I should be able to do something like the following:
+Maybe your confusion stems from this software treating configuration as state. NixOS doesn't like this and doesn't work well with it. The configuration file is state because the web app is meant to mutate it. This module is basically a productive and practical hack, not pure nix philosophy :smile:
 
-```nix
-services.nzbget = {
-  config = {
-    # non sensitive things
-    Foo = "Bar";
-    Bizz = "Baz";
-  };
-};
+It is a "bad idea" to do what you want from the pure nix philosophy perspective because you want to manage state in a declarative way... but it is a fantastic idea from a pragmatic point of view, so go for it!
 
-# since the above instantiates the systemd service, we're able to configure and override that service.
-systemd.services.nzbget.preStart = lib.mkForce ''
-  if [ ! -f /var/lib/nzbget/nzbget.conf ]; then
-    ${pkgs.coreutils}/bin/install -m 0700 ${config.sops.secrets."nzbget/config".path} /var/lib/nzbget/nzbget.conf
-  fi
-'';
-```
+Does that make sense at all?
