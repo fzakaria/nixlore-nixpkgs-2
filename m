@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] convbin: fix build on darwin
-Date: Thu, 18 Nov 2021 20:23:27 +0000
-Message-ID: <146529.r810417016@nixpkgs.nixlore.dev>
-In-Reply-To: <146529@nixpkgs.nixlore.dev>
-References: <146529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix Darwin build for cmigemo and skk-dict
+Date: Thu, 18 Nov 2021 20:25:27 +0000
+Message-ID: <146521.r810418927@nixpkgs.nixlore.dev>
+In-Reply-To: <146521@nixpkgs.nixlore.dev>
+References: <146521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146529#pullrequestreview-810417016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146521#pullrequestreview-810418927
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
