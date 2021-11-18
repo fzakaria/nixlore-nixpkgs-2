@@ -1,21 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jgarte" <jgarte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hbase: add settings option for hbase-site.xml
-Date: Thu, 18 Nov 2021 03:20:12 +0000
-Message-ID: <146343.r809432576@nixpkgs.nixlore.dev>
-In-Reply-To: <146343@nixpkgs.nixlore.dev>
-References: <146343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svgcleaner: Remove deprecated package.
+Date: Thu, 18 Nov 2021 03:54:46 +0000
+Message-ID: <146452.c972499526@nixpkgs.nixlore.dev>
+In-Reply-To: <146452@nixpkgs.nixlore.dev>
+References: <146452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146343#pullrequestreview-809432576
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146452#issuecomment-972499526
+X-GitHub-Login: jgarte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Will be nice to add a throw to `pkgs/top-level/aliases.nix` :-)
 
-This looks great! I'll merge now if you're happy with this... but I do wonder if there is value is specifying a stricter type, like `attrsOf (oneOf [ str int bool ])`.
-
-Let me know. Thanks!
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Done :)
