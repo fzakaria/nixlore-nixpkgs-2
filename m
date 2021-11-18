@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] retroarch: 1.8.5 -> 1.9.2
-Date: Thu, 18 Nov 2021 14:12:06 +0000
-Message-ID: <146295.merged.1637244726@nixpkgs.nixlore.dev>
-In-Reply-To: <146295@nixpkgs.nixlore.dev>
-References: <146295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nextcloud22: 22.2.2 -> 22.2.3
+Date: Thu, 18 Nov 2021 14:15:56 +0000
+Message-ID: <146482.r809979256@nixpkgs.nixlore.dev>
+In-Reply-To: <146482@nixpkgs.nixlore.dev>
+References: <146482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146295
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146482#pullrequestreview-809979256
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 313ed3c60957e3c5b8a43b90d43500c48e3d38b0.
+Approved.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
