@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add `pkgconfig` aliasing to release notes
-Date: Thu, 18 Nov 2021 20:20:59 +0000
-Message-ID: <109995.c973230319@nixpkgs.nixlore.dev>
-In-Reply-To: <109995@nixpkgs.nixlore.dev>
-References: <109995@nixpkgs.nixlore.dev>
+Subject: Re: Mindustry fails to start
+Date: Thu, 18 Nov 2021 22:30:39 +0000
+Message-ID: <109798.c973325985@nixpkgs.nixlore.dev>
+In-Reply-To: <109798@nixpkgs.nixlore.dev>
+References: <109798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109995#issuecomment-973230319
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109798#issuecomment-973325985
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, missed the mark on this one :/
+I made a PR to unbreak mindustry, please have a look.
