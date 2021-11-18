@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sogo: 5.2.0 -> 5.3.0
-Date: Thu, 18 Nov 2021 23:15:41 +0000
-Message-ID: <146554.merged.1637277341@nixpkgs.nixlore.dev>
-In-Reply-To: <146554@nixpkgs.nixlore.dev>
-References: <146554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-11-16 -> 2021-11-18
+Date: Thu, 18 Nov 2021 23:25:25 +0000
+Message-ID: <146551.merged.1637277925@nixpkgs.nixlore.dev>
+In-Reply-To: <146551@nixpkgs.nixlore.dev>
+References: <146551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146554
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146551
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ad1239fb9d3b88c91a2c68d86bf81ac11fb5296.
+Merged into master as 913ec13c6d95279fb6fd86aef7b3a534c67e8ff8.
