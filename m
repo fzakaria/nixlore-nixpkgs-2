@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "m-simonelli" <m-simonelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] imapsync: 1.727 -> 2.140
-Date: Mon, 15 Nov 2021 12:11:36 +0000
-Message-ID: <128462.c968849597@nixpkgs.nixlore.dev>
-In-Reply-To: <128462@nixpkgs.nixlore.dev>
-References: <128462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ricochet-refresh: init at 3.0.10
+Date: Thu, 18 Nov 2021 06:42:56 +0000
+Message-ID: <128440.c972582649@nixpkgs.nixlore.dev>
+In-Reply-To: <128440@nixpkgs.nixlore.dev>
+References: <128440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128462#issuecomment-968849597
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128440#issuecomment-972582649
+X-GitHub-Login: m-simonelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also please squash the commits into one for the perlPackage, the license and the package update.
+Hi, we're currently migrating to CMake, so these scripts will soon be out of date. See [this](https://github.com/blueprint-freespeech/ricochet-refresh/pull/118). I'll update with the PR for the new build system soon, but building should be as simple as `mkdir build && cd build && cmake -S ../src && cmake --build .` :)
