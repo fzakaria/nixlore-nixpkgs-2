@@ -1,30 +1,21 @@
-From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcryptui: use gtk3-x11 on darwin
-Date: Thu, 18 Nov 2021 22:11:16 +0000
-Message-ID: <146552.patch.48b493de6c4a@nixpkgs.nixlore.dev>
-In-Reply-To: <146552@nixpkgs.nixlore.dev>
-References: <146552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] powertop: pull upstream fix for ncurses-6.3
+Date: Thu, 18 Nov 2021 22:18:53 +0000
+Message-ID: <146553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146552/commits/48b493de6c4afd2f56b55c001dd36934ccc8e389
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146553
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+Without the fix build on ncurses-6.3 fails as:
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f927c1883bb3..1b4473185c03 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6851,6 +6851,7 @@ with pkgs;
- 
-   libcryptui = callPackage ../development/libraries/libcryptui {
-     autoreconfHook = buildPackages.autoreconfHook269;
-+    gtk3 = if stdenv.isDarwin then gtk3-x11 else gtk3;
-   };
- 
-   libshumate = callPackage ../development/libraries/libshumate { };
+    lib.cpp:586:24: error: format not a string literal and no format arguments [Werror=format-security]
+      586 |         mvprintw(1, 0, notify);
+          |                        ^~~~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146553
+base-commit: 308d2cf2b9a4b162d85875d39f10325afe6b4d41
