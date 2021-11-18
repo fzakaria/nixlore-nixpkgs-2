@@ -1,15 +1,26 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package php-with-extensions-7.3.25 be without phpize,and no php-dev package
-Date: Tue, 16 Nov 2021 12:22:07 +0000
-Message-ID: <110826.c970218781@nixpkgs.nixlore.dev>
-In-Reply-To: <110826@nixpkgs.nixlore.dev>
-References: <110826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] nixos/shells-pkgs: added environment.shellPkgs option
+Date: Thu, 18 Nov 2021 12:12:53 +0000
+Message-ID: <110762.rc752182746@nixpkgs.nixlore.dev>
+In-Reply-To: <110762.patch.112c75646f75@nixpkgs.nixlore.dev>
+References: <110762@nixpkgs.nixlore.dev> <110762.patch.112c75646f75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110826#issuecomment-970218781
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#discussion_r752182746
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/doc/languages-frameworks/shell.section.md b/doc/languages-frameworks/shell.section.md
+> @@ -0,0 +1,13 @@
+> +# Shell Packages
+> +Many packages provide some shell script that gives extra functionality if `source`d from the shell.
+> +Those need to have extra outputs called `${shell}_${phase}` where:
+> +* shell refers to the specific shell it needs to be included (either bash, fish or zsh).
+> +* phase refers to when the file will be sourced, this can be one of:
+> +* * `interactiveShellInit`,if it needs to be included in the interactive shell initialization
+
+```suggestion
+* * `interactiveShellInit` if it needs to be included in the interactive shell initialization
+```
