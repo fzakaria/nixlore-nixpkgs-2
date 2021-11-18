@@ -1,15 +1,17 @@
-From: "antifuchs" <antifuchs@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: heisenbridge 1.6.0 fails to build: mautrix requirement not met
-Date: Thu, 18 Nov 2021 17:06:02 +0000
-Message-ID: <146503.c973064024@nixpkgs.nixlore.dev>
-In-Reply-To: <146503@nixpkgs.nixlore.dev>
-References: <146503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.importlib-metadata: 4.8.1 -> 4.8.2
+Date: Thu, 18 Nov 2021 17:07:23 +0000
+Message-ID: <146489.c973065192@nixpkgs.nixlore.dev>
+In-Reply-To: <146489@nixpkgs.nixlore.dev>
+References: <146489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146503#issuecomment-973064024
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146489#issuecomment-973065192
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The requirement is adjusted in heisenbridge 1.7.0: https://github.com/hifi/heisenbridge/blob/v1.7.0/setup.cfg#L19
+really wish they wouldn't deprecate items in a patch release: https://github.com/python/importlib_metadata/blob/main/CHANGES.rst#v481
+
+and 4.8.2 is empty: https://github.com/python/importlib_metadata/blob/main/CHANGES.rst#v482
