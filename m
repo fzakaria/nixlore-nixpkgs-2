@@ -1,38 +1,49 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Misc
-Date: Thu, 18 Nov 2021 01:31:23 +0000
-Message-ID: <146456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] kmod-blacklist-ubuntu: 22-1.1ubuntu1 -> 28-1ubuntu4
+Date: Thu, 18 Nov 2021 01:31:24 +0000
+Message-ID: <146456.patch.64b4af529611@nixpkgs.nixlore.dev>
+In-Reply-To: <146456@nixpkgs.nixlore.dev>
+References: <146456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146456/commits/64b4af529611a698c381c87f2d756f8e820f405f
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146456
-base-commit: 3d4b8e429b8a58044a8b2750f24ae7bdb5b7e276
+ pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix b/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
+index 1c7ea22b7584..4002657ad690 100644
+--- a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
++++ b/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, gnugrep, findutils }:
+ 
+ let
+-  version = "22-1.1ubuntu1"; # Zesty
++  version = "28-1ubuntu4"; # impish 2021-06-24
+ 
+ in stdenv.mkDerivation {
+   pname = "kmod-blacklist";
+@@ -9,7 +9,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://launchpad.net/ubuntu/+archive/primary/+files/kmod_${version}.debian.tar.xz";
+-    sha256 = "1k749g707ccb82l4xmrkp53khl71f57cpj9fzd1qyzrz147fjyhi";
++    sha256 = "sha256-K8tWpaLmCm3Jcxw3OZ+D7Koiug7epooRn1YMfqjGAiw=";
+   };
+ 
+   installPhase = ''
+@@ -31,7 +31,7 @@ in stdenv.mkDerivation {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://packages.ubuntu.com/source/zesty/kmod";
++    homepage = "https://launchpad.net/ubuntu/+source/kmod";
+     description = "Linux kernel module blacklists from Ubuntu";
+     platforms = platforms.linux;
+     license = with licenses; [ gpl2Plus lgpl21Plus ];
