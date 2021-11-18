@@ -1,40 +1,39 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "Ivan Kovnatsky" <75213+ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] viber: 13.3.1.22 -> 16.1.0.37
-Date: Thu, 18 Nov 2021 15:18:03 +0000
-Message-ID: <146492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] viber: 13.3.1.22 -> 16.1.0.37
+Date: Thu, 18 Nov 2021 15:18:04 +0000
+Message-ID: <146492.patch.3e913ac64c17@nixpkgs.nixlore.dev>
+In-Reply-To: <146492@nixpkgs.nixlore.dev>
+References: <146492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146492/commits/3e913ac64c178b83e17068513c8d4d2d08b22aec
 X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also change url back to upstream. Web-archive is very slow, at least for me.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146492
-base-commit: 458a408142f0399e985a62b2efc7247bb4a79985
+ .../networking/instant-messengers/viber/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/viber/default.nix b/pkgs/applications/networking/instant-messengers/viber/default.nix
+index 53eea50767f5..97df6d643c88 100644
+--- a/pkgs/applications/networking/instant-messengers/viber/default.nix
++++ b/pkgs/applications/networking/instant-messengers/viber/default.nix
+@@ -6,12 +6,12 @@
+ 
+ stdenv.mkDerivation {
+   pname = "viber";
+-  version = "13.3.1.22";
++  version = "16.1.0.37";
+ 
+   src = fetchurl {
+     # Official link: https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb
+-    url = "http://web.archive.org/web/20210602004133/https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
+-    sha256 = "0rs26x0lycavybn6k1hbb5kzms0zzcmxlrmi4g8k7vyafj6s8dqh";
++    url = "https://web.archive.org/web/20211119123858/https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
++    sha256 = "sha256-hOz+EQc2OOlLTPa2kOefPJMUyWvSvrgqgPgBKjWE3p8=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
