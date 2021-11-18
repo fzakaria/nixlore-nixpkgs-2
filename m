@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 24.1.4 -> 24.1.5
-Date: Thu, 18 Nov 2021 16:14:52 +0000
-Message-ID: <145530.merged.1637252092@nixpkgs.nixlore.dev>
-In-Reply-To: <145530@nixpkgs.nixlore.dev>
-References: <145530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roomeqwizard: init at 5.20.4
+Date: Thu, 18 Nov 2021 19:27:21 +0000
+Message-ID: <145322.rc752559412@nixpkgs.nixlore.dev>
+In-Reply-To: <145322.patch.96d3ab5d5ca3@nixpkgs.nixlore.dev>
+References: <145322@nixpkgs.nixlore.dev> <145322.patch.96d3ab5d5ca3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145530
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145322#discussion_r752559412
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ea3df51cd106cbde64692a7a54783758288e6db.
+> diff --git a/pkgs/applications/audio/roomeqwizard/default.nix b/pkgs/applications/audio/roomeqwizard/default.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin $out/lib/udev/rules.d $out/share/icons/hicolor/256x256/apps
+> +    makeWrapper $out/share/roomeqwizard/roomeqwizard $out/bin/roomeqwizard \
+> +      --set INSTALL4J_JAVA_HOME_OVERRIDE ${jdk8} \
+> +      --prefix PATH : ${lib.makeBinPath [ coreutils gnused gawk ]}
+
+In 5.19 `egrep` was also needed in `$PATH` (which is part of the `gnugrep` package).
