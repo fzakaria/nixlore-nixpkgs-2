@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "KyleOndy" <KyleOndy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nzbget: add declarative configuration
-Date: Thu, 18 Nov 2021 14:43:56 +0000
-Message-ID: <134252.rc752310115@nixpkgs.nixlore.dev>
+Date: Thu, 18 Nov 2021 14:48:07 +0000
+Message-ID: <134252.rc752314338@nixpkgs.nixlore.dev>
 In-Reply-To: <134252.rc689649299@nixpkgs.nixlore.dev>
 References: <134252@nixpkgs.nixlore.dev> <134252.rc689649299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134252#discussion_r752310115
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134252#discussion_r752314338
+X-GitHub-Login: KyleOndy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      '' else ''
 > +        set -u
 
-Maybe your confusion stems from this software treating configuration as state. NixOS doesn't like this and doesn't work well with it. The configuration file is state because the web app is meant to mutate it. This module is basically a productive and practical hack, not pure nix philosophy :smile:
+@aanderse Thanks so much. The above comment makes perfect sense.
 
-It is a "bad idea" to do what you want from the pure nix philosophy perspective because you want to manage state in a declarative way... but it is a fantastic idea from a pragmatic point of view, so go for it!
-
-Does that make sense at all?
+I know it always feels obvious when you know what you are doing, but just pointing out the pattern above overriding the systemd options for a service just connected a *bunch* of dots for me. I appreciate the guidance.
