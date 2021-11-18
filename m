@@ -1,40 +1,48 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lnd: 0.13.4-beta -> 0.14.0-beta
-Date: Thu, 18 Nov 2021 22:08:25 +0000
-Message-ID: <146550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lnd: 0.13.4-beta -> 0.14.0-beta
+Date: Thu, 18 Nov 2021 22:08:26 +0000
+Message-ID: <146550.patch.440af7420e01@nixpkgs.nixlore.dev>
+In-Reply-To: <146550@nixpkgs.nixlore.dev>
+References: <146550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146550/commits/440af7420e01b8d7f72638a643f89a0e87cd2991
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- version update - https://github.com/lightningnetwork/lnd/blob/master/docs/release-notes/release-notes-0.14.0.md
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146550
-base-commit: 308d2cf2b9a4b162d85875d39f10325afe6b4d41
+ pkgs/applications/blockchains/lnd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/lnd/default.nix b/pkgs/applications/blockchains/lnd/default.nix
+index ffd2d926b63c..f9cef2898bfc 100644
+--- a/pkgs/applications/blockchains/lnd/default.nix
++++ b/pkgs/applications/blockchains/lnd/default.nix
+@@ -1,21 +1,21 @@
+ { buildGoModule
+ , fetchFromGitHub
+ , lib
+-, tags ? [ "autopilotrpc" "signrpc" "walletrpc" "chainrpc" "invoicesrpc" "watchtowerrpc" "routerrpc" "monitoring" ]
++, tags ? [ "autopilotrpc" "signrpc" "walletrpc" "chainrpc" "invoicesrpc" "watchtowerrpc" "routerrpc" "monitoring" "kvdb_postgres" "kvdb_etcd" ]
+ }:
+ 
+ buildGoModule rec {
+   pname = "lnd";
+-  version = "0.13.4-beta";
++  version = "0.14.0-beta";
+ 
+   src = fetchFromGitHub {
+     owner = "lightningnetwork";
+     repo = "lnd";
+     rev = "v${version}";
+-    sha256 = "1ykvhbl5i0kqlh0fpzpjass55clys8bpa28brg7d9fs72zv2ks6x";
++    sha256 = "0pf84l46cfhbmbzjdkpmqp494wqix8715zawm537mm94k3q25bis";
+   };
+ 
+-  vendorSha256 = "13cjb188bzgd3m3p73szxffkab6l7n6wmbvqvicvi9k3mixn5qql";
++  vendorSha256 = "1481zscd9lrnzxsaxkpaaa8fjazmfynhim13f8lj2yd9d21j5d31";
+ 
+   subPackages = [ "cmd/lncli" "cmd/lnd" ];
+ 
