@@ -1,49 +1,53 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] mindustry: unbreak by building with jdk15
-Date: Thu, 18 Nov 2021 22:29:52 +0000
-Message-ID: <146557.patch.19c06baf6c4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mindustry: mitigate issue with missing glew
+Date: Thu, 18 Nov 2021 22:29:53 +0000
+Message-ID: <146557.patch.7824302dd034@nixpkgs.nixlore.dev>
 In-Reply-To: <146557@nixpkgs.nixlore.dev>
 References: <146557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146557/commits/19c06baf6c4bde49fbfb592d64ccac6ca69950d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146557/commits/7824302dd034e7e08088f5dda982aacde63aa3b4
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/128929
+Fixes: https://github.com/NixOS/nixpkgs/issues/109798
 ---
- pkgs/games/mindustry/default.nix | 4 +---
- pkgs/top-level/all-packages.nix  | 4 ++--
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/games/mindustry/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-index 02ae1bfe9260..63892330b448 100644
+index 63892330b448..92436128437c 100644
 --- a/pkgs/games/mindustry/default.nix
 +++ b/pkgs/games/mindustry/default.nix
-@@ -191,8 +191,6 @@ stdenv.mkDerivation rec {
-     platforms = platforms.x86_64;
-     # Hash mismatch on darwin:
-     # https://github.com/NixOS/nixpkgs/pull/105590#issuecomment-737120293
--    broken = stdenv.isDarwin
--    # does not work with any maintained java version (https://github.com/Anuken/Mindustry/issues/5114)
--      || true;
-+    broken = stdenv.isDarwin;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24b91291488a..934ff45541d1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30290,8 +30290,8 @@ with pkgs;
+@@ -129,6 +129,15 @@ stdenv.mkDerivation rec {
+     rm Arc/backends/backend-sdl/libs/linux64/libsdl-arc*.so
+   '' + cleanupMindustrySrc;
  
-   methane = callPackage ../games/methane { };
- 
--  mindustry = callPackage ../games/mindustry { };
--  mindustry-wayland = callPackage ../games/mindustry { glew = glew-egl; };
-+  mindustry = callPackage ../games/mindustry { jdk = adoptopenjdk-hotspot-bin-15; };
-+  mindustry-wayland = callPackage ../games/mindustry { jdk = adoptopenjdk-hotspot-bin-15; glew = glew-egl; };
- 
-   mindustry-server = callPackage ../games/mindustry {
-     enableClient = false;
++  # Propagate glew to prevent it from being cleaned up.
++  # Since a jar is a compressed archive, nix can't figure out that the dependency is actually in there,
++  # and will assume that it's not actually needed.
++  # This can cause issues.
++  # See https://github.com/NixOS/nixpkgs/issues/109798.
++  propagatedBuildInputs = lib.optionals enableClient [
++    glew.out
++  ];
++
+   buildInputs = lib.optionals enableClient [
+     SDL2
+     glew
+@@ -157,9 +166,11 @@ stdenv.mkDerivation rec {
+   '' + optionalString enableClient ''
+     gradle --offline --no-daemon jnigenBuild -Pbuildversion=${buildVersion}
+     gradle --offline --no-daemon sdlnatives -Pdynamic -Pbuildversion=${buildVersion}
++    glewlib=${lib.getLib glew}/lib/libGLEW.so
++    sdllib=${lib.getLib SDL2}/lib/libSDL2.so
+     patchelf ../Arc/backends/backend-sdl/libs/linux64/libsdl-arc*.so \
+-      --add-needed ${glew.out}/lib/libGLEW.so \
+-      --add-needed ${SDL2}/lib/libSDL2.so
++      --add-needed $glewlib \
++      --add-needed $sdllib
+     gradle --offline --no-daemon desktop:dist -Pbuildversion=${buildVersion}
+   '' + optionalString enableServer ''
+     gradle --offline --no-daemon server:dist -Pbuildversion=${buildVersion}
