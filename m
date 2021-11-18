@@ -1,16 +1,40 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hbase: add settings option for hbase-site.xml
-Date: Thu, 18 Nov 2021 03:54:56 +0000
-Message-ID: <146343.c972499577@nixpkgs.nixlore.dev>
-In-Reply-To: <146343@nixpkgs.nixlore.dev>
-References: <146343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamlink: 2.4.0 -> 3.0.1
+Date: Thu, 18 Nov 2021 03:56:42 +0000
+Message-ID: <146461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146343#issuecomment-972499577
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146461
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right, the example config seems only contains two types of `int` and `bool`.
-We also needs `str` types to put `logDir` & `dataDir`, changes performed.
+###### Motivation for this change
+<https://github.com/streamlink/streamlink/releases/tag/3.0.1>, <https://github.com/streamlink/streamlink/releases/tag/3.0.0>
+
+Upstream [bumped lxml because that version gets Windows wheels](https://github.com/streamlink/streamlink/commit/6cad2faf1f58cd2d9f8c986814f2c10472c429b9), so we should be fine patching out the requirement.
+
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146461
+base-commit: 261122add885747476b384b8a7f925b616977723
