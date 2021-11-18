@@ -1,42 +1,47 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntfy: Patch Slack integration to work again.
-Date: Thu, 18 Nov 2021 02:06:15 +0000
-Message-ID: <146457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntfy: Patch Slack integration to work again.
+Date: Thu, 18 Nov 2021 02:06:16 +0000
+Message-ID: <146457.patch.21b6b5a069a3@nixpkgs.nixlore.dev>
+In-Reply-To: <146457@nixpkgs.nixlore.dev>
+References: <146457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146457/commits/21b6b5a069a37981bca82683618cce43cf60f213
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 See https://github.com/dschep/ntfy/pull/229
-
-Unfortunately there was no upstream response for a while.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146457
-base-commit: a8076300647187e6383ed63894e4d98fd596f2bd
+ pkgs/tools/misc/ntfy/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/ntfy/default.nix b/pkgs/tools/misc/ntfy/default.nix
+index 3f85e7f01a4b..54f1a058d4ef 100644
+--- a/pkgs/tools/misc/ntfy/default.nix
++++ b/pkgs/tools/misc/ntfy/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, python3Packages, fetchFromGitHub }:
++{ lib, python3Packages, fetchFromGitHub, fetchpatch }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "ntfy";
+@@ -23,6 +23,17 @@ python3Packages.buildPythonApplication rec {
+     matrix-client
+     dbus-python
+     ntfy-webpush
++    slack-sdk
++  ];
++
++  patches = [
++    # Fix Slack integration no longer working.
++    # From https://github.com/dschep/ntfy/pull/229 - "Swap Slacker for Slack SDK"
++    (fetchpatch {
++      name = "ntfy-Swap-Slacker-for-Slack-SDK.patch";
++      url = "https://github.com/dschep/ntfy/commit/2346e7cfdca84c8f1afc7462a92145c1789deb3e.patch";
++      sha256 = "13k7jbsdx0jx7l5s8whirric76hml5bznkfcxab5xdp88q52kpk7";
++    })
+   ];
+ 
+   checkPhase = ''
