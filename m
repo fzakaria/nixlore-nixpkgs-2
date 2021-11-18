@@ -1,25 +1,29 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sentry-sdk: 1.4.3 -> 1.5.0
-Date: Thu, 18 Nov 2021 14:42:54 +0000
-Message-ID: <146466.rc752309047@nixpkgs.nixlore.dev>
-In-Reply-To: <146466.patch.f56b127d07ef@nixpkgs.nixlore.dev>
-References: <146466@nixpkgs.nixlore.dev> <146466.patch.f56b127d07ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.weasyprint: 52 -> 53.4
+Date: Thu, 18 Nov 2021 14:44:38 +0000
+Message-ID: <146315.c972930807@nixpkgs.nixlore.dev>
+In-Reply-To: <146315@nixpkgs.nixlore.dev>
+References: <146315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146466#discussion_r752309047
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146315#issuecomment-972930807
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-> @@ -55,8 +81,11 @@ buildPythonPackage rec {
->    postCheck = "unset NIX_REDIRECTS LD_PRELOAD";
->  
->    # no tests
-> -  doCheck = false;
-> -  pythonImportsCheck = [ "sentry_sdk" ];
-> +  doCheck = true;
+Result of `nixpkgs-review pr 146315` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`doCheck = !stdenv.isDarwin;`
-Tests are broken on darwin.
+  11 packages built:
+
+- python38Packages.dnachisel
+- python38Packages.flametree
+- python38Packages.pydyf
+- python38Packages.weasyprint
+- python38Packages.xml2rfc
+- python39Packages.dnachisel
+- python39Packages.flametree
+- python39Packages.pydyf
+- python39Packages.weasyprint
+- xml2rfc (python39Packages.xml2rfc)
+- sourcehut.metasrht
