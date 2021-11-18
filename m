@@ -1,37 +1,38 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix certificate validation on Fedora/RHEL
-Date: Thu, 18 Nov 2021 21:50:00 +0000
-Message-ID: <146545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] p11-kit: add Fedora/RHEL trust store path
+Date: Thu, 18 Nov 2021 21:50:01 +0000
+Message-ID: <146545.patch.cf3013b4c0df@nixpkgs.nixlore.dev>
+In-Reply-To: <146545@nixpkgs.nixlore.dev>
+References: <146545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146545/commits/cf3013b4c0df4e01ea761d2fa2c6b69a38f9a5a4
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix certificate validation on Fedora and RHEL.
-Also see this [thread](https://discourse.nixos.org/t/certificate-validation-broken-in-all-electron-chromium-apps-and-browsers/15962/11) and the commit messages.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via `nixosTests.custom-ca` after unlinking `/etc/ssl`.
-- [ ] Tested compilation of all packages that depend on this change
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fedora and RHEL use a different location for the trust store, compared
+to other distros. Without this, validation of the CA root certificates
+fails in all nss applications.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146545
-base-commit: 93d09085ea8d9d348520b8a386c2f9b860a73dea
+ pkgs/development/libraries/p11-kit/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+index 4ddc01ee6b2b..34a3788d7860 100644
+--- a/pkgs/development/libraries/p11-kit/default.nix
++++ b/pkgs/development/libraries/p11-kit/default.nix
+@@ -31,7 +31,11 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+-    "--with-trust-paths=/etc/ssl/trust-source:/etc/ssl/certs/ca-certificates.crt"
++    "--with-trust-paths=${lib.concatStringsSep ":" [
++      "/etc/ssl/trust-source"               # p11-kit trust source
++      "/etc/ssl/certs/ca-certificates.crt"  # NixOS + Debian/Ubuntu/Arch/Gentoo...
++      "/etc/pki/tls/certs/ca-bundle.crt"    # Fedora/CentOS
++    ]}"
+   ];
+ 
+   enableParallelBuilding = true;
