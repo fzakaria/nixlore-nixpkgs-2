@@ -1,63 +1,58 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] wxSVG: 1.5.22 -> 1.5.23
-Date: Thu, 18 Nov 2021 21:01:38 +0000
-Message-ID: <146535.patch.2b310dd32bf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] sakura: 3.8.3 -> 3.8.4
+Date: Thu, 18 Nov 2021 21:01:39 +0000
+Message-ID: <146535.patch.bdb113393585@nixpkgs.nixlore.dev>
 In-Reply-To: <146535@nixpkgs.nixlore.dev>
 References: <146535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146535/commits/2b310dd32bf4dd984a5a0b9e6e026ac6a6c282c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146535/commits/bdb113393585e0e8d675d1ebba1416c432584c17
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changed to github because launchpad server is down.
 ---
- pkgs/development/libraries/wxSVG/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix              | 2 +-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ .../terminal-emulators/sakura/default.nix          | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/wxSVG/default.nix b/pkgs/development/libraries/wxSVG/default.nix
-index f83f7e408977..05a4655b800f 100644
---- a/pkgs/development/libraries/wxSVG/default.nix
-+++ b/pkgs/development/libraries/wxSVG/default.nix
-@@ -11,16 +11,17 @@
+diff --git a/pkgs/applications/terminal-emulators/sakura/default.nix b/pkgs/applications/terminal-emulators/sakura/default.nix
+index 44c34d76f469..8434c233ad4b 100644
+--- a/pkgs/applications/terminal-emulators/sakura/default.nix
++++ b/pkgs/applications/terminal-emulators/sakura/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitHub
+ , cmake
+ , glib
+ , gtk3
+@@ -13,11 +13,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "wxSVG";
--  version = "1.5.22";
-+  version = "1.5.23";
+   pname = "sakura";
+-  version = "3.8.3";
++  version = "3.8.4";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/project/wxsvg/wxsvg/${version}/wxsvg-${version}.tar.bz2";
--    hash = "sha256-DeFozZ8MzTCbhkDBtuifKpBpg7wS7+dbDFzTDx6v9Sk=";
-+    hash = "sha256-Pwc2H6zH0YzBmpQN1zx4FC7V7sOMFNmTqFvwwGHcq7k=";
+-  src = fetchurl {
+-    url = "https://launchpad.net/${pname}/trunk/${version}/+download/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-UEDc3TjoqjLNZtWGlIZB3VTVQC+31AP0ASQH0fu+U+Q=";
++  src = fetchFromGitHub {
++    owner = "dabisu";
++    repo = pname;
++    rev = "SAKURA_${lib.replaceStrings [ "." ] [ "_" ] version}";
++    hash = "sha256-Sqo1gyCvCMlEv1rYqw6P3Dmu10osi/KqB7/WlgTTNAc=";
    };
  
    nativeBuildInputs = [
-     pkg-config
-   ];
-+
-   buildInputs = [
-     cairo
-     ffmpeg
-@@ -39,5 +40,6 @@ stdenv.mkDerivation rec {
-     license = with licenses; gpl2Plus;
-     maintainers = with maintainers; [ AndersonTorres ];
-     platforms = wxGTK.meta.platforms;
-+    broken = stdenv.isDarwin;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 38f71bc5e163..6b63e5211c13 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20112,7 +20112,7 @@ with pkgs;
-   };
+@@ -36,7 +38,7 @@ stdenv.mkDerivation rec {
  
-   wxSVG = callPackage ../development/libraries/wxSVG {
--    wxGTK = wxGTK30;
-+    wxGTK = wxGTK30-gtk3;
-   };
- 
-   wtk = callPackage ../development/libraries/wtk { };
+   # Set path to gsettings-schemata so sakura knows where to find colorchooser,
+   # fontchooser etc.
+-  postInstall = ''
++  postFixup = ''
+     wrapProgram $out/bin/sakura \
+       --suffix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name}/
+   '';
