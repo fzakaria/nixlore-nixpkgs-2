@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nfstrace: pull pending upstream inclusion fix for ncurses-6.3
-Date: Thu, 18 Nov 2021 08:20:45 +0000
-Message-ID: <146469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nfstrace: pull pending upstream inclusion fix for ncurses-6.3
+Date: Thu, 18 Nov 2021 08:20:46 +0000
+Message-ID: <146469.patch.7331816f5668@nixpkgs.nixlore.dev>
+In-Reply-To: <146469@nixpkgs.nixlore.dev>
+References: <146469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146469/commits/7331816f56680397a0c294b5d5b8809e82c0752c
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +21,35 @@ Without the fix build on ncurses-6.3 fails as:
           |                                                                                  int
           |                                                                                 %ld
 
-While at it dropped blanket -Werror that fails on gcc-12 and clang-12.
-
+While at it wropped blnket -Werror that fails on gcc-12 and clang-12.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146469
-base-commit: 60494245ccf867bcfd234fe5497dc89cffb1e56b
+ pkgs/tools/networking/nfstrace/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/tools/networking/nfstrace/default.nix b/pkgs/tools/networking/nfstrace/default.nix
+index ca75e50fa527..ac9af8e9816c 100644
+--- a/pkgs/tools/networking/nfstrace/default.nix
++++ b/pkgs/tools/networking/nfstrace/default.nix
+@@ -22,11 +22,22 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/epam/nfstrace/commit/4562a895ed3ac0e811bdd489068ad3ebe4d7b501.patch";
+       sha256 = "1fbicbllyykjknik7asa81x0ixxmbwqwkiz74cnznagv10jlkj3p";
+     })
++
++    # Fix pending upstream inclusion for ncurses-6.3 support:
++    #  https://github.com/epam/nfstrace/pull/50
++    (fetchpatch {
++      name = "ncurses-6.3.patch";
++      url = "https://github.com/epam/nfstrace/commit/29c7c415f5412df1aae9b1e6ed3a2760d2c227a0.patch";
++      sha256 = "134709w6bld010jx3xdy9imcjzal904a84n9f8vv0wnas5clxdmx";
++    })
+   ];
+ 
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+       --replace "-Wno-braced-scalar-init" ""
++    # -Wall -Wextra -Werror fails on clang and newer gcc
++    substituteInPlace CMakeLists.txt \
++      --replace "-Werror" ""
+   '';
+ 
+   buildInputs = [ json_c libpcap ncurses libtirpc ];
