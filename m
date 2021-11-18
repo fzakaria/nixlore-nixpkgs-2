@@ -1,27 +1,15 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roomeqwizard: init at 5.20.4
-Date: Thu, 18 Nov 2021 19:50:54 +0000
-Message-ID: <145322.rc752577070@nixpkgs.nixlore.dev>
-In-Reply-To: <145322.rc752559412@nixpkgs.nixlore.dev>
-References: <145322@nixpkgs.nixlore.dev> <145322.rc752559412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purple-googlechat: init at 2021-10-18
+Date: Thu, 18 Nov 2021 20:39:52 +0000
+Message-ID: <145224.merged.1637267992@nixpkgs.nixlore.dev>
+In-Reply-To: <145224@nixpkgs.nixlore.dev>
+References: <145224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145322#discussion_r752577070
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145224
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/roomeqwizard/default.nix b/pkgs/applications/audio/roomeqwizard/default.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin $out/lib/udev/rules.d $out/share/icons/hicolor/256x256/apps
-> +    makeWrapper $out/share/roomeqwizard/roomeqwizard $out/bin/roomeqwizard \
-> +      --set INSTALL4J_JAVA_HOME_OVERRIDE ${jdk8} \
-> +      --prefix PATH : ${lib.makeBinPath [ coreutils gnused gawk ]}
-
-Not in 5.20. I haven't found any reference of `grep` / `egrep`.
+Merged into master as ab3a1ce57d6c95925b7e653dbe440a74159dd4ce.
