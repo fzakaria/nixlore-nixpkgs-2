@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Prillan" <Prillan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ion3: fix src url
-Date: Thu, 18 Nov 2021 08:55:36 +0000
-Message-ID: <146470.merged.1637225736@nixpkgs.nixlore.dev>
-In-Reply-To: <146470@nixpkgs.nixlore.dev>
-References: <146470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.weasyprint: 52 -> 53.4
+Date: Thu, 18 Nov 2021 09:01:15 +0000
+Message-ID: <146315.c972664384@nixpkgs.nixlore.dev>
+In-Reply-To: <146315@nixpkgs.nixlore.dev>
+References: <146315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146470
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146315#issuecomment-972664384
+X-GitHub-Login: Prillan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c8faf308f1bd20b6e803e1097ae207fc8364cb7.
+> Feel like adding yourself as a "maintainer" of either package? It really just means you get pinged when someone makes an update to it, it's not a big responsibility. https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers
+
+Added myself as a maintainer of `pydyf` since it's a new package.
+
+(I know it's recommended to have the handle match the github username, but I'm planning to change my username, one day)
