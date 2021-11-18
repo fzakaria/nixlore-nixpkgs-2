@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] roomeqwizard: init at 5.20.4
-Date: Thu, 18 Nov 2021 19:27:21 +0000
-Message-ID: <145322.rc752559412@nixpkgs.nixlore.dev>
-In-Reply-To: <145322.patch.96d3ab5d5ca3@nixpkgs.nixlore.dev>
-References: <145322@nixpkgs.nixlore.dev> <145322.patch.96d3ab5d5ca3@nixpkgs.nixlore.dev>
+Date: Thu, 18 Nov 2021 19:50:54 +0000
+Message-ID: <145322.rc752577070@nixpkgs.nixlore.dev>
+In-Reply-To: <145322.rc752559412@nixpkgs.nixlore.dev>
+References: <145322@nixpkgs.nixlore.dev> <145322.rc752559412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145322#discussion_r752559412
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145322#discussion_r752577070
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --set INSTALL4J_JAVA_HOME_OVERRIDE ${jdk8} \
 > +      --prefix PATH : ${lib.makeBinPath [ coreutils gnused gawk ]}
 
-In 5.19 `egrep` was also needed in `$PATH` (which is part of the `gnugrep` package).
+Not in 5.20. I haven't found any reference of `grep` / `egrep`.
