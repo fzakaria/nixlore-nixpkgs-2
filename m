@@ -1,40 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mozo: 1.26.0 -> 1.26.1
-Date: Thu, 18 Nov 2021 21:50:57 +0000
-Message-ID: <146546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mozo: 1.26.0 -> 1.26.1
+Date: Thu, 18 Nov 2021 21:50:58 +0000
+Message-ID: <146546.patch.1678743f015b@nixpkgs.nixlore.dev>
+In-Reply-To: <146546@nixpkgs.nixlore.dev>
+References: <146546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146546/commits/1678743f015b152565870e652d467714545bb069
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.26.1](https://github.com/mate-desktop/mozo/releases/tag/v1.26.1)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146546
-base-commit: aa64f174795bea025eb45b6c665d5cc9ceca24ee
+ pkgs/desktops/mate/mozo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mozo/default.nix b/pkgs/desktops/mate/mozo/default.nix
+index 3a02b03ceb76..6388b2319e8c 100644
+--- a/pkgs/desktops/mate/mozo/default.nix
++++ b/pkgs/desktops/mate/mozo/default.nix
+@@ -2,14 +2,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "mozo";
+-  version = "1.26.0";
++  version = "1.26.1";
+ 
+   format = "other";
+   doCheck = false;
+ 
+   src = fetchurl {
+     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1hnxqdk69g7j809k6picgq8y626hnyznlzxd0pi743gshpwwnhj6";
++    sha256 = "DyRCmjsDe9BojsTDkdnYeB5Csj7zRfXlCvHnLF7y+jk=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config gettext gobject-introspection wrapGAppsHook ];
