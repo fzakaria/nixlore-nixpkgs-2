@@ -1,42 +1,53 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mhost: fix build on darwin
-Date: Thu, 18 Nov 2021 16:38:27 +0000
-Message-ID: <146498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mhost: fix build on darwin
+Date: Thu, 18 Nov 2021 16:38:28 +0000
+Message-ID: <146498.patch.586ec1fbe4c1@nixpkgs.nixlore.dev>
+In-Reply-To: <146498@nixpkgs.nixlore.dev>
+References: <146498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146498/commits/586ec1fbe4c1a5c24d5a5b57a9eb8557c8550c00
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #144627  (@NixOS/nixos-release-managers)
-
-###### Things done
-
-Add missing framework to build inputs.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146498
-base-commit: 8ea3df51cd106cbde64692a7a54783758288e6db
+ pkgs/applications/networking/mhost/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix                | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mhost/default.nix b/pkgs/applications/networking/mhost/default.nix
+index f6aad5eaa081..beed066e65e9 100644
+--- a/pkgs/applications/networking/mhost/default.nix
++++ b/pkgs/applications/networking/mhost/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchFromGitHub, rustPlatform, lib }:
++{ lib, stdenv, fetchFromGitHub, rustPlatform, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mhost";
+@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "0gqrya0bpdd67k2sxib7f4npnrx84d9r4hjq2sg2xz4j8pmgs018";
+ 
++  buildInputs = lib.optional stdenv.isDarwin Security;
++
+   CARGO_CRATE_NAME = "mhost";
+ 
+   doCheck = false;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5de60fe4c638..663d4bea4d9e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7674,7 +7674,9 @@ with pkgs;
+ 
+   metasploit = callPackage ../tools/security/metasploit { };
+ 
+-  mhost = callPackage ../applications/networking/mhost { };
++  mhost = callPackage ../applications/networking/mhost {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   ms-sys = callPackage ../tools/misc/ms-sys { };
+ 
