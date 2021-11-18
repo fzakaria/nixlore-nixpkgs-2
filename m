@@ -1,71 +1,50 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tcsh: 6.22.04 -> 6.23.00
-Date: Thu, 18 Nov 2021 21:01:36 +0000
-Message-ID: <146535.patch.7f08416298a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] stella: 6.5.3 -> 6.6
+Date: Thu, 18 Nov 2021 21:01:37 +0000
+Message-ID: <146535.patch.0d38cca78a57@nixpkgs.nixlore.dev>
 In-Reply-To: <146535@nixpkgs.nixlore.dev>
 References: <146535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146535/commits/7f08416298a8a601b2f949cc1a0b63b68568f264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146535/commits/0d38cca78a576417f3fbcdb5921d28443399b2e8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/tcsh/default.nix | 27 ++++++++++++++++-----------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+ pkgs/misc/emulators/stella/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/shells/tcsh/default.nix b/pkgs/shells/tcsh/default.nix
-index 4fd4e5730a4e..9a5bf59f18ea 100644
---- a/pkgs/shells/tcsh/default.nix
-+++ b/pkgs/shells/tcsh/default.nix
-@@ -1,24 +1,31 @@
--{ lib, stdenv, fetchurl, fetchpatch
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
- , ncurses
- }:
+diff --git a/pkgs/misc/emulators/stella/default.nix b/pkgs/misc/emulators/stella/default.nix
+index 73e5990e112e..212c06690468 100644
+--- a/pkgs/misc/emulators/stella/default.nix
++++ b/pkgs/misc/emulators/stella/default.nix
+@@ -7,19 +7,22 @@
  
  stdenv.mkDerivation rec {
-   pname = "tcsh";
--  version = "6.22.04";
-+  version = "6.23.00";
+   pname = "stella";
+-  version = "6.5.3";
++  version = "6.6";
  
-   src = fetchurl {
-     urls = [
--      "http://ftp.funet.fi/pub/mirrors/ftp.astron.com/pub/tcsh/${pname}-${version}.tar.gz"
-+      "https://astron.com/pub/tcsh/old/${pname}-${version}.tar.gz"
-+      "https://astron.com/pub/tcsh/${pname}-${version}.tar.gz"
-       "http://ftp.funet.fi/pub/mirrors/ftp.astron.com/pub/tcsh/old/${pname}-${version}.tar.gz"
--      "ftp://ftp.astron.com/pub/tcsh/${pname}-${version}.tar.gz"
--      "ftp://ftp.astron.com/pub/tcsh/old/${pname}-${version}.tar.gz"
--      "ftp://ftp.funet.fi/pub/unix/shells/tcsh/${pname}-${version}.tar.gz"
-+      "http://ftp.funet.fi/pub/mirrors/ftp.astron.com/pub/tcsh/${pname}-${version}.tar.gz"
-       "ftp://ftp.funet.fi/pub/unix/shells/tcsh/old/${pname}-${version}.tar.gz"
-+      "ftp://ftp.funet.fi/pub/unix/shells/tcsh/${pname}-${version}.tar.gz"
-+      "ftp://ftp.astron.com/pub/tcsh/old/${pname}-${version}.tar.gz"
-+      "ftp://ftp.astron.com/pub/tcsh/${pname}-${version}.tar.gz"
-     ];
--    hash = "sha256-6xY1YkMhjDLzngcljXK/iyHmLOlLsOipXjGLFROX4jE=";
-+    hash = "sha256-Tr6y8zYz0RXZU19VTGUahSMEDY2R5d4zP7LuBFuOAB4=";
+   src = fetchFromGitHub {
+     owner = "stella-emu";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-Y9rEh9PZalQNj+d7OXN/8z5P8Hti4R3c2RL1BY+J1y4=";
++    hash = "sha256-+ZvSCnnoKGyToSFqUQOArolFdgUcBBFNjFw8aoVDkYI=";
    };
  
--  buildInputs = [ ncurses ];
-+  buildInputs = [
-+    ncurses
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ SDL2 ];
++  nativeBuildInputs = [
++    pkg-config
 +  ];
  
-   patches = lib.optional stdenv.hostPlatform.isMusl
-     (fetchpatch {
-@@ -47,7 +54,5 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-   };
+-  enableParallelBuilding = true;
++  buildInputs = [
++    SDL2
++  ];
  
--  passthru = {
--    shellPath = "/bin/tcsh";
--  };
-+  passthru.shellPath = "/bin/tcsh";
- }
+   meta = with lib;{
+     homepage = "https://stella-emu.github.io/";
