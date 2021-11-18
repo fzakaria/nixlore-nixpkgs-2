@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhash: 1.4.1 -> 1.4.2
-Date: Thu, 18 Nov 2021 09:58:47 +0000
-Message-ID: <136282.c972711563@nixpkgs.nixlore.dev>
-In-Reply-To: <136282@nixpkgs.nixlore.dev>
-References: <136282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-mail: 4.12.2 -> 4.12.7
+Date: Thu, 18 Nov 2021 12:07:30 +0000
+Message-ID: <136403.merged.1637237250@nixpkgs.nixlore.dev>
+In-Reply-To: <136403@nixpkgs.nixlore.dev>
+References: <136403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136282#issuecomment-972711563
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136403
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has a patch: https://github.com/rhash/RHash/issues/169#issuecomment-881918809
-
-Either way, I think we'd best get at least some verification from someone with an x86_64-darwin machine.
+Merged into master as 0b804a921722a9934d407ed1672cdec8132d71a4.
