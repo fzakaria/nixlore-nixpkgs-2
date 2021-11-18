@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "shmish111" <shmish111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ookla-speedtest: 1.0.0 -> 1.1.0
-Date: Thu, 18 Nov 2021 11:15:55 +0000
-Message-ID: <146399.merged.1637234155@nixpkgs.nixlore.dev>
-In-Reply-To: <146399@nixpkgs.nixlore.dev>
-References: <146399@nixpkgs.nixlore.dev>
+Subject: Re: strange completion location breaks oh-my-zsh plugin
+Date: Thu, 18 Nov 2021 11:26:06 +0000
+Message-ID: <146393.c972778523@nixpkgs.nixlore.dev>
+In-Reply-To: <146393@nixpkgs.nixlore.dev>
+References: <146393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146399
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146393#issuecomment-972778523
+X-GitHub-Login: shmish111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c48fff2e16d8abb2630d45aa19b1ea2017952574.
+thanks @Artturin this worked. Are you able to open a PR for this, or am I supposed to, or someone else?
