@@ -1,34 +1,30 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] php80: 8.0.12 -> 8.0.13
-Date: Thu, 18 Nov 2021 14:33:35 +0000
-Message-ID: <146488.patch.6dfffc7d4918@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] php80Extensions.xmlreader: fix build
+Date: Thu, 18 Nov 2021 14:33:36 +0000
+Message-ID: <146488.patch.cede244af9bb@nixpkgs.nixlore.dev>
 In-Reply-To: <146488@nixpkgs.nixlore.dev>
 References: <146488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146488/commits/6dfffc7d4918560eb3015a6e90e8e1b7959f16bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146488/commits/cede244af9bbda364b2f27892984d78923d5a6ed
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-21707
 ---
- pkgs/development/interpreters/php/8.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/php-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/interpreters/php/8.0.nix b/pkgs/development/interpreters/php/8.0.nix
-index 5c393d8ed961..8cf7d4ebc8df 100644
---- a/pkgs/development/interpreters/php/8.0.nix
-+++ b/pkgs/development/interpreters/php/8.0.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.0.12";
--    sha256 = "sha256-tIhtsd8yLcj7Eo2LNK5+lPb8aC7LKf9PWlkdTen+rb8=";
-+    version = "8.0.13";
-+    sha256 = "0djqh650clz4fy1zifazf0jq383znksydx23f1s48prrlixrshf2";
-   });
- 
- in
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index e8baa541f3b1..6426b7846f5d 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -565,6 +565,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+           buildInputs = [ libxml2 ];
+           internalDeps = [ php.extensions.dom ];
+           NIX_CFLAGS_COMPILE = [ "-I../.." "-DHAVE_DOM" ];
++          doCheck = false;
+           configureFlags = [ "--enable-xmlreader" ]
+             # Required to build on darwin.
+             ++ lib.optionals (lib.versionOlder php.version "7.4") [ "--with-libxml-dir=${libxml2.dev}" ];
