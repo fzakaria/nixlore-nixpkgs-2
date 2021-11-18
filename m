@@ -1,19 +1,35 @@
-From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: YouTube tab crashes in recent Firefox (nixpkgs build only)
-Date: Thu, 18 Nov 2021 14:19:52 +0000
-Message-ID: <146382.c972908400@nixpkgs.nixlore.dev>
-In-Reply-To: <146382@nixpkgs.nixlore.dev>
-References: <146382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pam: Verify /etc/pam.d/* file contents
+Date: Thu, 18 Nov 2021 14:21:50 +0000
+Message-ID: <146467.rc752288479@nixpkgs.nixlore.dev>
+In-Reply-To: <146467@nixpkgs.nixlore.dev>
+References: <146467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146382#issuecomment-972908400
-X-GitHub-Login: jmc-figueira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146467#discussion_r752288479
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this occurs when mousing over YouTube video link/thumbnail pairs in either the main page, search results or video sidebar (on Firefox 94.0.1).
+> diff --git a/nixos/tests/pam.nix b/nixos/tests/pam.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  testScript = ''
+> +    machine.wait_for_unit("default.target")
+> +
+> +    machine.wait_for_file("/etc/pam.d/chfn")
+> +    with open("/etc/pam.d/chfn") as file_handle:
 
-> Also, the about:crashes page is not available on the nixpkgs-built firefox.
+This doesn't work. It is not like Python has access to the VM that is running the tests, so you need to interact it with the methods from the `machine` object.
 
-Not only that but `~/.mozilla/firefox/Crash Reports` doesn't exist at all, which probably means the crash reporting feature is entirely disabled for nixpkgs Firefox?
+For example:
+
+```
+machine.succeed("cat /etc/pam.d/chfn | grep 'something'")
+```
+
+And yeah, AFAIK you're limited to shell here sadly.
