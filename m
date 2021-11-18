@@ -1,25 +1,21 @@
-From: "HollowMan6" <HollowMan6@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.customize-ibus: init at 78
-Date: Thu, 18 Nov 2021 15:37:30 +0000
-Message-ID: <146353.rc752365123@nixpkgs.nixlore.dev>
-In-Reply-To: <146353.rc752223672@nixpkgs.nixlore.dev>
-References: <146353@nixpkgs.nixlore.dev> <146353.rc752223672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39: backport patch to accomodate system library changes in Big Sur
+Date: Thu, 18 Nov 2021 15:52:01 +0000
+Message-ID: <146477.r810114552@nixpkgs.nixlore.dev>
+In-Reply-To: <146477@nixpkgs.nixlore.dev>
+References: <146477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146353#discussion_r752365123
-X-GitHub-Login: HollowMan6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146477#pullrequestreview-810114552
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/customize-ibus/default.nix b/pkgs/desktops/gnome/extensions/customize-ibus/default.nix
-> @@ -0,0 +1,41 @@
-> +{ lib, stdenv, fetchFromGitHub, gnome, gettext, glib, ibus }:
+Approved.
 
-> You need to somehow use it to have an effect (Nix is lazy). 
+LGTM, waiting on darwin maintainer. cc @NixOS/darwin-maintainers 
 
-OK, I see.
+This should probably be backported to 21.05 and 21.11
 
-> On the other hand, we have little options other thane patching the source.
-
-Will look into it later, or just use a workaround to use IBus in the source code :-)
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
