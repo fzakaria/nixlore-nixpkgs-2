@@ -1,26 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] nixos/shells-pkgs: added environment.shellPkgs option
-Date: Thu, 18 Nov 2021 12:12:53 +0000
-Message-ID: <110762.rc752182746@nixpkgs.nixlore.dev>
-In-Reply-To: <110762.patch.112c75646f75@nixpkgs.nixlore.dev>
-References: <110762@nixpkgs.nixlore.dev> <110762.patch.112c75646f75@nixpkgs.nixlore.dev>
+Date: Thu, 18 Nov 2021 12:13:50 +0000
+Message-ID: <110762.rc752183370@nixpkgs.nixlore.dev>
+In-Reply-To: <110762.patch.d0bacbb9597a@nixpkgs.nixlore.dev>
+References: <110762@nixpkgs.nixlore.dev> <110762.patch.d0bacbb9597a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#discussion_r752182746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#discussion_r752183370
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/shell.section.md b/doc/languages-frameworks/shell.section.md
-> @@ -0,0 +1,13 @@
-> +# Shell Packages
-> +Many packages provide some shell script that gives extra functionality if `source`d from the shell.
-> +Those need to have extra outputs called `${shell}_${phase}` where:
-> +* shell refers to the specific shell it needs to be included (either bash, fish or zsh).
-> +* phase refers to when the file will be sourced, this can be one of:
-> +* * `interactiveShellInit`,if it needs to be included in the interactive shell initialization
+> diff --git a/pkgs/shells/zsh/fzf-zsh/default.nix b/pkgs/shells/zsh/fzf-zsh/default.nix
+> @@ -23,8 +23,11 @@ stdenv.mkDerivation rec {
+>  
+>    dontBuild = true;
+>  
+> +  outputs = [ "out" "interactiveShellInit_zsh"];
+> +
+>    installPhase = ''
+>      install -Dm0644 fzf-zsh.plugin.zsh $out/share/zsh/plugins/fzf-zsh/fzf-zsh.plugin.zsh
+> +    install -Dm0644 fzf-zsh.plugin.zsh $interactiveShellInit_zsh
 
-```suggestion
-* * `interactiveShellInit` if it needs to be included in the interactive shell initialization
-```
+I think it would be a better design to only have the interactiveShellInit output and subdirectories for bash, fish and zsh. This would also be easier to extend.
