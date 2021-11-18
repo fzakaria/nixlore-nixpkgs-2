@@ -1,19 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "W1M0R" <W1M0R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] modules/nix-daemon: Replace daemon(IO)NiceLevel options
-Date: Wed, 17 Nov 2021 12:35:05 +0000
-Message-ID: <138741.c971538458@nixpkgs.nixlore.dev>
-In-Reply-To: <138741@nixpkgs.nixlore.dev>
-References: <138741@nixpkgs.nixlore.dev>
+Subject: Re: Ansible broken due to cffi package mismatch
+Date: Thu, 18 Nov 2021 09:25:00 +0000
+Message-ID: <138715.c972684134@nixpkgs.nixlore.dev>
+In-Reply-To: <138715@nixpkgs.nixlore.dev>
+References: <138715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138741#issuecomment-971538458
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138715#issuecomment-972684134
+X-GitHub-Login: W1M0R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I considered proposing `batch` as a default value for `nix.daemonCPUSchedPolicy` since builds are non‐interactive and might benefit from longer time slices and the resulting improved caching.
+For anyone else experience this (or similar cffi mismatch issues), the solution for me was to ensure that all python packages and applications imported from nix, should come from the same nix channel.
 
-To test this hypothesis, I built `linuxPackages_latest.kernel-5.15.2` a number of times on my machine (Intel Core i7-11850H, 64 GiB RAM) with the other and batch policies. The build times varied only by a few seconds between the two (for a total build time of around 26 minutes).
-
-These results may have however been confounded by a few factors specific to my machine. Apart from the large CPU cache and relatively fast RAM, I use a kernel with a custom hardening config, run builds in a tmpfs and most of the CPU cores are designated as full dynticks CPUs.
+I experienced this issue when I sourced `pgcli` (a python application) from a stable channel and `ansible`  from the unstable channel within the same `shell.nix` file. They introduced different python environments into the nix shell, causing the mismatch to occur. When I changed `pgcli` to also come from the same channel as `ansible`, the issue was resolved.
