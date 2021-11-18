@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpxsee:_9.11_=E2=86=92_9.12?=
-Date: Thu, 18 Nov 2021 19:24:45 +0000
-Message-ID: <146404.c973184587@nixpkgs.nixlore.dev>
-In-Reply-To: <146404@nixpkgs.nixlore.dev>
-References: <146404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-app-enhanced: init at 2.0.16-5
+Date: Thu, 18 Nov 2021 19:26:29 +0000
+Message-ID: <146520.c973185857@nixpkgs.nixlore.dev>
+In-Reply-To: <146520@nixpkgs.nixlore.dev>
+References: <146520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146404#issuecomment-973184587
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146520#issuecomment-973185857
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+#141238
