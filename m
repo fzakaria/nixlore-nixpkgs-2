@@ -1,19 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libphonenumber, pn: bump and fix build on darwin
-Date: Thu, 18 Nov 2021 20:57:53 +0000
-Message-ID: <146508.c973264994@nixpkgs.nixlore.dev>
-In-Reply-To: <146508@nixpkgs.nixlore.dev>
-References: <146508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix Darwin build for cmigemo and skk-dict
+Date: Thu, 18 Nov 2021 20:59:46 +0000
+Message-ID: <146521.rc752621245@nixpkgs.nixlore.dev>
+In-Reply-To: <146521.patch.443bb33421dc@nixpkgs.nixlore.dev>
+References: <146521@nixpkgs.nixlore.dev> <146521.patch.443bb33421dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146508#issuecomment-973264994
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146521#discussion_r752621245
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm... I think this might break `evolution-data-server` for me on aarch64-linux.
+> diff --git a/pkgs/tools/inputmethods/skk/skk-dicts/default.nix b/pkgs/tools/inputmethods/skk/skk-dicts/default.nix
+> @@ -25,6 +25,8 @@ let
+>      url = "https://raw.githubusercontent.com/skk-dev/dict/8b35d07a7d2044d48b063d2774d9f9d00bb7cb48/SKK-JISYO.assoc";
+>      sha256 = "1smcbyv6srrhnpl7ic9nqds9nz3g2dgqngmhzkrdlwmvcpvakp1v";
+>    };
+> +
+> +  iconvBin = if stdenv.isDarwin then libiconv else  buildPackages.stdenv.cc.libc;
 
-Ok, I just thought that since `libphonenumber` has not been updated in almost two years (68c783cde5a),  it was appropriated to update now for the 21.11 release.
+```suggestion
+  iconvBin = if stdenv.buildPlatform.isDarwin then buildPackages.libiconv else buildPackages.stdenv.cc.libc;
+```
 
-If it breaks things, I can  just re-push this with only the fix for darwin, without bumping `libphonenumber`.
+same goes for the other package
