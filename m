@@ -1,20 +1,26 @@
-From: "ElXreno" <ElXreno@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 2.4.0 -> 3.0.1
-Date: Thu, 18 Nov 2021 08:15:57 +0000
-Message-ID: <146461.c972633163@nixpkgs.nixlore.dev>
-In-Reply-To: <146461@nixpkgs.nixlore.dev>
-References: <146461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nfstrace: pull pending upstream inclusion fix for ncurses-6.3
+Date: Thu, 18 Nov 2021 08:20:45 +0000
+Message-ID: <146469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146461#issuecomment-972633163
-X-GitHub-Login: ElXreno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146469
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146461` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Without the fix build on ncurses-6.3 fails as:
 
-  2 packages built:
+    nfstrace/analyzers/src/watch/nc_windows/header_window.cpp:77:82:
+      error: format '%d' expects argument of type 'int', but argument 5 has type 'time_t' {aka 'long int'} [-Werror=format=]
+       77 |     mvwprintw(_window, HEADER::ELAPSED_LINE, FIRST_CHAR_POS, "Elapsed time:  \t %d days; %d:%d:%d times",
+          |                                                                                 ~^
+          |                                                                                  int
+          |                                                                                 %ld
 
-- streamlink
-- streamlink-twitch-gui-bin
+While at it dropped blanket -Werror that fails on gcc-12 and clang-12.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146469
+base-commit: 60494245ccf867bcfd234fe5497dc89cffb1e56b
