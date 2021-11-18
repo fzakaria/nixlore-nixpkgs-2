@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-theme-framework: init at 0.2.3
-Date: Wed, 17 Nov 2021 22:27:59 +0000
-Message-ID: <143317.merged.1637188079@nixpkgs.nixlore.dev>
-In-Reply-To: <143317@nixpkgs.nixlore.dev>
-References: <143317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jackett: 0.18.925 -> 0.19.147
+Date: Thu, 18 Nov 2021 05:34:25 +0000
+Message-ID: <143400.c972553870@nixpkgs.nixlore.dev>
+In-Reply-To: <143400@nixpkgs.nixlore.dev>
+References: <143400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143317
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143400#issuecomment-972553870
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21ccd2395534af2e7f987c77eceb45c7634b56ce.
+I'm closing this due to #144563 being merged
