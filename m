@@ -1,42 +1,56 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rates: fix build on darwin
-Date: Thu, 18 Nov 2021 17:48:23 +0000
-Message-ID: <146514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rates: fix build on darwin
+Date: Thu, 18 Nov 2021 17:48:24 +0000
+Message-ID: <146514.patch.db8278e29576@nixpkgs.nixlore.dev>
+In-Reply-To: <146514@nixpkgs.nixlore.dev>
+References: <146514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146514/commits/db8278e29576b222a3020f09bccbb8dc69a2a232
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #144627  (@NixOS/nixos-release-managers)
-
-###### Things done
-
-Add missing framework to build inputs.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146514
-base-commit: 479715923b1fde5b4abfd7851f88f1bf04f2e0db
+ pkgs/tools/misc/rates/default.nix | 4 ++++
+ pkgs/top-level/all-packages.nix   | 4 +++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/rates/default.nix b/pkgs/tools/misc/rates/default.nix
+index 989a9e6734ac..8ead57a07eb9 100644
+--- a/pkgs/tools/misc/rates/default.nix
++++ b/pkgs/tools/misc/rates/default.nix
+@@ -1,6 +1,8 @@
+ { lib
++, stdenv
+ , fetchFromGitHub
+ , rustPlatform
++, Security
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -16,6 +18,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "041sskiq152iywwqd8p7aqsqzbj359zl7ilnp8ahzdqprz3slk1w";
+ 
++  buildInputs = lib.optional stdenv.isDarwin Security;
++
+   meta = with lib; {
+     description = "CLI tool that brings currency exchange rates right into your terminal";
+     homepage = "https://github.com/lunush/rates";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 04d6e4e8a76b..251394697c4e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32814,7 +32814,9 @@ with pkgs;
+ 
+   qdl = callPackage ../tools/misc/qdl { };
+ 
+-  rates = callPackage ../tools/misc/rates { };
++  rates = callPackage ../tools/misc/rates {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   rargs = callPackage ../tools/misc/rargs { };
+ 
