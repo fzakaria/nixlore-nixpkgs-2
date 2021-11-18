@@ -1,49 +1,31 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] kmod-blacklist-ubuntu: 22-1.1ubuntu1 -> 28-1ubuntu4
-Date: Thu, 18 Nov 2021 01:31:24 +0000
-Message-ID: <146456.patch.64b4af529611@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] google-cloud-sdk: fix completion loading
+Date: Thu, 18 Nov 2021 01:31:25 +0000
+Message-ID: <146456.patch.015a305ab68d@nixpkgs.nixlore.dev>
 In-Reply-To: <146456@nixpkgs.nixlore.dev>
 References: <146456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146456/commits/64b4af529611a698c381c87f2d756f8e820f405f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146456/commits/015a305ab68d0fafd289d3fe9ebf446cd5ab8e28
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/admin/google-cloud-sdk/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix b/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
-index 1c7ea22b7584..4002657ad690 100644
---- a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
-+++ b/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, gnugrep, findutils }:
+diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+index fd02e7ea418e..ac3f9d65c0fe 100644
+--- a/pkgs/tools/admin/google-cloud-sdk/default.nix
++++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
+@@ -103,6 +103,8 @@ in stdenv.mkDerivation rec {
+     mkdir -p $out/share/zsh/site-functions
+     mv $out/google-cloud-sdk/completion.zsh.inc $out/share/zsh/site-functions/_gcloud
+     ln -s $out/share/zsh/site-functions/_gcloud $out/share/zsh/site-functions/_gsutil
++    # zsh doesn't load completions from $FPATH without #compdef as the first line
++    sed -i '1 i #compdef gcloud' $out/share/zsh/site-functions/_gcloud
  
- let
--  version = "22-1.1ubuntu1"; # Zesty
-+  version = "28-1ubuntu4"; # impish 2021-06-24
- 
- in stdenv.mkDerivation {
-   pname = "kmod-blacklist";
-@@ -9,7 +9,7 @@ in stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://launchpad.net/ubuntu/+archive/primary/+files/kmod_${version}.debian.tar.xz";
--    sha256 = "1k749g707ccb82l4xmrkp53khl71f57cpj9fzd1qyzrz147fjyhi";
-+    sha256 = "sha256-K8tWpaLmCm3Jcxw3OZ+D7Koiug7epooRn1YMfqjGAiw=";
-   };
- 
-   installPhase = ''
-@@ -31,7 +31,7 @@ in stdenv.mkDerivation {
-   '';
- 
-   meta = with lib; {
--    homepage = "https://packages.ubuntu.com/source/zesty/kmod";
-+    homepage = "https://launchpad.net/ubuntu/+source/kmod";
-     description = "Linux kernel module blacklists from Ubuntu";
-     platforms = platforms.linux;
-     license = with licenses; [ gpl2Plus lgpl21Plus ];
+     # This directory contains compiled mac binaries. We used crcmod from
+     # nixpkgs instead.
