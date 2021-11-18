@@ -1,38 +1,39 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: only include alsa-lib for alsa support
-Date: Thu, 18 Nov 2021 13:40:56 +0000
-Message-ID: <146483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: only include alsa-lib for alsa support
+Date: Thu, 18 Nov 2021 13:40:57 +0000
+Message-ID: <146483.patch.223041816b34@nixpkgs.nixlore.dev>
+In-Reply-To: <146483@nixpkgs.nixlore.dev>
+References: <146483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146483/commits/223041816b3490718211f92366c02115f22157f6
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146483
-base-commit: 288b43da76eb3fe7954269ba65792328ea9c7eb1
+ pkgs/applications/virtualization/qemu/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index c230fac1e61c..3a1782d72e5c 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -64,6 +64,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals stdenv.isDarwin [ CoreServices Cocoa Hypervisor rez setfile ]
+     ++ lib.optionals seccompSupport [ libseccomp ]
+     ++ lib.optionals numaSupport [ numactl ]
++    ++ lib.optionals alsaSupport [ alsa-lib ]
+     ++ lib.optionals pulseSupport [ libpulseaudio ]
+     ++ lib.optionals sdlSupport [ SDL2 SDL2_image ]
+     ++ lib.optionals gtkSupport [ gtk3 gettext vte ]
+@@ -71,7 +72,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals smartcardSupport [ libcacard ]
+     ++ lib.optionals spiceSupport [ spice-protocol spice ]
+     ++ lib.optionals usbredirSupport [ usbredir ]
+-    ++ lib.optionals stdenv.isLinux [ alsa-lib libaio libcap_ng libcap attr ]
++    ++ lib.optionals stdenv.isLinux [ libaio libcap_ng libcap attr ]
+     ++ lib.optionals xenSupport [ xen ]
+     ++ lib.optionals cephSupport [ ceph ]
+     ++ lib.optionals glusterfsSupport [ glusterfs libuuid ]
