@@ -1,25 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: fix loading svg icons
-Date: Thu, 18 Nov 2021 23:26:00 +0000
-Message-ID: <139517.c973419667@nixpkgs.nixlore.dev>
-In-Reply-To: <139517@nixpkgs.nixlore.dev>
-References: <139517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: remove redundant ipv6.ip6-privacy
+Date: Thu, 18 Nov 2021 23:29:23 +0000
+Message-ID: <139337.c973433724@nixpkgs.nixlore.dev>
+In-Reply-To: <139337@nixpkgs.nixlore.dev>
+References: <139337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139517#issuecomment-973419667
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139337#issuecomment-973433724
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+@benneti please test, i think its fixed now. 
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-139517-to-release-21.05 origin/release-21.05
-cd .worktree/backport-139517-to-release-21.05
-git checkout -b backport-139517-to-release-21.05
-ancref=$(git merge-base b86b089c72f8f76d0128f2c132b4976a405e8c1b 516570d972f63cac6c5c72327c159a698e40ff47)
-git cherry-pick -x $ancref..516570d972f63cac6c5c72327c159a698e40ff47
+https://man.archlinux.org/man/NetworkManager.conf.5
+```
+ipv6.ip6-privacy
+If ipv6.ip6-privacy is unset, use the content of "/proc/sys/net/ipv6/conf/default/use_tempaddr" as last fallback.
 ```
