@@ -1,38 +1,61 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] mercurial: patch shebangs in all scripts
-Date: Thu, 18 Nov 2021 00:33:57 +0000
-Message-ID: <146451.patch.f50b6821dc48@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] mercurial: enable check phase
+Date: Thu, 18 Nov 2021 00:33:58 +0000
+Message-ID: <146451.patch.ff98d0e50e55@nixpkgs.nixlore.dev>
 In-Reply-To: <146451@nixpkgs.nixlore.dev>
 References: <146451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146451/commits/f50b6821dc48682f0a3f50eec9c383d99972c705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146451/commits/ff98d0e50e55cdb0c5da7ef4dc8617489ead7a0d
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/mercurial/default.nix             | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../version-management/mercurial/default.nix  | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
 diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 9c15bc8016d0..2e207cacb2b2 100644
+index 2e207cacb2b2..d7c7da8795fb 100644
 --- a/pkgs/applications/version-management/mercurial/default.nix
 +++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -32,6 +32,15 @@ let
-     } else null;
-     cargoRoot = if rustSupport then "rust" else null;
+@@ -6,6 +6,12 @@
+ , guiSupport ? fullBuild, tk
+ , highlightSupport ? fullBuild
+ , ApplicationServices
++# test dependencies
++, unzip
++, which
++, sqlite
++, git
++, gnupg
+ }:
  
-+    postPatch = ''
-+      patchShebangs .
+ let
+@@ -56,6 +62,25 @@ let
+     makeFlags = [ "PREFIX=$(out)" ]
+       ++ lib.optional rustSupport "PURE=--rust";
+ 
++    doCheck = true;
++    checkInputs = [
++      unzip
++      which
++      sqlite
++      git
++      gnupg
++    ];
++    checkPhase = ''
++      cat << EOF > tests/blacklists/nix
++      # tests enforcing "/usr/bin/env" shebangs, which are patched for nix
++      test-run-tests.t
++      test-check-shbang.t
++      EOF
 +
-+      for f in **/*.{py,c,t}; do
-+        # not only used in shebangs
-+        substituteAllInPlace "$f" '/bin/sh' '${stdenv.shell}'
-+      done
++      export HGTESTFLAGS="--blacklist blacklists/nix"
++      make check
 +    '';
 +
-     propagatedBuildInputs = lib.optional re2Support fb-re2
-       ++ lib.optional gitSupport pygit2
-       ++ lib.optional highlightSupport pygments;
+     postInstall = (lib.optionalString guiSupport ''
+       mkdir -p $out/etc/mercurial
+       cp contrib/hgk $out/bin
