@@ -1,39 +1,66 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages_5_15.ddcci-driver: fix build
-Date: Thu, 18 Nov 2021 06:34:31 +0000
-Message-ID: <146465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages_5_15.ddcci-driver: fix build
+Date: Thu, 18 Nov 2021 06:34:32 +0000
+Message-ID: <146465.patch.1384c851de19@nixpkgs.nixlore.dev>
+In-Reply-To: <146465@nixpkgs.nixlore.dev>
+References: <146465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146465/commits/1384c851de19cbf733cfc39ea375627d83083104
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 We apply the patch from this MR: https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux/-/merge_requests/8
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146465
-base-commit: 42d32516400c1d821d275a5460900bbaef3d3bf1
+ pkgs/os-specific/linux/ddcci/default.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/ddcci/default.nix b/pkgs/os-specific/linux/ddcci/default.nix
+index 27de98611006..086373f1ab5a 100644
+--- a/pkgs/os-specific/linux/ddcci/default.nix
++++ b/pkgs/os-specific/linux/ddcci/default.nix
+@@ -1,14 +1,17 @@
+-{ lib, stdenv, fetchFromGitLab, kernel }:
++{ lib, stdenv, fetchpatch, fetchFromGitLab, kernel }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddcci-driver";
+-  version = "0.4.1";
++  # XXX: We apply a patch for the upcoming version to the source of version 0.4.1
++  # XXX: When 0.4.2 is actually released, don't forget to remove this comment,
++  # XXX: fix the rev in fetchFromGitLab, and remove the patch.
++  version = "0.4.2";
+   name = "${pname}-${kernel.version}-${version}";
+ 
+   src = fetchFromGitLab {
+     owner = "${pname}-linux";
+     repo = "${pname}-linux";
+-    rev = "v${version}";
++    rev = "v0.4.1";
+     sha256 = "1qhsm0ccwfmwn0r6sbc6ms4lf4a3iqfcgqmbs6afr6hhxkqll3fg";
+   };
+ 
+@@ -25,6 +28,13 @@ stdenv.mkDerivation rec {
+       --replace depmod \#
+   '';
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux/-/commit/bf9d79852cbd0aa5c2e288ce51b8280f74a1f5d2.patch";
++      sha256 = "sha256-ShqVzkoRnlX4Y5ARY11YVYatFI1K7bAtLulP3/8/nwg=";
++    })
++  ];
++
+   makeFlags = kernel.makeFlags ++ [
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     "KVER=${kernel.modDirVersion}"
+@@ -38,6 +48,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
+-    broken = kernel.kernelOlder "5.1" || kernel.kernelAtLeast "5.15";
++    broken = kernel.kernelOlder "5.1";
+   };
+ }
