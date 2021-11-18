@@ -1,61 +1,45 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] mercurial: enable check phase
-Date: Thu, 18 Nov 2021 00:33:58 +0000
-Message-ID: <146451.patch.ff98d0e50e55@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] mercurial: 6.0 -> 6.0.1
+Date: Thu, 18 Nov 2021 00:33:59 +0000
+Message-ID: <146451.patch.c8ab07a8e1fc@nixpkgs.nixlore.dev>
 In-Reply-To: <146451@nixpkgs.nixlore.dev>
 References: <146451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146451/commits/ff98d0e50e55cdb0c5da7ef4dc8617489ead7a0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146451/commits/c8ab07a8e1fcee6cad9165b9663377cc409d85c3
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/mercurial/default.nix  | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/applications/version-management/mercurial/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 2e207cacb2b2..d7c7da8795fb 100644
+index d7c7da8795fb..ee86cbda6d89 100644
 --- a/pkgs/applications/version-management/mercurial/default.nix
 +++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -6,6 +6,12 @@
- , guiSupport ? fullBuild, tk
- , highlightSupport ? fullBuild
- , ApplicationServices
-+# test dependencies
-+, unzip
-+, which
-+, sqlite
-+, git
-+, gnupg
- }:
+@@ -19,11 +19,11 @@ let
  
- let
-@@ -56,6 +62,25 @@ let
-     makeFlags = [ "PREFIX=$(out)" ]
-       ++ lib.optional rustSupport "PURE=--rust";
+   self = python3Packages.buildPythonApplication rec {
+     pname = "mercurial";
+-    version = "6.0";
++    version = "6.0.1";
  
-+    doCheck = true;
-+    checkInputs = [
-+      unzip
-+      which
-+      sqlite
-+      git
-+      gnupg
-+    ];
-+    checkPhase = ''
-+      cat << EOF > tests/blacklists/nix
-+      # tests enforcing "/usr/bin/env" shebangs, which are patched for nix
-+      test-run-tests.t
-+      test-check-shbang.t
-+      EOF
-+
-+      export HGTESTFLAGS="--blacklist blacklists/nix"
-+      make check
-+    '';
-+
-     postInstall = (lib.optionalString guiSupport ''
-       mkdir -p $out/etc/mercurial
-       cp contrib/hgk $out/bin
+     src = fetchurl {
+       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
+-      sha256 = "sha256-U7aLflkq3OOk5CHaO/+qz8dyH0A6rDGebSxRIldN5i8=";
++      sha256 = "sha256-Bf0LSAOJyWVH9abHaekO4A8dE/esDUZeQKOBxs86VuI=";
+     };
+ 
+     format = "other";
+@@ -33,7 +33,7 @@ let
+     cargoDeps = if rustSupport then rustPlatform.fetchCargoTarball {
+       inherit src;
+       name = "${pname}-${version}";
+-      sha256 = "sha256-gyMwhPVZRezjYeLHfB9WPkc01TzPgOU2dZkmP5dFKks=";
++      sha256 = "sha256-leyLb6RqntiuEhmJSUkZRUuO8ah0BZI5OhKkGbWRjxs=";
+       sourceRoot = "${pname}-${version}/rust";
+     } else null;
+     cargoRoot = if rustSupport then "rust" else null;
