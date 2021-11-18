@@ -1,47 +1,40 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "tmarkovski" <tmarkovski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ntfy: Patch Slack integration to work again.
-Date: Thu, 18 Nov 2021 02:06:16 +0000
-Message-ID: <146457.patch.21b6b5a069a3@nixpkgs.nixlore.dev>
-In-Reply-To: <146457@nixpkgs.nixlore.dev>
-References: <146457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] trinsic-cli: init at 1.1.0
+Date: Thu, 18 Nov 2021 02:28:05 +0000
+Message-ID: <146458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146457/commits/21b6b5a069a37981bca82683618cce43cf60f213
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146458
+X-GitHub-Login: tmarkovski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/dschep/ntfy/pull/229
----
- pkgs/tools/misc/ntfy/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/ntfy/default.nix b/pkgs/tools/misc/ntfy/default.nix
-index 3f85e7f01a4b..54f1a058d4ef 100644
---- a/pkgs/tools/misc/ntfy/default.nix
-+++ b/pkgs/tools/misc/ntfy/default.nix
-@@ -1,4 +1,4 @@
--{ lib, python3Packages, fetchFromGitHub }:
-+{ lib, python3Packages, fetchFromGitHub, fetchpatch }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ntfy";
-@@ -23,6 +23,17 @@ python3Packages.buildPythonApplication rec {
-     matrix-client
-     dbus-python
-     ntfy-webpush
-+    slack-sdk
-+  ];
-+
-+  patches = [
-+    # Fix Slack integration no longer working.
-+    # From https://github.com/dschep/ntfy/pull/229 - "Swap Slacker for Slack SDK"
-+    (fetchpatch {
-+      name = "ntfy-Swap-Slacker-for-Slack-SDK.patch";
-+      url = "https://github.com/dschep/ntfy/commit/2346e7cfdca84c8f1afc7462a92145c1789deb3e.patch";
-+      sha256 = "13k7jbsdx0jx7l5s8whirric76hml5bznkfcxab5xdp88q52kpk7";
-+    })
-   ];
- 
-   checkPhase = ''
+Command line interface for Trinsic Ecosystems
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146458
+base-commit: 5b52f74308986293ba3172031b6bf235477e84a4
