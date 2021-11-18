@@ -1,41 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.asyncpg: 0.24.0 -> 0.25.0
-Date: Thu, 18 Nov 2021 15:14:32 +0000
-Message-ID: <146491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.asyncpg: 0.24.0 -> 0.25.0
+Date: Thu, 18 Nov 2021 15:14:33 +0000
+Message-ID: <146491.patch.9d5870b4714e@nixpkgs.nixlore.dev>
+In-Reply-To: <146491@nixpkgs.nixlore.dev>
+References: <146491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146491/commits/9d5870b4714edb1fa687e09b00b1ca1fc65686a8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.25.0
-
-Change log: https://github.com/MagicStack/asyncpg/releases/tag/v0.25.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146491
-base-commit: 57a7c5de18f9ec98ddffb3b81e1b1b4c4f7ac36b
+ .../python-modules/asyncpg/default.nix        | 24 ++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncpg/default.nix b/pkgs/development/python-modules/asyncpg/default.nix
+index 9c9e2d623dc4..2c1d37d3579f 100644
+--- a/pkgs/development/python-modules/asyncpg/default.nix
++++ b/pkgs/development/python-modules/asyncpg/default.nix
+@@ -1,22 +1,34 @@
+-{ lib, isPy3k, fetchPypi, buildPythonPackage
+-, uvloop, postgresql }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, postgresql
++, pythonOlder
++, typing-extensions
++, uvloop
++}:
+ 
+ buildPythonPackage rec {
+   pname = "asyncpg";
+-  version = "0.24.0";
+-  disabled = !isPy3k;
++  version = "0.25.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-3S+gY8M0SCNIfZ3cy0CALwJiLd+L+KbMU4he56LBwMY=";
++    sha256 = "sha256-Y/jmppczsoVJfChVRko03mV/LMzSWurutQcYcuk4JUA=";
+   };
+ 
+   checkInputs = [
+     uvloop
+     postgresql
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    typing-extensions
+   ];
+ 
+-  pythonImportsCheck = [ "asyncpg" ];
++  pythonImportsCheck = [
++    "asyncpg"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/MagicStack/asyncpg";
