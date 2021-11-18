@@ -1,29 +1,23 @@
-From: "Pablo Ovelleiro Corral" <github@pablo.tools>
+From: "chuahou" <chuahou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Update pkgs/servers/misc/airsonic-advanced/default.nix
-Date: Thu, 18 Nov 2021 09:58:00 +0000
-Message-ID: <146476.patch.0c359f5a428e@nixpkgs.nixlore.dev>
-In-Reply-To: <146476@nixpkgs.nixlore.dev>
-References: <146476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.onebuddy: init at 2021-04-01
+Date: Thu, 18 Nov 2021 09:58:23 +0000
+Message-ID: <146450.rc752079350@nixpkgs.nixlore.dev>
+In-Reply-To: <146450.rc751816994@nixpkgs.nixlore.dev>
+References: <146450@nixpkgs.nixlore.dev> <146450.rc751816994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146476/commits/0c359f5a428ed5290b7bafd5127e021589846fba
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146450#discussion_r752079350
+X-GitHub-Login: chuahou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/servers/misc/airsonic-advanced/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+> @@ -7163,7 +7175,7 @@ final: prev:
+>        owner = "flazz";
+>        repo = "vim-colorschemes";
+>        rev = "fd8f122cef604330c96a6a6e434682dbdfb878c9";
+> -      sha256 = "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
+> +      sha256 = "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5";
 
-diff --git a/pkgs/servers/misc/airsonic-advanced/default.nix b/pkgs/servers/misc/airsonic-advanced/default.nix
-index eccf05b0a8ca..c0e495dbb040 100644
---- a/pkgs/servers/misc/airsonic-advanced/default.nix
-+++ b/pkgs/servers/misc/airsonic-advanced/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, nixosTests }:
-+{ lib, stdenvNoCC, fetchurl, nixosTests }:
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "airsonic-advanced";
+Running update.py again on top of this commit reverts the sha256 change, as in line 7178 of https://github.com/ch-fork/nixpkgs/commit/a7b84f9843d2f3dd8489ec11ca1c6b37f8991adc.
