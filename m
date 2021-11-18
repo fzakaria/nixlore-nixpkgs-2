@@ -1,21 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix Darwin build for cmigemo and skk-dict
-Date: Thu, 18 Nov 2021 20:25:27 +0000
-Message-ID: <146521.r810418927@nixpkgs.nixlore.dev>
-In-Reply-To: <146521@nixpkgs.nixlore.dev>
-References: <146521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pdftotext: fix build on darwin
+Date: Thu, 18 Nov 2021 20:26:25 +0000
+Message-ID: <146519.r810419781@nixpkgs.nixlore.dev>
+In-Reply-To: <146519@nixpkgs.nixlore.dev>
+References: <146519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146521#pullrequestreview-810418927
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146519#pullrequestreview-810419781
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-diff LGTM
+`nixpkgs-review` happy, macos 10.15
 
-cc @NixOS/darwin-maintainers
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
