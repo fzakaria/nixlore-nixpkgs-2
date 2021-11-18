@@ -1,42 +1,48 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: update patches
-Date: Thu, 18 Nov 2021 15:57:01 +0000
-Message-ID: <146463.c972998908@nixpkgs.nixlore.dev>
-In-Reply-To: <146463@nixpkgs.nixlore.dev>
-References: <146463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proj: fix build on Hydra (x86_64-darwin)
+Date: Thu, 18 Nov 2021 16:06:01 +0000
+Message-ID: <146494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146463#issuecomment-972998908
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146494
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat, my motivation for [009](https://ftp.gnu.org/gnu/bash/bash-5.1-patches/bash51-009) was to be able to use `DynamicUser=` in some NixOS services without workaround as this one for `syncoid`:
-```
-BindReadOnlyPaths = [ builtins.storeDir "/etc" "/run" "/bin/sh"
-  # A custom LD_LIBRARY_PATH is needed to access in `getent passwd`
-  # the systemd's entry about the DynamicUser=,
-  # so that ssh won't fail with: "No user exists for uid $UID".
-  #
-  # Unfortunately, Bash 5.1 is incompatible with libnss_systemd.so:
-  # https://www.mail-archive.com/bug-bash@gnu.org/msg24306.html
-  # Hence we cannot just directly put this custom LD_LIBRARY_PATH
-  # in the service's environment as one would expect
-  # but have to use a workaround: wrapping ssh.
-  # This wrapping is done here as a mounted path because
-  # because Nixpkgs' wrapping of syncoid enforces the use
-  # of the ${pkgs.openssh}/bin/ssh path.
-  # This problem does not arise on NixOS systems where stdenv.hostPlatform.libc == "musl",
-  # because then Bash is built with --without-bash-malloc
-  # This problem will be fixed once https://ftp.gnu.org/gnu/bash/bash-5.1-patches/bash51-009
-  # has been applied to Bash.
-  ("${pkgs.writeShellScript "ssh-with-support-for-DynamicUser" ''
-    export LD_LIBRARY_PATH="${config.system.nssModules.path}"
-    exec -a ${pkgs.openssh}/bin/ssh /bin/ssh "$@"
-  ''}:${pkgs.openssh}/bin/ssh")
+###### Motivation for this change
 
-  "${pkgs.openssh}/bin/ssh:/bin/ssh"
-];
-```
-So at least there is a workaround in this case, but knowing that this bug allows to "overwrite memory bounds checking" it sounds like it may be exploitable, though I don't have any proof of concept to back that up. Therefore I would prefer to have those patches included as soon as possible. To this end I'm rebasing against `staging-next` as you suggested.
+`proj` fails to build on Hydra/ x86_64-darwin (but works on local machine).
+
+ZHF: #144627  (@NixOS/nixos-release-managers )
+
+###### Things done
+
+Tests need access to writable home directory.
+
+Also make the temporary directory (as searched by the tests) writable, for completeness, although those tests seem to exit early when they cannot write to the temporary directory, without reaching an assert (and thus without failing).
+
+Fixes #146358
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146494
+base-commit: 57a7c5de18f9ec98ddffb3b81e1b1b4c4f7ac36b
