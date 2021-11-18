@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libphonenumber, pn: bump and fix build on darwin
-Date: Thu, 18 Nov 2021 20:49:42 +0000
-Message-ID: <146508.c973255527@nixpkgs.nixlore.dev>
-In-Reply-To: <146508@nixpkgs.nixlore.dev>
-References: <146508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: 0.6.4 -> 0.6.5
+Date: Thu, 18 Nov 2021 20:50:58 +0000
+Message-ID: <146532.c973257490@nixpkgs.nixlore.dev>
+In-Reply-To: <146532@nixpkgs.nixlore.dev>
+References: <146532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146508#issuecomment-973255527
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146532#issuecomment-973257490
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... I think this might break `evolution-data-server` for me on aarch64-linux.
+@jlesquembre.
