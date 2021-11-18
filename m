@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ledgerwallet: fix build
-Date: Thu, 18 Nov 2021 08:01:13 +0000
-Message-ID: <146447.merged.1637222473@nixpkgs.nixlore.dev>
-In-Reply-To: <146447@nixpkgs.nixlore.dev>
-References: <146447@nixpkgs.nixlore.dev>
+Subject: Re: borgmatic: core dump when running systemd service
+Date: Thu, 18 Nov 2021 08:11:16 +0000
+Message-ID: <146441.c972630127@nixpkgs.nixlore.dev>
+In-Reply-To: <146441@nixpkgs.nixlore.dev>
+References: <146441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146447
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146441#issuecomment-972630127
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d0389b0250099f97301d5341585ad3ddad7539c.
+I did, it works. Thtats what I ment with
+
+> If I run the command of systemd cat borgmatic manually, everything works fine
+
+It's only happening when run with systemd.
