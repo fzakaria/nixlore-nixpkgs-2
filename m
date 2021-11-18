@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloak: fix build on darwin
-Date: Thu, 18 Nov 2021 13:02:35 +0000
-Message-ID: <146459.merged.1637240555@nixpkgs.nixlore.dev>
-In-Reply-To: <146459@nixpkgs.nixlore.dev>
-References: <146459@nixpkgs.nixlore.dev>
+Subject: Re: New versioning scheme for plan9port breaks `u`
+Date: Thu, 18 Nov 2021 13:06:01 +0000
+Message-ID: <146294.closed.1637240761@nixpkgs.nixlore.dev>
+In-Reply-To: <146294@nixpkgs.nixlore.dev>
+References: <146294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146459
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146294
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb8f6cdc430b8599824f8a2dfff470fa87240d04.
+Closed.
