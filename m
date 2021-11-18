@@ -1,43 +1,38 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] mindustry: fix eval error due to #119444
-Date: Thu, 18 Nov 2021 22:29:55 +0000
-Message-ID: <146557.patch.4179df352ba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mindustry: format mindustry in top-level/all-packages nicely
+Date: Thu, 18 Nov 2021 22:29:56 +0000
+Message-ID: <146557.patch.9e58e392a463@nixpkgs.nixlore.dev>
 In-Reply-To: <146557@nixpkgs.nixlore.dev>
 References: <146557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146557/commits/4179df352ba3d2dabf7039b795bebf5068283c28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146557/commits/9e58e392a463a5e0c6585e179746b20f138054f7
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR https://github.com/NixOS/nixpkgs/pull/119444 broke the build for mindustry
-even further. This patch fixes that again so it evals and builds properly.
 ---
- pkgs/games/mindustry/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-index 92436128437c..09507954670d 100644
---- a/pkgs/games/mindustry/default.nix
-+++ b/pkgs/games/mindustry/default.nix
-@@ -4,7 +4,7 @@
- , copyDesktopItems
- , fetchFromGitHub
- , gradle_6
--, jdk11
-+, jdk
- , perl
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79780f508414..482ccac677f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30290,8 +30290,13 @@ with pkgs;
  
- # for arc
-@@ -87,8 +87,7 @@ let
-     popd
-   '';
+   methane = callPackage ../games/methane { };
  
--  jdk = jdk11;
--  gradle = (gradle_6.override (old: { java = jdk11; }));
-+  gradle = (gradle_6.override (old: { java = jdk; }));
+-  mindustry = callPackage ../games/mindustry { jdk = adoptopenjdk-hotspot-bin-15; };
+-  mindustry-wayland = callPackage ../games/mindustry { jdk = adoptopenjdk-hotspot-bin-15; glew = glew-egl; };
++  mindustry = callPackage ../games/mindustry {
++    jdk = adoptopenjdk-hotspot-bin-15;
++  };
++  mindustry-wayland = callPackage ../games/mindustry {
++    jdk = adoptopenjdk-hotspot-bin-15;
++    glew = glew-egl;
++  };
  
-   # fake build to pre-download deps into fixed-output derivation
-   deps = stdenv.mkDerivation {
+   mindustry-server = callPackage ../games/mindustry {
+     jdk = adoptopenjdk-hotspot-bin-15;
