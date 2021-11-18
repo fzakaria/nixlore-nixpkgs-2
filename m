@@ -1,48 +1,42 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proj: fix build on Hydra (x86_64-darwin)
-Date: Thu, 18 Nov 2021 16:06:01 +0000
-Message-ID: <146494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proj: fix build on Hydra
+Date: Thu, 18 Nov 2021 16:06:02 +0000
+Message-ID: <146494.patch.531c9c19e3f7@nixpkgs.nixlore.dev>
+In-Reply-To: <146494@nixpkgs.nixlore.dev>
+References: <146494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146494/commits/531c9c19e3f711b9718bd36e3fdcaf84a51a92ed
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`proj` fails to build on Hydra/ x86_64-darwin (but works on local machine).
-
-ZHF: #144627  (@NixOS/nixos-release-managers )
-
-###### Things done
-
 Tests need access to writable home directory.
 
-Also make the temporary directory (as searched by the tests) writable, for completeness, although those tests seem to exit early when they cannot write to the temporary directory, without reaching an assert (and thus without failing).
+Also make the temporary directory (as searched by the tests) writable,
+for completeness, although those tests seem to exit early when they
+cannot write to the temporary directory without reaching an assert (and
+thus without failing).
 
 Fixes #146358
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146494
-base-commit: 57a7c5de18f9ec98ddffb3b81e1b1b4c4f7ac36b
+ pkgs/development/libraries/proj/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
+index 134532308c88..7ab64cf59c57 100644
+--- a/pkgs/development/libraries/proj/default.nix
++++ b/pkgs/development/libraries/proj/default.nix
+@@ -42,6 +42,11 @@ stdenv.mkDerivation rec {
+     "-DRUN_NETWORK_DEPENDENT_TESTS=OFF"
+   ];
+ 
++  preCheck = ''
++    export HOME=$TMPDIR
++    export TMP=$TMPDIR
++  '';
++
+   doCheck = true;
+ 
+   meta = with lib; {
