@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.1.14 -> 6.1.15
-Date: Thu, 18 Nov 2021 22:38:19 +0000
-Message-ID: <146555.c973335789@nixpkgs.nixlore.dev>
-In-Reply-To: <146555@nixpkgs.nixlore.dev>
-References: <146555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: 1.15.3 -> 1.16.2
+Date: Thu, 18 Nov 2021 22:50:53 +0000
+Message-ID: <146543.c973357240@nixpkgs.nixlore.dev>
+In-Reply-To: <146543@nixpkgs.nixlore.dev>
+References: <146543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146555#issuecomment-973335789
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146543#issuecomment-973357240
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Tried enabling tests again, plenty of them fail because they need build output (like mentioned by derivation author) and some of them fail because cache directory creation fails.
 
-  1 package built:
-
-- msf (metasploit)
+Log: https://gist.github.com/mikroskeem/30664296a11091a60b65e71f7429b27a
