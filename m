@@ -1,55 +1,76 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.identify: 2.3.7 -> 2.4.0
-Date: Fri, 19 Nov 2021 21:27:42 +0000
-Message-ID: <146680.patch.ef4ab06ba5b0@nixpkgs.nixlore.dev>
-In-Reply-To: <146680@nixpkgs.nixlore.dev>
-References: <146680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alembic: 1.7.4 -> 1.7.5
+Date: Fri, 19 Nov 2021 21:28:13 +0000
+Message-ID: <146656.c974484417@nixpkgs.nixlore.dev>
+In-Reply-To: <146656@nixpkgs.nixlore.dev>
+References: <146656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146680/commits/ef4ab06ba5b0c2faffdd5cde41c15c6eb704b186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146656#issuecomment-974484417
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/identify/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+`python38Packages.jupyterhub` doesn't pass for me as well.
 
-diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
-index 37e5f5bcb8a5..fed8ddd419c0 100644
---- a/pkgs/development/python-modules/identify/default.nix
-+++ b/pkgs/development/python-modules/identify/default.nix
-@@ -1,14 +1,15 @@
- { lib
- , buildPythonPackage
-+, editdistance-s
- , fetchFromGitHub
- , pytestCheckHook
--, editdistance-s
- , pythonOlder
-+, ukkonen
- }:
- 
- buildPythonPackage rec {
-   pname = "identify";
--  version = "2.3.7";
-+  version = "2.4.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,12 +18,13 @@ buildPythonPackage rec {
-     owner = "pre-commit";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-L71Zi0SWFh7K4BRwF57prdrIdxLp8Igs0k/gc6k1+Mo=";
-+    sha256 = "sha256-0J3P3RawafVAfOUhK9qSz5K8y0goMqTjMh5PL60sqME=";
-   };
- 
-   checkInputs = [
-     editdistance-s
-     pytestCheckHook
-+    ukkonen
-   ];
- 
-   pythonImportsCheck = [
+Result of `nixpkgs-review pr 146656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages marked as broken and skipped:
+
+- mlflow-server
+- privacyidea
+- python38Packages.mlflow
+- python38Packages.optuna
+- python39Packages.mlflow
+- python39Packages.optuna
+
+  7 packages failed to build:
+
+- python38Packages.batchspawner
+- python38Packages.dockerspawner
+- python38Packages.jupyterhub
+- python38Packages.jupyterhub-ldapauthenticator
+- python38Packages.jupyterhub-systemdspawner
+- python38Packages.jupyterhub-tmpauthenticator
+- python38Packages.oauthenticator
+
+  37 packages built:
+
+- apache-airflow (python39Packages.apache-airflow)
+- bedup (python39Packages.bedup)
+- cum
+- mailman
+- powerdns-admin
+- python38Packages.alembic
+- python38Packages.apache-airflow
+- python38Packages.bedup
+- python38Packages.flask_migrate
+- python38Packages.ihatemoney
+- python38Packages.mailman (python39Packages.mailman)
+- python38Packages.oslo-db
+- python38Packages.subunit2sql
+- python39Packages.alembic
+- python39Packages.batchspawner
+- python39Packages.dockerspawner
+- python39Packages.flask_migrate
+- python39Packages.ihatemoney
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.mailman-hyperkitty
+- python39Packages.oauthenticator
+- python39Packages.oslo-db
+- python39Packages.subunit2sql
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
