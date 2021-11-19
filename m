@@ -1,39 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.faraday-plugins: 1.5.6 -> 1.5.7
+Subject: [PATCH 01/11] chromiumDev: 96.0.4664.9 -> 96.0.4664.18
 Date: Fri, 19 Nov 2021 21:06:15 +0000
-Message-ID: <146675.patch.6a71aba55cc4@nixpkgs.nixlore.dev>
-In-Reply-To: <146675@nixpkgs.nixlore.dev>
-References: <146675@nixpkgs.nixlore.dev>
+Message-ID: <146676.patch.bbb61d24fad6@nixpkgs.nixlore.dev>
+In-Reply-To: <146676@nixpkgs.nixlore.dev>
+References: <146676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146675/commits/6a71aba55cc40a464f46e7ea4a1191f8fa46c62e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146676/commits/bbb61d24fad629bdff6022ba7a6b4060789bdbbc
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit cb5742f0f731333cfcbfe6f806aa8d7b12274657)
 ---
- pkgs/development/python-modules/faraday-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/faraday-plugins/default.nix b/pkgs/development/python-modules/faraday-plugins/default.nix
-index 4701e481b31a..3aae84e2a245 100644
---- a/pkgs/development/python-modules/faraday-plugins/default.nix
-+++ b/pkgs/development/python-modules/faraday-plugins/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "faraday-plugins";
--  version = "1.5.6";
-+  version = "1.5.7";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "infobyte";
-     repo = "faraday_plugins";
-     rev = "v${version}";
--    sha256 = "sha256-RTHhCSOqtdPsgZgeziAYm+9NoR72Jfm+42fyyKqjFpA=";
-+    sha256 = "sha256-EW9p5r7RwWohNGwbITtDrEd1FYLtOwWXhVWFgPCG+Po=";
-   };
- 
-   propagatedBuildInputs = [
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 8f5f1e8a3af9..e3d224cde67b 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -31,9 +31,9 @@
+     }
+   },
+   "dev": {
+-    "version": "96.0.4664.9",
+-    "sha256": "0hlniaglnd19cb3k2wi9mmf56ws8i89lm5y2dbjpr7vqnmj6qc39",
+-    "sha256bin64": "1crl8gbhjyaa0yhkvm4va0g9dyljra8n5zg9bd1znmjlk0c124x3",
++    "version": "96.0.4664.18",
++    "sha256": "0z7hplfl9mlbn07svcavzcb2gqn1hchwhhlpz0qykf6kd441kxpf",
++    "sha256bin64": "0y09aginw5qg7apm9wvxny7y8nxhsq7gnxp1jmghfjhv5xq7pdn9",
+     "deps": {
+       "gn": {
+         "version": "2021-09-24",
