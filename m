@@ -1,15 +1,15 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No way to define per-interface hostnames with networkd backend
-Date: Fri, 19 Nov 2021 15:59:32 +0000
-Message-ID: <146566.c974195192@nixpkgs.nixlore.dev>
-In-Reply-To: <146566@nixpkgs.nixlore.dev>
-References: <146566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pmbootstrap: 1.30.0 -> 1.39.0
+Date: Fri, 19 Nov 2021 16:00:24 +0000
+Message-ID: <146576.c974195918@nixpkgs.nixlore.dev>
+In-Reply-To: <146576@nixpkgs.nixlore.dev>
+References: <146576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146566#issuecomment-974195192
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146576#issuecomment-974195918
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, thanks! I will try!
+Not sure on the root cause of `aarch64-darwin` breakage, but the logs suggest that `pmbootstrap` or Alpine have problems with 64-bit ARM architecture detection.
