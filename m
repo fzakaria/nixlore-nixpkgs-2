@@ -1,49 +1,50 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.m3u8: bump and fix build on Hydra (x86_64-darwin)
-Date: Fri, 19 Nov 2021 20:19:23 +0000
-Message-ID: <146667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.m3u8: use pytestCheckHook
+Date: Fri, 19 Nov 2021 20:19:24 +0000
+Message-ID: <146667.patch.fa3ad50b57c6@nixpkgs.nixlore.dev>
+In-Reply-To: <146667@nixpkgs.nixlore.dev>
+References: <146667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146667/commits/fa3ad50b57c6aa23ee74adc49c5b4564c70146b3
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Darwin build works locally but [fails on Hydra](https://hydra.nixos.org/build/157643942):
-```
->       with open(filename, 'w') as fileobj:
-E       PermissionError: [Errno 13] Permission denied: '/tmp/d.m3u8'
-```
-ZHF: #144627  (@NixOS/nixos-release-managers)
-
-###### Things done
-
-Patch a test that needs write access to `/tmp` to use `$TMPDIR` instead.
-
-The package has not been updated in 18 months so bump it to latest version too.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146667
-base-commit: 64cd57dd4fcf75e276543e182097cad5a6b234fb
+ pkgs/development/python-modules/m3u8/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/m3u8/default.nix b/pkgs/development/python-modules/m3u8/default.nix
+index 552a095e705f..0c3fb3562a01 100644
+--- a/pkgs/development/python-modules/m3u8/default.nix
++++ b/pkgs/development/python-modules/m3u8/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, requests, iso8601, bottle, pytest, pytest-cov }:
++{ lib, buildPythonPackage, fetchFromGitHub, requests, iso8601, bottle, pytestCheckHook }:
+ 
+ buildPythonPackage rec {
+   pname = "m3u8";
+@@ -11,14 +11,16 @@ buildPythonPackage rec {
+     sha256 = "0cmg993icpsa1b19kljxvjwhs167bsqrs0ad4wnwsi8qq6na5d4p";
+   };
+ 
+-  checkInputs = [ bottle pytest pytest-cov ];
+-
+-  checkPhase = ''
+-    pytest tests/test_{parser,model,variant_m3u8}.py
+-  '';
++  checkInputs = [ bottle pytestCheckHook ];
+ 
+   propagatedBuildInputs = [ requests iso8601 ];
+ 
++  pytestFlagsArray = [
++    "tests/test_parser.py"
++    "tests/test_model.py"
++    "tests/test_variant_m3u8.py"
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/globocom/m3u8";
+     description = "Python m3u8 parser";
