@@ -1,24 +1,34 @@
-From: "rkjnsn" <rkjnsn@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] xfce4-screensaver: init at 4.16.0
-Date: Fri, 19 Nov 2021 21:12:35 +0000
-Message-ID: <146665.rc753535148@nixpkgs.nixlore.dev>
-In-Reply-To: <146665@nixpkgs.nixlore.dev>
-References: <146665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nixos-generate-config: add networkmanager to template
+Date: Fri, 19 Nov 2021 21:14:30 +0000
+Message-ID: <146642.c974476955@nixpkgs.nixlore.dev>
+In-Reply-To: <146642@nixpkgs.nixlore.dev>
+References: <146642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146665#discussion_r753535148
-X-GitHub-Login: rkjnsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146642#issuecomment-974476955
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-> @@ -81,6 +81,8 @@ lib.makeScope pkgs.newScope (self: with self; {
->  
->    xfce4-terminal = callPackage ./applications/xfce4-terminal { };
->  
-> +  xfce4-screensaver = callPackage ./applications/xfce4-screensaver { };
+> Have you tested this when not at a TTY / non-interactive mode?
 
-Wasn't sure if it might make sense to make this optional. It feels like a pretty integral part of the Xfce desktop environment to me (certainly more so, than, e.g., mousepad or parole), but the fact that no one had bothered to package it yet would seem to indicate that might not be a universal view.
+i added logic for that and tested with
+```
+$ rm -rf config1 && nix build --expr 'with import ./. {}; (nixos { }).nixos-generate-config' --impure && env - HOME="$HOME" USER="$USER" PATH=$PATH /bin/sh -c './result/bin/nixos-generate-config --dir config1' </dev/null >job.log 2>&1
+$ cat job.log
+writing config1/hardware-configuration.nix...
+writing config1/configuration.nix...
+For more hardware-specific settings, see https://github.com/NixOS/nixos-hardware.
+```
+found in https://unix.stackexchange.com/a/23928
 
-`mate.nix` provides `environment.mate.excludePackages`, which allows any of the non-essential packages to be excluded without requiring a separate option for each one, seems like it could be a nice solution here, but also seems outside the scope of this pull request.
+EDIT this broke when redirecting to a file like so `>&1`
+fixed it in the newest push
+~~~
+checking interactivity snippet from https://www.py4u.net/discuss/1866090
+` my $isa_tty = -t STDIN && (-t STDOUT || !(-f STDOUT || -c STDOUT)) ;`
+
+> First it checks if STDIN is opened to a TTY. If so, check if STDOUT is. If STDOUT is not, it must also neither be opened to a file nor a character special file.
+~~~
