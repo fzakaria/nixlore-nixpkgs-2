@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libversion: 1.2.3 -> 1.2.4
-Date: Fri, 19 Nov 2021 22:07:03 +0000
-Message-ID: <146686.c974503950@nixpkgs.nixlore.dev>
-In-Reply-To: <146686@nixpkgs.nixlore.dev>
-References: <146686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.m3u8: bump and fix build on Hydra (x86_64-darwin)
+Date: Fri, 19 Nov 2021 22:07:19 +0000
+Message-ID: <146667.c974504095@nixpkgs.nixlore.dev>
+In-Reply-To: <146667@nixpkgs.nixlore.dev>
+References: <146667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146686#issuecomment-974503950
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146667#issuecomment-974504095
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146686` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.libversion
-- python39Packages.libversion
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64 (emulated)
