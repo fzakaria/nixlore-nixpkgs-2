@@ -1,35 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: YouTube tab crashes in recent Firefox (nixpkgs build only)
-Date: Fri, 19 Nov 2021 19:01:36 +0000
-Message-ID: <146382.c974329776@nixpkgs.nixlore.dev>
+Date: Fri, 19 Nov 2021 19:02:30 +0000
+Message-ID: <146382.c974330439@nixpkgs.nixlore.dev>
 In-Reply-To: <146382@nixpkgs.nixlore.dev>
 References: <146382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146382#issuecomment-974329776
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146382#issuecomment-974330439
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW: Enabling debug symbols need to set configure flags --enable-debug-symbols and set dontStrip = true. separateDebugInfo won't work due to #146275.
-
-Can you share exact change needed? Here is my non-working example of enabling the symbols:
-
-```diff
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -124 +124 @@ let
--                 else [ "--enable-release" ];
-+                 else [ "--enable-release" "--enable-debug-symbols" ];
-@@ -130,0 +131,2 @@ buildStdenv.mkDerivation ({
-+  dontStrip = true;
-+
-```
-
-```
-$ nix build -f. firefox
-$ gdb ./result/bin/.firefox-wrapped
-Reading symbols from ./result/bin/.firefox-wrapped...
-(No debugging symbols found in ./result/bin/.firefox-wrapped)
-```
+Yeah, whatever optimization tricks wp.com is doing here is just confusing things. I'm going to ignore those results for now.
+I was able to create a very small poc for the bug that works reliably with the same image, though. (Also posted in the bugzilla thread)
+https://buckley310.github.io/nixos_firefox_webp_poc
