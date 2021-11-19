@@ -1,27 +1,33 @@
-From: "GWspekulatius" <GWspekulatius@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/getty: remove serialSpeed option
-Date: Fri, 19 Nov 2021 08:08:00 +0000
-Message-ID: <146525.rc752937211@nixpkgs.nixlore.dev>
-In-Reply-To: <146525.rc752601976@nixpkgs.nixlore.dev>
-References: <146525@nixpkgs.nixlore.dev> <146525.rc752601976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyqtgraph: skip tests failing on non-x86
+Date: Fri, 19 Nov 2021 08:11:12 +0000
+Message-ID: <146522.r810909988@nixpkgs.nixlore.dev>
+In-Reply-To: <146522@nixpkgs.nixlore.dev>
+References: <146522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146525#discussion_r752937211
-X-GitHub-Login: GWspekulatius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146522#pullrequestreview-810909988
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
-> @@ -92,17 +92,6 @@ in
->          '';
->        };
->  
-> -      serialSpeed = mkOption {
+Approved.
 
-`
-serviceConfig.ExecStartPre = "${pkgs.coreutils}/bin/stty -F /dev/ttyUSB0 115200";
-`
-or for non standard baudrate you can do
-`boot.kernelParams = ["console=ttyS2,1500000"]`
-according to https://github.com/NixOS/nixpkgs/pull/128079
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/146522
+
+1 package marked as broken and skipped:
+tribler
+
+1 package failed to build:
+cq-editor
+
+13 packages built:
+gnuradio gnuradioMinimal gnuradioPackages.gnuradio inkcut inkscape-extensions.inkcut python38Packages.binwalk-full python38Packages.enamlx python38Packages.pyqtgraph python38Packages.stytra python39Packages.binwalk-full python39Packages.enamlx python39Packages.pyqtgraph python39Packages.stytra
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
