@@ -1,17 +1,19 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.m3u8: bump and fix build on Hydra (x86_64-darwin)
-Date: Fri, 19 Nov 2021 22:28:38 +0000
-Message-ID: <146667.c974514600@nixpkgs.nixlore.dev>
-In-Reply-To: <146667@nixpkgs.nixlore.dev>
-References: <146667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] masscan: fix build on darwin
+Date: Fri, 19 Nov 2021 22:32:43 +0000
+Message-ID: <146664.c974516299@nixpkgs.nixlore.dev>
+In-Reply-To: <146664@nixpkgs.nixlore.dev>
+References: <146664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146667#issuecomment-974514600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146664#issuecomment-974516299
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am confused now, I created this to fix this failed build https://hydra.nixos.org/build/157643942, where the `/tmp` directory is not writable, but now that I checked the previous builds, it was working a few weeks ago: https://hydra.nixos.org/build/157042319.
+> Shouldn't this be fixed upstream or is this specific to Nixpkgs somehow?
 
-Am I fixing a sporadic error due to an invalid Hydra configuration?
+This is specific to nixpkgs, because upstream uses the BSD `install` command, but nixpkgs use GNU `install` on all systems, so the patch makes the build work with the later.
+
+Edit: on macOS, I mean.
