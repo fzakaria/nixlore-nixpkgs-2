@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deno: 1.15.3 -> 1.16.2
-Date: Fri, 19 Nov 2021 14:33:20 +0000
-Message-ID: <146543.merged.1637332400@nixpkgs.nixlore.dev>
-In-Reply-To: <146543@nixpkgs.nixlore.dev>
-References: <146543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: update patches
+Date: Fri, 19 Nov 2021 14:39:29 +0000
+Message-ID: <146463.c974127849@nixpkgs.nixlore.dev>
+In-Reply-To: <146463@nixpkgs.nixlore.dev>
+References: <146463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146543
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146463#issuecomment-974127849
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4c1e2a4c967644f70dac71cf4dd72cfa79896b5.
+tests seem to have failed on a subtest of git 2.34
+`t2200-add-update.sh ................................ Dubious, test returned 1 (wstat 256, 0x100)`
+https://github.com/git/git/blob/master/t/t2200-add-update.sh
+I can't really see anything in that test that seems bash specific. I'm going to try to do the eval again just to see if it is a flaky test.
