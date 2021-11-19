@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sublime Text needs libcurl dependency
-Date: Fri, 19 Nov 2021 14:27:19 +0000
-Message-ID: <146635.c974118287@nixpkgs.nixlore.dev>
-In-Reply-To: <146635@nixpkgs.nixlore.dev>
-References: <146635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] vscode: 1.62.2 -> 1.62.3
+Date: Fri, 19 Nov 2021 14:28:46 +0000
+Message-ID: <146595.r811275501@nixpkgs.nixlore.dev>
+In-Reply-To: <146595@nixpkgs.nixlore.dev>
+References: <146595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146635#issuecomment-974118287
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146595#pullrequestreview-811275501
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, noticed the same thing with Sublime Merge.
+Approved.
+
+vscode and vscode-fhs launches on x86_64 NixOS 21.05
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
