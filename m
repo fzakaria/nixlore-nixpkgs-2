@@ -1,22 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.faraday-plugins: 1.5.6 -> 1.5.7
+Subject: [PATCH 00/11] [21.05] Chromium backport (prepare for M96)
 Date: Fri, 19 Nov 2021 21:06:14 +0000
-Message-ID: <146675@nixpkgs.nixlore.dev>
+Message-ID: <146676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146675
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146676
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Motivation for this change
-Update to latest upstream release 1.5.7
 
 ###### Things done
 
 - Built on platform(s)
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -32,8 +31,8 @@ Update to latest upstream release 1.5.7
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146675
-base-commit: e95cf601a3047b7ca93bbf702555a148783ab2d6
+GitHub: https://github.com/NixOS/nixpkgs/pull/146676
+base-commit: 80153940cc8440f813768e84e4426f250c10d830
