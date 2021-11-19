@@ -1,62 +1,39 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] keen4: Fail script if variables are undefined
-Date: Fri, 19 Nov 2021 11:01:19 +0000
-Message-ID: <146610.patch.6f70a225f4ca@nixpkgs.nixlore.dev>
-In-Reply-To: <146610@nixpkgs.nixlore.dev>
-References: <146610@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_kitsas:_3.0_=E2=86=92_3.1.1,_enable_on_darwin?=
+Date: Fri, 19 Nov 2021 11:02:26 +0000
+Message-ID: <146611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146610/commits/6f70a225f4ca707d4f226e84df2a5ed622b87792
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146611
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ShellCheck SC2154.
----
- pkgs/games/keen4/builder.sh | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+###### Motivation for this change
+* [changelog](https://github.com/artoh/kitupiikki/releases)
+* enable on darwin
 
-diff --git a/pkgs/games/keen4/builder.sh b/pkgs/games/keen4/builder.sh
-index 571cd5a9c4bc..f39edc789995 100644
---- a/pkgs/games/keen4/builder.sh
-+++ b/pkgs/games/keen4/builder.sh
-@@ -1,13 +1,15 @@
- #!/usr/bin/env bash
- 
-+set -o nounset
-+
- # shellcheck source=/dev/null
--source "$stdenv"/setup
-+source "${stdenv}/setup"
- 
--mkdir -p "$out"/share/keen4
--unzip -j "$dist" -d "$out"/share/keen4
-+mkdir -p "${out}/share/keen4"
-+unzip -j "$dist" -d "${out}/share/keen4"
- 
--mkdir -p "$out"/bin
--cat > "$out"/bin/keen4 <<EOF
-+mkdir -p "${out}/bin"
-+cat > "${out}/bin/keen4" <<EOF
- #! $SHELL -e
- if test -z "\$HOME"; then
-     echo "HOME directory not set"
-@@ -20,9 +22,9 @@ fi
- mkdir -p \$HOME/.keen4
- cd \$HOME/.keen4
- 
--ln -sf "$out"/share/keen4/* .
-+ln -sf "${out}/share/keen4/"* .
- 
--"$dosbox"/bin/dosbox ./KEEN4E.EXE -fullscreen -exit || true
-+"${dosbox}/bin/dosbox" ./KEEN4E.EXE -fullscreen -exit || true
- 
- # Cleanup the symlinks.
- for i in *; do
-@@ -31,4 +33,4 @@ for i in *; do
-     fi
- done
- EOF
--chmod +x "$out"/bin/keen4
-+chmod +x "${out}/bin/keen4"
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146611
+base-commit: d44055cccca732677872b80d2425a67b25a2b617
