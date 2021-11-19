@@ -1,31 +1,27 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viber: 13.3.1.22 -> 16.1.0.37
-Date: Fri, 19 Nov 2021 15:48:17 +0000
-Message-ID: <146492.rc753312114@nixpkgs.nixlore.dev>
-In-Reply-To: <146492.rc753226871@nixpkgs.nixlore.dev>
-References: <146492@nixpkgs.nixlore.dev> <146492.rc753226871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Register moz-phab package and dependencies
+Date: Fri, 19 Nov 2021 15:52:54 +0000
+Message-ID: <146430.rc753315898@nixpkgs.nixlore.dev>
+In-Reply-To: <146430.patch.cbfec29e810d@nixpkgs.nixlore.dev>
+References: <146430@nixpkgs.nixlore.dev> <146430.patch.cbfec29e810d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146492#discussion_r753312114
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430#discussion_r753315898
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/viber/default.nix b/pkgs/applications/networking/instant-messengers/viber/default.nix
-> @@ -6,12 +6,12 @@
+> diff --git a/pkgs/applications/misc/moz-phab/default.nix b/pkgs/applications/misc/moz-phab/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> -  version = "13.3.1.22";
-> +  version = "16.1.0.37";
->  
->    src = fetchurl {
->      # Official link: https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb
-> -    url = "http://web.archive.org/web/20210602004133/https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
-> -    sha256 = "0rs26x0lycavybn6k1hbb5kzms0zzcmxlrmi4g8k7vyafj6s8dqh";
-> +    url = "https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
+> +    sha256 = "sha256-uKoMMSp5AIvB1qTRYAh7n1+2dDLneFbssfkfTTshfcs=";
+> +  };
+> +
+> +  patches = [
+> +    # Relax python-hglib requirement
+> +    # https://phabricator.services.mozilla.com/D131618
+> +    ./D131618.diff
+> +  ];
 
-or it's not downloading it at all:
-
-```
-[1/0/12 built, 0.0 MiB DL] building viber.deb:   0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
-```
+Please use substituteInPlace in postPatch to make further adjustments easier.
