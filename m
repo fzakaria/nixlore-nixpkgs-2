@@ -1,21 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: reintroduce buildconfig patch to reduce closure size
-Date: Fri, 19 Nov 2021 15:28:39 +0000
-Message-ID: <146639.c974169085@nixpkgs.nixlore.dev>
-In-Reply-To: <146639@nixpkgs.nixlore.dev>
-References: <146639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: fix build on aarch64-darwin
+Date: Fri, 19 Nov 2021 15:30:22 +0000
+Message-ID: <146579.merged.1637335822@nixpkgs.nixlore.dev>
+In-Reply-To: <146579@nixpkgs.nixlore.dev>
+References: <146579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146639#issuecomment-974169085
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146579
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- thunderbird
-- thunderbird-unwrapped
-- thunderbird-wayland
+Merged into master as 458a408142f0399e985a62b2efc7247bb4a79985.
