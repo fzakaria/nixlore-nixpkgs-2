@@ -1,43 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lc7001: init at 1.0.3
-Date: Fri, 19 Nov 2021 07:51:56 +0000
-Message-ID: <146591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lc7001: init at 1.0.3
+Date: Fri, 19 Nov 2021 07:51:57 +0000
+Message-ID: <146591.patch.710d4ffbc404@nixpkgs.nixlore.dev>
+In-Reply-To: <146591@nixpkgs.nixlore.dev>
+References: <146591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146591/commits/710d4ffbc404d31bc709aa56112a903875f7ef39
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for interacting with Legrand LC7001
-
-https://github.com/rtyle/lc7001
-
-This could become a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146591
-base-commit: 293e6f0ce5e0db0cbc7ba783c0b3ff31293f3d8f
+ .../python-modules/lc7001/default.nix         | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lc7001/default.nix
+
+diff --git a/pkgs/development/python-modules/lc7001/default.nix b/pkgs/development/python-modules/lc7001/default.nix
+new file mode 100644
+index 000000000000..3567a01861ed
+--- /dev/null
++++ b/pkgs/development/python-modules/lc7001/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, cryptography
++, fetchPypi
++, pythonOlder
++, poetry-core
++}:
++
++buildPythonPackage rec {
++  pname = "lc7001";
++  version = "1.0.3";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "NgnszlgmeUnfWs9onnboFRz3c4OibsNaZHjDINvoMPc=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    cryptography
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "lc7001"
++  ];
++
++  meta = with lib; {
++    description = "Python module for interacting with Legrand LC7001";
++    homepage = "https://github.com/rtyle/lc7001";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a6abc29d1357..59b002bf5191 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4244,6 +4244,8 @@ in {
+ 
+   lazy-object-proxy = callPackage ../development/python-modules/lazy-object-proxy { };
+ 
++  lc7001 = callPackage ../development/python-modules/lc7001 { };
++
+   ldap = callPackage ../development/python-modules/ldap {
+     inherit (pkgs) openldap cyrus_sasl;
+   };
