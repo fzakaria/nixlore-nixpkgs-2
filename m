@@ -1,41 +1,53 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.alembic: 1.7.4 -> 1.7.5
-Date: Fri, 19 Nov 2021 18:32:22 +0000
-Message-ID: <146656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.alembic: 1.7.4 -> 1.7.5
+Date: Fri, 19 Nov 2021 18:32:23 +0000
+Message-ID: <146656.patch.84cfbe632d1b@nixpkgs.nixlore.dev>
+In-Reply-To: <146656@nixpkgs.nixlore.dev>
+References: <146656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146656/commits/84cfbe632d1b7a3a045465955d058877b68de436
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed it was failing on staging-next
-
-https://github.com/NixOS/nixpkgs/issues/144627
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146656
-base-commit: 2d97acad3b9cc16063b554d850a8fe1c2e7bb36d
+ pkgs/development/python-modules/alembic/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/alembic/default.nix b/pkgs/development/python-modules/alembic/default.nix
+index 957b82e14467..18698a0d68f2 100644
+--- a/pkgs/development/python-modules/alembic/default.nix
++++ b/pkgs/development/python-modules/alembic/default.nix
+@@ -9,19 +9,18 @@
+ , importlib-resources
+ , pytest-xdist
+ , pytestCheckHook
+-
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "alembic";
+-  version = "1.7.4";
++  version = "1.7.5";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9d33f3ff1488c4bfab1e1a6dfebbf085e8a8e1a3e047a43ad29ad1f67f012a1d";
++    sha256 = "sha256-fDKGlKLmjwPulx5jw72IWEZHA3OltTLPLJ8WAcQTsVM=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -44,7 +43,7 @@ buildPythonPackage rec {
+   ];
+ 
+   pytestFlagsArray = [
+-    "--numprocesses" "auto"
++    "--numprocesses" "$NIX_BUILD_CORES"
+   ];
+ 
+   meta = with lib; {
