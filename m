@@ -1,43 +1,35 @@
-From: "florentc" <florentc@users.noreply.github.com>
+From: "Florent C" <florentc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tlaplus: 1.7.0 -> 1.7.1 base upon released jar file
-Date: Fri, 19 Nov 2021 17:39:30 +0000
-Message-ID: <146648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add florentc
+Date: Fri, 19 Nov 2021 17:39:31 +0000
+Message-ID: <146648.patch.3024611e45c9@nixpkgs.nixlore.dev>
+In-Reply-To: <146648@nixpkgs.nixlore.dev>
+References: <146648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146648/commits/3024611e45c99bb500dc2b7756cc47aeb213cbae
 X-GitHub-Login: florentc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-The current version is one year late compared to the latest stable release. In the previous tlaplus package, there was an issue with the tools when passing some command line arguments such as `-workers 4` for `tlc`. A java string method was not found and the program would not proceed correctly.
-
-###### Things done
-
-This updates tlaplus to the most recent stable version and directly fetches the tlatools jar file from the official Github release page instead of building from the sources. This solves the command line arguments issue.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146648
-base-commit: 47b35f569e84eb6dbbcf0a9fc75d8729ab8837fd
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 41018c41728b..670d8da76e64 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3908,6 +3908,12 @@
+     githubId = 183879;
+     name = "Florian Klink";
+   };
++  florentc = {
++    email = "florentc@users.noreply.github.com";
++    github = "florentc";
++    githubId = 1149048;
++    name = "Florent Ch.";
++  };
+   FlorianFranzen = {
+     email = "Florian.Franzen@gmail.com";
+     github = "FlorianFranzen";
