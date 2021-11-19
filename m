@@ -1,15 +1,17 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Kernels 2021-11-18
-Date: Fri, 19 Nov 2021 19:30:35 +0000
-Message-ID: <146444.c974353487@nixpkgs.nixlore.dev>
-In-Reply-To: <146444@nixpkgs.nixlore.dev>
-References: <146444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: 9.6.23 -> 9.6.24, 10.18 -> 10.19, 11.13 -> 11.14, 12.8 -> 12.9, 13.4 -> 13.5, 14.0 -> 14.1
+Date: Fri, 19 Nov 2021 19:59:38 +0000
+Message-ID: <146464.r811621713@nixpkgs.nixlore.dev>
+In-Reply-To: <146464@nixpkgs.nixlore.dev>
+References: <146464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146444#issuecomment-974353487
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146464#pullrequestreview-811621713
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/146178 needs a manual backport then this can be automatically backported.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
