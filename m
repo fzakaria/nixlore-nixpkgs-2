@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxysql: init at 2.3.2
-Date: Fri, 19 Nov 2021 13:34:50 +0000
-Message-ID: <141656.merged.1637328890@nixpkgs.nixlore.dev>
-In-Reply-To: <141656@nixpkgs.nixlore.dev>
-References: <141656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: added md-to-db reminder
+Date: Fri, 19 Nov 2021 21:17:56 +0000
+Message-ID: <141820.merged.1637356676@nixpkgs.nixlore.dev>
+In-Reply-To: <141820@nixpkgs.nixlore.dev>
+References: <141820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141656
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141820
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0be7372b653cd847b484b9dc8dc06ca45e80d1f.
+Merged into master as e644da4d9949975ea55e377d3de4adca05fc5eb2.
