@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.termplotlib: fix build
-Date: Fri, 19 Nov 2021 23:18:49 +0000
-Message-ID: <146671.rc753587134@nixpkgs.nixlore.dev>
-In-Reply-To: <146671.rc753564815@nixpkgs.nixlore.dev>
-References: <146671@nixpkgs.nixlore.dev> <146671.rc753564815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] yambar: build with dual support, both wayland and x11
+Date: Fri, 19 Nov 2021 23:19:47 +0000
+Message-ID: <146568.c974534932@nixpkgs.nixlore.dev>
+In-Reply-To: <146568@nixpkgs.nixlore.dev>
+References: <146568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146671#discussion_r753587134
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146568#issuecomment-974534932
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/termplotlib/default.nix b/pkgs/development/python-modules/termplotlib/default.nix
-> @@ -19,13 +19,26 @@ buildPythonPackage rec {
-> [...]
->    pythonImportsCheck = [ "termplotlib" ];
->  
-> -  # there seems to be a newline in the very front of the output
-> -  # which causes the test to fail, since it apparently doesn't
-> -  # strip whitespace. might be a gnuplot choice? sigh...
-> -  disabledTests = [ "test_plot_lim" ];
-> +  propagatedBuildInputs = [
-> +    gnuplot
-
-I create a PR which patches the not absolute paths in gnuplot. Hold on.
+If someone wanted to have both the X11 and wayland support, would it be sufficient to add both `yambar` and `yambar-wayland` to `environment.systemPackages`? Or would we need to add a third option `yambar-both` to `all-packages.nix`?
