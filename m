@@ -1,15 +1,15 @@
-From: "jfchevrette" <jfchevrette@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.onebuddy: init at 2021-04-01
-Date: Fri, 19 Nov 2021 01:39:23 +0000
-Message-ID: <146450.c973649141@nixpkgs.nixlore.dev>
-In-Reply-To: <146450@nixpkgs.nixlore.dev>
-References: <146450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cogl: switch to pname+version
+Date: Fri, 19 Nov 2021 02:07:49 +0000
+Message-ID: <146390.c973661057@nixpkgs.nixlore.dev>
+In-Reply-To: <146390@nixpkgs.nixlore.dev>
+References: <146390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146450#issuecomment-973649141
-X-GitHub-Login: jfchevrette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146390#issuecomment-973661057
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did run this from an aarch64-darwin machine, and both my / and /nix filesystems are APFS and case-insensitive (which is the default)
+The `src` needs to be updated.
