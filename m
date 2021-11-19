@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grpc: 1.41.0 -> 1.42.0
-Date: Fri, 19 Nov 2021 12:52:15 +0000
-Message-ID: <146580.merged.1637326335@nixpkgs.nixlore.dev>
-In-Reply-To: <146580@nixpkgs.nixlore.dev>
-References: <146580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.1.152 -> 3.1.153
+Date: Fri, 19 Nov 2021 12:53:44 +0000
+Message-ID: <146588.merged.1637326424@nixpkgs.nixlore.dev>
+In-Reply-To: <146588@nixpkgs.nixlore.dev>
+References: <146588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146588
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f77f1ba7f3b946206d0b75327f516449caa04ca.
+Merged into master as be5d93ce5db3cfbb8585aefe2a1560e3619e106c.
