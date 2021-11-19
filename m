@@ -1,43 +1,215 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] libisl: Make derivations generic, add 0.24
-Date: Fri, 19 Nov 2021 22:47:23 +0000
-Message-ID: <146693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] libisl: Make derivation generic
+Date: Fri, 19 Nov 2021 22:47:24 +0000
+Message-ID: <146693.patch.6ba243bd42e9@nixpkgs.nixlore.dev>
+In-Reply-To: <146693@nixpkgs.nixlore.dev>
+References: <146693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146693/commits/6ba243bd42e995c2ac22740b1ca2d80880cec6f2
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Nothing in particular
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Could not build because my infra is not powerful enough to build this (my attempt tried to rebuild gcc10...)
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146693
-base-commit: b56d7a70a7158f81d964a55cfeb78848a067cc7d
+ pkgs/development/libraries/isl/0.11.1.nix  | 30 ++++++-------------
+ pkgs/development/libraries/isl/0.14.1.nix  | 34 +++++++--------------
+ pkgs/development/libraries/isl/0.17.1.nix  | 33 +++++++-------------
+ pkgs/development/libraries/isl/0.20.0.nix  | 35 +++++++---------------
+ pkgs/development/libraries/isl/generic.nix | 25 ++++++++++++++++
+ 5 files changed, 66 insertions(+), 91 deletions(-)
+ create mode 100644 pkgs/development/libraries/isl/generic.nix
+
+diff --git a/pkgs/development/libraries/isl/0.11.1.nix b/pkgs/development/libraries/isl/0.11.1.nix
+index 5beffd1f0d2e..fb48d1b3bcd8 100644
+--- a/pkgs/development/libraries/isl/0.11.1.nix
++++ b/pkgs/development/libraries/isl/0.11.1.nix
+@@ -1,22 +1,10 @@
+-{ lib, stdenv, fetchurl, gmp }:
+-
+-stdenv.mkDerivation {
+-  name = "isl-0.11.1"; # CLooG 0.16.3 fails to build with ISL 0.08.
+-
+-  src = fetchurl {
+-    url = "https://src.fedoraproject.org/repo/pkgs/gcc/isl-0.11.1.tar.bz2/bce1586384d8635a76d2f017fb067cd2/isl-0.11.1.tar.bz2";
+-    sha256 = "13d9cqa5rzhbjq0xf0b2dyxag7pqa72xj9dhsa03m8ccr1a4npq9";
+-  };
+-
+-  buildInputs = [ gmp ];
+-  patches = [ ./fix-gcc-build.diff ];
+-
+-  enableParallelBuilding = true;
+-
+-  meta = {
+-    homepage = "https://www.kotnet.org/~skimo/isl/";
+-    license = lib.licenses.lgpl21;
+-    description = "A library for manipulating sets and relations of integer points bounded by linear constraints";
+-    platforms = lib.platforms.all;
+-  };
++{ callPackage, lib, stdenv, fetchurl, gmp }:
++
++callPackage ./generic.nix {
++  version = "0.11.1";
++  urls = [
++    "https://src.fedoraproject.org/repo/pkgs/gcc/isl-0.11.1.tar.bz2/bce1586384d8635a76d2f017fb067cd2/isl-0.11.1.tar.bz2"
++  ];
++  sha256 = "13d9cqa5rzhbjq0xf0b2dyxag7pqa72xj9dhsa03m8ccr1a4npq9";
++  homepage = "https://www.kotnet.org/~skimo/isl/";
+ }
+diff --git a/pkgs/development/libraries/isl/0.14.1.nix b/pkgs/development/libraries/isl/0.14.1.nix
+index 87243def1796..ec40cd17271f 100644
+--- a/pkgs/development/libraries/isl/0.14.1.nix
++++ b/pkgs/development/libraries/isl/0.14.1.nix
+@@ -1,24 +1,12 @@
+-{ lib, stdenv, fetchurl, gmp }:
+-
+-stdenv.mkDerivation rec {
+-  name = "isl-0.14.1";
+-
+-  src = fetchurl {
+-    urls = [
+-      "mirror://sourceforge/libisl/${name}.tar.xz"
+-      "https://libisl.sourceforge.io/${name}.tar.xz"
+-    ];
+-    sha256 = "0xa6xagah5rywkywn19rzvbvhfvkmylhcxr6z9z7bz29cpiwk0l8";
+-  };
+-
+-  buildInputs = [ gmp ];
+-
+-  enableParallelBuilding = true;
+-
+-  meta = {
+-    homepage = "https://www.kotnet.org/~skimo/isl/";
+-    license = lib.licenses.lgpl21;
+-    description = "A library for manipulating sets and relations of integer points bounded by linear constraints";
+-    platforms = lib.platforms.all;
+-  };
++{ callPackage, lib, stdenv, fetchurl, gmp }:
++
++callPackage ./generic.nix rec {
++  version = "0.14.1";
++  urls = [
++    "mirror://sourceforge/libisl/isl-${version}.tar.xz"
++    "https://libisl.sourceforge.io/isl-${version}.tar.xz"
++  ];
++  sha256 = "0xa6xagah5rywkywn19rzvbvhfvkmylhcxr6z9z7bz29cpiwk0l8";
++  homepage = "https://www.kotnet.org/~skimo/isl/";
+ }
++
+diff --git a/pkgs/development/libraries/isl/0.17.1.nix b/pkgs/development/libraries/isl/0.17.1.nix
+index a066655d4a05..372b85c2b303 100644
+--- a/pkgs/development/libraries/isl/0.17.1.nix
++++ b/pkgs/development/libraries/isl/0.17.1.nix
+@@ -1,24 +1,11 @@
+-{ lib, stdenv, fetchurl, gmp }:
+-
+-stdenv.mkDerivation rec {
+-  name = "isl-0.17.1";
+-
+-  src = fetchurl {
+-    urls = [
+-      "mirror://sourceforge/libisl/${name}.tar.xz"
+-      "https://libisl.sourceforge.io/${name}.tar.xz"
+-    ];
+-    sha256 = "be152e5c816b477594f4c6194b5666d8129f3a27702756ae9ff60346a8731647";
+-  };
+-
+-  buildInputs = [ gmp ];
+-
+-  enableParallelBuilding = true;
+-
+-  meta = {
+-    homepage = "https://www.kotnet.org/~skimo/isl/";
+-    license = lib.licenses.lgpl21;
+-    description = "A library for manipulating sets and relations of integer points bounded by linear constraints";
+-    platforms = lib.platforms.all;
+-  };
++{ callPackage, lib, stdenv, fetchurl, gmp }:
++
++callPackage ./generic.nix rec {
++  version = "0.17.1";
++  urls = [
++    "mirror://sourceforge/libisl/isl-${version}.tar.xz"
++    "https://libisl.sourceforge.io/isl-${version}.tar.xz"
++  ];
++  sha256 = "be152e5c816b477594f4c6194b5666d8129f3a27702756ae9ff60346a8731647";
++  homepage = "https://www.kotnet.org/~skimo/isl/";
+ }
+diff --git a/pkgs/development/libraries/isl/0.20.0.nix b/pkgs/development/libraries/isl/0.20.0.nix
+index d68637ddbcde..1efeb5d30425 100644
+--- a/pkgs/development/libraries/isl/0.20.0.nix
++++ b/pkgs/development/libraries/isl/0.20.0.nix
+@@ -1,29 +1,16 @@
+-{ lib, stdenv, fetchurl, gmp }:
+-
+-stdenv.mkDerivation rec {
+-  name = "isl-0.20";
+-
+-  src = fetchurl {
+-    urls = [
+-      "mirror://sourceforge/libisl/${name}.tar.xz"
+-      "https://libisl.sourceforge.io/${name}.tar.xz"
+-    ];
+-
+-    sha256 = "1akpgq0rbqbah5517blg2zlnfvjxfcl9cjrfc75nbcx5p2gnlnd5";
+-  };
+-
+-  buildInputs = [ gmp ];
++{ callPackage, lib, stdenv, fetchurl, gmp }:
+ 
++callPackage ./generic.nix rec {
++  version = "0.20";
++  urls = [
++    "mirror://sourceforge/libisl/isl-${version}.tar.xz"
++    "https://libisl.sourceforge.io/isl-${version}.tar.xz"
++  ];
++  sha256 = "1akpgq0rbqbah5517blg2zlnfvjxfcl9cjrfc75nbcx5p2gnlnd5";
++  homepage = "http://isl.gforge.inria.fr/";
++} // {
+   configureFlags = [
+     "--with-gcc-arch=generic" # don't guess -march=/mtune=
+   ];
+-
+-  enableParallelBuilding = true;
+-
+-  meta = {
+-    homepage = "http://isl.gforge.inria.fr/";
+-    license = lib.licenses.lgpl21;
+-    description = "A library for manipulating sets and relations of integer points bounded by linear constraints";
+-    platforms = lib.platforms.all;
+-  };
+ }
++
+diff --git a/pkgs/development/libraries/isl/generic.nix b/pkgs/development/libraries/isl/generic.nix
+new file mode 100644
+index 000000000000..edca01288e0f
+--- /dev/null
++++ b/pkgs/development/libraries/isl/generic.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, fetchurl, gmp
++, version
++, urls
++, sha256
++, homepage }:
++
++stdenv.mkDerivation rec {
++  pname = "isl";
++  inherit version;
++
++  src = fetchurl {
++    inherit urls sha256;
++  };
++
++  buildInputs = [ gmp ];
++
++  enableParallelBuilding = true;
++
++  meta = {
++    inherit homepage;
++    license = lib.licenses.lgpl21;
++    description = "A library for manipulating sets and relations of integer points bounded by linear constraints";
++    platforms = lib.platforms.all;
++  };
++}
