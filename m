@@ -1,55 +1,87 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] libisl: add 0.24
-Date: Fri, 19 Nov 2021 22:47:25 +0000
-Message-ID: <146693.patch.ca052ac444b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] isl: remove unused args
+Date: Fri, 19 Nov 2021 22:47:26 +0000
+Message-ID: <146693.patch.f974e988c223@nixpkgs.nixlore.dev>
 In-Reply-To: <146693@nixpkgs.nixlore.dev>
 References: <146693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146693/commits/ca052ac444b4b0a1efb52dfef9ef0dea257e62fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146693/commits/f974e988c2239ef45d452e1609dc2d42c46b210d
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/libraries/isl/0.24.0.nix | 16 ++++++++++++++++
- pkgs/top-level/all-packages.nix           |  1 +
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/libraries/isl/0.24.0.nix
+ pkgs/development/libraries/isl/0.11.1.nix | 2 +-
+ pkgs/development/libraries/isl/0.14.1.nix | 3 +--
+ pkgs/development/libraries/isl/0.17.1.nix | 2 +-
+ pkgs/development/libraries/isl/0.20.0.nix | 3 +--
+ pkgs/development/libraries/isl/0.24.0.nix | 3 +--
+ 5 files changed, 5 insertions(+), 8 deletions(-)
 
+diff --git a/pkgs/development/libraries/isl/0.11.1.nix b/pkgs/development/libraries/isl/0.11.1.nix
+index fb48d1b3bcd8..7df8dd6f934e 100644
+--- a/pkgs/development/libraries/isl/0.11.1.nix
++++ b/pkgs/development/libraries/isl/0.11.1.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, lib, stdenv, fetchurl, gmp }:
++{ callPackage }:
+ 
+ callPackage ./generic.nix {
+   version = "0.11.1";
+diff --git a/pkgs/development/libraries/isl/0.14.1.nix b/pkgs/development/libraries/isl/0.14.1.nix
+index ec40cd17271f..dc8f3d90a5cd 100644
+--- a/pkgs/development/libraries/isl/0.14.1.nix
++++ b/pkgs/development/libraries/isl/0.14.1.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, lib, stdenv, fetchurl, gmp }:
++{ callPackage }:
+ 
+ callPackage ./generic.nix rec {
+   version = "0.14.1";
+@@ -9,4 +9,3 @@ callPackage ./generic.nix rec {
+   sha256 = "0xa6xagah5rywkywn19rzvbvhfvkmylhcxr6z9z7bz29cpiwk0l8";
+   homepage = "https://www.kotnet.org/~skimo/isl/";
+ }
+-
+diff --git a/pkgs/development/libraries/isl/0.17.1.nix b/pkgs/development/libraries/isl/0.17.1.nix
+index 372b85c2b303..09c8ac35f073 100644
+--- a/pkgs/development/libraries/isl/0.17.1.nix
++++ b/pkgs/development/libraries/isl/0.17.1.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, lib, stdenv, fetchurl, gmp }:
++{ callPackage }:
+ 
+ callPackage ./generic.nix rec {
+   version = "0.17.1";
+diff --git a/pkgs/development/libraries/isl/0.20.0.nix b/pkgs/development/libraries/isl/0.20.0.nix
+index 1efeb5d30425..2b1017a946e0 100644
+--- a/pkgs/development/libraries/isl/0.20.0.nix
++++ b/pkgs/development/libraries/isl/0.20.0.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, lib, stdenv, fetchurl, gmp }:
++{ callPackage }:
+ 
+ callPackage ./generic.nix rec {
+   version = "0.20";
+@@ -13,4 +13,3 @@ callPackage ./generic.nix rec {
+     "--with-gcc-arch=generic" # don't guess -march=/mtune=
+   ];
+ }
+-
 diff --git a/pkgs/development/libraries/isl/0.24.0.nix b/pkgs/development/libraries/isl/0.24.0.nix
-new file mode 100644
-index 000000000000..a54788612aa5
---- /dev/null
+index a54788612aa5..3a9e293d1607 100644
+--- a/pkgs/development/libraries/isl/0.24.0.nix
 +++ b/pkgs/development/libraries/isl/0.24.0.nix
-@@ -0,0 +1,16 @@
-+{ callPackage, lib, stdenv, fetchurl, gmp }:
-+
-+callPackage ./generic.nix rec {
-+  version = "0.24";
-+  urls = [
-+    "mirror://sourceforge/libisl/isl-${version}.tar.xz"
-+    "https://libisl.sourceforge.io/isl-${version}.tar.xz"
-+  ];
-+  sha256 = "1ak1gq0rbqbah5517blg2zlnfvjxfcl9cjrfc75nbcx5p2gnlnd5";
-+  homepage = "https://sourceforge.net/projects/libisl/";
-+} // {
-+  configureFlags = [
-+    "--with-gcc-arch=generic" # don't guess -march=/mtune=
-+  ];
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9703fd4b6571..30331fbb9920 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6537,6 +6537,7 @@ with pkgs;
-   isl_0_14 = callPackage ../development/libraries/isl/0.14.1.nix { };
-   isl_0_17 = callPackage ../development/libraries/isl/0.17.1.nix { };
-   isl_0_20 = callPackage ../development/libraries/isl/0.20.0.nix { };
-+  isl_0_24 = callPackage ../development/libraries/isl/0.24.0.nix { };
+@@ -1,4 +1,4 @@
+-{ callPackage, lib, stdenv, fetchurl, gmp }:
++{ callPackage }:
  
-   ispike = callPackage ../development/libraries/science/robotics/ispike { };
- 
+ callPackage ./generic.nix rec {
+   version = "0.24";
+@@ -13,4 +13,3 @@ callPackage ./generic.nix rec {
+     "--with-gcc-arch=generic" # don't guess -march=/mtune=
+   ];
+ }
+-
