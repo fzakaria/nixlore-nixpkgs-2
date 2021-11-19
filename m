@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.m3u8: bump and fix build on Hydra (x86_64-darwin)
-Date: Fri, 19 Nov 2021 22:07:19 +0000
-Message-ID: <146667.c974504095@nixpkgs.nixlore.dev>
-In-Reply-To: <146667@nixpkgs.nixlore.dev>
-References: <146667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retroarch: 1.9.2 -> 1.9.13.2
+Date: Fri, 19 Nov 2021 22:11:26 +0000
+Message-ID: <146577.c974506145@nixpkgs.nixlore.dev>
+In-Reply-To: <146577@nixpkgs.nixlore.dev>
+References: <146577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146667#issuecomment-974504095
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146577#issuecomment-974506145
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64 (emulated)
+Removing the `enableParallelBuilding` since this makes building MAME flaky (and those are exacly the cores that are taking the longest to compile).
