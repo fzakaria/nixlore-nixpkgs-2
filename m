@@ -1,22 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.62.2 -> 1.62.3
-Date: Fri, 19 Nov 2021 08:37:16 +0000
-Message-ID: <146563.r810931550@nixpkgs.nixlore.dev>
-In-Reply-To: <146563@nixpkgs.nixlore.dev>
-References: <146563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tiptop: pull upstream patch for ncurses-6.3 support
+Date: Fri, 19 Nov 2021 08:42:37 +0000
+Message-ID: <146594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146563#pullrequestreview-810931550
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146594
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Without the patch build fails on ncurses-6.3 as:
 
-vscode and vscode-fhs basic functionality looks good on x86_64-linux
+    helpwin.c:64:3: error: format not a string literal and no format arguments [-Werror=format-security]
+       64 |   mvwprintw(win, 2, 1, screen->desc);
+          |   ^~~~~~~~~
 
-[changes](
-https://github.com/Microsoft/vscode/issues?q=is%3Aissue+is%3Aclosed+milestone%3A%22October+2021+Recovery+3%22)
-
-Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146594
+base-commit: de32b560308eb962548321eb2c5e822edf7bac4b
