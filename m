@@ -1,24 +1,43 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchPypi -> fetchFromPyPI
-Date: Fri, 19 Nov 2021 04:00:55 +0000
-Message-ID: <146564.rc752847120@nixpkgs.nixlore.dev>
-In-Reply-To: <146564.patch.1f18977cfe7f@nixpkgs.nixlore.dev>
-References: <146564@nixpkgs.nixlore.dev> <146564.patch.1f18977cfe7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bullet: fix build on darwin
+Date: Fri, 19 Nov 2021 04:23:59 +0000
+Message-ID: <146578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146564#discussion_r752847120
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146578
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -56,7 +56,9 @@ let
->    # See build-setupcfg/default.nix for documentation.
->    buildSetupcfg = import ../build-support/build-setupcfg self;
->  
-> -  fetchPypi = callPackage ../development/interpreters/python/fetchpypi.nix { };
-> +  # fetchPypi -> fetchFromPyPI
-> +  fetchPypi = fetchFromPyPI;
+###### Motivation for this change
 
-maybe we can deprecate this and remove in the (long) future?
+ZHF: #144627
+openrw depends on this downstream, but it is broken for other reasons as well.
+
+###### Things done
+
+One of the extras was requiring libs from the demo apps, which don't build on darwin, so I removed it from the darwin build.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146578
+base-commit: d9e8a587e143aa8d3f1594004d63b5c785b416fb
