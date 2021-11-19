@@ -1,17 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: YouTube tab crashes in recent Firefox (nixpkgs build only)
-Date: Fri, 19 Nov 2021 19:02:30 +0000
-Message-ID: <146382.c974330439@nixpkgs.nixlore.dev>
-In-Reply-To: <146382@nixpkgs.nixlore.dev>
-References: <146382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-subprocess: 1.1.1 -> 1.3.2
+Date: Fri, 19 Nov 2021 19:03:42 +0000
+Message-ID: <146316.merged.1637348622@nixpkgs.nixlore.dev>
+In-Reply-To: <146316@nixpkgs.nixlore.dev>
+References: <146316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146382#issuecomment-974330439
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146316
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, whatever optimization tricks wp.com is doing here is just confusing things. I'm going to ignore those results for now.
-I was able to create a very small poc for the bug that works reliably with the same image, though. (Also posted in the bugzilla thread)
-https://buckley310.github.io/nixos_firefox_webp_poc
+Merged into master as 2d97acad3b9cc16063b554d850a8fe1c2e7bb36d.
