@@ -1,15 +1,15 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mariadb: cleanup build configuration
-Date: Fri, 19 Nov 2021 18:22:24 +0000
-Message-ID: <146220.merged.1637346144@nixpkgs.nixlore.dev>
-In-Reply-To: <146220@nixpkgs.nixlore.dev>
-References: <146220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nftables: 1.0.0 -> 1.0.1
+Date: Fri, 19 Nov 2021 18:23:10 +0000
+Message-ID: <146485.merged.1637346190@nixpkgs.nixlore.dev>
+In-Reply-To: <146485@nixpkgs.nixlore.dev>
+References: <146485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146485
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 623cfa87a2cd3e5942a24a5a54e366c7d444f5e8.
+Merged into staging as 0117551f4650b0e742a3d2f5f015c9f373eb52a2.
