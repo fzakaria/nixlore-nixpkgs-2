@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [darwin] rustPlatform.buildRustPackage: do not add libiconv to buildInputs
-Date: Mon, 15 Nov 2021 15:17:13 +0000
-Message-ID: <122231.c969012922@nixpkgs.nixlore.dev>
-In-Reply-To: <122231@nixpkgs.nixlore.dev>
-References: <122231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add 9p virtfs support on Darwin
+Date: Fri, 19 Nov 2021 14:47:35 +0000
+Message-ID: <122420.c974134259@nixpkgs.nixlore.dev>
+In-Reply-To: <122420@nixpkgs.nixlore.dev>
+References: <122420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122231#issuecomment-969012922
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122420#issuecomment-974134259
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Profpatsch I'd kindly ask you to be less hateful and show some empathy for others.
-
-apathy ≠ hate
+@domenkozar yes, NACK from me.  Nixpkgs is not the place to add 11 novel patches porting a feature to a new platform. This needs to go upstream.  As I understand it, upstream is interested, and is [waiting](https://lore.kernel.org/qemu-devel/22395312.jNLmHM9Y7u@silver/) for a new version of the patchset to be sent to them with some changes. cc @willcohen
