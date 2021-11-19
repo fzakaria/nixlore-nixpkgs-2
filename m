@@ -1,23 +1,16 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_openssh:_add_patch_from_debian_to_display_ssh-k?= =?utf-8?q?eygen_command_when_hos=E2=80=A6?=
-Date: Fri, 19 Nov 2021 03:32:18 +0000
-Message-ID: <146562.c973700847@nixpkgs.nixlore.dev>
-In-Reply-To: <146562@nixpkgs.nixlore.dev>
-References: <146562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchPypi -> fetchFromPyPI
+Date: Fri, 19 Nov 2021 03:58:28 +0000
+Message-ID: <146564.c973711891@nixpkgs.nixlore.dev>
+In-Reply-To: <146564@nixpkgs.nixlore.dev>
+References: <146564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146562#issuecomment-973700847
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146564#issuecomment-973711891
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream WONTFIX rationale:
-
-> I think encouraging cut-and-pasting something in response to a key
-mismatch warning instead of having people *thinking* about the key
-change and why it changed is not a good idea
-
-> Sorry, but having the error message suggest something that is exactly the wrong thing to do in the case of an active MITM attack is not something we want to do.
-
-https://bugzilla.mindrot.org/show_bug.cgi?id=1843
+I am not sure about the benefits of capitalizing acronyms in here
+It is slightly harder to type and makes case conversions harder, especially when there is a lower case letter within the acronym
