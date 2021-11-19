@@ -1,37 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.m3u8: bump and fix build on Hydra (x86_64-darwin)
-Date: Fri, 19 Nov 2021 22:25:06 +0000
-Message-ID: <146667.rc753568376@nixpkgs.nixlore.dev>
-In-Reply-To: <146667.rc753560575@nixpkgs.nixlore.dev>
-References: <146667@nixpkgs.nixlore.dev> <146667.rc753560575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] masscan: fix build on darwin
+Date: Fri, 19 Nov 2021 22:26:25 +0000
+Message-ID: <146664.c974513604@nixpkgs.nixlore.dev>
+In-Reply-To: <146664@nixpkgs.nixlore.dev>
+References: <146664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146667#discussion_r753568376
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146664#issuecomment-974513604
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/m3u8/default.nix b/pkgs/development/python-modules/m3u8/default.nix
-> @@ -1,23 +1,28 @@
-> [...]
-> -  checkPhase = ''
-> -    pytest tests/test_{parser,model,variant_m3u8}.py
-> -  '';
-> +  checkInputs = [ bottle pytestCheckHook ];
->  
-> -  propagatedBuildInputs = [ requests iso8601 ];
-> +  pytestFlagsArray = [
-> +    "tests/test_{parser,model,variant_m3u8}.py"
-
-I changed it to:
-
-``` nix
-  pytestFlagsArray = [
-    "tests/test_parser.py"
-    "tests/test_model.py"
-    "tests/test_variant_m3u8.py"
-  ];
-```
-
-Makes more sense.
+Shouldn't this be fixed upstream or is this specific to Nixpkgs somehow?
