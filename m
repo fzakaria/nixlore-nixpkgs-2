@@ -1,17 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperscan: fix build
-Date: Fri, 19 Nov 2021 01:06:30 +0000
-Message-ID: <146386.r810668207@nixpkgs.nixlore.dev>
-In-Reply-To: <146386@nixpkgs.nixlore.dev>
-References: <146386@nixpkgs.nixlore.dev>
+Subject: Re: Clockify
+Date: Fri, 19 Nov 2021 01:09:43 +0000
+Message-ID: <146395.c973636428@nixpkgs.nixlore.dev>
+In-Reply-To: <146395@nixpkgs.nixlore.dev>
+References: <146395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146386#pullrequestreview-810668207
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146395#issuecomment-973636428
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+I was [able](https://github.com/WolfangAukang/nixpkgs/commit/b5703dfc4b2a2afd0d2dcb1a29e08fab79cd9f88) to package it, but I would like someone to try it first and see if it works as intended.
