@@ -1,37 +1,20 @@
-From: "polykernel" <polykernel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] yambar: build with dual support, both wayland and x11
-Date: Fri, 19 Nov 2021 22:52:31 +0000
-Message-ID: <146568.c974524162@nixpkgs.nixlore.dev>
-In-Reply-To: <146568@nixpkgs.nixlore.dev>
-References: <146568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyupgrade: 2.29.0 -> 2.29.1
+Date: Fri, 19 Nov 2021 22:59:00 +0000
+Message-ID: <146694.c974526581@nixpkgs.nixlore.dev>
+In-Reply-To: <146694@nixpkgs.nixlore.dev>
+References: <146694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146568#issuecomment-974524162
-X-GitHub-Login: polykernel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146694#issuecomment-974526581
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it is preferable to enable only one backend by default and have another package in all-packages.nix for enabling the wayland backend
+Result of `nixpkgs-review pr 146694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@mhwombat I think you misunderstood my comment, the PR is perfectly valid. You only need to change the `waylandSupport` to be false by default(yambar-wayland already overrides the flag so no need to change all-packages.nix) to align with the structure of other dual backend packages. I apologize for the confusion.
+  2 packages built:
 
-For example:
-https://github.com/NixOS/nixpkgs/blob/24528474d2b3370f2f23879a557ae2cc92a5d50b/pkgs/tools/security/pass/default.nix#L7
-nixpkgs/pkgs/top-level/all-packages.nix
-```nix
-...
-pass-wayland = callPackage ../tools/security/pass {
-  waylandSupport = true;
-  pass = pass-wayland;
-};
-...
-```
-
-https://github.com/NixOS/nixpkgs/blob/24528474d2b3370f2f23879a557ae2cc92a5d50b/pkgs/applications/networking/browsers/firefox/wrapper.nix#L23-L34
-nixpkgs/pkgs/top-level/all-packages.nix
-```nix
-...
-firefox-wayland = wrapFirefox firefox-unwrapped { forceWayland = true; };
-...
-```
+- python38Packages.pyupgrade
+- pyupgrade (python39Packages.pyupgrade)
