@@ -1,19 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS auto upgrade: add openssh to path
-Date: Fri, 19 Nov 2021 14:51:14 +0000
-Message-ID: <146626.r811305019@nixpkgs.nixlore.dev>
-In-Reply-To: <146626@nixpkgs.nixlore.dev>
-References: <146626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: fix build on aarch64-darwin
+Date: Fri, 19 Nov 2021 14:56:43 +0000
+Message-ID: <146579.c974141618@nixpkgs.nixlore.dev>
+In-Reply-To: <146579@nixpkgs.nixlore.dev>
+References: <146579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146626#pullrequestreview-811305019
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146579#issuecomment-974141618
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Sounds reasonable, LGTM
-
-Reviewed-by: kloenk <kloenk@users.noreply.github.com>
+Removed a trailing space. Should be good now, merging after ofborg.
