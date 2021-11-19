@@ -1,45 +1,46 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sanic: skip tests on all archs
-Date: Fri, 19 Nov 2021 23:23:13 +0000
-Message-ID: <146706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sanic: skip tests on all archs
+Date: Fri, 19 Nov 2021 23:23:14 +0000
+Message-ID: <146706.patch.e1990cfa2b9a@nixpkgs.nixlore.dev>
+In-Reply-To: <146706@nixpkgs.nixlore.dev>
+References: <146706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146706/commits/e1990cfa2b9a51af9b3ed33a8dc023d86551edc5
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/144627
-
-Sanic is broken again, this time on `x86_64-linux`: https://hydra.nixos.org/build/158258224/nixlog/1.
-
-Let's just disable the tests on all archs. This should avoid any surprises in the future.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146706
-base-commit: 4dc1154ea9c76bb5eb9738e4aec3e0969f4977e2
+ pkgs/development/python-modules/sanic/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+index 1f7775c1d84f..6161f5c5eb02 100644
+--- a/pkgs/development/python-modules/sanic/default.nix
++++ b/pkgs/development/python-modules/sanic/default.nix
+@@ -85,19 +85,14 @@ buildPythonPackage rec {
+     "test_auto_reload"
+     "test_no_exceptions_when_cancel_pending_request"
+     "test_ipv6_address_is_not_wrapped"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # https://github.com/sanic-org/sanic/issues/2298
+-    "test_no_exceptions_when_cancel_pending_request"
+-  ] ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
+     # These appear to be very sensitive to output of commands
+-    # Output is different on aarch64
+-    "test_server_run"
++    "test_access_logs"
++    "test_auto_reload"
+     "test_host_port"
++    "test_no_exceptions_when_cancel_pending_request"
+     "test_num_workers"
+-    "test_access_logs"
++    "test_server_run"
+     "test_version"
+-    # Failing for a different reason than Darwin
+-    "test_no_exceptions_when_cancel_pending_request"
+   ];
+ 
+   # avoid usage of nixpkgs-review in darwin since tests will compete usage
