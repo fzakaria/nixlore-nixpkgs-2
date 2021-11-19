@@ -1,31 +1,31 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode: add bobby285271 as maintainer
-Date: Fri, 19 Nov 2021 13:36:02 +0000
-Message-ID: <146631.patch.e9b7f5564a25@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscodium: add bobby285271 as maintainer
+Date: Fri, 19 Nov 2021 13:36:03 +0000
+Message-ID: <146631.patch.c4f57b948940@nixpkgs.nixlore.dev>
 In-Reply-To: <146631@nixpkgs.nixlore.dev>
 References: <146631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146631/commits/e9b7f5564a257a5e3ad83399b023f3f060aaddf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146631/commits/c4f57b9489400f52bc7add26574bbc6051c35634
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/vscode.nix | 2 +-
+ pkgs/applications/editors/vscode/vscodium.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 0c2776778b53..f62d7a9241f0 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -57,7 +57,7 @@ in
-       homepage = "https://code.visualstudio.com/";
-       downloadPage = "https://code.visualstudio.com/Updates";
-       license = licenses.unfree;
--      maintainers = with maintainers; [ eadwu synthetica maxeaubrey ];
-+      maintainers = with maintainers; [ eadwu synthetica maxeaubrey bobby285271 ];
-       platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" "aarch64-linux" "armv7l-linux" ];
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index 11623945c726..a79cb8131dba 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -62,7 +62,7 @@ in
+       homepage = "https://github.com/VSCodium/vscodium";
+       downloadPage = "https://github.com/VSCodium/vscodium/releases";
+       license = licenses.mit;
+-      maintainers = with maintainers; [ synthetica turion ];
++      maintainers = with maintainers; [ synthetica turion bobby285271 ];
+       platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "armv7l-linux" ];
      };
    }
