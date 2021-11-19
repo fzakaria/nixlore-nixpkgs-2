@@ -1,36 +1,35 @@
-From: "giang-nghg" <giang-nghg@users.noreply.github.com>
+From: "Giang Nguyen" <giang.nghg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add giang
-Date: Fri, 19 Nov 2021 19:58:24 +0000
-Message-ID: <146663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add giang
+Date: Fri, 19 Nov 2021 19:58:25 +0000
+Message-ID: <146663.patch.ece0c2abf9e9@nixpkgs.nixlore.dev>
+In-Reply-To: <146663@nixpkgs.nixlore.dev>
+References: <146663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146663/commits/ece0c2abf9e99769beddc9471919f607a4abecdf
 X-GitHub-Login: giang-nghg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add Jellyfish, a common k-mer counter in bioinformatics.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146663
-base-commit: 8ac9859d735bb564ed70475f6df1a41188919126
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fd24dfdabaef..98a805c8fd8f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4174,6 +4174,12 @@
+     githubId = 127353;
+     name = "Geoffrey Huntley";
+   };
++  giang = {
++    name = "Giang Nguyen";
++    email = "giang.nghg@gmail.com";
++    github = "giang-nghg";
++    githubId = 747633;
++  };
+   gila = {
+     email = "jeffry.molanus@gmail.com";
+     github = "gila";
