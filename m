@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: Add ShellCheck pre-commit configuration
-Date: Fri, 19 Nov 2021 21:43:48 +0000
-Message-ID: <146608.c974492254@nixpkgs.nixlore.dev>
-In-Reply-To: <146608@nixpkgs.nixlore.dev>
-References: <146608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] keen4: Fix ShellCheck lints
+Date: Fri, 19 Nov 2021 21:44:02 +0000
+Message-ID: <146610.rc753550399@nixpkgs.nixlore.dev>
+In-Reply-To: <146610.rc753162037@nixpkgs.nixlore.dev>
+References: <146610@nixpkgs.nixlore.dev> <146610.rc753162037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146608#issuecomment-974492254
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146610#discussion_r753550399
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[pre-commit-hooks.nix](https://github.com/cachix/pre-commit-hooks.nix/) may be a good option. It's a shell hook that configures pre-commit with a Nix-generated config. Also provides a derivation that runs the checks, for CI.
+> diff --git a/pkgs/games/keen4/builder.sh b/pkgs/games/keen4/builder.sh
+> @@ -1,10 +1,15 @@
+> -source $stdenv/setup
+
+I've already spent the time to improve the current implementation, though. This change shouldn't make it any harder to convert to phases.
