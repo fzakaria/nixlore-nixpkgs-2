@@ -1,41 +1,39 @@
-From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fricas: fix build
-Date: Fri, 19 Nov 2021 20:08:00 +0000
-Message-ID: <146666.patch.29ed2bbe02b5@nixpkgs.nixlore.dev>
-In-Reply-To: <146666@nixpkgs.nixlore.dev>
-References: <146666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alembic: 1.7.4 -> 1.7.5
+Date: Fri, 19 Nov 2021 20:09:32 +0000
+Message-ID: <146656.c974399755@nixpkgs.nixlore.dev>
+In-Reply-To: <146656@nixpkgs.nixlore.dev>
+References: <146656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146666/commits/29ed2bbe02b55edd089d092f9a5a7bbd74c705b5
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146656#issuecomment-974399755
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/fricas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`python38Packages.jupyterhub` was flaky for me on its first run on x86_64 linux, but I don't imagine it's anything new:
+```
+___________________________ test_single_user_spawner ___________________________
 
-diff --git a/pkgs/applications/science/math/fricas/default.nix b/pkgs/applications/science/math/fricas/default.nix
-index a29d40367287..79d5664426be 100644
---- a/pkgs/applications/science/math/fricas/default.nix
-+++ b/pkgs/applications/science/math/fricas/default.nix
-@@ -1,15 +1,15 @@
- { lib, stdenv, fetchurl, sbcl, libX11, libXpm, libICE, libSM, libXt, libXau, libXdmcp }:
- 
- let
--  version = "1.3.4";
-+  version = "1.3.7";
-   name = "fricas-" + version;
- in
- stdenv.mkDerivation {
-   inherit name;
- 
-   src = fetchurl {
--    url    = "mirror://sourceforge/fricas/files/fricas/${version}/${name}-full.tar.bz2";
--    sha256 = "156k9az1623y5808j845c56z2nvvdrm48dzg1v0ivpplyl7vp57x";
-+    url = "mirror://sourceforge/fricas/fricas/${version}/${name}-full.tar.bz2";
-+    sha256 = "sha256-cOqMvSe3ef/ZeVy5cj/VU/aTRtxgfxZfRbE4lWE5TU4=";
-   };
- 
-   buildInputs = [ sbcl libX11 libXpm libICE libSM libXt libXau libXdmcp ];
+app = <jupyterhub.tests.mocking.MockHub object at 0x7fffda9e5970>
+request = <FixtureRequest for <Function test_single_user_spawner>>
+
+    async def test_single_user_spawner(app, request):
+        orm_user = app.db.query(orm.User).first()
+        user = app.users[orm_user]
+        spawner = user.spawner
+        spawner.cmd = ['/nix/store/2gyybdgjskal2fmvw025lsgfv9k99dbc-python3.8-jupyterhub-1.3.0/bin/jupyterhub-singleuser']
+        await user.spawn()
+        assert spawner.server.ip == '127.0.0.1'
+        assert spawner.server.port > 0
+        await wait_for_spawner(spawner)
+        status = await spawner.poll()
+        assert status is None
+        await spawner.stop()
+        status = await spawner.poll()
+>       assert status == 0
+E       assert -2 == 0
+
+jupyterhub/tests/test_spawner.py:118: AssertionError
+```
