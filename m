@@ -1,28 +1,19 @@
-From: "kvark" <kvark@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Register moz-phab package and dependencies
-Date: Fri, 19 Nov 2021 16:13:00 +0000
-Message-ID: <146430.rc753332719@nixpkgs.nixlore.dev>
-In-Reply-To: <146430.rc753315898@nixpkgs.nixlore.dev>
-References: <146430@nixpkgs.nixlore.dev> <146430.rc753315898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-vi-mode: init at 0.8.5
+Date: Fri, 19 Nov 2021 16:16:06 +0000
+Message-ID: <146272.c974209417@nixpkgs.nixlore.dev>
+In-Reply-To: <146272@nixpkgs.nixlore.dev>
+References: <146272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430#discussion_r753332719
-X-GitHub-Login: kvark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146272#issuecomment-974209417
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/moz-phab/default.nix b/pkgs/applications/misc/moz-phab/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    sha256 = "sha256-uKoMMSp5AIvB1qTRYAh7n1+2dDLneFbssfkfTTshfcs=";
-> +  };
-> +
-> +  patches = [
-> +    # Relax python-hglib requirement
-> +    # https://phabricator.services.mozilla.com/D131618
-> +    ./D131618.diff
-> +  ];
+Result of `nixpkgs-review pr 146272` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Could you elaborate? This is a patch, and I'm using `patches` to apply it. Why does this need to be changed?
-If `patches` isn't idiomatic, why having it at all?
+  1 package built:
+
+- zsh-vi-mode
