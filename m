@@ -1,15 +1,244 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 95.0.4638.69 -> 96.0.4664.45
-Date: Fri, 19 Nov 2021 21:44:50 +0000
-Message-ID: <146433.c974492718@nixpkgs.nixlore.dev>
-In-Reply-To: <146433@nixpkgs.nixlore.dev>
-References: <146433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php74: 7.4.25 -> 7.4.26, php80: 8.0.12 -> 8.0.13
+Date: Fri, 19 Nov 2021 21:46:33 +0000
+Message-ID: <146488.c974493520@nixpkgs.nixlore.dev>
+In-Reply-To: <146488@nixpkgs.nixlore.dev>
+References: <146488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146433#issuecomment-974492718
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146488#issuecomment-974493520
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #146684 for `release-21.05`.
+Result of `nixpkgs-review pr 146488` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages marked as broken and skipped:
+
+- hhvm
+- libsForQt512.kcachegrind
+- libsForQt514.kcachegrind
+- php80Extensions.apcu_bc
+- php80Extensions.php_excel
+
+  1 package failed to build:
+
+- nixos-install-tools
+
+  212 packages built:
+
+- adminer
+- php (apacheHttpdPackages.php)
+- arcanist
+- bookstack
+- drush
+- easyeffects (pulseeffects-pw)
+- engelsystem
+- icingaweb2
+- kcachegrind (libsForQt5.kcachegrind)
+- lsp-plugins
+- piwik (matomo)
+- matomo-beta
+- nagios
+- nextcloud-news-updater
+- phoronix-test-suite
+- php74
+- php74Extensions.amqp
+- php74Extensions.apcu
+- php74Extensions.apcu_bc
+- php74Extensions.ast
+- php74Extensions.bcmath
+- php74Extensions.bz2
+- php74Extensions.calendar
+- php74Extensions.couchbase
+- php74Extensions.ctype
+- php74Extensions.curl
+- php74Extensions.dba
+- php74Extensions.dom
+- php74Extensions.enchant
+- php74Extensions.event
+- php74Extensions.exif
+- php74Extensions.ffi
+- php74Extensions.fileinfo
+- php74Extensions.filter
+- php74Extensions.ftp
+- php74Extensions.gd
+- php74Extensions.gettext
+- php74Extensions.gmp
+- php74Extensions.iconv
+- php74Extensions.igbinary
+- php74Extensions.imagick
+- php74Extensions.imap
+- php74Extensions.intl
+- php74Extensions.json
+- php74Extensions.ldap
+- php74Extensions.mailparse
+- php74Extensions.maxminddb
+- php74Extensions.mbstring
+- php74Extensions.memcached
+- php74Extensions.mongodb
+- php74Extensions.mysqli
+- php74Extensions.mysqlnd
+- php74Extensions.oci8
+- php74Extensions.opcache
+- php74Extensions.openssl
+- php74Extensions.pcntl
+- php74Extensions.pcov
+- php74Extensions.pdlib
+- php74Extensions.pdo
+- php74Extensions.pdo_dblib
+- php74Extensions.pdo_mysql
+- php74Extensions.pdo_oci
+- php74Extensions.pdo_odbc
+- php74Extensions.pdo_pgsql
+- php74Extensions.pdo_sqlite
+- php74Extensions.pdo_sqlsrv
+- php74Extensions.pgsql
+- php74Extensions.php_excel
+- php74Extensions.pinba
+- php74Extensions.posix
+- php74Extensions.protobuf
+- php74Extensions.pspell
+- php74Extensions.rdkafka
+- php74Extensions.readline
+- php74Extensions.redis
+- php74Extensions.session
+- php74Extensions.shmop
+- php74Extensions.simplexml
+- php74Extensions.smbclient
+- php74Extensions.snmp
+- php74Extensions.snuffleupagus
+- php74Extensions.soap
+- php74Extensions.sockets
+- php74Extensions.sodium
+- php74Extensions.sqlite3
+- php74Extensions.sqlsrv
+- php74Extensions.swoole
+- php74Extensions.sysvmsg
+- php74Extensions.sysvsem
+- php74Extensions.sysvshm
+- php74Extensions.tidy
+- php74Extensions.tokenizer
+- php74Extensions.xdebug
+- php74Extensions.xml
+- php74Extensions.xmlreader
+- php74Extensions.xmlrpc
+- php74Extensions.xmlwriter
+- php74Extensions.xsl
+- php74Extensions.yaml
+- php74Extensions.zend_test
+- php74Extensions.zip
+- php74Extensions.zlib
+- php74Packages.box
+- php74Packages.composer
+- php74Packages.deployer
+- php74Packages.php-cs-fixer
+- php74Packages.php-parallel-lint
+- php74Packages.phpcbf
+- php74Packages.phpcs
+- php74Packages.phpmd
+- php74Packages.phpstan
+- php74Packages.psalm
+- php74Packages.psysh
+- php80Extensions.amqp
+- php80Extensions.apcu
+- php80Extensions.ast
+- php80Extensions.bcmath
+- php80Extensions.bz2
+- php80Extensions.calendar
+- php80Extensions.couchbase
+- php80Extensions.ctype
+- php80Extensions.curl
+- php80Extensions.dba
+- php80Extensions.dom
+- php80Extensions.enchant
+- php80Extensions.event
+- php80Extensions.exif
+- php80Extensions.ffi
+- php80Extensions.fileinfo
+- php80Extensions.filter
+- php80Extensions.ftp
+- php80Extensions.gd
+- php80Extensions.gettext
+- php80Extensions.gmp
+- php80Extensions.iconv
+- php80Extensions.igbinary
+- php80Extensions.imagick
+- php80Extensions.imap
+- php80Extensions.intl
+- php80Extensions.ldap
+- php80Extensions.mailparse
+- php80Extensions.maxminddb
+- php80Extensions.mbstring
+- php80Extensions.memcached
+- php80Extensions.mongodb
+- php80Extensions.mysqli
+- php80Extensions.mysqlnd
+- php80Extensions.oci8
+- php80Extensions.opcache
+- php80Extensions.openssl
+- php80Extensions.pcntl
+- php80Extensions.pcov
+- php80Extensions.pdlib
+- php80Extensions.pdo
+- php80Extensions.pdo_dblib
+- php80Extensions.pdo_mysql
+- php80Extensions.pdo_oci
+- php80Extensions.pdo_odbc
+- php80Extensions.pdo_pgsql
+- php80Extensions.pdo_sqlite
+- php80Extensions.pdo_sqlsrv
+- php80Extensions.pgsql
+- php80Extensions.pinba
+- php80Extensions.posix
+- php80Extensions.protobuf
+- php80Extensions.pspell
+- php80Extensions.rdkafka
+- php80Extensions.readline
+- php80Extensions.redis
+- php80Extensions.session
+- php80Extensions.shmop
+- php80Extensions.simplexml
+- php80Extensions.smbclient
+- php80Extensions.snmp
+- php80Extensions.snuffleupagus
+- php80Extensions.soap
+- php80Extensions.sockets
+- php80Extensions.sodium
+- php80Extensions.sqlite3
+- php80Extensions.sqlsrv
+- php80Extensions.swoole
+- php80Extensions.sysvmsg
+- php80Extensions.sysvsem
+- php80Extensions.sysvshm
+- php80Extensions.tidy
+- php80Extensions.tokenizer
+- php80Extensions.xdebug
+- php80Extensions.xml
+- php80Extensions.xmlreader
+- php80Extensions.xmlwriter
+- php80Extensions.xsl
+- php80Extensions.yaml
+- php80Extensions.zend_test
+- php80Extensions.zip
+- php80Extensions.zlib
+- php80Packages.box
+- php80Packages.composer
+- php80Packages.deployer
+- php80Packages.php-cs-fixer
+- php80Packages.php-parallel-lint
+- php80Packages.phpcbf
+- php80Packages.phpcs
+- php80Packages.phpmd
+- php80Packages.phpstan
+- php80Packages.psalm
+- php80Packages.psysh
+- pulseeffects-legacy
+- qcachegrind
+- rss-bridge-cli
+- unit
+- wp-cli
+- yle-dl
+
+That looks much better.
