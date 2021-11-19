@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchPypi -> fetchFromPyPI
-Date: Fri, 19 Nov 2021 02:04:15 +0000
-Message-ID: <146564.c973659440@nixpkgs.nixlore.dev>
-In-Reply-To: <146564@nixpkgs.nixlore.dev>
-References: <146564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] yambar: build with dual support, both wayland and x11
+Date: Fri, 19 Nov 2021 02:10:17 +0000
+Message-ID: <146568.c973662231@nixpkgs.nixlore.dev>
+In-Reply-To: <146568@nixpkgs.nixlore.dev>
+References: <146568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146564#issuecomment-973659440
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146568#issuecomment-973662231
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-why `PyPI` instead of `Pypi`?
+>  I think it is preferable to enable only one backend by default and have another package in all-packages.nix for enabling the wayland backend
+
+That makes sense. Fewer depenencies, at least for the wayland version.
