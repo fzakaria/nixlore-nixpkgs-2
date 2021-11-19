@@ -1,37 +1,34 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/40] haskellPackages.git-annex: drop patch included in latest release
-Date: Fri, 19 Nov 2021 12:21:51 +0000
-Message-ID: <146621.patch.060b13e415c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/40] haskell.packages.ghc921.streaming-commons: drop now obsolete patch
+Date: Fri, 19 Nov 2021 12:21:52 +0000
+Message-ID: <146621.patch.6b3cbce94f20@nixpkgs.nixlore.dev>
 In-Reply-To: <146621@nixpkgs.nixlore.dev>
 References: <146621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146621/commits/060b13e415c50df92d0b070e441109721462a2af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146621/commits/6b3cbce94f20cafa63e5a1c8cb045e8fe223600c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8736e2762b61..673e545a1ae5 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -77,14 +77,6 @@ self: super: {
-         rm -r $out/doc/?ndroid*
-       '';
-     };
--    patches = [
--      # Allows compilation with git-lfs 1.2.0
--      (pkgs.fetchpatch {
--        url = "https://git.joeyh.name/index.cgi/git-annex.git/patch/?id=f3326b8b5ae4d1caa5c6e3e192c58c6e064c425a";
--        sha256 = "1nzg4mna462ndylisyy3nfih49aznhzzf7b3krb4p9p0j1zrcy2s";
--        excludes = [ "doc/**" "CHANGELOG" ];
--      })
--    ] ++ (drv.patches or []);
-   }) super.git-annex;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index f16b51b19b39..9b5120fc2416 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -195,11 +195,6 @@ self: super: {
+   # Upper bound on `hashable` is too restrictive
+   semigroupoids = overrideCabal (drv: { postPatch = "sed -i -e 's,hashable >= 1.2.7.0  && < 1.4,hashable >= 1.2.7.0  \\&\\& < 1.5,' semigroupoids.cabal";}) super.semigroupoids;
  
-   # Fix test trying to access /home directory
+-  streaming-commons = appendPatch (pkgs.fetchpatch {
+-    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/dfd024c9a336c752288ec35879017a43bd7e85a0/patches/streaming-commons-0.2.2.1.patch";
+-    sha256 = "04wi1jskr3j8ayh88kkx4irvhhgz0i7aj6fblzijy0fygikvidpy";
+-  }) super.streaming-commons;
+-
+   # Tests have a circular dependency on quickcheck-instances
+   text-short = dontCheck super.text-short_0_1_4;
+ 
