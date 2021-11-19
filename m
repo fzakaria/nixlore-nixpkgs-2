@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.diskcache: disable flakey test
-Date: Fri, 19 Nov 2021 23:23:53 +0000
-Message-ID: <146692.merged.1637364233@nixpkgs.nixlore.dev>
-In-Reply-To: <146692@nixpkgs.nixlore.dev>
-References: <146692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] yambar: build with dual support, both wayland and x11
+Date: Fri, 19 Nov 2021 23:23:57 +0000
+Message-ID: <146568.c974536484@nixpkgs.nixlore.dev>
+In-Reply-To: <146568@nixpkgs.nixlore.dev>
+References: <146568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146692
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146568#issuecomment-974536484
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 4669316d5c3513bb2e8f346ac93c3d82eea1f882.
+> If someone wanted to have both the X11 and wayland support, would it be sufficient to add both `yambar` and `yambar-wayland` to `environment.systemPackages`? Or would we need to add a third option `yambar-both` to `all-packages.nix`?
+
+no but we should avoid adding unneeded packages
+
+if someone wants both they can do add `(yambar.override { x11Support = true; waylandSupport = true; })` to their config
