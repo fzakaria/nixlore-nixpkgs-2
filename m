@@ -1,41 +1,31 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adns: fix static compilation
-Date: Fri, 19 Nov 2021 06:07:13 +0000
-Message-ID: <146582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adns: fix static compilation
+Date: Fri, 19 Nov 2021 06:07:14 +0000
+Message-ID: <146582.patch.068a885d9c64@nixpkgs.nixlore.dev>
+In-Reply-To: <146582@nixpkgs.nixlore.dev>
+References: <146582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146582/commits/068a885d9c6434c4fac0b6098d7b157a0a69245b
 X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-static compilation for adns needs `--disable-dynamic`. nixpkgs only adds `--disable-shared`
-
-http://www.chiark.greenend.org.uk/ucgi/~ianmdlvl/git?p=adns.git;a=blob;f=configure.in;h=2894cf95eac8d4939f061655685732a664f20127;hb=HEAD
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146582
-base-commit: 28b46d97ff5f2a23c26226b3ce8ccc01261db29b
+ pkgs/development/libraries/adns/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/adns/default.nix b/pkgs/development/libraries/adns/default.nix
+index 4b929cdb7f0f..50483758beb5 100644
+--- a/pkgs/development/libraries/adns/default.nix
++++ b/pkgs/development/libraries/adns/default.nix
+@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ gnum4 ];
+ 
++  configureFlags = lib.optional stdenv.hostPlatform.isStatic "--disable-dynamic";
++
+   preConfigure =
+     lib.optionalString stdenv.isDarwin "sed -i -e 's|-Wl,-soname=$(SHLIBSONAME)||' configure";
+ 
