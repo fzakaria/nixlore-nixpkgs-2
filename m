@@ -1,22 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: Fix shellcheck lint
-Date: Fri, 19 Nov 2021 11:10:26 +0000
-Message-ID: <145830.rc753101470@nixpkgs.nixlore.dev>
-In-Reply-To: <145830.rc751646535@nixpkgs.nixlore.dev>
-References: <145830@nixpkgs.nixlore.dev> <145830.rc751646535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonraker: unstable-2021-10-24 -> unstable-2021-11-13
+Date: Fri, 19 Nov 2021 13:31:05 +0000
+Message-ID: <145859.merged.1637328665@nixpkgs.nixlore.dev>
+In-Reply-To: <145859@nixpkgs.nixlore.dev>
+References: <145859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145830#discussion_r753101470
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145859
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.gitignore b/.gitignore
-> @@ -9,6 +9,7 @@ result-*
->  /doc/NEWS.txt
->  /doc/manual.html
->  /doc/manual.pdf
-> +/nixpkgs.iml
-
-Moved to #146607.
+Merged into master as 0f4b4b85d959200f52c16bbb74036994e7db5f74.
