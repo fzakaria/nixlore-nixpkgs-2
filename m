@@ -1,29 +1,33 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "KyleOndy" <KyleOndy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viber: 13.3.1.22 -> 16.1.0.37
-Date: Fri, 19 Nov 2021 15:39:17 +0000
-Message-ID: <146492.rc753304803@nixpkgs.nixlore.dev>
-In-Reply-To: <146492.rc753226871@nixpkgs.nixlore.dev>
-References: <146492@nixpkgs.nixlore.dev> <146492.rc753226871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-vi-mode: init at 0.8.5
+Date: Fri, 19 Nov 2021 15:40:30 +0000
+Message-ID: <146272.rc753305835@nixpkgs.nixlore.dev>
+In-Reply-To: <146272.rc753298788@nixpkgs.nixlore.dev>
+References: <146272@nixpkgs.nixlore.dev> <146272.rc753298788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146492#discussion_r753304803
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146272#discussion_r753305835
+X-GitHub-Login: KyleOndy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/viber/default.nix b/pkgs/applications/networking/instant-messengers/viber/default.nix
-> @@ -6,12 +6,12 @@
+> diff --git a/pkgs/shells/zsh/zsh-vi-mode/default.nix b/pkgs/shells/zsh/zsh-vi-mode/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> -  version = "13.3.1.22";
-> +  version = "16.1.0.37";
->  
->    src = fetchurl {
->      # Official link: https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb
-> -    url = "http://web.archive.org/web/20210602004133/https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
-> -    sha256 = "0rs26x0lycavybn6k1hbb5kzms0zzcmxlrmi4g8k7vyafj6s8dqh";
-> +    url = "https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
+> +    sha256 = "EOYqHh0rcgoi26eopm6FTl81ehak5kXMmzNcnJDH8/E=";
+> +  };
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out
+> +    cp *.zsh $out/
 
-For me web-archive is unbelievably slow, like ~100 KB/sec, while I'm writing this, it's not yet finished and will not be done very soon.
+I have seen that, and thought about it before submitting this MR. Being unfamiliar with ZSHs packaging and module system I was duplicating what the [install section says for `zsh-vi-mode`](https://github.com/jeffreytse/zsh-vi-mode#%EF%B8%8F-installation)
 
-(But yeah, they provide a not very reliable source to download)
+```bash
+git clone https://github.com/jeffreytse/zsh-vi-mode.git $HOME/.zsh-vi-mode
+source $HOME/.zsh-vi-mode/zsh-vi-mode.plugin.zsh
+```
+Thinking about it, there is no reason I shouldn't be able to package it under `$out/share/zsh-vi-mode` and follow he existing nix conventions.
