@@ -1,35 +1,15 @@
-From: "Giang Nguyen" <giang.nghg@gmail.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add giang
-Date: Fri, 19 Nov 2021 19:58:25 +0000
-Message-ID: <146663.patch.ece0c2abf9e9@nixpkgs.nixlore.dev>
-In-Reply-To: <146663@nixpkgs.nixlore.dev>
-References: <146663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gigedit: use old pangomm version
+Date: Fri, 19 Nov 2021 19:58:40 +0000
+Message-ID: <146658.merged.1637351920@nixpkgs.nixlore.dev>
+In-Reply-To: <146658@nixpkgs.nixlore.dev>
+References: <146658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146663/commits/ece0c2abf9e99769beddc9471919f607a4abecdf
-X-GitHub-Login: giang-nghg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146658
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fd24dfdabaef..98a805c8fd8f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4174,6 +4174,12 @@
-     githubId = 127353;
-     name = "Geoffrey Huntley";
-   };
-+  giang = {
-+    name = "Giang Nguyen";
-+    email = "giang.nghg@gmail.com";
-+    github = "giang-nghg";
-+    githubId = 747633;
-+  };
-   gila = {
-     email = "jeffry.molanus@gmail.com";
-     github = "gila";
+Merged into master as 1d1d332bb29aa651a22c4bea66a9d27ccbf9a760.
