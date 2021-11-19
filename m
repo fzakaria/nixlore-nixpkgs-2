@@ -1,53 +1,50 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Mauricio Collares" <244239+collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gp2c: cosmetical changes
-Date: Fri, 19 Nov 2021 23:39:35 +0000
-Message-ID: <146711.patch.dc2cad815055@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sage: patch test so that new pari warning doesn't cause failures (#4)
+Date: Fri, 19 Nov 2021 23:39:36 +0000
+Message-ID: <146711.patch.1ee4cb8d9341@nixpkgs.nixlore.dev>
 In-Reply-To: <146711@nixpkgs.nixlore.dev>
 References: <146711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146711/commits/dc2cad8150551fe842ddc87a1d704b0de2267b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146711/commits/1ee4cb8d9341d52d36e0fb954f69e7669d1f8e8c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/pari/gp2c.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/applications/science/math/sage/sage-src.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/applications/science/math/pari/gp2c.nix b/pkgs/applications/science/math/pari/gp2c.nix
-index 23183f83b36b..7f31543a925f 100644
---- a/pkgs/applications/science/math/pari/gp2c.nix
-+++ b/pkgs/applications/science/math/pari/gp2c.nix
-@@ -1,7 +1,9 @@
--{ lib, stdenv
--, pari
-+{ lib
-+, stdenv
- , fetchurl
--, perl }:
-+, pari
-+, perl
-+}:
+diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
+index ed10121e5cdf..4a912e002d97 100644
+--- a/pkgs/applications/science/math/sage/sage-src.nix
++++ b/pkgs/applications/science/math/sage/sage-src.nix
+@@ -23,6 +23,12 @@ let
+       # branches (wip patches from tickets), but exports each commit as a separate
+       # patch, so merge commits can lead to conflicts. Used if squashed == false.
+       #
++      # The above is the preferred option. To use it, find a Trac ticket and pass the
++      # "Commit" field from the ticket as "rev", choosing "base" as an appropriate
++      # release tag, i.e. a tag that doesn't cause the patch to include a lot of
++      # unrelated changes. If there is no such tag (due to nonlinear history, for
++      # example), there are two other options, listed below.
++      #
+       # 2) From GitHub's sagemath/sage repo. This lets us use a GH feature that allows
+       # us to choose between a .patch file, with one patch per commit, or a .diff file,
+       # which squashes all commits into a single diff. This is used if squashed ==
+@@ -118,6 +124,14 @@ stdenv.mkDerivation rec {
+       rev = "beed4e16aff32e47d0c3b1c58cb1e2f4c38590f8";
+       sha256 = "sha256-3eJPfWfCrCAQ5filIn7FbzjRQeO9QyTIVl/HyRuqFtE=";
+     })
++
++    # https://trac.sagemath.org/ticket/32797
++    (fetchSageDiff {
++      base = "9.5.beta7";
++      name = "pari-2.13.3-update.patch";
++      rev = "f5f7a86908daf60b25e66e6a189c51ada7e0a732";
++      sha256 = "sha256-H/caGx3q4KcdsyGe+ojV9bUTQ5y0siqM+QHgDbeEnbw=";
++    })
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "gp2c";
-@@ -12,11 +14,15 @@ stdenv.mkDerivation rec {
-     sha256 = "039ip7qkwwv46wrcdrz7y12m30kazzkjr44kqbc0h137g4wzd7zf";
-   };
- 
--  buildInputs = [ pari perl ];
-+  buildInputs = [
-+    pari
-+    perl
-+  ];
- 
-   configureFlags = [
-     "--with-paricfg=${pari}/lib/pari/pari.cfg"
--    "--with-perl=${perl}/bin/perl" ];
-+    "--with-perl=${perl}/bin/perl"
-+  ];
- 
-   meta = with lib; {
-     description =  "A compiler to translate GP scripts to PARI programs";
+   patches = nixPatches ++ bugfixPatches ++ packageUpgradePatches;
