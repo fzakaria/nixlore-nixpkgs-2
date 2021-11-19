@@ -1,40 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tweepy: 4.3.0 -> 4.4.0
-Date: Fri, 19 Nov 2021 23:06:42 +0000
-Message-ID: <146699.patch.3b6fd94fd636@nixpkgs.nixlore.dev>
-In-Reply-To: <146699@nixpkgs.nixlore.dev>
-References: <146699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.m3u8: bump and fix build on Hydra (x86_64-darwin)
+Date: Fri, 19 Nov 2021 23:08:46 +0000
+Message-ID: <146667.c974530404@nixpkgs.nixlore.dev>
+In-Reply-To: <146667@nixpkgs.nixlore.dev>
+References: <146667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146699/commits/3b6fd94fd636cdb3e26898962593924a10937ab2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146667#issuecomment-974530404
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tweepy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 146667` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/tweepy/default.nix b/pkgs/development/python-modules/tweepy/default.nix
-index 7892975a45d9..a98911da58d5 100644
---- a/pkgs/development/python-modules/tweepy/default.nix
-+++ b/pkgs/development/python-modules/tweepy/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "tweepy";
--  version = "4.3.0";
-+  version = "4.4.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-lS/98DRpJH1UGGNzwqVVUJOeul+BX+I3e+ysmC0oL3I=";
-+    sha256 = "sha256-GUo8uvShyIOWWcO5T1JvV7DMC1W70YILx/hvHIGQg0o=";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built:
+
+- python38Packages.m3u8
+- python39Packages.m3u8
