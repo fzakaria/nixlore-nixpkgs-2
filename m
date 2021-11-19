@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktlint: 0.42.1 -> 0.43.0
-Date: Fri, 19 Nov 2021 09:31:34 +0000
-Message-ID: <146079.merged.1637314294@nixpkgs.nixlore.dev>
-In-Reply-To: <146079@nixpkgs.nixlore.dev>
-References: <146079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix certificate validation on Fedora/RHEL
+Date: Fri, 19 Nov 2021 09:44:39 +0000
+Message-ID: <146545.c973913572@nixpkgs.nixlore.dev>
+In-Reply-To: <146545@nixpkgs.nixlore.dev>
+References: <146545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146079
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146545#issuecomment-973913572
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5682bc163f2e65a98ab5d46af1e0879b376926f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/certificate-validation-broken-in-all-electron-chromium-apps-and-browsers/15962/13
