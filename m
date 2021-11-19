@@ -1,22 +1,36 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nixos-generate-config: add networkmanager to template
-Date: Fri, 19 Nov 2021 23:29:52 +0000
-Message-ID: <146642.rc753590340@nixpkgs.nixlore.dev>
-In-Reply-To: <146642.patch.b4adac9ba985@nixpkgs.nixlore.dev>
-References: <146642@nixpkgs.nixlore.dev> <146642.patch.b4adac9ba985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sanic: skip tests on all archs
+Date: Fri, 19 Nov 2021 23:30:07 +0000
+Message-ID: <146706.c974538670@nixpkgs.nixlore.dev>
+In-Reply-To: <146706@nixpkgs.nixlore.dev>
+References: <146706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146642#discussion_r753590340
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146706#issuecomment-974538670
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -134,6 +134,7 @@ in
->        $bootLoaderConfig
->          # networking.hostName = "nixos"; # Define your hostname.
->          # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-> +        # networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
+Result of `nixpkgs-review pr 146706` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Maybe it could be made more clear that `networking.wireless.enable` and `networking.networkmanager.enable` are mutually exclusive?
+  2 packages marked as broken and skipped:
+
+- python38Packages.pytest-sanic
+- python39Packages.pytest-sanic
+
+  13 packages built:
+
+- dyndnsc
+- python38Packages.entrance
+- python38Packages.entrance-with-router-features
+- python38Packages.json-logging
+- python38Packages.sanic
+- python38Packages.sanic-auth
+- python38Packages.sanic-testing
+- python39Packages.entrance
+- python39Packages.entrance-with-router-features
+- python39Packages.json-logging
+- python39Packages.sanic
+- python39Packages.sanic-auth
+- python39Packages.sanic-testing
