@@ -1,23 +1,34 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Prillan" <Prillan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: only apply raspberry pi patches to raspberry pi builds
-Date: Fri, 19 Nov 2021 21:57:55 +0000
-Message-ID: <146634.r811709615@nixpkgs.nixlore.dev>
-In-Reply-To: <146634@nixpkgs.nixlore.dev>
-References: <146634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.termplotlib: fix build
+Date: Fri, 19 Nov 2021 21:58:05 +0000
+Message-ID: <146671.rc753556901@nixpkgs.nixlore.dev>
+In-Reply-To: <146671.rc753527108@nixpkgs.nixlore.dev>
+References: <146671@nixpkgs.nixlore.dev> <146671.rc753527108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146634#pullrequestreview-811709615
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146671#discussion_r753556901
+X-GitHub-Login: Prillan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/termplotlib/default.nix b/pkgs/development/python-modules/termplotlib/default.nix
+> @@ -19,13 +19,26 @@ buildPythonPackage rec {
+> [...]
+>  
+>    format = "pyproject";
+> -  checkInputs = [ pytestCheckHook numpy exdown gnuplot ];
+> +  checkInputs = [
+> +    pytestCheckHook
+> +    exdown
+> +    gnuplot
+> +    numpy
 
-(As briefly stated in the NixOS on ARM matrix room)
+The library needs `gnuplot` to work properly, but it doesn't seem like the binary is propagated correctly. Do you know how to fix that @SuperSandro2000?
 
-The `buildUBoot` interface has poor semantics for being used outside of Nixpkgs safely.
-
-Moving the patches around is not good. We should dogfood patches *entirely*, proving it's consequences-free on all tested platforms, rather than hope it is and only patch one platform.
-
-The solution I would prefer being used is an interface that allows disabling the built-in patch set. Though it might be "too much magic", it could apply the patches only if `src` is `defaultSrc`.
+```
+$ nix-shell -I nixpkgs=./. -p 'python39Packages.termplotlib' --run 'gnuplot --version'
+gnuplot 5.4 patchlevel 2
+$ nix-shell -I nixpkgs=./. -p 'python39.withPackages (pkgs: [pkgs.termplotlib])' --run 'gnuplot --version'
+/tmp/nix-shell-192163-0/rc: line 3: gnuplot: command not found
+```
