@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/{startx,xserver,sx}: make it possible to use both a gui dm
-Date: Fri, 19 Nov 2021 16:55:37 +0000
-Message-ID: <131416.merged.1637340937@nixpkgs.nixlore.dev>
-In-Reply-To: <131416@nixpkgs.nixlore.dev>
-References: <131416@nixpkgs.nixlore.dev>
+Subject: Re: Package quine relay
+Date: Fri, 19 Nov 2021 23:38:06 +0000
+Message-ID: <131492.c974541304@nixpkgs.nixlore.dev>
+In-Reply-To: <131492@nixpkgs.nixlore.dev>
+References: <131492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131416
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131492#issuecomment-974541304
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5de36a0410f17639ac7bb860781269c1791e7de6.
+The largest testing case of all time!
+
+And it is not a multiquine, but a circular one.
