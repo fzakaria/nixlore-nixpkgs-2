@@ -1,96 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "joshua-cooper" <joshua-cooper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.vulcan-api: init at 2.0.3
-Date: Fri, 19 Nov 2021 11:18:22 +0000
-Message-ID: <146612.patch.476e37de3f54@nixpkgs.nixlore.dev>
-In-Reply-To: <146612@nixpkgs.nixlore.dev>
-References: <146612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pinentry-bemenu: init at 0.9.0
+Date: Fri, 19 Nov 2021 11:20:11 +0000
+Message-ID: <146613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146612/commits/476e37de3f54a194f6afce3d2132824f189af8a9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146613
+X-GitHub-Login: joshua-cooper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vulcan-api/default.nix     | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/vulcan-api/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/vulcan-api/default.nix b/pkgs/development/python-modules/vulcan-api/default.nix
-new file mode 100644
-index 000000000000..6355e37bd64d
---- /dev/null
-+++ b/pkgs/development/python-modules/vulcan-api/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, aenum
-+, aiodns
-+, aiohttp
-+, buildPythonPackage
-+, cchardet
-+, fetchFromGitHub
-+, pyopenssl
-+, pythonOlder
-+, pytz
-+, related
-+, requests
-+, uonet-request-signer-hebe
-+, yarl
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "vulcan-api";
-+  version = "2.0.3";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "kapi2289";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "YLt9yufOBlWRyo+le7HcaFD/s7V5WpvhMUrHJqyC3pY=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aenum
-+    aiodns
-+    aiohttp
-+    cchardet
-+    pyopenssl
-+    pytz
-+    related
-+    requests
-+    uonet-request-signer-hebe
-+    yarl
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "vulcan"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python library for UONET+ e-register API";
-+    homepage = "https://vulcan-api.readthedocs.io/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57f31b1de746..b3ad511143dc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9811,6 +9811,8 @@ in {
-     enablePython = true;
-   });
- 
-+  vulcan-api = callPackage ../development/python-modules/vulcan-api { };
-+
-   vultr = callPackage ../development/python-modules/vultr { };
- 
-   vulture = callPackage ../development/python-modules/vulture { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146613
+base-commit: c9fd5b70d716fcbbb2964fc15239b34d816ecca1
