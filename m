@@ -1,17 +1,19 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx-sso: add environmentfile config load
-Date: Mon, 11 Oct 2021 08:11:03 +0000
-Message-ID: <98001.c939792223@nixpkgs.nixlore.dev>
-In-Reply-To: <98001@nixpkgs.nixlore.dev>
-References: <98001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: fix nix-shell eval w/nixUnstable
+Date: Fri, 19 Nov 2021 13:29:06 +0000
+Message-ID: <97807.c974073868@nixpkgs.nixlore.dev>
+In-Reply-To: <97807@nixpkgs.nixlore.dev>
+References: <97807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98001#issuecomment-939792223
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97807#issuecomment-974073868
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+I just upgraded to nix 2.4 stable and found this issue when trying to reproduce a nixpkgs 20.03 build (from before the backport patch).
 
-This PR is not stale, I am using it since last year and it's working
+It is quite unfortunate that with nix >= 2.4, you cannot reproduce old builds at all now, because they don't evaluate, breaking the reproducibility story.
+
+Is there something that could be done in `nix` to make that possible?
