@@ -1,38 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/40] haskellPackages: update stackage and hackage
-Date: Fri, 19 Nov 2021 12:21:31 +0000
-Message-ID: <146621@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/40] ghcWithPackages: check targetPlatform to decide if NCG is available
+Date: Fri, 19 Nov 2021 12:21:32 +0000
+Message-ID: <146621.patch.cfdc073da4cf@nixpkgs.nixlore.dev>
+In-Reply-To: <146621@nixpkgs.nixlore.dev>
+References: <146621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146621/commits/cfdc073da4cf663327bd708a81e87ed326d2b878
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
-
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
+The availability of native codegen (which allows us to disable the LLVM
+backend by default) hinges on the target platform of the compiler (that
+is GHC), not on the platform it runs on (the host platform).
 ---
+ pkgs/development/haskell-modules/with-packages-wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This is the follow-up to #145582. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/146621
-base-commit: 6dc2edb831d1abd552cf6407509aae71bb060626
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index fdcd40fc99b0..464590fde38c 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, ghc, llvmPackages, packages, symlinkJoin, makeWrapper
+-, withLLVM ? !(stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isPowerPC)
++, withLLVM ? !(stdenv.targetPlatform.isx86_64 || stdenv.targetPlatform.isPowerPC)
+ , postBuild ? ""
+ , ghcLibdir ? null # only used by ghcjs, when resolving plugins
+ }:
