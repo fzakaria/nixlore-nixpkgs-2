@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jaen" <jaen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_reproxy:_0.8.0_=E2=86=92_0.9.0?=
-Date: Fri, 12 Nov 2021 17:06:45 +0000
-Message-ID: <129865.merged.1636736805@nixpkgs.nixlore.dev>
-In-Reply-To: <129865@nixpkgs.nixlore.dev>
-References: <129865@nixpkgs.nixlore.dev>
+Subject: Re: Rebar3 not bulding on mac M1 due to failed checks
+Date: Fri, 19 Nov 2021 09:26:51 +0000
+Message-ID: <130012.c973901240@nixpkgs.nixlore.dev>
+In-Reply-To: <130012@nixpkgs.nixlore.dev>
+References: <130012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129865
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130012#issuecomment-973901240
+X-GitHub-Login: jaen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfa2e03ca71d3e26008caa4e1301f0a172499115.
+Rebar was since updated to a version with the fix:
+https://github.com/NixOS/nixpkgs/pull/137306
