@@ -1,98 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.devolo-plc-api: init at 0.6.3
-Date: Fri, 19 Nov 2021 22:33:38 +0000
-Message-ID: <146690.patch.771d7823a483@nixpkgs.nixlore.dev>
-In-Reply-To: <146690@nixpkgs.nixlore.dev>
-References: <146690@nixpkgs.nixlore.dev>
+Subject: services.tor.settings.RejectPlaintextPorts broken with multiple ports
+Date: Fri, 19 Nov 2021 22:41:08 +0000
+Message-ID: <146691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146690/commits/771d7823a483ea08e7b9c3421cafdf0397e2e2f9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146691
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/devolo-plc-api/default.nix | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/devolo-plc-api/default.nix
+## Issue description
+RejectPlaintextPorts generates each port on an extra line in config, but manual says it should be one line:
 
-diff --git a/pkgs/development/python-modules/devolo-plc-api/default.nix b/pkgs/development/python-modules/devolo-plc-api/default.nix
-new file mode 100644
-index 000000000000..91e734e45f6d
---- /dev/null
-+++ b/pkgs/development/python-modules/devolo-plc-api/default.nix
-@@ -0,0 +1,59 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, httpx
-+, protobuf
-+, pytest-asyncio
-+, pytest-httpx
-+, pytest-mock
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools-scm
-+, zeroconf
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "devolo-plc-api";
-+  version = "0.6.3";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "2Fake";
-+    repo = "devolo_plc_api";
-+    rev = "v${version}";
-+    sha256 = "6EIT6ifC4M4qj/2dZYVZ3fb3bPs25R7IEh/MduYTTkU=";
-+  };
-+
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    httpx
-+    protobuf
-+    zeroconf
-+  ];
-+
-+
-+  checkInputs = [
-+    pytest-asyncio
-+    pytest-httpx
-+    pytest-mock
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "devolo_plc_api"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python module to interact with Devolo PLC devices";
-+    homepage = "https://github.com/2Fake/devolo_plc_api";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 87b06b9eb148..39cd8697e169 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2028,6 +2028,8 @@ in {
- 
-   devolo-home-control-api = callPackage ../development/python-modules/devolo-home-control-api { };
- 
-+  devolo-plc-api = callPackage ../development/python-modules/devolo-plc-api { };
-+
-   devpi-common = callPackage ../development/python-modules/devpi-common { };
- 
-   devtools = callPackage ../development/python-modules/devtools { };
+    RejectPlaintextPorts port,port,...
+
+
+### Steps to reproduce
+
+    services.tor.settings.RejectPlaintextPorts = [ 23 80 ];
+
+leads to two lines in torrc
+
+    RejectPlaintextPorts 23
+    RejectPlaintextPorts 80
+
+and the warning
+
+    [warn] Option 'RejectPlaintextPorts' used more than once; all but the last value will be ignored.
+
+resulting in Port 23 not being rejected
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.79, NixOS, 21.05.4116.46251a79f75 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.05.4116.46251a79f75"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146691
