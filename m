@@ -1,46 +1,45 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zsa-udev-rules: unstable-2020-12-16 -> 2.1.3
-Date: Fri, 19 Nov 2021 10:46:03 +0000
-Message-ID: <146605.patch.efdc5d052d7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/zsa: plugdev group was replaced by uaccess
+Date: Fri, 19 Nov 2021 10:46:04 +0000
+Message-ID: <146605.patch.328cea4b5d64@nixpkgs.nixlore.dev>
 In-Reply-To: <146605@nixpkgs.nixlore.dev>
 References: <146605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146605/commits/efdc5d052d7e3674153d4fcbeb12c22abbec57b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146605/commits/328cea4b5d646675f99aaa0a749b42c70483a5c9
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/zsa-udev-rules/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ nixos/modules/hardware/keyboard/zsa.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zsa-udev-rules/default.nix b/pkgs/os-specific/linux/zsa-udev-rules/default.nix
-index ac69dc13b474..3dfc2354fae3 100644
---- a/pkgs/os-specific/linux/zsa-udev-rules/default.nix
-+++ b/pkgs/os-specific/linux/zsa-udev-rules/default.nix
-@@ -1,18 +1,17 @@
- { lib, stdenv, fetchFromGitHub }:
+diff --git a/nixos/modules/hardware/keyboard/zsa.nix b/nixos/modules/hardware/keyboard/zsa.nix
+index 5cb09e5af499..bb69cfa0bf09 100644
+--- a/nixos/modules/hardware/keyboard/zsa.nix
++++ b/nixos/modules/hardware/keyboard/zsa.nix
+@@ -5,7 +5,6 @@ let
+   cfg = config.hardware.keyboard.zsa;
+ in
+ {
+-  # TODO: make group configurable like in https://github.com/NixOS/nixpkgs/blob/0b2b4b8c4e729535a61db56468809c5c2d3d175c/pkgs/tools/security/nitrokey-app/udev-rules.nix ?
+   options.hardware.keyboard.zsa = {
+     enable = mkOption {
+       type = types.bool;
+@@ -14,7 +13,6 @@ in
+         Enables udev rules for keyboards from ZSA like the ErgoDox EZ, Planck EZ and Moonlander Mark I.
+         You need it when you want to flash a new configuration on the keyboard
+         or use their live training in the browser.
+-        Access to the keyboard is granted to users in the "plugdev" group.
+         You may want to install the wally-cli package.
+       '';
+     };
+@@ -22,6 +20,5 @@ in
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "zsa-udev-rules";
--  version = "unstable-2020-12-16";
-+  version = "2.1.3";
- 
--  # TODO: use version and source from nixpkgs/pkgs/development/tools/wally-cli/default.nix after next release
-   src = fetchFromGitHub {
-     owner = "zsa";
-     repo = "wally";
--    rev = "e5dde3c700beab39fb941c6941e55535bf9b2af6";
--    sha256 = "0pkybi32r1hrmpa1mc8qlzhv7xy5n5rr5ah25lbr0cipp1bda417";
-+    rev = "${version}-linux";
-+    sha256 = "mZzXKFKlO/jAitnqzfvmIHp46A+R3xt2gOhVC3qN6gM=";
+   config = mkIf cfg.enable {
+     services.udev.packages = [ pkgs.zsa-udev-rules ];
+-    users.groups.plugdev = {};
    };
- 
--  # it only installs files
-+  # Only copies udevs rules
-   dontConfigure = true;
-   dontBuild = true;
-   dontFixup = true;
+ }
