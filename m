@@ -1,20 +1,38 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_2: init at 1.2.2
-Date: Fri, 19 Nov 2021 12:28:47 +0000
-Message-ID: <146565.c974030651@nixpkgs.nixlore.dev>
-In-Reply-To: <146565@nixpkgs.nixlore.dev>
-References: <146565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icinga2: Fix infinite loop regression
+Date: Fri, 19 Nov 2021 12:34:29 +0000
+Message-ID: <146622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146565#issuecomment-974030651
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146622
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be in favor of adopting the new version 1.2.0 as default, maybe keeping `nomad_0_12` around while it's still supported (last [release 0.12.12](https://github.com/hashicorp/nomad/blob/v0.12.12/CHANGELOG.md) is from May 2021). [1.0.13](https://github.com/hashicorp/nomad/blob/v1.0.13/CHANGELOG.md) is from November 15, [1.1.7](https://github.com/hashicorp/nomad/blob/v1.1.7/CHANGELOG.md) is from November 15 as well.
-If we'd want to follow HashiCorp's model, we'd then have:
-`nomad_0_12`, currently `0.12.12`
-`nomad_1_0`, currently `1.0.13`
-`nomad_1_1`, currently `1.1.7`, and
-`nomad` at version `1.2.0`
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146622
+base-commit: 872f00cd448f52f79851d60fb6dc3e1a82dc4a4c
