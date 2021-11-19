@@ -1,52 +1,36 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] nixos/tests/chromium: Add a workaround to fix the test for M96+
-Date: Fri, 19 Nov 2021 21:06:20 +0000
-Message-ID: <146676.patch.fe74de7185ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] chromiumBeta: 96.0.4664.27 -> 96.0.4664.35
+Date: Fri, 19 Nov 2021 21:06:21 +0000
+Message-ID: <146676.patch.20ae529015b9@nixpkgs.nixlore.dev>
 In-Reply-To: <146676@nixpkgs.nixlore.dev>
 References: <146676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146676/commits/fe74de7185ffda36344aac9869242e8ce82c7215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146676/commits/20ae529015b97f5616cd52f56b58b7eb20cff4f7
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some upstream changes broke the automatic fallback to SwiftShader.
-Without this workaround the GPU initialization fails (apparently due to requiring Vulkan):
-machine # libva error: vaGetDriverNameByIndex() failed with unknown libva error, driver_name = (null)
-machine # [1001:1001:1101/104304.000625:ERROR:viz_main_impl.cc(161)] Exiting GPU process due to errors during initialization
-machine # libva error: vaGetDriverNameByIndex() failed with unknown libva error, driver_name = (null)
-machine # [1052:1052:1101/104305.060496:ERROR:viz_main_impl.cc(161)] Exiting GPU process due to errors during initialization
-machine # [1084:1084:1101/104305.165898:ERROR:angle_platform_impl.cc(44)] Display.cpp:894 (initialize): ANGLE Display::initialize error 0: Internal Vulkan error (-3): Initialization of an object could not be completed for implementation-specific reasons, in ../../third_party/angle/src/libANGLE/renderer/vulkan/RendererVk.cpp, initialize:1048.
-machine # [1084:1084:1101/104305.171191:ERROR:gl_surface_egl.cc(782)] EGL Driver message (Critical) eglInitialize: Internal Vulkan error (-3): Initialization of an object could not be completed for implementation-specific reasons, in ../../third_party/angle/src/libANGLE/renderer/vulkan/RendererVk.cpp, initialize:1048.
-machine # [1084:1084:1101/104305.178707:ERROR:gl_surface_egl.cc(1382)] eglInitialize SwANGLE failed with error EGL_NOT_INITIALIZED
-machine # [1084:1084:1101/104305.180111:ERROR:gl_ozone_egl.cc(20)] GLSurfaceEGL::InitializeOneOff failed.
-machine # [1084:1084:1101/104305.189760:ERROR:viz_main_impl.cc(161)] Exiting GPU process due to errors during initialization
-machine # [1092:1092:1101/104305.233470:ERROR:gpu_init.cc(457)] Passthrough is not supported, GL is disabled, ANGLE is
-
-This workaround restores the previous result:
-machine # [1004:1004:1101/104551.131190:ERROR:gpu_init.cc(457)] Passthrough is not supported, GL is swiftshader, ANGLE is
-
-The workaround is only required for Chromium, not Google Chrome.
-
-(cherry picked from commit a188a7448661876eddbe63ac5a18998298afc385)
+(cherry picked from commit 41dbc0a9954d852ef1d33ec5c79d64fe3cc84b8c)
 ---
- nixos/tests/chromium.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
-index ea9e19cefbc9..d67acd075a13 100644
---- a/nixos/tests/chromium.nix
-+++ b/nixos/tests/chromium.nix
-@@ -80,6 +80,10 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
-             binary = pname
-         # Add optional CLI options:
-         options = []
-+        major_version = "${versions.major (getVersion chromiumPkg.name)}"
-+        if major_version > "95" and not pname.startswith("google-chrome"):
-+            # Workaround to avoid a GPU crash:
-+            options.append("--use-gl=swiftshader")
-         # Launch the process:
-         options.append("file://${startupHTML}")
-         machine.succeed(ru(f'ulimit -c unlimited; {binary} {shlex.join(options)} & disown'))
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index acc11144def9..1c26072b4948 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -18,9 +18,9 @@
+     }
+   },
+   "beta": {
+-    "version": "96.0.4664.27",
+-    "sha256": "1ym9llqmkhlnrmawc0dcnzkvr714kykvdcldkar5yqp0x46k7bi6",
+-    "sha256bin64": "1x4y589qmiz0zgkpv17phcl8h5c7qankpfvv6c42w5bysx6mn1f7",
++    "version": "96.0.4664.35",
++    "sha256": "047zc1hl5iwhrgnypl7r5ga2cx1yz26lf1x5cnvdqmarmmkq380m",
++    "sha256bin64": "1cw89fafxxhr85x4vzhxv3jkmqfnxjisc7gj9v8y2ixqpn190hjl",
+     "deps": {
+       "gn": {
+         "version": "2021-09-24",
