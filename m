@@ -1,27 +1,20 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deno: 1.15.3 -> 1.16.2
-Date: Fri, 19 Nov 2021 13:51:25 +0000
-Message-ID: <146543.rc753206158@nixpkgs.nixlore.dev>
-In-Reply-To: <146543.rc753203141@nixpkgs.nixlore.dev>
-References: <146543@nixpkgs.nixlore.dev> <146543.rc753203141@nixpkgs.nixlore.dev>
+Date: Fri, 19 Nov 2021 13:51:48 +0000
+Message-ID: <146543.c974090341@nixpkgs.nixlore.dev>
+In-Reply-To: <146543@nixpkgs.nixlore.dev>
+References: <146543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146543#discussion_r753206158
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146543#issuecomment-974090341
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-> @@ -35,20 +35,9 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -      }
-> -
-> -      # Copy over the `librusty_v8.a` file inside target/XYZ/gn_out/obj, symlink not allowed
-> -      _librusty_v8_setup "debug" "release" "${arch}/release"
-> -    '';
-> +  # The v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
-> +  # To avoid this we pre-download the file and export it via RUSTY_V8_ARCHIVE
-> +  RUSTY_V8_ARCHIVE = "${librusty_v8}";
+> Tried enabling tests again, plenty of them fail because they need build output (like mentioned by derivation author) and some of them fail because cache directory creation fails.
+> 
+> Log: [gist.github.com/mikroskeem/30664296a11091a60b65e71f7429b27a](https://gist.github.com/mikroskeem/30664296a11091a60b65e71f7429b27a)
 
-Good catch, thanks.
+Thanks for giving the tests a try again.
+Yeah I used to maintain a short list of skipped tests but there ended up being more and more breaking each release and it made updating quite a chore
