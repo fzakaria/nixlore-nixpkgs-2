@@ -1,35 +1,25 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-nginx-exporter: not a boolean option
-Date: Fri, 19 Nov 2021 17:31:11 +0000
-Message-ID: <146647.patch.4d4a12c0fd1e@nixpkgs.nixlore.dev>
-In-Reply-To: <146647@nixpkgs.nixlore.dev>
-References: <146647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchPypi -> fetchFromPyPI
+Date: Fri, 19 Nov 2021 17:36:44 +0000
+Message-ID: <146564.rc753393973@nixpkgs.nixlore.dev>
+In-Reply-To: <146564.rc753239239@nixpkgs.nixlore.dev>
+References: <146564@nixpkgs.nixlore.dev> <146564.rc753239239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146647/commits/4d4a12c0fd1e4b6dbdcc444004d5c8f0e7a3d501
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146564#discussion_r753393973
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/monitoring/prometheus/exporters/nginx.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -56,7 +56,9 @@ let
+>    # See build-setupcfg/default.nix for documentation.
+>    buildSetupcfg = import ../build-support/build-setupcfg self;
+>  
+> -  fetchPypi = callPackage ../development/interpreters/python/fetchpypi.nix { };
+> +  # fetchPypi -> fetchFromPyPI
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
-index 3cdd7866bd4d..9e1647ca8c47 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
-@@ -47,10 +47,10 @@ in
-       ExecStart = ''
-         ${pkgs.prometheus-nginx-exporter}/bin/nginx-prometheus-exporter \
-           --nginx.scrape-uri '${cfg.scrapeUri}' \
--          --nginx.ssl-verify ${boolToString cfg.sslVerify} \
-+          ${if cfg.sslVerify then "--nginx.ssl-verify" else ""} \
-           --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-           --web.telemetry-path ${cfg.telemetryPath} \
--          --prometheus.const-labels ${concatStringsSep "," cfg.constLabels} \
-+          ${if cfg.constLabels == [] then "" else "--prometheus.const-labels " (concatStringsSep "," cfg.constLabels)} \
-           ${concatStringsSep " \\\n  " cfg.extraFlags}
-       '';
-     };
+Sorry I accidently edited your message instead of replying @SuperSandro2000 
+
+I wanted to say that there are other possible spellings like `fetchFromPypi`, I'm not sure about the change in capitalization
