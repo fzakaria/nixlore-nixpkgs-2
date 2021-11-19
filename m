@@ -1,12 +1,12 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] grafana: Indicate shell to ShellCheck
-Date: Fri, 19 Nov 2021 09:46:08 +0000
-Message-ID: <146601.patch.56797685232b@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] ombi: Indicate shell to ShellCheck
+Date: Fri, 19 Nov 2021 09:46:09 +0000
+Message-ID: <146601.patch.41cdf0a965a4@nixpkgs.nixlore.dev>
 In-Reply-To: <146601@nixpkgs.nixlore.dev>
 References: <146601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146601/commits/56797685232b397bca18a8339d415d90f9790d25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146601/commits/41cdf0a965a4964cc40b02c01dc4aaa3c690572f
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 ShellCheck SC1008.
 ---
- pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh | 1 +
+ pkgs/by-name/om/ombi/update.sh | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh b/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh
-index 914372e6a170..d805b8b02d94 100755
---- a/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh
-+++ b/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh
+diff --git a/pkgs/by-name/om/ombi/update.sh b/pkgs/by-name/om/ombi/update.sh
+index 0a32e9b423cc..790b560aaac3 100755
+--- a/pkgs/by-name/om/ombi/update.sh
++++ b/pkgs/by-name/om/ombi/update.sh
 @@ -1,5 +1,6 @@
  #!/usr/bin/env nix-shell
- #!nix-shell -i bash --packages nix curl jq
+ #!nix-shell -i bash -p curl gnused nix-prefetch jq
 +# shellcheck shell=bash
  
- set -o errexit -o nounset -o pipefail
+ set -e
  
