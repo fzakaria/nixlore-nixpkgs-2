@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.587 -> 2.0.591
-Date: Fri, 19 Nov 2021 21:53:51 +0000
-Message-ID: <146674.c974497215@nixpkgs.nixlore.dev>
-In-Reply-To: <146674@nixpkgs.nixlore.dev>
-References: <146674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alembic: 1.7.4 -> 1.7.5
+Date: Fri, 19 Nov 2021 21:54:26 +0000
+Message-ID: <146656.c974497521@nixpkgs.nixlore.dev>
+In-Reply-To: <146656@nixpkgs.nixlore.dev>
+References: <146656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146674#issuecomment-974497215
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146656#issuecomment-974497521
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146674` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- checkov
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64 & aarch64 (emulated)
