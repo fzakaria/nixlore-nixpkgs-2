@@ -1,12 +1,12 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] nbxplorer: Indicate shell to ShellCheck
-Date: Fri, 19 Nov 2021 09:45:28 +0000
-Message-ID: <146601.patch.561a4abde6eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] emacs: Indicate shell to ShellCheck
+Date: Fri, 19 Nov 2021 09:45:29 +0000
+Message-ID: <146601.patch.44fdc333c1eb@nixpkgs.nixlore.dev>
 In-Reply-To: <146601@nixpkgs.nixlore.dev>
 References: <146601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146601/commits/561a4abde6eb920a4c5741f41df316fa9b086695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146601/commits/44fdc333c1eb85c72c599c17929b845df5695a12
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 ShellCheck SC1008.
 ---
- pkgs/by-name/nb/nbxplorer/util/update-common.sh | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/editors/emacs/elisp-packages/update-elpa       | 1 +
+ .../editors/emacs/elisp-packages/update-from-overlay             | 1 +
+ pkgs/applications/editors/emacs/elisp-packages/update-nongnu     | 1 +
+ 3 files changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/nb/nbxplorer/util/update-common.sh b/pkgs/by-name/nb/nbxplorer/util/update-common.sh
-index 4928c61a32e8..6305b6e60c37 100755
---- a/pkgs/by-name/nb/nbxplorer/util/update-common.sh
-+++ b/pkgs/by-name/nb/nbxplorer/util/update-common.sh
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-elpa b/pkgs/applications/editors/emacs/elisp-packages/update-elpa
+index 6cf3bafd24e1..5815f8e0c8cb 100755
+--- a/pkgs/applications/editors/emacs/elisp-packages/update-elpa
++++ b/pkgs/applications/editors/emacs/elisp-packages/update-elpa
+@@ -1,5 +1,6 @@
+ #! /usr/bin/env nix-shell
+ #! nix-shell --show-trace ./emacs2nix.nix -i bash
++# shellcheck shell=bash
+ 
+ output="elpa-generated.nix"
+ elpa-packages.sh --names $EMACS2NIX/names.nix -o "$output"
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay
+index 5879f4e3eab5..65283563b249 100755
+--- a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay
++++ b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay
 @@ -1,5 +1,6 @@
  #!/usr/bin/env nix-shell
- #!nix-shell -i bash -p coreutils curl jq common-updater-scripts dotnet-sdk_8 git gnupg
+ #! nix-shell -i bash -p curl nix coreutils
 +# shellcheck shell=bash
- set -euo pipefail
+ set -euxo pipefail
  
- # This script uses the following env vars:
+ # This script piggybacks on the automatic code generation done by the nix-community emacs overlay
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-nongnu b/pkgs/applications/editors/emacs/elisp-packages/update-nongnu
+index 9a4b20716c15..e8fd9d485ec5 100755
+--- a/pkgs/applications/editors/emacs/elisp-packages/update-nongnu
++++ b/pkgs/applications/editors/emacs/elisp-packages/update-nongnu
+@@ -1,5 +1,6 @@
+ #! /usr/bin/env nix-shell
+ #! nix-shell --show-trace ./emacs2nix.nix -i bash
++# shellcheck shell=bash
+ 
+ output="nongnu-generated.nix"
+ nongnu-packages.sh --names $EMACS2NIX/names.nix -o "$output"
