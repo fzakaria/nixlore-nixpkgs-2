@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pmbootstrap: 1.30.0 -> 1.39.0
-Date: Fri, 19 Nov 2021 19:06:24 +0000
-Message-ID: <146576.c974333155@nixpkgs.nixlore.dev>
-In-Reply-To: <146576@nixpkgs.nixlore.dev>
-References: <146576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Systemd coredump zstd, enable elfutils support for stack traces in coredump
+Date: Fri, 19 Nov 2021 19:13:33 +0000
+Message-ID: <146573.c974337823@nixpkgs.nixlore.dev>
+In-Reply-To: <146573@nixpkgs.nixlore.dev>
+References: <146573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146576#issuecomment-974333155
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146573#issuecomment-974337823
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that list of disabled tests... maybe we should just opt-in to some of them....
+zstd compression reduces the size of the stack traces for my test form 3.0M to 1.4M.
+
+stack traces are now generated like they are on Debian like systems.
