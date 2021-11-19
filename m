@@ -1,87 +1,58 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mtxclient: 0.5.1 -> 0.6.0
-Date: Fri, 19 Nov 2021 10:45:31 +0000
-Message-ID: <146604.patch.c60238215c2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nheko: 0.8.2 -> 0.9.0
+Date: Fri, 19 Nov 2021 10:45:32 +0000
+Message-ID: <146604.patch.cc7a0816fa55@nixpkgs.nixlore.dev>
 In-Reply-To: <146604@nixpkgs.nixlore.dev>
 References: <146604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146604/commits/c60238215c2f2c3e3b9e56cd4a9acd5596245bd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146604/commits/cc7a0816fa5530d46142f90e7a3e1f355f02d866
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/mtxclient/default.nix           | 25 +++++++++++--------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+ .../networking/instant-messengers/nheko/default.nix    | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
-index 0c373604e46e..48f860c672c7 100644
---- a/pkgs/development/libraries/mtxclient/default.nix
-+++ b/pkgs/development/libraries/mtxclient/default.nix
-@@ -3,36 +3,36 @@
- , fetchpatch
- , cmake
- , pkg-config
--, boost17x
- , openssl
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index ffd04fd829ed..2a2c25e5593c 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -21,6 +21,9 @@
  , olm
- , spdlog
+ , pkg-config
  , nlohmann_json
 +, coeurl
 +, libevent
 +, curl
- }:
+ , voipSupport ? true
+ , gst_all_1
+ , libnice
+@@ -28,13 +31,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "mtxclient";
--  version = "0.5.1";
-+  version = "0.6.0";
+ mkDerivation rec {
+   pname = "nheko";
+-  version = "0.8.2";
++  version = "0.9.0";
  
    src = fetchFromGitHub {
      owner = "Nheko-Reborn";
-     repo = "mtxclient";
+     repo = "nheko";
      rev = "v${version}";
--    sha256 = "sha256-UKroV1p7jYuNzCAFMsuUsYC/C9AZ1D4rhwpwuER39vc=";
-+    sha256 = "0sxx7vj6a1n2d95c118pjq52707qwf16154fdvz5f4z1pq7c8dsi";
+-    sha256 = "sha256-w4l91/W6F1FL+Q37qWSjYRHv4vad/10fxdKwfNeEwgw=";
++    sha256 = "1akhnngxkxbjwjkg5ispl6j5s2ylbcj92r3zxqqry4gbfxbjpx8k";
    };
  
--  # This patch should be obsolete and should stop applying the in next release.
--  patches = [ ./fix-compilation-with-olm-3.2.5.patch ];
-+  postPatch = ''
-+    # See https://github.com/gabime/spdlog/issues/1897
-+    sed -i '1a add_compile_definitions(SPDLOG_FMT_EXTERNAL)' CMakeLists.txt
-+  '';
- 
-   cmakeFlags = [
-     # Network requiring tests can't be disabled individually:
-     # https://github.com/Nheko-Reborn/mtxclient/issues/22
-     "-DBUILD_LIB_TESTS=OFF"
-     "-DBUILD_LIB_EXAMPLES=OFF"
--    "-Dnlohmann_json_DIR=${nlohmann_json}/lib/cmake/nlohmann_json"
--    # Can be removed once either https://github.com/NixOS/nixpkgs/pull/85254 or
--    # https://github.com/NixOS/nixpkgs/pull/73940 are merged
--    "-DBoost_NO_BOOST_CMAKE=TRUE"
-   ];
- 
    nativeBuildInputs = [
-@@ -41,13 +41,16 @@ stdenv.mkDerivation rec {
-   ];
-   buildInputs = [
-     spdlog
--    boost17x
-+    nlohmann_json
-     openssl
-     olm
+@@ -58,6 +61,9 @@ mkDerivation rec {
+     qtquickcontrols2
+     qtgraphicaleffects
+     qtkeychain
 +    coeurl
 +    libevent
 +    curl
-   ];
- 
-   meta = with lib; {
--    description = "Client API library for Matrix, built on top of Boost.Asio";
-+    description = "Client API library for the Matrix protocol.";
-     homepage = "https://github.com/Nheko-Reborn/mtxclient";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fpletz pstn ];
+   ] ++ lib.optional stdenv.isDarwin qtmacextras
+     ++ lib.optionals voipSupport (with gst_all_1; [
+       gstreamer
