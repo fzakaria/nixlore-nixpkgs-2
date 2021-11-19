@@ -1,16 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grpc: 1.41.0 -> 1.42.0
-Date: Fri, 19 Nov 2021 05:10:31 +0000
-Message-ID: <146580.c973757897@nixpkgs.nixlore.dev>
-In-Reply-To: <146580@nixpkgs.nixlore.dev>
-References: <146580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchPypi -> fetchFromPyPI
+Date: Fri, 19 Nov 2021 05:14:35 +0000
+Message-ID: <146564.c973761651@nixpkgs.nixlore.dev>
+In-Reply-To: <146564@nixpkgs.nixlore.dev>
+References: <146564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146580#issuecomment-973757897
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146564#issuecomment-973761651
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build murmur bear
-@GrahamcOfBorg build sysdig libtensorflow
+> I am not sure about the benefits of capitalizing acronyms in here
+> 
+> It is slightly harder to type and makes case conversions harder, especially when there is a lower case letter within the acronym
+
+We also have mixed case with the GitHub fetcher. 
+Sure, I guess there's a difference between an acronym and the real name of a platform, but generally PyPI also always seems to be capitalized.
