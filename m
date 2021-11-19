@@ -1,19 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] keen4: Fix ShellCheck lints
-Date: Fri, 19 Nov 2021 12:45:59 +0000
-Message-ID: <146610.rc753162037@nixpkgs.nixlore.dev>
-In-Reply-To: <146610.patch.6f70a225f4ca@nixpkgs.nixlore.dev>
-References: <146610@nixpkgs.nixlore.dev> <146610.patch.6f70a225f4ca@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_kitsas:_3.0_=E2=86=92_3.1.1,_enable_on_darwin?=
+Date: Fri, 19 Nov 2021 12:46:30 +0000
+Message-ID: <146611.rc753162317@nixpkgs.nixlore.dev>
+In-Reply-To: <146611.patch.d49cad9badd6@nixpkgs.nixlore.dev>
+References: <146611@nixpkgs.nixlore.dev> <146611.patch.d49cad9badd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146610#discussion_r753162037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146611#discussion_r753162317
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/keen4/builder.sh b/pkgs/games/keen4/builder.sh
-> @@ -1,10 +1,15 @@
-> -source $stdenv/setup
+> diff --git a/pkgs/applications/office/kitsas/default.nix b/pkgs/applications/office/kitsas/default.nix
+> @@ -1,51 +1,46 @@
+> [...]
+> +  buildInputs = [ qtsvg poppler libzip ];
+>  
+>    # We use a separate build-dir as otherwise ld seems to get confused between
+>    # directory and executable name on buildPhase.
+>    preConfigure = ''
+> -    mkdir build-linux
+> -    cd build-linux
+> +    mkdir build && cd build
 
-builder.sh is really deprecated and very out of date. Instead of improving the bash here it would be a better idea to convert it to phases to bring it up to today standards.
+```suggestion
+    mkdir build
+    cd build
+```
