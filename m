@@ -1,21 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix certificate validation on Fedora/RHEL
-Date: Fri, 19 Nov 2021 05:16:12 +0000
-Message-ID: <146545.r810768023@nixpkgs.nixlore.dev>
-In-Reply-To: <146545@nixpkgs.nixlore.dev>
-References: <146545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix Darwin build for cmigemo and skk-dict
+Date: Fri, 19 Nov 2021 05:57:34 +0000
+Message-ID: <146521.c973776786@nixpkgs.nixlore.dev>
+In-Reply-To: <146521@nixpkgs.nixlore.dev>
+References: <146521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146545#pullrequestreview-810768023
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146521#issuecomment-973776786
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 146521` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  4 packages failed to build:
 
-will need to be backported post-branch-off
+- python38Packages.cmigemo
+- python38Packages.percol
+- python39Packages.cmigemo
+- python39Packages.percol
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+  2 packages built:
+
+- cmigemo
+- skk-dicts
