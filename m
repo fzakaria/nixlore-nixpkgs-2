@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.onebuddy: init at 2021-04-01
-Date: Fri, 19 Nov 2021 00:42:15 +0000
-Message-ID: <146450.c973590698@nixpkgs.nixlore.dev>
-In-Reply-To: <146450@nixpkgs.nixlore.dev>
-References: <146450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: update patches
+Date: Fri, 19 Nov 2021 00:44:50 +0000
+Message-ID: <146463.c973595251@nixpkgs.nixlore.dev>
+In-Reply-To: <146463@nixpkgs.nixlore.dev>
+References: <146463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146450#issuecomment-973590698
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146463#issuecomment-973595251
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this is related to case-insensitive filesystems on macOS?
+@ofborg eval
