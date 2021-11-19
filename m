@@ -1,45 +1,39 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] capnproto: 0.9.0 -> 0.9.1
-Date: Fri, 19 Nov 2021 10:57:11 +0000
-Message-ID: <146609.patch.079c1c3382a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pycapnp: 1.0.0 -> 1.1.0
+Date: Fri, 19 Nov 2021 10:57:12 +0000
+Message-ID: <146609.patch.d89b3fad3656@nixpkgs.nixlore.dev>
 In-Reply-To: <146609@nixpkgs.nixlore.dev>
 References: <146609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146609/commits/079c1c3382a93f5a64a4218152d0930ff3bce7cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146609/commits/d89b3fad3656e0c8bf4f59682a3a8a83b5fcae7b
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/capnproto/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pycapnp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/capnproto/default.nix b/pkgs/development/libraries/capnproto/default.nix
-index 0eaf6eda07a5..cda5f005f9a2 100644
---- a/pkgs/development/libraries/capnproto/default.nix
-+++ b/pkgs/development/libraries/capnproto/default.nix
-@@ -1,15 +1,19 @@
--{ lib, stdenv, fetchFromGitHub, capnproto, cmake }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, capnproto
-+, cmake }:
+diff --git a/pkgs/development/python-modules/pycapnp/default.nix b/pkgs/development/python-modules/pycapnp/default.nix
+index 7e8954e04d0c..8c63a1186223 100644
+--- a/pkgs/development/python-modules/pycapnp/default.nix
++++ b/pkgs/development/python-modules/pycapnp/default.nix
+@@ -10,14 +10,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "capnproto";
--  version = "0.9.0";
-+  version = "0.9.1";
+ buildPythonPackage rec {
+   pname = "pycapnp";
+-  version = "1.0.0";
++  version = "1.1.0";
+   disabled = isPyPy || isPy27;
  
-   # release tarballs are missing some ekam rules
    src = fetchFromGitHub {
      owner = "capnproto";
-     repo = "capnproto";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "038i40apywn8sg95kwld4mg9p9m08izcw5xj7mwkmshycmqw65na";
-+    sha256 = "0cbiwkmd29abih8rjjm35dfkrkr8c6axbzq3fkryay6jyvpi42c5";
+-    sha256 = "1n6dq2fbagi3wvrpkyb7wx4y15nkm2grln4y75hrqgmnli8ggi9v";
++    sha256 = "1xi6df93ggkpmwckwbi356v7m32zv5qry8s45hvsps66dz438kmi";
    };
  
-   nativeBuildInputs = [ cmake ]
+   buildInputs = [ capnproto cython pkgconfig ];
