@@ -1,76 +1,41 @@
-From: "rittelle" <33598633+rittelle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Removed rittelle from the maintainer list
-Date: Fri, 19 Nov 2021 20:33:02 +0000
-Message-ID: <146668.patch.4d8d035c6c89@nixpkgs.nixlore.dev>
-In-Reply-To: <146668@nixpkgs.nixlore.dev>
-References: <146668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tfsec: 0.59.0 -> 0.60.0
+Date: Fri, 19 Nov 2021 20:36:05 +0000
+Message-ID: <146669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146668/commits/4d8d035c6c89c95f2b0cffcd265181c02c8ea114
-X-GitHub-Login: lrittel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146669
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                       | 6 ------
- pkgs/applications/kde/kalarm.nix                      | 2 +-
- pkgs/applications/kde/kdebugsettings.nix              | 2 +-
- pkgs/applications/science/electronics/eagle/eagle.nix | 2 +-
- 4 files changed, 3 insertions(+), 9 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.60.0
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 43c1b669f2cd..bc9aaed9c80a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9827,12 +9827,6 @@
-       }
-     ];
-   };
--  rittelle = {
--    email = "rittelle@posteo.de";
--    github = "rittelle";
--    githubId = 33598633;
--    name = "Lennart Rittel";
--  };
-   rixed = {
-     email = "rixed-github@happyleptic.org";
-     github = "rixed";
-diff --git a/pkgs/applications/kde/kalarm.nix b/pkgs/applications/kde/kalarm.nix
-index 869a0f6ac670..87bc95a24941 100644
---- a/pkgs/applications/kde/kalarm.nix
-+++ b/pkgs/applications/kde/kalarm.nix
-@@ -22,7 +22,7 @@ mkDerivation {
-     homepage = "https://apps.kde.org/kalarm/";
-     description = "Personal alarm scheduler";
-     license = with lib.licenses; [ gpl2 ];
--    maintainers = [ lib.maintainers.rittelle ];
-+    maintainers = [ ];
-   };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-diff --git a/pkgs/applications/kde/kdebugsettings.nix b/pkgs/applications/kde/kdebugsettings.nix
-index e73f6f13ce9f..6d407e0a50d7 100644
---- a/pkgs/applications/kde/kdebugsettings.nix
-+++ b/pkgs/applications/kde/kdebugsettings.nix
-@@ -12,7 +12,7 @@ mkDerivation {
-     homepage = "https://apps.kde.org/kdebugsettings/";
-     description = "KDE debug settings";
-     license = with lib.licenses; [ gpl2 ];
--    maintainers = [ lib.maintainers.rittelle ];
-+    maintainers = [ ];
-     broken = lib.versionOlder qtbase.version "5.13";
-   };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-diff --git a/pkgs/applications/science/electronics/eagle/eagle.nix b/pkgs/applications/science/electronics/eagle/eagle.nix
-index 1a900e10197e..2fb3b8c8b18c 100644
---- a/pkgs/applications/science/electronics/eagle/eagle.nix
-+++ b/pkgs/applications/science/electronics/eagle/eagle.nix
-@@ -75,6 +75,6 @@ let
-       homepage = "https://www.autodesk.com/products/eagle/overview";
-       license = licenses.unfree;
-       platforms = [ "x86_64-linux" ];
--      maintainers = [ maintainers.rittelle ];
-+      maintainers = [ ];
-     };
-   }
+Change log: https://github.com/aquasecurity/tfsec/releases/tag/v0.60.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146669
+base-commit: cd5c34beb2cb285365d8c24741f81765eb4c4aaa
