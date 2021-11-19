@@ -1,23 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: YouTube tab crashes in recent Firefox (nixpkgs build only)
-Date: Fri, 19 Nov 2021 14:30:55 +0000
-Message-ID: <146382.c974121231@nixpkgs.nixlore.dev>
-In-Reply-To: <146382@nixpkgs.nixlore.dev>
-References: <146382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: 1.15.3 -> 1.16.2
+Date: Fri, 19 Nov 2021 14:33:20 +0000
+Message-ID: <146543.merged.1637332400@nixpkgs.nixlore.dev>
+In-Reply-To: <146543@nixpkgs.nixlore.dev>
+References: <146543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146382#issuecomment-974121231
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146543
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created a upstream bug 3 days ago, including stack backtrace with symbols.
-https://bugzilla.mozilla.org/show_bug.cgi?id=1741454
-
-The crash function is `ExpandColorMap` in `firefox-94.0.1/media/libwebp/src/dec/vp8l_dec.c:1283`.
-Disabling webp (`image.webp.enabled`) can mitigate but it of course quite hurt. :disappointed: 
-
-If anyone gets more information, please also post in the bug thread.
-
-BTW: Enabling debug symbols need to set configure flags `--enable-debug-symbols` and set `dontStrip = true`. `separateDebugInfo` won't work due to #146275.
+Merged into master as d4c1e2a4c967644f70dac71cf4dd72cfa79896b5.
