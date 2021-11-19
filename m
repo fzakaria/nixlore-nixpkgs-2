@@ -1,36 +1,42 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.m3u8: bump and fix build on Hydra (x86_64-darwin)
+Subject: [PATCH 0/1] python3Packages.pyatmo: 6.1.0 -> 6.2.0
 Date: Fri, 19 Nov 2021 22:15:29 +0000
-Message-ID: <146667.rc753564539@nixpkgs.nixlore.dev>
-In-Reply-To: <146667.rc753560575@nixpkgs.nixlore.dev>
-References: <146667@nixpkgs.nixlore.dev> <146667.rc753560575@nixpkgs.nixlore.dev>
+Message-ID: <146689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146667#discussion_r753564539
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146689
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/m3u8/default.nix b/pkgs/development/python-modules/m3u8/default.nix
-> @@ -1,23 +1,28 @@
-> [...]
-> -  checkPhase = ''
-> -    pytest tests/test_{parser,model,variant_m3u8}.py
-> -  '';
-> +  checkInputs = [ bottle pytestCheckHook ];
->  
-> -  propagatedBuildInputs = [ requests iso8601 ];
-> +  pytestFlagsArray = [
-> +    "tests/test_{parser,model,variant_m3u8}.py"
+###### Motivation for this change
+Update to latest upstream release 5.2.0
 
-It is expanded by the shell, so all three files are run:
+Change log: https://github.com/jabesq/pyatmo/releases/tag/v6.2.0
 
-``` sh
-    args+=" ${pytestFlagsArray[@]}"
-    eval "@pythonCheckInterpreter@ $args"
-```
+###### Things done
 
-I thought that the idea was to prefer `pytestCheckHook`, that's why I changed it.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I can revert it, or list each file individually (I don't really know why I didn't do that).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146689
+base-commit: 64cd57dd4fcf75e276543e182097cad5a6b234fb
