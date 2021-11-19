@@ -1,27 +1,42 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nixos-generate-config: add networkmanager to template
-Date: Fri, 19 Nov 2021 21:32:36 +0000
-Message-ID: <146642.rc753544929@nixpkgs.nixlore.dev>
-In-Reply-To: <146642.patch.b4adac9ba985@nixpkgs.nixlore.dev>
-References: <146642@nixpkgs.nixlore.dev> <146642.patch.b4adac9ba985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.awesomeversion: 21.10.1 -> 21.11.0
+Date: Fri, 19 Nov 2021 21:33:56 +0000
+Message-ID: <146681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146642#discussion_r753544929
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146681
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-> @@ -62,6 +65,12 @@ sub runCommand {
->      elsif ($arg eq "--show-hardware-config") {
->          $showHardwareConfig = 1;
->      }
-> +    elsif ($arg eq "--dont-configure-user") {
-> +        $dontConfigureUser = 1;
-> +    }
-> +    elsif ($arg eq "--noninteractive") {
+###### Motivation for this change
+UPdate to latest upstream release 21.11.0
 
-```suggestion
-    elsif ($arg eq "--non-interactive") {
-```
+Change log: https://github.com/ludeeus/awesomeversion/releases/tag/21.11.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146681
+base-commit: 38116953c2e19e3df828b9b6e2dc7d47a99b57ce
