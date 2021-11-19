@@ -1,31 +1,43 @@
-From: "Marek Mahut" <marek.mahut@gmail.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-nginx-exporter: boolean conversion to string
-Date: Fri, 19 Nov 2021 15:22:42 +0000
-Message-ID: <146638.patch.2e75b280a7aa@nixpkgs.nixlore.dev>
-In-Reply-To: <146638@nixpkgs.nixlore.dev>
-References: <146638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunderbird: reintroduce buildconfig patch to reduce closure size
+Date: Fri, 19 Nov 2021 15:23:23 +0000
+Message-ID: <146639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146638/commits/2e75b280a7aac9b490249efb7a78a7fd836787a9
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146639
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/monitoring/prometheus/exporters/nginx.nix  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
-index 5ee8c346be1d..3cdd7866bd4d 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
-@@ -47,7 +47,7 @@ in
-       ExecStart = ''
-         ${pkgs.prometheus-nginx-exporter}/bin/nginx-prometheus-exporter \
-           --nginx.scrape-uri '${cfg.scrapeUri}' \
--          --nginx.ssl-verify ${toString cfg.sslVerify} \
-+          --nginx.ssl-verify ${boolToString cfg.sslVerify} \
-           --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-           --web.telemetry-path ${cfg.telemetryPath} \
-           --prometheus.const-labels ${concatStringsSep "," cfg.constLabels} \
+This (partially) reverts commit 9ea377439ed377d61f9aad1df7e93ee3164beccd.
+
+Fix #146219
+
+The closure size is now 800.2M instead of 2.8G.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146639
+base-commit: 91ec4e2897ccab3dc05512162604cdac5f7d9d38
