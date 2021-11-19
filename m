@@ -1,29 +1,37 @@
-From: "Prillan" <Prillan@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.termplotlib: fix build
-Date: Fri, 19 Nov 2021 22:19:51 +0000
-Message-ID: <146671.rc753566265@nixpkgs.nixlore.dev>
-In-Reply-To: <146671.rc753564815@nixpkgs.nixlore.dev>
-References: <146671@nixpkgs.nixlore.dev> <146671.rc753564815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.m3u8: bump and fix build on Hydra (x86_64-darwin)
+Date: Fri, 19 Nov 2021 22:25:06 +0000
+Message-ID: <146667.rc753568376@nixpkgs.nixlore.dev>
+In-Reply-To: <146667.rc753560575@nixpkgs.nixlore.dev>
+References: <146667@nixpkgs.nixlore.dev> <146667.rc753560575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146671#discussion_r753566265
-X-GitHub-Login: Prillan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146667#discussion_r753568376
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/termplotlib/default.nix b/pkgs/development/python-modules/termplotlib/default.nix
-> @@ -19,13 +19,26 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/m3u8/default.nix b/pkgs/development/python-modules/m3u8/default.nix
+> @@ -1,23 +1,28 @@
 > [...]
->    pythonImportsCheck = [ "termplotlib" ];
+> -  checkPhase = ''
+> -    pytest tests/test_{parser,model,variant_m3u8}.py
+> -  '';
+> +  checkInputs = [ bottle pytestCheckHook ];
 >  
-> -  # there seems to be a newline in the very front of the output
-> -  # which causes the test to fail, since it apparently doesn't
-> -  # strip whitespace. might be a gnuplot choice? sigh...
-> -  disabledTests = [ "test_plot_lim" ];
-> +  propagatedBuildInputs = [
-> +    gnuplot
+> -  propagatedBuildInputs = [ requests iso8601 ];
+> +  pytestFlagsArray = [
+> +    "tests/test_{parser,model,variant_m3u8}.py"
 
-I see. Yeah, I was thinking about substituting the path.
+I changed it to:
 
-I have to keep `gnuplot` in `propagatedBuildInputs`, right?
+``` nix
+  pytestFlagsArray = [
+    "tests/test_parser.py"
+    "tests/test_model.py"
+    "tests/test_variant_m3u8.py"
+  ];
+```
+
+Makes more sense.
