@@ -1,36 +1,36 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] chromiumBeta: 96.0.4664.18 -> 96.0.4664.27
-Date: Fri, 19 Nov 2021 21:06:18 +0000
-Message-ID: <146676.patch.9ab3c8fca2b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] chromiumDev: 97.0.4676.0 -> 97.0.4682.3
+Date: Fri, 19 Nov 2021 21:06:19 +0000
+Message-ID: <146676.patch.e347dd73a785@nixpkgs.nixlore.dev>
 In-Reply-To: <146676@nixpkgs.nixlore.dev>
 References: <146676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146676/commits/9ab3c8fca2b7eb1465102e88de85292451a9dbf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146676/commits/e347dd73a7852430ded6463b5a0244d4d9e870ad
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 362f6990a6205360ea265b5e6ead3c02bbfac03d)
+(cherry picked from commit b497744a24244ade64dbfe2b7b7132ce8837e53a)
 ---
  .../networking/browsers/chromium/upstream-info.json         | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 834e37556986..4b7a9100705e 100644
+index 4b7a9100705e..acc11144def9 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
+@@ -31,9 +31,9 @@
      }
    },
-   "beta": {
--    "version": "96.0.4664.18",
--    "sha256": "0z7hplfl9mlbn07svcavzcb2gqn1hchwhhlpz0qykf6kd441kxpf",
--    "sha256bin64": "0pm8za2vkl30fn2nclg7cfq2ywn5irbzqb3blawybf3cv4ws8nbi",
-+    "version": "96.0.4664.27",
-+    "sha256": "1ym9llqmkhlnrmawc0dcnzkvr714kykvdcldkar5yqp0x46k7bi6",
-+    "sha256bin64": "1x4y589qmiz0zgkpv17phcl8h5c7qankpfvv6c42w5bysx6mn1f7",
+   "dev": {
+-    "version": "97.0.4676.0",
+-    "sha256": "1cf660h7n1d4ds63747zfc4wmwxm348grcv40zg614cpjm4q68b5",
+-    "sha256bin64": "116a4d47s3sx1pq8hhqybdsjxcv8657xaldrlix2z7jh94ip2nwh",
++    "version": "97.0.4682.3",
++    "sha256": "1z2d3r3d4g3ng1p73s243jllvvfkh085vvqz0vaa6pv7c9631pn4",
++    "sha256bin64": "0xravg4jjbwj7vifabz94mfammv0zx754hpa6kynjaqzvlxbax2a",
      "deps": {
        "gn": {
-         "version": "2021-09-24",
+         "version": "2021-10-08",
