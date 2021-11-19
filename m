@@ -1,17 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: fix build on aarch64-darwin
-Date: Fri, 19 Nov 2021 14:57:26 +0000
-Message-ID: <146579.r811312523@nixpkgs.nixlore.dev>
-In-Reply-To: <146579@nixpkgs.nixlore.dev>
-References: <146579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchPypi -> fetchFromPyPI
+Date: Fri, 19 Nov 2021 15:00:07 +0000
+Message-ID: <146564.rc753267604@nixpkgs.nixlore.dev>
+In-Reply-To: <146564.rc752847120@nixpkgs.nixlore.dev>
+References: <146564@nixpkgs.nixlore.dev> <146564.rc752847120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146579#pullrequestreview-811312523
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146564#discussion_r753267604
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -56,7 +56,9 @@ let
+>    # See build-setupcfg/default.nix for documentation.
+>    buildSetupcfg = import ../build-support/build-setupcfg self;
+>  
+> -  fetchPypi = callPackage ../development/interpreters/python/fetchpypi.nix { };
+> +  # fetchPypi -> fetchFromPyPI
+> +  fetchPypi = fetchFromPyPI;
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Is this useful? The compiler will catch it anyway...
