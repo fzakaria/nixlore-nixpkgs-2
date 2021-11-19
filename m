@@ -1,33 +1,15 @@
-From: "Jauchi" <tst@p1ng.link>
+From: "Jauchi" <Jauchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/zabbix-agent.nix: added improved documentation for config.services.zabbixAgent.settings
-Date: Fri, 19 Nov 2021 19:32:54 +0000
-Message-ID: <146661.patch.4b4653c6d25e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] Merge branch 'NixOS:master' into master
+Date: Fri, 19 Nov 2021 19:32:55 +0000
+Message-ID: <146661.patch.0634cdf4c328@nixpkgs.nixlore.dev>
 In-Reply-To: <146661@nixpkgs.nixlore.dev>
 References: <146661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146661/commits/4b4653c6d25e1e4e1ce5e958bb1d40c3a349bc1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146661/commits/0634cdf4c328035df70647bf67302e390d5dd82f
 X-GitHub-Login: Jauchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/zabbix-agent.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/nixos/modules/services/monitoring/zabbix-agent.nix b/nixos/modules/services/monitoring/zabbix-agent.nix
-index c48b973f1ef7..543a8a9e0668 100644
---- a/nixos/modules/services/monitoring/zabbix-agent.nix
-+++ b/nixos/modules/services/monitoring/zabbix-agent.nix
-@@ -113,6 +113,10 @@ in
-         example = {
-           Hostname = "example.org";
-           DebugLevel = 4;
-+          UserParams = [
-+            "zfs.get.fsinfo[*],zfs get -o value -Hp $2 $1"
-+            "zfs.zpool.health[*],zpool list -H -o health $1"
-+          ];
-         };
-       };
- 
+[nixlore: commit 0634cdf4c328035df70647bf67302e390d5dd82f is a merge and has no patch of its own.]
