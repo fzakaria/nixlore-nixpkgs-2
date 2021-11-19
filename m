@@ -1,16 +1,19 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.11 Feature Freeze
-Date: Fri, 19 Nov 2021 01:06:01 +0000
-Message-ID: <140168.c973634141@nixpkgs.nixlore.dev>
-In-Reply-To: <140168@nixpkgs.nixlore.dev>
-References: <140168@nixpkgs.nixlore.dev>
+Subject: Re: docs say lustrate "won't touch", but it duplicates
+Date: Fri, 19 Nov 2021 02:32:06 +0000
+Message-ID: <140385.c973671936@nixpkgs.nixlore.dev>
+In-Reply-To: <140385@nixpkgs.nixlore.dev>
+References: <140385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-973634141
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140385#issuecomment-973671936
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~I'd like to get https://github.com/NixOS/nixpkgs/pull/146386 in. It makes `hyperscan` (a dependency of `rspamd`) build again. Thanks in advance.~
-EDIT: thanks, it has been done.
+forgot about this, i'll try fixing it at some point.
+
+virt-manager snapshots will be useful for testing
+
+@obadz `cp --link` seems to work fine on dirs but i'll have to somehow monitor that the size usage stays the same
