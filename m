@@ -1,40 +1,53 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.ipykernel: fix build
-Date: Fri, 19 Nov 2021 06:36:59 +0000
-Message-ID: <146585.patch.962f61aa056c@nixpkgs.nixlore.dev>
-In-Reply-To: <146585@nixpkgs.nixlore.dev>
-References: <146585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp: 20210324.2 -> 20211102.0
+Date: Fri, 19 Nov 2021 06:55:30 +0000
+Message-ID: <146581.r810813792@nixpkgs.nixlore.dev>
+In-Reply-To: <146581@nixpkgs.nixlore.dev>
+References: <146581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146585/commits/962f61aa056c54334805f44411b7cebf6551b7c3
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146581#pullrequestreview-810813792
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ipykernel/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
-index dd84c0e65389..21e371c1a48b 100644
---- a/pkgs/development/python-modules/ipykernel/default.nix
-+++ b/pkgs/development/python-modules/ipykernel/default.nix
-@@ -2,6 +2,8 @@
- , buildPythonPackage
- , callPackage
- , fetchPypi
-+, pythonOlder
-+, argcomplete
- , debugpy
- , ipython
- , jupyter-client
-@@ -24,6 +26,8 @@ buildPythonPackage rec {
-     jupyter-client
-     tornado
-     traitlets
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    argcomplete
-   ];
- 
-   # check in passthru.tests.pytest to escape infinite recursion with ipyparallel
+or-tools doesn’t bulid:
+
+```
+    /nix/store/c5cbnnsnj8fgdzfs9khhn1gw2l78irsf-protobuf-3.19.0/lib/libprotobuf.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_synchronization.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_bad_any_cast_impl.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_bad_optional_access.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_bad_variant_access.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_city.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_civil_time.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_examine_stack.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_failure_signal_handler.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_config.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_internal.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_marshalling.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_parse.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_program_name.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_usage.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_usage_internal.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_graphcycles_internal.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_hash.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_hashtablez_sampler.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_leak_check.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_leak_check_disable.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_log_severity.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_malloc_internal.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_periodic_sampler.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_random_distributions.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_random_internal_distribution_test_util.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_random_internal_pool_urbg.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_random_internal_randen.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_random_internal_randen_hwaes.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_random_internal_randen_hwaes_impl.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_random_internal_randen_slow.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_random_internal_seed_material.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_random_internal_platform.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_random_seed_gen_exception.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_random_seed_sequences.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_raw_hash_set.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_raw_logging_internal.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_scoped_set_env.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_spinlock_wait.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_stacktrace.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_status.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_statusor.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_str_format_internal.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_strings.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_strings_internal.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_symbolize.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_throw_delegate.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_time.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_time_zone.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_exponential_biased.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_cord.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_int128.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_debugging_internal.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_demangle_internal.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_commandlineflag.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_commandlineflag_internal.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_config.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_internal.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_marshalling.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_parse.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_private_handle_accessor.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_program_name.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_reflection.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_usage.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_flags_usage_internal.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_base.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_city.a /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_wyhash.a /nix/store/5pm6q0x4ahxbz4a3336afk43vy99zdrr-cbc-2.10.4/lib/libCbcSolver.a /nix/store/5pm6q0x4ahxbz4a3336afk43vy99zdrr-cbc-2.10.4/lib/libOsiCbc.a /nix/store/5pm6q0x4ahxbz4a3336afk43vy99zdrr-cbc-2.10.4/lib/libCbc.a /nix/store/5pm6q0x4ahxbz4a3336afk43vy99zdrr-cbc-2.10.4/lib/libCgl.a /nix/store/5pm6q0x4ahxbz4a3336afk43vy99zdrr-cbc-2.10.4/lib/libClpSolver.a /nix/store/5pm6q0x4ahxbz4a3336afk43vy99zdrr-cbc-2.10.4/lib/libOsiClp.a /nix/store/5pm6q0x4ahxbz4a3336afk43vy99zdrr-cbc-2.10.4/lib/libClp.a /nix/store/5pm6q0x4ahxbz4a3336afk43vy99zdrr-cbc-2.10.4/lib/libOsi.a /nix/store/5pm6q0x4ahxbz4a3336afk43vy99zdrr-cbc-2.10.4/lib/libCoinUtils.a -lbz2 \
+ -lz -lrt -lpthread -Wl,--no-as-needed -ldl -Wl,-rpath,'$ORIGIN' -Wl,-rpath,'$ORIGIN/../lib' -Wl,-rpath,'$ORIGIN/../dependencies/install/lib64' -Wl,-rpath,'$ORIGIN/../dependencies/install/lib'
+g++: error: /nix/store/ici07zpc5m0dsc9396nrx603kjd9l68x-abseil-cpp-20211102.0/lib/libabsl_wyhash.a: No such file or directory
+make: *** [makefiles/Makefile.cpp.mk:215: lib/libortools.so] Error 1
+```
+
+nor does tensorflow-lite:
+
+```
+g++ -O3 -DNDEBUG -DCPU_SETSIZE=__CPU_SETSIZE -fPIC  -std=c++17  -DTFLITE_HAVE_CPUINFO -DTFLITE_WITHOUT_XNNPACK -fPIC -DGEMMLOWP_ALLOW_SLOW_SCALAR_FALLBACK -pthread -I /build/source -I /build/source/tensorflow/lite/tools/make/downloads/neon_2_sse -I /build/source/tensorflow/lite/tools/make/downloads/gemmlowp -I /build/source/tensorflow/lite/tools/make/downloads/absl -I /build/source/tensorflow/lite/tools/make/downloads/fp16/include -I /build/source/tensorflow/lite/tools/make/downloads/farmhash/src -I /build/source/tensorflow/lite/tools/make/downloads/ruy -I /build/source/tensorflow/lite/tools/make/downloads/cpuinfo -I /build/source/tensorflow/lite/tools/make/downloads/cpuinfo/src -I /build/source/tensorflow/lite/tools/make/downloads/cpuinfo/include -I /build/source/tensorflow/lite/tools/make/downloads/cpuinfo/deps/clog/include -I /build/source/tensorflow/lite/tools/make/downloads/eigen \
+-o /build/source/tensorflow/lite/tools/make/gen/linux_x86_64/bin/benchmark_model_performance_options /build/source/tensorflow/lite/tools/make/gen/linux_x86_64/obj/tensorflow/lite/tools/benchmark/benchmark_tflite_performance_options_main.o \
+ /build/source/tensorflow/lite/tools/make/gen/linux_x86_64/lib/benchmark-lib.a  -lstdc++ -lpthread -lm -lz -ldl -ldl
+/nix/store/sp21yj3n9d58pg15glzrwhkhrcw6kg7w-binutils-2.35.2/bin/ld: /build/source/tensorflow/lite/tools/make/gen/linux_x86_64/lib/benchmark-lib.a(cordz_info.o): in function `absl::lts_20211102::cord_internal::CordzInfo::~CordzInfo()':
+cordz_info.cc:(.text+0x100): undefined reference to `absl::lts_20211102::Mutex::~Mutex()'
+/nix/store/sp21yj3n9d58pg15glzrwhkhrcw6kg7w-binutils-2.35.2/bin/ld: /build/source/tensorflow/lite/tools/make/gen/linux_x86_64/lib/benchmark-lib.a(cordz_info.o): in function `absl::lts_20211102::cord_internal::CordzInfo::CordzInfo(absl::lts_20211102::cord_internal::CordRep*, absl::lts_20211102::cord_internal::CordzInfo const*, absl::lts_20211102::cord_internal::CordzUpdateTracker::MethodIdentifier)':
+cordz_info.cc:(.text+0x10d2): undefined reference to `absl::lts_20211102::GetStackTrace(void**, int, int)'
+/nix/store/sp21yj3n9d58pg15glzrwhkhrcw6kg7w-binutils-2.35.2/bin/ld: /build/source/tensorflow/lite/tools/make/gen/linux_x86_64/lib/benchmark-lib.a(cordz_info.o): in function `absl::lts_20211102::cord_internal::CordzInfo::Untrack()':
+cordz_info.cc:(.text+0x1388): undefined reference to `absl::lts_20211102::Mutex::Lock()'
+/nix/store/sp21yj3n9d58pg15glzrwhkhrcw6kg7w-binutils-2.35.2/bin/ld: cordz_info.cc:(.text+0x139e): undefined reference to `absl::lts_20211102::Mutex::Unlock()'
+/nix/store/sp21yj3n9d58pg15glzrwhkhrcw6kg7w-binutils-2.35.2/bin/ld: /build/source/tensorflow/lite/tools/make/gen/linux_x86_64/lib/benchmark-lib.a(cordz_info.o): in function `absl::lts_20211102::cord_internal::CordzInfo::Lock(absl::lts_20211102::cord_internal::CordzUpdateTracker::MethodIdentifier)':
+cordz_info.cc:(.text+0x14d1): undefined reference to `absl::lts_20211102::Mutex::Lock()'
+/nix/store/sp21yj3n9d58pg15glzrwhkhrcw6kg7w-binutils-2.35.2/bin/ld: /build/source/tensorflow/lite/tools/make/gen/linux_x86_64/lib/benchmark-lib.a(cordz_info.o): in function `absl::lts_20211102::cord_internal::CordzInfo::Unlock()':
+cordz_info.cc:(.text+0x1502): undefined reference to `absl::lts_20211102::Mutex::Unlock()'
+/nix/store/sp21yj3n9d58pg15glzrwhkhrcw6kg7w-binutils-2.35.2/bin/ld: /build/source/tensorflow/lite/tools/make/gen/linux_x86_64/lib/benchmark-lib.a(cordz_info.o): in function `absl::lts_20211102::cord_internal::CordzInfo::GetCordzStatistics() const':
+cordz_info.cc:(.text+0x15bc): undefined reference to `absl::lts_20211102::Mutex::Lock()'
+/nix/store/sp21yj3n9d58pg15glzrwhkhrcw6kg7w-binutils-2.35.2/bin/ld: cordz_info.cc:(.text+0x15d9): undefined reference to `absl::lts_20211102::Mutex::Unlock()'
+/nix/store/sp21yj3n9d58pg15glzrwhkhrcw6kg7w-binutils-2.35.2/bin/ld: cordz_info.cc:(.text+0x17b4): undefined reference to `absl::lts_20211102::Mutex::Unlock()'
+/nix/store/sp21yj3n9d58pg15glzrwhkhrcw6kg7w-binutils-2.35.2/bin/ld: /build/source/tensorflow/lite/tools/make/gen/linux_x86_64/lib/benchmark-lib.a(cordz_info.o): in function `absl::lts_20211102::cord_internal::CordzInfo::CordzInfo(absl::lts_20211102::cord_internal::CordRep*, absl::lts_20211102::cord_internal::CordzInfo const*, absl::lts_20211102::cord_internal::CordzUpdateTracker::MethodIdentifier) [clone .cold]':
+cordz_info.cc:(.text.unlikely+0x31): undefined reference to `absl::lts_20211102::Mutex::~Mutex()'
+collect2: error: ld returned 1 exit status
+make: *** [tensorflow/lite/tools/make/Makefile:396: /build/source/tensorflow/lite/tools/make/gen/linux_x86_64/bin/benchmark_model] Error 1
+```
+
+Either these will need fixes or abseil-cpp will need to be split into multiple versions.
