@@ -1,27 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.termplotlib: fix build
-Date: Fri, 19 Nov 2021 23:54:56 +0000
-Message-ID: <146671.rc753597242@nixpkgs.nixlore.dev>
-In-Reply-To: <146671.rc753564815@nixpkgs.nixlore.dev>
-References: <146671@nixpkgs.nixlore.dev> <146671.rc753564815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: use lib.getDev to allow building with boringssl
+Date: Fri, 19 Nov 2021 23:55:01 +0000
+Message-ID: <146646.rc753597270@nixpkgs.nixlore.dev>
+In-Reply-To: <146646.rc753596171@nixpkgs.nixlore.dev>
+References: <146646@nixpkgs.nixlore.dev> <146646.rc753596171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146671#discussion_r753597242
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146646#discussion_r753597270
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/termplotlib/default.nix b/pkgs/development/python-modules/termplotlib/default.nix
-> @@ -19,13 +19,26 @@ buildPythonPackage rec {
-> [...]
->    pythonImportsCheck = [ "termplotlib" ];
->  
-> -  # there seems to be a newline in the very front of the output
-> -  # which causes the test to fail, since it apparently doesn't
-> -  # strip whitespace. might be a gnuplot choice? sigh...
-> -  disabledTests = [ "test_plot_lim" ];
-> +  propagatedBuildInputs = [
-> +    gnuplot
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -126,7 +126,7 @@ stdenv.mkDerivation rec {
+>      # Install completions
+>      make -C scripts install
+>    '' + lib.optionalString scpSupport ''
+> -    sed '/^dependency_libs/s|${libssh2.dev}|${libssh2.out}|' -i "$out"/lib/*.la
+> +    sed '/^dependency_libs/s|${lib.getDev libssh2}|${lib.getOutput "out" libssh2}|' -i "$out"/lib/*.la
 
-(probably, unless gnuplot has some extra quirk i don't know about like some companion executable it expects in its own path)
+Is it wrong to have it for some reason or is it fine either way?
