@@ -1,17 +1,29 @@
-From: "kvark" <kvark@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Register moz-phab package and dependencies
-Date: Fri, 19 Nov 2021 16:05:36 +0000
-Message-ID: <146430.c974200696@nixpkgs.nixlore.dev>
-In-Reply-To: <146430@nixpkgs.nixlore.dev>
-References: <146430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-vi-mode: init at 0.8.5
+Date: Fri, 19 Nov 2021 16:07:38 +0000
+Message-ID: <146272.rc753328581@nixpkgs.nixlore.dev>
+In-Reply-To: <146272.patch.e7e3480530b3@nixpkgs.nixlore.dev>
+References: <146272@nixpkgs.nixlore.dev> <146272.patch.e7e3480530b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430#issuecomment-974200696
-X-GitHub-Login: kvark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146272#discussion_r753328581
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That is not how github works. The patch will pretty much exist forever. There is no guarantee that this branch is going to be alive tomorrow.
+> diff --git a/pkgs/shells/zsh/zsh-vi-mode/default.nix b/pkgs/shells/zsh/zsh-vi-mode/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "EOYqHh0rcgoi26eopm6FTl81ehak5kXMmzNcnJDH8/E=";
+> +  };
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out
 
-I experienced first-hand how github can garbage collect unreferenced revisions. If it's not a part of history of any branch, it knows it can just kill the revision. If a branch is rewritten or removed, then the old commit will not be referenced any more.
+```suggestion
+    mkdir -p $out/share
+```
