@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ATS2: add support for Darwin platform with a GCC toolchain
-Date: Tue, 09 Nov 2021 19:20:29 +0000
-Message-ID: <89283.c964460421@nixpkgs.nixlore.dev>
-In-Reply-To: <89283@nixpkgs.nixlore.dev>
-References: <89283@nixpkgs.nixlore.dev>
+Subject: Re: Investigate deduplication to reduce storage and transfer
+Date: Fri, 19 Nov 2021 17:26:28 +0000
+Message-ID: <89380.c974264053@nixpkgs.nixlore.dev>
+In-Reply-To: <89380@nixpkgs.nixlore.dev>
+References: <89380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89283#issuecomment-964460421
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89380#issuecomment-974264053
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/github-elfshaker-elfshaker-elfshaker-stores-binary-objects-efficiently/16159/3
