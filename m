@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.15.3 -> 1.16.2
-Date: Fri, 19 Nov 2021 13:43:26 +0000
-Message-ID: <146632.c974084230@nixpkgs.nixlore.dev>
-In-Reply-To: <146632@nixpkgs.nixlore.dev>
-References: <146632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nheko: 0.8.2 -> 0.9.0
+Date: Fri, 19 Nov 2021 13:45:02 +0000
+Message-ID: <146604.r811220682@nixpkgs.nixlore.dev>
+In-Reply-To: <146604@nixpkgs.nixlore.dev>
+References: <146604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146632#issuecomment-974084230
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146604#pullrequestreview-811220682
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#146543
+Approved.
+
+Thanks!
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
