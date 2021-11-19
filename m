@@ -1,36 +1,47 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.wingpanel-indicator-sound: 6.0.0 -> 6.0.1
-Date: Fri, 19 Nov 2021 02:18:27 +0000
-Message-ID: <146574.c973665942@nixpkgs.nixlore.dev>
-In-Reply-To: <146574@nixpkgs.nixlore.dev>
-References: <146574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] retroarch: 1.9.2 -> 1.9.13.2
+Date: Fri, 19 Nov 2021 02:49:26 +0000
+Message-ID: <146575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146574#issuecomment-973665942
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146575
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And finally wrote some scripts to help me review changes...
+###### Motivation for this change
 
-The following content is machine generated and may contain invalid information.
+This PR finally bumps retroarch to the latest version.
+
+The issue of non-working cores on newer versions of RetroArch was caused by the missing core metadata that is available on [libretro/libretro-super](https://github.com/libretro/libretro-super) repo. This also allows RetroArch to works properly, for example there is no need to load a core before loading a content: RetroArch knows each emulator to load depending on the
+available emulators and the file extension.
+
+However, there were one issue (already presented on master) that if the config file was created only on the first run RetroArch. Subsequent runs could have out-of-date paths. Not a huge issue since if the path is invalid RetroArch will go back to its defaults, but the inclusion of metadata would make this issue worse since anyone that ever run RetroArch once will have an unworking RetroArch, unless they fixed their config to point to `libretro_info_path` to the correct path.
+
+This commit also fixes it by ignoring the `libretro_directory` and `libretro_info_path` configuration, and just hard-coding it to the path on the `/nix/store`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-#### pantheon.wingpanel-indicator-sound: 6.0.0 -> 6.0.1
-- [Release on GitHub](https://github.com/elementary/wingpanel-indicator-sound/releases/tag/6.0.1)
-- [Compare changes on GitHub](https://github.com/elementary/wingpanel-indicator-sound/compare/6.0.0...6.0.1)
-
-###### Comment
-
-No dependency change
-
-###### To inspect upstream changes
-- [x] [`appdata: fix HTML syntax (li tag outside ul tag) (#212)`](https://github.com/elementary/wingpanel-indicator-sound/commit/cf45d7864fa2d390478dd0e3c0907ccd2108a183)
-- [x] [`Allow Horizontal scroll (#214)`](https://github.com/elementary/wingpanel-indicator-sound/commit/dde8dcb02068fe0ca48216a97c29690c98df7cd8)
-- [x] [`l10n: Correctly setup the locales (#216)`](https://github.com/elementary/wingpanel-indicator-sound/commit/df816104c15e4322c1077313b1f43114cdaf710e)
-- [x] [`MediaPlayer: Give type field valid name (#221)`](https://github.com/elementary/wingpanel-indicator-sound/commit/398d181eabe3dd803dc0ba335ac629902ec5b5ab)
-- [x] [`fix: remove anlog outputs-inputs (#215)`](https://github.com/elementary/wingpanel-indicator-sound/commit/bff67bf950a1df87142c408d49f1be559e6a1230)
-- [x] [`DeviceItem: get icons from Pulse (#226)`](https://github.com/elementary/wingpanel-indicator-sound/commit/8eaddae5b6e63eba0d295556615512f955d2cd16)
-- [x] [`Release 6.0.1 (#227)`](https://github.com/elementary/wingpanel-indicator-sound/commit/4bada32aa590c875d934374a2557f42805a44100)
+GitHub: https://github.com/NixOS/nixpkgs/pull/146575
+base-commit: d9e8a587e143aa8d3f1594004d63b5c785b416fb
