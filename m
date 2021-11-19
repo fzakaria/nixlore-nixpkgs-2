@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperscan: fix build
-Date: Fri, 19 Nov 2021 01:20:45 +0000
-Message-ID: <146386.merged.1637284845@nixpkgs.nixlore.dev>
-In-Reply-To: <146386@nixpkgs.nixlore.dev>
-References: <146386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.onebuddy: init at 2021-04-01
+Date: Fri, 19 Nov 2021 01:38:33 +0000
+Message-ID: <146450.c973648768@nixpkgs.nixlore.dev>
+In-Reply-To: <146450@nixpkgs.nixlore.dev>
+References: <146450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146386
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146450#issuecomment-973648768
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a26cb7b3fefecdf782cee124bb9d11d6de5f6c2.
+> Maybe this is related to case-insensitive filesystems on macOS?
+
+that's probably it, both `darkblue.vim` and `darkBlue.vim` exist under `colors`
