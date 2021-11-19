@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-sensors-plugin: 1.4.1 -> 1.4.2
-Date: Fri, 19 Nov 2021 12:47:10 +0000
-Message-ID: <146620.merged.1637326030@nixpkgs.nixlore.dev>
-In-Reply-To: <146620@nixpkgs.nixlore.dev>
-References: <146620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc: 1.41.0 -> 1.42.0
+Date: Fri, 19 Nov 2021 12:52:15 +0000
+Message-ID: <146580.merged.1637326335@nixpkgs.nixlore.dev>
+In-Reply-To: <146580@nixpkgs.nixlore.dev>
+References: <146580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146620
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146580
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d43d9984daed0c12c67ef7469ef6dade73e33f3c.
+Merged into master as 8f77f1ba7f3b946206d0b75327f516449caa04ca.
