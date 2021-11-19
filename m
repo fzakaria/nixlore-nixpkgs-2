@@ -1,12 +1,12 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] xorg: Indicate shell to ShellCheck
-Date: Fri, 19 Nov 2021 09:46:28 +0000
-Message-ID: <146601.patch.11649e58d4a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] generic: Indicate shell to ShellCheck
+Date: Fri, 19 Nov 2021 09:46:29 +0000
+Message-ID: <146601.patch.a9befe4005aa@nixpkgs.nixlore.dev>
 In-Reply-To: <146601@nixpkgs.nixlore.dev>
 References: <146601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146601/commits/11649e58d4a4f529af633fe1efe85cb9b6d5be8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146601/commits/a9befe4005aa381ac7fbf519d494d3672d690f64
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 ShellCheck SC2148.
 ---
- pkgs/by-name/im/imake/setup-hook.sh | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/stdenv/generic/builder.sh         | 1 +
+ pkgs/stdenv/generic/default-builder.sh | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/im/imake/setup-hook.sh b/pkgs/by-name/im/imake/setup-hook.sh
-index 351ffab34d0f..1706f5c19d19 100644
---- a/pkgs/by-name/im/imake/setup-hook.sh
-+++ b/pkgs/by-name/im/imake/setup-hook.sh
+diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
+index fffe381e0656..1bd0b19652a9 100644
+--- a/pkgs/stdenv/generic/builder.sh
++++ b/pkgs/stdenv/generic/builder.sh
 @@ -1,3 +1,4 @@
 +# shellcheck shell=bash
- export IMAKECPP="@tradcpp@/bin/tradcpp"
- 
- imakeConfigurePhase() {
+ export PATH=
+ for i in $initialPath; do
+     if [ "$i" = / ]; then i=; fi
+diff --git a/pkgs/stdenv/generic/default-builder.sh b/pkgs/stdenv/generic/default-builder.sh
+index 8dc78c5fd168..387e28b53ff8 100644
+--- a/pkgs/stdenv/generic/default-builder.sh
++++ b/pkgs/stdenv/generic/default-builder.sh
+@@ -1 +1,2 @@
++# shellcheck shell=bash
+ genericBuild
