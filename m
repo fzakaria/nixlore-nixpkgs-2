@@ -1,29 +1,28 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "kvark" <kvark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-vi-mode: init at 0.8.5
-Date: Fri, 19 Nov 2021 16:07:38 +0000
-Message-ID: <146272.rc753328581@nixpkgs.nixlore.dev>
-In-Reply-To: <146272.patch.e7e3480530b3@nixpkgs.nixlore.dev>
-References: <146272@nixpkgs.nixlore.dev> <146272.patch.e7e3480530b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Register moz-phab package and dependencies
+Date: Fri, 19 Nov 2021 16:09:32 +0000
+Message-ID: <146430.rc753330033@nixpkgs.nixlore.dev>
+In-Reply-To: <146430.rc753316225@nixpkgs.nixlore.dev>
+References: <146430@nixpkgs.nixlore.dev> <146430.rc753316225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146272#discussion_r753328581
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430#discussion_r753330033
+X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/zsh-vi-mode/default.nix b/pkgs/shells/zsh/zsh-vi-mode/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/applications/misc/moz-phab/default.nix b/pkgs/applications/misc/moz-phab/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +    rev = "v${version}";
-> +    sha256 = "EOYqHh0rcgoi26eopm6FTl81ehak5kXMmzNcnJDH8/E=";
-> +  };
+> +, glean-sdk
+> +, python-hglib
+> +, sentry-sdk
+> +, setuptools
+> +}:
 > +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out
+> +buildPythonApplication rec {
+> +  pname = "MozPhab";
 
-```suggestion
-    mkdir -p $out/share
-```
+That's a little unfortunate. Is this a convention in NixOS packaging, or somewhere more general? Clearly, it's not a technical limitation, since the current PR works without warnings or errors.
+Unfortunate, because the binary is `moz-phab`, and it would make sense to enable it via `moz-phab` package (as opposed to MozPhab).
