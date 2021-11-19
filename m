@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kvark" <kvark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.python-openstackclient: 5.6.0 -> 5.7.0
-Date: Fri, 19 Nov 2021 16:12:35 +0000
-Message-ID: <146080.merged.1637338355@nixpkgs.nixlore.dev>
-In-Reply-To: <146080@nixpkgs.nixlore.dev>
-References: <146080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Register moz-phab package and dependencies
+Date: Fri, 19 Nov 2021 16:13:00 +0000
+Message-ID: <146430.rc753332719@nixpkgs.nixlore.dev>
+In-Reply-To: <146430.rc753315898@nixpkgs.nixlore.dev>
+References: <146430@nixpkgs.nixlore.dev> <146430.rc753315898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146080
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430#discussion_r753332719
+X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd12194cd29270be54539a037f1fa126416395ff.
+> diff --git a/pkgs/applications/misc/moz-phab/default.nix b/pkgs/applications/misc/moz-phab/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    sha256 = "sha256-uKoMMSp5AIvB1qTRYAh7n1+2dDLneFbssfkfTTshfcs=";
+> +  };
+> +
+> +  patches = [
+> +    # Relax python-hglib requirement
+> +    # https://phabricator.services.mozilla.com/D131618
+> +    ./D131618.diff
+> +  ];
+
+Could you elaborate? This is a patch, and I'm using `patches` to apply it. Why does this need to be changed?
+If `patches` isn't idiomatic, why having it at all?
