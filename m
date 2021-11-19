@@ -1,15 +1,19 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: only apply raspberry pi patches to raspberry pi builds
-Date: Fri, 19 Nov 2021 21:59:19 +0000
-Message-ID: <146634.c974500078@nixpkgs.nixlore.dev>
-In-Reply-To: <146634@nixpkgs.nixlore.dev>
-References: <146634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] masscan: fix build on darwin
+Date: Fri, 19 Nov 2021 22:01:38 +0000
+Message-ID: <146664.r811711860@nixpkgs.nixlore.dev>
+In-Reply-To: <146664@nixpkgs.nixlore.dev>
+References: <146664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146634#issuecomment-974500078
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146664#pullrequestreview-811711860
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Side-note: there are two fresh competing PRs to fix the Pinephone issues in Mobile NixOS already)
+Approved.
+
+`nixpkgs-review` happy, macos 10.15. LGTM
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
