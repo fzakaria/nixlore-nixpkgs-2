@@ -1,36 +1,24 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "rkjnsn" <rkjnsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] chromiumDev: 97.0.4692.8 -> 97.0.4692.20
-Date: Fri, 19 Nov 2021 21:06:25 +0000
-Message-ID: <146676.patch.343f425ffe12@nixpkgs.nixlore.dev>
-In-Reply-To: <146676@nixpkgs.nixlore.dev>
-References: <146676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] xfce4-screensaver: init at 4.16.0
+Date: Fri, 19 Nov 2021 21:12:35 +0000
+Message-ID: <146665.rc753535148@nixpkgs.nixlore.dev>
+In-Reply-To: <146665@nixpkgs.nixlore.dev>
+References: <146665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146676/commits/343f425ffe12a7f6ff546c4014fd10ecba45841e
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146665#discussion_r753535148
+X-GitHub-Login: rkjnsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f5e6bb8c7542ee9cdbd180ab5a566afa24b2848b)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
+> @@ -81,6 +81,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+>  
+>    xfce4-terminal = callPackage ./applications/xfce4-terminal { };
+>  
+> +  xfce4-screensaver = callPackage ./applications/xfce4-screensaver { };
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 624dde9e1702..a02230f9b1e3 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,9 +31,9 @@
-     }
-   },
-   "dev": {
--    "version": "97.0.4692.8",
--    "sha256": "0n47jfxs05g55p69f5939jf5pgyw88n4cpg78k019n3zr2vlv1qf",
--    "sha256bin64": "1gisqc6dz7yfigj0dji7cnx5jdcjz0gmn248cp2a6zs9mfvwwbqv",
-+    "version": "97.0.4692.20",
-+    "sha256": "1njgfz3kz1pyyaaskqc47ldy2gzc3c9a8mjib81nalzrqbmd3372",
-+    "sha256bin64": "06vsmzz8nvmx7hfqwvqfmq4h000dw22srxdrgrdfgh7mry0yvf4a",
-     "deps": {
-       "gn": {
-         "version": "2021-11-03",
+Wasn't sure if it might make sense to make this optional. It feels like a pretty integral part of the Xfce desktop environment to me (certainly more so, than, e.g., mousepad or parole), but the fact that no one had bothered to package it yet would seem to indicate that might not be a universal view.
+
+`mate.nix` provides `environment.mate.excludePackages`, which allows any of the non-essential packages to be excluded without requiring a separate option for each one, seems like it could be a nice solution here, but also seems outside the scope of this pull request.
