@@ -1,40 +1,35 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-nginx-exporter: not a boolean option
-Date: Fri, 19 Nov 2021 17:31:10 +0000
-Message-ID: <146647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-nginx-exporter: not a boolean option
+Date: Fri, 19 Nov 2021 17:31:11 +0000
+Message-ID: <146647.patch.4d4a12c0fd1e@nixpkgs.nixlore.dev>
+In-Reply-To: <146647@nixpkgs.nixlore.dev>
+References: <146647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146647/commits/4d4a12c0fd1e4b6dbdcc444004d5c8f0e7a3d501
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`nginx.ssl-verify` is not a boolean
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146647
-base-commit: bb553ddce58785da0291d94de86f7ca1d929775d
+ .../services/monitoring/prometheus/exporters/nginx.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
+index 3cdd7866bd4d..9e1647ca8c47 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
+@@ -47,10 +47,10 @@ in
+       ExecStart = ''
+         ${pkgs.prometheus-nginx-exporter}/bin/nginx-prometheus-exporter \
+           --nginx.scrape-uri '${cfg.scrapeUri}' \
+-          --nginx.ssl-verify ${boolToString cfg.sslVerify} \
++          ${if cfg.sslVerify then "--nginx.ssl-verify" else ""} \
+           --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+           --web.telemetry-path ${cfg.telemetryPath} \
+-          --prometheus.const-labels ${concatStringsSep "," cfg.constLabels} \
++          ${if cfg.constLabels == [] then "" else "--prometheus.const-labels " (concatStringsSep "," cfg.constLabels)} \
+           ${concatStringsSep " \\\n  " cfg.extraFlags}
+       '';
+     };
