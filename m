@@ -1,51 +1,83 @@
-From: "Prillan" <Prillan@users.noreply.github.com>
+From: =?utf-8?q?Rasmus_Pr=C3=A9centh?= <rasmus@precenth.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.dogpile-core: remove
-Date: Fri, 19 Nov 2021 20:41:48 +0000
-Message-ID: <146672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.dogpile-core: remove
+Date: Fri, 19 Nov 2021 20:41:49 +0000
+Message-ID: <146672.patch.454a8706ca6a@nixpkgs.nixlore.dev>
+In-Reply-To: <146672@nixpkgs.nixlore.dev>
+References: <146672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146672/commits/454a8706ca6aadb820890a0b8126d307a89d85c6
 X-GitHub-Login: Prillan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Broken on python2.7 (fails to import the module) and 3.7+ (syntax error, uses `async` as an identifier).
+Broken on python2.7 and 3.7+.
 
 Upstream notes (2016-05-30):
 
-> The dogpile.core package has been rolled into dogpile.cache directly. dogpile.core as a separate package is effectively EOL.
+> The dogpile.core package has been rolled into dogpile.cache
+> directly. dogpile.core as a separate package is effectively EOL.
 
 https://bitbucket.org/zzzeek/dogpile.core/src/master/
-
-We have dogpile-cache, is there a reason for keeping this one around? I'm not sure what the routines around deleting packages are, so I thought I'd create the PR and find out.
-
-ZHF #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146672
-base-commit: 8dfdd0e4681d1ff79d5798aba19b7e40fe8a6668
+ .../python-modules/dogpile-core/default.nix   | 23 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 25 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/dogpile-core/default.nix
+
+diff --git a/pkgs/development/python-modules/dogpile-core/default.nix b/pkgs/development/python-modules/dogpile-core/default.nix
+deleted file mode 100644
+index 32a1f59e9270..000000000000
+--- a/pkgs/development/python-modules/dogpile-core/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib, buildPythonPackage, fetchPypi }:
+-
+-buildPythonPackage rec {
+-  pname = "dogpile-core";
+-  version = "0.4.1";
+-
+-  src = fetchPypi {
+-    pname = "dogpile.core";
+-    inherit version;
+-    sha256 = "0xpdvg4kr1isfkrh1rfsh7za4q5a5s6l2kf9wpvndbwf3aqjyrdy";
+-  };
+-
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "dogpile.core" ];
+-
+-  meta = with lib; {
+-    description = "A 'dogpile' lock, typically used as a component of a larger caching solution";
+-    homepage = "https://bitbucket.org/zzzeek/dogpile.core";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 54885b48abf5..838d33e25512 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -48,6 +48,7 @@ mapAliases ({
+   django_taggit = django-taggit; # added 2021-10-11
+   dns = dnspython; # added 2017-12-10
+   dogpile_cache = dogpile-cache; # added 2021-10-28
++  dogpile-core = throw "dogpile-core is no longer maintained, use dogpile-cache instead"; # added 2021-11-20
+   faulthandler = throw "faulthandler is built into ${python.executable}"; # added 2021-07-12
+   gitdb2 = throw "gitdb2 has been deprecated, use gitdb instead."; # added 2020-03-14
+   glances = throw "glances has moved to pkgs.glances"; # added 2020-20-28
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e7b7e9017fac..3f2eabb3035d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2293,8 +2293,6 @@ in {
+ 
+   dogpile-cache = callPackage ../development/python-modules/dogpile-cache { };
+ 
+-  dogpile-core = callPackage ../development/python-modules/dogpile-core { };
+-
+   dogtail = callPackage ../development/python-modules/dogtail { };
+ 
+   doit = callPackage ../development/python-modules/doit { };
