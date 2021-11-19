@@ -1,42 +1,25 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coreboot-toolchain: Add other target architectures
-Date: Fri, 19 Nov 2021 23:44:28 +0000
-Message-ID: <146712.patch.bcbc7c0f21b2@nixpkgs.nixlore.dev>
-In-Reply-To: <146712@nixpkgs.nixlore.dev>
-References: <146712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nixos-generate-config: add networkmanager to template
+Date: Fri, 19 Nov 2021 23:45:04 +0000
+Message-ID: <146642.rc753594811@nixpkgs.nixlore.dev>
+In-Reply-To: <146642.rc753590340@nixpkgs.nixlore.dev>
+References: <146642@nixpkgs.nixlore.dev> <146642.rc753590340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146712/commits/bcbc7c0f21b2b6ec6cabf9a597e61174e87dfdd7
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146642#discussion_r753594811
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the following target architectures:
-  * x86_64
-  * arm
-  * aarch64
-  * riscv
-  * ppc64
-  * nds32le
+> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+> @@ -134,6 +134,7 @@ in
+>        $bootLoaderConfig
+>          # networking.hostName = "nixos"; # Define your hostname.
+>          # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+> +        # networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- pkgs/development/tools/misc/coreboot-toolchain/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-index 33265242b856..a9d8ab302ea4 100644
---- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-+++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-@@ -63,4 +63,10 @@ let
-   };
- in {
-   i386 = common "i386";
-+  x86_64 = common "x64";
-+  arm = common "arm";
-+  aarch64 = common "aarch64";
-+  riscv = common "riscv";
-+  ppc64 = common "ppc64";
-+  nds32le = common "nds32le";
- }
+i added
+```
+# Pick only one of the below networking options.
+```
