@@ -1,33 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ethorsoe" <ethorsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyqtgraph: skip tests failing on non-x86
-Date: Fri, 19 Nov 2021 08:11:12 +0000
-Message-ID: <146522.r810909988@nixpkgs.nixlore.dev>
-In-Reply-To: <146522@nixpkgs.nixlore.dev>
-References: <146522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wezterm: mark broken for darwin
+Date: Fri, 19 Nov 2021 08:22:55 +0000
+Message-ID: <146355.c973857951@nixpkgs.nixlore.dev>
+In-Reply-To: <146355@nixpkgs.nixlore.dev>
+References: <146355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146522#pullrequestreview-810909988
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146355#issuecomment-973857951
+X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/146522
-
-1 package marked as broken and skipped:
-tribler
-
-1 package failed to build:
-cq-editor
-
-13 packages built:
-gnuradio gnuradioMinimal gnuradioPackages.gnuradio inkcut inkscape-extensions.inkcut python38Packages.binwalk-full python38Packages.enamlx python38Packages.pyqtgraph python38Packages.stytra python39Packages.binwalk-full python39Packages.enamlx python39Packages.pyqtgraph python39Packages.stytra
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I think adding the perl, which was correct, and marking broken with comment is the most reasonable state I would leave this in, someone who knows what they are doing and/or has a Darwin can continue from there.
