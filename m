@@ -1,47 +1,31 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-nginx-exporter: boolean conversion to string
-Date: Fri, 19 Nov 2021 15:22:41 +0000
-Message-ID: <146638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-nginx-exporter: boolean conversion to string
+Date: Fri, 19 Nov 2021 15:22:42 +0000
+Message-ID: <146638.patch.2e75b280a7aa@nixpkgs.nixlore.dev>
+In-Reply-To: <146638@nixpkgs.nixlore.dev>
+References: <146638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146638/commits/2e75b280a7aac9b490249efb7a78a7fd836787a9
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`toString` converts boolean to empty character, but we need the string false in this case.
-```
-ExecStart=/nix/store/sbzi34hvr0lxqwl6xrl9wdc31bxjmx55-nginx_exporter-0.9.0/bin/nginx-prometheus-exporter \
-  --nginx.scrape-uri 'http://localhost/nginx_status' \
-  --nginx.ssl-verify  \
-  --web.listen-address 0.0.0.0:9113 \
-  --web.telemetry-path /metrics \
-  --prometheus.const-labels  \
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146638
-base-commit: 91ec4e2897ccab3dc05512162604cdac5f7d9d38
+ .../modules/services/monitoring/prometheus/exporters/nginx.nix  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
+index 5ee8c346be1d..3cdd7866bd4d 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/nginx.nix
+@@ -47,7 +47,7 @@ in
+       ExecStart = ''
+         ${pkgs.prometheus-nginx-exporter}/bin/nginx-prometheus-exporter \
+           --nginx.scrape-uri '${cfg.scrapeUri}' \
+-          --nginx.ssl-verify ${toString cfg.sslVerify} \
++          --nginx.ssl-verify ${boolToString cfg.sslVerify} \
+           --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+           --web.telemetry-path ${cfg.telemetryPath} \
+           --prometheus.const-labels ${concatStringsSep "," cfg.constLabels} \
