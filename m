@@ -1,40 +1,56 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curl: use lib.getDev to allow building with boringssl
-Date: Fri, 19 Nov 2021 17:28:11 +0000
-Message-ID: <146646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: use lib.getDev to allow building with boringssl
+Date: Fri, 19 Nov 2021 17:28:12 +0000
+Message-ID: <146646.patch.0b9188145712@nixpkgs.nixlore.dev>
+In-Reply-To: <146646@nixpkgs.nixlore.dev>
+References: <146646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146646/commits/0b918814571265fd5d3f754085be4d070150e4dd
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 As suggested here: https://github.com/NixOS/nixpkgs/pull/143477#issuecomment-974180167
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146646
-base-commit: 31d821c9690b221272800695c8b0ef716cedc0a0
+ pkgs/tools/networking/curl/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 5937249c0794..0cd31a828135 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -96,17 +96,17 @@ stdenv.mkDerivation rec {
+       # The build fails when using wolfssl with --with-ca-fallback
+       (lib.withFeature (!wolfsslSupport) "ca-fallback")
+       "--disable-manual"
+-      (lib.withFeatureAs opensslSupport "openssl" openssl.dev)
+-      (lib.withFeatureAs gnutlsSupport "gnutls" gnutls.dev)
+-      (lib.withFeatureAs scpSupport "libssh2" libssh2.dev)
++      (lib.withFeatureAs opensslSupport "openssl" (lib.getDev openssl))
++      (lib.withFeatureAs gnutlsSupport "gnutls" (lib.getDev gnutls))
++      (lib.withFeatureAs scpSupport "libssh2" (lib.getDev libssh2))
+       (lib.enableFeature ldapSupport "ldap")
+       (lib.enableFeature ldapSupport "ldaps")
+-      (lib.withFeatureAs idnSupport "libidn" libidn.dev)
++      (lib.withFeatureAs idnSupport "libidn" (lib.getDev libidn))
+       (lib.withFeature brotliSupport "brotli")
+     ]
+-    ++ lib.optional wolfsslSupport "--with-wolfssl=${wolfssl.dev}"
++    ++ lib.optional wolfsslSupport "--with-wolfssl=${lib.getDev wolfssl}"
+     ++ lib.optional c-aresSupport "--enable-ares=${c-ares}"
+-    ++ lib.optional gssSupport "--with-gssapi=${libkrb5.dev}"
++    ++ lib.optional gssSupport "--with-gssapi=${lib.getDev libkrb5}"
+        # For the 'urandom', maybe it should be a cross-system option
+     ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
+        "--with-random=/dev/urandom"
+@@ -126,7 +126,7 @@ stdenv.mkDerivation rec {
+     # Install completions
+     make -C scripts install
+   '' + lib.optionalString scpSupport ''
+-    sed '/^dependency_libs/s|${libssh2.dev}|${libssh2.out}|' -i "$out"/lib/*.la
++    sed '/^dependency_libs/s|${lib.getDev libssh2}|${lib.getLib libssh2}|' -i "$out"/lib/*.la
+   '' + lib.optionalString gnutlsSupport ''
+     ln $out/lib/libcurl.so $out/lib/libcurl-gnutls.so
+     ln $out/lib/libcurl.so $out/lib/libcurl-gnutls.so.4
