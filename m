@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] netdiscover: init at 0.8.1
-Date: Fri, 19 Nov 2021 15:17:22 +0000
-Message-ID: <145184.rc753282216@nixpkgs.nixlore.dev>
-In-Reply-To: <145184.patch.4aea8b21ed87@nixpkgs.nixlore.dev>
-References: <145184@nixpkgs.nixlore.dev> <145184.patch.4aea8b21ed87@nixpkgs.nixlore.dev>
+Date: Fri, 19 Nov 2021 15:17:54 +0000
+Message-ID: <145184.c974159920@nixpkgs.nixlore.dev>
+In-Reply-To: <145184@nixpkgs.nixlore.dev>
+References: <145184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145184#discussion_r753282216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145184#issuecomment-974159920
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/netdiscover/default.nix b/pkgs/tools/networking/netdiscover/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "13fp9rfr9vh756m5wck76zbcr0296ir52dahzlqdr52ha9vrswbb";
-> +  };
-> +
-> +  buildInputs = [ libpcap libnet autoreconfHook ];
-> +
-> +  autoreconfPhase = "./autogen.sh";
-
-Isn't the hook doing that already?
+Also please squash the commits for the package into one.
