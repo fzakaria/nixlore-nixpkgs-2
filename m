@@ -1,55 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plymouth: unstable-2020-12-07 -> unstable-2021-10-18
-Date: Fri, 19 Nov 2021 03:46:21 +0000
-Message-ID: <145395.c973705303@nixpkgs.nixlore.dev>
-In-Reply-To: <145395@nixpkgs.nixlore.dev>
-References: <145395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radare2: Add support for darwin platforms
+Date: Fri, 19 Nov 2021 09:07:29 +0000
+Message-ID: <145552.merged.1637312849@nixpkgs.nixlore.dev>
+In-Reply-To: <145552@nixpkgs.nixlore.dev>
+References: <145552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145395#issuecomment-973705303
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145552
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> boot.initrd.kernelModules
-
-Didn't seem to work:
-
-```nix
-{
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  inputs.pkgsReview.url = "github:thiagokokada/nixpkgs/bump-plymouth";
-
-  outputs = inputs@{ self, nixpkgs, pkgsReview }: {
-
-    nixosConfigurations.vm = pkgsReview.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ({ pkgs, ... }: {
-          boot.initrd.kernelModules = [ "bochs_drm" ];
-          boot.plymouth.enable = true;
-
-          users.mutableUsers = false;
-
-          users.users.me = {
-            isNormalUser = true;
-            hashedPassword = "";
-            extraGroups = [ "wheel" ];
-          };
-        })
-      ];
-    };
-    # So that we can just run 'nix run' instead of
-    # 'nix build ".#nixosConfigurations.vm.config.system.build.vm" && ./result/bin/run-nixos-vm'
-    defaultPackage.x86_64-linux = self.nixosConfigurations.vm.config.system.build.vm;
-    defaultApp.x86_64-linux = {
-      type = "app";
-      program = "${self.defaultPackage.x86_64-linux}/bin/run-nixos-vm";
-    };
-  };
-}
-```
-
-I can see on the logs that it loaded the `bochs_drm`, however I didn't see any animation during boot.
+Merged into master as e4806bb4416f88c20f8be0b8ef9b5b09ff9022a6.
