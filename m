@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcolor3 not working on wayland
-Date: Fri, 19 Nov 2021 22:42:26 +0000
-Message-ID: <146670.c974520183@nixpkgs.nixlore.dev>
-In-Reply-To: <146670@nixpkgs.nixlore.dev>
-References: <146670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.devolo-plc-api: init at 0.6.3
+Date: Fri, 19 Nov 2021 22:43:18 +0000
+Message-ID: <146690.c974520487@nixpkgs.nixlore.dev>
+In-Reply-To: <146690@nixpkgs.nixlore.dev>
+References: <146690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146670#issuecomment-974520183
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146690#issuecomment-974520487
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, right – for Sway, you will also want the wlr portal.
+Result of `nixpkgs-review pr 146690` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.devolo-plc-api
+- python39Packages.devolo-plc-api
