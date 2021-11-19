@@ -2,14 +2,14 @@ From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Cross-compiled git uses wrong bash
 Date: Fri, 19 Nov 2021 04:08:08 +0000
-Message-ID: <107639.c973717444@nixpkgs.nixlore.dev>
+Message-ID: <107639.closed.1637294888@nixpkgs.nixlore.dev>
 In-Reply-To: <107639@nixpkgs.nixlore.dev>
 References: <107639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107639#issuecomment-973717444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107639
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed
+Closed.
