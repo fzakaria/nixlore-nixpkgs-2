@@ -1,19 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "joshua-cooper" <joshua-cooper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.m3u8: bump and fix build on Hydra (x86_64-darwin)
-Date: Fri, 19 Nov 2021 23:03:48 +0000
-Message-ID: <146667.c974528398@nixpkgs.nixlore.dev>
-In-Reply-To: <146667@nixpkgs.nixlore.dev>
-References: <146667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinentry-bemenu: init at 0.9.0
+Date: Fri, 19 Nov 2021 23:04:20 +0000
+Message-ID: <146613.rc753582684@nixpkgs.nixlore.dev>
+In-Reply-To: <146613.rc753344292@nixpkgs.nixlore.dev>
+References: <146613@nixpkgs.nixlore.dev> <146613.rc753344292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146667#issuecomment-974528398
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146613#discussion_r753582684
+X-GitHub-Login: joshua-cooper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Am I fixing a sporadic error due to an invalid Hydra configuration?
+> diff --git a/pkgs/tools/security/pinentry-bemenu/default.nix b/pkgs/tools/security/pinentry-bemenu/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "t-8ch";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-1hlPsPVkqVsx0yO2K1Sbq0A6FgE2Cra3LvfBsuqZjAM=";
+> +  };
+> +
+> +  nativeBuildInputs = [ meson ninja pkg-config cmake ];
 
-That's possible. It's also possible that something underneath it in the dependency chain changed subtly. This is why hydra build pages show the previous build as well as the git "changes" link. If you really _really_ cared, you could git bisect and between the two listed commits to find the breaking change. In this case I wouldn't advise it because that commit interval covers a staging branch being merged and so the number of changes is huge and half of them probably break a lot of things.
-
-Add to that, darwin isn't the most consistent of build environments and that you wouldn't be able to test with a hydra system to reproduce it...
+I've removed cmake now 👍
