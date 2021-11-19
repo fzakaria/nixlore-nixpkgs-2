@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rebuild issues, grub
-Date: Fri, 19 Nov 2021 17:22:35 +0000
-Message-ID: <145249.c974261181@nixpkgs.nixlore.dev>
-In-Reply-To: <145249@nixpkgs.nixlore.dev>
-References: <145249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: add liburing
+Date: Fri, 19 Nov 2021 17:50:22 +0000
+Message-ID: <145117.merged.1637344222@nixpkgs.nixlore.dev>
+In-Reply-To: <145117@nixpkgs.nixlore.dev>
+References: <145117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145249#issuecomment-974261181
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145117
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: at the time of writing the issue, it was reproducible every time i re-run the rebluild, but after i rebooted, i did not have the issue again. it's annoying and i had it in the past
+Merged into master as bb553ddce58785da0291d94de86f7ca1d929775d.
