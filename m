@@ -1,15 +1,16 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.sanic: disable some flaky tests
-Date: Fri, 19 Nov 2021 21:35:12 +0000
-Message-ID: <146682.merged.1637357712@nixpkgs.nixlore.dev>
-In-Reply-To: <146682@nixpkgs.nixlore.dev>
-References: <146682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nixos-generate-config: add networkmanager to template
+Date: Fri, 19 Nov 2021 21:36:17 +0000
+Message-ID: <146642.c974488548@nixpkgs.nixlore.dev>
+In-Reply-To: <146642@nixpkgs.nixlore.dev>
+References: <146642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146682
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146642#issuecomment-974488548
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c765487bb0725fe8a4c612a0900e0c1771995f9.
+For testing, I think you can add to the existing installer tests.
+For documentation, there's nixos/doc/manual/man-nixos-generate-config.xml
