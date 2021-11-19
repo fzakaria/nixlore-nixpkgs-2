@@ -1,51 +1,55 @@
-From: "dbeckwith" <dbeckwith@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sublime Text needs libcurl dependency
-Date: Fri, 19 Nov 2021 14:18:49 +0000
-Message-ID: <146635@nixpkgs.nixlore.dev>
+Subject: [osu-lazer] The game cannot detect the tablet.
+Date: Fri, 19 Nov 2021 14:19:05 +0000
+Message-ID: <146636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146635
-X-GitHub-Login: dbeckwith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146636
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-See sublimehq/sublime_text#5022. This also affects Sublime Merge.
+In the latest version of `pkgs.osu-lazer`: https://github.com/ppy/osu/releases/tag/2021.1113.0.
+The game cannot detect my tablet, but OpenTabletDriver config utils can.
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. Launch Sublime Text in the terminal with `sublime_text`
-2. Observe warnings about failure to load from `libcurl.so`
+1. Enable Tablet driver by adding `hardware.opentabletdriver.enable = true;`
+2. Plug tablet (I have one CTL-471), 
+3. ...
 
-### Expected behavior
-Editor should launch without warnings
+### Screenshots
+![image](https://user-images.githubusercontent.com/25173827/142637230-4475cd2b-86af-4510-a67b-5753e3f3e250.png)
+
+### Additional context
+I'm not tested osu-lazer in another distro, I'm not sure if this is an upstream issues.
+I check the log of osu! in `.local/share/osu/log/`, but I got nothing related...
 
 ### Notify maintainers
-
-@jtojnar @wmertens @demin-dmitriy @zimbatm @zookatron
+@oxalica 
 
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 5.10.77, NixOS, 21.05.4051.9e86f5f7a19 (Okapi)`
+ - host os: `Linux 5.14.16-xanmod1-cacule, NixOS, 21.05.20211115.46251a7 (Okapi)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.05.4051.9e86f5f7a19, nixos-unstable-21.11pre329341.9e70e9f732f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `"agenix, nixos-21.05.4116.46251a79f75, nixos-hardware, nixos-unstable-21.11pre331460.931ab058daa"`
+ - channels(vanilla): `"home-manager, nixpkgs-21.11pre331460.931ab058daa"`
+ - nixpkgs: `/home/vanilla/.nix-defexpr/channels/nixpkgs
 ```
+
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
 attribute:
-- sublime4
-- sublime-merge
 # a list of nixos modules affected by the problem
 module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146635
+GitHub: https://github.com/NixOS/nixpkgs/issues/146636
