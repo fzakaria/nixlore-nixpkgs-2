@@ -1,39 +1,43 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] navidrome: 0.45.1 -> 0.47.0
-Date: Fri, 19 Nov 2021 07:49:53 +0000
-Message-ID: <146590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] navidrome: 0.45.1 -> 0.47.0
+Date: Fri, 19 Nov 2021 07:49:54 +0000
+Message-ID: <146590.patch.bd600302cd0f@nixpkgs.nixlore.dev>
+In-Reply-To: <146590@nixpkgs.nixlore.dev>
+References: <146590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146590/commits/bd600302cd0fe66f3d99a874b04cf3095d85aa77
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest release https://github.com/navidrome/navidrome/releases/tag/v0.47.0. Also https://github.com/navidrome/navidrome/releases/tag/v0.46.0 was released in October.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146590
-base-commit: 293e6f0ce5e0db0cbc7ba783c0b3ff31293f3d8f
+ pkgs/servers/misc/navidrome/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
+index 19a89bbbf1cb..2bec7f6912e7 100644
+--- a/pkgs/servers/misc/navidrome/default.nix
++++ b/pkgs/servers/misc/navidrome/default.nix
+@@ -4,17 +4,17 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "navidrome";
+-  version = "0.45.1";
++  version = "0.47.0";
+ 
+ 
+   src = fetchurl (if stdenv.hostPlatform.system == "x86_64-linux"
+   then {
+     url = "https://github.com/deluan/navidrome/releases/download/v${version}/navidrome_${version}_Linux_x86_64.tar.gz";
+-    sha256 = "sha256-TZcXq51sKoeLPmcRpv4VILDmS6dsS7lxlJzTDH0tEWM=";
++    sha256 = "sha256-MoBv2dTCotLnGaZOUWLScYd1+gKSjPXTSkHAR6UircA=";
+   }
+   else {
+     url = "https://github.com/deluan/navidrome/releases/download/v${version}/navidrome_${version}_Linux_arm64.tar.gz";
+-    sha256 = "sha256-Va0DSmemj8hsaywoP6WKo/x+QQzSNwHCpU4VWs5lpbI=";
++    sha256 = "sha256-FIjrw+BBJXOjh1AoVdfPZIdcDyk5yS/zKD1O+u31YlE=";
+   });
+ 
+   nativeBuildInputs = [ makeWrapper ];
