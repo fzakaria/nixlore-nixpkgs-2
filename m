@@ -1,39 +1,31 @@
-From: "AmandaCameron" <AmandaCameron@users.noreply.github.com>
+From: "Amanda Cameron" <amanda@darkdna.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/prometheus/systemd: Implement the extraFlags config option.
-Date: Fri, 19 Nov 2021 18:12:19 +0000
-Message-ID: <146653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/prometheus/systemd: Implement the extraFlags config option.
+Date: Fri, 19 Nov 2021 18:12:20 +0000
+Message-ID: <146653.patch.4bfe837a586c@nixpkgs.nixlore.dev>
+In-Reply-To: <146653@nixpkgs.nixlore.dev>
+References: <146653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146653/commits/4bfe837a586c8ecc1bc577207faf15c152dd1e22
 X-GitHub-Login: AmandaCameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I needed to use `services.prometheus.exporters.systemd.extraFlags` and saw it wasn't doing anything, so I made this PR to implement it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146653
-base-commit: 41aaf69b7dd245611467fa7344dd244eacd915d1
+ .../services/monitoring/prometheus/exporters/systemd.nix        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/systemd.nix b/nixos/modules/services/monitoring/prometheus/exporters/systemd.nix
+index c0a50f07d717..2edd1de83e1b 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/systemd.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/systemd.nix
+@@ -11,7 +11,7 @@ in {
+     serviceConfig = {
+       ExecStart = ''
+         ${pkgs.prometheus-systemd-exporter}/bin/systemd_exporter \
+-          --web.listen-address ${cfg.listenAddress}:${toString cfg.port}
++          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} ${concatStringsSep " " cfg.extraFlags}
+       '';
+       RestrictAddressFamilies = [
+         # Need AF_UNIX to collect data
