@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ares: init at 126
-Date: Fri, 19 Nov 2021 21:58:54 +0000
-Message-ID: <146443.rc753557276@nixpkgs.nixlore.dev>
-In-Reply-To: <146443.patch.b83dac8bd165@nixpkgs.nixlore.dev>
-References: <146443@nixpkgs.nixlore.dev> <146443.patch.b83dac8bd165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php74: 7.4.25 -> 7.4.26, php80: 8.0.12 -> 8.0.13
+Date: Fri, 19 Nov 2021 22:03:52 +0000
+Message-ID: <146488.c974502274@nixpkgs.nixlore.dev>
+In-Reply-To: <146488@nixpkgs.nixlore.dev>
+References: <146488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146443#discussion_r753557276
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146488#issuecomment-974502274
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/ares/default.nix b/pkgs/misc/emulators/ares/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +  version = "125.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ares-emulator";
-> +    repo = "ares";
-> +    rev = "v${version}";
-> +    sha256 = "1bs5iklpwlkyxh6gb5r2zp9d322dl06gfjmfvxy0xflhpbmlmy0s";
-> +    fetchSubmodules = true;
+I do not think the dom issue is that problematic. It complained before so either this tests really needs dom functions, in which case it should be skipped [like this](https://github.com/php/php-src/blob/php-8.0.13/ext/xmlreader/tests/expand.phpt#L5), or the error is caused by something else.
 
-repo has no submodules https://github.com/ares-emulator/ares
+Either way, we cannot build dom support out because it will significantly reduce functionality.
+
+We either should figure out why the test fails and fix that or skip it. And ideally, we would also make `internalDeps` available during build and tests so that it does not complain and we can drop the define flag.
