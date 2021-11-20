@@ -1,15 +1,25 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gwtwidgets: remove builder.sh
-Date: Sat, 20 Nov 2021 21:33:04 +0000
-Message-ID: <146755.r811861139@nixpkgs.nixlore.dev>
-In-Reply-To: <146755@nixpkgs.nixlore.dev>
-References: <146755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gwtdragdrop: remove builder.sh
+Date: Sat, 20 Nov 2021 21:33:47 +0000
+Message-ID: <146754.rc753716880@nixpkgs.nixlore.dev>
+In-Reply-To: <146754.patch.ea6fb1e297fc@nixpkgs.nixlore.dev>
+References: <146754@nixpkgs.nixlore.dev> <146754.patch.ea6fb1e297fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146755#pullrequestreview-811861139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146754#discussion_r753716880
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since you're going to update the derivations, please migrate from `name` to `pname+version`.
+> diff --git a/pkgs/development/libraries/java/gwt-dragdrop/default.nix b/pkgs/development/libraries/java/gwt-dragdrop/default.nix
+> @@ -2,13 +2,23 @@
+>  
+>  stdenv.mkDerivation {
+>    name = "gwt-dnd-2.6.5";
+
+```suggestion
+stdenv.mkDerivation rec {
+  pname = "gwt-dnd";
+  version = "2.6.5";
+```
