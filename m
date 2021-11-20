@@ -1,43 +1,36 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pywlroots: 0.14.9 -> 0.14.11
-Date: Sat, 20 Nov 2021 09:53:36 +0000
-Message-ID: <146739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pywlroots: 0.14.9 -> 0.14.11
+Date: Sat, 20 Nov 2021 09:53:37 +0000
+Message-ID: <146739.patch.51556957bfc4@nixpkgs.nixlore.dev>
+In-Reply-To: <146739@nixpkgs.nixlore.dev>
+References: <146739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146739/commits/51556957bfc4ea84bc837143c13e9e45e55d82fb
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package bump. Supercedes #146082.
-
-###### Things done
-
-qtile with wayland backend (this package's only reverse dependency) still runs as expected.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146739
-base-commit: 4abd9ab0f314784cb4fbc31e69b053845f749923
+ pkgs/development/python-modules/pywlroots/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pywlroots/default.nix b/pkgs/development/python-modules/pywlroots/default.nix
+index ab7a8777a243..a35132ade3f6 100644
+--- a/pkgs/development/python-modules/pywlroots/default.nix
++++ b/pkgs/development/python-modules/pywlroots/default.nix
+@@ -17,11 +17,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pywlroots";
+-  version = "0.14.9";
++  version = "0.14.11";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "jzHh5ubonn6pCaOp+Dnr7tA9n5DdZ28hBM+03jZZlvc=";
++    sha256 = "Ey1B3tx6UufxZs8I64vaoPSNC+4LGdcPuyKrLBHxZa8=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
