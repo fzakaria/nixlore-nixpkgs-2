@@ -1,124 +1,155 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tetrd: init at 1.0.4
-Date: Sat, 20 Nov 2021 20:26:24 +0000
-Message-ID: <146795.patch.86018d741b41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tetrd: init
+Date: Sat, 20 Nov 2021 20:26:25 +0000
+Message-ID: <146795.patch.e16074e889c8@nixpkgs.nixlore.dev>
 In-Reply-To: <146795@nixpkgs.nixlore.dev>
 References: <146795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146795/commits/86018d741b4134aeced8dec7963901106a05749f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146795/commits/e16074e889c8655c8dcfc74c37d28eac3077bf9a
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/networking/tetrd/default.nix | 85 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 87 insertions(+)
- create mode 100644 pkgs/applications/networking/tetrd/default.nix
+ .../from_md/release-notes/rl-2205.section.xml |  8 ++
+ .../manual/release-notes/rl-2205.section.md   |  2 +
+ nixos/modules/services/networking/tetrd.nix   | 96 +++++++++++++++++++
+ 3 files changed, 106 insertions(+)
+ create mode 100644 nixos/modules/services/networking/tetrd.nix
 
-diff --git a/pkgs/applications/networking/tetrd/default.nix b/pkgs/applications/networking/tetrd/default.nix
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index a57fd5186cbc..4b3eea55290e 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -81,6 +81,14 @@
+           <link xlink:href="options.html#opt-services.maddy.enable">services.maddy</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://tetrd.app">tetrd</link>, share your
++          internet connection from your device to your PC and vice versa
++          through a USB cable. Available at
++          <link linkend="opt-services.tetrd.enable">services.tetrd</link>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-22.05-incompatibilities">
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 804db667ecfb..b4caca17f720 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -27,6 +27,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [maddy](https://maddy.email), a composable all-in-one mail server. Available as [services.maddy](options.html#opt-services.maddy.enable).
+ 
++- [tetrd](https://tetrd.app), share your internet connection from your device to your PC and vice versa through a USB cable. Available at [services.tetrd](#opt-services.tetrd.enable).
++
+ ## Backward Incompatibilities {#sec-release-22.05-incompatibilities}
+ 
+ - `pkgs.ghc` now refers to `pkgs.targetPackages.haskellPackages.ghc`.
+diff --git a/nixos/modules/services/networking/tetrd.nix b/nixos/modules/services/networking/tetrd.nix
 new file mode 100644
-index 000000000000..94e7950ecdbb
+index 000000000000..ead73c497764
 --- /dev/null
-+++ b/pkgs/applications/networking/tetrd/default.nix
-@@ -0,0 +1,85 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, autoPatchelfHook
-+, makeWrapper
-+, c-ares
-+, ffmpeg
-+, libevent
-+, libvpx
-+, libxslt
-+, xorg
-+, minizip
-+, nss
-+, re2
-+, snappy
-+, libnotify
-+, libappindicator-gtk3
-+, libappindicator
-+, udev
-+, mesa # required for libgbm
-+}:
++++ b/nixos/modules/services/networking/tetrd.nix
+@@ -0,0 +1,96 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "tetrd";
-+  version = "1.0.4";
++{
++  options.services.tetrd.enable = lib.mkEnableOption pkgs.tetrd.meta.description;
 +
-+  src = fetchurl {
-+    url = "https://web.archive.org/web/20211130190525/https://download.tetrd.app/files/tetrd.linux_amd64.pkg.tar.xz";
-+    sha256 = "1bxp7rg2dm9nnvkgg48xd156d0jgdf35flaw0bwzkkh3zz9ysry2";
-+  };
++  config = lib.mkIf config.services.tetrd.enable {
++    environment = {
++      systemPackages = [ pkgs.tetrd ];
++      etc."resolv.conf".source = "/etc/tetrd/resolv.conf";
++    };
 +
-+  sourceRoot = ".";
-+  dontConfigure = true;
-+  dontBuild = true;
++    systemd = {
++      tmpfiles.rules = [ "f /etc/tetrd/resolv.conf - - -" ];
 +
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeWrapper
-+  ];
++      services.tetrd = {
++        description = pkgs.tetrd.meta.description;
++        wantedBy = [ "multi-user.target" ];
 +
-+  buildInputs = [
-+    c-ares
-+    ffmpeg
-+    libevent
-+    libvpx
-+    libxslt
-+    xorg.libXScrnSaver
-+    xorg.libXdamage
-+    xorg.libXtst
-+    minizip
-+    nss
-+    re2
-+    snappy
-+    libnotify
-+    libappindicator-gtk3
-+    libappindicator
-+    udev
-+    mesa
-+  ];
++        serviceConfig = {
++          ExecStart = "${pkgs.tetrd}/opt/Tetrd/bin/tetrd";
++          Restart = "always";
++          RuntimeDirectory = "tetrd";
++          RootDirectory = "/run/tetrd";
++          DynamicUser = true;
++          UMask = "006";
++          DeviceAllow = "usb_device";
++          LockPersonality = true;
++          MemoryDenyWriteExecute = true;
++          NoNewPrivileges = true;
++          PrivateMounts = true;
++          PrivateNetwork = lib.mkDefault false;
++          PrivateTmp = true;
++          PrivateUsers = lib.mkDefault false;
++          ProtectClock = lib.mkDefault false;
++          ProtectControlGroups = true;
++          ProtectHome = true;
++          ProtectHostname = true;
++          ProtectKernelLogs = true;
++          ProtectKernelModules = true;
++          ProtectKernelTunables = true;
++          ProtectProc = "invisible";
++          ProtectSystem = "strict";
++          RemoveIPC = true;
++          RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK" ];
++          RestrictNamespaces = true;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
++          SystemCallArchitectures = "native";
 +
-+  installPhase = ''
-+    runHook preInstall
++          SystemCallFilter = [
++            "@system-service"
++            "~@aio"
++            "~@chown"
++            "~@clock"
++            "~@cpu-emulation"
++            "~@debug"
++            "~@keyring"
++            "~@memlock"
++            "~@module"
++            "~@mount"
++            "~@obsolete"
++            "~@pkey"
++            "~@raw-io"
++            "~@reboot"
++            "~@swap"
++            "~@sync"
++          ];
 +
-+    mkdir -p $out/opt
-+    cp -r $sourceRoot/opt/Tetrd $out/opt
-+    cp -r $sourceRoot/usr/share $out
++          BindReadOnlyPaths = [
++            builtins.storeDir
++            "/etc/ssl"
++            "/etc/static/ssl"
++            "${pkgs.nettools}/bin/route:/usr/bin/route"
++            "${pkgs.nettools}/bin/ifconfig:/usr/bin/ifconfig"
++          ];
 +
-+    wrapProgram $out/opt/Tetrd/tetrd \
-+      --prefix LD_LIBRARY_PATH ":" ${lib.makeLibraryPath buildInputs}
++          BindPaths = [
++            "/etc/tetrd/resolv.conf:/etc/resolv.conf"
++            "/run"
++            "/var/log"
++          ];
 +
-+    runHook postInstall
-+  '';
++          CapabilityBoundingSet = [
++            "CAP_DAC_OVERRIDE"
++            "CAP_NET_ADMIN"
++          ];
 +
-+  postFixup = ''
-+    substituteInPlace $out/share/applications/tetrd.desktop --replace /opt $out/opt
-+  '';
-+
-+  meta = with lib; {
-+    description = "Share your internet connection from your device to your PC and vice versa through a USB cable";
-+    homepage = "https://tetrd.app";
-+    license = licenses.unfree;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ Madouura ];
++          AmbientCapabilities = [
++            "CAP_DAC_OVERRIDE"
++            "CAP_NET_ADMIN"
++          ];
++        };
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7f2ad49d6ace..2e1885cda95d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10150,6 +10150,8 @@ with pkgs;
- 
-   termplay = callPackage ../tools/misc/termplay { };
- 
-+  tetrd = callPackage ../applications/networking/tetrd { };
-+
-   tewisay = callPackage ../tools/misc/tewisay { };
- 
-   texmacs = if stdenv.isDarwin
