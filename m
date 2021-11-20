@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.oemthermostat: init at 1.1.1
-Date: Sat, 20 Nov 2021 21:36:00 +0000
-Message-ID: <146803.c974714752@nixpkgs.nixlore.dev>
-In-Reply-To: <146803@nixpkgs.nixlore.dev>
-References: <146803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.23.1 -> 5.24.0
+Date: Sat, 20 Nov 2021 21:36:11 +0000
+Message-ID: <146776.r811861366@nixpkgs.nixlore.dev>
+In-Reply-To: <146776@nixpkgs.nixlore.dev>
+References: <146776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146803#issuecomment-974714752
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146776#pullrequestreview-811861366
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146803` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM! Tested reading old chats and writing messages.
 
-- python38Packages.oemthermostat
-- python39Packages.oemthermostat
+Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
