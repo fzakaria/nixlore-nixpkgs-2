@@ -1,32 +1,20 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] libisl: Make derivations generic, add 0.24
-Date: Sat, 20 Nov 2021 09:54:38 +0000
-Message-ID: <146693.rc753657754@nixpkgs.nixlore.dev>
-In-Reply-To: <146693.patch.b35312f538f0@nixpkgs.nixlore.dev>
-References: <146693@nixpkgs.nixlore.dev> <146693.patch.b35312f538f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.termplotlib: patch gnuplot lib to be available when propogating
+Date: Sat, 20 Nov 2021 09:54:51 +0000
+Message-ID: <146708.c974625145@nixpkgs.nixlore.dev>
+In-Reply-To: <146708@nixpkgs.nixlore.dev>
+References: <146708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146693#discussion_r753657754
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146708#issuecomment-974625145
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/isl/0.20.0.nix b/pkgs/development/libraries/isl/0.20.0.nix
-> @@ -1,29 +1,16 @@
-> [...]
-> -  buildInputs = [ gmp ];
-> +{ callPackage, lib, stdenv, fetchurl, gmp }:
->  
-> +callPackage ./generic.nix rec {
-> +  version = "0.20";
-> +  urls = [
-> +    "mirror://sourceforge/libisl/libisl-${version}.tar.xz"
-> +    "https://libisl.sourceforge.io/libisl-${version}.tar.xz"
+Result of `nixpkgs-review pr 146708` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    "mirror://sourceforge/libisl/isl-${version}.tar.xz"
-    "https://libisl.sourceforge.io/isl-${version}.tar.xz"
-```
+  2 packages built:
 
-same goes for the others, I think
+- python38Packages.termplotlib
+- python39Packages.termplotlib
