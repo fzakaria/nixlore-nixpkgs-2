@@ -1,70 +1,40 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icon-library: init at 0.0.8
-Date: Sat, 20 Nov 2021 12:21:43 +0000
-Message-ID: <146752.patch.f392ef91a25a@nixpkgs.nixlore.dev>
-In-Reply-To: <146752@nixpkgs.nixlore.dev>
-References: <146752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.caffeine remove manual packaging and use extension overrides
+Date: Sat, 20 Nov 2021 12:36:56 +0000
+Message-ID: <146753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146752/commits/f392ef91a25ab31d59d6776c7e27950fc339ace8
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146753
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/icon-library/default.nix         | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/graphics/icon-library/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/icon-library/default.nix b/pkgs/applications/graphics/icon-library/default.nix
-new file mode 100644
-index 000000000000..276ccb512746
---- /dev/null
-+++ b/pkgs/applications/graphics/icon-library/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, stdenv, fetchurl, wrapGAppsHook
-+, cargo, desktop-file-utils, meson, ninja, pkg-config, python3, rustc
-+, dbus, gdk-pixbuf, glib, gtk3, gtksourceview4, libhandy
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "icon-library";
-+  version = "0.0.8";
-+
-+  src = fetchurl {
-+    url = "https://gitlab.gnome.org/World/design/icon-library/uploads/fdf890706e0eef2458a5285e3bf65dd5/icon-library-${version}.tar.xz";
-+    sha256 = "0807b56bgm8j1gpq4nf8x31gq9wqhcmpzpkqw6s4wissw3cb7q96";
-+  };
-+
-+  nativeBuildInputs = [
-+    cargo desktop-file-utils meson ninja pkg-config python3 rustc wrapGAppsHook
-+  ];
-+  buildInputs = [ dbus gdk-pixbuf glib gtk3 gtksourceview4 libhandy ];
-+
-+  postPatch = ''
-+    patchShebangs build-aux/meson_post_install.py
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.gnome.org/World/design/icon-library";
-+    description = "Symbolic icons for your apps";
-+    maintainers = with maintainers; [ qyliss ];
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 60762177c3e9..d8fc8e99acee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25936,6 +25936,8 @@ with pkgs;
- 
-   icecat-bin = callPackage ../applications/networking/browsers/icecat-bin { };
- 
-+  icon-library = callPackage ../applications/graphics/icon-library { };
-+
-   id3v2 = callPackage ../applications/audio/id3v2 { };
- 
-   ideamaker = libsForQt5.callPackage ../applications/misc/ideamaker { };
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146753
+base-commit: c247bf87da0e2262339fe6d5c79b15cd77d76b7a
