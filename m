@@ -1,39 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.azure-core: 1.17.0 -> 1.20.1
-Date: Sat, 20 Nov 2021 23:16:46 +0000
-Message-ID: <146818.patch.d8247404ef1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.azure-eventgrid: 4.5.0 -> 4.7.1
+Date: Sat, 20 Nov 2021 23:16:47 +0000
+Message-ID: <146818.patch.f6169d64945b@nixpkgs.nixlore.dev>
 In-Reply-To: <146818@nixpkgs.nixlore.dev>
 References: <146818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146818/commits/d8247404ef1b317e2c0f515f48c8502ced9274b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146818/commits/f6169d64945b282ad5d5731338e4d84516b81dd2
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-core/default.nix | 4 ++--
+ pkgs/development/python-modules/azure-eventgrid/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
-index 773696c03958..b4dc461ea88c 100644
---- a/pkgs/development/python-modules/azure-core/default.nix
-+++ b/pkgs/development/python-modules/azure-core/default.nix
-@@ -15,14 +15,14 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-eventgrid/default.nix b/pkgs/development/python-modules/azure-eventgrid/default.nix
+index e2736b88e4f5..a5e06a4f54f2 100644
+--- a/pkgs/development/python-modules/azure-eventgrid/default.nix
++++ b/pkgs/development/python-modules/azure-eventgrid/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
--  version = "1.17.0";
-+  version = "1.20.1";
-   pname = "azure-core";
-   disabled = isPy27;
+   pname = "azure-eventgrid";
+-  version = "4.5.0";
++  version = "4.7.1";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "25407390dde142d3e41ecf78bb18cedda9b7f7a0af558d082dec711c4a334f46";
-+    sha256 = "21d06311c9c373e394ed9f9db035306773334a0181932e265889eca34d778d17";
+-    sha256 = "41ce94305fd3c4e2534f7663fb1be79819fc7d59f2b20544593ea6c914839351";
++    sha256 = "b96afc0317c764c2c428512485305ec5748698081cb6bc70dcaa903b0ac04754";
    };
  
    propagatedBuildInputs = [
