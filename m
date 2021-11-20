@@ -1,52 +1,37 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nbclient: 0.5.8 -> 0.5.9
-Date: Sat, 20 Nov 2021 22:24:44 +0000
-Message-ID: <146813.patch.a6c95f2706b1@nixpkgs.nixlore.dev>
-In-Reply-To: <146813@nixpkgs.nixlore.dev>
-References: <146813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] yambar: build with dual support, both wayland and x11
+Date: Sat, 20 Nov 2021 22:28:06 +0000
+Message-ID: <146568.c974720407@nixpkgs.nixlore.dev>
+In-Reply-To: <146568@nixpkgs.nixlore.dev>
+References: <146568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146813/commits/a6c95f2706b1e8ef7888b040abd4dd6a411460a4
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146568#issuecomment-974720407
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also unbreaks the build, as for some reason the bin directory is
-empty when doCheck = true and then the postFixup fails.
----
- pkgs/development/python-modules/nbclient/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+Well, come on. Four scenarios:
 
-diff --git a/pkgs/development/python-modules/nbclient/default.nix b/pkgs/development/python-modules/nbclient/default.nix
-index caf98c420602..c10b442bac92 100644
---- a/pkgs/development/python-modules/nbclient/default.nix
-+++ b/pkgs/development/python-modules/nbclient/default.nix
-@@ -6,25 +6,18 @@
- 
- buildPythonPackage rec {
-   pname = "nbclient";
--  version = "0.5.8";
-+  version = "0.5.9";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-NPUsycuDGl2MzXAxU341THXcYaJEh/mYcS0Sid4yCiU=";
-+    sha256 = "sha256-meRt2vrNC4YSk78kb+2FQKGErfo6p9ZB+JAx7AcHAeA=";
-   };
- 
-   inherit doCheck;
-   checkInputs = [ pytest xmltodict nbconvert ipywidgets ];
-   propagatedBuildInputs = [ async_generator traitlets nbformat nest-asyncio jupyter-client ];
- 
--  postFixup =  ''
--    # Remove until fixed by upstream
--    # https://github.com/jupyter/nbclient/pull/173#issuecomment-968760082
--    rm $out/bin/.jupyter-run-wrapped
--    rm $out/bin/jupyter-run
--  '';
--
-   meta = with lib; {
-     homepage = "https://github.com/jupyter/nbclient";
-     description = "A client library for executing notebooks";
+- X11 only
+- Wayland only
+- X11 and Wayland
+- None
+
+None can't be. Both is bloat.
+
+X11 is the most used "library".
+
+That being said, I vote for 
+
+```nix
+# all-packages.nix
+yambar-x11 = callPackage ../applications/misc/yambar { x11Support = true; };
+yambar-wayland = callPackage ../applications/misc/yambar { waylandSupport = true; };
+yambar = yambar-x11;
+```
+
+This way Hydra will cache both for us.
+
+In the case of anyone likes a dual-bloated yambar, ``override` is there for them.
