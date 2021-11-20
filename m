@@ -1,27 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino: use buildFHSUserEnv to support compilation of boards
-Date: Fri, 19 Nov 2021 23:53:28 +0000
-Message-ID: <144772.rc753596899@nixpkgs.nixlore.dev>
-In-Reply-To: <144772.rc753514705@nixpkgs.nixlore.dev>
-References: <144772@nixpkgs.nixlore.dev> <144772.rc753514705@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 21.11
+Date: Sat, 20 Nov 2021 01:21:39 +0000
+Message-ID: <144627.c974567356@nixpkgs.nixlore.dev>
+In-Reply-To: <144627@nixpkgs.nixlore.dev>
+References: <144627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144772#discussion_r753596899
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144627#issuecomment-974567356
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/arduino/arduino-core/chrootenv.nix b/pkgs/development/embedded/arduino/arduino-core/chrootenv.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +        --replace '<ICON_NAME>' "$out/share/arduino/icons/128x128/apps/arduino.png"
-> +      # icon file
-> +      mkdir -p $out/share/arduino
-> +      cp -r ${arduino-core-unwrapped.src}/build/shared/icons $out/share/arduino
-> +    ''}
-> +  '';
-> +
-> +  passthru.runScript = "arduino";
+> > @tomberek requesting a new evals report (preferably from a completed eval)
+> 
+> Latest somewhat complete eval: https://shells.darmstadt.ccc.de/~hexa/1723396.html
 
-still results in `arduino-core`
+proj, which is listed as the second most complicated dependency, is fixed on darwin now: https://hydra.nixos.org/build/158869394
