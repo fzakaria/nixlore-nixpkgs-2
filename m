@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "kittywitch" <kittywitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmon: 16m -> 16n
-Date: Sat, 20 Nov 2021 14:16:25 +0000
-Message-ID: <146474.merged.1637417785@nixpkgs.nixlore.dev>
-In-Reply-To: <146474@nixpkgs.nixlore.dev>
-References: <146474@nixpkgs.nixlore.dev>
+Subject: Re: YouTube tab crashes in recent Firefox (nixpkgs build only)
+Date: Sat, 20 Nov 2021 14:26:04 +0000
+Message-ID: <146382.c974657575@nixpkgs.nixlore.dev>
+In-Reply-To: <146382@nixpkgs.nixlore.dev>
+References: <146382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146474
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146382#issuecomment-974657575
+X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7611e53fcd828c33a3664489a85ae40ddcd21499.
+This is happening for me.
