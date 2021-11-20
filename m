@@ -1,40 +1,45 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "rasmus-kirk" <rasmus-kirk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add genofire (me)
-Date: Sat, 20 Nov 2021 11:37:58 +0000
-Message-ID: <146743.rc753666207@nixpkgs.nixlore.dev>
-In-Reply-To: <146743.patch.110930ee32c8@nixpkgs.nixlore.dev>
-References: <146743@nixpkgs.nixlore.dev> <146743.patch.110930ee32c8@nixpkgs.nixlore.dev>
+Subject: Mutt-wizard: Issues with sourcing
+Date: Sat, 20 Nov 2021 11:38:49 +0000
+Message-ID: <146749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146743#discussion_r753666207
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146749
+X-GitHub-Login: rasmus-kirk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4187,6 +4187,16 @@
-> [...]
-> +      email = "geno+dev@fireorbit.de";
-> +      github = "genofire";
-> +      githubId = 6905586;
-> +      keys = [{
-> +        longkeyid = "rsa4096/0xFC83907C125BC2BC";
-> +        fingerprint = "386E D1BF 848A BB4A 6B4A  3C45 FC83 907C 125B C2BC";
-> +      }];
-> +  };
+## Issue description
+Mutt-wizard creates a configuration that sources files in the build derivation, this means that if mutt-wizard is updated, and the old package is garbage-collected, then mutt can't find the required files. 
 
-Ooh the indentation here is not correct, we use 2 spaces. Could you fix that?
+### Steps to reproduce
+Install muttwizard
+Update muttwizard
+Garbage-collect
 
-```suggestion
-  genofire = {
-    name = "genofire";
-    email = "geno+dev@fireorbit.de";
-    github = "genofire";
-    githubId = 6905586;
-    keys = [{
-      longkeyid = "rsa4096/0xFC83907C125BC2BC";
-      fingerprint = "386E D1BF 848A BB4A 6B4A  3C45 FC83 907C 125B C2BC";
-    }];
-  };
+## Technical details
+The files in question are 
+```/nix/store/hash-mutt-wizard-v/share/mutt-wizard/mailcap```
+and
+```/nix/store/hash-mutt-wizard-v/share/mutt-wizard/mutt-wizard.muttrc```
+If they could be moved to:
 ```
+/run/current-system/sw/share
+```
+and the `mw` script patched to generate configs that point there instead the issue should be able to be resolved, right? 
+
+> Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5pre20211007_844dd90`
+ - channels(root): `"nixos-21.11pre327669.b67e752c29f, nixpkgs-21.11pre327669.b67e752c29f, anbox-2021-06-refresh.tar.gz-2021-06-refresh"`
+ - channels(user): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146749
