@@ -1,22 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.dbt-core: init at 1.0.0
-Date: Sat, 20 Nov 2021 19:08:51 +0000
-Message-ID: <146767.rc753704520@nixpkgs.nixlore.dev>
-In-Reply-To: <146767@nixpkgs.nixlore.dev>
-References: <146767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmTools: set msize to 128KiB
+Date: Sat, 20 Nov 2021 19:09:21 +0000
+Message-ID: <146783.c974697523@nixpkgs.nixlore.dev>
+In-Reply-To: <146783@nixpkgs.nixlore.dev>
+References: <146783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146767#discussion_r753704520
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146783#issuecomment-974697523
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -13172,4 +13172,10 @@
->      github = "sei40kr";
->      githubId = 11665236;
->    };
-> +  shikanime = {
+hibernate test fails with `virtualisation.memorySize = 1024;`
+but with 
+`virtualisation.memorySize = 2048;`
+it takes
 
-Adding a new entry to `maintainer-list.nix ` should be a separate commit in this PR:
+
+
+`2:26,41`(`135s`)  with`default9PMsizeBytes = 8 * 1024;`
+
+`2:08,42`(`124s`) with `default9PMsizeBytes = 128 * 1024;`
