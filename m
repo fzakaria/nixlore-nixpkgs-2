@@ -1,41 +1,76 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wine{Unstable,Staging}: 6.20 -> 6.22
-Date: Sat, 20 Nov 2021 21:32:21 +0000
-Message-ID: <146807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wine{Unstable,Staging}: 6.20 -> 6.21
+Date: Sat, 20 Nov 2021 21:32:22 +0000
+Message-ID: <146807.patch.d127765898cf@nixpkgs.nixlore.dev>
+In-Reply-To: <146807@nixpkgs.nixlore.dev>
+References: <146807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146807/commits/d127765898cf783e083e277a9abae4f909263956
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Replaces / extends #144845.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream dlls/crypt32/unixlib.c has been heavily modified,
+so we need a new patch that fits for unstable/staging.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146807
-base-commit: da8cf9b4ac5dd6b08e6d5ef1d58407f3f2340ffe
+ pkgs/misc/emulators/wine/cert-path-6.21.patch | 15 +++++++++++++++
+ pkgs/misc/emulators/wine/sources.nix          |  8 ++++----
+ 2 files changed, 19 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/misc/emulators/wine/cert-path-6.21.patch
+
+diff --git a/pkgs/misc/emulators/wine/cert-path-6.21.patch b/pkgs/misc/emulators/wine/cert-path-6.21.patch
+new file mode 100644
+index 000000000000..f0727f422f8c
+--- /dev/null
++++ b/pkgs/misc/emulators/wine/cert-path-6.21.patch
+@@ -0,0 +1,15 @@
++diff --git a/dlls/crypt32/unixlib.c b/dlls/crypt32/unixlib.c
++index 7cb521eb98b..5804b88be84 100644
++--- a/dlls/crypt32/unixlib.c
+++++ b/dlls/crypt32/unixlib.c
++@@ -654,6 +654,10 @@ static void load_root_certs(void)
++ 
++     for (i = 0; i < ARRAY_SIZE(CRYPT_knownLocations) && list_empty(&root_cert_list); i++)
++         import_certs_from_path( CRYPT_knownLocations[i], TRUE );
+++
+++    char *nix_cert_file = getenv("NIX_SSL_CERT_FILE");
+++    if (nix_cert_file != NULL)
+++        import_certs_from_path(nix_cert_file, TRUE);
++ }
++ 
++ static NTSTATUS enum_root_certs( void *args )
+diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
+index 647185c8b9ba..dc143b6b9445 100644
+--- a/pkgs/misc/emulators/wine/sources.nix
++++ b/pkgs/misc/emulators/wine/sources.nix
+@@ -44,9 +44,9 @@ in rec {
+ 
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the SHA256 for staging as well.
+-    version = "6.20";
++    version = "6.21";
+     url = "https://dl.winehq.org/wine/source/6.x/wine-${version}.tar.xz";
+-    sha256 = "0wc4a8slb3k859sdw9wwy92zc4pq7xw1kbq4frnxbzbvkiz26a20";
++    sha256 = "sha256-97Z1crUqcVDz3MQzGLQM8QQlFxMZ7fY2imAnRkLgec4=";
+     inherit (stable) gecko32 gecko64;
+ 
+     ## see http://wiki.winehq.org/Mono
+@@ -58,14 +58,14 @@ in rec {
+ 
+     patches = [
+       # Also look for root certificates at $NIX_SSL_CERT_FILE
+-      ./cert-path.patch
++      ./cert-path-6.21.patch
+      ];
+   };
+ 
+   staging = fetchFromGitHub rec {
+     # https://github.com/wine-staging/wine-staging/releases
+     inherit (unstable) version;
+-    sha256 = "12fvfn77rsqwdprkxiylq09jc81lq34bm8p1zhhn85q6yawpjlbn";
++    sha256 = "sha256-bgtl/pei/tWob0/voRd1THBnIfsXiu/fmldG2v3rdEE=";
+     owner = "wine-staging";
+     repo = "wine-staging";
+     rev = "v${version}";
