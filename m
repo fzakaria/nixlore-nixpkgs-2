@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.life360: init at 4.1.1
-Date: Sat, 20 Nov 2021 21:45:13 +0000
-Message-ID: <146808.c974715821@nixpkgs.nixlore.dev>
-In-Reply-To: <146808@nixpkgs.nixlore.dev>
-References: <146808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add genofire (me)
+Date: Sat, 20 Nov 2021 21:46:41 +0000
+Message-ID: <146743.merged.1637444801@nixpkgs.nixlore.dev>
+In-Reply-To: <146743@nixpkgs.nixlore.dev>
+References: <146743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146808#issuecomment-974715821
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146743
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.life360
-- python39Packages.life360
+Merged into master as 3f891f20aee3bb7d4dac86cb58b3aa632a5a0d2e.
