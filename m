@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: 9.6.23 -> 9.6.24, 10.18 -> 10.19, 11.13 -> 11.14, 12.8 -> 12.9, 13.4 -> 13.5, 14.0 -> 14.1
-Date: Sat, 20 Nov 2021 21:48:26 +0000
-Message-ID: <146464.merged.1637444906@nixpkgs.nixlore.dev>
-In-Reply-To: <146464@nixpkgs.nixlore.dev>
-References: <146464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viber: 13.3.1.22 -> 16.1.0.37
+Date: Sat, 20 Nov 2021 21:52:10 +0000
+Message-ID: <146492.c974716605@nixpkgs.nixlore.dev>
+In-Reply-To: <146492@nixpkgs.nixlore.dev>
+References: <146492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146464
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146492#issuecomment-974716605
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 17c69351537491a96cfa57576a75e1e34d21c645.
+Result of `nixpkgs-review pr 146492` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- viber
