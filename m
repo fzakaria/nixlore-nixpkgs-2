@@ -1,19 +1,23 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apache-airflow: fix build on darwin
-Date: Sat, 20 Nov 2021 03:22:53 +0000
-Message-ID: <146715.c974584765@nixpkgs.nixlore.dev>
-In-Reply-To: <146715@nixpkgs.nixlore.dev>
-References: <146715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ubootRockPro64/ubootRock64: Combined SD/MMC image and SPI image
+Date: Sat, 20 Nov 2021 03:26:35 +0000
+Message-ID: <146725.rc753627218@nixpkgs.nixlore.dev>
+In-Reply-To: <146725.patch.9e340c65de96@nixpkgs.nixlore.dev>
+References: <146725@nixpkgs.nixlore.dev> <146725.patch.9e340c65de96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146715#issuecomment-974584765
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146725#discussion_r753627218
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Diff LGTM.
-> 
-> Have you tested that the functionality that is tested (or any functionality for that matter) still works? I'd test myself but I don't know the first thing about Airflow.
+> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+> @@ -424,7 +418,6 @@ in {
+>    };
 
-I did the [quickstart](https://airflow.incubator.apache.org/docs/apache-airflow/2.1.4/start/local.html) and it worked.
+Is the proprietary ram training still required here? I have no idea if the Rock64 situation improved since. (And don't have the hardware to test.)
+
+* * *
+
+Can the SPI image be built, like it is now for RockPro64?
