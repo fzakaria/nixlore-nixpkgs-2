@@ -1,47 +1,44 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Raphael Megzari" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] chromium: update.py: Download files from the main repository
-Date: Sat, 20 Nov 2021 23:32:53 +0000
-Message-ID: <146820.patch.fabb60ed4e4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/23] vector: 0.17.3 -> 0.18.0 (#146523)
+Date: Sat, 20 Nov 2021 23:32:54 +0000
+Message-ID: <146820.patch.1cf16230bb90@nixpkgs.nixlore.dev>
 In-Reply-To: <146820@nixpkgs.nixlore.dev>
 References: <146820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146820/commits/fabb60ed4e4d13201ac73a33e45c022134087e16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146820/commits/1cf16230bb90e6bdd0ea7c0f6b7213a2e7898b20
 X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tag 98.0.4710.4 is missing on the official GitHub mirror. As a
-result the download of the DEPS file was failing (HTTP Error 404: Not
-Found). Using the upstream repository is obviously better anyway, it's
-just less obvious how to fetch a file from there (?format=TEXT).
 ---
- pkgs/applications/networking/browsers/chromium/update.py | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/vector/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/update.py b/pkgs/applications/networking/browsers/chromium/update.py
-index 72d6df055b38..f13bda6f5075 100755
---- a/pkgs/applications/networking/browsers/chromium/update.py
-+++ b/pkgs/applications/networking/browsers/chromium/update.py
-@@ -5,6 +5,7 @@
- via upstream-info.json."""
- # Usage: ./update.py [--commit]
+diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
+index 9f06c858b48a..ab75f4349ccd 100644
+--- a/pkgs/tools/misc/vector/default.nix
++++ b/pkgs/tools/misc/vector/default.nix
+@@ -28,7 +28,7 @@
  
-+import base64
- import csv
- import json
- import re
-@@ -48,9 +49,10 @@ def nix_prefetch_git(url, rev):
+ let
+   pname = "vector";
+-  version = "0.17.3";
++  version = "0.18.0";
+ in
+ rustPlatform.buildRustPackage {
+   inherit pname version;
+@@ -37,10 +37,10 @@ rustPlatform.buildRustPackage {
+     owner = "timberio";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-1Z2GtzWkS7cxzCs+RBKMtWbzIIt4aeS1Iy9kMBEeDMw=";
++    sha256 = "sha256-vkiTvJevslXEF2lDTr2IL2vFBQ+dj1N636Livncsso4=";
+   };
  
- def get_file_revision(revision, file_path):
-     """Fetches the requested Git revision of the given Chromium file."""
--    url = f'https://raw.githubusercontent.com/chromium/chromium/{revision}/{file_path}'
-+    url = f'https://chromium.googlesource.com/chromium/src/+/refs/tags/{revision}/{file_path}?format=TEXT'
-     with urlopen(url) as http_response:
--        return http_response.read()
-+        resp = http_response.read()
-+        return base64.b64decode(resp)
- 
- 
- def get_matching_chromedriver(version):
+-  cargoSha256 = "sha256-UEGdvyRPPh5Kb9+0qFyv8UBFslOKn5/R/ineawFA91w=";
++  cargoSha256 = "sha256-u7GzqQex5pqU7DuueMfbxMSOpAzd+uLQTZ2laG/aC+4=";
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ oniguruma openssl protobuf rdkafka zstd ]
+     ++ lib.optionals stdenv.isDarwin [ Security libiconv coreutils CoreServices ];
