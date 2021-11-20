@@ -1,15 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] czkawka: 3.2.0 -> 3.3.0
-Date: Sat, 20 Nov 2021 15:14:53 +0000
-Message-ID: <146757.r811835796@nixpkgs.nixlore.dev>
-In-Reply-To: <146757@nixpkgs.nixlore.dev>
-References: <146757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pari update
+Date: Sat, 20 Nov 2021 15:16:59 +0000
+Message-ID: <146711.c974664037@nixpkgs.nixlore.dev>
+In-Reply-To: <146711@nixpkgs.nixlore.dev>
+References: <146711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146757#pullrequestreview-811835796
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146711#issuecomment-974664037
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> We will need to do some minor tweaks on a Sage test (https://trac.sagemath.org/ticket/32797). Please don't merge this in the next 24 hours, I will look at it tomorrow.
+
+48 hours. Until then I will put this as a draft.
