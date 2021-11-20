@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami-*: 20211005.2.251ac7d -> 20211104.2.e80361d
-Date: Sat, 20 Nov 2021 19:12:03 +0000
-Message-ID: <146775.rc753704842@nixpkgs.nixlore.dev>
-In-Reply-To: <146775.patch.c4ecae1bd474@nixpkgs.nixlore.dev>
-References: <146775@nixpkgs.nixlore.dev> <146775.patch.c4ecae1bd474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmTools: set msize to 128KiB
+Date: Sat, 20 Nov 2021 19:13:18 +0000
+Message-ID: <146783.c974698071@nixpkgs.nixlore.dev>
+In-Reply-To: <146783@nixpkgs.nixlore.dev>
+References: <146783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146775#discussion_r753704842
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146783#issuecomment-974698071
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jami/daemon.nix b/pkgs/applications/networking/instant-messengers/jami/daemon.nix
-> @@ -57,9 +58,19 @@ let
-> [...]
->      {
-> +      inherit version;
-> +
-> +      src = fetchFromGitHub {
-> +        owner = "savoirfairelinux";
-> +        repo = "pjproject";
-> +        rev = version;
-> +        sha256 = "0skz6ld4w1nriw4khf05f0yh42mfdc9g28fbbnkxlk2qrdd766ac";
-
-Does the update script updates this hash as well?
+also, might be the time to change the default value of `virtualisation.memorySize` which has been 384M since 2009
