@@ -1,27 +1,43 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keen4: convert away from builder.sh
-Date: Sat, 20 Nov 2021 02:27:31 +0000
-Message-ID: <146713.rc753621829@nixpkgs.nixlore.dev>
-In-Reply-To: <146713.patch.046ac66948a7@nixpkgs.nixlore.dev>
-References: <146713@nixpkgs.nixlore.dev> <146713.patch.046ac66948a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] creduce: 2.9.0 -> 2.10.0
+Date: Sat, 20 Nov 2021 02:28:22 +0000
+Message-ID: <146723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146713#discussion_r753621829
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146723
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/keen4/default.nix b/pkgs/games/keen4/default.nix
-> @@ -2,16 +2,45 @@
-> [...]
->      sha256 = "12rnc9ksl7v6l8wsxvr26ylkafzq80dbsa7yafzw9pqc8pafkhx1";
->    };
->  
->    nativeBuildInputs = [ unzip ];
->  
-> -  inherit dosbox;
-> +  installPhase = ''
-> +    mkdir -p $out/share/keen4
+###### Motivation for this change
 
-Variable substitutions should be quoted to allow for whitespace in filenames. Ditto in the rest of the script.
+Bump creduce to 2.10.0, may 2019: https://github.com/csmith-project/creduce/releases/tag/creduce-2.10.0 .
+
+Requires LLVM 8.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146723
+base-commit: 4dc1154ea9c76bb5eb9738e4aec3e0969f4977e2
