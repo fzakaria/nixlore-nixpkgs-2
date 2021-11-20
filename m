@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.idea: add m2_home and m2 variable
-Date: Sat, 20 Nov 2021 17:21:55 +0000
-Message-ID: <141142.c974682194@nixpkgs.nixlore.dev>
-In-Reply-To: <141142@nixpkgs.nixlore.dev>
-References: <141142@nixpkgs.nixlore.dev>
+Subject: Re: gotify-desktop
+Date: Sat, 20 Nov 2021 20:33:16 +0000
+Message-ID: <141552.c974707706@nixpkgs.nixlore.dev>
+In-Reply-To: <141552@nixpkgs.nixlore.dev>
+References: <141552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141142#issuecomment-974682194
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141552#issuecomment-974707706
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cc: @AndersonTorres
+> this way: #146743 ?
 
-wut?
+Yeap! Just format and squash as bobby285271 asked and welcome aboard!
