@@ -1,65 +1,58 @@
-From: "Andrew Abbott" <andrew@mirx.dev>
+From: "Christian Ulrich" <christian@ulrich.earth>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ubootRockPro64: build SPI image
-Date: Sat, 20 Nov 2021 02:44:30 +0000
-Message-ID: <146725.patch.1b365f530b7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] use unmodified (blob-free) U-Boot for the Rock64 board
+Date: Sat, 20 Nov 2021 02:44:31 +0000
+Message-ID: <146725.patch.d82334f5f16d@nixpkgs.nixlore.dev>
 In-Reply-To: <146725@nixpkgs.nixlore.dev>
 References: <146725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146725/commits/1b365f530b7d285e75b6a7d60f0316efa3067f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146725/commits/d82334f5f16dcc2dfd75d3b59b96e939053cea47
 X-GitHub-Login: mirrexagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In addition to the existing SD/eMMC U-Boot TPL/SPL image (idbloader.img),
-build an SPI-compatible image (spi-idbloader.img).
-
-On the ROCKPro64, spi-idbloader.img needs to be at offset 0x0 in the
-SPI flash, and u-boot.itb (U-Boot proper) needs to be at 0x60000.
-This value comes from comes from `u-boot,spl-payload-offset` in
-`arch/arm/dts/rk3399-rockpro64-u-boot.dtsi`, see
-https://source.denx.de/u-boot/u-boot/-/blob/v2021.10/arch/arm/dts/rk3399-rockpro64-u-boot.dtsi#L14
-
-One way to flash this is:
-- Prepare a GPT-formatted SD card, with a single FAT32 partition
-  starting at sector 32768 (to leave space for U-Boot before it).
-- Put spi-idbloader.img and u-boot.itb on the FAT32 partition.
-- Write U-Boot to the SD card as per
-  https://nixos.wiki/wiki/NixOS_on_ARM/PINE64_ROCKPro64
-- Plug the SD card into the ROCKPro64 and boot.
-- Press any key during boot to stop autoboot.
-- Run these commands at the U-Boot prompt:
-
-sf probe
-load mmc 1 $kernel_addr_r spi-idbloader.img
-sf update $kernel_addr_r 0 $filesize
-load mmc 1 $kernel_addr_r u-boot.itb
-sf update $kernel_addr_r 0x60000 $filesize
-reset
-
-If all went well, the board will boot into U-Boot from the SPI flash.
-
-Other references:
-- https://source.denx.de/u-boot/u-boot/-/blob/v2021.10/doc/board/rockchip/rockchip.rst
-- https://github.com/sigmaris/u-boot/wiki/RockPro64-boot-sequence
 ---
- pkgs/misc/uboot/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/misc/uboot/default.nix | 25 ++-----------------------
+ 1 file changed, 2 insertions(+), 23 deletions(-)
 
 diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index d431f62c06d1..56bf03477353 100644
+index 56bf03477353..35fbcf021d81 100644
 --- a/pkgs/misc/uboot/default.nix
 +++ b/pkgs/misc/uboot/default.nix
-@@ -434,7 +434,10 @@ in {
-     defconfig = "rockpro64-rk3399_defconfig";
-     extraMeta.platforms = ["aarch64-linux"];
-     BL31="${armTrustedFirmwareRK3399}/bl31.elf";
--    filesToInstall = [ "u-boot-rockchip.bin" "u-boot.itb" "idbloader.img" ];
-+    filesToInstall = [ "u-boot-rockchip.bin" "u-boot.itb" "idbloader.img" "spi-idbloader.img" ];
-+    postBuild = ''
-+      ./tools/mkimage -n rk3399 -T rkspi -d tpl/u-boot-tpl.bin:spl/u-boot-spl.bin spi-idbloader.img
-+    '';
+@@ -394,33 +394,12 @@ in {
+     filesToInstall = ["u-boot.bin"];
    };
  
-   ubootROCPCRK3399 = buildUBoot {
+-  ubootRock64 = let
+-    rkbin = fetchFromGitHub {
+-      owner = "ayufan-rock64";
+-      repo = "rkbin";
+-      rev = "f79a708978232a2b6b06c2e4173c5314559e0d3a";
+-      sha256 = "0h7xm4ck3p3380c6bqm5ixrkxwcx6z5vysqdwvfa7gcqx5d6x5zz";
+-    };
+-  in buildUBoot {
++  ubootRock64 = buildUBoot {
+     extraMakeFlags = [ "all" "u-boot.itb" ];
+     defconfig = "rock64-rk3328_defconfig";
+-    extraMeta = {
+-      platforms = [ "aarch64-linux" ];
+-      license = lib.licenses.unfreeRedistributableFirmware;
+-    };
++    extraMeta.platforms = [ "aarch64-linux" ];
+     BL31="${armTrustedFirmwareRK3328}/bl31.elf";
+     filesToInstall = [ "u-boot.itb" "idbloader.img"];
+-    # Derive MAC address from cpuid
+-    # Submitted upstream: https://patchwork.ozlabs.org/patch/1203686/
+-    extraConfig = ''
+-      CONFIG_MISC_INIT_R=y
+-    '';
+-    # Close to being blob free, but the U-Boot TPL causes random memory
+-    # corruption
+-    postBuild = ''
+-      ./tools/mkimage -n rk3328 -T rksd -d ${rkbin}/rk33/rk3328_ddr_786MHz_v1.13.bin idbloader.img
+-      cat spl/u-boot-spl.bin >> idbloader.img
+-    '';
+   };
+ 
+   ubootRockPro64 = buildUBoot {
