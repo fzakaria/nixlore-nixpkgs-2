@@ -1,17 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil: 0.9.3 -> 0.9.4
-Date: Sat, 20 Nov 2021 22:54:27 +0000
-Message-ID: <146812.r811865334@nixpkgs.nixlore.dev>
-In-Reply-To: <146812@nixpkgs.nixlore.dev>
-References: <146812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Move systemd-lib.nix and systemd-unit-options.nix into utils
+Date: Sat, 20 Nov 2021 22:56:52 +0000
+Message-ID: <146815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146812#pullrequestreview-811865334
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146815
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There are several modules that redundantly import the `systemd-lib.nix` and `systemd-unit-options.nix` files. I thought it'd be good if they all got them from the same place.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Tested with:
+
+```
+nix-build nixos/tests/systemd-*.nix nixos/tests/restic.nix
+```
+
+All test results were fetched from cache, so eval is unchanged.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146815
+base-commit: 09b01aa435a5214376d71a787717c07bed60ed4c
