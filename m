@@ -1,19 +1,19 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add genofire (me)
-Date: Sat, 20 Nov 2021 21:20:38 +0000
-Message-ID: <146743.r811860499@nixpkgs.nixlore.dev>
-In-Reply-To: <146743@nixpkgs.nixlore.dev>
-References: <146743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f3d: 1.1.0 -> 1.1.1
+Date: Sat, 20 Nov 2021 21:22:34 +0000
+Message-ID: <146785.c974713247@nixpkgs.nixlore.dev>
+In-Reply-To: <146785@nixpkgs.nixlore.dev>
+References: <146785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146743#pullrequestreview-811860499
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146785#issuecomment-974713247
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 146785` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+- f3d
