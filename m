@@ -1,90 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.google-nest-sdm: init 0.3.9
-Date: Sat, 20 Nov 2021 22:19:01 +0000
-Message-ID: <146811.patch.96901a019cca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] home-assistant: update component-packages
+Date: Sat, 20 Nov 2021 22:19:02 +0000
+Message-ID: <146811.patch.7afd674bfa4d@nixpkgs.nixlore.dev>
 In-Reply-To: <146811@nixpkgs.nixlore.dev>
 References: <146811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146811/commits/96901a019cca4fa512f33e4017da87e48881d284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146811/commits/7afd674bfa4d8459728915d06d0388d4379e6316
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-nest-sdm/default.nix               | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/google-nest-sdm/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/google-nest-sdm/default.nix b/pkgs/development/python-modules/google-nest-sdm/default.nix
-new file mode 100644
-index 000000000000..c5a7721c5271
---- /dev/null
-+++ b/pkgs/development/python-modules/google-nest-sdm/default.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, aiohttp
-+, buildPythonPackage
-+, fetchFromGitHub
-+, google-auth
-+, google-auth-oauthlib
-+, google-cloud-pubsub
-+, pythonOlder
-+, requests_oauthlib
-+, pytest-aiohttp
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "google-nest-sdm";
-+  version = "0.3.9";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "allenporter";
-+    repo = "python-google-nest-sdm";
-+    rev = version;
-+    sha256 = "+ACuhw0cgIsEJZWNynobrx21rt/LVrBzTt6ZO53gWU0=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    google-auth
-+    google-auth-oauthlib
-+    google-cloud-pubsub
-+    requests_oauthlib
-+  ];
-+
-+  checkInputs = [
-+    pytest-aiohttp
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "google_nest_sdm"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python module for Google Nest Device Access using the Smart Device Management API";
-+    homepage = "https://github.com/allenporter/python-google-nest-sdm";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 102b8b1d2ee9..0118ecc4ec3d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3264,6 +3264,8 @@ in {
- 
-   google-i18n-address = callPackage ../development/python-modules/google-i18n-address { };
- 
-+  google-nest-sdm = callPackage ../development/python-modules/google-nest-sdm { };
-+
-   googlemaps = callPackage ../development/python-modules/googlemaps { };
- 
-   google-pasta = callPackage ../development/python-modules/google-pasta { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 1d10fa3f796e..ff1e664889c2 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -560,7 +560,7 @@
+     "neato" = ps: with ps; [ aiohttp-cors pybotvac ];
+     "nederlandse_spoorwegen" = ps: with ps; [ nsapi ];
+     "ness_alarm" = ps: with ps; [ nessclient ];
+-    "nest" = ps: with ps; [ aiohttp-cors ha-ffmpeg python-nest ]; # missing inputs: google-nest-sdm
++    "nest" = ps: with ps; [ aiohttp-cors google-nest-sdm ha-ffmpeg python-nest ];
+     "netatmo" = ps: with ps; [ pyturbojpeg aiohttp-cors hass-nabucasa pyatmo ];
+     "netdata" = ps: with ps; [ netdata ];
+     "netgear" = ps: with ps; [ ]; # missing inputs: pynetgear
