@@ -1,82 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.libpyvivotek: init at 0.4.0
-Date: Sat, 20 Nov 2021 20:27:37 +0000
-Message-ID: <146796.patch.d66a25e89bca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component-packages
+Date: Sat, 20 Nov 2021 20:27:38 +0000
+Message-ID: <146796.patch.11d5edb4d1c9@nixpkgs.nixlore.dev>
 In-Reply-To: <146796@nixpkgs.nixlore.dev>
 References: <146796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146796/commits/d66a25e89bcadb6c9bde040d03ee1bf698c05590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146796/commits/11d5edb4d1c9ec3a07ff75d1a2e67ac4e05e0b23
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libpyvivotek/default.nix   | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/libpyvivotek/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/libpyvivotek/default.nix b/pkgs/development/python-modules/libpyvivotek/default.nix
-new file mode 100644
-index 000000000000..db9f14a5a80a
---- /dev/null
-+++ b/pkgs/development/python-modules/libpyvivotek/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
-+, requests
-+, vcrpy
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "libpyvivotek";
-+  version = "0.4.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "HarlemSquirrel";
-+    repo = "python-vivotek";
-+    rev = "v${version}";
-+    sha256 = "pNlnGpDjdYE7Lxog8GGZV+UZZmfmt5bwHof5LngPQjg=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    requests
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    vcrpy
-+  ];
-+
-+  pythonImportsCheck = [
-+    "libpyvivotek"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python Library for Vivotek IP Cameras";
-+    homepage = "https://github.com/HarlemSquirrel/python-vivotek";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 87b06b9eb148..cbde61c0f3cc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4354,6 +4354,8 @@ in {
- 
-   libpyfoscam = callPackage ../development/python-modules/libpyfoscam { };
- 
-+  libpyvivotek = callPackage ../development/python-modules/libpyvivotek { };
-+
-   libredwg = toPythonModule (pkgs.libredwg.override {
-     enablePython = true;
-     inherit (self) python libxml2;
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index a84ad21775fc..5fa8790bb200 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -942,7 +942,7 @@
+     "viaggiatreno" = ps: with ps; [ ];
+     "vicare" = ps: with ps; [ pyvicare ];
+     "vilfo" = ps: with ps; [ vilfo-api-client ];
+-    "vivotek" = ps: with ps; [ ]; # missing inputs: libpyvivotek
++    "vivotek" = ps: with ps; [ libpyvivotek ];
+     "vizio" = ps: with ps; [ pyvizio ];
+     "vlc" = ps: with ps; [ python-vlc ];
+     "vlc_telnet" = ps: with ps; [ ]; # missing inputs: aiovlc
