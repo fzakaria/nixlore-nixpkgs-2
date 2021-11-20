@@ -1,17 +1,20 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fprintd-tod: fix the build
-Date: Sat, 20 Nov 2021 10:30:33 +0000
-Message-ID: <146737.c974628921@nixpkgs.nixlore.dev>
-In-Reply-To: <146737@nixpkgs.nixlore.dev>
-References: <146737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] afterstep: fix build on upcoming binutils-2.36
+Date: Sat, 20 Nov 2021 10:40:13 +0000
+Message-ID: <146741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146737#issuecomment-974628921
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146741
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure if I understood the request correctly. Do I have to move the override into a separate file? (I see similar overrides in the same file btw, didn't know it's not allowed)
+Without the change build fails on binutils-2.36 as:
 
-It's allowed but I think it's a bit better to put it in a separate file, since it's not really a temporary override but more of a separate package.
+    ar clq libAfterBase.a ashash.o ...
+    ar: libdeps specified more than once
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146741
+base-commit: a03719be2e676041847e1b59dafa8ab668fa2d2a
