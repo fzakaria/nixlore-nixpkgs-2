@@ -1,19 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pytomlpp: 0.3.5 -> v1.0.6
-Date: Sat, 20 Nov 2021 18:57:01 +0000
-Message-ID: <146414.r811851671@nixpkgs.nixlore.dev>
-In-Reply-To: <146414@nixpkgs.nixlore.dev>
-References: <146414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.py-nightscout: init at 1.3.2
+Date: Sat, 20 Nov 2021 18:59:48 +0000
+Message-ID: <146362.c974696142@nixpkgs.nixlore.dev>
+In-Reply-To: <146362@nixpkgs.nixlore.dev>
+References: <146362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146414#pullrequestreview-811851671
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146362#issuecomment-974696142
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 146362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-if you name your commits python39Packages.pytomlpp ofborg will build the package.
+  3 packages built:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+- home-assistant
+- python38Packages.py-nightscout
+- python39Packages.py-nightscout
