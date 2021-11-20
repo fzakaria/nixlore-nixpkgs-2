@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreboot-toolchain: Add other target architectures
-Date: Sat, 20 Nov 2021 02:00:46 +0000
-Message-ID: <146712.merged.1637373646@nixpkgs.nixlore.dev>
-In-Reply-To: <146712@nixpkgs.nixlore.dev>
-References: <146712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nixos-generate-config: add networkmanager to template
+Date: Sat, 20 Nov 2021 02:02:40 +0000
+Message-ID: <146642.c974574238@nixpkgs.nixlore.dev>
+In-Reply-To: <146642@nixpkgs.nixlore.dev>
+References: <146642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146712
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146642#issuecomment-974574238
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dc1154ea9c76bb5eb9738e4aec3e0969f4977e2.
+> Speaking of user experience, could you also consider implementing #146226? (Or should it be a separate PR?)
+
+done
