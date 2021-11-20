@@ -1,36 +1,32 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pywlroots: 0.14.9 -> 0.14.11
-Date: Sat, 20 Nov 2021 09:53:37 +0000
-Message-ID: <146739.patch.51556957bfc4@nixpkgs.nixlore.dev>
-In-Reply-To: <146739@nixpkgs.nixlore.dev>
-References: <146739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] libisl: Make derivations generic, add 0.24
+Date: Sat, 20 Nov 2021 09:54:38 +0000
+Message-ID: <146693.rc753657754@nixpkgs.nixlore.dev>
+In-Reply-To: <146693.patch.b35312f538f0@nixpkgs.nixlore.dev>
+References: <146693@nixpkgs.nixlore.dev> <146693.patch.b35312f538f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146739/commits/51556957bfc4ea84bc837143c13e9e45e55d82fb
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146693#discussion_r753657754
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywlroots/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/isl/0.20.0.nix b/pkgs/development/libraries/isl/0.20.0.nix
+> @@ -1,29 +1,16 @@
+> [...]
+> -  buildInputs = [ gmp ];
+> +{ callPackage, lib, stdenv, fetchurl, gmp }:
+>  
+> +callPackage ./generic.nix rec {
+> +  version = "0.20";
+> +  urls = [
+> +    "mirror://sourceforge/libisl/libisl-${version}.tar.xz"
+> +    "https://libisl.sourceforge.io/libisl-${version}.tar.xz"
 
-diff --git a/pkgs/development/python-modules/pywlroots/default.nix b/pkgs/development/python-modules/pywlroots/default.nix
-index ab7a8777a243..a35132ade3f6 100644
---- a/pkgs/development/python-modules/pywlroots/default.nix
-+++ b/pkgs/development/python-modules/pywlroots/default.nix
-@@ -17,11 +17,11 @@
- 
- buildPythonPackage rec {
-   pname = "pywlroots";
--  version = "0.14.9";
-+  version = "0.14.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "jzHh5ubonn6pCaOp+Dnr7tA9n5DdZ28hBM+03jZZlvc=";
-+    sha256 = "Ey1B3tx6UufxZs8I64vaoPSNC+4LGdcPuyKrLBHxZa8=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+```suggestion
+    "mirror://sourceforge/libisl/isl-${version}.tar.xz"
+    "https://libisl.sourceforge.io/isl-${version}.tar.xz"
+```
+
+same goes for the others, I think
