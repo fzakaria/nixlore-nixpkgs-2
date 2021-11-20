@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nextcloud22: 22.2.2 -> 22.2.3
-Date: Sat, 20 Nov 2021 22:21:45 +0000
-Message-ID: <146482.merged.1637446905@nixpkgs.nixlore.dev>
-In-Reply-To: <146482@nixpkgs.nixlore.dev>
-References: <146482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-21.05 2021-11-16
+Date: Sat, 20 Nov 2021 22:43:25 +0000
+Message-ID: <146260.merged.1637448205@nixpkgs.nixlore.dev>
+In-Reply-To: <146260@nixpkgs.nixlore.dev>
+References: <146260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146482
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146260
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 2c441a5b8c6e843e2dc660e1874ba52a9b8a4458.
+Merged into release-21.05 as d5b65f812cd4f5a8fa74b406075b59a46f1cfd98.
