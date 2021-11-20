@@ -1,19 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ookla-speedtest: fix syntax error when evaling on unsupported platforms
-Date: Sat, 20 Nov 2021 07:22:01 +0000
-Message-ID: <146695.r811807515@nixpkgs.nixlore.dev>
-In-Reply-To: <146695@nixpkgs.nixlore.dev>
-References: <146695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "libfprint-tod: 1.90.7 -> 1.94.1"
+Date: Sat, 20 Nov 2021 07:25:43 +0000
+Message-ID: <146733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146695#pullrequestreview-811807515
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146733
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#146673
 
-LGTM
+https://github.com/NixOS/nixpkgs/pull/144843
 
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146733
+base-commit: 145cdd6e7e6fce0f973ffe48eac53a18d2f9eb19
