@@ -1,50 +1,19 @@
-From: "Andrew Abbott" <andrew@mirx.dev>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Revert "sd-image-aarch64: Add console command line for Rock[Pro]64"
-Date: Sat, 20 Nov 2021 02:44:34 +0000
-Message-ID: <146725.patch.9fe548d20865@nixpkgs.nixlore.dev>
-In-Reply-To: <146725@nixpkgs.nixlore.dev>
-References: <146725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Fix shellcheck SC2148 and SC1008
+Date: Sat, 20 Nov 2021 02:46:02 +0000
+Message-ID: <146601.rc753623698@nixpkgs.nixlore.dev>
+In-Reply-To: <146601.rc753598220@nixpkgs.nixlore.dev>
+References: <146601@nixpkgs.nixlore.dev> <146601.rc753598220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146725/commits/9fe548d20865772cddf25d07ab2d98733d204d78
-X-GitHub-Login: mirrexagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146601#discussion_r753623698
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to complications with how consoles currently work in NixOS, this may
-not work as expected in all cases. For now, we'll leave this change out.
+> diff --git a/pkgs/os-specific/linux/apparmor/fix-rc.apparmor.functions.sh b/pkgs/os-specific/linux/apparmor/fix-rc.apparmor.functions.sh
+> @@ -1,3 +1,4 @@
+> +# shellcheck shell=bash
 
-This means that the generic AArch64 image needs to be modified to get
-console output on RockPro64 and Rock64:
-
-Mount the root partition (the larger one) on a PC, edit
-boot/extlinux/extlinux.conf and replace
-  console=ttyS0,115200n8
-with
-  console=ttyS2,1500000n8
-
-It is probably also needed in the NixOS system configuration under
-`boot.kernelParams`.
-
-See discussion at https://github.com/NixOS/nixpkgs/pull/146725#discussion_r753626276
----
- nixos/modules/installer/sd-card/sd-image-aarch64.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/nixos/modules/installer/sd-card/sd-image-aarch64.nix b/nixos/modules/installer/sd-card/sd-image-aarch64.nix
-index beaa639f6ff2..165e2aac27b4 100644
---- a/nixos/modules/installer/sd-card/sd-image-aarch64.nix
-+++ b/nixos/modules/installer/sd-card/sd-image-aarch64.nix
-@@ -14,10 +14,9 @@
-   boot.consoleLogLevel = lib.mkDefault 7;
- 
-   # The serial ports listed here are:
--  # - ttyS2: for RockPro64 and Rock64 (1500000 baud to match the bootloader)
-   # - ttyS0: for Tegra (Jetson TX1)
-   # - ttyAMA0: for QEMU's -machine virt
--  boot.kernelParams = [ "console=ttyS2,1500000n8" "console=ttyS0,115200n8" "console=ttyAMA0,115200n8" "console=tty0" ];
-+  boot.kernelParams = ["console=ttyS0,115200n8" "console=ttyAMA0,115200n8" "console=tty0"];
- 
-   sdImage = {
-     populateFirmwareCommands = let
+Re. your suggested change, why should this script be treated as `sh`?
