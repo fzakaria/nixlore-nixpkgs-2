@@ -1,23 +1,15 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcolor3 not working on wayland
-Date: Sat, 20 Nov 2021 00:22:51 +0000
-Message-ID: <146670.c974554687@nixpkgs.nixlore.dev>
-In-Reply-To: <146670@nixpkgs.nixlore.dev>
-References: <146670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g933-utils: 2019-08-04 -> 2021-11-19, fix build
+Date: Sat, 20 Nov 2021 00:26:08 +0000
+Message-ID: <146707.merged.1637367968@nixpkgs.nixlore.dev>
+In-Reply-To: <146707@nixpkgs.nixlore.dev>
+References: <146707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146670#issuecomment-974554687
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146707
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so I tried this. Same error message.
-
-```
-  xdg.portal.enable = true;
-  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-  xdg.portal.wlr.enable = true;
-```
-
-I also tried adding`xdg.portal.gtkUsePortal = true;`, but no change.
+Merged into master as 4ee794643664839b74419cb6b50bf541479837c9.
