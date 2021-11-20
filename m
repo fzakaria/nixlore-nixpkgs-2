@@ -1,30 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: enable vlc_telnet tests
-Date: Sat, 20 Nov 2021 20:43:51 +0000
-Message-ID: <146800.patch.96d27b27c5d5@nixpkgs.nixlore.dev>
-In-Reply-To: <146800@nixpkgs.nixlore.dev>
-References: <146800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.libpyvivotek: init at 0.4.0
+Date: Sat, 20 Nov 2021 20:44:03 +0000
+Message-ID: <146796.c974708862@nixpkgs.nixlore.dev>
+In-Reply-To: <146796@nixpkgs.nixlore.dev>
+References: <146796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146800/commits/96d27b27c5d50e08b44adf5a2bd81f8dcf5200c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146796#issuecomment-974708862
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 146796` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 688afc5baa0a..8612415dd073 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -723,6 +723,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "vesync"
-     "vilfo"
-     "vizio"
-+    "vlc_telnet"
-     "voicerss"
-     "volumio"
-     # disabled, becaused AttributeError: <class 'vultr.vultr.Vultr'> does not have the attribute 'server_list'
+  2 packages built:
+
+- python38Packages.libpyvivotek
+- python39Packages.libpyvivotek
