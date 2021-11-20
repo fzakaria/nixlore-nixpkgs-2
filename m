@@ -1,52 +1,31 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `python3Packages.frozendict` is failing its tests on darwin
-Date: Sat, 20 Nov 2021 14:56:15 +0000
-Message-ID: <146765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] czkawka: 3.2.0 -> 3.3.0
+Date: Sat, 20 Nov 2021 14:56:34 +0000
+Message-ID: <146757.rc753682689@nixpkgs.nixlore.dev>
+In-Reply-To: <146757.patch.cf4d43c1c556@nixpkgs.nixlore.dev>
+References: <146757@nixpkgs.nixlore.dev> <146757.patch.cf4d43c1c556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146765
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146757#discussion_r753682689
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The tests for `python3Packages.frozendict` are currently failing on darwin and I don't think it's just a test issue and it may not be an upstream issue. Upstream cannot reproduce: https://github.com/Marco-Sulla/python-frozendict/issues/37 (ignore issue title, upstream renamed it)
+> diff --git a/pkgs/tools/misc/czkawka/default.nix b/pkgs/tools/misc/czkawka/default.nix
+> @@ -36,10 +36,20 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +    if [[ "$("$out/bin/${pname}_cli" --version)" == "${pname} ${version}" ]]; then
+> +      echo '${pname} smoke check passed'
+> +    else
+> +      echo '${pname} smoke check failed'
+> +      return 1
+> +    fi
+> +  '';
+> +
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Be on darwin (tested x86_64, macos 10.15)
-2. Have a current `nixpkgs`
-3. Set `doCheck = false` in `pkgs/development/python-modules/frozendict/default.nix`
-4. Running the test suite is overkill to exhibit the issue, simply:
-```
-$ NIX_PATH="nixpkgs=$(pwd)" nix-shell -p python38Packages.frozendict --pure
-[nix-shell:~/nixpkgs]$ python
-Python 3.8.12 (default, Nov  6 2021, 01:30:52) 
-[Clang 7.1.0 (tags/RELEASE_710/final)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> import frozendict
->>> frozendict.c_ext
-True
->>> import pickle
->>> pickle.dumps(frozendict.frozendict({1:2}))
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-_pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
-```
-### Additional context
-A valid way forward could be to simply disable these tests on darwin, because I gather the python-only variant of this package exhibits this same behaviour and so many/most people who just do a naive `pip install frozendict` just get this behaviour anyway. _Alternatively_ we could disable building the c extension entirely on darwin in case some downstream code gets confused by `frozendict.c_ext` being `True` yet pickling not working properly.
+:heart: I like this smoke check! It should also run the `preInstallCheck` / `postInstallCheck` hooks since this is overriding `installCheckPhase`. See https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md.
 
-### Notify maintainers
-@NixOS/darwin-maintainers
+You could also just use `postInstallCheck` to avoid overriding `installCheckPhase` -- I think the default `installCheckPhase` will try to run `make installcheck` though, so it's probably better to override it.
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: python3Packages.frozendict
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/146765
+*Outside of this PR*: I wonder if it would be useful to generalize something like this into a hook. I've noticed a bunch of packages where the version number didn't get set properly and this is just a nice sanity check to have in general.
