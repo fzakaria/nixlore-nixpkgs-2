@@ -1,13 +1,13 @@
-From: "mathisloge" <mathisloge@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mapnik: 3.1.0 -> unstable-2022-04-14
-Date: Sat, 20 Nov 2021 12:00:49 +0000
-Message-ID: <146039.rc753668074@nixpkgs.nixlore.dev>
-In-Reply-To: <146039.patch.87c97a08e496@nixpkgs.nixlore.dev>
-References: <146039@nixpkgs.nixlore.dev> <146039.patch.87c97a08e496@nixpkgs.nixlore.dev>
+Date: Sat, 20 Nov 2021 12:33:52 +0000
+Message-ID: <146039.rc753670916@nixpkgs.nixlore.dev>
+In-Reply-To: <146039.rc753668074@nixpkgs.nixlore.dev>
+References: <146039@nixpkgs.nixlore.dev> <146039.rc753668074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146039#discussion_r753668074
-X-GitHub-Login: mathisloge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146039#discussion_r753670916
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > ++pkg_check_modules(harfbuzz REQUIRED IMPORTED_TARGET harfbuzz)
 > ++list(APPEND MAPNIK_OPTIONAL_LIBS PkgConfig::harfbuzz)
 
-With https://github.com/mapnik/mapnik/pull/4270 merged, you can pass `CMAKE_DISABLE_FIND_PACKAGE_harfbuzz=OFF` to the configure call to disable `find_packge(harfbuzz)` and force pkg-config therefore. So the patch can be removed after that.
-
-See https://cmake.org/cmake/help/latest/command/find_package.html#config-mode-search-procedure (at the bottom of the section) for more info.
+That's nice!
+Any chance we'd get a new mapnik release anytime soon? Using master in Nixpkgs is usually only done for special cases, e.g. when the last stable release is broken/unsecure.
