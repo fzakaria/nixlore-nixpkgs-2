@@ -1,49 +1,65 @@
 From: "Andrew Abbott" <andrew@mirx.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] ubootRockPro64: Install u-boot-rockchip.bin
-Date: Sat, 20 Nov 2021 02:44:29 +0000
-Message-ID: <146725.patch.664cc4373c00@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] ubootRockPro64: build SPI image
+Date: Sat, 20 Nov 2021 02:44:30 +0000
+Message-ID: <146725.patch.1b365f530b7d@nixpkgs.nixlore.dev>
 In-Reply-To: <146725@nixpkgs.nixlore.dev>
 References: <146725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146725/commits/664cc4373c00004d91c0dfe86c0925c6556816de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146725/commits/1b365f530b7d285e75b6a7d60f0316efa3067f91
 X-GitHub-Login: mirrexagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a combined TPL+SPL+U-Boot Proper SD/MMC image, to be flashed to
-sector 64 of an SD card or eMMC module, eg.
+In addition to the existing SD/eMMC U-Boot TPL/SPL image (idbloader.img),
+build an SPI-compatible image (spi-idbloader.img).
 
-sudo dd if=u-boot-rockchip.bin of=/dev/sdX seek=64
+On the ROCKPro64, spi-idbloader.img needs to be at offset 0x0 in the
+SPI flash, and u-boot.itb (U-Boot proper) needs to be at 0x60000.
+This value comes from comes from `u-boot,spl-payload-offset` in
+`arch/arm/dts/rk3399-rockpro64-u-boot.dtsi`, see
+https://source.denx.de/u-boot/u-boot/-/blob/v2021.10/arch/arm/dts/rk3399-rockpro64-u-boot.dtsi#L14
 
-The old idbloader.img and u-boot.itb files are still produced.
+One way to flash this is:
+- Prepare a GPT-formatted SD card, with a single FAT32 partition
+  starting at sector 32768 (to leave space for U-Boot before it).
+- Put spi-idbloader.img and u-boot.itb on the FAT32 partition.
+- Write U-Boot to the SD card as per
+  https://nixos.wiki/wiki/NixOS_on_ARM/PINE64_ROCKPro64
+- Plug the SD card into the ROCKPro64 and boot.
+- Press any key during boot to stop autoboot.
+- Run these commands at the U-Boot prompt:
 
-See:
-- The Flashing section of https://source.denx.de/u-boot/u-boot/-/blob/v2021.10/doc/board/rockchip/rockchip.rst
-- The commit that introduced this: https://source.denx.de/u-boot/u-boot/-/commit/79030a486128bdb6888059113711a6ae66ff89c5
+sf probe
+load mmc 1 $kernel_addr_r spi-idbloader.img
+sf update $kernel_addr_r 0 $filesize
+load mmc 1 $kernel_addr_r u-boot.itb
+sf update $kernel_addr_r 0x60000 $filesize
+reset
+
+If all went well, the board will boot into U-Boot from the SPI flash.
+
+Other references:
+- https://source.denx.de/u-boot/u-boot/-/blob/v2021.10/doc/board/rockchip/rockchip.rst
+- https://github.com/sigmaris/u-boot/wiki/RockPro64-boot-sequence
 ---
- pkgs/misc/uboot/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/misc/uboot/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 2d234aa9e003..d431f62c06d1 100644
+index d431f62c06d1..56bf03477353 100644
 --- a/pkgs/misc/uboot/default.nix
 +++ b/pkgs/misc/uboot/default.nix
-@@ -424,7 +424,6 @@ in {
-   };
- 
-   ubootRockPro64 = buildUBoot {
--    extraMakeFlags = [ "all" "u-boot.itb" ];
-     extraPatches = [
-       # https://patchwork.ozlabs.org/project/uboot/list/?series=237654&archive=both&state=*
-       (fetchpatch {
-@@ -435,7 +434,7 @@ in {
+@@ -434,7 +434,10 @@ in {
      defconfig = "rockpro64-rk3399_defconfig";
      extraMeta.platforms = ["aarch64-linux"];
      BL31="${armTrustedFirmwareRK3399}/bl31.elf";
--    filesToInstall = [ "u-boot.itb" "idbloader.img"];
-+    filesToInstall = [ "u-boot-rockchip.bin" "u-boot.itb" "idbloader.img" ];
+-    filesToInstall = [ "u-boot-rockchip.bin" "u-boot.itb" "idbloader.img" ];
++    filesToInstall = [ "u-boot-rockchip.bin" "u-boot.itb" "idbloader.img" "spi-idbloader.img" ];
++    postBuild = ''
++      ./tools/mkimage -n rk3399 -T rkspi -d tpl/u-boot-tpl.bin:spl/u-boot-spl.bin spi-idbloader.img
++    '';
    };
  
    ubootROCPCRK3399 = buildUBoot {
