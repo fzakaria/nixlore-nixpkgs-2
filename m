@@ -1,84 +1,41 @@
-From: "Pasquale" <p3dimaria@hotmail.it>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightly: init at 0.4.1
-Date: Sat, 20 Nov 2021 17:09:20 +0000
-Message-ID: <146774.patch.7316de9ce5a1@nixpkgs.nixlore.dev>
-In-Reply-To: <146774@nixpkgs.nixlore.dev>
-References: <146774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jami-*: 20211005.2.251ac7d -> 20211104.2.e80361d
+Date: Sat, 20 Nov 2021 17:10:32 +0000
+Message-ID: <146775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146774/commits/7316de9ce5a1c09ffa48ba7c6d9099d37d89deed
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146775
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plasma-5/3rdparty/lightly/default.nix     | 46 +++++++++++++++++++
- pkgs/desktops/plasma-5/default.nix            |  1 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/desktops/plasma-5/3rdparty/lightly/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/plasma-5/3rdparty/lightly/default.nix b/pkgs/desktops/plasma-5/3rdparty/lightly/default.nix
-new file mode 100644
-index 000000000000..39be6c63f1e3
---- /dev/null
-+++ b/pkgs/desktops/plasma-5/3rdparty/lightly/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, cmake
-+, extra-cmake-modules
-+, kdecoration
-+, kcoreaddons
-+, kguiaddons
-+, kconfigwidgets
-+, kwindowsystem
-+, kiconthemes
-+, qtx11extras
-+}:
-+
-+mkDerivation rec{
-+  pname = "lightly";
-+  version = "0.4.1";
-+  src = fetchFromGitHub {
-+    owner = "Luwx";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "k1fEZbhzluNlAmj5s/O9X20aCVQxlWQm/Iw/euX7cmI=";
-+  };
-+
-+  extraCmakeFlags=["-DBUILD_TESTING=OFF"];
-+
-+  nativeBuildInputs = [ cmake extra-cmake-modules ];
-+
-+  buildInputs = [
-+    kcoreaddons
-+    kguiaddons
-+    kconfigwidgets
-+    kwindowsystem
-+    kiconthemes
-+    qtx11extras
-+    kdecoration
-+  ];
-+
-+  meta = with lib; {
-+    description = "A modern style for qt applications";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ pasqui23 ];
-+    homepage = "https://github.com/Luwx/Lightly/";
-+    inherit (kwindowsystem.meta) platforms;
-+  };
-+}
-diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
-index 8abf2b37dbec..e959b02996da 100644
---- a/pkgs/desktops/plasma-5/default.nix
-+++ b/pkgs/desktops/plasma-5/default.nix
-@@ -160,6 +160,7 @@ let
-         kwin-tiling = callPackage ./3rdparty/kwin/scripts/tiling.nix { };
-         krohnkite = callPackage ./3rdparty/kwin/scripts/krohnkite.nix { };
-         krunner-symbols = callPackage ./3rdparty/addons/krunner-symbols.nix { };
-+        lightly = callPackage ./3rdparty/lightly { };
-         parachute = callPackage ./3rdparty/kwin/scripts/parachute.nix { };
-       };
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I don't know how to update pjsip-jami with scripts.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146775
+base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
