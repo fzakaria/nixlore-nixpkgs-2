@@ -1,28 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] retroArchCores: remove, retroarchFull: init, retroarch: use fixed paths on "libretro_info_path"
-Date: Sat, 20 Nov 2021 00:40:12 +0000
-Message-ID: <146714.rc753607228@nixpkgs.nixlore.dev>
-In-Reply-To: <146714.patch.cbcd3d6c8588@nixpkgs.nixlore.dev>
-References: <146714@nixpkgs.nixlore.dev> <146714.patch.cbcd3d6c8588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sanic: skip tests on all archs
+Date: Sat, 20 Nov 2021 00:41:10 +0000
+Message-ID: <146706.c974558969@nixpkgs.nixlore.dev>
+In-Reply-To: <146706@nixpkgs.nixlore.dev>
+References: <146706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146714#discussion_r753607228
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146706#issuecomment-974558969
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -32867,6 +32776,10 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) AppKit Foundation;
->    };
->  
-> +  wrapRetroArch = { retroarch }: callPackage ../misc/emulators/retroarch/wrapper.nix {
-> +    inherit retroarch;
-> +  };
-> +
->    retroarch = wrapRetroArch { retroarch = retroarchBare; };
+I'm still getting a lot of failures on macos 10.15:
 
-Maybe we could also include a `retroarchFull` derivation that is `retroarch` + all available `libretro` cores. This would make it easier for newbies who are starting on Nix on how to get a working RetroArch setup.
-
-WDYT :thinking: ?
+```
+builder for '/nix/store/rqz1bs1c21nv7srhgixgnaqrl5vqbbrr-python3.8-sanic-21.9.1.drv' failed with exit code 2; last 10 log lines:
+           - tests/test_server_events.py:48 test_single_listener[after_server_stop]
+           - tests/test_server_events.py:59 test_register_listener[after_server_start]
+           - tests/test_server_events.py:59 test_register_listener[before_server_stop]
+           - tests/test_server_events.py:59 test_register_listener[after_server_stop]
+           - tests/test_server_events.py:74 test_all_listeners
+           - tests/test_server_events.py:85 test_all_listeners_as_convenience
+           - tests/test_server_events.py:97 test_trigger_before_events_create_server
+           - tests/test_server_events.py:186 test_missing_startup_raises_exception
+         2 error
+        75 deselected
+```
