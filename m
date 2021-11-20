@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: remove redundant ipv6.ip6-privacy
-Date: Fri, 19 Nov 2021 23:31:52 +0000
-Message-ID: <139337.c974539259@nixpkgs.nixlore.dev>
-In-Reply-To: <139337@nixpkgs.nixlore.dev>
-References: <139337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: use structural settings
+Date: Sat, 20 Nov 2021 12:51:46 +0000
+Message-ID: <139075.r811827597@nixpkgs.nixlore.dev>
+In-Reply-To: <139075@nixpkgs.nixlore.dev>
+References: <139075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139337#issuecomment-974539259
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139075#pullrequestreview-811827597
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-139337-to-release-21.05 origin/release-21.05
-cd .worktree/backport-139337-to-release-21.05
-git checkout -b backport-139337-to-release-21.05
-ancref=$(git merge-base 56e7135fde78b5e3cb3f96c2e107978ad3a666f5 31759dc4b74e667462b98b41e031fc2362d10428)
-git cherry-pick -x $ancref..31759dc4b74e667462b98b41e031fc2362d10428
-```
+Big 👍 for making the settings consistent with the nix manual and for using a much nicer way of specifying them. However I am not sure if this should go into the 21.11 release or if we should wait for 22.05. In any case we should probably wait for the branch-off and backport to 21.11 if necessary
+
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
