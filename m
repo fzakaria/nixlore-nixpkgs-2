@@ -1,43 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] czkawka: add testVersion
-Date: Sat, 20 Nov 2021 12:51:23 +0000
-Message-ID: <146757.patch.cf4d43c1c556@nixpkgs.nixlore.dev>
-In-Reply-To: <146757@nixpkgs.nixlore.dev>
-References: <146757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sanic: skip tests on all archs
+Date: Sat, 20 Nov 2021 12:53:40 +0000
+Message-ID: <146706.c974646086@nixpkgs.nixlore.dev>
+In-Reply-To: <146706@nixpkgs.nixlore.dev>
+References: <146706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146757/commits/cf4d43c1c556b227718e5d56c9245b9929fc8da0
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146706#issuecomment-974646086
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/czkawka/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Confirmed. Don't know why I didn't think of this. Darwin's sandboxing inadequacy continues to cause pain.
 
-diff --git a/pkgs/tools/misc/czkawka/default.nix b/pkgs/tools/misc/czkawka/default.nix
-index 24f3e8fd743c..f2a046322d80 100644
---- a/pkgs/tools/misc/czkawka/default.nix
-+++ b/pkgs/tools/misc/czkawka/default.nix
-@@ -8,6 +8,8 @@
- , gdk-pixbuf
- , atk
- , gtk3
-+, testVersion
-+, czkawka
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -36,6 +38,11 @@ rustPlatform.buildRustPackage rec {
-     gtk3
-   ];
- 
-+  passthru.tests.version = testVersion {
-+    package = czkawka;
-+    command = "czkawka_cli --version";
-+  };
-+
-   meta = with lib; {
-     description = "A simple, fast and easy to use app to remove unnecessary files from your computer";
-     homepage = "https://github.com/qarmin/czkawka";
+I wonder whether a `DYLD_INSERT_LIBRARIES` interposing trick similar to `libredirect` (except intercepting network calls) might help this kind of situation. It would simply need to perform a pseudorandom remapping of port numbers based on a seed value specified in another environment variable.
