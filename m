@@ -1,80 +1,114 @@
 From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] asusctl: init at 4.3.0
-Date: Sat, 20 Nov 2021 12:02:30 +0000
-Message-ID: <146751.patch.c41767083f39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/asusd: init
+Date: Sat, 20 Nov 2021 12:02:31 +0000
+Message-ID: <146751.patch.67df18184c95@nixpkgs.nixlore.dev>
 In-Reply-To: <146751@nixpkgs.nixlore.dev>
 References: <146751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146751/commits/c41767083f39ba92e9c5a5c05fbd22cac49b5942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146751/commits/67df18184c95f72b0e2e351529d996d58cd1cffa
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/asusctl/default.nix | 41 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/os-specific/linux/asusctl/default.nix
+ nixos/modules/module-list.nix         |  1 +
+ nixos/modules/services/misc/asusd.nix | 76 +++++++++++++++++++++++++++
+ 2 files changed, 77 insertions(+)
+ create mode 100644 nixos/modules/services/misc/asusd.nix
 
-diff --git a/pkgs/os-specific/linux/asusctl/default.nix b/pkgs/os-specific/linux/asusctl/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d961e2f683bd..9e68ddbe8d87 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -537,6 +537,7 @@
+   ./services/misc/airsonic.nix
+   ./services/misc/ankisyncd.nix
+   ./services/misc/apache-kafka.nix
++  ./services/misc/asusd.nix
+   ./services/misc/autofs.nix
+   ./services/misc/autorandr.nix
+   ./services/misc/bazarr.nix
+diff --git a/nixos/modules/services/misc/asusd.nix b/nixos/modules/services/misc/asusd.nix
 new file mode 100644
-index 000000000000..315a3d7fbb0f
+index 000000000000..f10cb0012000
 --- /dev/null
-+++ b/pkgs/os-specific/linux/asusctl/default.nix
-@@ -0,0 +1,41 @@
-+{ lib, fetchFromGitLab, rustPlatform
-+, pkg-config
-+, udev
-+}:
++++ b/nixos/modules/services/misc/asusd.nix
+@@ -0,0 +1,76 @@
++{ config, lib, pkgs, ... }:
 +
-+with rustPlatform;
++with lib;
++let
++  cfg = config.services.asusd;
++  tomlFormat = pkgs.formats.toml {};
++in
++{
++  options = {
++    services.asusd = {
++      enable = mkEnableOption ''
++        an interface for rootless control of system functions for Asus ROG-like laptops.
 +
-+buildRustPackage rec {
-+  pname = "asusctl";
-+  version = "4.3.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "asus-linux";
-+    repo = "asusctl";
-+    rev = version;
-+    hash = "sha256-s0y5oK079Mwg9RTbSbcW1jGjhRH0X/GnSPI1e/G8m1c=";
++        This will allow usage of <code>asusctl</code> to control hardware such as fan speeds, keyboard LEDs and graphics modes
++      '';
++      ledmodes = mkOption {
++        type = tomlFormat.type;
++        description = ''
++          <filename>asusd-ledmodes.toml</filename> as a Nix attribute set.
++          See <link xlink:href="https://gitlab.com/asus-linux/asusctl/-/blob/main/data/asusd-ledmodes.toml">asusd-ledmodes.toml</link> for examples.
++        '';
++        default = {};
++      };
++    };
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ udev ];
++  config = mkIf cfg.enable {
++    # Set the ledmodes to the packaged ledmodes by default.
++    services.asusd.ledmodes = mkDefault (
++      let
++        # Convert packaged asusd-ledmodes.toml to JSON.
++        json = pkgs.runCommand "asusd-ledmodes.json" {
++            nativeBuildInputs = [ pkgs.remarshal ];
++          } ''
++            toml2json "${pkgs.asusctl}/etc/asusd/asusd-ledmodes.toml" "$out"
++          '';
++        # Convert JSON to Nix attribute-set.
++        attrs = builtins.fromJSON (builtins.readFile json);
++      in attrs
++    );
 +
-+  cargoHash = "sha256-lKviCcwuJaLx+H9Qu6XXUFM3L99A4kgP1vR46hBhVRE=";
++    environment.systemPackages = with pkgs; [ asusctl ];
++    services.dbus.packages = with pkgs; [ asusctl ];
 +
-+  preInstall = ''
-+    # Install the data.
-+    # Let buildRustPackage handle installing build output in installPhase.
-+    make install \
-+      DESTDIR="$out" \
-+      INSTALL_PROGRAM=true \
-+      INSTALL_DATA="install -D -m 0444" \
-+      prefix=""
-+  '';
++    # Avoiding adding udev rules file of asusctl as-is due to the reference to systemd.
++    # services.udev.packages = with pkgs; [ asusctl ];
 +
-+  meta = with lib; {
-+    description = "A control daemon, CLI tools, and a collection of crates for interacting with ASUS ROG laptops.";
-+    homepage = https://gitlab.com/asus-linux/asusctl;
-+    license = with licenses; [ mpl20 ];
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ bobvanderlinden  ];
++    # See ${pkgs.asusctl}/lib/udev/rules.d/99-asusd.rules
++    services.udev.extraRules = ''
++      ACTION=="add|change", SUBSYSTEM=="input", ENV{ID_VENDOR_ID}=="0b05", ENV{ID_MODEL_ID}=="1[89][a-zA-Z0-9][a-zA-Z0-9]|193b", ENV{ID_TYPE}=="hid", TAG+="systemd", ENV{SYSTEMD_WANTS}="asusd.service"
++      ACTION=="add|remove", SUBSYSTEM=="input", ENV{ID_VENDOR_ID}=="0b05", ENV{ID_MODEL_ID}=="1[89][a-zA-Z0-9][a-zA-Z0-9]|193b", RUN+="${pkgs.systemd}/bin/systemctl restart asusd.service"
++    '';
++
++    environment.etc."asusd/asusd-ledmodes.toml".source = tomlFormat.generate "asusd-ledmodes.toml" cfg.ledmodes;
++
++    systemd.services.asusd = {
++      description = "Asus Control Daemon";
++      wantedBy = [ "multi-user.target" ];
++      wants = [ "dbus.socket" ];
++      environment.IS_SERVICE = "1";
++      unitConfig = {
++        StartLimitInterval = 200;
++        StartLimitBurst = 2;
++      };
++      serviceConfig = {
++        Type = "dbus";
++        BusName = "org.asuslinux.Daemon";
++        SELinuxContext = "system_u:system_r:unconfined_t:s0";
++        ExecStart = "${pkgs.asusctl}/bin/asusd";
++        ConfigurationDirectory = "asusd";
++        Restart = "always";
++        RestartSec = "1s";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a19c44b88d63..14878f4a7eb9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4687,6 +4687,8 @@ with pkgs;
- 
-   asunder = callPackage ../applications/audio/asunder { };
- 
-+  asusctl = callPackage ../os-specific/linux/asusctl { };
-+
-   autossh = callPackage ../tools/networking/autossh { };
- 
-   assh = callPackage ../tools/networking/assh { };
