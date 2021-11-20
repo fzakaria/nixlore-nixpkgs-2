@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screen sharing does not work on kde wayland + pipewire
-Date: Sat, 20 Nov 2021 16:11:37 +0000
-Message-ID: <145174.c974672565@nixpkgs.nixlore.dev>
-In-Reply-To: <145174@nixpkgs.nixlore.dev>
-References: <145174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patool: fix the non-use of hard-coded binary
+Date: Sat, 20 Nov 2021 16:13:37 +0000
+Message-ID: <145130.c974672846@nixpkgs.nixlore.dev>
+In-Reply-To: <145130@nixpkgs.nixlore.dev>
+References: <145130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145174#issuecomment-974672565
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145130#issuecomment-974672846
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-90% sure https://invent.kde.org/plasma/xdg-desktop-portal-kde/-/blob/master/src/waylandintegration.cpp#L452 does not get reached.
+I can extract .tar.bz2 and .tar.xz with the patool version of current nixos-unstable. What does this fix?
