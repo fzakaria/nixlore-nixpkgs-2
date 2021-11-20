@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plymouth: unstable-2020-12-07 -> unstable-2021-10-18
-Date: Sat, 20 Nov 2021 21:00:47 +0000
-Message-ID: <145395.c974710670@nixpkgs.nixlore.dev>
+Date: Sat, 20 Nov 2021 21:00:50 +0000
+Message-ID: <145395.merged.1637442050@nixpkgs.nixlore.dev>
 In-Reply-To: <145395@nixpkgs.nixlore.dev>
 References: <145395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145395#issuecomment-974710670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145395
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @jtojnar @samueldr for the inputs in this PR.
-
-Merging it.
+Merged into master as 4700fda2c037f256e59597effd83050b7b994cb9.
