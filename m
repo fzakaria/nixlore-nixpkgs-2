@@ -1,39 +1,285 @@
-From: "shikanime" <shikanime@users.noreply.github.com>
+From: "Shikanime Deva" <deva.shikanime@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.dbt-core: init at 1.0.0
-Date: Sat, 20 Nov 2021 15:56:26 +0000
-Message-ID: <146767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.dbt: init at 0.21.0
+Date: Sat, 20 Nov 2021 15:56:27 +0000
+Message-ID: <146767.patch.89a24cd3a93b@nixpkgs.nixlore.dev>
+In-Reply-To: <146767@nixpkgs.nixlore.dev>
+References: <146767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146767/commits/89a24cd3a93b03b6936da7b8e184e8188a0865de
 X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146767
-base-commit: 35de448c4530c562bfd0d1c2a2d0bf76d1d4e468
+ .../python-modules/dbt-bigquery/default.nix   | 39 +++++++++++++++++++
+ .../python-modules/dbt-core/default.nix       | 27 +++++++++++++
+ .../python-modules/dbt-postgres/default.nix   | 27 +++++++++++++
+ .../python-modules/dbt-redshift/default.nix   | 31 +++++++++++++++
+ .../python-modules/dbt-snowflake/default.nix  | 35 +++++++++++++++++
+ .../python-modules/dbt/default.nix            | 37 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 12 ++++++
+ 7 files changed, 208 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dbt-bigquery/default.nix
+ create mode 100644 pkgs/development/python-modules/dbt-core/default.nix
+ create mode 100644 pkgs/development/python-modules/dbt-postgres/default.nix
+ create mode 100644 pkgs/development/python-modules/dbt-redshift/default.nix
+ create mode 100644 pkgs/development/python-modules/dbt-snowflake/default.nix
+ create mode 100644 pkgs/development/python-modules/dbt/default.nix
+
+diff --git a/pkgs/development/python-modules/dbt-bigquery/default.nix b/pkgs/development/python-modules/dbt-bigquery/default.nix
+new file mode 100644
+index 000000000000..073b8473a99c
+--- /dev/null
++++ b/pkgs/development/python-modules/dbt-bigquery/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, pythonOlder
++, autopep8
++, protobuf
++, google-cloud-core
++, google-cloud-bigquery
++, google-api-core
++, googleapis-common-protos
++}:
++
++buildPythonPackage rec {
++  pname = "dbt-bigquery";
++  version = "0.21.0";
++
++  disabled = pythonOlder "3.7";
++
++  propagatedBuildInputs = [
++    autopep8
++    protobuf
++    google-cloud-core
++    google-cloud-bigquery
++    google-api-core
++    googleapis-common-protos
++  ];
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "276ced7e9e3cb22e5d7c14748384a5cf5d9002257c0ed50c0e075b68011bb6d0";
++  };
++
++  meta = with lib; {
++    description = "BigQuery adpter plugin for dbt";
++    homepage = "https://getdbt.com";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ shikanime ];
++  };
++}
+diff --git a/pkgs/development/python-modules/dbt-core/default.nix b/pkgs/development/python-modules/dbt-core/default.nix
+new file mode 100644
+index 000000000000..66995f328405
+--- /dev/null
++++ b/pkgs/development/python-modules/dbt-core/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, pythonOlder
++, autopep8
++}:
++
++buildPythonPackage rec {
++  pname = "dbt-core";
++  version = "0.21.0";
++
++  disabled = pythonOlder "3.7";
++
++  propagatedBuildInputs = [ autopep8 ];
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "276ced7e9e3cb22e5d7c14748384a5cf5d9002257c0ed50c0e075b68011bb6d0";
++  };
++
++  meta = with lib; {
++    description = "CLI tool for managing data transformation";
++    homepage = "https://getdbt.com";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ shikanime ];
++  };
++}
+diff --git a/pkgs/development/python-modules/dbt-postgres/default.nix b/pkgs/development/python-modules/dbt-postgres/default.nix
+new file mode 100644
+index 000000000000..5704b3f92f36
+--- /dev/null
++++ b/pkgs/development/python-modules/dbt-postgres/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, pythonOlder
++, autopep8
++}:
++
++buildPythonPackage rec {
++  pname = "dbt-postgres";
++  version = "0.21.0";
++
++  disabled = pythonOlder "3.7";
++
++  propagatedBuildInputs = [ autopep8 ];
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "276ced7e9e3cb22e5d7c14748384a5cf5d9002257c0ed50c0e075b68011bb6d0";
++  };
++
++  meta = with lib; {
++    description = "Postgres adpter plugin for dbt";
++    homepage = "https://getdbt.com";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ shikanime ];
++  };
++}
+diff --git a/pkgs/development/python-modules/dbt-redshift/default.nix b/pkgs/development/python-modules/dbt-redshift/default.nix
+new file mode 100644
+index 000000000000..f025f6e57c1f
+--- /dev/null
++++ b/pkgs/development/python-modules/dbt-redshift/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, pythonOlder
++, boto3
++, dbt-postgres
++}:
++
++buildPythonPackage rec {
++  pname = "dbt-redshift";
++  version = "0.21.0";
++
++  disabled = pythonOlder "3.7";
++
++  propagatedBuildInputs = [
++    boto3
++    dbt-postgres
++  ];
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "276ced7e9e3cb22e5d7c14748384a5cf5d9002257c0ed50c0e075b68011bb6d0";
++  };
++
++  meta = with lib; {
++    description = "Amazon Redshift adpter plugin for dbt";
++    homepage = "https://getdbt.com";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ shikanime ];
++  };
++}
+diff --git a/pkgs/development/python-modules/dbt-snowflake/default.nix b/pkgs/development/python-modules/dbt-snowflake/default.nix
+new file mode 100644
+index 000000000000..8479e40525b1
+--- /dev/null
++++ b/pkgs/development/python-modules/dbt-snowflake/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, pythonOlder
++, snowflake-connector-python
++, autopep8
++, requests
++, cryptography
++}:
++
++buildPythonPackage rec {
++  pname = "dbt-snowflake";
++  version = "0.21.0";
++
++  disabled = pythonOlder "3.7";
++
++  propagatedBuildInputs = [
++    autopep8
++    snowflake-connector-python
++    requests
++    cryptography
++  ];
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "276ced7e9e3cb22e5d7c14748384a5cf5d9002257c0ed50c0e075b68011bb6d0";
++  };
++
++  meta = with lib; {
++    description = "Snowflake adpter plugin for dbt";
++    homepage = "https://getdbt.com";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ shikanime ];
++  };
++}
+diff --git a/pkgs/development/python-modules/dbt/default.nix b/pkgs/development/python-modules/dbt/default.nix
+new file mode 100644
+index 000000000000..faed204ca2d9
+--- /dev/null
++++ b/pkgs/development/python-modules/dbt/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, pythonOlder
++, dbt-core
++, dbt-postgres
++, dbt-bigquery
++, dbt-redshift
++, dbt-snowflake
++}:
++
++buildPythonPackage rec {
++  pname = "dbt";
++  version = "0.21.0";
++
++  disabled = pythonOlder "3.7";
++
++  propagatedBuildInputs = [
++    dbt-core
++    dbt-postgres
++    dbt-bigquery
++    dbt-redshift
++    dbt-snowflake
++  ];
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "276ced7e9e3cb22e5d7c14748384a5cf5d9002257c0ed50c0e075b68011bb6d0";
++  };
++
++  meta = with lib; {
++    description = "CLI tool for managing data transformation";
++    homepage = "https://getdbt.com";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ shikanime ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e9f377f58584..5c4c17d4d40a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2115,6 +2115,18 @@ in {
+ 
+   dbfread = callPackage ../development/python-modules/dbfread { };
+ 
++  dbt = callPackage ../development/python-modules/dbt { };
++
++  dbt-core = callPackage ../development/python-modules/dbt-core { };
++
++  dbt-postgres = callPackage ../development/python-modules/dbt-postgres { };
++
++  dbt-bigquery = callPackage ../development/python-modules/dbt-bigquery { };
++
++  dbt-redshift = callPackage ../development/python-modules/dbt-redshift { };
++
++  dbt-snowflake = callPackage ../development/python-modules/dbt-snowflake { };
++
+   dbus-next = callPackage ../development/python-modules/dbus-next { };
+ 
+   dbus-python = callPackage ../development/python-modules/dbus {
