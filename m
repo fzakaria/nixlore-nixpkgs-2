@@ -1,26 +1,15 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] online-judge-tools: init at 11.5.1
-Date: Sat, 20 Nov 2021 21:18:46 +0000
-Message-ID: <146267.rc753715535@nixpkgs.nixlore.dev>
-In-Reply-To: <146267.rc753706994@nixpkgs.nixlore.dev>
-References: <146267@nixpkgs.nixlore.dev> <146267.rc753706994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imap-tools: 0.49.1 -> 0.50.0
+Date: Sat, 20 Nov 2021 21:24:00 +0000
+Message-ID: <146413.c974713407@nixpkgs.nixlore.dev>
+In-Reply-To: <146413@nixpkgs.nixlore.dev>
+References: <146413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146267#discussion_r753715535
-X-GitHub-Login: sei40kr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146413#issuecomment-974713407
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/online-judge-tools/api-client.nix b/pkgs/development/python-modules/online-judge-tools/api-client.nix
-> @@ -0,0 +1,41 @@
-> +{ appdirs, beautifulsoup4, buildPythonPackage, colorlog, fetchFromGitHub, git
-> +, jsonschema, lib, lxml, markdown, python, requests, substituteAll, toml }:
-> +
-> +let
-> +  pythonEnv =
-> +    python.withPackages (ps: with ps; [ colorlog jinja2 markdown toml ]);
-> +in buildPythonPackage rec {
-
-I considered I should make a derivation for library-checker-problems and contain it in online-judge-tools.
-But library-checker-problems is more contents than a tool, and is often updated. So I don't want to pin its revision.
+https://github.com/NixOS/nixpkgs/pull/146351
