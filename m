@@ -1,15 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: 21.11 Feature Freeze
-Date: Fri, 19 Nov 2021 13:09:13 +0000
-Message-ID: <140168.c974057680@nixpkgs.nixlore.dev>
+Date: Sat, 20 Nov 2021 15:36:15 +0000
+Message-ID: <140168.c974667379@nixpkgs.nixlore.dev>
 In-Reply-To: <140168@nixpkgs.nixlore.dev>
 References: <140168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-974057680
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-974667379
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might want to fix this btf issue when upgrading kernels https://github.com/NixOS/nixpkgs/issues/145249 and this issue with having systemd-logind restarting and crashing login sessions: https://discourse.nixos.org/t/nixos-rebuild-switch-crashes-wm-de/16127/4
+Reminder (to self) to backport these if they don't make it into the release before branch-off:
+
+- [ ] <https://github.com/NixOS/nixpkgs/pull/146493>(`ghcWithPackages` on `aarch64-darwin`)
+- [ ] <https://github.com/NixOS/nixpkgs/pull/146938> (more correct GHC 9.0.1 packaging)
