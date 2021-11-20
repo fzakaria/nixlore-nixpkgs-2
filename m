@@ -1,15 +1,15 @@
-From: "duckfullstop" <duckfullstop@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] znapzend: Arbitrary flags & rootExec flag support
-Date: Sat, 20 Nov 2021 06:51:36 +0000
-Message-ID: <146732.c974605459@nixpkgs.nixlore.dev>
-In-Reply-To: <146732@nixpkgs.nixlore.dev>
-References: <146732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfprint-tod: 1.90.7 -> 1.94.1
+Date: Sat, 20 Nov 2021 06:51:50 +0000
+Message-ID: <146673.c974605480@nixpkgs.nixlore.dev>
+In-Reply-To: <146673@nixpkgs.nixlore.dev>
+References: <146673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146732#issuecomment-974605459
-X-GitHub-Login: duckfullstop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146673#issuecomment-974605480
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(It's worth adding that this also theoretically means that a `znapzend.asUser` flag is possible to run the systemd unit as non-root, but I haven't implemented that in this PR)
+https://github.com/NixOS/nixpkgs/pull/144843
