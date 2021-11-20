@@ -1,26 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qvge: enable on darwin
-Date: Sat, 20 Nov 2021 19:33:34 +0000
-Message-ID: <146786.rc753706633@nixpkgs.nixlore.dev>
-In-Reply-To: <146786.patch.fedc3db7ba5a@nixpkgs.nixlore.dev>
-References: <146786@nixpkgs.nixlore.dev> <146786.patch.fedc3db7ba5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox: fix crash, enable debug symbols and clean up
+Date: Sat, 20 Nov 2021 19:34:16 +0000
+Message-ID: <146784.c974700781@nixpkgs.nixlore.dev>
+In-Reply-To: <146784@nixpkgs.nixlore.dev>
+References: <146784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146786#discussion_r753706633
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146784#issuecomment-974700781
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/qvge/default.nix b/pkgs/applications/graphics/qvge/default.nix
-> @@ -25,15 +27,15 @@ mkDerivation rec {
->      inherit graphviz;
->    });
->  
-> -  nativeBuildInputs = [ qmake ];
-> +  nativeBuildInputs = [ wrapQtAppsHook qmake ];
->  
-> -  buildInputs = [ qtx11extras ];
-> +  buildInputs = [ qtx11extras ] ++ lib.optional stdenv.isDarwin qtsvg;
+> lets set , crashreporterSupport ? false to , crashreporterSupport ? !privacySupport
 
-Is `qtx11extras` really required on darwin?
+`crashreporter` is not quite related to what's done in this PR, and I'd think it's not useful currently. Since generated crash report still doesn't have symbols even after this PR. They require building a custom symbol pack with a custom tool `dump_syms` and uploading it to mozilla symbol server with an account. See [Mozilla docs](https://firefox-source-docs.mozilla.org/crash-reporting/uploading_symbol.html#uploading-symbols-to-mozilla-s-symbol-server). This process is usually done by distribution, like [uploading in Arch's PKGBUILD](https://github.com/archlinux/svntogit-packages/blob/05508c68eb851b292f07b344a19d8b104b8b0cac/trunk/PKGBUILD#L215). But of course Hydra cannot and should not do this.
+
+If you want to package `dump_syms` and the symbol package, or have better approach, please create a separated issue or PR.
