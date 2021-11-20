@@ -1,25 +1,42 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: add a warning for underscores in hostname
-Date: Sat, 20 Nov 2021 14:36:47 +0000
-Message-ID: <146709.rc753681038@nixpkgs.nixlore.dev>
-In-Reply-To: <146709.patch.2077956e7813@nixpkgs.nixlore.dev>
-References: <146709@nixpkgs.nixlore.dev> <146709.patch.2077956e7813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.restrictedpython: 5.1 -> 5.2
+Date: Sat, 20 Nov 2021 14:37:23 +0000
+Message-ID: <146764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146709#discussion_r753681038
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146764
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -417,7 +417,11 @@ in
->          network node hostname (uname --nodename) the option
->          boot.kernel.sysctl."kernel.hostname" can be used as a workaround (but
->          the 64 character limit still applies).
-> +
-> +        WARNING: Do not use underscores(_).
+###### Motivation for this change
+Update to latest upstream release 5.2
 
-Not sure if this really helps because according to the description underscores are not allowed anyway (it's an undocumented "feature"). But who knows maybe it'll help someone.
+Change log: https://github.com/zopefoundation/RestrictedPython/blob/master/CHANGES.rst#52-2021-11-19
 
-But something like: `WARNING: Do not use underscores (_) or you might run into unexpected issues (depending on the software that you use).` might make it more clear.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146764
+base-commit: 9377c08f8a51562c15eb260d6427e2b58299b52a
