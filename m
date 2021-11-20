@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] retroArchCores: remove, retroarchFull: init, retroarch: use fixed paths on "libretro_info_path"
-Date: Sat, 20 Nov 2021 22:05:36 +0000
-Message-ID: <146714.rc753719592@nixpkgs.nixlore.dev>
-In-Reply-To: <146714.patch.03e35cfb6579@nixpkgs.nixlore.dev>
-References: <146714@nixpkgs.nixlore.dev> <146714.patch.03e35cfb6579@nixpkgs.nixlore.dev>
+Date: Sat, 20 Nov 2021 22:06:43 +0000
+Message-ID: <146714.rc753719658@nixpkgs.nixlore.dev>
+In-Reply-To: <146714.rc753719592@nixpkgs.nixlore.dev>
+References: <146714@nixpkgs.nixlore.dev> <146714.rc753719592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146714#discussion_r753719592
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146714#discussion_r753719658
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > ++   fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_CORE], "@libretro_directory@",
 > ++         "", sizeof(g_defaults.dirs[DEFAULT_DIR_CORE]));
 
-Could we set the DEFAULT_DIR_CORE constant instead? If I understand this, it is assuming the default is unset?
+No, this is just a enum. This is exactly the part of the code that sets the `g_defaults` global (that stores the default values) to the default.
+
+I tried to set it before but got either a compilation failure or segfault (don't remember exactly).
