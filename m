@@ -1,34 +1,47 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libasyncns: fix build for darwin
-Date: Sat, 20 Nov 2021 23:43:42 +0000
-Message-ID: <146822.patch.a907da6e638c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.libasyncns: fix build for darwin
+Date: Sat, 20 Nov 2021 23:43:43 +0000
+Message-ID: <146822.patch.15f425ae9c25@nixpkgs.nixlore.dev>
 In-Reply-To: <146822@nixpkgs.nixlore.dev>
 References: <146822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146822/commits/a907da6e638c8654bface8a4f5aeec2776668c8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146822/commits/15f425ae9c25aacea6dfd3754e9a0f7e803524ac
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libasyncns/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/libasyncns/default.nix          | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libasyncns/default.nix b/pkgs/development/libraries/libasyncns/default.nix
-index c94e1c04e0ba..423b8cca6915 100644
---- a/pkgs/development/libraries/libasyncns/default.nix
-+++ b/pkgs/development/libraries/libasyncns/default.nix
-@@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0x5b6lcic4cd7q0bx00x93kvpyzl7n2abbgvqbrlzrfb8vknc6jg";
-   };
+diff --git a/pkgs/development/python-modules/libasyncns/default.nix b/pkgs/development/python-modules/libasyncns/default.nix
+index 38ca9b26360c..310fc54606c6 100644
+--- a/pkgs/development/python-modules/libasyncns/default.nix
++++ b/pkgs/development/python-modules/libasyncns/default.nix
+@@ -1,5 +1,10 @@
+-{ lib, buildPythonPackage, fetchurl
+-, libasyncns, pkg-config }:
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchurl
++, libasyncns
++, pkg-config
++}:
+ 
+ buildPythonPackage rec {
+   pname = "libasyncns-python";
+@@ -12,6 +17,11 @@ buildPythonPackage rec {
+ 
+   patches = [ ./libasyncns-fix-res-consts.patch ];
  
 +  postPatch = lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace libasyncns/asyncns.c \
++    substituteInPlace resquery.c \
 +      --replace '<arpa/nameser.h>' '<arpa/nameser_compat.h>'
 +  '';
 +
-   configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "ac_cv_func_malloc_0_nonnull=yes"
-     "ac_cv_func_realloc_0_nonnull=yes"
+   buildInputs = [ libasyncns ];
+   nativeBuildInputs = [ pkg-config ];
+   doCheck = false; # requires network access
