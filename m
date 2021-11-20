@@ -1,21 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add NixOS desktop VM tests for "nixos-rebuild switch"
-Date: Sat, 20 Nov 2021 21:47:58 +0000
-Message-ID: <146809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cozy: fix dependency name
+Date: Sat, 20 Nov 2021 21:49:20 +0000
+Message-ID: <146799.r811862083@nixpkgs.nixlore.dev>
+In-Reply-To: <146799@nixpkgs.nixlore.dev>
+References: <146799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146809
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146799#pullrequestreview-811862083
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At this point it's just an idea but for quite a while I wanted to check if we could add a VM test that is based on a channel (nixos-unstable and ideally more) and runs a WM/DE (e.g. Sway) and checks if that WM/DE is still running fine after a `nixos-rebuild switch` to the current `master` revision. Any help is of course welcome (I lacked time so far).
+Approved.
 
-Background: We occasionally merge problematic NixOS changes that cause issues (e.g. crashing important system services) when rebuilding the system and switching to that new generation.
+LGTM, `nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64 (emulated)
 
-E.g. (WIP):
-- https://github.com/NixOS/nixpkgs/issues/146727
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/146809
+Reviewed-by: risicle <risicle@users.noreply.github.com>
