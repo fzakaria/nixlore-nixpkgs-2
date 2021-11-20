@@ -1,19 +1,19 @@
-From: "mirrexagon" <mirrexagon@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ubootRockPro64/ubootRock64: Combined SD/MMC image and SPI image
-Date: Sat, 20 Nov 2021 07:07:00 +0000
-Message-ID: <146725.rc753644482@nixpkgs.nixlore.dev>
-In-Reply-To: <146725.rc753627218@nixpkgs.nixlore.dev>
-References: <146725@nixpkgs.nixlore.dev> <146725.rc753627218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ookla-speedtest: fix syntax error when evaling on unsupported platforms
+Date: Sat, 20 Nov 2021 07:22:01 +0000
+Message-ID: <146695.r811807515@nixpkgs.nixlore.dev>
+In-Reply-To: <146695@nixpkgs.nixlore.dev>
+References: <146695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146725#discussion_r753644482
-X-GitHub-Login: mirrexagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146695#pullrequestreview-811807515
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -424,7 +418,6 @@ in {
->    };
+Approved.
 
-That does work, I've cherry-picked the commit.
+LGTM
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
