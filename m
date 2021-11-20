@@ -1,23 +1,31 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox: fix crash, enable debug symbols and clean up
-Date: Sat, 20 Nov 2021 22:07:28 +0000
-Message-ID: <146784.rc753719733@nixpkgs.nixlore.dev>
-In-Reply-To: <146784.patch.8a2be27251d9@nixpkgs.nixlore.dev>
-References: <146784@nixpkgs.nixlore.dev> <146784.patch.8a2be27251d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] retroArchCores: remove, retroarchFull: init, retroarch: use fixed paths on "libretro_info_path"
+Date: Sat, 20 Nov 2021 22:09:59 +0000
+Message-ID: <146714.rc753719954@nixpkgs.nixlore.dev>
+In-Reply-To: <146714.rc753718950@nixpkgs.nixlore.dev>
+References: <146714@nixpkgs.nixlore.dev> <146714.rc753718950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146784#discussion_r753719733
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146714#discussion_r753719954
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -273,7 +275,7 @@ buildStdenv.mkDerivation ({
->    #   https://bugzilla.mozilla.org/show_bug.cgi?id=1538724
->    # elf-hack is broken when using clang+lld:
->    #   https://bugzilla.mozilla.org/show_bug.cgi?id=1482204
-> -  ++ lib.optional ltoSupport "--enable-lto"
-> +  ++ lib.optional ltoSupport "--enable-lto=cross" # Cross-language LTO.
+> diff --git a/pkgs/misc/emulators/retroarch/0001-Disable-menu_show_core_updater.patch b/pkgs/misc/emulators/retroarch/0001-Disable-menu_show_core_updater.patch
+> @@ -0,0 +1,25 @@
+> [...]
+> +--- a/retroarch.cfg
+> ++++ b/retroarch.cfg
+> +@@ -681,7 +681,7 @@
+> + # menu_show_online_updater = true
+> +
+> + # If disabled, will hide the ability to update cores (and core info files) inside the menu.
+> +-# menu_show_core_updater = true
+> ++menu_show_core_updater = false
 
-For those familiar with LTO (which I'm not), does the comment "Cross-language LTO." add any information, or would they know that already from the code `--enable-lto=cross`?
+BTW, even if this used to work I don't think download would do anything.
+
+First because this is NixOS, and thanks to this a core downloaded from RetroArch servers would probably just segfault (each core is a `.so` file and are dynamically linked, however since NixOS has no FHS it wouldn't find the necessary libraries).
+
+Second because even before this PR, `libretro_directory` was already set to a path on `/nix/store`, that is read-only, so it would fail to write the core there. I am just setting `libretro_directory` directly in the code for consistency, but it was already the default.
