@@ -1,43 +1,40 @@
-From: "yeetpro420" <yeetpro420@users.noreply.github.com>
+From: "Aamaruvi Yogamani" <38222826+Technical27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lunar-client: 2.7.3 -> 2.8.8
-Date: Sat, 20 Nov 2021 18:11:50 +0000
-Message-ID: <146779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lunar-client: 2.7.3 -> 2.8.8
+Date: Sat, 20 Nov 2021 18:11:51 +0000
+Message-ID: <146779.patch.b03e3fd65f90@nixpkgs.nixlore.dev>
+In-Reply-To: <146779@nixpkgs.nixlore.dev>
+References: <146779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146779/commits/b03e3fd65f9009a8bc55afad2cf813f953a9baab
 X-GitHub-Login: yeetpro420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Lunar Client was out of date.
-
-###### Things done
-Updated to the latest version.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@zyansheep for testing.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146779
-base-commit: 51d563068782d1cc039e012fca92fc813c242158
+ pkgs/games/lunar-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/lunar-client/default.nix b/pkgs/games/lunar-client/default.nix
+index df361c69b049..7f30383cecf9 100644
+--- a/pkgs/games/lunar-client/default.nix
++++ b/pkgs/games/lunar-client/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   name = "lunar-client";
+-  version = "2.7.3";
++  version = "2.8.8";
+ 
+   desktopItem = makeDesktopItem {
+     name = "Lunar Client";
+@@ -21,7 +21,7 @@ let
+   src = fetchurl {
+     url = "https://launcherupdates.lunarclientcdn.com/Lunar%20Client-${version}.AppImage";
+     name = "lunar-client.AppImage";
+-    sha256 = "0ihi937rrj677y9b377b4hhp9wsarbqwrdrd6k3lhzx3jyh2fynf";
++    sha256 = "sha256-zPu0rc/Qi6+EyHXeXRJfkPHKK6Hr1JsENBvLt8a9WBM=";
+   };
+ in appimageTools.wrapType1 rec {
+   inherit name src;
