@@ -1,53 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyads: 3.3.8 -> 3.3.9
-Date: Sat, 20 Nov 2021 11:24:07 +0000
-Message-ID: <146748.patch.a05acfc2c073@nixpkgs.nixlore.dev>
-In-Reply-To: <146748@nixpkgs.nixlore.dev>
-References: <146748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add genofire (me)
+Date: Sat, 20 Nov 2021 11:30:33 +0000
+Message-ID: <146743.rc753665589@nixpkgs.nixlore.dev>
+In-Reply-To: <146743.patch.39d1d1893bbd@nixpkgs.nixlore.dev>
+References: <146743@nixpkgs.nixlore.dev> <146743.patch.39d1d1893bbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146748/commits/a05acfc2c073f129768a576bf3833357510410f3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146743#discussion_r753665589
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyads/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/tools/misc/gotify-desktop/default.nix b/pkgs/tools/misc/gotify-desktop/default.nix
+> @@ -21,6 +21,6 @@ rustPlatform.buildRustPackage rec {
+>      description = "Small Gotify daemon to send messages as desktop notifications";
+>      homepage = "https://github.com/desbma/gotify-desktop";
+>      license = licenses.gpl3Plus;
+> -    maintainers = [ maintainers.bryanasdev000 ];
+> +    maintainers = [ maintainers.bryanasdev000 maintainers.genofire ];
 
-diff --git a/pkgs/development/python-modules/pyads/default.nix b/pkgs/development/python-modules/pyads/default.nix
-index 232221365fa4..a22e85154261 100644
---- a/pkgs/development/python-modules/pyads/default.nix
-+++ b/pkgs/development/python-modules/pyads/default.nix
-@@ -8,14 +8,16 @@
- 
- buildPythonPackage rec {
-   pname = "pyads";
--  version = "3.3.8";
--  disabled = pythonOlder "3.6";
-+  version = "3.3.9";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "stlehmann";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-jhEVBndUOKM8rBX0LEqPTMLqbpizCiD7T+OCzbVgLM8=";
-+    sha256 = "sha256-eNouFJQDgp56fgkA7wZKfosKWOKU6OvXRjFwjCMvZqI=";
-   };
- 
-   buildInputs = [
-@@ -31,7 +33,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "pyads" ];
-+  pythonImportsCheck = [
-+    "pyads"
-+  ];
- 
-   meta = with lib; {
-     description = "Python wrapper for TwinCAT ADS library";
+When there are multiple maintainers, we prefer this way:
+
+```suggestion
+    maintainers = with maintainers; [ bryanasdev000 genofire ];
+```
