@@ -1,34 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hmmer: restrict platforms to x86_64
-Date: Sat, 20 Nov 2021 19:20:15 +0000
-Message-ID: <146787.patch.ec24bab90eac@nixpkgs.nixlore.dev>
-In-Reply-To: <146787@nixpkgs.nixlore.dev>
-References: <146787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.dbt-core: init at 1.0.0
+Date: Sat, 20 Nov 2021 19:20:39 +0000
+Message-ID: <146767.rc753705530@nixpkgs.nixlore.dev>
+In-Reply-To: <146767.patch.4e2ea650de8e@nixpkgs.nixlore.dev>
+References: <146767@nixpkgs.nixlore.dev> <146767.patch.4e2ea650de8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146787/commits/ec24bab90eac4c100aa5eeef77dec10dc391158b
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146767#discussion_r753705530
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-technically big-endian powerpc with VMX is also supported, but
-on x86, SSE is apparently *required* which means we can't build
-a pure i686 version
----
- pkgs/applications/science/biology/hmmer/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/dbt/default.nix b/pkgs/development/python-modules/dbt/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = ''
+> +      dbt (data build tool) is a command line tool that helps analysts and
+> +      engineers transform data in their warehouse more effectively
+> +    '';
+> +    homepage = "https://pypi.python.org/pypi/dbt/";
 
-diff --git a/pkgs/applications/science/biology/hmmer/default.nix b/pkgs/applications/science/biology/hmmer/default.nix
-index 0f83178626bf..2a4df9d21dba 100644
---- a/pkgs/applications/science/biology/hmmer/default.nix
-+++ b/pkgs/applications/science/biology/hmmer/default.nix
-@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://hmmer.org/";
-     license = licenses.gpl3;
-     maintainers = [ maintainers.iimog ];
--    platforms = platforms.unix;
-+    # at least SSE is *required*
-+    platforms = platforms.x86_64;
-   };
- }
+I would suggest to actually point to upstream's repo (https://github.com/dbt-labs/dbt-core) or the documentation (https://docs.getdbt.com/docs/).
