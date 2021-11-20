@@ -1,15 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grpc: 1.41.0 -> 1.42.0
-Date: Sat, 20 Nov 2021 02:50:16 +0000
-Message-ID: <146580.c974581000@nixpkgs.nixlore.dev>
-In-Reply-To: <146580@nixpkgs.nixlore.dev>
-References: <146580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apache-airflow: fix build on darwin
+Date: Sat, 20 Nov 2021 02:51:46 +0000
+Message-ID: <146715.c974581238@nixpkgs.nixlore.dev>
+In-Reply-To: <146715@nixpkgs.nixlore.dev>
+References: <146715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146580#issuecomment-974581000
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146715#issuecomment-974581238
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about that. Fixed in https://github.com/NixOS/nixpkgs/pull/146720
+~~Result of `nixpkgs-review pr 146715` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)~~
+
+```
+Nothing to be built.
+```
+
+Weird.
