@@ -1,15 +1,16 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.3.4.1 -> 0.3.5
-Date: Sat, 20 Nov 2021 16:29:09 +0000
-Message-ID: <145052.merged.1637425749@nixpkgs.nixlore.dev>
-In-Reply-To: <145052@nixpkgs.nixlore.dev>
-References: <145052@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 21.11
+Date: Sat, 20 Nov 2021 21:24:59 +0000
+Message-ID: <144627.c974713525@nixpkgs.nixlore.dev>
+In-Reply-To: <144627@nixpkgs.nixlore.dev>
+References: <144627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145052
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144627#issuecomment-974713525
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3db958ab4c274b90ff11caf9aed678c3d2b670dd.
+Next eval:
+https://tomberek.info/eval_reports/1724022.html
