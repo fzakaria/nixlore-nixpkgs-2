@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: 5.23.1 -> 5.24.0
-Date: Sat, 20 Nov 2021 21:56:53 +0000
-Message-ID: <146776.r811862427@nixpkgs.nixlore.dev>
+Date: Sat, 20 Nov 2021 21:56:56 +0000
+Message-ID: <146776.merged.1637445416@nixpkgs.nixlore.dev>
 In-Reply-To: <146776@nixpkgs.nixlore.dev>
 References: <146776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146776#pullrequestreview-811862427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146776
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as c0b19bb72884b9fcdb42f52c20c006ca84c283c5.
