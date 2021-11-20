@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] retroArchCores: remove, retroarchFull: init, retroarch: use fixed paths on "libretro_info_path"
-Date: Sat, 20 Nov 2021 19:52:52 +0000
-Message-ID: <146714.c974702951@nixpkgs.nixlore.dev>
-In-Reply-To: <146714@nixpkgs.nixlore.dev>
-References: <146714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox: fix crash, enable debug symbols and clean up
+Date: Sat, 20 Nov 2021 19:53:11 +0000
+Message-ID: <146784.r811855291@nixpkgs.nixlore.dev>
+In-Reply-To: <146784@nixpkgs.nixlore.dev>
+References: <146784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146714#issuecomment-974702951
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146784#pullrequestreview-811855291
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great. Thanks again! I'll try to create a maintainers team PR this weekend.
+Approved.
 
-I'm really loving to `libretro` integration in `kodi` 😄
+Reviewed-by: trofi <trofi@users.noreply.github.com>
