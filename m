@@ -1,15 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] retroArchCores: remove, retroarchFull: init, retroarch: use fixed paths on "libretro_info_path"
-Date: Sat, 20 Nov 2021 00:52:27 +0000
-Message-ID: <146714.c974561434@nixpkgs.nixlore.dev>
-In-Reply-To: <146714@nixpkgs.nixlore.dev>
-References: <146714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lrzip: enable asm on x86 and fix build on darwin
+Date: Sat, 20 Nov 2021 00:53:51 +0000
+Message-ID: <146662.rc753609826@nixpkgs.nixlore.dev>
+In-Reply-To: <146662.rc753594855@nixpkgs.nixlore.dev>
+References: <146662@nixpkgs.nixlore.dev> <146662.rc753594855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146714#issuecomment-974561434
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146662#discussion_r753609826
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure about this. If I run `retroarch` for the first time then `retroarch.cfg` will be created in my `XDG_CONFIG_HOME` directory with the correct values for `libretro_directory` and `libretro_info_path` (because the values will be copied in from `${pkgs.retroarch}/etc/retroarch.cfg`) - but as soon as I do a nixpkgs update + garbage collection then both `libretro_directory` and `libretro_info_path` will be pointing to a path that doesn't exist. I think we **need** a module now.
+> diff --git a/pkgs/tools/compression/lrzip/default.nix b/pkgs/tools/compression/lrzip/default.nix
+> @@ -1,17 +1,33 @@
+> -{ lib, stdenv, fetchurl, zlib, lzo, bzip2, lz4, nasm, perl }:
+> +{ lib, stdenv, fetchFromGitHub, autoreconfHook, zlib, lzo, bzip2, lz4, nasm, perl }:
+>  
+> +let
+> +  isx86 = stdenv.isx86_64 || stdenv.isi686;
+
+I think `isx86` is not present under `stdenv` at the top-level, and so many people don't know it exists.
