@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghcWithPackages: fix / update LLVM deactivation if NCG is available
-Date: Sat, 20 Nov 2021 15:34:40 +0000
-Message-ID: <146493.c974667085@nixpkgs.nixlore.dev>
-In-Reply-To: <146493@nixpkgs.nixlore.dev>
-References: <146493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocketchat-desktop: added wrapGAppsHook, 3.5.7 -> 3.6.0
+Date: Sat, 20 Nov 2021 15:54:47 +0000
+Message-ID: <146129.merged.1637423687@nixpkgs.nixlore.dev>
+In-Reply-To: <146129@nixpkgs.nixlore.dev>
+References: <146129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146493#issuecomment-974667085
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146129
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May be smart to backport if we don't make the branch-off.
+Merged into master as 3372278ecb49f79da29ac0be15f8e766e79b1196.
