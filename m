@@ -1,23 +1,21 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nixos-21.05` seems to have advanced without expected store paths in the cache
-Date: Sat, 20 Nov 2021 01:18:19 +0000
-Message-ID: <146719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] retroArchCores: remove, retroarchFull: init, retroarch: use fixed paths on "libretro_info_path"
+Date: Sat, 20 Nov 2021 01:18:36 +0000
+Message-ID: <146714.c974566766@nixpkgs.nixlore.dev>
+In-Reply-To: <146714@nixpkgs.nixlore.dev>
+References: <146714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146719
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146714#issuecomment-974566766
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> However, this is orthogonal with this PR. Even with the programs.retroarch we will need to support non-NixOS systems, e.g.: macOS. In this case the only option they have is to use either override or withPackages, even if it is sub-optiomal
 
-```
-❯ nix build --json --derivation github:nixos/nixpkgs/nixos-21.05#legacyPackages.x86_64-linux.cachix     
-[12/0/241 built] building primitive-0.7.1.0 (buildPhase): [ 3 of 13] Compiling Data.Primitive.Array ( Data/Primitive/Array.hs, dist/build/Data/Primitive/Array.o, dist/build/Dat^error: interrupted by the user
-```
+BTW, I want to eventually solve this problem, however I am trying to ask upstream for help so we don't need to patch too much. See issue https://github.com/libretro/RetroArch/issues/13251 for details.
 
-Why? I've gone to effort to make sure I'm not waiting on GHC to get cachix, and yet here I am, watching CI jobs balloon because they're going to take a few hours to build Haskell.
+Even if a better solution for the core issue came afterwards, I still think that having a module is worth it. With it, we can allow folks to fully customize RetroArch (for example, this would make NixOS a good replacement for RetroPie).
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/146719
+Does this make sense @aanderse ? If you want, feel free to ask me more details on Matrix.
