@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "mirrexagon" <mirrexagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apache-airflow: fix build on darwin
-Date: Sat, 20 Nov 2021 06:57:31 +0000
-Message-ID: <146715.merged.1637391451@nixpkgs.nixlore.dev>
-In-Reply-To: <146715@nixpkgs.nixlore.dev>
-References: <146715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ubootRockPro64/ubootRock64: Combined SD/MMC image and SPI image
+Date: Sat, 20 Nov 2021 07:07:00 +0000
+Message-ID: <146725.rc753644482@nixpkgs.nixlore.dev>
+In-Reply-To: <146725.rc753627218@nixpkgs.nixlore.dev>
+References: <146725@nixpkgs.nixlore.dev> <146725.rc753627218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146715
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146725#discussion_r753644482
+X-GitHub-Login: mirrexagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 145cdd6e7e6fce0f973ffe48eac53a18d2f9eb19.
+> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+> @@ -424,7 +418,6 @@ in {
+>    };
+
+That does work, I've cherry-picked the commit.
