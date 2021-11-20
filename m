@@ -1,43 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.python-google-nest: init at 5.1.1, python3Packages.google-nest-sdm: init 0.3.9
-Date: Sat, 20 Nov 2021 22:18:59 +0000
-Message-ID: <146811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.python-google-nest: init at 5.1.1
+Date: Sat, 20 Nov 2021 22:19:00 +0000
+Message-ID: <146811.patch.2be1adac5740@nixpkgs.nixlore.dev>
+In-Reply-To: <146811@nixpkgs.nixlore.dev>
+References: <146811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146811/commits/2be1adac5740debd251da5a35608a8b5b9054642
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- `google-nest-sdm`: Python module for Google Nest Device Access using the Smart Device Management API
-- `python-google-nest`: Python API and command line tool for talking to Nest thermostats
-
-`google-nest-sdm` is a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146811
-base-commit: 09b01aa435a5214376d71a787717c07bed60ed4c
+ .../python-google-nest/default.nix            | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-google-nest/default.nix
+
+diff --git a/pkgs/development/python-modules/python-google-nest/default.nix b/pkgs/development/python-modules/python-google-nest/default.nix
+new file mode 100644
+index 000000000000..a1e612e1f74e
+--- /dev/null
++++ b/pkgs/development/python-modules/python-google-nest/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, requests_oauthlib
++}:
++
++buildPythonPackage rec {
++  pname = "python-google-nest";
++  version = "5.1.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "y3BOhorVkJ3rFPifNOopLMqk6y1fHX5vxHGiqWvWHhE=";
++  };
++
++  propagatedBuildInputs = [
++    requests_oauthlib
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "nest"
++  ];
++
++  meta = with lib; {
++    description = "Python API and command line tool for talking to Nest thermostats";
++    homepage = "https://github.com/axlan/python-nest/";
++    license = licenses.cc-by-nc-sa-30;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9798dbfd55ba..102b8b1d2ee9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5813,6 +5813,8 @@ in {
+ 
+   python-glanceclient = callPackage ../development/python-modules/python-glanceclient { };
+ 
++  python-google-nest = callPackage ../development/python-modules/python-google-nest { };
++
+   python-heatclient = callPackage ../development/python-modules/python-heatclient { };
+ 
+   python-ipmi = callPackage ../development/python-modules/python-ipmi { };
