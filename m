@@ -1,15 +1,19 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.mime-string: disable optimization for older compilers
-Date: Sat, 20 Nov 2021 00:09:02 +0000
-Message-ID: <146700.merged.1637366942@nixpkgs.nixlore.dev>
-In-Reply-To: <146700@nixpkgs.nixlore.dev>
-References: <146700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreboot-toolchain: Add other target architectures
+Date: Sat, 20 Nov 2021 00:17:30 +0000
+Message-ID: <146712.r811768672@nixpkgs.nixlore.dev>
+In-Reply-To: <146712@nixpkgs.nixlore.dev>
+References: <146712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146712#pullrequestreview-811768672
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7f2ce6f9eeefd1e6e1161640d0cd99e2ea91006.
+Approved.
+
+Looks sane. Let’s merge when those packages all build.
+
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>
