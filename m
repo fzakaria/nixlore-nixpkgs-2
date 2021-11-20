@@ -1,17 +1,23 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: Add ShellCheck pre-commit configuration
-Date: Sat, 20 Nov 2021 00:19:12 +0000
-Message-ID: <146608.c974553782@nixpkgs.nixlore.dev>
-In-Reply-To: <146608@nixpkgs.nixlore.dev>
-References: <146608@nixpkgs.nixlore.dev>
+Subject: Re: gcolor3 not working on wayland
+Date: Sat, 20 Nov 2021 00:22:51 +0000
+Message-ID: <146670.c974554687@nixpkgs.nixlore.dev>
+In-Reply-To: <146670@nixpkgs.nixlore.dev>
+References: <146670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146608#issuecomment-974553782
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146670#issuecomment-974554687
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't think `pre-commit` used or required Docker, though. Where do you see that?
+OK, so I tried this. Same error message.
 
-https://github.com/koalaman/shellcheck-precommit/blob/master/.pre-commit-hooks.yaml I suppose
+```
+  xdg.portal.enable = true;
+  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  xdg.portal.wlr.enable = true;
+```
+
+I also tried adding`xdg.portal.gtkUsePortal = true;`, but no change.
