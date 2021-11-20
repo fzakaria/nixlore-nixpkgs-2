@@ -1,43 +1,40 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: init at 1.4
-Date: Sat, 20 Nov 2021 17:59:16 +0000
-Message-ID: <146623.rc753698478@nixpkgs.nixlore.dev>
-In-Reply-To: <146623@nixpkgs.nixlore.dev>
-References: <146623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gimp: re-enable tests on darwin
+Date: Sat, 20 Nov 2021 18:00:18 +0000
+Message-ID: <146778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146623#discussion_r753698478
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146778
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/p2pool.nix b/nixos/modules/services/misc/p2pool.nix
-> @@ -0,0 +1,181 @@
-> [...]
-> +        ++ (filter (x: x != "") [
-> +          (optionalString cfg.lightMode "--light-mode")
-> +          (optionalString cfg.noCache "--no-cache")
-> +          (optionalString cfg.noColor "--no-color")
-> +        ])
-> +      )
-> +    }
-> +  '';
+###### Motivation for this change
+On the heels of #146771 I noticed the tests seem to pass for me on macos 10.15.
 
-Try something like this:
-```suggestion
-  arguments = escapeShellArgs
-    (["--zmq-port" cfg.zmqPort
-      "--rpc-port" cfg.rpcPort
-      "--host" cfg.host
-      "--wallet" cfg.wallet
-      "--loglevel" cfg.logLevel
-     ] ++ (lists.optionals (isListNotEmpty cfg.stratumServers) ["--stratum" (addressesToStringSep cfg.stratumServers)])
-       ++ (lists.optionals (isListNotEmpty cfg.p2pServers) ["--p2p" (addressesToStringSep cfg.p2pServers)])
-       ++ (lists.optionals (isListNotEmpty cfg.p2poolNodes) ["--addpeers" (addressesToStringSep cfg.p2poolNodes)])
-       ++ (optional cfg.lightMode "--light-mode")
-       ++ (optional cfg.noCache "--no-cache")
-       ++ (optional cfg.noColor "--no-color"));
-```
+###### Things done
 
-and do `ExecStart = ${pkgs.p2pool}/bin/p2pool ${arguments}`.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146778
+base-commit: 4dba55aec572febbf2b0e660b4de4007e0a30a60
