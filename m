@@ -1,57 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] python3Packages.nessclient: enable tests
-Date: Sat, 20 Nov 2021 23:32:51 +0000
-Message-ID: <146820.patch.6050b5eeaa8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] intel-gmmlib: 21.3.2 -> 21.3.3
+Date: Sat, 20 Nov 2021 23:32:52 +0000
+Message-ID: <146820.patch.5dbe788b3e7a@nixpkgs.nixlore.dev>
 In-Reply-To: <146820@nixpkgs.nixlore.dev>
 References: <146820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146820/commits/6050b5eeaa8fc261bd0504acd3b95c8d7c5847ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146820/commits/5dbe788b3e7a6c6014e8e38f8c5de06af4374987
 X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nessclient/default.nix            | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/intel-gmmlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nessclient/default.nix b/pkgs/development/python-modules/nessclient/default.nix
-index c21ef192bec9..d91a80eb9d0f 100644
---- a/pkgs/development/python-modules/nessclient/default.nix
-+++ b/pkgs/development/python-modules/nessclient/default.nix
-@@ -1,9 +1,12 @@
- { lib
-+, asynctest
- , buildPythonPackage
- , click
- , fetchFromGitHub
- , justbackoff
- , pythonOlder
-+, pytest-asyncio
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/libraries/intel-gmmlib/default.nix b/pkgs/development/libraries/intel-gmmlib/default.nix
+index 1304607b3175..59aaeb6ad928 100644
+--- a/pkgs/development/libraries/intel-gmmlib/default.nix
++++ b/pkgs/development/libraries/intel-gmmlib/default.nix
+@@ -6,13 +6,13 @@
  
- buildPythonPackage rec {
-@@ -25,15 +28,18 @@ buildPythonPackage rec {
-     click
-   ];
+ stdenv.mkDerivation rec {
+   pname = "intel-gmmlib";
+-  version = "21.3.2";
++  version = "21.3.3";
  
--  # Tests are not shipped
--  doCheck = false;
-+  checkInputs = [
-+    asynctest
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "gmmlib";
+     rev = "intel-gmmlib-${version}";
+-    sha256 = "0whi7dmdv36d5l90yhjyv2raj2j165q82h7df9a6wf2abvsaqvdh";
++    sha256 = "0hvly3fykhy4m7mzaa7xadaz7jz8krnfgj3zgzl2a2rpzja6frdn";
+   };
  
-   pythonImportsCheck = [
-     "nessclient"
-   ];
- 
-   meta = with lib; {
--    description = "Python implementation/abstraction of the Ness D8x / D16x Serial Interface ASCII protocol";
-+    description = "Python implementation/abstraction of the Ness D8x/D16x Serial Interface ASCII protocol";
-     homepage = "https://github.com/nickw444/nessclient";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
+   nativeBuildInputs = [ cmake ];
