@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: init at 1.4
-Date: Sat, 20 Nov 2021 17:45:57 +0000
-Message-ID: <146623.rc753697349@nixpkgs.nixlore.dev>
-In-Reply-To: <146623.patch.4fa5db2775dd@nixpkgs.nixlore.dev>
-References: <146623@nixpkgs.nixlore.dev> <146623.patch.4fa5db2775dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp: fix build on darwin
+Date: Sat, 20 Nov 2021 17:46:00 +0000
+Message-ID: <146771.c974685610@nixpkgs.nixlore.dev>
+In-Reply-To: <146771@nixpkgs.nixlore.dev>
+References: <146771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146623#discussion_r753697349
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146771#issuecomment-974685610
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/p2pool/default.nix b/pkgs/applications/misc/p2pool/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +, zeromq
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "p2pool";
-> +  version = "1.3.1";
-> +
-> +  src = fetchgit {
-
-For gitlab/github there are specialised fetchers that download a tarball instead of cloning the git repository (slower and not always reproducible). So, use `fetchFromGitHub` in this case.
+We can also apply https://gitlab.gnome.org/GNOME/gimp/-/commit/5ff5d3898574bb346c8220e3ebde2edfea5a4b6a.
