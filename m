@@ -1,41 +1,43 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] f3d: 1.1.0 -> 1.1.1
-Date: Sat, 20 Nov 2021 18:47:19 +0000
-Message-ID: <146785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] f3d: 1.1.0 -> 1.1.1
+Date: Sat, 20 Nov 2021 18:47:20 +0000
+Message-ID: <146785.patch.30632db50a85@nixpkgs.nixlore.dev>
+In-Reply-To: <146785@nixpkgs.nixlore.dev>
+References: <146785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146785/commits/30632db50a85e51088d3465ae77315b1215b76d7
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Routine update.  Repository migrated to Github.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146785
-base-commit: c43f78559c9c7c08bea646cb40f504782abcd676
+ pkgs/applications/graphics/f3d/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
+index 92875bcaeee6..bcf707bcced6 100644
+--- a/pkgs/applications/graphics/f3d/default.nix
++++ b/pkgs/applications/graphics/f3d/default.nix
+@@ -1,15 +1,14 @@
+-{ lib, stdenv, fetchFromGitLab, cmake, vtk_9, libX11, libGL, Cocoa, OpenGL }:
++{ lib, stdenv, fetchFromGitHub, cmake, vtk_9, libX11, libGL, Cocoa, OpenGL }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "f3d";
+-  version = "1.1.0";
++  version = "1.1.1";
+ 
+-  src = fetchFromGitLab {
+-    domain = "gitlab.kitware.com";
+-    owner = "f3d";
++  src = fetchFromGitHub {
++    owner = "f3d-app";
+     repo = "f3d";
+     rev = "v${version}";
+-    sha256 = "0lj20k5qyw9z85k3wsp05f7dcv7v7asrnppi8i1jm32dzxjm4siw";
++    sha256 = "sha256-ToFP2Q+Oi+MEU9FEe5CNp0pD0bQUBQh34B9guajnqgI=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
