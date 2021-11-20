@@ -1,38 +1,44 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-crontab: skip test test_03_usage
-Date: Sat, 20 Nov 2021 20:32:17 +0000
-Message-ID: <146797.patch.775235e27b64@nixpkgs.nixlore.dev>
-In-Reply-To: <146797@nixpkgs.nixlore.dev>
-References: <146797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [ignore] formatting rebuild count test
+Date: Sat, 20 Nov 2021 20:36:13 +0000
+Message-ID: <146798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146797/commits/775235e27b64f71a35e57e002839869983fc2121
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146798
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to my knowledge this test only fails on darwin, but assuming /tmp
-is writable is a Bad Thing anyway so skipping on all platforms.
-don't think it covers anything not otherwise covered.
----
- pkgs/development/python-modules/python-crontab/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
+DO NOT MERGE
 
-diff --git a/pkgs/development/python-modules/python-crontab/default.nix b/pkgs/development/python-modules/python-crontab/default.nix
-index d91418fc1d0e..9de0801d5375 100644
---- a/pkgs/development/python-modules/python-crontab/default.nix
-+++ b/pkgs/development/python-modules/python-crontab/default.nix
-@@ -10,7 +10,11 @@ buildPythonPackage rec {
-   };
- 
-   checkInputs = [ pytestCheckHook ];
--  disabledTests = [ "test_07_non_posix_shell"];
-+  disabledTests = [
-+    "test_07_non_posix_shell"
-+    # doctest that assumes /tmp is writeable, awkward to patch
-+    "test_03_usage"
-+  ];
- 
-   propagatedBuildInputs = [ python-dateutil ];
- 
+Testing a bugfix https://github.com/nix-community/nixpkgs-fmt/pull/270
+
+Edit: PLEASE don't notify everybody it's a draft, ofborg, github
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146798
+base-commit: 77e1b5f81d70445ef4f01a5e17e701e366fd7dc6
