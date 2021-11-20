@@ -1,43 +1,26 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] f3d: 1.1.0 -> 1.1.1
-Date: Sat, 20 Nov 2021 18:47:20 +0000
-Message-ID: <146785.patch.30632db50a85@nixpkgs.nixlore.dev>
-In-Reply-To: <146785@nixpkgs.nixlore.dev>
-References: <146785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmTools: set msize to 128KiB
+Date: Sat, 20 Nov 2021 18:50:55 +0000
+Message-ID: <146783.rc753703008@nixpkgs.nixlore.dev>
+In-Reply-To: <146783.rc753702621@nixpkgs.nixlore.dev>
+References: <146783@nixpkgs.nixlore.dev> <146783.rc753702621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146785/commits/30632db50a85e51088d3465ae77315b1215b76d7
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146783#discussion_r753703008
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/f3d/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+> @@ -1177,6 +1177,7 @@ rec {
+>    # The default 9P msize value is 8 KiB, which according to QEMU is
+>    # insufficient and would degrade performance.
+>    # See: https://wiki.qemu.org/Documentation/9psetup#msize
+> -  # Use 500 KiB as a conservative default, see also https://github.com/NixOS/nixpkgs/pull/142577#issuecomment-953848731
+> -  default9PMsizeBytes = 512000;
+> +  # Use 128KiB which is the default in linux 5.15+
+> +  # https://github.com/torvalds/linux/commit/9c4d94dc9a64426d2fa0255097a3a84f6ff2eebe
+> +  default9PMsizeBytes = 8 * 1024;
 
-diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
-index 92875bcaeee6..bcf707bcced6 100644
---- a/pkgs/applications/graphics/f3d/default.nix
-+++ b/pkgs/applications/graphics/f3d/default.nix
-@@ -1,15 +1,14 @@
--{ lib, stdenv, fetchFromGitLab, cmake, vtk_9, libX11, libGL, Cocoa, OpenGL }:
-+{ lib, stdenv, fetchFromGitHub, cmake, vtk_9, libX11, libGL, Cocoa, OpenGL }:
- 
- stdenv.mkDerivation rec {
-   pname = "f3d";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
--  src = fetchFromGitLab {
--    domain = "gitlab.kitware.com";
--    owner = "f3d";
-+  src = fetchFromGitHub {
-+    owner = "f3d-app";
-     repo = "f3d";
-     rev = "v${version}";
--    sha256 = "0lj20k5qyw9z85k3wsp05f7dcv7v7asrnppi8i1jm32dzxjm4siw";
-+    sha256 = "sha256-ToFP2Q+Oi+MEU9FEe5CNp0pD0bQUBQh34B9guajnqgI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+fixed
