@@ -1,21 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ccache:_4.5_=E2=86=92_4.5.1?=
-Date: Sat, 20 Nov 2021 14:00:33 +0000
-Message-ID: <146761.c974654365@nixpkgs.nixlore.dev>
-In-Reply-To: <146761@nixpkgs.nixlore.dev>
-References: <146761@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.psutil` is causing segfaults on darwin
+Date: Sat, 20 Nov 2021 14:01:30 +0000
+Message-ID: <146760.c974654512@nixpkgs.nixlore.dev>
+In-Reply-To: <146760@nixpkgs.nixlore.dev>
+References: <146760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146761#issuecomment-974654365
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146760#issuecomment-974654512
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+~That is an interesting data point, because I'm quite certain that our `aarch64-darwin` uses a much newer SDK version.~
 
-  3 packages built:
-
-- ccache
-- ccacheStdenv
-- ccacheWrapper
+Hold on, I think we've miscommunicated, the pip method works for me too - I suppose listing it as the expected behaviour is unclear. Let me reword.
