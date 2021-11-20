@@ -1,17 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcolor3 not working on wayland
-Date: Sat, 20 Nov 2021 01:13:13 +0000
-Message-ID: <146670.c974565732@nixpkgs.nixlore.dev>
-In-Reply-To: <146670@nixpkgs.nixlore.dev>
-References: <146670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] retroArchCores: remove, retroarchFull: init, retroarch: use fixed paths on "libretro_info_path"
+Date: Sat, 20 Nov 2021 01:14:00 +0000
+Message-ID: <146714.c974565883@nixpkgs.nixlore.dev>
+In-Reply-To: <146714@nixpkgs.nixlore.dev>
+References: <146714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146670#issuecomment-974565732
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146714#issuecomment-974565883
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the value of `$XDG_CURRENT_DESKTOP`? If it is not [one of these](https://github.com/emersion/xdg-desktop-portal-wlr/blob/3ee4c5cca2c5f840e354b8bcd82e4ab10b1a6e82/wlr.portal#L4), GTK portal might take precedence.
+> So... should we be consistent and do `retroarch.withPackages (p: with p; [ ... ])` instead of `retroarch.override { cores = with pkgs.libretro; [ ... ] }`? thinking
 
-Also @colemickens might know better.
+I mean, we could, but I still prefer the module because the situation is not ideal (for example, if I added/remove a core, until I trigger the GC this will reflect the old cores from the old derivation).
+
+However, this is orthogonal with this PR. Even with the `programs.retroarch` we will need to support non-NixOS systems, e.g.: macOS. In this case the only option they have is to use either `override` or `withPackages`, even if it is sub-optiomal.
+
+Now, adding `withPackages` mechanism and still having the issue doesn't seem worth it for me IMO.
+
+So my proposal is to use `overrides` AND add `programs.retroarch`. However I think the module can come in another PR.
