@@ -1,37 +1,21 @@
-From: "S. Nordin Abouzahra" <abouzahra.9@wright.edu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nilfs-utils: explicitly enable libmount
-Date: Sat, 20 Nov 2021 08:21:29 +0000
-Message-ID: <146736.patch.747436dee19d@nixpkgs.nixlore.dev>
-In-Reply-To: <146736@nixpkgs.nixlore.dev>
-References: <146736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyatmo: 6.1.0 -> 6.2.0
+Date: Sat, 20 Nov 2021 08:30:08 +0000
+Message-ID: <146689.c974615730@nixpkgs.nixlore.dev>
+In-Reply-To: <146689@nixpkgs.nixlore.dev>
+References: <146689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146736/commits/747436dee19d6d7dfbb716627fe0a7e7aee4d57a
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146689#issuecomment-974615730
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Despite what the README says, libmount support is not enabled by
-default and needs to be enabled explicitly. Without libmount support
-the GC daemon (nilfs_cleanerd) is not started at mount.
----
- pkgs/tools/filesystems/nilfs-utils/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 146689` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/filesystems/nilfs-utils/default.nix b/pkgs/tools/filesystems/nilfs-utils/default.nix
-index ec227c95573f..07c2c5292dcf 100644
---- a/pkgs/tools/filesystems/nilfs-utils/default.nix
-+++ b/pkgs/tools/filesystems/nilfs-utils/default.nix
-@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ libuuid libselinux ];
- 
-+  # According to upstream, libmount should be detected automatically but the
-+  # build system fails to do this. This is likely a bug with their build system
-+  # hence it is explicitly enabled here.
-+  configureFlags = [ "--with-libmount" ];
-+
-   installFlags = [
-     "sysconfdir=${placeholder "out"}/etc"
-     "root_sbindir=${placeholder "out"}/sbin"
+  3 packages built:
+
+- home-assistant
+- python38Packages.pyatmo
+- python39Packages.pyatmo
