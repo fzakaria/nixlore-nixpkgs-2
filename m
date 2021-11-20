@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemdgenie: init at 0.99.0
+Subject: Re: [PATCH 0/3] kaffeine: init at 2.0.18
 Date: Sat, 20 Nov 2021 17:53:48 +0000
-Message-ID: <143984.c974686886@nixpkgs.nixlore.dev>
-In-Reply-To: <143984@nixpkgs.nixlore.dev>
-References: <143984@nixpkgs.nixlore.dev>
+Message-ID: <143985.c974686890@nixpkgs.nixlore.dev>
+In-Reply-To: <143985@nixpkgs.nixlore.dev>
+References: <143985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143984#issuecomment-974686886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143985#issuecomment-974686890
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
