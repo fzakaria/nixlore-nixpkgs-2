@@ -1,22 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: move llvmPackages to depsHostHost
-Date: Sun, 21 Nov 2021 05:04:54 +0000
-Message-ID: <146583.rc753748133@nixpkgs.nixlore.dev>
-In-Reply-To: <146583.rc753699463@nixpkgs.nixlore.dev>
-References: <146583@nixpkgs.nixlore.dev> <146583.rc753699463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ubootRockPro64/ubootRock64: Combined SD/MMC image and SPI image
+Date: Sun, 21 Nov 2021 05:06:22 +0000
+Message-ID: <146725.c974756812@nixpkgs.nixlore.dev>
+In-Reply-To: <146725@nixpkgs.nixlore.dev>
+References: <146725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146583#discussion_r753748133
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146725#issuecomment-974756812
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -1,4 +1,4 @@
-> -{ stdenv, lib, fetchurl, fetchpatch, buildPackages
-> +{ stdenv, lib, fetchurl, fetchpatch, buildPackages, pkgs
+> I'm going to see if I can do the SPI `idbloader.img` and the combined SPI image creation in a patch we apply to U-Boot [...]
+> 
+> Or would it be preferred to just stick the necessary commands in `postBuild` in the derivation?
 
-`pkgsCross` should basically never be used inside packages.
+If it's something that can be upstreamed, it might be preferable to do it *right* and make it so everyone benefits from straightforward SPI image building.
 
-I wish it were in fact impossible (`pkgsCross` either not existing or slapped on after the fact) but there are a few odds and and and old grandfathered in things that I don't have the energy to fight.
+Making it part of `postBuild` would be okay if it's hard to do correctly (hard can mean "takes time" too). As long as the build uses the right offsets intrinsically. (AFAIUI it's something the build tooling can do, right?)
