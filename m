@@ -1,27 +1,22 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arj: fix build on darwin
-Date: Sun, 21 Nov 2021 16:22:56 +0000
-Message-ID: <146891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arj: fix build on darwin
+Date: Sun, 21 Nov 2021 16:22:57 +0000
+Message-ID: <146891.patch.a99b61127e8e@nixpkgs.nixlore.dev>
+In-Reply-To: <146891@nixpkgs.nixlore.dev>
+References: <146891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146891/commits/a99b61127e8e370b49dc872fc40b6a7aa9120c4f
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix wrong header for statfs function.
 
-#### Motivation for this change
-
-arj doesn't build on darwin: https://hydra.nixos.org/build/158242184
-
-ZHF: #144627 (@NixOS/nixos-release-managers)
-
-#### Things done
-
-Fix wrong header for `statfs` function.
-
-Use `gccStdenv` to build with GCC on all systems. GCC is hardcoded in `configure.in`, but after setting `CC_FOR_BUILD` to `cc` to use Clang, the build fails anyway when running a post-compilation command, which I have no idea how to fix:
+Use gccStdenv to build with GCC on all systems. GCC is hardcoded in
+configure.in, but after setting CC_FOR_BUILD to cc to use Clang, the
+build fails anyway when running a post-compilation command:
 
     clang -DLOCALE=LANG_en -DLOCALE_DESC="\"en\"" -DPKGLIBDIR="\"<out>/lib/arj\"" -D_UNIX  -g -O2   -o darwin20.6.0/en/rs/arj/arj <objects_files>
     : darwin20.6.0/en/rs/arj/arj
@@ -60,27 +55,39 @@ Use `gccStdenv` to build with GCC on all systems. GCC is hardcoded in `configure
 
     Patch not found
     make[1]: *** [GNUmakefile:398: darwin20.6.0/en/rs/arj/arj] Error 3
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146891
-base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
+ pkgs/tools/archivers/arj/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix      | 4 +++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/archivers/arj/default.nix b/pkgs/tools/archivers/arj/default.nix
+index e09e390fa473..6f365e226e20 100644
+--- a/pkgs/tools/archivers/arj/default.nix
++++ b/pkgs/tools/archivers/arj/default.nix
+@@ -128,6 +128,11 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+ 
++  postPatch = lib.optionalString stdenv.isDarwin ''
++    substituteInPlace environ.c \
++        --replace "  #include <sys/statfs.h>" "  #include <sys/mount.h>"
++  '';
++
+   preAutoreconf = ''
+     cd gnu
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd03a1c72068..e459bd49f3fa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1281,7 +1281,9 @@ with pkgs;
+ 
+   argyllcms = callPackage ../tools/graphics/argyllcms {};
+ 
+-  arj = callPackage ../tools/archivers/arj { };
++  arj = callPackage ../tools/archivers/arj {
++    stdenv = gccStdenv;
++  };
+ 
+   arp-scan = callPackage ../tools/misc/arp-scan { };
+ 
