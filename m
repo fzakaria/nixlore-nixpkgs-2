@@ -1,23 +1,85 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox: fix crash, enable debug symbols and clean up
-Date: Sun, 21 Nov 2021 04:07:18 +0000
-Message-ID: <146784.rc753744095@nixpkgs.nixlore.dev>
-In-Reply-To: <146784.rc753719733@nixpkgs.nixlore.dev>
-References: <146784@nixpkgs.nixlore.dev> <146784.rc753719733@nixpkgs.nixlore.dev>
+Subject: nixos-unstable: broken adwaita-dark for Qt apps
+Date: Sun, 21 Nov 2021 04:07:23 +0000
+Message-ID: <146837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146784#discussion_r753744095
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146837
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -273,7 +275,7 @@ buildStdenv.mkDerivation ({
->    #   https://bugzilla.mozilla.org/show_bug.cgi?id=1538724
->    # elf-hack is broken when using clang+lld:
->    #   https://bugzilla.mozilla.org/show_bug.cgi?id=1482204
-> -  ++ lib.optional ltoSupport "--enable-lto"
-> +  ++ lib.optional ltoSupport "--enable-lto=cross" # Cross-language LTO.
+### Describe the bug
 
-This option is parsed by mozconfig, I think it's not a common phrasing about LTO. At least I've never seen `lto=cross` anywhere else, and I learn its meaning after grepping firefox source tarball.
+After an update from
+> 2021-11-11T15:19:50Z
+https://releases.nixos.org/nixos/unstable/nixos-21.11pre329341.9e70e9f732f
+
+To
+> 2021-11-19T17:00:47Z
+https://releases.nixos.org/nixos/unstable/nixos-21.11pre332033.715f6341195
+
+`nheko` (Qt5) fails to use `adwaita-dark` system theme:
+
+> QApplication: invalid style override 'adwaita-dark' passed, ignoring it. Available styles: Windows, Fusion
+
+On the previous unstable release the system theme works fine.
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Have this in your `configuration.nix`:
+
+   ``` nix
+   qt5 = {
+     enable = true;
+     platformTheme = "gnome";
+     style = "adwaita-dark";
+   };
+   ```
+
+2. `nix run nixos-unstable.audacious -c audacious` or `nix run nixos-unstable.nheko -c nheko` (any Qt5 application should have this issue)
+
+### Expected behavior
+
+The app should have dark color scheme.
+
+### Screenshots
+
+![2021-11-21 02-15-25](https://user-images.githubusercontent.com/799353/142748938-8f0cee9d-866c-425c-8798-32cabc7d31df.png)
+
+![2021-11-21 01-56-13](https://user-images.githubusercontent.com/799353/142748940-6944ae82-efc8-4ec9-9bc5-10cb6bf02193.png)
+
+### Notify maintainers
+
+Maintainers of `adwaita-qt`: @hedning @jtojnar @dasj19 @maxeaubrey 
+
+### Metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.2, NixOS, 21.05.4132.24528474d2b (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - adwaita-qt
+
+# a list of nixos modules affected by the problem
+module:
+  - qt5
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146837
