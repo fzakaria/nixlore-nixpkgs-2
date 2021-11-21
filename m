@@ -1,42 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyvesync: 1.4.1 -> 1.4.2
-Date: Sun, 21 Nov 2021 09:36:47 +0000
-Message-ID: <146851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyvesync: 1.4.1 -> 1.4.2
+Date: Sun, 21 Nov 2021 09:36:48 +0000
+Message-ID: <146851.patch.4afcb8d1e8f4@nixpkgs.nixlore.dev>
+In-Reply-To: <146851@nixpkgs.nixlore.dev>
+References: <146851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146851/commits/4afcb8d1e8f4bcb24834dffae50ab6d502a73cb2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.4.2
-
-Change log: https://github.com/webdjoe/pyvesync/releases/tag/1.4.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146851
-base-commit: b56d7a70a7158f81d964a55cfeb78848a067cc7d
+ .../python-modules/pyvesync/default.nix           | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
+index e1ae55fd5e41..50a412768c06 100644
+--- a/pkgs/development/python-modules/pyvesync/default.nix
++++ b/pkgs/development/python-modules/pyvesync/default.nix
+@@ -7,19 +7,26 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyvesync";
+-  version = "1.4.1";
++  version = "1.4.2";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f8bc6ebbe2c2bf37009b50b16e34747b0cfe35dd249aed4525b68c3af061941f";
++    sha256 = "sha256-O5zt1FiCQAlCaGaiEyrannqZjm4oGq36d4Fa77ys+HE=";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [
++    requests
++  ];
+ 
+   # Test are not available (not in PyPI tarball and there are no GitHub releases)
+   doCheck = false;
+-  pythonImportsCheck = [ "pyvesync" ];
++
++  pythonImportsCheck = [
++    "pyvesync"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library to manage Etekcity Devices and Levoit Air Purifier";
