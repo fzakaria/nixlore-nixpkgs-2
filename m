@@ -1,27 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: add a warning for underscores in hostname
-Date: Sat, 20 Nov 2021 23:45:08 +0000
-Message-ID: <146709.rc753727185@nixpkgs.nixlore.dev>
-In-Reply-To: <146709.rc753681038@nixpkgs.nixlore.dev>
-References: <146709@nixpkgs.nixlore.dev> <146709.rc753681038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-crontab: skip test `test_03_usage`
+Date: Sun, 21 Nov 2021 00:04:54 +0000
+Message-ID: <146797.c974729542@nixpkgs.nixlore.dev>
+In-Reply-To: <146797@nixpkgs.nixlore.dev>
+References: <146797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146709#discussion_r753727185
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146797#issuecomment-974729542
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -417,7 +417,11 @@ in
->          network node hostname (uname --nodename) the option
->          boot.kernel.sysctl."kernel.hostname" can be used as a workaround (but
->          the 64 character limit still applies).
-> +
-> +        WARNING: Do not use underscores(_).
+Result of `nixpkgs-review pr 146797` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
+  3 packages built:
 
-
-> But something like: `WARNING: Do not use underscores (_) or you might run into unexpected issues (depending on the software that you use).` might make it more clear.
-
-done
+- archivebox
+- python38Packages.python-crontab
+- python39Packages.python-crontab
