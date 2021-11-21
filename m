@@ -1,40 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyezviz: 0.2.0.0 -> 0.2.0.5
-Date: Sun, 21 Nov 2021 09:33:19 +0000
-Message-ID: <146850.patch.92ed0039ffd2@nixpkgs.nixlore.dev>
-In-Reply-To: <146850@nixpkgs.nixlore.dev>
-References: <146850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qcs-api-client: 0.19.0 -> 0.20.0
+Date: Sun, 21 Nov 2021 09:35:51 +0000
+Message-ID: <146848.c974783535@nixpkgs.nixlore.dev>
+In-Reply-To: <146848@nixpkgs.nixlore.dev>
+References: <146848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146850/commits/92ed0039ffd20300515abc52b09452a0d2d60cc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146848#issuecomment-974783535
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyezviz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 146848` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pyezviz/default.nix b/pkgs/development/python-modules/pyezviz/default.nix
-index af8ead494583..f7d564e7e54d 100644
---- a/pkgs/development/python-modules/pyezviz/default.nix
-+++ b/pkgs/development/python-modules/pyezviz/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyezviz";
--  version = "0.2.0.0";
-+  version = "0.2.0.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "baqs";
-     repo = "pyEzviz";
-     rev = version;
--    sha256 = "sha256-aXqq3a+3PopW4vNA+O0K5OxpcHyJu2YMBJgEya0HKI0=";
-+    sha256 = "sha256-a+u8zS69qLHABPSvWEzhM/gdzlLh2RJLTDJjaX4DtpI=";
-   };
- 
-   propagatedBuildInputs = [
+  8 packages built:
+
+- python38Packages.cirq
+- python38Packages.cirq-rigetti
+- python38Packages.pyquil
+- python38Packages.qcs-api-client
+- python39Packages.cirq
+- python39Packages.cirq-rigetti
+- python39Packages.pyquil
+- python39Packages.qcs-api-client
