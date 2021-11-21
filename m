@@ -1,26 +1,38 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc_unpacker: Move to catch2 to support aarch64-darwin
-Date: Sun, 21 Nov 2021 19:19:15 +0000
-Message-ID: <146843.c974877268@nixpkgs.nixlore.dev>
-In-Reply-To: <146843@nixpkgs.nixlore.dev>
-References: <146843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pulseaudio-dlna: unstable-2017-11-01 -> unstable-2021-11-09
+Date: Sun, 21 Nov 2021 19:20:53 +0000
+Message-ID: <146915.c974877698@nixpkgs.nixlore.dev>
+In-Reply-To: <146915@nixpkgs.nixlore.dev>
+References: <146915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146843#issuecomment-974877268
-X-GitHub-Login: arkivm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146915#issuecomment-974877698
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works on `aarch64-darwin`
+Got the following error while running:
 
 ```
-[100%] Built target run_tests
-running tests
-/private/tmp/nix-build-arc_unpacker-unstable-2021-05-17.drv-0/source /private/tmp/nix-build-arc_unpacker-unstable-2021-05-17.drv-0/source/build
-===============================================================================
-All tests passed (8770 assertions in 317 test cases)
-
-/private/tmp/nix-build-arc_unpacker-unstable-2021-05-17.drv-0/source/build
+Traceback (most recent call last):
+  File "/nix/store/fkzla307l4mlcvfyshsrccwl7szihx2z-python3-3.9.6/lib/python3.9/multiprocessing/process.py", line 315, in _bootstrap
+    self.run()
+  File "/nix/store/fkzla307l4mlcvfyshsrccwl7szihx2z-python3-3.9.6/lib/python3.9/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/nix/store/jwz6d7273pif6v1g7r0dskcls0x6jw56-pulseaudio-dlna-unstable-2021-11-09/lib/python3.9/site-packages/pulseaudio_dlna/pulseaudio.py", line 617, in run
+    self._connect(signals)
+  File "/nix/store/jwz6d7273pif6v1g7r0dskcls0x6jw56-pulseaudio-dlna-unstable-2021-11-09/lib/python3.9/site-packages/pulseaudio_dlna/pulseaudio.py", line 55, in _connect
+    self.bus = self._get_bus()
+  File "/nix/store/jwz6d7273pif6v1g7r0dskcls0x6jw56-pulseaudio-dlna-unstable-2021-11-09/lib/python3.9/site-packages/pulseaudio_dlna/pulseaudio.py", line 138, in _get_bus
+    modules = self.get_modules()
+  File "/nix/store/jwz6d7273pif6v1g7r0dskcls0x6jw56-pulseaudio-dlna-unstable-2021-11-09/lib/python3.9/site-packages/pulseaudio_dlna/pulseaudio.py", line 233, in get_modules
+    process = subprocess.Popen(
+  File "/nix/store/fkzla307l4mlcvfyshsrccwl7szihx2z-python3-3.9.6/lib/python3.9/subprocess.py", line 951, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/nix/store/fkzla307l4mlcvfyshsrccwl7szihx2z-python3-3.9.6/lib/python3.9/subprocess.py", line 1821, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'pactl'
 ```
-could you please check on `aarch64-linux`?
+
+I think you need to add `pulseaudio` to `propagatedBuildInputs` :thinking: ?
