@@ -1,17 +1,26 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] libisl: Make derivations generic, add 0.24
-Date: Sun, 21 Nov 2021 09:46:13 +0000
-Message-ID: <146693.c974784888@nixpkgs.nixlore.dev>
-In-Reply-To: <146693@nixpkgs.nixlore.dev>
-References: <146693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm_{5..11}: pull upstream build fix for for gcc-12
+Date: Sun, 21 Nov 2021 09:49:46 +0000
+Message-ID: <146855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146693#issuecomment-974784888
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146855
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, exactly 1 rebuild so everything worked :)
+Without the fix build fails on gcc-12 as:
 
-Did you want keep `make derivation generic` and `add 0.24` as two separate commits? Otherwise I'll just squash-and-merge.
+    /build/llvm/lib/Target/NVPTX/NVPTXAsmPrinter.cpp:
+      In member function 'std::string llvm::NVPTXAsmPrinter::getPTXFundamentalTypeStr(...':
+    /build/llvm/lib/Target/NVPTX/NVPTXAsmPrinter.cpp:1319:10:
+      error: use of deleted function 'std::__cxx11::basic_string<...>; std::nullptr_t = std::nullptr_t]'
+     1319 |   return nullptr;
+          |          ^~~~~~~
+
+The patch is present in upstream releases since llvm-12.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146855
+base-commit: daffc694ef4e4d4d92cc75ff96207c34cf09eeb4
