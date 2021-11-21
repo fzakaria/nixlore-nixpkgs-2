@@ -1,19 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nomad: add flag of plugin-dir
-Date: Sun, 21 Nov 2021 11:44:41 +0000
-Message-ID: <146445.r811911185@nixpkgs.nixlore.dev>
-In-Reply-To: <146445@nixpkgs.nixlore.dev>
-References: <146445@nixpkgs.nixlore.dev>
+Subject: Re: YouTube tab crashes in recent Firefox (nixpkgs build only)
+Date: Sun, 21 Nov 2021 14:25:15 +0000
+Message-ID: <146382.closed.1637504715@nixpkgs.nixlore.dev>
+In-Reply-To: <146382@nixpkgs.nixlore.dev>
+References: <146382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146445#pullrequestreview-811911185
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146382
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: cpcloud <cpcloud@users.noreply.github.com>
+Closed.
