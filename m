@@ -1,38 +1,54 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] aws-crt-cpp: 0.17.0 -> 0.17.8
-Date: Sun, 21 Nov 2021 00:40:33 +0000
-Message-ID: <146824.patch.2eb081deb232@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] s2n-tls: 1.0.17 -> 1.3.0
+Date: Sun, 21 Nov 2021 00:40:34 +0000
+Message-ID: <146824.patch.592924102351@nixpkgs.nixlore.dev>
 In-Reply-To: <146824@nixpkgs.nixlore.dev>
 References: <146824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146824/commits/2eb081deb2327d44c78d0ed5cc3c32b5010f0297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146824/commits/592924102351bcc3133e7a244722ebd3a6e88562
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aws-crt-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/s2n-tls/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-crt-cpp/default.nix b/pkgs/development/libraries/aws-crt-cpp/default.nix
-index 68414931e413..5d4a44ccf159 100644
---- a/pkgs/development/libraries/aws-crt-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-crt-cpp/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/development/libraries/s2n-tls/default.nix b/pkgs/development/libraries/s2n-tls/default.nix
+index 1ce6f2672104..35a37fbddb86 100644
+--- a/pkgs/development/libraries/s2n-tls/default.nix
++++ b/pkgs/development/libraries/s2n-tls/default.nix
+@@ -1,29 +1,20 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , openssl
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "aws-crt-cpp";
--  version = "0.17.0";
-+  version = "0.17.8";
+   pname = "s2n-tls";
+-  version = "1.0.17";
++  version = "1.3.0";
  
    src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-crt-cpp";
+     owner = "aws";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "0ijvyg3hrh1d0npca62syz8qy6nkqh90fq54cqyln0p333z16q52";
-+    sha256 = "sha256-eHABIg3v5ycpQzacW/8C74PT6yDOXGmJqDa9P1hN7Mo=";
+-    sha256 = "sha256-6XqBpNURU8fzGkTt4jsijgMiOkzMebmLmPAq8yQsTg4=";
++    sha256 = "sha256-gd91thIcJO6Bhn1ENkW0k2iDzu1CvSYwWVv0VEM9umU=";
    };
  
-   postPatch = ''
+-  patches = [
+-    # Fix FindLibCrypto paths (https://github.com/aws/s2n-tls/pull/3067)
+-    (fetchpatch {
+-      url = "https://github.com/aws/s2n-tls/commit/bda649524402be4018c44bff07f6c64502a351ec.patch";
+-      sha256 = "02jmxsrd506vhjzlrgh1p2z1f1sn4v8klks25zisiykyqkyaczkv";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake ];
+ 
+   outputs = [ "out" "dev"];
