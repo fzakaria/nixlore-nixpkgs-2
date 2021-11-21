@@ -1,93 +1,63 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boofuzz: init at 0.4.0
-Date: Sun, 21 Nov 2021 23:39:17 +0000
-Message-ID: <146947.patch.5ff62e34a644@nixpkgs.nixlore.dev>
-In-Reply-To: <146947@nixpkgs.nixlore.dev>
-References: <146947@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.frozendict` is failing its tests on darwin
+Date: Sun, 21 Nov 2021 23:42:13 +0000
+Message-ID: <146765.c974921404@nixpkgs.nixlore.dev>
+In-Reply-To: <146765@nixpkgs.nixlore.dev>
+References: <146765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146947/commits/5ff62e34a64442fb1ba9bf0d6b7f8b2e4648537e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146765#issuecomment-974921404
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/boofuzz/default.nix | 54 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/tools/security/boofuzz/default.nix
-
-diff --git a/pkgs/tools/security/boofuzz/default.nix b/pkgs/tools/security/boofuzz/default.nix
-new file mode 100644
-index 000000000000..353758c3d5f9
---- /dev/null
-+++ b/pkgs/tools/security/boofuzz/default.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "boofuzz";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "jtpereyda";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "4WtTZ2S2rC2XXN0HbiEht9NW0JXcPnpp66AH67F88yk=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    attrs
-+    click
-+    colorama
-+    flask
-+    funcy
-+    future
-+    psutil
-+    pyserial
-+    pydot
-+    six
-+    tornado
-+  ];
-+
-+  checkInputs = with python3.pkgs; [
-+    mock
-+    netifaces
-+    pytest-bdd
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # Tests require socket access
-+    "test_raw_l2"
-+    "test_raw_l3"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "boofuzz"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Network protocol fuzzing tool";
-+    homepage = "https://github.com/jtpereyda/boofuzz";
-+    license = with licenses; [ gpl2Plus ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d022b844475c..42f07f5ba723 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3818,6 +3818,8 @@ with pkgs;
- 
-   bomutils = callPackage ../tools/archivers/bomutils { };
- 
-+  boofuzz= callPackage ../tools/security/boofuzz { };
-+
-   bsdbuild = callPackage ../development/tools/misc/bsdbuild { };
- 
-   bsdiff = callPackage ../tools/compression/bsdiff { };
+This is what I get using `clang` from Xcode 13.1.
+```
+$ clang --version
+Apple clang version 13.0.0 (clang-1300.0.29.3)
+Target: arm64-apple-darwin21.1.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+```
+```
+======================================================================================== short test summary info =========================================================================================
+FAILED test_coold.py::test_pickle[0] - TypeError: cannot pickle 'dict' object
+FAILED test_coold.py::test_pickle[1] - TypeError: cannot pickle 'dict' object
+FAILED test_coold.py::test_pickle[2] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_coold.py::test_pickle[3] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_coold.py::test_pickle[4] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_coold.py::test_pickle[5] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_coold.py::test_repr - AssertionError
+FAILED test_coold.py::test_str - AssertionError
+FAILED test_coold.py::test_format - AssertionError
+FAILED test_coold_subclass.py::test_pickle[0] - TypeError: cannot pickle 'dict' object
+FAILED test_coold_subclass.py::test_pickle[1] - TypeError: cannot pickle 'dict' object
+FAILED test_coold_subclass.py::test_pickle[2] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_coold_subclass.py::test_pickle[3] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_coold_subclass.py::test_pickle[4] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_coold_subclass.py::test_pickle[5] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_frozendict_c.py::test_pickle[0] - TypeError: cannot pickle 'dict' object
+FAILED test_frozendict_c.py::test_pickle[1] - TypeError: cannot pickle 'dict' object
+FAILED test_frozendict_c.py::test_pickle[2] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_frozendict_c.py::test_pickle[3] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_frozendict_c.py::test_pickle[4] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_frozendict_c.py::test_pickle[5] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_frozendict_c.py::test_repr - AssertionError
+FAILED test_frozendict_c.py::test_str - AssertionError
+FAILED test_frozendict_c.py::test_format - AssertionError
+FAILED test_frozendict_c_subclass.py::test_pickle[0] - TypeError: cannot pickle 'dict' object
+FAILED test_frozendict_c_subclass.py::test_pickle[1] - TypeError: cannot pickle 'dict' object
+FAILED test_frozendict_c_subclass.py::test_pickle[2] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_frozendict_c_subclass.py::test_pickle[3] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_frozendict_c_subclass.py::test_pickle[4] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+FAILED test_frozendict_c_subclass.py::test_pickle[5] - _pickle.PicklingError: Can't pickle <class 'dict'>: it's not the same object as builtins.dict
+===================================================================================== 30 failed, 287 passed in 0.41s =====================================================================================
+```
+```
+$ otool -L ./frozendict/_frozendict.cpython-38-darwin.so
+./frozendict/_frozendict.cpython-38-darwin.so (architecture x86_64):
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1311.0.0)
+./frozendict/_frozendict.cpython-38-darwin.so (architecture arm64):
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1311.0.0)
+```
