@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdr-plus: fix build on darwin
-Date: Sun, 21 Nov 2021 18:07:34 +0000
-Message-ID: <146898.merged.1637518054@nixpkgs.nixlore.dev>
-In-Reply-To: <146898@nixpkgs.nixlore.dev>
-References: <146898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arj: fix build on darwin
+Date: Sun, 21 Nov 2021 18:07:46 +0000
+Message-ID: <146891.c974866022@nixpkgs.nixlore.dev>
+In-Reply-To: <146891@nixpkgs.nixlore.dev>
+References: <146891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146898
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146891#issuecomment-974866022
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70d632f32a856154a5b8aeec19f03bd8e03a8240.
+`nixpkgs-review` happy, macos 10.15
