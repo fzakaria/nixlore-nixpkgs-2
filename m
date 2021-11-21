@@ -1,30 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentabletdriver: use buildDotnetModule
-Date: Sun, 21 Nov 2021 22:10:42 +0000
-Message-ID: <146935.c974905827@nixpkgs.nixlore.dev>
-In-Reply-To: <146935@nixpkgs.nixlore.dev>
-References: <146935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer-latest: renamed from super-slicer-staging
+Date: Sun, 21 Nov 2021 22:15:19 +0000
+Message-ID: <146819.merged.1637532919@nixpkgs.nixlore.dev>
+In-Reply-To: <146819@nixpkgs.nixlore.dev>
+References: <146819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146935#issuecomment-974905827
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146819
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- ArchiSteamFarm # fails on master
-
-  8 packages built:
-
-- alttpr-opentracker
-- btcpayserver
-- depotdownloader
-- discordchatexporter-cli
-- jackett
-- nbxplorer
-- netcoredbg
-- ryujinx
+Merged into master as 1a02f09bbb950a6c723c7f598e86920d4e7b6b84.
