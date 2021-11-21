@@ -1,33 +1,15 @@
-From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdr-plus: fix build on darwin
-Date: Sun, 21 Nov 2021 16:48:41 +0000
-Message-ID: <146898.patch.bb898727ec1a@nixpkgs.nixlore.dev>
-In-Reply-To: <146898@nixpkgs.nixlore.dev>
-References: <146898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: 0.226 -> 0.237
+Date: Sun, 21 Nov 2021 16:51:56 +0000
+Message-ID: <146831.c974853836@nixpkgs.nixlore.dev>
+In-Reply-To: <146831@nixpkgs.nixlore.dev>
+References: <146831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146898/commits/bb898727ec1a11be1d8544602a8a0331850a205a
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146831#issuecomment-974853836
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/hdr-plus/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/graphics/hdr-plus/default.nix b/pkgs/applications/graphics/hdr-plus/default.nix
-index 15042e6877ff..0d2f19660062 100644
---- a/pkgs/applications/graphics/hdr-plus/default.nix
-+++ b/pkgs/applications/graphics/hdr-plus/default.nix
-@@ -22,6 +22,10 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  postPatch = ''
-+    sed -i '2a #include <array>' src/InputSource.h
-+  '';
-+
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [ halide libpng libjpeg libtiff libraw ];
+Tested with 1941 rom, seems fine.
