@@ -1,44 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.eliqonline: init at 1.2.2
-Date: Sun, 21 Nov 2021 14:53:21 +0000
-Message-ID: <146873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.eliqonline: init at 1.2.2
+Date: Sun, 21 Nov 2021 14:53:22 +0000
+Message-ID: <146873.patch.64c7052abc1d@nixpkgs.nixlore.dev>
+In-Reply-To: <146873@nixpkgs.nixlore.dev>
+References: <146873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146873/commits/64c7052abc1d4201beaae0b6cdcb91ca188e6705
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python client to the Eliq Online API
-
-https://github.com/molobrakos/eliqonline
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146873
-base-commit: 1debd0c7540957969626394e3aae19cc8f99eef8
+ .../python-modules/eliqonline/default.nix     | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/eliqonline/default.nix
+
+diff --git a/pkgs/development/python-modules/eliqonline/default.nix b/pkgs/development/python-modules/eliqonline/default.nix
+new file mode 100644
+index 000000000000..b972d6addd25
+--- /dev/null
++++ b/pkgs/development/python-modules/eliqonline/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, docopt
++, fetchPypi
++, pythonOlder
++, pyyaml
++}:
++
++buildPythonPackage rec {
++  pname = "eliqonline";
++  version = "1.2.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "hOUN4cA4pKVioIrfJM02GOnZdDRc7xbNtvHfoD3//bM=";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    docopt
++    pyyaml
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "eliqonline"
++  ];
++
++  meta = with lib; {
++    description = "Python client to the Eliq Online API";
++    homepage = "https://github.com/molobrakos/eliqonline";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 87b06b9eb148..ecbe37dbf2aa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2434,6 +2434,8 @@ in {
+ 
+   eliot = callPackage ../development/python-modules/eliot { };
+ 
++  eliqonline = callPackage ../development/python-modules/eliqonline { };
++
+   elmax = callPackage ../development/python-modules/elmax { };
+ 
+   emailthreads = callPackage ../development/python-modules/emailthreads { };
