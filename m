@@ -1,40 +1,43 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grub2_xen: pull upstream fix for binutils-2.36
-Date: Sun, 21 Nov 2021 21:07:43 +0000
-Message-ID: <146927.patch.65c327d4b601@nixpkgs.nixlore.dev>
-In-Reply-To: <146927@nixpkgs.nixlore.dev>
-References: <146927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/installer: increase memorySize to 3G
+Date: Sun, 21 Nov 2021 21:08:47 +0000
+Message-ID: <146928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146927/commits/65c327d4b601d0d152f80f1452a2cbb037eefa08
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146928
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change linkage on binutils-2.36 fails as:
+and increase the memory flags too
 
-    ld: section .note.gnu.property VMA [0000000000400158,0000000000400187]
-      overlaps section .bss VMA [000000000000f000,000000000041e1b7]
+###### Motivation for this change
+
+Luksroot was hanging
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/grub/2.0x.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
-index d9c4ceeca2c0..60f1d9c43c71 100644
---- a/pkgs/tools/misc/grub/2.0x.nix
-+++ b/pkgs/tools/misc/grub/2.0x.nix
-@@ -65,6 +65,13 @@ stdenv.mkDerivation rec {
-       url = "https://marc.info/?l=grub-devel&m=146193404929072&q=mbox";
-       sha256 = "00wa1q5adiass6i0x7p98vynj9vsz1w0gn1g4dgz89v35mpyw2bi";
-     })
-+
-+    # Pull upstream patch to fix linkage against binutils-2.36.
-+    (fetchpatch {
-+      name = "binutils-2.36";
-+      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=b98275138bf4fc250a1c362dfd2c8b1cf2421701";
-+      sha256 = "001m058bsl2pcb0ii84jfm5ias8zgzabrfy6k2cc9w6w1y51ii82";
-+    })
-   ];
- 
-   postPatch = if kbdcompSupport then ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/146928
+base-commit: 8612c1c07ff54eb3ed024df06c29a1b114b894cb
