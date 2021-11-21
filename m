@@ -1,38 +1,17 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.0-14 -> 7.1.0-15
-Date: Sun, 21 Nov 2021 17:38:15 +0000
-Message-ID: <146908.patch.d3c7e5801f57@nixpkgs.nixlore.dev>
-In-Reply-To: <146908@nixpkgs.nixlore.dev>
-References: <146908@nixpkgs.nixlore.dev>
+Subject: Re: remove patch which is in source code
+Date: Sun, 21 Nov 2021 17:39:31 +0000
+Message-ID: <146844.c974861814@nixpkgs.nixlore.dev>
+In-Reply-To: <146844@nixpkgs.nixlore.dev>
+References: <146844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146908/commits/d3c7e5801f572697f0483436dff80fc4ffa1658d
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146844#issuecomment-974861814
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi, you should rename the issue title to include `xmoto` and should ping the package maintainers. 
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index 257206b4f27e..9ca6fa912fe6 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -18,13 +18,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.1.0-14";
-+  version = "7.1.0-15";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    sha256 = "sha256-w4h4KEfmDC/dDgtk7xgEnIYvSfPlKfsvdFhx43Tn9GA=";
-+    sha256 = "sha256-M5BhCb5caknohwk0oncJBCBJs32p0EdNs4dNqRfDRYc=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+Also, notice that although the master branch of xmoto includes the commit, the 0.6.1 release doesn't (https://github.com/xmoto/xmoto/tree/0.6.1). So, the patch is still necessary as long as we stay on the 0.6.1 release
