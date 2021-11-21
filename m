@@ -1,31 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 21 Nov 2021 15:31:53 +0000
-Message-ID: <146876.patch.feceb9ce85ce@nixpkgs.nixlore.dev>
-In-Reply-To: <146876@nixpkgs.nixlore.dev>
-References: <146876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openh264: support cross-compilation
+Date: Sun, 21 Nov 2021 15:32:24 +0000
+Message-ID: <146877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146876/commits/feceb9ce85cefeae19284959b6615b37f8b6ff29
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146877
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+As simple as giving 1 flag to make, nice!
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index a84ad21775fc..072c105a4110 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -773,7 +773,7 @@
-     "sinch" = ps: with ps; [ ]; # missing inputs: clx-sdk-xms
-     "siren" = ps: with ps; [ ];
-     "sisyphus" = ps: with ps; [ ]; # missing inputs: sisyphus-control
--    "sky_hub" = ps: with ps; [ ]; # missing inputs: pyskyqhub
-+    "sky_hub" = ps: with ps; [ pyskyqhub ];
-     "skybeacon" = ps: with ps; [ pygatt ];
-     "skybell" = ps: with ps; [ skybellpy ];
-     "slack" = ps: with ps; [ slackclient ];
+###### Motivation for this change
+
+openh264 is a dependency of gstreamer-bad, which is a dependency of a lot of things :).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross-compiled to aarch64-linux)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146877
+base-commit: c31567f63cd3ad4d7a54b2519f9a51f917e3d56c
