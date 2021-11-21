@@ -1,33 +1,27 @@
-From: "flurie" <flurie@gmail.com>
+From: "jgarte" <jgarte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdpr: fix build on darwin
-Date: Sun, 21 Nov 2021 01:24:24 +0000
-Message-ID: <146827.patch.31b38fd93803@nixpkgs.nixlore.dev>
-In-Reply-To: <146827@nixpkgs.nixlore.dev>
-References: <146827@nixpkgs.nixlore.dev>
+Subject: Package request: helix
+Date: Sun, 21 Nov 2021 01:25:41 +0000
+Message-ID: <146828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146827/commits/31b38fd938038c63e0623dba0d6a7eccc7bd39ed
-X-GitHub-Login: flurie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146828
+X-GitHub-Login: jgarte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/cdpr/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+A kakoune / neovim inspired editor, written in Rust.
 
-diff --git a/pkgs/tools/networking/cdpr/default.nix b/pkgs/tools/networking/cdpr/default.nix
-index 6ac69b95dba6..0b92fd7aa45c 100644
---- a/pkgs/tools/networking/cdpr/default.nix
-+++ b/pkgs/tools/networking/cdpr/default.nix
-@@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "1idyvyafkk0ifcbi7mc65b60qia6hpsdb6s66j4ggqp7if6vblrj";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace Makefile --replace 'gcc' '"$$CC"'
-+  '';
-+
-   buildInputs = [ libpcap ];
- 
-   installPhase = ''
+The editing model is very heavily based on kakoune; during development I found myself agreeing with most of kakoune's design decisions.
+
+**Metadata**
+
+* homepage URL: https://helix-editor.com/
+* source URL: https://github.com/helix-editor/helix
+* license: Mozilla Public License 2.0
+* platforms: unix, linux, darwin
+
+> helix requires the 2021 edition of Rust, which came out just recently in October.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146828
