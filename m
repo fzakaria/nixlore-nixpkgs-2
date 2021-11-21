@@ -1,31 +1,47 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: enable pulseaudio by default
-Date: Sun, 21 Nov 2021 16:58:57 +0000
-Message-ID: <146899.patch.5beb83e061f9@nixpkgs.nixlore.dev>
-In-Reply-To: <146899@nixpkgs.nixlore.dev>
-References: <146899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ctl: fix build on darwin
+Date: Sun, 21 Nov 2021 16:59:31 +0000
+Message-ID: <146900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146899/commits/5beb83e061f9ebb0392cd681d29c6bf495b92d22
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146900
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+#### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 0e1f67800a20..c36d37ccfdf7 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -23,7 +23,7 @@
- , pango
- 
- , audioSupport ? mediaSupport
--, pulseaudioSupport ? false
-+, pulseaudioSupport ? mediaSupport
- , libpulseaudio
- , apulse
- 
+ctl doesn't build on darwin: https://hydra.nixos.org/build/158257871
+
+ZHF: #144627 (@NixOS/nixos-release-managers)
+
+#### Things done
+
+Patch the `target_link_libraries` CMake command for the `IlmCtlMath` library to fix undefined symbols.
+
+No need to make the patch darwin-only.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146900
+base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
