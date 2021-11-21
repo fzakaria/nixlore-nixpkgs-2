@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable: broken adwaita-dark for Qt apps
-Date: Sun, 21 Nov 2021 04:18:28 +0000
-Message-ID: <146837.c974753010@nixpkgs.nixlore.dev>
-In-Reply-To: <146837@nixpkgs.nixlore.dev>
-References: <146837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] yambar: build with dual support, both wayland and x11
+Date: Sun, 21 Nov 2021 04:20:53 +0000
+Message-ID: <146568.rc753744951@nixpkgs.nixlore.dev>
+In-Reply-To: <146568.rc753736717@nixpkgs.nixlore.dev>
+References: <146568@nixpkgs.nixlore.dev> <146568.rc753736717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146837#issuecomment-974753010
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146568#discussion_r753744951
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please make sure the nheko package uses the same Qt (qtbase) derivation as your system (adwaita-qt). It will not be compatible otherwise.
+> diff --git a/pkgs/applications/misc/yambar/default.nix b/pkgs/applications/misc/yambar/default.nix
+> @@ -18,6 +18,7 @@
+>  , wayland-protocols
+>  , waylandSupport ? false
+
+And please put the wayland packages in a conditional if possible
