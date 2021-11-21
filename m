@@ -1,19 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[staging-next]_qtwebengine:_5.15.6_=E2=86=92_5.?= =?utf-8?q?15.7?=
-Date: Sun, 21 Nov 2021 19:52:46 +0000
-Message-ID: <146919.r811958675@nixpkgs.nixlore.dev>
-In-Reply-To: <146919@nixpkgs.nixlore.dev>
-References: <146919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebengine: 5.15.6 -> 5.15.7
+Date: Sun, 21 Nov 2021 19:53:38 +0000
+Message-ID: <146920.c974884062@nixpkgs.nixlore.dev>
+In-Reply-To: <146920@nixpkgs.nixlore.dev>
+References: <146920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146919#pullrequestreview-811958675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146920#issuecomment-974884062
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+addresssed in #146919 146919
