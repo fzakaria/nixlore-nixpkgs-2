@@ -1,15 +1,20 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] asusctl: init and nixos/asusd: init
-Date: Sun, 21 Nov 2021 12:13:34 +0000
-Message-ID: <146751.c974805959@nixpkgs.nixlore.dev>
-In-Reply-To: <146751@nixpkgs.nixlore.dev>
-References: <146751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-21.05] bsdiff: security and bug fixes
+Date: Sun, 21 Nov 2021 12:16:13 +0000
+Message-ID: <146866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146751#issuecomment-974805959
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146866
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have based this PR on a unstable version of a month ago to make sure most packages can be fetched from cache to make testing more convenient. I'll update the PR and resolve conflicts once I have confirmation this works on real hardware.
+Bot-based backport to `release-21.05`, triggered by a label in #145955.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146866
+base-commit: d5b65f812cd4f5a8fa74b406075b59a46f1cfd98
