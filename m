@@ -1,39 +1,36 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: signal-desktop (electron) audio not working with PipeWire
-Date: Sun, 21 Nov 2021 16:17:38 +0000
-Message-ID: <146887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] callaudiod: support cross-compilation, enable strictDeps
+Date: Sun, 21 Nov 2021 16:19:10 +0000
+Message-ID: <146888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146887
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146888
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm using Signal-Desktop on Wayland together with Pipewire. Listening to voice messages doesn't seem to work, there's no audio output.
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open Signal-Desktop
-2. Click play on voice message
+Support cross-compilation.
 
-### Expected behavior
-Voice message should be played back
+###### Things done
 
-### Notify maintainers
-@ixmatus @primeos @equirosa
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.79, NixOS, 21.05.4132.24528474d2b (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.05.4132.24528474d2b, unstable-21.11pre331460.931ab058daa"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross-compiled)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) (the tools run with qemu-aarch64)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146887
+GitHub: https://github.com/NixOS/nixpkgs/pull/146888
+base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
