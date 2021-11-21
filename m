@@ -1,15 +1,15 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncgopher: 0.2.0 -> 0.3.0
-Date: Sun, 21 Nov 2021 17:55:21 +0000
-Message-ID: <146857.c974864207@nixpkgs.nixlore.dev>
-In-Reply-To: <146857@nixpkgs.nixlore.dev>
-References: <146857@nixpkgs.nixlore.dev>
+Subject: Re: remove patch which is in source code
+Date: Sun, 21 Nov 2021 18:05:11 +0000
+Message-ID: <146844.c974865652@nixpkgs.nixlore.dev>
+In-Reply-To: <146844@nixpkgs.nixlore.dev>
+References: <146844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146857#issuecomment-974864207
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146844#issuecomment-974865652
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v0.3.0 seems to be out now (https://github.com/jansc/ncgopher/tree/v0.3.0)
+Closing because a maintainer will see that the patch fails to apply when they update the package
