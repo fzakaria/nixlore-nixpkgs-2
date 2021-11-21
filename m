@@ -1,38 +1,15 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] aws-c-io: 0.10.12 -> 0.10.13
-Date: Sun, 21 Nov 2021 00:40:38 +0000
-Message-ID: <146824.patch.184f85323948@nixpkgs.nixlore.dev>
-In-Reply-To: <146824@nixpkgs.nixlore.dev>
-References: <146824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] llvmPackages_{13,git}.clang: build clang-tools-extra
+Date: Sun, 21 Nov 2021 00:42:56 +0000
+Message-ID: <146814.c974733337@nixpkgs.nixlore.dev>
+In-Reply-To: <146814@nixpkgs.nixlore.dev>
+References: <146814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146824/commits/184f85323948abbcfa5e079bb3684a7ab7bf315d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146814#issuecomment-974733337
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-io/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/aws-c-io/default.nix b/pkgs/development/libraries/aws-c-io/default.nix
-index 1ff28dccc9ef..2cfba1bd2046 100644
---- a/pkgs/development/libraries/aws-c-io/default.nix
-+++ b/pkgs/development/libraries/aws-c-io/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-io";
--  version = "0.10.12";
-+  version = "0.10.13";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8v38NN9qrgdrshMx3l2wLrl7l77HjsW2GPu8IwkclJQ=";
-+    sha256 = "sha256-wdsSxEY9FwJoqdi0S8TNoyq8oxoZORKWeorsSpn+1IY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+llvmPackages_{13,git}.clang both build on x86_64-linux and clang-tools's clangd is working now. Both have broken dependencies on x86_64-darwin, so I wasn't able to test there.
