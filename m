@@ -1,29 +1,21 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Jauchi" <Jauchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fuloongminipc cross stdenv fails to build
-Date: Sun, 21 Nov 2021 08:35:48 +0000
-Message-ID: <146842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] modules/zabbix-agent: Improve examples
+Date: Sun, 21 Nov 2021 08:36:26 +0000
+Message-ID: <146661.c974776053@nixpkgs.nixlore.dev>
+In-Reply-To: <146661@nixpkgs.nixlore.dev>
+References: <146661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146842
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146661#issuecomment-974776053
+X-GitHub-Login: Jauchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://hydra.nixos.org/build/109284492, `pkgsCross.fuloongminipc.buildPackages.gccCrossStageStatic.cc` has failed during the gcc testsuite build with:
-```
-cc1: error: no include path in which to search for stdc-predef.h
-```
+> @Jauchi please try rebase instead of merging master into your branch.
 
-The regression bisected to the gcc 8 ->  9 bump (more specifically, https://github.com/gcc-mirror/gcc/commit/8ae8bad7e558ce916c52e91a4e1879557f287bbc)
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: gcc
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/146842
+Sorry, I'm new to git...
+The issue is the commits 8a21122 and 6647983, right?
+That happened because I did `git pull` on my machine. So, instead of doing `git pull`, I should use `git rebase`?
+I just found https://nixos.org/manual/nixpkgs/stable/#submitting-changes-making-patches but I made this change on my master branch (in the forked repo). Should I just start over with a new fork/pull request, or does that cause unnecessary work on your side?
+I also don't see a way to remove commits from the pull request...
