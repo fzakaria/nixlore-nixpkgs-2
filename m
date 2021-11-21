@@ -1,17 +1,19 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: default memorySize 384 -> 1024
-Date: Sun, 21 Nov 2021 11:25:27 +0000
-Message-ID: <146804.c974798157@nixpkgs.nixlore.dev>
-In-Reply-To: <146804@nixpkgs.nixlore.dev>
-References: <146804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox: fix crash, enable debug symbols and clean up
+Date: Sun, 21 Nov 2021 11:30:20 +0000
+Message-ID: <146784.r811909723@nixpkgs.nixlore.dev>
+In-Reply-To: <146784@nixpkgs.nixlore.dev>
+References: <146784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146804#issuecomment-974798157
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146784#pullrequestreview-811909723
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Opinions on setting it to `2047`? 2047 instead of 2048 because i saw this comment `nixos/tests/nexus.nix: { virtualisation.memorySize = 2047; # qemu-system-i386 has a 2047M limit` https://bugs.launchpad.net/maas-test/+bug/1257891
+Approved.
 
-Sounds good to me, considering it shouldn't consume more memory for tests that don't use it.
+LGTM now. (As far as I can assess it, at least.)
+
+Reviewed-by: das-g <das-g@users.noreply.github.com>
