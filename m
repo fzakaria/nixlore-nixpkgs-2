@@ -1,15 +1,22 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libasyncns: fix build for darwin
-Date: Sun, 21 Nov 2021 04:41:44 +0000
-Message-ID: <146822.merged.1637469704@nixpkgs.nixlore.dev>
-In-Reply-To: <146822@nixpkgs.nixlore.dev>
-References: <146822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: move llvmPackages to depsHostHost
+Date: Sun, 21 Nov 2021 05:04:54 +0000
+Message-ID: <146583.rc753748133@nixpkgs.nixlore.dev>
+In-Reply-To: <146583.rc753699463@nixpkgs.nixlore.dev>
+References: <146583@nixpkgs.nixlore.dev> <146583.rc753699463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146822
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146583#discussion_r753748133
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 296032dd5ff5e4c266782e73f9c00ee044f19c70.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, lib, fetchurl, fetchpatch, buildPackages
+> +{ stdenv, lib, fetchurl, fetchpatch, buildPackages, pkgs
+
+`pkgsCross` should basically never be used inside packages.
+
+I wish it were in fact impossible (`pkgsCross` either not existing or slapped on after the fact) but there are a few odds and and and old grandfathered in things that I don't have the energy to fight.
