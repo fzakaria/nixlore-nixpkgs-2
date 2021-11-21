@@ -1,42 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aioshelly: 1.0.4 -> 1.0.5
-Date: Sun, 21 Nov 2021 09:31:48 +0000
-Message-ID: <146849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aioshelly: 1.0.4 -> 1.0.5
+Date: Sun, 21 Nov 2021 09:31:49 +0000
+Message-ID: <146849.patch.e70b543e123e@nixpkgs.nixlore.dev>
+In-Reply-To: <146849@nixpkgs.nixlore.dev>
+References: <146849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146849/commits/e70b543e123e0407f4a201c17dd703502a156b79
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.0.5
-
-Change log: https://github.com/home-assistant-libs/aioshelly/releases/tag/1.0.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146849
-base-commit: b56d7a70a7158f81d964a55cfeb78848a067cc7d
+ .../python-modules/aioshelly/default.nix            | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
+index 814444e63533..f3bb26c2780e 100644
+--- a/pkgs/development/python-modules/aioshelly/default.nix
++++ b/pkgs/development/python-modules/aioshelly/default.nix
+@@ -3,17 +3,21 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , netifaces
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aioshelly";
+-  version = "1.0.4";
++  version = "1.0.5";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Om+v+cGisfx2PkH/J08loZioUO6y9wi5+6kd2T+dfOo=";
++    sha256 = "sha256-AaEnVMup/sGR3ENtN6NF/CzG05P4Er5LI8mG5LNVzAo=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -23,7 +27,10 @@ buildPythonPackage rec {
+ 
+   # Project has no test
+   doCheck = false;
+-  pythonImportsCheck = [ "aioshelly" ];
++
++  pythonImportsCheck = [
++    "aioshelly"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library to control Shelly";
