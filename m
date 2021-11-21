@@ -1,38 +1,47 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.pyarrow: fix sandboxed build on darwin
-Date: Sun, 21 Nov 2021 00:11:51 +0000
-Message-ID: <146823.patch.9fff252dcf57@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] arrow-cpp: build without jemalloc on aarch64-darwin to fix build
+Date: Sun, 21 Nov 2021 00:11:52 +0000
+Message-ID: <146823.patch.e3e77ee8a4c1@nixpkgs.nixlore.dev>
 In-Reply-To: <146823@nixpkgs.nixlore.dev>
 References: <146823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146823/commits/9fff252dcf573a265bcdac81cfa482fa0b862a7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146823/commits/e3e77ee8a4c116d781273d0b189eaf24046ea4f0
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyarrow/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/arrow-cpp/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
-index e9510d9552ce..7360cab01f37 100644
---- a/pkgs/development/python-modules/pyarrow/default.nix
-+++ b/pkgs/development/python-modules/pyarrow/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, python, isPy3k, arrow-cpp, cmake, cython, hypothesis, numpy, pandas, pytestCheckHook, pytest-lazy-fixture, pkg-config, setuptools-scm, six }:
-+{ lib, stdenv, buildPythonPackage, python, isPy3k, arrow-cpp, cmake, cython, hypothesis, numpy, pandas, pytestCheckHook, pytest-lazy-fixture, pkg-config, setuptools-scm, six }:
+diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+index bcf4aeb2ddc0..574ba3b12501 100644
+--- a/pkgs/development/libraries/arrow-cpp/default.nix
++++ b/pkgs/development/libraries/arrow-cpp/default.nix
+@@ -38,6 +38,7 @@
+ , zstd
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ , enableFlight ? !stdenv.isDarwin # libnsl is not supported on darwin
++, enableJemalloc ? !(stdenv.isAarch64 && stdenv.isDarwin)
+   # boost/process is broken in 1.69 on darwin, but fixed in 1.70 and
+   # non-existent in older versions
+   # see https://github.com/boostorg/process/issues/55
+@@ -76,7 +77,7 @@ stdenv.mkDerivation rec {
+   };
+   sourceRoot = "apache-arrow-${version}/cpp";
  
- let
-   _arrow-cpp = arrow-cpp.override { python3 = python; };
-@@ -44,6 +44,9 @@ buildPythonPackage rec {
-     # Deselect a parquet dataset test because it erroneously fails to find the
-     # pyarrow._dataset module.
-     "--deselect=pyarrow/tests/parquet/test_dataset.py::test_parquet_dataset_deprecated_properties"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # Requires loopback networking
-+    "--deselect=pyarrow/tests/test_ipc.py::test_socket_"
-   ];
+-  ARROW_JEMALLOC_URL = jemalloc.src;
++  ${if enableJemalloc then "ARROW_JEMALLOC_URL" else null} = jemalloc.src;
  
-   dontUseSetuptoolsCheck = true;
+   ARROW_MIMALLOC_URL = fetchFromGitHub {
+     # From
+@@ -155,6 +156,7 @@ stdenv.mkDerivation rec {
+     "-DARROW_COMPUTE=ON"
+     "-DARROW_CSV=ON"
+     "-DARROW_DATASET=ON"
++    "-DARROW_JEMALLOC=${if enableJemalloc then "ON" else "OFF"}"
+     "-DARROW_JSON=ON"
+     "-DARROW_PLASMA=ON"
+     # Disable Python for static mode because openblas is currently broken there.
