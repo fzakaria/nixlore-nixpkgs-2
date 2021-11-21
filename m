@@ -1,39 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qcs-api-client: 0.19.0 -> 0.20.0
-Date: Sun, 21 Nov 2021 09:26:02 +0000
-Message-ID: <146848.patch.6ba916f5ad7c@nixpkgs.nixlore.dev>
-In-Reply-To: <146848@nixpkgs.nixlore.dev>
-References: <146848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] nux: init at 0.1.4
+Date: Sun, 21 Nov 2021 09:27:08 +0000
+Message-ID: <146820.rc753771932@nixpkgs.nixlore.dev>
+In-Reply-To: <146820.patch.dbb771467132@nixpkgs.nixlore.dev>
+References: <146820@nixpkgs.nixlore.dev> <146820.patch.dbb771467132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146848/commits/6ba916f5ad7c5634cf2692a996938c644ec72a85
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146820#discussion_r753771932
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qcs-api-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2617,7 +2617,7 @@
+>      githubId = 841969;
+>      name = "David Kuo";
+>    };
+> -  davidak = {
+> +   davidak = {
 
-diff --git a/pkgs/development/python-modules/qcs-api-client/default.nix b/pkgs/development/python-modules/qcs-api-client/default.nix
-index 78fc11f150ea..dfb237fe2065 100644
---- a/pkgs/development/python-modules/qcs-api-client/default.nix
-+++ b/pkgs/development/python-modules/qcs-api-client/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "qcs-api-client";
--  version = "0.19.0";
-+  version = "0.20.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-OfhOYvGcBzbirsD05D206b+mAOVvDVAwBvDgCKfXxSw=";
-+    sha256 = "sha256-l6n/DUEWIBmnPvt5+TAZ2RnFrYEUwh4nIZa6aQG2lJ0=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+  davidak = {
+```
