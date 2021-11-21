@@ -1,17 +1,19 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] bsdiff: security and bug fixes
-Date: Sun, 21 Nov 2021 12:04:18 +0000
-Message-ID: <145955.c974804243@nixpkgs.nixlore.dev>
+Date: Sun, 21 Nov 2021 12:07:57 +0000
+Message-ID: <145955.c974804855@nixpkgs.nixlore.dev>
 In-Reply-To: <145955@nixpkgs.nixlore.dev>
 References: <145955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145955#issuecomment-974804243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145955#issuecomment-974804855
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there anything preventing this from getting merged?
+Result of `nixpkgs-review pr 145955` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-No, I don't think so. Going to do one last round of testing and merge it if everything works.
+  1 package built:
+
+- bsdiff
