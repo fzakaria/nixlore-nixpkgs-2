@@ -1,105 +1,39 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't merge hierarchical options into submodule (or freeform option)
-Date: Sun, 21 Nov 2021 15:57:24 +0000
-Message-ID: <146882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphene: support cross-compilation
+Date: Sun, 21 Nov 2021 16:08:03 +0000
+Message-ID: <146883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146882
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146883
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Disable introspection and doc building.
+Disable the requirement for pygobject (only used for tests) when cross-compiling.
 
-Part of an option tree may be free-form.
+###### Motivation for this change
 
-Extending the free-form part in a separate module is hard and prevents certain use cases and migrations.
+Make cross-compilation for more packages possible.
 
-### Steps To Reproduce
-```nix
-let
-  lib = import ./lib;
-  inherit (lib) types mkOption;
-in
-(lib.evalModules {
-  modules = [
-    {
-      options.free = mkOption {
-        type = lib.types.submoduleWith {
-          modules = [
-            # UPDATE: A freeformType is not necessarily part of the problem.
-            # { freeformType = lib.types.anything; }
-          ];
-        };
-        default = {};
-      };
-    }
-    {
-      options.free = mkOption {
-        type = lib.types.submoduleWith {
-          modules = [
-            {
-              options.complicated = mkOption {
-                type = types.int;
-                default = 1;
-              };
-            }
-          ];
-        };
-      };
-    }
-    {
-      options.free.specific = mkOption {
-        type = lib.types.int;
-        default = 2;
-      };
-    }
-  ];
-}).config
-```
-```console
-$ nix-instantiate test.nix  --eval --strict
-error: The option `free' in `<unknown-file>' is a prefix of options in `<unknown-file>'.
-(use '--show-trace' to show detailed location information)
+###### Things done
 
-```
-The submodule only exists in order to provide a freeform type for that subtree, but it is conceptually still the same tree.
-
-### Expected behavior
-```console
-$ nix-instantiate test.nix  --eval --strict
-{ free = { complicated = 1; specific = 2; }; }
-```
-### Additional context
-
-A semi-workaround is to make writing the unnecessary module boundary easier.
-```
-    mkSubmoduleOptions =
-      options:
-      mkOption {
-        type = types.submoduleWith {
-          modules = [ { inherit options; } ];
-        };
-      };
-```
-However, this is needlessly complicated and it does not help in situations where a freeform type is introduced in a decentralized scenario.
-
-### Notify maintainers
-
-@Infinisil
-
-### Metadata
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - lib.evalModules
-  - lib.mkOption
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux (hash stays the same with ca-derivations)
+  - [x] aarch64-linux (cross-compiled)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/146882
+GitHub: https://github.com/NixOS/nixpkgs/pull/146883
+base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
