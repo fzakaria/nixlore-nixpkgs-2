@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/invoiceplane: Init module and package for InvoicePlane at 1.5.11
-Date: Sun, 21 Nov 2021 19:36:43 +0000
-Message-ID: <146909.c974880819@nixpkgs.nixlore.dev>
-In-Reply-To: <146909@nixpkgs.nixlore.dev>
-References: <146909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordic: unstable-2021-08-13 -> unstable-2021-11-19
+Date: Sun, 21 Nov 2021 19:37:44 +0000
+Message-ID: <146918.c974880989@nixpkgs.nixlore.dev>
+In-Reply-To: <146918@nixpkgs.nixlore.dev>
+References: <146918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146909#issuecomment-974880819
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146918#issuecomment-974880989
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe in this regard it could be a good idea to add a warning that the software isn't actively maintained.
+Result of `nixpkgs-review pr 146918` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nordic
