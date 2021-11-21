@@ -1,15 +1,22 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.envisage: disable tests of broken optional feature
-Date: Sun, 21 Nov 2021 02:11:22 +0000
-Message-ID: <146790.merged.1637460682@nixpkgs.nixlore.dev>
-In-Reply-To: <146790@nixpkgs.nixlore.dev>
-References: <146790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] yambar: build with dual support, both wayland and x11
+Date: Sun, 21 Nov 2021 02:11:29 +0000
+Message-ID: <146568.rc753736717@nixpkgs.nixlore.dev>
+In-Reply-To: <146568.patch.1b4acf40af13@nixpkgs.nixlore.dev>
+References: <146568@nixpkgs.nixlore.dev> <146568.patch.1b4acf40af13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146790
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146568#discussion_r753736717
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7464e88b0d6dcb782e1807e35d529eb60f4c2547.
+> diff --git a/pkgs/applications/misc/yambar/default.nix b/pkgs/applications/misc/yambar/default.nix
+> @@ -18,6 +18,7 @@
+>  , wayland-protocols
+>  , waylandSupport ? false
+
+```suggestion
+, waylandSupport ? true
+```
