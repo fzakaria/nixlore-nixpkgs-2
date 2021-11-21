@@ -1,17 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openethereum: mark as broken
-Date: Sat, 20 Nov 2021 23:01:27 +0000
-Message-ID: <140762.c974723616@nixpkgs.nixlore.dev>
-In-Reply-To: <140762@nixpkgs.nixlore.dev>
-References: <140762@nixpkgs.nixlore.dev>
+Subject: Re: firefox 92.0: crash at displaying GTK file dialogue
+Date: Sun, 21 Nov 2021 02:43:35 +0000
+Message-ID: <140909.c974745600@nixpkgs.nixlore.dev>
+In-Reply-To: <140909@nixpkgs.nixlore.dev>
+References: <140909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140762#issuecomment-974723616
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140909#issuecomment-974745600
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even the recently released v3.3.0 doesn't work with Rust 1.53. I don't see this to be fixed upstream anytime soon. So I think it is OK to mark this as broken.
-
-See https://github.com/paritytech/lunarity/issues/12 and https://github.com/openethereum/openethereum/issues/547
+Do you have any errors in the console/system journal when that happens?
