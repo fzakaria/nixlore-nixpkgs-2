@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The rust writer is broken on darwin
-Date: Sat, 13 Nov 2021 11:18:26 +0000
-Message-ID: <126182.closed.1636802306@nixpkgs.nixlore.dev>
-In-Reply-To: <126182@nixpkgs.nixlore.dev>
-References: <126182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcp: Update config.guess in bundled BIND source tree
+Date: Sun, 21 Nov 2021 22:37:54 +0000
+Message-ID: <126434.c974910342@nixpkgs.nixlore.dev>
+In-Reply-To: <126434@nixpkgs.nixlore.dev>
+References: <126434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126182
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126434#issuecomment-974910342
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Should target staging
