@@ -1,110 +1,61 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] retroArchCores: remove, retroarchFull: init, retroarch: use fixed paths on "libretro_info_path"
-Date: Sun, 21 Nov 2021 01:21:09 +0000
-Message-ID: <146714.c974736746@nixpkgs.nixlore.dev>
-In-Reply-To: <146714@nixpkgs.nixlore.dev>
-References: <146714@nixpkgs.nixlore.dev>
+Subject: wpscan 3.8.19 crashes at startup
+Date: Sun, 21 Nov 2021 01:21:27 +0000
+Message-ID: <146826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146714#issuecomment-974736746
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146826
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Saw this PR that should be included from MAME 0.225 and above (we use 0.227 currently), so I think it is safe to enable parallel building in everything, except for older MAME cores: [mamedev/mame#7279](https://github.com/mamedev/mame/pull/7279).
->
-> Restart my build from zero (hope this is faster though, building the latest version of MAME in special is very slow without parallel building).
+### Describe the bug
+```
+Traceback (most recent call last):
+	6: from /nix/store/whasmak8l86lmfhjbrhv08rsdj6y1fjy-wpscan-3.8.19/bin/.wpscan-wrapped:19:in `<main>'
+	5: from /nix/store/j68sj34yx1szr5hmblxvvyfs2vcyl3bi-bundler-2.2.24/lib/ruby/gems/2.7.0/gems/bundler-2.2.24/lib/bundler.rb:149:in `setup'
+	4: from /nix/store/j68sj34yx1szr5hmblxvvyfs2vcyl3bi-bundler-2.2.24/lib/ruby/gems/2.7.0/gems/bundler-2.2.24/lib/bundler/runtime.rb:18:in `setup'
+	3: from /nix/store/j68sj34yx1szr5hmblxvvyfs2vcyl3bi-bundler-2.2.24/lib/ruby/gems/2.7.0/gems/bundler-2.2.24/lib/bundler/definition.rb:244:in `specs_for'
+	2: from /nix/store/j68sj34yx1szr5hmblxvvyfs2vcyl3bi-bundler-2.2.24/lib/ruby/gems/2.7.0/gems/bundler-2.2.24/lib/bundler/spec_set.rb:85:in `materialize'
+	1: from /nix/store/j68sj34yx1szr5hmblxvvyfs2vcyl3bi-bundler-2.2.24/lib/ruby/gems/2.7.0/gems/bundler-2.2.24/lib/bundler/spec_set.rb:85:in `map!'
+/nix/store/j68sj34yx1szr5hmblxvvyfs2vcyl3bi-bundler-2.2.24/lib/ruby/gems/2.7.0/gems/bundler-2.2.24/lib/bundler/spec_set.rb:90:in `block in materialize': Could not find nokogiri-1.12.4-x86_64-linux in any of the sources (Bundler::GemNotFound)
+```
+A clear and concise description of what the bug is.
 
-Seems like it was a good idea, it build much faster:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `wpscan` from nixpkgs 17f73e226198a511a74a953758ceed6efdad9444
+2. Run the `result/bin/wpscan` file
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Expected behavior
+`wpscan` shouldn't crash.
 
-  1 package failed to build:
+### Additional context
+Add any other context about the problem here.
 
-- nixos-install-tools
+### Notify maintainers
 
-  82 packages built:
+@nyanloutre @manveru
 
-- kodi-retroarch-advanced-launchers (xbmc-retroarch-advanced-launchers)
-- kodiPackages.libretro-genplus
-- kodiPackages.libretro-mgba
-- kodiPackages.libretro-snes9x
-- libretro.atari800
-- libretro.beetle-gba
-- libretro.beetle-lynx
-- libretro.beetle-ngp
-- libretro.beetle-pce-fast
-- libretro.beetle-pcfx
-- libretro.beetle-psx
-- libretro.beetle-psx-hw
-- libretro.beetle-saturn
-- libretro.beetle-saturn-hw
-- libretro.beetle-snes
-- libretro.beetle-supergrafx
-- libretro.beetle-vb
-- libretro.beetle-wswan
-- libretro.bluemsx
-- libretro.bsnes-mercury
-- libretro.citra
-- libretro.desmume
-- libretro.desmume2015
-- libretro.dolphin
-- libretro.dosbox
-- libretro.eightyone
-- libretro.fbalpha2012
-- libretro.fbneo
-- libretro.fceumm
-- libretro.flycast
-- libretro.fmsx
-- libretro.freeintv
-- libretro.gambatte
-- libretro.genesis-plus-gx
-- libretro.gpsp
-- libretro.gw
-- libretro.handy
-- libretro.hatari
-- libretro.mame
-- libretro.mame2000
-- libretro.mame2003
-- libretro.mame2003-plus
-- libretro.mame2010
-- libretro.mame2015
-- libretro.mame2016
-- libretro.mesen
-- libretro.meteor
-- libretro.mgba
-- libretro.mupen64plus
-- libretro.neocd
-- libretro.nestopia
-- libretro.np2kai
-- libretro.o2em
-- libretro.opera
-- libretro.parallel-n64
-- libretro.pcsx_rearmed
-- libretro.picodrive
-- libretro.play
-- libretro.ppsspp
-- libretro.prboom
-- libretro.prosystem
-- libretro.quicknes
-- libretro.sameboy
-- libretro.scummvm
-- libretro.smsplus-gx
-- libretro.snes9x
-- libretro.snes9x2002
-- libretro.snes9x2005
-- libretro.snes9x2010
-- libretro.stella
-- libretro.stella2014
-- libretro.tgbdual
-- libretro.thepowdertoy
-- libretro.tic80
-- libretro.vba-m
-- libretro.vba-next
-- libretro.vecx
-- libretro.virtualjaguar
-- libretro.yabause
-- retroarch
-- retroarchBare
-- retroarchFull
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.76, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5pre20211108_7a71621`
+ - nixpkgs: `/etc/nix-flake-channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - wpscan
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/146826
