@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.greeclimate: 0.12.5 -> 1.0.0
-Date: Sun, 21 Nov 2021 10:41:25 +0000
-Message-ID: <146833.c974792416@nixpkgs.nixlore.dev>
-In-Reply-To: <146833@nixpkgs.nixlore.dev>
-References: <146833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] libisl: Make derivations generic, add 0.24
+Date: Sun, 21 Nov 2021 10:43:19 +0000
+Message-ID: <146693.merged.1637491399@nixpkgs.nixlore.dev>
+In-Reply-To: <146693@nixpkgs.nixlore.dev>
+References: <146693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146833#issuecomment-974792416
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146693
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146833` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant
-- python38Packages.greeclimate
-- python39Packages.greeclimate
+Merged into master as f1e8640c5482f39b90864eadedab20c3f4b075c6.
