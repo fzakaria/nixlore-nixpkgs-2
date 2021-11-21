@@ -1,19 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: fix build on darwin
-Date: Sun, 21 Nov 2021 02:35:06 +0000
-Message-ID: <146832.c974744937@nixpkgs.nixlore.dev>
-In-Reply-To: <146832@nixpkgs.nixlore.dev>
-References: <146832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilfs-utils: fix hardcoded paths
+Date: Sun, 21 Nov 2021 02:36:14 +0000
+Message-ID: <146825.merged.1637462174@nixpkgs.nixlore.dev>
+In-Reply-To: <146825@nixpkgs.nixlore.dev>
+References: <146825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146832#issuecomment-974744937
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146825
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146832` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fluent-bit
+Merged into master as 5e785a95fced26c49163eb5ed4a88d2adc4f402b.
