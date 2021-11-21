@@ -1,19 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: 94.0.1 -> 94.0.2, firefox-bin: 94.0 -> 94.0.2
+Subject: Re: [PATCH 0/1] cernlib: fix for gfortran10
 Date: Sun, 21 Nov 2021 22:31:40 +0000
-Message-ID: <146616.r811973629@nixpkgs.nixlore.dev>
-In-Reply-To: <146616@nixpkgs.nixlore.dev>
-References: <146616@nixpkgs.nixlore.dev>
+Message-ID: <146924.c974909480@nixpkgs.nixlore.dev>
+In-Reply-To: <146924@nixpkgs.nixlore.dev>
+References: <146924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146616#pullrequestreview-811973629
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146924#issuecomment-974909480
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This now works:
+```
+# nix-build -E 'with (import ./. {}); cernlib.override { stdenv = gcc11Stdenv; gfortran = gfortran11; }'
+/nix/store/id22iqi2v7n4kvf4pq0gsp0vdd6jdxq3-cernlib-2006
 
-Both source and binary build works just fine on x86-64-linux sway/pipewire.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+# nix-build -E 'with (import ./. {}); cernlib.override { stdenv = gcc10Stdenv; gfortran = gfortran10; }'
+/nix/store/p208cgwdp19757nhvzcv92lpxr65l83b-cernlib-2006
+```
