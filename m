@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.591 -> 2.0.594
-Date: Sun, 21 Nov 2021 15:45:36 +0000
-Message-ID: <146875.c974841246@nixpkgs.nixlore.dev>
-In-Reply-To: <146875@nixpkgs.nixlore.dev>
-References: <146875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmmer: restrict platforms to x86_64
+Date: Sun, 21 Nov 2021 15:46:48 +0000
+Message-ID: <146787.merged.1637509608@nixpkgs.nixlore.dev>
+In-Reply-To: <146787@nixpkgs.nixlore.dev>
+References: <146787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146875#issuecomment-974841246
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146787
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146875` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- checkov
+Merged into master as 8d6a02b049deb9a5ab03f08338a9391f279e3a6b.
