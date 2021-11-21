@@ -1,30 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "JeffreyBenjaminBrown" <JeffreyBenjaminBrown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sc3-plugins: init at 3.11.1
-Date: Sun, 21 Nov 2021 18:45:20 +0000
-Message-ID: <142626.c974871651@nixpkgs.nixlore.dev>
+Date: Sun, 21 Nov 2021 21:02:45 +0000
+Message-ID: <142626.c974895312@nixpkgs.nixlore.dev>
 In-Reply-To: <142626@nixpkgs.nixlore.dev>
 References: <142626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142626#issuecomment-974871651
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142626#issuecomment-974895312
+X-GitHub-Login: JeffreyBenjaminBrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there! I've actually had a package of sc3-plugins for a while that I've been using in https://github.com/lilyinstarlight/foosteros since newer versions of Sonic Pi require it.
+That sounds good to me, Lily! The plugins don't load for me by default, so I've been pfaffing around with symlinks and the `ugenPluginsPath` server option (`-U` at the command line) instead of having SuperCollider load from the system folder like it does by default. 
 
-One thing in particular I noticed was that SuperCollider will not load those plugins by default (and Sonic Pi therefore won't use them) since they are not in the SuperCollider directory in the Nix store, so I actually made a patch for SuperCollider to allow a plugin system to work like this which makes a derivation that automatically loads the plugins:
-```nix
-with pkgs;
-
-supercollider.override {
-  plugins = with supercolliderPlugins; [ sc3-plugins ];
-}
-```
-
-I just pushed the changes I had locally (that I'd been sitting on for a while) so you can see what I did: https://github.com/NixOS/nixpkgs/compare/master...lilyinstarlight:feature/supercollider-plugins
-
-Do the plugins automatically load for you without making such a change?
-
-If not, would you be interested in adding changes to this PR that allow the plugins to be automatically loaded for programs such as Sonic Pi?
+I'm not sure how to reconcile what looks like a pull request you've made to `nixpkgs` with the one I made. You're suggesting a way to modify the one I made, right? Yours looks cooler -- it's got tests! -- and I'm not looking for authorship. If your pull request is in fact better I'm happy to cede mine for yours.
