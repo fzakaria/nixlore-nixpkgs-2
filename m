@@ -1,36 +1,35 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] callaudiod: support cross-compilation, enable strictDeps
-Date: Sun, 21 Nov 2021 16:19:10 +0000
-Message-ID: <146888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] callaudiod: support cross-compilation, enable strictDeps
+Date: Sun, 21 Nov 2021 16:19:11 +0000
+Message-ID: <146888.patch.7640f6e678ce@nixpkgs.nixlore.dev>
+In-Reply-To: <146888@nixpkgs.nixlore.dev>
+References: <146888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146888/commits/7640f6e678cec99f4a5bf22015ba0651581e352e
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross-compiled)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) (the tools run with qemu-aarch64)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146888
-base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
+ pkgs/applications/audio/callaudiod/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/audio/callaudiod/default.nix b/pkgs/applications/audio/callaudiod/default.nix
+index 0cc1ccd2aca5..e7cd257f257e 100644
+--- a/pkgs/applications/audio/callaudiod/default.nix
++++ b/pkgs/applications/audio/callaudiod/default.nix
+@@ -21,10 +21,12 @@ stdenv.mkDerivation rec {
+     sha256 = "087589z45xvldn2m1g79y0xbwzylwkjmfk83s5xjixyq0wqmfppd";
+   };
+ 
++  strictDeps = true;
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
++    glib
+   ];
+ 
+   buildInputs = [
