@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentabletdriver: use buildDotnetModule
-Date: Sun, 21 Nov 2021 22:45:29 +0000
-Message-ID: <146935.r811974602@nixpkgs.nixlore.dev>
-In-Reply-To: <146935@nixpkgs.nixlore.dev>
-References: <146935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.azure-eventhub: 5.6.0 -> 5.6.1, python3Packages.azure-servicebus: 7.3.3 -> 7.4.0
+Date: Sun, 21 Nov 2021 22:49:32 +0000
+Message-ID: <146860.c974912056@nixpkgs.nixlore.dev>
+In-Reply-To: <146860@nixpkgs.nixlore.dev>
+References: <146860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146935#pullrequestreview-811974602
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146860#issuecomment-974912056
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For OpenTabletDriver itself, LGTM.
-
-Can't say too much about the `buildDotnetModule` changes, though.
+@fabaff These are all included in https://github.com/NixOS/nixpkgs/pull/146818
