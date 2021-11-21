@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.env-canada: 0.5.16 -> 0.5.17
-Date: Sun, 21 Nov 2021 13:28:45 +0000
-Message-ID: <146852.merged.1637501325@nixpkgs.nixlore.dev>
-In-Reply-To: <146852@nixpkgs.nixlore.dev>
-References: <146852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc_unpacker: Move to catch2 to support aarch64-darwin
+Date: Sun, 21 Nov 2021 13:29:16 +0000
+Message-ID: <146843.c974818217@nixpkgs.nixlore.dev>
+In-Reply-To: <146843@nixpkgs.nixlore.dev>
+References: <146843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146852
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146843#issuecomment-974818217
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6952c60857c4fe6212068466c0359b578152b40.
+@arkivm 
+
+The diffs LGTM.
+
+If you don't mind, could you also see if the build check works on aarch64-darwin? It's currently disabled for aarch64 because the aarch64-linux builder reported failure last time.
+
+https://github.com/NixOS/nixpkgs/blob/60b8a7ea0737c07d88443bd9628fe0b460cf1d8d/pkgs/tools/archivers/arc_unpacker/default.nix#L48-L49
