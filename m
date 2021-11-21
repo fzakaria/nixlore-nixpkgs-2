@@ -1,48 +1,45 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nx-libs: fix build on upcoming binutils-2.36
-Date: Sun, 21 Nov 2021 16:37:23 +0000
-Message-ID: <146895.patch.d793cbc4aa41@nixpkgs.nixlore.dev>
-In-Reply-To: <146895@nixpkgs.nixlore.dev>
-References: <146895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libqb: fix build on darwin
+Date: Sun, 21 Nov 2021 16:43:28 +0000
+Message-ID: <146896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146895/commits/d793cbc4aa4192c19abee64718ac0b3785cda10f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146896
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on binutils-2.36 as:
+#### Motivation for this change
 
-    ar: libdeps specified more than once
-    failed command: ar clq libdix.a atom.o colormap.o cursor.o
+libqb doens't build on darwin:  https://hydra.nixos.org/build/158228597
+
+ZHF: #144627 (@NixOS/nixos-release-managers)
+
+#### Things done
+
+Remove configure check for linker flag `--enable-new-dtags`, which fails on darwin. The flag is never used by the `Makefile` anyway.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/X11/nx-libs/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/X11/nx-libs/default.nix b/pkgs/tools/X11/nx-libs/default.nix
-index 022111e4b314..ed28cfbb8d87 100644
---- a/pkgs/tools/X11/nx-libs/default.nix
-+++ b/pkgs/tools/X11/nx-libs/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv, autoconf, automake, fetchFromGitHub, libgcc, libjpeg_turbo
-+{ lib, stdenv, autoconf, automake, fetchFromGitHub, fetchpatch
-+, libgcc, libjpeg_turbo
- , libpng, libtool, libxml2, pkg-config, which, xorg
- , libtirpc
- }:
-@@ -12,6 +13,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-qVOdD85sBMxKYx1cSLAGKeODsKKAm9UPBmYzPBbBOzQ=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "binutils-2.36.patch";
-+      url = "https://github.com/ArcticaProject/nx-libs/commit/605a266911b50ababbb3f8a8b224efb42743379c.patch";
-+      sha256 = "sha256-kk5ms3i0PrHL74I4OlsqDrdDcCJ0us03cQcBy4zjAoQ=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoconf automake libtool pkg-config which
-     xorg.gccmakedep xorg.imake ];
-   buildInputs = [ libgcc libjpeg_turbo libpng libxml2 xorg.fontutil
+GitHub: https://github.com/NixOS/nixpkgs/pull/146896
+base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
