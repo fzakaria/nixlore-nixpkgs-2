@@ -1,22 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] yambar: build with dual support, both wayland and x11
-Date: Sun, 21 Nov 2021 02:11:29 +0000
-Message-ID: <146568.rc753736717@nixpkgs.nixlore.dev>
-In-Reply-To: <146568.patch.1b4acf40af13@nixpkgs.nixlore.dev>
-References: <146568@nixpkgs.nixlore.dev> <146568.patch.1b4acf40af13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] czkawka: 3.2.0 -> 3.3.0
+Date: Sun, 21 Nov 2021 02:12:41 +0000
+Message-ID: <146757.merged.1637460761@nixpkgs.nixlore.dev>
+In-Reply-To: <146757@nixpkgs.nixlore.dev>
+References: <146757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146568#discussion_r753736717
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146757
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/yambar/default.nix b/pkgs/applications/misc/yambar/default.nix
-> @@ -18,6 +18,7 @@
->  , wayland-protocols
->  , waylandSupport ? false
-
-```suggestion
-, waylandSupport ? true
-```
+Merged into master as 255c2849248e331d7f0e56a041b80e0014a19177.
