@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Move systemd-lib.nix and systemd-unit-options.nix into utils
-Date: Sun, 21 Nov 2021 21:29:06 +0000
-Message-ID: <146815.c974899037@nixpkgs.nixlore.dev>
-In-Reply-To: <146815@nixpkgs.nixlore.dev>
-References: <146815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] QMK: cosmetical modifications
+Date: Sun, 21 Nov 2021 21:29:34 +0000
+Message-ID: <146910.merged.1637530174@nixpkgs.nixlore.dev>
+In-Reply-To: <146910@nixpkgs.nixlore.dev>
+References: <146910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146815#issuecomment-974899037
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146910
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth I'm not exactly following what you're suggesting. How could the module system be used in this case?
+Merged into master as c5fe80e2ed66366363355c2fbf3c738b73d12d20.
