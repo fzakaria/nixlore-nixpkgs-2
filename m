@@ -1,27 +1,41 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox: fix crash, enable debug symbols and clean up
-Date: Sun, 21 Nov 2021 04:15:24 +0000
-Message-ID: <146784.rc753744640@nixpkgs.nixlore.dev>
-In-Reply-To: <146784.rc753720315@nixpkgs.nixlore.dev>
-References: <146784@nixpkgs.nixlore.dev> <146784.rc753720315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.tamasfe.even-better-toml: 0.9.3 -> 0.14.2
+Date: Sun, 21 Nov 2021 04:15:29 +0000
+Message-ID: <146839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146784#discussion_r753744640
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146839
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -322,6 +321,42 @@ buildStdenv.mkDerivation ({
-> [...]
-> +        dst="$dst/lib/debug/.build-id"
-> +
-> +        # Find executables and dynamic libraries.
-> +        local i
-> +        while IFS= read -r -d $'\0' i; do
-> +            if ! isELF "$i"; then continue; fi
-> +
-> +            # Extract the Build ID. FIXME: there's probably a cleaner way.
+###### Motivation for this change
 
-This is copied from current separateDebugInfo hook code. I'd not change it if not necessary.
+Bumps `vscode-extensions.tamasfe.even-better-toml` to 0.14.2
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146839
+base-commit: 67a50ee79f8be1f07b3846781bc7d25eb9211efc
