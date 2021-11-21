@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Audio seems to be disabled by default in Tor Browser
-Date: Sun, 21 Nov 2021 02:01:11 +0000
-Message-ID: <93316.closed.1637460071@nixpkgs.nixlore.dev>
+Date: Sun, 21 Nov 2021 02:01:13 +0000
+Message-ID: <93316.reopened.1637460073@nixpkgs.nixlore.dev>
 In-Reply-To: <93316@nixpkgs.nixlore.dev>
 References: <93316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
