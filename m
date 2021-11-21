@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] nux: init at 0.1.4
-Date: Sun, 21 Nov 2021 15:19:48 +0000
-Message-ID: <146820.c974836156@nixpkgs.nixlore.dev>
-In-Reply-To: <146820@nixpkgs.nixlore.dev>
-References: <146820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cernlib: binutils 2.37 fix
+Date: Sun, 21 Nov 2021 15:25:46 +0000
+Message-ID: <146874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146820#issuecomment-974836156
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146874
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All package related commits should be squashed into `nux: init at 0.1.4`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146874
+base-commit: 1debd0c7540957969626394e3aae19cc8f99eef8
