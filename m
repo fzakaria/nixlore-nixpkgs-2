@@ -1,71 +1,36 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphene: support cross-compilation
-Date: Sun, 21 Nov 2021 16:08:04 +0000
-Message-ID: <146883.patch.70e4672c9122@nixpkgs.nixlore.dev>
-In-Reply-To: <146883@nixpkgs.nixlore.dev>
-References: <146883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxklavier: support cross-compilation
+Date: Sun, 21 Nov 2021 16:13:24 +0000
+Message-ID: <146884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146883/commits/70e4672c91226d8a93750e09f0697b5fb60d7b64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146884
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable introspection and doc building.
-Disable the requirement for pygobject (only used for tests) when cross-compiling.
----
- pkgs/development/libraries/graphene/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/graphene/default.nix b/pkgs/development/libraries/graphene/default.nix
-index a0bfc6f017ad..7c4c072a7003 100644
---- a/pkgs/development/libraries/graphene/default.nix
-+++ b/pkgs/development/libraries/graphene/default.nix
-@@ -19,7 +19,8 @@ stdenv.mkDerivation rec {
-   pname = "graphene";
-   version = "1.10.6";
- 
--  outputs = [ "out" "devdoc" "installedTests" ];
-+  outputs = [ "out" ]
-+    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" "installedTests" ];
- 
-   src = fetchFromGitHub {
-     owner = "ebassi";
-@@ -33,6 +34,10 @@ stdenv.mkDerivation rec {
-     ./0001-meson-add-options-for-tests-installation-dirs.patch
-   ];
- 
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-   nativeBuildInputs = [
-     docbook_xml_dtd_43
-     docbook_xsl
-@@ -47,7 +52,6 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     glib
--    gobject-introspection
-   ];
- 
-   checkInputs = [
-@@ -55,7 +59,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags = [
--    "-Dgtk_doc=true"
-+    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
-+    "-Dintrospection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "enabled" else "disabled"}"
-     "-Dinstalled_test_datadir=${placeholder "installedTests"}/share"
-     "-Dinstalled_test_bindir=${placeholder "installedTests"}/libexec"
-   ];
-@@ -64,6 +69,7 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     patchShebangs tests/gen-installed-test.py
-+  '' + lib.optionalString (stdenv.buildPlatform == stdenv.hostPlatform) ''
-     PATH=${python3.withPackages (pp: [ pp.pygobject3 pp.tappy ])}/bin:$PATH patchShebangs tests/introspection.py
-   '';
- 
+Support cross-compiling libxklavier.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (ca-derivation hash does not change with this change)
+  - [x] aarch64-linux (cross-compiled)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146884
+base-commit: 07e3b29217491dcee2c8e71d8da764342cd414d7
