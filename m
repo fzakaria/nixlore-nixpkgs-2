@@ -1,16 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [osu-lazer] The game cannot detect the tablet.
-Date: Sun, 21 Nov 2021 10:49:21 +0000
-Message-ID: <146636.c974793384@nixpkgs.nixlore.dev>
-In-Reply-To: <146636@nixpkgs.nixlore.dev>
-References: <146636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] libisl: Make derivations generic, add 0.24
+Date: Sun, 21 Nov 2021 10:54:19 +0000
+Message-ID: <146693.c974794097@nixpkgs.nixlore.dev>
+In-Reply-To: <146693@nixpkgs.nixlore.dev>
+References: <146693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146636#issuecomment-974793384
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146693#issuecomment-974794097
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried Krita from nixos-unstable channel, it works fine with pencil pressure.
-About OpenTabletDriver & osu-lazer, they are writted by C#, I will finding out which lib they used.
+I think the "push to master" people bloat the history way more! ... I've been yelled at for that statement several times, yet I am not tired of making it again and again :laughing:
