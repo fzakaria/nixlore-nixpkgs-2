@@ -1,15 +1,15 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] yambar: build with dual support, both wayland and x11
-Date: Sun, 21 Nov 2021 18:26:05 +0000
-Message-ID: <146568.c974868808@nixpkgs.nixlore.dev>
-In-Reply-To: <146568@nixpkgs.nixlore.dev>
-References: <146568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncgopher: 0.2.0 -> 0.3.0
+Date: Sun, 21 Nov 2021 18:27:18 +0000
+Message-ID: <146857.c974868987@nixpkgs.nixlore.dev>
+In-Reply-To: <146857@nixpkgs.nixlore.dev>
+References: <146857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146568#issuecomment-974868808
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146857#issuecomment-974868987
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re: Whether to have just one `yambar`, or both it and `yambar-wayland`... If yambar is compiled with both X11 and wayland, i then when you try to use it on wayland, the yambar will tile rather than appearing at the top of the screen as expected. So for the time being I feel it's best to keep the `yambar-wayland` package (which skips the X11 stuff). I will check upstream and see if there's a compilation flag or something like that we can use to avoid this problem.
+Great catch! Bumped to `0.3.0` instead. Fixes build failure for me as well.
