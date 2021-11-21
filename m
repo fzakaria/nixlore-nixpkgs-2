@@ -1,57 +1,33 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxklavier: support cross-compilation
-Date: Sun, 21 Nov 2021 16:13:25 +0000
-Message-ID: <146884.patch.35f13295c40b@nixpkgs.nixlore.dev>
-In-Reply-To: <146884@nixpkgs.nixlore.dev>
-References: <146884@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_reproxy:_0.9.0_=E2=86=92_0.11.0?=
+Date: Sun, 21 Nov 2021 16:15:21 +0000
+Message-ID: <146885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146884/commits/35f13295c40b8a8e51d8980c6f8ae17bb1855c83
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146885
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libxklavier/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
+[Changelog](https://github.com/umputun/reproxy/releases)
 
-diff --git a/pkgs/development/libraries/libxklavier/default.nix b/pkgs/development/libraries/libxklavier/default.nix
-index b3b87e46b72a..cdce45e11fe4 100644
---- a/pkgs/development/libraries/libxklavier/default.nix
-+++ b/pkgs/development/libraries/libxklavier/default.nix
-@@ -1,5 +1,7 @@
- { lib, stdenv, fetchgit, autoreconfHook, pkg-config, gtk-doc, xkeyboard_config, libxml2, xorg, docbook_xsl
--, glib, isocodes, gobject-introspection }:
-+, glib, isocodes, gobject-introspection
-+, withDoc ? (stdenv.buildPlatform == stdenv.hostPlatform)
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libxklavier";
-@@ -13,14 +15,12 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./honor-XKB_CONFIG_ROOT.patch ];
- 
--  outputs = [ "out" "dev" "devdoc" ];
-+  outputs = [ "out" "dev" ] ++ lib.optionals withDoc [ "devdoc" ];
- 
-   # TODO: enable xmodmap support, needs xmodmap DB
-   propagatedBuildInputs = with xorg; [ libX11 libXi xkeyboard_config libxml2 libICE glib libxkbfile isocodes ];
- 
--  nativeBuildInputs = [ autoreconfHook pkg-config gtk-doc docbook_xsl ];
--
--  buildInputs = [ gobject-introspection ];
-+  nativeBuildInputs = [ autoreconfHook pkg-config gtk-doc docbook_xsl gobject-introspection ];
- 
-   preAutoreconf = ''
-     export NOCONFIGURE=1
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     "--with-xkb-base=${xkeyboard_config}/etc/X11/xkb"
-     "--with-xkb-bin-base=${xorg.xkbcomp}/bin"
-     "--disable-xmodmap-support"
--    "--enable-gtk-doc"
-+    "${if withDoc then "--enable-gtk-doc" else "--disable-gtk-doc"}"
-   ];
- 
-   meta = with lib; {
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146885
+base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
