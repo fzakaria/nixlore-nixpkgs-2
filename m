@@ -1,31 +1,19 @@
-From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtsm: set platforms to linux only
-Date: Sun, 21 Nov 2021 16:34:07 +0000
-Message-ID: <146894.patch.279ef8ed7eea@nixpkgs.nixlore.dev>
-In-Reply-To: <146894@nixpkgs.nixlore.dev>
-References: <146894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: 0.226 -> 0.237
+Date: Sun, 21 Nov 2021 16:36:59 +0000
+Message-ID: <146831.c974851036@nixpkgs.nixlore.dev>
+In-Reply-To: <146831@nixpkgs.nixlore.dev>
+References: <146831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146894/commits/279ef8ed7eea250a1727c0c4a56f01aad786882c
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146831#issuecomment-974851036
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libtsm 4.x uses epoll now.
----
- pkgs/development/libraries/libtsm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 146831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libtsm/default.nix b/pkgs/development/libraries/libtsm/default.nix
-index d959306c9718..9c8e418fba4f 100644
---- a/pkgs/development/libraries/libtsm/default.nix
-+++ b/pkgs/development/libraries/libtsm/default.nix
-@@ -20,6 +20,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.freedesktop.org/wiki/Software/kmscon/libtsm/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ cstrahan ];
--    platforms = with platforms; unix;
-+    platforms = platforms.linux;
-   };
- }
+  1 package built:
+
+- mame (mess ,sdlmame)
