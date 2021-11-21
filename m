@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qvge: enable on darwin
-Date: Sun, 21 Nov 2021 15:28:45 +0000
-Message-ID: <146786.merged.1637508525@nixpkgs.nixlore.dev>
-In-Reply-To: <146786@nixpkgs.nixlore.dev>
-References: <146786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: default memorySize 384 -> 1024
+Date: Sun, 21 Nov 2021 15:28:47 +0000
+Message-ID: <146804.c974837813@nixpkgs.nixlore.dev>
+In-Reply-To: <146804@nixpkgs.nixlore.dev>
+References: <146804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146786
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146804#issuecomment-974837813
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c31567f63cd3ad4d7a54b2519f9a51f917e3d56c.
+missed some memorySize <1024's
