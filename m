@@ -1,31 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mame: 0.226 -> 0.237
-Date: Sun, 21 Nov 2021 02:41:07 +0000
-Message-ID: <146831.rc753738550@nixpkgs.nixlore.dev>
-In-Reply-To: <146831.rc753737359@nixpkgs.nixlore.dev>
-References: <146831@nixpkgs.nixlore.dev> <146831.rc753737359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: refactor isi686 && isx86_64 -> isx86
+Date: Sun, 21 Nov 2021 02:41:21 +0000
+Message-ID: <146829.c974745451@nixpkgs.nixlore.dev>
+In-Reply-To: <146829@nixpkgs.nixlore.dev>
+References: <146829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146831#discussion_r753738550
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146829#issuecomment-974745451
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/mame/default.nix b/pkgs/misc/emulators/mame/default.nix
-> @@ -34,17 +47,16 @@ in mkDerivation {
->      "TOOLS=1"
->      "USE_LIBSDL=1"
->    ]
-> -  ++ lib.optionals stdenv.cc.isClang [ "CC=clang" "CXX=clang++" ]
-> -  ;
-> +  ++ lib.optionals stdenv.cc.isClang [ "CC=clang" "CXX=clang++" ];
-
-Got this on macOS:
-
-```
-nix-repl> stdenv.cc.targetPrefix
-""
-```
-
-Or unless this is something that is only changed on `stdenv.mkDerivation` :thinking: ?
+On visual inspection the changes look fine.
