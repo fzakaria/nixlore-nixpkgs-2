@@ -1,19 +1,27 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit (Part 1)
-Date: Sun, 21 Nov 2021 14:43:10 +0000
-Message-ID: <144553.r811929784@nixpkgs.nixlore.dev>
-In-Reply-To: <144553@nixpkgs.nixlore.dev>
-References: <144553@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.7.3_=E2=86=92_1.9.0?=
+Date: Sun, 21 Nov 2021 15:13:00 +0000
+Message-ID: <144434.rc753813934@nixpkgs.nixlore.dev>
+In-Reply-To: <144434.rc741923942@nixpkgs.nixlore.dev>
+References: <144434@nixpkgs.nixlore.dev> <144434.rc741923942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144553#pullrequestreview-811929784
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144434#discussion_r753813934
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+> @@ -13,37 +13,36 @@
+> [...]
+>      fetchSubmodules = true;
+>    };
+>  
+>    postPatch = ''
+>      rm -r lib/fribidi lib/harfbuzz
+> +
+> +    sed -i 's|AND EXISTS.*/lib/fribidi||' Depends.cmake
+> +    sed -i 's|AND EXISTS.*/lib/harfbuzz/CMakeLists.txt||' Depends.cmake
 
-LGTM! Have been running this for a few days.
-
-Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
+Fixed in 1.8.3, we don't need this patch anymore.
