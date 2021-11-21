@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfs2-utils: pull pending upstream inclusion fix for ncurses-6.3
-Date: Sun, 21 Nov 2021 21:35:36 +0000
-Message-ID: <144972.merged.1637530536@nixpkgs.nixlore.dev>
-In-Reply-To: <144972@nixpkgs.nixlore.dev>
-References: <144972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flask-httpauth: 4.4.0 -> 4.5.0
+Date: Sun, 21 Nov 2021 23:07:00 +0000
+Message-ID: <145054.c974914777@nixpkgs.nixlore.dev>
+In-Reply-To: <145054@nixpkgs.nixlore.dev>
+References: <145054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144972
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145054#issuecomment-974914777
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06e83482be9a0a750d4b0bf08c89e046985ba4c9.
+@SuperSandro2000: Would you please take a second look. Thanks.
