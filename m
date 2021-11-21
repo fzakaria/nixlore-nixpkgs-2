@@ -1,17 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm_{5..11}: pull upstream build fix for for gcc-12
-Date: Sun, 21 Nov 2021 18:09:06 +0000
-Message-ID: <146855.r811949810@nixpkgs.nixlore.dev>
-In-Reply-To: <146855@nixpkgs.nixlore.dev>
-References: <146855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/test-driver: add polling_condition
+Date: Sun, 21 Nov 2021 18:09:10 +0000
+Message-ID: <146905.rc753835115@nixpkgs.nixlore.dev>
+In-Reply-To: <146905.rc753830726@nixpkgs.nixlore.dev>
+References: <146905@nixpkgs.nixlore.dev> <146905.rc753830726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146855#pullrequestreview-811949810
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146905#discussion_r753835115
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -1133,12 +1142,14 @@ def cmd(scripts: List[str]) -> Iterator[NixStartScript]:
+> [...]
+> +        self.failure_modes = []
+>          self.machines = [
+>              Machine(
+>                  start_command=cmd,
+>                  keep_vm_state=keep_vm_state,
+>                  name=cmd.machine_name,
+>                  tmp_dir=tmp_dir,
+> +                driver=self,
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+I agree... Maybe split out the new logic to a class that both `Machine` and `Driver` hold a reference to?
