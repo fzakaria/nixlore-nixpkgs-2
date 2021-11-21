@@ -1,46 +1,31 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtsm: set platforms to linux only
-Date: Sun, 21 Nov 2021 16:34:06 +0000
-Message-ID: <146894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtsm: set platforms to linux only
+Date: Sun, 21 Nov 2021 16:34:07 +0000
+Message-ID: <146894.patch.279ef8ed7eea@nixpkgs.nixlore.dev>
+In-Reply-To: <146894@nixpkgs.nixlore.dev>
+References: <146894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146894/commits/279ef8ed7eea250a1727c0c4a56f01aad786882c
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-#### Motivation for this change
-
-libtsm doesn't build on darwin: https://hydra.nixos.org/build/158190256
-
-ZHF: #144627 (@NixOS/nixos-release-managers)
-
-#### Things done
-
-Set platforms to linux only, since libtsm 4.x uses `epoll`.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+libtsm 4.x uses epoll now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146894
-base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
+ pkgs/development/libraries/libtsm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libtsm/default.nix b/pkgs/development/libraries/libtsm/default.nix
+index d959306c9718..9c8e418fba4f 100644
+--- a/pkgs/development/libraries/libtsm/default.nix
++++ b/pkgs/development/libraries/libtsm/default.nix
+@@ -20,6 +20,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://www.freedesktop.org/wiki/Software/kmscon/libtsm/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ cstrahan ];
+-    platforms = with platforms; unix;
++    platforms = platforms.linux;
+   };
+ }
