@@ -1,21 +1,30 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morgen: init at 2.3.2
-Date: Sun, 21 Nov 2021 11:07:37 +0000
-Message-ID: <142697.c974795831@nixpkgs.nixlore.dev>
-In-Reply-To: <142697@nixpkgs.nixlore.dev>
-References: <142697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sc3-plugins: init at 3.11.1
+Date: Sun, 21 Nov 2021 18:45:20 +0000
+Message-ID: <142626.c974871651@nixpkgs.nixlore.dev>
+In-Reply-To: <142626@nixpkgs.nixlore.dev>
+References: <142626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142697#issuecomment-974795831
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142626#issuecomment-974871651
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Hi there! I've actually had a package of sc3-plugins for a while that I've been using in https://github.com/lilyinstarlight/foosteros since newer versions of Sonic Pi require it.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+One thing in particular I noticed was that SuperCollider will not load those plugins by default (and Sonic Pi therefore won't use them) since they are not in the SuperCollider directory in the Nix store, so I actually made a patch for SuperCollider to allow a plugin system to work like this which makes a derivation that automatically loads the plugins:
+```nix
+with pkgs;
 
----
+supercollider.override {
+  plugins = with supercolliderPlugins; [ sc3-plugins ];
+}
+```
 
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+I just pushed the changes I had locally (that I'd been sitting on for a while) so you can see what I did: https://github.com/NixOS/nixpkgs/compare/master...lilyinstarlight:feature/supercollider-plugins
+
+Do the plugins automatically load for you without making such a change?
+
+If not, would you be interested in adding changes to this PR that allow the plugins to be automatically loaded for programs such as Sonic Pi?
