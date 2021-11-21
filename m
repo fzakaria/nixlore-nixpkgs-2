@@ -1,39 +1,36 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] firefox: add a patch fixing deadlock
-Date: Sun, 21 Nov 2021 23:13:51 +0000
-Message-ID: <146942.patch.4bfa6c0bee34@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] firefox: 94.0.1 -> 94.0.2
+Date: Sun, 21 Nov 2021 23:13:52 +0000
+Message-ID: <146942.patch.65c4e26cb4eb@nixpkgs.nixlore.dev>
 In-Reply-To: <146942@nixpkgs.nixlore.dev>
 References: <146942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146942/commits/4bfa6c0bee34237f6865dd29896a738b36839d5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146942/commits/65c4e26cb4eb4da3e920a3832b70c838c28c8459
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2774c726b4d8a922de19add521ae904673b07ebb)
+(cherry picked from commit 35f3429e988af0611bb9b9e5860ca36a45e52cef)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 8a537304c740..5e2745fbcdad 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -163,8 +163,14 @@ buildStdenv.mkDerivation ({
-       sha256 = "0qc62di5823r7ly2lxkclzj9rhg2z7ms81igz44nv0fzv3dszdab";
-     })
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 9005f91562af..c5c47f2aaf7a 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "94.0.1";
++    ffversion = "94.0.2";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "634665ed64f2ef205fad03ba023bc915df110c0d4b0a5e36aa470627808fbb3bce5418ea607f909d4e1eaf7d90c5dcacf398b8a434e26906dcfa366292a18b66";
++      sha512 = "00ce4f6be711e1f309828e030163e61bbd9fe3364a8e852e644177c93832078877dea1a516719b106a52c0d8462193ed52c1d3cc7ae34ea021eb1dd0f5b685e2";
+     };
  
--  ++ patches;
-+  # This fixes a race condition causing deadlock.
-+  # https://phabricator.services.mozilla.com/D128657
-+  ++ lib.optional (lib.versionAtLeast ffversion "94") (fetchpatch {
-+    url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/9c7f25d45bb1dd6b1a865780bc249cdaa619aa83/trunk/0002-Bug-1735905-Upgrade-cubeb-pulse-to-fix-a-race-condit.patch";
-+    sha256 = "l4bMK/YDXcDpIjPy9DPuUSFyDpzVQca201A4h9eav5g=";
-+  })
- 
-+  ++ patches;
- 
-   # Ignore trivial whitespace changes in patches, this fixes compatibility of
-   # ./env_var_for_system_dir.patch with Firefox >=65 without having to track
+     meta = {
