@@ -1,39 +1,58 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "Hunter Jones" <hjones2199@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] indilib: 1.9.2 -> 1.9.3
-Date: Sun, 21 Nov 2021 20:15:31 +0000
-Message-ID: <146922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] indilib: 1.9.2 -> 1.9.3
+Date: Sun, 21 Nov 2021 20:15:32 +0000
+Message-ID: <146922.patch.2470459e2eb5@nixpkgs.nixlore.dev>
+In-Reply-To: <146922@nixpkgs.nixlore.dev>
+References: <146922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146922/commits/2470459e2eb5563806f780dbceb0b781159de64b
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146922
-base-commit: 4f871e232b8827b0b1d22bc40bc1b0dfa4473156
+ .../libraries/science/astronomy/indilib/default.nix           | 4 ++--
+ .../libraries/science/astronomy/indilib/indi-full.nix         | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+index 0ab4c8cd6ca6..2ac1ba9536f6 100644
+--- a/pkgs/development/libraries/science/astronomy/indilib/default.nix
++++ b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "indilib";
+-  version = "1.9.2";
++  version = "1.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "indilib";
+     repo = "indi";
+     rev = "v${version}";
+-    sha256 = "sha256-5MaN1aNyHpZzKwQPUpp9NYRh7i+lx1N70+J1gczdtAE=";
++    sha256 = "sha256-Ik62kbOetA2vSMpnwrSiNRNJqOgmqlCB2+KNhpBo9TA=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix
+index 5cdd4c4b2b26..a20c92dfaeba 100644
+--- a/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix
++++ b/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix
+@@ -1,12 +1,12 @@
+ { stdenv, lib, callPackage, fetchFromGitHub, indilib }:
+ 
+ let
+-  indi-version = "1.9.2";
++  indi-version = "1.9.3";
+   indi-3rdparty-src = fetchFromGitHub {
+     owner = "indilib";
+     repo = "indi-3rdparty";
+     rev = "v${indi-version}";
+-    sha256 = "sha256-dpuJ/J5gc+kAklbvMjsWic9jusXWB4gUcT8E/1eSLXQ=";
++    sha256 = "sha256-TBccdheBEO48uIXd6tya6dytkzxaHg2+YancBkcL3bw=";
+   };
+   indi-firmware = callPackage ./indi-firmware.nix {
+     version = indi-version;
