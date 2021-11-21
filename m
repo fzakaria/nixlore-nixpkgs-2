@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/invoiceplane: Init module and package for InvoicePlane at 1.5.11
-Date: Sun, 21 Nov 2021 21:38:43 +0000
-Message-ID: <146909.rc753857731@nixpkgs.nixlore.dev>
+Date: Sun, 21 Nov 2021 21:39:07 +0000
+Message-ID: <146909.rc753857762@nixpkgs.nixlore.dev>
 In-Reply-To: <146909.patch.c9c975853595@nixpkgs.nixlore.dev>
 References: <146909@nixpkgs.nixlore.dev> <146909.patch.c9c975853595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146909#discussion_r753857731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146909#discussion_r753857762
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/invoiceplane.nix b/nixos/modules/services/web-apps/invoiceplane.nix
 > @@ -0,0 +1,206 @@
 > [...]
-> +    };
-> +in
-> +{
-> +  # interface
-> +  options = {
-> +    services.invoiceplane = mkOption {
-> +      type = types.submodule {
-> +        # Used to support old interface
+> +          description = ''
+> +            Which webserver to use for virtual host management. Currently only
+> +            caddy is supported.
+> +          '';
+> +        };
+> +      };
+> +      default = {};
+> +      description = "InvoicePlane configuration";
 
-So we don't need this note?
+Missing trailing period.
