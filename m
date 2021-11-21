@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dbeckwith" <dbeckwith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox: fix crash, enable debug symbols and clean up
-Date: Sun, 21 Nov 2021 14:25:14 +0000
-Message-ID: <146784.merged.1637504714@nixpkgs.nixlore.dev>
-In-Reply-To: <146784@nixpkgs.nixlore.dev>
-References: <146784@nixpkgs.nixlore.dev>
+Subject: Re: Sublime Text needs libcurl dependency
+Date: Sun, 21 Nov 2021 14:28:53 +0000
+Message-ID: <146635.c974827413@nixpkgs.nixlore.dev>
+In-Reply-To: <146635@nixpkgs.nixlore.dev>
+References: <146635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146784
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146635#issuecomment-974827413
+X-GitHub-Login: dbeckwith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1debd0c7540957969626394e3aae19cc8f99eef8.
+Sublime does not _auto-update_, it just checks for updates and shows a notification. You can disable the update check notification with a [user preference](https://stackoverflow.com/a/35269421). However, this doesn't appear to stop it from attempting to load libcurl on startup. In order to do that it would probably require a feature request for Sublime to only load libcurl on demand when it actually goes to check for updates (if update checks aren't disabled).
