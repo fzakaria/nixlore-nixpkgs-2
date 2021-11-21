@@ -1,15 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami-*: 20211005.2.251ac7d -> 20211104.2.e80361d
-Date: Sun, 21 Nov 2021 21:46:36 +0000
-Message-ID: <146775.merged.1637531196@nixpkgs.nixlore.dev>
-In-Reply-To: <146775@nixpkgs.nixlore.dev>
-References: <146775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/invoiceplane: Init module and package for InvoicePlane at 1.5.11
+Date: Sun, 21 Nov 2021 21:46:39 +0000
+Message-ID: <146909.r811967753@nixpkgs.nixlore.dev>
+In-Reply-To: <146909@nixpkgs.nixlore.dev>
+References: <146909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146775
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146909#pullrequestreview-811967753
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 913c356b4c77a10bf40190d11931e00d152a6c57.
+Changes requested.
+
+- Full bonus points awarded if a NixOS test is provided.
+- How does the user login? Is there a default admin password?
