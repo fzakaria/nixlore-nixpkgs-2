@@ -1,71 +1,90 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pep440: init at 0.1.0
-Date: Sun, 21 Nov 2021 23:25:18 +0000
-Message-ID: <146945.patch.d06436f798cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.setupmeta: init at 3.3.0
+Date: Sun, 21 Nov 2021 23:25:19 +0000
+Message-ID: <146945.patch.44bd0265ba2f@nixpkgs.nixlore.dev>
 In-Reply-To: <146945@nixpkgs.nixlore.dev>
 References: <146945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146945/commits/d06436f798cdc47c3570d17773a4081475ef608b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146945/commits/44bd0265ba2fa225ca5bc2d13004190f43a0bb58
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pep440/default.nix         | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/pep440/default.nix
+ .../python-modules/setupmeta/default.nix      | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/setupmeta/default.nix
 
-diff --git a/pkgs/development/python-modules/pep440/default.nix b/pkgs/development/python-modules/pep440/default.nix
+diff --git a/pkgs/development/python-modules/setupmeta/default.nix b/pkgs/development/python-modules/setupmeta/default.nix
 new file mode 100644
-index 000000000000..83187327af17
+index 000000000000..07b521ee9495
 --- /dev/null
-+++ b/pkgs/development/python-modules/pep440/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/setupmeta/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, git
++, mock
++, pep440
 +, pytestCheckHook
 +, pythonOlder
++, setuptools-scm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pep440";
-+  version = "0.1.0";
++  pname = "setupmeta";
++  version = "3.3.0";
 +  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "m1H/yqqDiFrj6tmD9jo8nDakCBZxkBPq/HtSOXMH4ZQ=";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "codrsquad";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "21hABRiY8CTKkpFjePgBAtjs4/G5eFS3aPNMCBC41CY=";
 +  };
 +
 +  checkInputs = [
++    git
++    mock
++    pep440
 +    pytestCheckHook
++    setuptools-scm
++  ];
++
++  disabledTests = [
++    # Tests want to scan site-packages
++    "test_check_dependencies"
++    "test_scenario"
++    "test_git_versioning"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pep440"
++    "setupmeta"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python module to check whether versions number match PEP 440";
-+    homepage = "https://github.com/Carreau/pep440";
++    description = "Python module to simplify setup.py files";
++    homepage = "https://github.com/codrsquad/setupmeta";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 87b06b9eb148..ff2d47073c71 100644
+index ff2d47073c71..133ee6325e80 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5608,6 +5608,8 @@ in {
+@@ -8509,6 +8509,8 @@ in {
  
-   pep257 = callPackage ../development/python-modules/pep257 { };
+   setproctitle = callPackage ../development/python-modules/setproctitle { };
  
-+  pep440 = callPackage ../development/python-modules/pep440 { };
++  setupmeta = callPackage ../development/python-modules/setupmeta { };
 +
-   pep517 = callPackage ../development/python-modules/pep517 { };
+   setuptools-declarative-requirements = callPackage ../development/python-modules/setuptools-declarative-requirements { };
  
-   pep8 = callPackage ../development/python-modules/pep8 { };
+   setuptools-git = callPackage ../development/python-modules/setuptools-git { };
