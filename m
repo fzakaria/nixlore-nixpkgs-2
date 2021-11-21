@@ -1,29 +1,44 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/test-driver: add polling_condition
-Date: Sun, 21 Nov 2021 17:27:00 +0000
-Message-ID: <146905.rc753830726@nixpkgs.nixlore.dev>
-In-Reply-To: <146905@nixpkgs.nixlore.dev>
-References: <146905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.pkginfo: 1.7.1 -> 1.8.1
+Date: Sun, 21 Nov 2021 17:29:19 +0000
+Message-ID: <146907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146905#discussion_r753830726
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146907
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -1133,12 +1142,14 @@ def cmd(scripts: List[str]) -> Iterator[NixStartScript]:
-> [...]
-> +        self.failure_modes = []
->          self.machines = [
->              Machine(
->                  start_command=cmd,
->                  keep_vm_state=keep_vm_state,
->                  name=cmd.machine_name,
->                  tmp_dir=tmp_dir,
-> +                driver=self,
+###### Motivation for this change
+Update to latest upstream release 1.8.1
 
-hm... i am a bit unhappy with the machine knowing about the driver, and driver-knowledge becoming part of the machine interface.
+Change log: https://bazaar.launchpad.net/~tseaver/pkginfo/trunk/view/head:/CHANGES.txt
 
-can we maybe discuss if throwing exceptions from the driver at the machines in case something goes bad (like vscodium quitting)?
+Enable tests.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146907
+base-commit: 54962ddabc4cb652ab617a250ed4dc0bec54d1e3
