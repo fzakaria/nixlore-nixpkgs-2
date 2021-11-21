@@ -1,51 +1,45 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.psutil` is causing segfaults on darwin
-Date: Sun, 21 Nov 2021 04:12:23 +0000
-Message-ID: <146760.c974752579@nixpkgs.nixlore.dev>
-In-Reply-To: <146760@nixpkgs.nixlore.dev>
-References: <146760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyahocorasick: fix build on Hydra (x86_64-darwin)
+Date: Sun, 21 Nov 2021 04:12:32 +0000
+Message-ID: <146838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146760#issuecomment-974752579
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146838
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a look at this when it was mentioned on matrix. From what I can tell the crash occurs as soon as psutil tries to interact with CoreFoundation types returned from querying the system. I did some printf style debugging by adding calls to `CFShow`, and all I could get was a crash.
+#### Motivation for this change
 
-I suspect it's related to mixing and matching system CoreFoundation with swift-corefoundation built from source. I haven't gotten to the bottom of the issue yet, but if psutil is explicitly linked with system CoreFoundation[1], then it seems to work.
-```
-❯ nix shell  --impure --ignore-environment \
-  --expr 'let pkgs = import ./. {}; in
-    pkgs.python3.withPackages (ps: [ ps.psutil ])' \
-  -c python3 -c "import psutil;  print(psutil.disk_io_counters())"
-zsh: segmentation fault  nix shell --impure --ignore-environment --expr  -c python3 -c
-```
-```
-❯ nix shell  --impure --ignore-environment \
-  --expr 'let pkgs = import ./. {}; in
-    pkgs.python3.withPackages (ps: [ (ps.psutil.overrideAttrs (o: { buildInputs = o.buildInputs ++ [ pkgs.darwin.apple_sdk.frameworks.CoreFoundation ]; })) ])' \
-  -c python3 -c "import psutil;  print(psutil.disk_io_counters())"
-sdiskio(read_count=106957535, write_count=67988818, read_bytes=980611539968, write_bytes=938397880320, read_time=134130953, write_time=485462107)
-```
+Tests fail on Hydra because `/tmp` is not writable: https://hydra.nixos.org/build/158723631
+
+ZHF: #144627 (@NixOS/nixos-release-managers)
+
+#### Things done
+
+Replace hardcoded `/tmp` path with `$TMPDIR`.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
-[1] In the nix expression for using system CoreFoundation, there's a [hook](https://github.com/NixOS/nixpkgs/blob/d7845680a52e8bbb16f75409f0aa3b242258e909/pkgs/os-specific/darwin/apple-sdk/cf-setup-hook.sh#L6) that forces the the linker to use system corefoundation.
-
-`otool -L` comparison
-Without:
-```
-❯ otool -L /nix/store/sg1d6cs4kswr8cjsasfhcbjmhi6gz2g1-python3.9-psutil-5.8.0/lib/python3.9/site-packages/psutil/_psutil_osx.cpython-39-darwin.so
-/nix/store/sg1d6cs4kswr8cjsasfhcbjmhi6gz2g1-python3.9-psutil-5.8.0/lib/python3.9/site-packages/psutil/_psutil_osx.cpython-39-darwin.so:
-	@rpath/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 1454.90.0)
-	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
-	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1238.60.2)
-```
-With
-```
-❯ otool -L /nix/store/vgkssvaraqy3j8pzmdyk9s4hfpy1bs69-python3.9-psutil-5.8.0/lib/python3.9/site-packages/psutil/_psutil_osx.cpython-39-darwin.so
-/nix/store/vgkssvaraqy3j8pzmdyk9s4hfpy1bs69-python3.9-psutil-5.8.0/lib/python3.9/site-packages/psutil/_psutil_osx.cpython-39-darwin.so:
-	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 1349.8.0)
-	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
-	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1238.60.2)
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/146838
+base-commit: 67a50ee79f8be1f07b3846781bc7d25eb9211efc
