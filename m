@@ -1,57 +1,27 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cernlib: fix for gfortran10
-Date: Sun, 21 Nov 2021 20:20:07 +0000
-Message-ID: <146924.patch.87d20e352ff2@nixpkgs.nixlore.dev>
-In-Reply-To: <146924@nixpkgs.nixlore.dev>
-References: <146924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] aws-c-*: bump to latest
+Date: Sun, 21 Nov 2021 20:33:56 +0000
+Message-ID: <146824.rc753850728@nixpkgs.nixlore.dev>
+In-Reply-To: <146824.rc753799446@nixpkgs.nixlore.dev>
+References: <146824@nixpkgs.nixlore.dev> <146824.rc753799446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146924/commits/87d20e352ff27c4a0fed11d30f437495baa13c1a
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146824#discussion_r753850728
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/physics/cernlib/default.nix     | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/libraries/s2n-tls/default.nix b/pkgs/development/libraries/s2n-tls/default.nix
+> @@ -7,23 +7,15 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "sha256-6XqBpNURU8fzGkTt4jsijgMiOkzMebmLmPAq8yQsTg4=";
+> +    sha256 = "sha256-gd91thIcJO6Bhn1ENkW0k2iDzu1CvSYwWVv0VEM9umU=";
+>    };
+>  
+> -  patches = [
+> -    # Fix FindLibCrypto paths (https://github.com/aws/s2n-tls/pull/3067)
+> -    (fetchpatch {
 
-diff --git a/pkgs/development/libraries/physics/cernlib/default.nix b/pkgs/development/libraries/physics/cernlib/default.nix
-index f953b663143d..b2656f1cc999 100644
---- a/pkgs/development/libraries/physics/cernlib/default.nix
-+++ b/pkgs/development/libraries/physics/cernlib/default.nix
-@@ -35,18 +35,30 @@ stdenv.mkDerivation rec {
-     export PATH=$PATH:$CERN_ROOT/bin
-   '';
- 
-+  FFLAGS = lib.optionals (lib.versionAtLeast gfortran.version "10.0.0") [
-+    # Fix https://github.com/vmc-project/geant3/issues/17
-+    "-fallow-invalid-boz"
-+
-+    # Fix for gfortran 10
-+    "-fallow-argument-mismatch"
-+  ];
-+
-+  makeFlags = [
-+    "FORTRANOPTIONS=$(FFLAGS)"
-+  ];
-+
-   buildPhase = ''
-     cd $CERN_ROOT
-     mkdir -p build bin lib
- 
-     cd $CERN_ROOT/build
-     $CVSCOSRC/config/imake_boot
--    make -j $NIX_BUILD_CORES bin/kuipc
--    make -j $NIX_BUILD_CORES scripts/Makefile
-+    make -j $NIX_BUILD_CORES $makeFlags bin/kuipc
-+    make -j $NIX_BUILD_CORES $makeFlags scripts/Makefile
-     pushd scripts
--    make -j $NIX_BUILD_CORES install.bin
-+    make -j $NIX_BUILD_CORES $makeFlags install.bin
-     popd
--    make -j $NIX_BUILD_CORES
-+    make -j $NIX_BUILD_CORES $makeFlags
-   '';
- 
-   installPhase = ''
+Done!
