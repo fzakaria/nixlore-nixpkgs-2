@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "lostnet" <lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: default memorySize 384 -> 1024
-Date: Sun, 21 Nov 2021 15:28:47 +0000
-Message-ID: <146804.c974837813@nixpkgs.nixlore.dev>
-In-Reply-To: <146804@nixpkgs.nixlore.dev>
-References: <146804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pmbootstrap: 1.30.0 -> 1.39.0
+Date: Sun, 21 Nov 2021 15:29:27 +0000
+Message-ID: <146576.r811934699@nixpkgs.nixlore.dev>
+In-Reply-To: <146576@nixpkgs.nixlore.dev>
+References: <146576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146804#issuecomment-974837813
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146576#pullrequestreview-811934699
+X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-missed some memorySize <1024's
+Changes requested.
+
+I think broken is needs to be a meta attribute like in this [example](https://github.com/NixOS/nixpkgs/blob/a0dbe47318bbab7559ffbfa7c4872a517833409f/pkgs/applications/science/molecular-dynamics/viennarna/default.nix#L38)
