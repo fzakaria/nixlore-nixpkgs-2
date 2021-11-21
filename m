@@ -1,40 +1,153 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opentabletdriver: use buildDotnetModule
-Date: Sun, 21 Nov 2021 22:09:56 +0000
-Message-ID: <146935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildDotnetModule: support setting projectFile as an array && properly interpret disabledTests
+Date: Sun, 21 Nov 2021 22:09:57 +0000
+Message-ID: <146935.patch.1b366cb92b26@nixpkgs.nixlore.dev>
+In-Reply-To: <146935@nixpkgs.nixlore.dev>
+References: <146935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146935/commits/1b366cb92b2640816c54df8af17c8d3914f088dd
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Done both for consistency, and easier maintage. See https://github.com/NixOS/nixpkgs/issues/146257.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146935
-base-commit: 4228620fe450f41220b3885d6fcc7abe0682a86d
+ doc/languages-frameworks/dotnet.section.md    |  2 +-
+ .../build-dotnet-module/default.nix           | 82 ++++++++++---------
+ 2 files changed, 46 insertions(+), 38 deletions(-)
+
+diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+index f2a5efd05db6..f3d9fb875734 100644
+--- a/doc/languages-frameworks/dotnet.section.md
++++ b/doc/languages-frameworks/dotnet.section.md
+@@ -71,7 +71,7 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
+ 
+ To package Dotnet applications, you can use `buildDotnetModule`. This has similar arguments to `stdenv.mkDerivation`, with the following additions:
+ 
+-* `projectFile` has to be used for specifying the dotnet project file relative to the source root. These usually have `.sln` or `.csproj` file extensions.
++* `projectFile` has to be used for specifying the dotnet project file relative to the source root. These usually have `.sln` or `.csproj` file extensions. This can be an array of multiple projects as well.
+ * `nugetDeps` has to be used to specify the NuGet dependency file. Unfortunately, these cannot be deterministically fetched without a lockfile. This file should be generated using `nuget-to-nix` tool, which is available in nixpkgs.
+ * `executables` is used to specify which executables get wrapped to `$out/bin`, relative to `$out/lib/$pname`. If this is unset, all executables generated will get installed. If you do not want to install any, set this to `[]`.
+ * `runtimeDeps` is used to wrap libraries into `LD_LIBRARY_PATH`. This is how dotnet usually handles runtime dependencies.
+diff --git a/pkgs/build-support/build-dotnet-module/default.nix b/pkgs/build-support/build-dotnet-module/default.nix
+index 6a7b70e070b0..5178e08a9c73 100644
+--- a/pkgs/build-support/build-dotnet-module/default.nix
++++ b/pkgs/build-support/build-dotnet-module/default.nix
+@@ -21,7 +21,7 @@
+ # Unfortunately, dotnet has no method for doing this automatically.
+ # If unset, all executables in the projects root will get installed. This may cause bloat!
+ , executables ? null
+-# The packages project file, which contains instructions on how to compile it.
++# The packages project file, which contains instructions on how to compile it. This can be an array of multiple project files as well.
+ , projectFile ? null
+ # The NuGet dependency file. This locks all NuGet dependency versions, as otherwise they cannot be deterministically fetched.
+ # This can be generated using the `nuget-to-nix` tool.
+@@ -102,13 +102,15 @@ let
+ 
+       export HOME=$(mktemp -d)
+ 
+-      dotnet restore "$projectFile" \
+-        ${lib.optionalString (!enableParallelBuilding) "--disable-parallel"} \
+-        -p:ContinuousIntegrationBuild=true \
+-        -p:Deterministic=true \
+-        --source "${nuget-source}/lib" \
+-        "''${dotnetRestoreFlags[@]}" \
+-        "''${dotnetFlags[@]}"
++      for project in ''${projectFile[@]}; do
++        dotnet restore "$project" \
++          ${lib.optionalString (!enableParallelBuilding) "--disable-parallel"} \
++          -p:ContinuousIntegrationBuild=true \
++          -p:Deterministic=true \
++          --source "${nuget-source}/lib" \
++          "''${dotnetRestoreFlags[@]}" \
++          "''${dotnetFlags[@]}"
++      done
+ 
+       runHook postConfigure
+     '';
+@@ -116,16 +118,18 @@ let
+     buildPhase = args.buildPhase or ''
+       runHook preBuild
+ 
+-      dotnet build "$projectFile" \
+-        -maxcpucount:${if enableParallelBuilding then "$NIX_BUILD_CORES" else "1"} \
+-        -p:BuildInParallel=${if enableParallelBuilding then "true" else "false"} \
+-        -p:ContinuousIntegrationBuild=true \
+-        -p:Deterministic=true \
+-        -p:Version=${args.version} \
+-        --configuration "$buildType" \
+-        --no-restore \
+-        "''${dotnetBuildFlags[@]}"  \
+-        "''${dotnetFlags[@]}"
++      for project in ''${projectFile[@]}; do
++        dotnet build "$project" \
++          -maxcpucount:${if enableParallelBuilding then "$NIX_BUILD_CORES" else "1"} \
++          -p:BuildInParallel=${if enableParallelBuilding then "true" else "false"} \
++          -p:ContinuousIntegrationBuild=true \
++          -p:Deterministic=true \
++          -p:Version=${args.version} \
++          --configuration "$buildType" \
++          --no-restore \
++          "''${dotnetBuildFlags[@]}"  \
++          "''${dotnetFlags[@]}"
++      done
+ 
+       runHook postBuild
+     '';
+@@ -133,16 +137,18 @@ let
+     checkPhase = args.checkPhase or ''
+       runHook preCheck
+ 
+-      ${lib.getBin dotnet-test-sdk}/bin/dotnet test "$testProjectFile" \
+-        -maxcpucount:${if enableParallelBuilding then "$NIX_BUILD_CORES" else "1"} \
+-        -p:ContinuousIntegrationBuild=true \
+-        -p:Deterministic=true \
+-        --configuration "$buildType" \
+-        --no-build \
+-        --logger "console;verbosity=normal" \
+-        ${lib.optionalString (disabledTests != []) "--filter \"FullyQualifiedName!=${lib.concatStringsSep "|FullyQualifiedName!=" disabledTests}\""} \
+-        "''${dotnetTestFlags[@]}"  \
+-        "''${dotnetFlags[@]}"
++      for project in ''${testProjectFile[@]}; do
++        ${lib.getBin dotnet-test-sdk}/bin/dotnet test "$project" \
++          -maxcpucount:${if enableParallelBuilding then "$NIX_BUILD_CORES" else "1"} \
++          -p:ContinuousIntegrationBuild=true \
++          -p:Deterministic=true \
++          --configuration "$buildType" \
++          --no-build \
++          --logger "console;verbosity=normal" \
++          ${lib.optionalString (disabledTests != []) "--filter \"FullyQualifiedName!=${lib.concatStringsSep "&FullyQualifiedName!=" disabledTests}\""} \
++          "''${dotnetTestFlags[@]}"  \
++          "''${dotnetFlags[@]}"
++      done
+ 
+       runHook postCheck
+     '';
+@@ -150,15 +156,17 @@ let
+     installPhase = args.installPhase or ''
+       runHook preInstall
+ 
+-      dotnet publish "$projectFile" \
+-        -p:ContinuousIntegrationBuild=true \
+-        -p:Deterministic=true \
+-        --output $out/lib/${args.pname} \
+-        --configuration "$buildType" \
+-        --no-build \
+-        --no-self-contained \
+-        "''${dotnetInstallFlags[@]}"  \
+-        "''${dotnetFlags[@]}"
++      for project in ''${projectFile[@]}; do
++        dotnet publish "$project" \
++          -p:ContinuousIntegrationBuild=true \
++          -p:Deterministic=true \
++          --output $out/lib/${args.pname} \
++          --configuration "$buildType" \
++          --no-build \
++          --no-self-contained \
++          "''${dotnetInstallFlags[@]}"  \
++          "''${dotnetFlags[@]}"
++      done
+     '' + (if executables != null then ''
+       for executable in $executables; do
+         execPath="$out/lib/${args.pname}/$executable"
