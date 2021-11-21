@@ -1,13 +1,13 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] nux: init at 0.1.4
-Date: Sun, 21 Nov 2021 09:18:35 +0000
-Message-ID: <146820.rc753770904@nixpkgs.nixlore.dev>
-In-Reply-To: <146820.patch.dbb771467132@nixpkgs.nixlore.dev>
-References: <146820@nixpkgs.nixlore.dev> <146820.patch.dbb771467132@nixpkgs.nixlore.dev>
+Date: Sun, 21 Nov 2021 09:19:17 +0000
+Message-ID: <146820.rc753770998@nixpkgs.nixlore.dev>
+In-Reply-To: <146820.rc753770904@nixpkgs.nixlore.dev>
+References: <146820@nixpkgs.nixlore.dev> <146820.rc753770904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146820#discussion_r753770904
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146820#discussion_r753770998
+X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  drzoidberg = {
 
-could you please sort your entry alphabetically?
+I will.
