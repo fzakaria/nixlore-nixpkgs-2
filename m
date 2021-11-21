@@ -1,47 +1,45 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libite: set platforms to linux + netbsd
-Date: Sun, 21 Nov 2021 16:28:37 +0000
-Message-ID: <146892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libite: set platforms to linux + netbsd
+Date: Sun, 21 Nov 2021 16:28:38 +0000
+Message-ID: <146892.patch.339974e1a868@nixpkgs.nixlore.dev>
+In-Reply-To: <146892@nixpkgs.nixlore.dev>
+References: <146892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146892/commits/339974e1a868527b88928de5784f1ee95f284853
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-#### Motivation for this change
-
-libite doesn't build on darwin: https://hydra.nixos.org/build/158225291
-
-ZHF: #144627 (@NixOS/nixos-release-managers)
-
-#### Things done
 From the README:
 
-> This library was initially built for and developed on GNU/Linux systems as a light weight utility library, these days NetBSD should also work.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+> This library was initially built for and developed on GNU/Linux
+> systems as a light weight utility library, these days NetBSD should
+> also work.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146892
-base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
+ pkgs/development/libraries/libite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libite/default.nix b/pkgs/development/libraries/libite/default.nix
+index 4ffb7a5f7fbc..3c1d1e890207 100644
+--- a/pkgs/development/libraries/libite/default.nix
++++ b/pkgs/development/libraries/libite/default.nix
+@@ -15,7 +15,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libconfuse ];
+ 
+   meta = with lib; {
+-    inherit (src.meta) homepage;
+     description = "Lightweight library of frog DNA";
+     longDescription = ''
+       Libite is a lightweight library of frog DNA. It can be used to fill
+@@ -29,7 +28,8 @@ stdenv.mkDerivation rec {
+       _SAFE macros in the BSD sys/queue.h API — highly recommended when
+       traversing lists to delete/free nodes.
+     '';
+-    platforms = platforms.unix;
++    homepage = "https://github.com/troglobit/libite";
++    platforms = with platforms; linux ++ netbsd;
+     maintainers = with maintainers; [ fpletz ];
+     license = with licenses; [ mit isc bsd2 bsd3 ];
+   };
