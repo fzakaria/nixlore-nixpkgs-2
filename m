@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] patool: fix the non-use of hard-coded binary
-Date: Sun, 21 Nov 2021 20:47:17 +0000
-Message-ID: <145130.c974893154@nixpkgs.nixlore.dev>
-In-Reply-To: <145130@nixpkgs.nixlore.dev>
-References: <145130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sense-energy: 0.9.2 -> 0.9.3
+Date: Sun, 21 Nov 2021 21:58:01 +0000
+Message-ID: <145417.merged.1637531881@nixpkgs.nixlore.dev>
+In-Reply-To: <145417@nixpkgs.nixlore.dev>
+References: <145417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145130#issuecomment-974893154
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145417
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did the test myself, and it indeed seems to be due to an update in nixpkgs. I'll take a look at this.
+Merged into master as 47d54d3d5903020e08fe6728f96a20ecf40b0f34.
