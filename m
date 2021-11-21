@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] droopy: Fix Python 3.9 compatiblity
-Date: Sun, 21 Nov 2021 18:44:08 +0000
-Message-ID: <145702.c974871476@nixpkgs.nixlore.dev>
-In-Reply-To: <145702@nixpkgs.nixlore.dev>
-References: <145702@nixpkgs.nixlore.dev>
+Subject: Re: haskell-language-server hangs on some systems, but not on others
+Date: Sun, 21 Nov 2021 18:52:39 +0000
+Message-ID: <145791.c974872740@nixpkgs.nixlore.dev>
+In-Reply-To: <145791@nixpkgs.nixlore.dev>
+References: <145791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145702#issuecomment-974871476
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145791#issuecomment-974872740
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+cc @maralorn
