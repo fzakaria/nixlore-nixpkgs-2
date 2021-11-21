@@ -1,15 +1,20 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop (electron) audio not working with PipeWire
-Date: Sun, 21 Nov 2021 17:03:41 +0000
-Message-ID: <146887.c974855528@nixpkgs.nixlore.dev>
-In-Reply-To: <146887@nixpkgs.nixlore.dev>
-References: <146887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: remove extra pkgs
+Date: Sun, 21 Nov 2021 17:06:04 +0000
+Message-ID: <146789.c974855914@nixpkgs.nixlore.dev>
+In-Reply-To: <146789@nixpkgs.nixlore.dev>
+References: <146789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146887#issuecomment-974855528
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146789#issuecomment-974855914
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is that before or after https://github.com/NixOS/nixpkgs/pull/146776 (if you upgrade you can't downgrade btw) ? Because I can only see your root channels and I don't think you're running root?
+For context, the `cpuTime` stat is too noisy to be useful.
+
+If you look at the GC stats and operation counts, you can see that this change is insignificant.
+Such changes only affect "hot" code, and even then the impact is usually minimal.
+
+This change does not solve a problem and does not clean up tech debt; merely obfuscates git blame history, so I don't think this experiment is more than that.
