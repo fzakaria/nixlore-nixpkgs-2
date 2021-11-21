@@ -1,41 +1,57 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cernlib: fix for gfortran10
-Date: Sun, 21 Nov 2021 20:20:06 +0000
-Message-ID: <146924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cernlib: fix for gfortran10
+Date: Sun, 21 Nov 2021 20:20:07 +0000
+Message-ID: <146924.patch.87d20e352ff2@nixpkgs.nixlore.dev>
+In-Reply-To: <146924@nixpkgs.nixlore.dev>
+References: <146924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146924/commits/87d20e352ff27c4a0fed11d30f437495baa13c1a
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes: #146859
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146924
-base-commit: 8eee0bd6ddb5cac031e3d8c76fe4b820b08f9da0
+ .../libraries/physics/cernlib/default.nix     | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/physics/cernlib/default.nix b/pkgs/development/libraries/physics/cernlib/default.nix
+index f953b663143d..b2656f1cc999 100644
+--- a/pkgs/development/libraries/physics/cernlib/default.nix
++++ b/pkgs/development/libraries/physics/cernlib/default.nix
+@@ -35,18 +35,30 @@ stdenv.mkDerivation rec {
+     export PATH=$PATH:$CERN_ROOT/bin
+   '';
+ 
++  FFLAGS = lib.optionals (lib.versionAtLeast gfortran.version "10.0.0") [
++    # Fix https://github.com/vmc-project/geant3/issues/17
++    "-fallow-invalid-boz"
++
++    # Fix for gfortran 10
++    "-fallow-argument-mismatch"
++  ];
++
++  makeFlags = [
++    "FORTRANOPTIONS=$(FFLAGS)"
++  ];
++
+   buildPhase = ''
+     cd $CERN_ROOT
+     mkdir -p build bin lib
+ 
+     cd $CERN_ROOT/build
+     $CVSCOSRC/config/imake_boot
+-    make -j $NIX_BUILD_CORES bin/kuipc
+-    make -j $NIX_BUILD_CORES scripts/Makefile
++    make -j $NIX_BUILD_CORES $makeFlags bin/kuipc
++    make -j $NIX_BUILD_CORES $makeFlags scripts/Makefile
+     pushd scripts
+-    make -j $NIX_BUILD_CORES install.bin
++    make -j $NIX_BUILD_CORES $makeFlags install.bin
+     popd
+-    make -j $NIX_BUILD_CORES
++    make -j $NIX_BUILD_CORES $makeFlags
+   '';
+ 
+   installPhase = ''
