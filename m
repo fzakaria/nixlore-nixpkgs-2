@@ -1,27 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-utilities: version test
-Date: Sat, 20 Nov 2021 21:10:53 +0000
-Message-ID: <121896.rc753714787@nixpkgs.nixlore.dev>
-In-Reply-To: <121896.rc753713632@nixpkgs.nixlore.dev>
-References: <121896@nixpkgs.nixlore.dev> <121896.rc753713632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: provide wrapper with firefoxLibName
+Date: Sun, 21 Nov 2021 05:49:02 +0000
+Message-ID: <121596.c974760018@nixpkgs.nixlore.dev>
+In-Reply-To: <121596@nixpkgs.nixlore.dev>
+References: <121596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121896#discussion_r753714787
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121596#issuecomment-974760018
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -541,4 +541,37 @@ rec {
-> [...]
-> +   *   version = "2.5";
-> +   * };
-> +   */
-> +  testVersion =
-> +    { package,
-> +      command ? "${package.meta.mainProgram or package.pname or package.name} --version",
-> +      version ? package.version,
-> +    }: runCommand "test-version" { nativeBuildInputs = [ package ]; meta.timeout = 60; } ''
-
-Opened #146802.
+`thunderbird` also calls `wrapFirefox` (see `pkgs/applications/networking/mailreaders/thunderbird/`). Does this PR affect `thunderbird`?
