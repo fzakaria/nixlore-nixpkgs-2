@@ -1,48 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.oath: switch to pytestCheckHook
-Date: Sun, 21 Nov 2021 16:32:19 +0000
-Message-ID: <146893.patch.cde18dcb924b@nixpkgs.nixlore.dev>
-In-Reply-To: <146893@nixpkgs.nixlore.dev>
-References: <146893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtsm: set platforms to linux only
+Date: Sun, 21 Nov 2021 16:34:06 +0000
+Message-ID: <146894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146893/commits/cde18dcb924b80cc2c01a27133f0fc035827a4ac
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146894
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oath/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/oath/default.nix b/pkgs/development/python-modules/oath/default.nix
-index 6d22a0aec2a0..a8740f685747 100644
---- a/pkgs/development/python-modules/oath/default.nix
-+++ b/pkgs/development/python-modules/oath/default.nix
-@@ -1,16 +1,25 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "oath";
-   version = "1.4.4";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "sha256-vWsg0g8sTj9TUj7pACEdynWu7KcvT1qf2NyswXX+HAs=";
-   };
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "oath"
-+  ];
- 
-   meta = with lib; {
-     description = "Python implementation of the three main OATH specifications: HOTP, TOTP and OCRA";
+#### Motivation for this change
+
+libtsm doesn't build on darwin: https://hydra.nixos.org/build/158190256
+
+ZHF: #144627 (@NixOS/nixos-release-managers)
+
+#### Things done
+
+Set platforms to linux only, since libtsm 4.x uses `epoll`.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146894
+base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
