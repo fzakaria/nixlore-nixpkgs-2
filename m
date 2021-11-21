@@ -1,19 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mame: 0.226 -> 0.237
-Date: Sun, 21 Nov 2021 16:36:59 +0000
-Message-ID: <146831.c974851036@nixpkgs.nixlore.dev>
-In-Reply-To: <146831@nixpkgs.nixlore.dev>
-References: <146831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nx-libs: fix build on upcoming binutils-2.36
+Date: Sun, 21 Nov 2021 16:37:22 +0000
+Message-ID: <146895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146831#issuecomment-974851036
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146895
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Without the change build fails on binutils-2.36 as:
 
-  1 package built:
+    ar: libdeps specified more than once
+    failed command: ar clq libdix.a atom.o colormap.o cursor.o
 
-- mame (mess ,sdlmame)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146895
+base-commit: 53edfe1d1c51c38e2adc4d8eb37a7a2657e3fe01
