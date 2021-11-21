@@ -1,31 +1,25 @@
-From: "wackbyte" <wackbyte@pm.me>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: remove double systemd dependency
-Date: Sun, 21 Nov 2021 23:36:10 +0000
-Message-ID: <146946.patch.652d17ec7823@nixpkgs.nixlore.dev>
-In-Reply-To: <146946@nixpkgs.nixlore.dev>
-References: <146946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/periodic-merge: configure 21.11 release
+Date: Sun, 21 Nov 2021 23:36:47 +0000
+Message-ID: <146944.rc753872345@nixpkgs.nixlore.dev>
+In-Reply-To: <146944.patch.9c530f1a20c4@nixpkgs.nixlore.dev>
+References: <146944@nixpkgs.nixlore.dev> <146944.patch.9c530f1a20c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146946/commits/652d17ec7823e81baaebf07abf2939f10919740d
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146944#discussion_r753872345
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/instant-messengers/discord/base.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+> @@ -32,6 +32,10 @@ jobs:
+>              into: staging-next-21.05
+>            - from: staging-next-21.05
+>              into: staging-21.05
+> +          - from: release-21.11
+> +            into: staging-next-21.11
+> +          - from: staging-next-21.11
+> +            into: staging-21.11
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/base.nix b/pkgs/applications/networking/instant-messengers/discord/base.nix
-index 2d67236c90eb..5943917dc659 100644
---- a/pkgs/applications/networking/instant-messengers/discord/base.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/base.nix
-@@ -37,7 +37,7 @@ in stdenv.mkDerivation rec {
-     stdenv.cc.cc alsa-lib atk at-spi2-atk at-spi2-core cairo cups dbus expat fontconfig freetype
-     gdk-pixbuf glib gtk3 libnotify libX11 libXcomposite libuuid
-     libXcursor libXdamage libXext libXfixes libXi libXrandr libXrender
--    libXtst nspr nss libxcb pango systemd libXScrnSaver
-+    libXtst nspr nss libxcb pango libXScrnSaver
-     libappindicator-gtk3 libdbusmenu
-    ];
- 
+Maybe 6h would be more appropriate until 21.11 has been released? Can imagine that staging and release branch will be higher velocity for a period?
