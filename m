@@ -1,22 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision between nbclient and jupyter_client
-Date: Sat, 20 Nov 2021 20:11:31 +0000
-Message-ID: <145968.c974705327@nixpkgs.nixlore.dev>
-In-Reply-To: <145968@nixpkgs.nixlore.dev>
-References: <145968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.keyutils: fix cross
+Date: Sun, 21 Nov 2021 02:02:47 +0000
+Message-ID: <145652.r811873259@nixpkgs.nixlore.dev>
+In-Reply-To: <145652@nixpkgs.nixlore.dev>
+References: <145652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145968#issuecomment-974705327
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145652#pullrequestreview-811873259
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to have broken `nbclient`: https://hydra.nixos.org/build/158386869
+Approved.
 
-```
-checking for references to /build/ in /nix/store/ccm2877zwmphld27k4qqhsjy20jjnb6i-python3.8-nbclient-0.5.8...
-rm: cannot remove '/nix/store/ccm2877zwmphld27k4qqhsjy20jjnb6i-python3.8-nbclient-0.5.8/bin/.jupyter-run-wrapped': No such file or directory
-```
-
-Edit: sorry, I'll post on the PR not the issue...
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
