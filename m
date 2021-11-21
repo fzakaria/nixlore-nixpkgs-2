@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mailman related updates
-Date: Sat, 20 Nov 2021 23:35:38 +0000
-Message-ID: <142153.merged.1637451338@nixpkgs.nixlore.dev>
-In-Reply-To: <142153@nixpkgs.nixlore.dev>
-References: <142153@nixpkgs.nixlore.dev>
+Subject: Re: Update clang-tools to 13.0.0
+Date: Sun, 21 Nov 2021 09:32:20 +0000
+Message-ID: <142121.c974783039@nixpkgs.nixlore.dev>
+In-Reply-To: <142121@nixpkgs.nixlore.dev>
+References: <142121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142153
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142121#issuecomment-974783039
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6aded65e28c8805bfb81e6b5fc1613633480eb16.
+Closing because it has been updated.
