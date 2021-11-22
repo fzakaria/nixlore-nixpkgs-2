@@ -1,51 +1,43 @@
-From: "deltadelta" <contact@libellules.eu>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scaleway-cli: 1.20 -> 2.4.0
-Date: Mon, 22 Nov 2021 20:16:48 +0000
-Message-ID: <147041.patch.6ecf877838fd@nixpkgs.nixlore.dev>
-In-Reply-To: <147041@nixpkgs.nixlore.dev>
-References: <147041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove mdlayher from golang team
+Date: Mon, 22 Nov 2021 20:22:39 +0000
+Message-ID: <147042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147041/commits/6ecf877838fd1ced2a8033e88ba06b484617d21f
-X-GitHub-Login: tournemire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147042
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use buildGoModule instead of buildGoPackage because newer version is a module.
----
- pkgs/tools/admin/scaleway-cli/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+Signed-off-by: Matt Layher <mdlayher@gmail.com>
 
-diff --git a/pkgs/tools/admin/scaleway-cli/default.nix b/pkgs/tools/admin/scaleway-cli/default.nix
-index 2a8f0d1f1148..2576208e8d22 100644
---- a/pkgs/tools/admin/scaleway-cli/default.nix
-+++ b/pkgs/tools/admin/scaleway-cli/default.nix
-@@ -1,18 +1,21 @@
--{ lib, fetchFromGitHub, buildGoPackage }:
-+{ lib, fetchFromGitHub, buildGoModule }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "scaleway-cli";
--  version = "1.20";
--
--  goPackagePath = "github.com/scaleway/scaleway-cli";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "scaleway";
-     repo = "scaleway-cli";
-     rev = "v${version}";
--    sha256 = "14likzp3hl04nq9nmpmh9m5zqjyspy5cyk20dkh03c1nhkd4vcnx";
-+    sha256 = "yYzcziEKPSiMvw9LWd60MkHmYFAvN7Qza6Z117NOOv0=";
-   };
- 
-+  vendorSha256 = "0V9sHi/E095txnfF8YFW5O7o0e1H3sdn3tw5LqB92tI=";
-+
-+  # some tests require network access to scaleway's API, failing when sandboxed
-+  doCheck = false;
-+
-   meta = with lib; {
-     description = "Interact with Scaleway API from the command line";
-     homepage = "https://github.com/scaleway/scaleway-cli";
+###### Motivation for this change
+
+I don't regularly work with NixOS anymore and am stepping down from maintaining the Go compiler packages. I will continue to maintain individual packages which I have authored.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147042
+base-commit: bdaa71a14a2efa6aabf3c297a28f5d3547579609
