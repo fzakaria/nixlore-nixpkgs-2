@@ -1,15 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOs 21.05 failed to update nvidia cudatoolkit failed
-Date: Mon, 22 Nov 2021 03:28:35 +0000
-Message-ID: <146960.closed.1637551715@nixpkgs.nixlore.dev>
-In-Reply-To: <146960@nixpkgs.nixlore.dev>
-References: <146960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] cudatoolkit: fix build
+Date: Mon, 22 Nov 2021 03:31:38 +0000
+Message-ID: <146962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146960
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146962
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-21.05`, triggered by a label in #138231.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146962
+base-commit: d5c4e868ce3783a95bc1dd898777f09af7ff69ee
