@@ -1,31 +1,25 @@
-From: "happysalada" <raphael@megzari.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang: 24.1.6 -> 24.1.7
-Date: Mon, 22 Nov 2021 13:32:46 +0000
-Message-ID: <146999.patch.fc2f04972ee1@nixpkgs.nixlore.dev>
-In-Reply-To: <146999@nixpkgs.nixlore.dev>
-References: <146999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordic: install the kde related themes
+Date: Mon, 22 Nov 2021 13:33:23 +0000
+Message-ID: <146997.rc754283066@nixpkgs.nixlore.dev>
+In-Reply-To: <146997.rc754271341@nixpkgs.nixlore.dev>
+References: <146997@nixpkgs.nixlore.dev> <146997.rc754271341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146999/commits/fc2f04972ee154259095cfd900fc650217d7986a
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146997#discussion_r754283066
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/erlang/R24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/themes/nordic/default.nix b/pkgs/data/themes/nordic/default.nix
+> @@ -2,7 +2,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "nordic";
+> -  version = "unstable-2021-11-19";
+> +  version = "2.1.0";
 
-diff --git a/pkgs/development/interpreters/erlang/R24.nix b/pkgs/development/interpreters/erlang/R24.nix
-index 544bfbec5305..b59626e70671 100644
---- a/pkgs/development/interpreters/erlang/R24.nix
-+++ b/pkgs/development/interpreters/erlang/R24.nix
-@@ -3,6 +3,6 @@
- # How to obtain `sha256`:
- # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
- mkDerivation {
--  version = "24.1.6";
--  sha256 = "sha256-Jh9w3+ft1RZjmb4PriCmHPj0tgkx8LBFjsg1s4BGojs=";
-+  version = "24.1.7";
-+  sha256 = "sha256-R4rZVMn9AGvOy31eA1dsz2CFMKOG/cXkbLaJtT7zBrU=";
- }
+No. Because the revision currently used in the nix expression is the same that was tagged as v2.1.0 in the git repository, two days after the publication of the revision.
+
+The author organizes the themes using git branches. The master branch corresponds to the base nordic theme. The theme variants are available at other branches. Therefore in order to keep offering all of them we still need to fetch the specific revisions in each branch.
