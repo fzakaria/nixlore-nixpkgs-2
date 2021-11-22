@@ -1,28 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/check-meta: add note for Flake usage
-Date: Mon, 22 Nov 2021 16:17:32 +0000
-Message-ID: <145714.rc754433593@nixpkgs.nixlore.dev>
-In-Reply-To: <145714@nixpkgs.nixlore.dev>
-References: <145714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] dvd-slideshow: use ffmpeg instead of ffmpeg_3
+Date: Mon, 22 Nov 2021 18:32:54 +0000
+Message-ID: <145829.merged.1637605974@nixpkgs.nixlore.dev>
+In-Reply-To: <145829@nixpkgs.nixlore.dev>
+References: <145829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145714#discussion_r754433593
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145829
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -205,6 +205,13 @@ rec {
->    */
->    inNixShell = builtins.getEnv "IN_NIX_SHELL" != "";
->  
-> +  /* Determine whether the function is being called from inside pure-eval mode
-> +     by seeing whether `builtins` contains `currentSystem`. If not, we must be in
-> +     pure-eval mode. This also implies we are in a Flake.
-
-Pure evaluation mode doesn't imply flakes, though that's arguably not that common:
-```
-$ nix-instantiate --eval --pure-eval -E 'builtins ? currentSystem'
-false
-```
+Merged into release-21.05 as 02f6d1e162001f28a16432bb82fc0c8e66086d0e.
