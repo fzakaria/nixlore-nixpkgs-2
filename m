@@ -1,21 +1,25 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't merge hierarchical options into submodule (or freeform option)
-Date: Mon, 22 Nov 2021 16:05:13 +0000
-Message-ID: <146882.c975676734@nixpkgs.nixlore.dev>
-In-Reply-To: <146882@nixpkgs.nixlore.dev>
-References: <146882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: Add moduleType parameter
+Date: Mon, 22 Nov 2021 16:08:32 +0000
+Message-ID: <147000.rc754425696@nixpkgs.nixlore.dev>
+In-Reply-To: <147000.rc754398837@nixpkgs.nixlore.dev>
+References: <147000@nixpkgs.nixlore.dev> <147000.rc754398837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146882#issuecomment-975676734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147000#discussion_r754425696
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This could then of course also be used to declare the option in the first place.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -154,7 +159,9 @@ rec {
+>          let collected = collectModules
+>            (specialArgs.modulesPath or "")
+>            (modules ++ [ internalModule ])
+> -          ({ inherit lib options config specialArgs; } // specialArgs);
+> +          ({
+> +            inherit lib options config specialArgs;
+> +           } // specialArgs);
 
-I would prefer for `options.foo."*".x` to just create `x` in the submodule instance where `name` is `"*"`. Besides being more predictable, it doesn't lock people into thinking about submodules the way many already do; merely as a way to create a data structure. Modules are suitable for organizing logic as well. For instance, the systemd modules are quite messy. At least some of its logic has a natural place in the module tree and refactoring it that way could clean up the mess of utils libraries.
-
-> if we implement this, we should also implement the same functionality for submodules nested in attrsOf's
-
-We could. We'll be removing restrictions and it's ok to do one at a time. We should certainly consider it though.
+It was the latter. I've restored it.
