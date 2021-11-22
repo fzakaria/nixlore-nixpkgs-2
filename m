@@ -1,43 +1,69 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] heisenbridge: add patch for compatibility with aiohttp 3.8.0
-Date: Mon, 22 Nov 2021 17:55:58 +0000
-Message-ID: <147024.patch.f8fddafe3c8a@nixpkgs.nixlore.dev>
-In-Reply-To: <147024@nixpkgs.nixlore.dev>
-References: <147024@nixpkgs.nixlore.dev>
+Subject: Frequent tab crashes in `firefox-wayland`
+Date: Mon, 22 Nov 2021 17:59:33 +0000
+Message-ID: <147025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147024/commits/f8fddafe3c8a48dc55a35e0693c61b243eb8a36a
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147025
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/heisenbridge/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+### Describe the bug
+Firefox tabs crash frequently in wayland. This happens with different sites, but I can reproduce it regularly with YouTube.
 
-diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
-index c538e366f6e6..3d3439b05d2d 100644
---- a/pkgs/servers/heisenbridge/default.nix
-+++ b/pkgs/servers/heisenbridge/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, python3Packages }:
-+{ lib, fetchFromGitHub, fetchpatch, python3Packages }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "heisenbridge";
-@@ -11,6 +11,14 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "sha256-q1Rj8BehvYnV/Kah5YKAxBUz4j9WziSqn1fVeaKpy7g=";
-   };
- 
-+  patches = [
-+    # Compatibility with aiohttp 3.8.0
-+    (fetchpatch {
-+      url = "https://github.com/hifi/heisenbridge/commit/cff5d33e0b617e6cf3a44dc00c72b98743175c9e.patch";
-+      sha256 = "sha256-y5X4mWvX1bq0XNZNTYUc0iK3SzvaHpS7px53I7xC9c8=";
-+    })
-+  ];
-+
-   postPatch = ''
-     echo "${version}" > heisenbridge/version.txt
-   '';
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `firefox-wayland` to `environment.systemPackages` in NixOS configuration.
+2. Ensure the following environment variable is set: MOZ_ENABLE_WAYLAND=1
+3. Rebuild NixOS: `nixos-rebuild switch --upgrade`.
+4. Start a wayland compositor (I have reproduced this on Sway and Plasma)
+5. Start Firefox in safe mode to disable add-ons: firefox --safe-mode.
+6. Navigate to YouTube (https://www.youtube.com/)
+7. Hover your mouse over one of the video thumbnails.
+
+This almost always causes the tab to crash for me, but occasionally I have to hover over a few different video thumbnails to reproduce the problem.
+
+### Expected behavior
+I expect tabs not to crash.
+
+### Screenshots
+A screenshot probably isn't helpful.
+
+### Additional context
+
+I verified that Firefox is running under Wayland rather than Xwayland. (My sway configuration show this in the client titlebar.)
+
+```
+$ firefox -v
+Mozilla Firefox 94.0.1
+```
+### Notify maintainers
+@taku0 
+@mweinelt 
+
+### Metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.79, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5pre20211007_844dd90`
+ - channels(amy): `""`
+ - channels(root): `"nixos-21.11pre332033.715f6341195"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147025
