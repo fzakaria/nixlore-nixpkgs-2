@@ -1,68 +1,70 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] retroarch: switch from libretro-super to libretro-core-info
-Date: Mon, 22 Nov 2021 02:18:53 +0000
-Message-ID: <146958.patch.0d9f8458a604@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] libretro.melonds: init at unstable-2021-11-22
+Date: Mon, 22 Nov 2021 02:18:54 +0000
+Message-ID: <146958.patch.18bc6a9efe31@nixpkgs.nixlore.dev>
 In-Reply-To: <146958@nixpkgs.nixlore.dev>
 References: <146958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146958/commits/0d9f8458a604cb6b94d702e70c941c9bd7c67420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146958/commits/18bc6a9efe31b29306b198122e82e0022a4f90b1
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/retroarch/cores.nix   |  2 +-
- pkgs/misc/emulators/retroarch/default.nix | 12 +++++++-----
- 2 files changed, 8 insertions(+), 6 deletions(-)
+ pkgs/misc/emulators/retroarch/cores.nix   | 9 +++++++++
+ pkgs/misc/emulators/retroarch/hashes.json | 7 +++++++
+ pkgs/misc/emulators/retroarch/update.py   | 1 +
+ 3 files changed, 17 insertions(+)
 
 diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index f142baf59389..fb7ec0745343 100644
+index fb7ec0745343..1eca08be3b82 100644
 --- a/pkgs/misc/emulators/retroarch/cores.nix
 +++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -50,7 +50,7 @@ let
-   mkLibRetroCore =
-     { core
-     , description
--      # Check https://github.com/libretro/libretro-super for license information
-+      # Check https://github.com/libretro/libretro-core-info for license information
-     , license
-     , src ? null
-     , broken ? false
-diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
-index b2621ba8cc13..5a294277c80c 100644
---- a/pkgs/misc/emulators/retroarch/default.nix
-+++ b/pkgs/misc/emulators/retroarch/default.nix
-@@ -36,16 +36,18 @@
- with lib;
- 
- let
-+  mainVersion = "1.9.13";
-+  revision = "2";
-   libretroSuperSrc = fetchFromGitHub {
-     owner = "libretro";
--    repo = "libretro-super";
--    sha256 = "sha256-4WB6/1DDec+smhMJKLCxWb4+LQlZN8v2ik69saKixkE=";
--    rev = "fa70d9843838df719623094965bd447e4db0d1b4";
-+    repo = "libretro-core-info";
-+    sha256 = "sha256-jM+iXNSCpJy4wOk1S72G1UjNGBzejyhs5LFFWCFjs2c=";
-+    rev = "v${mainVersion}";
+@@ -512,6 +512,15 @@ in
+     enableParallelBuilding = false;
    };
- in
- stdenv.mkDerivation rec {
-   pname = "retroarch-bare";
--  version = "1.9.13.2";
-+  version = "${lib.concatStringsSep "." [ mainVersion revision ]}";
  
-   src = fetchFromGitHub {
-     owner = "libretro";
-@@ -98,7 +100,7 @@ stdenv.mkDerivation rec {
-   postInstall = optionalString withVulkan ''
-     mkdir -p $out/share/libretro/info
-     # TODO: ideally each core should have its own core information
--    cp -r ${libretroSuperSrc}/dist/info/* $out/share/libretro/info
-+    cp -r ${libretroSuperSrc}/* $out/share/libretro/info
-     wrapProgram $out/bin/retroarch --prefix LD_LIBRARY_PATH ':' ${vulkan-loader}/lib
-   '';
- 
++  melonds = mkLibRetroCore {
++    core = "melonds";
++    version = "unstable-2021-11-22";
++    description = "Port of MelonDS to libretro";
++    license = lib.licenses.gpl3Only;
++    extraBuildInputs = [ libGL libGLU ];
++    makefile = "Makefile";
++  };
++
+   mesen = mkLibRetroCore {
+     core = "mesen";
+     description = "Port of Mesen to libretro";
+diff --git a/pkgs/misc/emulators/retroarch/hashes.json b/pkgs/misc/emulators/retroarch/hashes.json
+index 8a2635210438..3f264a6959f1 100644
+--- a/pkgs/misc/emulators/retroarch/hashes.json
++++ b/pkgs/misc/emulators/retroarch/hashes.json
+@@ -272,6 +272,13 @@
+         "sha256": "GQ4Sdg/1nZRT4Z1Aqq1zPo96duqIGyt6sjghf9ap2Jg=",
+         "fetchSubmodules": false
+     },
++    "melonds": {
++        "owner": "libretro",
++        "repo": "melonds",
++        "rev": "1ad65728476d7b9594c4ff91a1ba60460a0a30e7",
++        "sha256": "EBV8F2MCmWuxWKMOXipTZKRGHqp8sb/ojK3JpGZe818=",
++        "fetchSubmodules": false
++    },
+     "mesen": {
+         "owner": "SourMesen",
+         "repo": "mesen",
+diff --git a/pkgs/misc/emulators/retroarch/update.py b/pkgs/misc/emulators/retroarch/update.py
+index 2ff276eb8f47..05d72a55115d 100755
+--- a/pkgs/misc/emulators/retroarch/update.py
++++ b/pkgs/misc/emulators/retroarch/update.py
+@@ -49,6 +49,7 @@ CORES = {
+     "mame2010": {"repo": "mame2010-libretro"},
+     "mame2015": {"repo": "mame2015-libretro"},
+     "mame2016": {"repo": "mame2016-libretro"},
++    "melonds": {"repo": "melonds"},
+     "mesen": {"repo": "mesen", "owner": "SourMesen"},
+     "meteor": {"repo": "meteor-libretro"},
+     "mgba": {"repo": "mgba"},
