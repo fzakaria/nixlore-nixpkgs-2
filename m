@@ -1,22 +1,20 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: init at 1.4
-Date: Mon, 22 Nov 2021 13:47:12 +0000
-Message-ID: <146623.rc754294046@nixpkgs.nixlore.dev>
-In-Reply-To: <146623.rc754258019@nixpkgs.nixlore.dev>
-References: <146623@nixpkgs.nixlore.dev> <146623.rc754258019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: add programs.ssh.knownHostsFiles option
+Date: Mon, 22 Nov 2021 13:47:16 +0000
+Message-ID: <146939.c975541354@nixpkgs.nixlore.dev>
+In-Reply-To: <146939@nixpkgs.nixlore.dev>
+References: <146939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146623#discussion_r754294046
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146939#issuecomment-975541354
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7940,6 +7940,8 @@ with pkgs;
->  
->    mtm = callPackage ../tools/misc/mtm { };
->  
-> +  p2pool = callPackage ../applications/misc/p2pool { };
+> /etc/ssh/ssh_known_hosts2 is another OpenSSH default that seems a bit
+> weird, but there's no real reason to change that so we'll leave it.
 
-Is the place correct now? I'm a bit confused as there are packages that don't follow the alphabetic order correctly...
+that file is a legacy artifact from when openssh protocol V2 https://salsa.debian.org/ssh-team/openssh/-/blob/master/pathnames.h#L30
+
+No one should be using those IMO.
