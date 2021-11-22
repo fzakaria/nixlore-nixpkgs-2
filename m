@@ -1,70 +1,64 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] libretro.melonds: init at unstable-2021-11-22
-Date: Mon, 22 Nov 2021 02:18:54 +0000
-Message-ID: <146958.patch.18bc6a9efe31@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] libretro.mesen: switch to libretro/mesen
+Date: Mon, 22 Nov 2021 02:18:55 +0000
+Message-ID: <146958.patch.d03b66c4a61f@nixpkgs.nixlore.dev>
 In-Reply-To: <146958@nixpkgs.nixlore.dev>
 References: <146958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146958/commits/18bc6a9efe31b29306b198122e82e0022a4f90b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146958/commits/d03b66c4a61fde97ef4d6519fca9471fbd79c610
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The original repository was abandoned.
 ---
- pkgs/misc/emulators/retroarch/cores.nix   | 9 +++++++++
- pkgs/misc/emulators/retroarch/hashes.json | 7 +++++++
- pkgs/misc/emulators/retroarch/update.py   | 1 +
- 3 files changed, 17 insertions(+)
+ pkgs/misc/emulators/retroarch/cores.nix   | 1 +
+ pkgs/misc/emulators/retroarch/hashes.json | 6 +++---
+ pkgs/misc/emulators/retroarch/update.py   | 2 +-
+ 3 files changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index fb7ec0745343..1eca08be3b82 100644
+index 1eca08be3b82..84a24e543e68 100644
 --- a/pkgs/misc/emulators/retroarch/cores.nix
 +++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -512,6 +512,15 @@ in
-     enableParallelBuilding = false;
-   };
+@@ -523,6 +523,7 @@ in
  
-+  melonds = mkLibRetroCore {
-+    core = "melonds";
-+    version = "unstable-2021-11-22";
-+    description = "Port of MelonDS to libretro";
-+    license = lib.licenses.gpl3Only;
-+    extraBuildInputs = [ libGL libGLU ];
-+    makefile = "Makefile";
-+  };
-+
    mesen = mkLibRetroCore {
      core = "mesen";
++    version = "unstable-2021-11-22";
      description = "Port of Mesen to libretro";
+     license = lib.licenses.gpl3Only;
+     makefile = "Makefile";
 diff --git a/pkgs/misc/emulators/retroarch/hashes.json b/pkgs/misc/emulators/retroarch/hashes.json
-index 8a2635210438..3f264a6959f1 100644
+index 3f264a6959f1..6269cbd01aa3 100644
 --- a/pkgs/misc/emulators/retroarch/hashes.json
 +++ b/pkgs/misc/emulators/retroarch/hashes.json
-@@ -272,6 +272,13 @@
-         "sha256": "GQ4Sdg/1nZRT4Z1Aqq1zPo96duqIGyt6sjghf9ap2Jg=",
+@@ -280,10 +280,10 @@
          "fetchSubmodules": false
      },
-+    "melonds": {
-+        "owner": "libretro",
-+        "repo": "melonds",
-+        "rev": "1ad65728476d7b9594c4ff91a1ba60460a0a30e7",
-+        "sha256": "EBV8F2MCmWuxWKMOXipTZKRGHqp8sb/ojK3JpGZe818=",
-+        "fetchSubmodules": false
-+    },
      "mesen": {
-         "owner": "SourMesen",
+-        "owner": "SourMesen",
++        "owner": "libretro",
          "repo": "mesen",
+-        "rev": "86326e832974d984846ae078e568c023a5f76f1f",
+-        "sha256": "At5rhlJ6rAnXaQrmRA1NtCCi+Ff/ytlt5dwsaXZhxXg=",
++        "rev": "094d82bf724448426acbaad45e83bc38994e32f6",
++        "sha256": "9+AqZRv8lugNNa+ZZzIPJNO87J1aBUEiOggL8aYno1M=",
+         "fetchSubmodules": false
+     },
+     "meteor": {
 diff --git a/pkgs/misc/emulators/retroarch/update.py b/pkgs/misc/emulators/retroarch/update.py
-index 2ff276eb8f47..05d72a55115d 100755
+index 05d72a55115d..844a8e545955 100755
 --- a/pkgs/misc/emulators/retroarch/update.py
 +++ b/pkgs/misc/emulators/retroarch/update.py
-@@ -49,6 +49,7 @@ CORES = {
-     "mame2010": {"repo": "mame2010-libretro"},
+@@ -50,7 +50,7 @@ CORES = {
      "mame2015": {"repo": "mame2015-libretro"},
      "mame2016": {"repo": "mame2016-libretro"},
-+    "melonds": {"repo": "melonds"},
-     "mesen": {"repo": "mesen", "owner": "SourMesen"},
+     "melonds": {"repo": "melonds"},
+-    "mesen": {"repo": "mesen", "owner": "SourMesen"},
++    "mesen": {"repo": "mesen"},
      "meteor": {"repo": "meteor-libretro"},
      "mgba": {"repo": "mgba"},
+     "mupen64plus": {"repo": "mupen64plus-libretro-nx"},
