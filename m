@@ -1,84 +1,58 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] supercolliderPlugins.sc3-plugins: init at 3.11.1
-Date: Mon, 22 Nov 2021 15:42:30 +0000
-Message-ID: <147011.patch.591754016f87@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] supercollider: add sc3-plugins test
+Date: Mon, 22 Nov 2021 15:42:31 +0000
+Message-ID: <147011.patch.2b7ebac344bc@nixpkgs.nixlore.dev>
 In-Reply-To: <147011@nixpkgs.nixlore.dev>
 References: <147011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147011/commits/591754016f8733a6d860982faddbaeb5650882fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147011/commits/2b7ebac344bc92a6ef43bd543eb104ac08610819
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../supercollider/plugins/sc3-plugins.nix     | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               | 10 ++++++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
+ .../interpreters/supercollider/default.nix    | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix b/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
-new file mode 100644
-index 000000000000..a596d6d770ae
---- /dev/null
-+++ b/pkgs/development/interpreters/supercollider/plugins/sc3-plugins.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, lib, fetchurl, cmake, supercollider, fftw }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "sc3-plugins";
-+  version = "3.11.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/supercollider/sc3-plugins/releases/download/Version-${version}/sc3-plugins-${version}-Source.tar.bz2";
-+    sha256 = "sha256-JjUmu7PJ+x3yRibr+Av2gTREng51fPo7Rk+B4y2JvkQ=";
+diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+index 59c035dd135c..0446e5d540c1 100644
+--- a/pkgs/development/interpreters/supercollider/default.nix
++++ b/pkgs/development/interpreters/supercollider/default.nix
+@@ -2,6 +2,8 @@
+ , pkg-config, alsa-lib, libjack2, libsndfile, fftw
+ , curl, gcc, libXt, qtbase, qttools, qtwebengine
+ , readline, qtwebsockets, useSCEL ? false, emacs
++, supercollider-with-plugins, supercolliderPlugins
++, writeText, runCommand
+ }:
+ 
+ mkDerivation rec {
+@@ -31,6 +33,26 @@ mkDerivation rec {
+     "-DSC_EL=${if useSCEL then "ON" else "OFF"}"
+   ];
+ 
++  passthru.tests = {
++    # test to make sure sclang runs and included plugins are successfully found
++    sclang-sc3-plugins = let
++      supercollider-with-test-plugins = supercollider-with-plugins.override {
++        plugins = with supercolliderPlugins; [ sc3-plugins ];
++      };
++      testsc = writeText "test.sc" ''
++        var err = 0;
++        try {
++        MdaPiano.name.postln;
++        } {
++        err = 1;
++        };
++        err.exit;
++      '';
++    in runCommand "sclang-sc3-plugins-test" {} ''
++      timeout 60s env XDG_CONFIG_HOME="$(mktemp -d)" QT_QPA_PLATFORM=minimal ${supercollider-with-test-plugins}/bin/sclang ${testsc} >$out
++    '';
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [
-+    supercollider
-+    fftw
-+  ];
-+
-+  cmakeFlags = [
-+    "-DSC_PATH=${supercollider}/include/SuperCollider"
-+    "-DSUPERNOVA=ON"
-+  ];
-+
-+  stripDebugList = [ "lib" "share" ];
-+
-+  meta = with lib; {
-+    description = "Community plugins for SuperCollider";
-+    homepage = "https://supercollider.github.io/sc3-plugins/";
-+    maintainers = with maintainers; [ lilyinstarlight ];
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b7c86b75531..bb8a02945a03 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14432,10 +14432,20 @@ with pkgs;
- 
-   supercollider_scel = supercollider.override { useSCEL = true; };
- 
-+  supercolliderPlugins = recurseIntoAttrs {
-+    sc3-plugins = callPackage ../development/interpreters/supercollider/plugins/sc3-plugins.nix {
-+      fftw = fftwSinglePrec;
-+    };
-+  };
-+
-   supercollider-with-plugins = callPackage ../development/interpreters/supercollider/wrapper.nix {
-     plugins = [];
-   };
- 
-+  supercollider-with-sc3-plugins = supercollider-with-plugins.override {
-+    plugins = with supercolliderPlugins; [ sc3-plugins ];
-+  };
-+
-   taktuk = callPackage ../applications/networking/cluster/taktuk { };
- 
-   tcl = tcl-8_6;
+   meta = with lib; {
+     description = "Programming language for real time audio synthesis";
+     homepage = "https://supercollider.github.io";
