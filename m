@@ -1,73 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python2Packages.pycodestyle: reinit at 2.7.0
-Date: Mon, 22 Nov 2021 22:03:55 +0000
-Message-ID: <147055.patch.29e97be5f63f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python2Packages.ruamel-base: reinit at 1.0.0 and disable imports check
+Date: Mon, 22 Nov 2021 22:03:56 +0000
+Message-ID: <147055.patch.a6bbf20d71cd@nixpkgs.nixlore.dev>
 In-Reply-To: <147055@nixpkgs.nixlore.dev>
 References: <147055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147055/commits/29e97be5f63fff328bce26db1280b5b0596e18dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147055/commits/a6bbf20d71cd07df35a7759d693d5394b8ee4928
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycodestyle/2.7.nix        | 34 +++++++++++++++++++
+ .../python-modules/ruamel-base/2.nix          | 25 +++++++++++++++++++
  pkgs/top-level/python2-packages.nix           |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycodestyle/2.7.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ruamel-base/2.nix
 
-diff --git a/pkgs/development/python-modules/pycodestyle/2.7.nix b/pkgs/development/python-modules/pycodestyle/2.7.nix
+diff --git a/pkgs/development/python-modules/ruamel-base/2.nix b/pkgs/development/python-modules/ruamel-base/2.nix
 new file mode 100644
-index 000000000000..0e92196f7453
+index 000000000000..0a235272af29
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycodestyle/2.7.nix
-@@ -0,0 +1,34 @@
-+{ buildPythonPackage
++++ b/pkgs/development/python-modules/ruamel-base/2.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildPythonPackage
 +, fetchPypi
-+, lib
-+, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pycodestyle";
-+  version = "2.7.0";
++  pname = "ruamel-base";
++  version = "1.0.0";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "c389c1d06bf7904078ca03399a4816f974a1d590090fecea0c63ec26ebaf1cef";
++    pname = "ruamel.base";
++    inherit version;
++    sha256 = "1wswxrn4givsm917mfl39rafgadimf1sldpbjdjws00g1wx36hf0";
 +  };
 +
-+  dontUseSetuptoolsCheck = true;
-+
-+  # https://github.com/PyCQA/pycodestyle/blob/2.5.0/tox.ini#L14
-+  checkPhase = ''
-+    ${python.interpreter} pycodestyle.py --max-doc-length=72 --testsuite testsuite
-+    ${python.interpreter} pycodestyle.py --statistics pycodestyle.py
-+    ${python.interpreter} pycodestyle.py --max-doc-length=72 --doctest
-+    ${python.interpreter} -m unittest discover testsuite -vv
-+  '';
++  # no tests
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Python style guide checker (formerly called pep8)";
-+    homepage = "https://pycodestyle.readthedocs.io";
++    description = "Common routines for ruamel packages";
++    homepage = "https://sourceforge.net/projects/ruamel-base/";
 +    license = licenses.mit;
-+    maintainers = with maintainers; [
-+      kamadorueda
-+    ];
++    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 125780970ee9..140bb68f68cd 100644
+index 140bb68f68cd..b84c8fd1a9cb 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -436,6 +436,8 @@ with self; with super; {
+@@ -539,6 +539,8 @@ with self; with super; {
  
-   pycassa = callPackage ../development/python-modules/pycassa { };
+   robotframework-ride = callPackage ../development/python-modules/robotframework-ride { };
  
-+  pycodestyle = callPackage ../development/python-modules/pycodestyle/2.7.nix { };
++  ruamel-base = callPackage ../development/python-modules/ruamel-base/2.nix { };
 +
-   pycryptopp = callPackage ../development/python-modules/pycryptopp { };
+   ruamel-ordereddict = callPackage ../development/python-modules/ruamel-ordereddict { };
  
-   pycurl2 = callPackage ../development/python-modules/pycurl2 { };
+   ruamel-yaml = callPackage ../development/python-modules/ruamel-yaml/0.16.nix { };
