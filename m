@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numpy: proper fix for Werror misdetection bug
-Date: Mon, 22 Nov 2021 15:38:20 +0000
-Message-ID: <133446.merged.1637595500@nixpkgs.nixlore.dev>
-In-Reply-To: <133446@nixpkgs.nixlore.dev>
-References: <133446@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Indigenous-desktop : an IndieWeb sites reader
+Date: Mon, 22 Nov 2021 17:57:31 +0000
+Message-ID: <133505.c975779254@nixpkgs.nixlore.dev>
+In-Reply-To: <133505@nixpkgs.nixlore.dev>
+References: <133505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133446
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133505#issuecomment-975779254
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ff77d0dbb25e7617d4a7531e567a5d5c9c338055.
+Merged
