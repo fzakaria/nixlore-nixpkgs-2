@@ -1,43 +1,30 @@
-From: "luizribeiro" <luizribeiro@users.noreply.github.com>
+From: "Luiz Ribeiro" <luizribeiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.rtl88xxau-aircrack: enable for aarch64-linux
-Date: Mon, 22 Nov 2021 18:36:52 +0000
-Message-ID: <147031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.rtl88xxau-aircrack: enable for aarch64-linux
+Date: Mon, 22 Nov 2021 18:36:53 +0000
+Message-ID: <147031.patch.890632420d71@nixpkgs.nixlore.dev>
+In-Reply-To: <147031@nixpkgs.nixlore.dev>
+References: <147031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147031/commits/890632420d71cb79b05a1c118f33b0b4e99c45ca
 X-GitHub-Login: luizribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This module can be used with `aarch64-linux`, but it is not currently enabled for that platform.
-
-I have built this and tested it with a Raspberry Pi 3.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147031
-base-commit: d00918ccaf7e1532d35db2f1e3d44db3da39b851
+ pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix b/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
+index 25dd61bc8a0b..1f27c262e673 100644
+--- a/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
++++ b/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
+@@ -39,6 +39,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/aircrack-ng/rtl8812au";
+     license = licenses.gpl2Only;
+     maintainers = [ maintainers.jethro ];
+-    platforms = [ "x86_64-linux" "i686-linux" ];
++    platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" ];
+   };
+ }
