@@ -1,29 +1,37 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add webdav-server-rs
-Date: Mon, 22 Nov 2021 15:17:58 +0000
-Message-ID: <146965.rc754376781@nixpkgs.nixlore.dev>
-In-Reply-To: <146965.patch.ce4ad53e6a98@nixpkgs.nixlore.dev>
-References: <146965@nixpkgs.nixlore.dev> <146965.patch.ce4ad53e6a98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: inherit meta from mpv-unwrapped
+Date: Mon, 22 Nov 2021 15:19:39 +0000
+Message-ID: <147003.rc754378429@nixpkgs.nixlore.dev>
+In-Reply-To: <147003.patch.5c706a49a629@nixpkgs.nixlore.dev>
+References: <147003@nixpkgs.nixlore.dev> <147003.patch.5c706a49a629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146965#discussion_r754376781
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147003#discussion_r754378429
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/webdav-server-rs.nix b/nixos/modules/services/network-filesystems/webdav-server-rs.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +      webdav.gid = config.ids.gids.webdav;
-> +    };
-> +
-> +    systemd.services.webdav-server-rs = {
-> +      description = "WebDAV server";
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
+> diff --git a/pkgs/applications/video/mpv/wrapper.nix b/pkgs/applications/video/mpv/wrapper.nix
+> @@ -80,7 +80,7 @@ let
+>          makeWrapper "${mpv}/Applications/mpv.app/Contents/MacOS/mpv" "$out/Applications/mpv.app/Contents/MacOS/mpv" ${mostMakeWrapperArgs}
+>        '';
+>  
+> -      meta.mainProgram = "mpv";
+> +      meta = mpv.meta // { mainProgram = "mpv"; };
 
-Can we possibly add [CapabilityBoundingSet](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#CapabilityBoundingSet=), and maybe a few other [`Protect*` values](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#ProtectHostname=)?
+It seems that you can't simply do this because:
 
-You get bonus points if you do that. You get even more bonus points if you create a PR upstream adding these values.
+```
+evaluation aborted with the following error message: 'Failed to evaluate mpv-with-scripts-0.34.0: «broken-outputs»: has invalid meta.outputsToInstall'
+```
+
+Probably inheriting the metas from `mpv` is better:
+```suggestion
+      meta = {
+        inherit (mpv.meta) homepage description longDescription maintainers;
+        mainProgram = "mpv";
+      };
+```
+
+I explicitly didn't inherit `license` or `platforms` since it doesn't make too much sense in a wrapper context.
