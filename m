@@ -1,55 +1,26 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/documentation: index devman by default if enabled
-Date: Mon, 22 Nov 2021 22:43:42 +0000
-Message-ID: <147059.patch.c2e2f9999436@nixpkgs.nixlore.dev>
-In-Reply-To: <147059@nixpkgs.nixlore.dev>
-References: <147059@nixpkgs.nixlore.dev>
+Subject: `mkShell` alternative that doesn't include stdenv, for use with `direnv` or impure `nix develop`
+Date: Mon, 22 Nov 2021 22:47:26 +0000
+Message-ID: <147060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147059/commits/c2e2f99994369fd7e2298227b4b7f5ed4902f03c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147060
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's quite ridiculous that we currently require manual intervention just
-to have devman indexed if dev.enable == true.
+### Problem you want to solve
+I want to use `direnv` (using `nix print-dev-env`) or `nix develop` (or `nix-shell` even) to give me an environment with a set of packages but I don't want to pull in anything from stdenv (unless I requested it). As it is, using `mkShellNoCC` on my system includes `bashInteractive`, `coreutils`, `findutils`, `diffutils`, `gnused`, `gnugrep`, `gawk`, `gnutar`, `gzip`, `bzip2`, `gnumake`, `bash`, `patch`, and `xz`, all in addition to the packages I requested.
 
-(cherry picked from commit 2d59c66ea7e5fa7db2df18bc689c3e011debab73)
+Using a shell to reproduce the build environment of an existing package should include all this, but when I'm using `mkShell` it's because I want to add specific dependencies to my existing environment. A pure shell probably needs stdenv, but it just gets in the way with my impure shell.
+
+The fundamental problem here is that `mkShell`/`mkShellNoCC` depends on `stdenv`, and so tools like `nix print-dev-env` pull in all of the stdenv packages too.
+
+### Proposed solution
+Add a new library function that acts like `mkShell` except it produces a derivation that itself does not depend on stdenv. `nix develop` should only add the packages that are listed explicitly.
+
+If possible, it should consider doing this only for "impure" shells, and still pull in stdenv for "pure" shells.
+
 ---
- nixos/modules/misc/documentation.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-index c3ded4f1ea34..1f837f9efa22 100644
---- a/nixos/modules/misc/documentation.nix
-+++ b/nixos/modules/misc/documentation.nix
-@@ -80,6 +80,10 @@ let
-       ];
-     };
- 
-+  # list of man outputs currently active intended for use as default values
-+  # for man-related options, thus "man" is included unconditionally.
-+  activeManOutputs = [ "man" ] ++ lib.optionals cfg.dev.enable [ "devman" ];
-+
- in
- 
- {
-@@ -130,7 +134,7 @@ in
-           name = "man-paths";
-           paths = config.environment.systemPackages;
-           pathsToLink = [ "/share/man" ];
--          extraOutputsToInstall = ["man"];
-+          extraOutputsToInstall = activeManOutputs;
-           ignoreCollisions = true;
-         };
-         defaultText = literalDocBook "all man pages in <option>config.environment.systemPackages</option>";
-@@ -226,7 +230,7 @@ in
-     (mkIf cfg.man.enable {
-       environment.systemPackages = [ pkgs.man-db ];
-       environment.pathsToLink = [ "/share/man" ];
--      environment.extraOutputsToInstall = [ "man" ] ++ optional cfg.dev.enable "devman";
-+      environment.extraOutputsToInstall = activeManOutputs;
-       environment.etc."man_db.conf".text =
-         let
-           manualCache = pkgs.runCommandLocal "man-cache" { } ''
+GitHub: https://github.com/NixOS/nixpkgs/issues/147060
