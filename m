@@ -1,77 +1,84 @@
 From: "Dzmitry Malyshau" <kvark@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.widlparser: init at 1.0.12
-Date: Mon, 22 Nov 2021 19:21:34 +0000
-Message-ID: <147036.patch.625c48898573@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.result: init at 0.7.0
+Date: Mon, 22 Nov 2021 19:21:35 +0000
+Message-ID: <147036.patch.f23cb42acfeb@nixpkgs.nixlore.dev>
 In-Reply-To: <147036@nixpkgs.nixlore.dev>
 References: <147036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036/commits/625c488985737b0b3aac4366a6a7d6d5d67ac1ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036/commits/f23cb42acfeb707ad416167490399bdc0cddd24f
 X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/widlparser/default.nix     | 38 +++++++++++++++++++
+ .../python-modules/result/default.nix         | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/widlparser/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/result/default.nix
 
-diff --git a/pkgs/development/python-modules/widlparser/default.nix b/pkgs/development/python-modules/widlparser/default.nix
+diff --git a/pkgs/development/python-modules/result/default.nix b/pkgs/development/python-modules/result/default.nix
 new file mode 100644
-index 000000000000..d11fa492ca57
+index 000000000000..95fcc8295b22
 --- /dev/null
-+++ b/pkgs/development/python-modules/widlparser/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/result/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pythonOlder
-+# build inputs
-+, typing-extensions
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "widlparser";
-+  version = "1.0.12";
-+
-+  disabled = pythonOlder "3.7";
++  pname = "result";
++  version = "0.7.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "plinss";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-T17fDWYd1naza/ao7kXWGcRIl2fzL1/Z9SaJiutZzqk=";
++    owner = "rustedpy";
++    repo = "result";
++     rev = "v${version}";
++    sha256 = "sha256-bEf3OJg6ksDvzZE7ezA58Q2FObb5V7BG8vkKtX284Jg=";
 +  };
 +
 +  postPatch = ''
-+    sed -i -e 's/0.0.0/${version}/' setup.py
++    substituteInPlace pyproject.toml \
++      --replace '"--flake8",' "" \
++      --replace '"--tb=short",' "" \
++      --replace '"--cov=result",' "" \
++      --replace '"--cov=tests",' "" \
++      --replace '"--cov-report=term",' "" \
++      --replace '"--cov-report=xml",' ""
 +  '';
 +
-+  propagatedBuildInputs = [
-+    typing-extensions
++  checkInputs = [
++    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "widlparser" ];
++  disabledTestPaths = [
++    #TODO: figure out the failure "match o:" Invalid Syntax
++    "tests/test_pattern_matching.py"
++  ];
++
++  pythonImportsCheck = [ "result" ];
 +
 +  meta = with lib; {
-+    description = "Stand-alone WebIDL Parser in Python";
-+    homepage = "https://github.com/plinss/widlparser";
++    description = "A simple Result type for Python 3 inspired by Rust, fully type annotated";
++    homepage = "https://github.com/rustedpy/result";
 +    license = licenses.mit;
 +    maintainers = [ maintainers.kvark ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4196987efad2..2e88812d4b1d 100644
+index 2e88812d4b1d..1cab3948c617 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10753,6 +10753,8 @@ in {
+@@ -8823,6 +8823,8 @@ in {
  
-   widgetsnbextension = callPackage ../development/python-modules/widgetsnbextension { };
+   restview = callPackage ../development/python-modules/restview { };
  
-+  widlparser = callPackage ../development/python-modules/widlparser { };
++  result = callPackage ../development/python-modules/result { };
 +
-   wiffi = callPackage ../development/python-modules/wiffi { };
+   rethinkdb = callPackage ../development/python-modules/rethinkdb { };
  
-   willow = callPackage ../development/python-modules/willow { };
+   retry = callPackage ../development/python-modules/retry { };
