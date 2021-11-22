@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: enable tests
-Date: Mon, 22 Nov 2021 16:28:42 +0000
-Message-ID: <144762.c975698748@nixpkgs.nixlore.dev>
-In-Reply-To: <144762@nixpkgs.nixlore.dev>
-References: <144762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: enable some basic tests
+Date: Mon, 22 Nov 2021 18:42:22 +0000
+Message-ID: <144946.rc754545019@nixpkgs.nixlore.dev>
+In-Reply-To: <144946.rc753907811@nixpkgs.nixlore.dev>
+References: <144946@nixpkgs.nixlore.dev> <144946.rc753907811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144762#issuecomment-975698748
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144946#discussion_r754545019
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd probably suggest that this `preFixup` part (already turned off in some cases) gets also turned off at least in the `unbound-full` case, as there's probably very little benefit in avoiding the openssl dependency in there.  (and we probably can't claim that nettle is so much better than openssl that we really want to prefer it here)
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -217,6 +216,32 @@ stdenv.mkDerivation rec {
+> [...]
+> +  checkInputs = [ socat ];
+> +  preCheck = ''
+> +    # time limits are a little meagre for a build machine that's
+> +    # potentially under load.
+> +    substituteInPlace ../tests/unit/meson.build \
+> +      --replace 'timeout: slow_tests' 'timeout: 50 * slow_tests'
+> +    substituteInPlace ../tests/qtest/meson.build \
+> +      --replace 'timeout: slow_qtests' 'timeout: 50 * slow_qtests'
 
-What do you think?
+Might do yes.
