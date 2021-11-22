@@ -1,23 +1,21 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gradle: Decouple from JDK 8 and support Java Toolchains
-Date: Fri, 19 Nov 2021 17:56:22 +0000
-Message-ID: <119444.rc753406609@nixpkgs.nixlore.dev>
-In-Reply-To: <119444.patch.01f4c7ec881a@nixpkgs.nixlore.dev>
-References: <119444@nixpkgs.nixlore.dev> <119444.patch.01f4c7ec881a@nixpkgs.nixlore.dev>
+Date: Mon, 22 Nov 2021 19:59:26 +0000
+Message-ID: <119444.c975870426@nixpkgs.nixlore.dev>
+In-Reply-To: <119444@nixpkgs.nixlore.dev>
+References: <119444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119444#discussion_r753406609
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119444#issuecomment-975870426
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/scenic-view/default.nix b/pkgs/development/tools/scenic-view/default.nix
-> @@ -1,8 +1,5 @@
-> -{ lib, stdenv, fetchFromGitHub, jdk, gradleGen, makeDesktopItem, copyDesktopItems, perl, writeText, runtimeShell, makeWrapper }:
-> +{ lib, stdenv, fetchFromGitHub, jdk, gradle, makeDesktopItem, copyDesktopItems, perl, writeText, runtimeShell, makeWrapper }:
->  let
-> -  # The default one still uses jdk8 (#89731)
-> -  gradle = (gradleGen.override (old: { java = jdk; })).gradle_latest;
+**Reminder: Please review!**
 
-Deleting this override is okay, because `gradle` (which is the latest Gradle) currently uses `jdk17`, which is currently equal to `jdk`, by default.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
