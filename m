@@ -1,65 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wrapt: enable tests
-Date: Mon, 22 Nov 2021 15:11:39 +0000
-Message-ID: <147007.patch.ee3363259c54@nixpkgs.nixlore.dev>
-In-Reply-To: <147007@nixpkgs.nixlore.dev>
-References: <147007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.gramma: init at 1.6.0
+Date: Mon, 22 Nov 2021 16:06:28 +0000
+Message-ID: <147013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147007/commits/ee3363259c540248b1e7c1e4ad72e67054e181d5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147013
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/wrapt/default.nix          | 28 +++++++++++++------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+###### Motivation for this change
+Added Gramma, a command-line grammar checker that uses the languagetool api.
 
-diff --git a/pkgs/development/python-modules/wrapt/default.nix b/pkgs/development/python-modules/wrapt/default.nix
-index e567a8a672ef..b53c52d6098a 100644
---- a/pkgs/development/python-modules/wrapt/default.nix
-+++ b/pkgs/development/python-modules/wrapt/default.nix
-@@ -1,23 +1,33 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "wrapt";
-   version = "1.13.3";
-+  format = "setuptools";
- 
--  # No tests in archive
--  doCheck = false;
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1fea9cd438686e6682271d36f3481a9f3636195578bab9ca3382e2f5f01fc185";
-+  src = fetchFromGitHub {
-+    owner = "GrahamDumpleton";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-kq3Ujkn4HzonzjuQfVnPNnQV+2Rnbr3ZfYmrnY3upxU=";
-   };
- 
--  meta = {
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "wrapt"
-+  ];
-+
-+  meta = with lib; {
-     description = "Module for decorators, wrappers and monkey patching";
--    license = lib.licenses.bsd2;
-     homepage = "https://github.com/GrahamDumpleton/wrapt";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ ];
-   };
- }
+https://github.com/caderek/gramma
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147013
+base-commit: 70307e16745959c52fc6889ae546f1e4887e16ee
