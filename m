@@ -1,19 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird: 91.3.1 -> 91.3.2, thunderbird-bin: 91.3.0 -> 91.3.2
-Date: Mon, 22 Nov 2021 18:59:19 +0000
-Message-ID: <146731.r812913191@nixpkgs.nixlore.dev>
-In-Reply-To: <146731@nixpkgs.nixlore.dev>
-References: <146731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable kTLS
+Date: Mon, 22 Nov 2021 19:00:38 +0000
+Message-ID: <146983.rc754557006@nixpkgs.nixlore.dev>
+In-Reply-To: <146983.rc754552464@nixpkgs.nixlore.dev>
+References: <146983@nixpkgs.nixlore.dev> <146983.rc754552464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146731#pullrequestreview-812913191
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146983#discussion_r754557006
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -213,6 +213,10 @@ let
+>        MPTCP           = whenAtLeast "5.6" yes;
+>        MPTCP_IPV6      = whenAtLeast "5.6" yes;
+>        INET_MPTCP_DIAG = whenAtLeast "5.9" (mkDefault module);
+> +
+> +      # Kernel TLS
+> +      TLS         = whenAtLeast "4.13" yes;
 
-Tested both, no issues so far.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Supports both variants. Thought it would be better to build directly to kernel.
