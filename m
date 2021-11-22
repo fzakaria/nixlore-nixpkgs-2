@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] go_1_17: 1.17.2 -> 1.17.3
-Date: Mon, 22 Nov 2021 19:56:46 +0000
-Message-ID: <145517.merged.1637611006@nixpkgs.nixlore.dev>
-In-Reply-To: <145517@nixpkgs.nixlore.dev>
-References: <145517@nixpkgs.nixlore.dev>
+Subject: Re: A call for Darwin maintainers
+Date: Mon, 22 Nov 2021 19:57:21 +0000
+Message-ID: <145230.c975869089@nixpkgs.nixlore.dev>
+In-Reply-To: <145230@nixpkgs.nixlore.dev>
+References: <145230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145517
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-975869089
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 383bd9f76dcdbfef152c7714e58f32c628d41ef8.
+> I suspect a lot of darwin failures are because a new package was added, it was marked as unix compatible (based on upstream claim) but the package really never built for darwin.
+
+These are pretty easy to spot. I've fixed a few of them so far. The good news is that the fixes are usually fairly obvious once one knows what to look for. The bad news is that sometimes these fixes must be done upstream.
