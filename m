@@ -1,27 +1,23 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Many improvements to haskell.packages.ghcHEAD
-Date: Mon, 22 Nov 2021 01:45:29 +0000
-Message-ID: <146381.rc753893107@nixpkgs.nixlore.dev>
-In-Reply-To: <146381.patch.1d9b3c3002fc@nixpkgs.nixlore.dev>
-References: <146381@nixpkgs.nixlore.dev> <146381.patch.1d9b3c3002fc@nixpkgs.nixlore.dev>
+Date: Mon, 22 Nov 2021 01:48:25 +0000
+Message-ID: <146381.r812009295@nixpkgs.nixlore.dev>
+In-Reply-To: <146381@nixpkgs.nixlore.dev>
+References: <146381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146381#discussion_r753893107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146381#pullrequestreview-812009295
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/merge-and-open-pr.sh b/maintainers/scripts/haskell/merge-and-open-pr.sh
-> @@ -86,6 +86,8 @@ echo "Updating Hackage hashes..."
->  ./maintainers/scripts/haskell/update-hackage.sh --do-commit
->  echo "Regenerating Hackage packages..."
->  ./maintainers/scripts/haskell/regenerate-hackage-packages.sh --do-commit
-> +echo "Updating head.hackage..."
-> +./maintainers/scripts/haskell/update-head.hackage.hs --do-commit
+Approved.
 
-Maralorn raised a concern about this script possibly failing, and that being a pain when you go to actually run this `merge-and-open-pr.sh` script.
+This looks nice.
 
-@expipiplus1 Do you have any feeling for how likely it is that `update-head.hackage.hs` fails?
+This seems like one of those things where I don't personally plan on using it, but it may make it easier for Haskell users to actually use head.hackage.
 
-If you think there is a reasonable chance it might fail, then maybe you could move this line to the bottom of this file?  That way, even if it fails, it is not a very big deal since the rest of the lines in this script were already run.
+You might want to make an announcement about this after merging it in?  Sometimes I hear people saying that they would like to test their packages with GHC HEAD, but actually using head.hackage is too much work.  This PR seems like it could make it super easy.
+
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
