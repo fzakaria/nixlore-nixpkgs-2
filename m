@@ -1,19 +1,35 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "wireguard-tools: allow system resolvconf implementation if available"
-Date: Mon, 22 Nov 2021 23:25:10 +0000
-Message-ID: <147062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "wireguard-tools: allow system resolvconf implementation if available"
+Date: Mon, 22 Nov 2021 23:25:11 +0000
+Message-ID: <147062.patch.7727ce7c3bce@nixpkgs.nixlore.dev>
+In-Reply-To: <147062@nixpkgs.nixlore.dev>
+References: <147062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147062/commits/7727ce7c3bcea49ee389966f659aa3b96394b649
 X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#139530
-
-This should never have been committed.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147062
-base-commit: fbd3124b92cc7ba1b354261c9aba092d2f2b3c20
+ pkgs/tools/networking/wireguard-tools/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
+index c57b1eb56969..5df98954ae16 100644
+--- a/pkgs/tools/networking/wireguard-tools/default.nix
++++ b/pkgs/tools/networking/wireguard-tools/default.nix
+@@ -37,11 +37,8 @@ stdenv.mkDerivation rec {
+     substituteInPlace $out/lib/systemd/system/wg-quick@.service \
+       --replace /usr/bin $out/bin
+   '' + lib.optionalString stdenv.isLinux ''
+-    # we want to allow users to provide their own resolvconf implementation, i.e. the one provided by systemd-resolved
+     for f in $out/bin/*; do
+-      wrapProgram $f \
+-       --prefix PATH : ${lib.makeBinPath [ procps iproute2 iptables ]} \
+-       --suffix PATH : ${lib.makeBinPath [ openresolv ]}
++      wrapProgram $f --prefix PATH : ${lib.makeBinPath [ procps iproute2 iptables openresolv ]}
+     done
+   '' + lib.optionalString stdenv.isDarwin ''
+     for f in $out/bin/*; do
