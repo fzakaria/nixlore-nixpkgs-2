@@ -1,47 +1,43 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] libretro.bsnes-mercury-{balanced,performance}: init at unstable-2021-11-16
-Date: Mon, 22 Nov 2021 02:18:51 +0000
-Message-ID: <146958.patch.17c37fe0bd91@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] libretro.beetle-saturn-hw: remove
+Date: Mon, 22 Nov 2021 02:18:52 +0000
+Message-ID: <146958.patch.716deb5afb75@nixpkgs.nixlore.dev>
 In-Reply-To: <146958@nixpkgs.nixlore.dev>
 References: <146958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146958/commits/17c37fe0bd91a36b447560585181924336056c0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146958/commits/716deb5afb75d3641250a8643053838b25f737d0
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This core never worked as intended:
+https://github.com/libretro/libretro-core-info/issues/8.
 ---
- pkgs/misc/emulators/retroarch/cores.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/misc/emulators/retroarch/cores.nix | 12 ------------
+ 1 file changed, 12 deletions(-)
 
 diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index adcb94c0e64e..247874fefeec 100644
+index 247874fefeec..f142baf59389 100644
 --- a/pkgs/misc/emulators/retroarch/cores.nix
 +++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -246,6 +246,24 @@ in
-     makeFlags = [ "PROFILE=accuracy" ];
+@@ -184,18 +184,6 @@ in
+     description = "Port of Mednafen's Saturn core to libretro";
+     license = lib.licenses.gpl2Only;
+     makefile = "Makefile";
+-    makeFlags = [ "HAVE_HW=0" ];
+-    meta.platforms = [ "x86_64-linux" "aarch64-linux" ];
+-  };
+-
+-  beetle-saturn-hw = mkLibRetroCore {
+-    core = "mednafen-saturn-hw";
+-    src = getCoreSrc "beetle-saturn";
+-    description = "Port of Mednafen's Saturn core to libretro";
+-    license = lib.licenses.gpl2Only;
+-    extraBuildInputs = [ libGL libGLU ];
+-    makefile = "Makefile";
+-    makeFlags = [ "HAVE_OPENGL=1" "HAVE_HW=1" ];
+     meta.platforms = [ "x86_64-linux" "aarch64-linux" ];
    };
  
-+  bsnes-mercury-balanced = mkLibRetroCore {
-+    core = "bsnes-mercury-balanced";
-+    src = getCoreSrc "bsnes-mercury";
-+    description = "Fork of bsnes with HLE DSP emulation restored";
-+    license = lib.licenses.gpl3Only;
-+    makefile = "Makefile";
-+    makeFlags = [ "PROFILE=balanced" ];
-+  };
-+
-+  bsnes-mercury-performance = mkLibRetroCore {
-+    core = "bsnes-mercury-performance";
-+    src = getCoreSrc "bsnes-mercury";
-+    description = "Fork of bsnes with HLE DSP emulation restored";
-+    license = lib.licenses.gpl3Only;
-+    makefile = "Makefile";
-+    makeFlags = [ "PROFILE=performance" ];
-+  };
-+
-   citra = mkLibRetroCore {
-     core = "citra";
-     # `nix-prefetch-github` doesn't support `deepClone`, necessary for citra
