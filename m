@@ -1,17 +1,24 @@
-From: "Marco-Sulla" <Marco-Sulla@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.frozendict` is failing its tests on darwin
-Date: Mon, 22 Nov 2021 19:27:51 +0000
-Message-ID: <146765.c975849301@nixpkgs.nixlore.dev>
-In-Reply-To: <146765@nixpkgs.nixlore.dev>
-References: <146765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable kTLS
+Date: Mon, 22 Nov 2021 19:29:04 +0000
+Message-ID: <146983.rc754575021@nixpkgs.nixlore.dev>
+In-Reply-To: <146983.rc754552464@nixpkgs.nixlore.dev>
+References: <146983@nixpkgs.nixlore.dev> <146983.rc754552464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146765#issuecomment-975849301
-X-GitHub-Login: Marco-Sulla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146983#discussion_r754575021
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know what to say other than "works on my machine" :D
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -213,6 +213,10 @@ let
+>        MPTCP           = whenAtLeast "5.6" yes;
+>        MPTCP_IPV6      = whenAtLeast "5.6" yes;
+>        INET_MPTCP_DIAG = whenAtLeast "5.9" (mkDefault module);
+> +
+> +      # Kernel TLS
+> +      TLS         = whenAtLeast "4.13" yes;
 
-If you want I can try an alternative way to do `__reduce__`, using a `tuple` of items instead of a `dict` clone of `frozendict` as I do now. I can publish this code on my github repo, but I can't do an official release, because I'm not 100% sure this will fix something.
+If there's a modular option, we should always use that unless there's a good reason not to.  Otherwise it consumes memory and disk space (and impacts boot time because of that) for anybody who's not using it.
