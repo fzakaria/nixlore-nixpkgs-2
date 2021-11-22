@@ -1,30 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.qcelemental: 0.23.0 -> 0.24.0, python3.pkgs.qcengine: 0.20.1 -> 0.21.0
-Date: Mon, 22 Nov 2021 13:20:18 +0000
-Message-ID: <146995.rc754270824@nixpkgs.nixlore.dev>
-In-Reply-To: <146995.patch.51f4d2d2cd98@nixpkgs.nixlore.dev>
-References: <146995@nixpkgs.nixlore.dev> <146995.patch.51f4d2d2cd98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordic: install the kde related themes
+Date: Mon, 22 Nov 2021 13:20:46 +0000
+Message-ID: <146997.rc754271341@nixpkgs.nixlore.dev>
+In-Reply-To: <146997.patch.ddc86424766e@nixpkgs.nixlore.dev>
+References: <146997@nixpkgs.nixlore.dev> <146997.patch.ddc86424766e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146995#discussion_r754270824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146997#discussion_r754271341
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qcelemental/default.nix b/pkgs/development/python-modules/qcelemental/default.nix
-> @@ -1,26 +1,41 @@
-> [...]
-> +    pint
-> +    networkx
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest
-> +    pytest-cov
-> +    pytest-runner
+> diff --git a/pkgs/data/themes/nordic/default.nix b/pkgs/data/themes/nordic/default.nix
+> @@ -2,7 +2,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "nordic";
+> -  version = "unstable-2021-11-19";
+> +  version = "2.1.0";
 
-```suggestion
-    pytestCheckHook
-```
-linters should not be run and please use the hook.
+Shouldn't that change the revs below?
