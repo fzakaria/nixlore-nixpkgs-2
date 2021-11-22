@@ -1,60 +1,97 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_7/9]_gupnp-tools:_0.10.1_=E2=86=92_0.10.2?=
-Date: Mon, 22 Nov 2021 19:41:24 +0000
-Message-ID: <147037.patch.c87458e00231@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_8/9]_libhandy:_1.4.0_=E2=86=92_1.5.0?=
+Date: Mon, 22 Nov 2021 19:41:25 +0000
+Message-ID: <147037.patch.e2b522ca015c@nixpkgs.nixlore.dev>
 In-Reply-To: <147037@nixpkgs.nixlore.dev>
 References: <147037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147037/commits/c87458e0023129164af036bd5e6e97417f91884e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147037/commits/e2b522ca015ce1e76232f690c37a3bc5fc717f1f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.gnome.org/pub/GNOME/sources/gupnp-tools/0.10/gupnp-tools-0.10.2.news
----
- pkgs/tools/networking/gupnp-tools/default.nix | 18 ++----------------
- 1 file changed, 2 insertions(+), 16 deletions(-)
+https://ftp.gnome.org/pub/GNOME/sources/libhandy/1.5/libhandy-1.5.0.news
 
-diff --git a/pkgs/tools/networking/gupnp-tools/default.nix b/pkgs/tools/networking/gupnp-tools/default.nix
-index cc547cfb7df9..c29d2c501df8 100644
---- a/pkgs/tools/networking/gupnp-tools/default.nix
-+++ b/pkgs/tools/networking/gupnp-tools/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
--, fetchpatch
- , meson
- , ninja
- , gupnp
-@@ -18,26 +17,13 @@
+Adds style manager but unlike with libadwaita, it is opt-in so existing apps should not be affected:
+https://gitlab.gnome.org/GNOME/libhandy/-/merge_requests/782#note_1257929
+---
+ .../libraries/libhandy/default.nix            | 32 +++++++++++++------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
+index bb4b03515eda..0744ae30f344 100644
+--- a/pkgs/development/libraries/libhandy/default.nix
++++ b/pkgs/development/libraries/libhandy/default.nix
+@@ -9,10 +9,11 @@
+ , gtk-doc
+ , docbook-xsl-nons
+ , docbook_xml_dtd_43
++, glib
++, gsettings-desktop-schemas
+ , gtk3
+ , enableGlade ? false
+ , glade
+-, dbus
+ , xvfb-run
+ , libxml2
+ , gdk-pixbuf
+@@ -27,7 +28,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "gupnp-tools";
--  version = "0.10.1";
-+  version = "0.10.2";
+   pname = "libhandy";
+-  version = "1.4.0";
++  version = "1.5.0";
+ 
+   outputs = [
+     "out"
+@@ -40,7 +41,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "TqltFnRis6VI78T8TqCJ/lGNfSm+NJ0czomCuf+1O0o=";
-+    sha256 = "beSe9LN1uKFk90t2YWixGE4NKBlrawek9TQfCN/YXWw=";
+-    sha256 = "sha256-JnbVH6H6QP3udJfT52P++hiwM4v/zS7jLn9+YzyIVEY=";
++    sha256 = "sha256-RmueAmwfnrO2WWb1MNl3A6ghLar5EXSMFF6cuEPb1v4=";
    };
  
--  patches = [
--    # Fix compilation with -Werror=format-security.
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gupnp-tools/commit/d738baae3bffaf6a8dfc12f5fe1ea13168fe2e48.patch";
--      sha256 = "wrORH4y9Yb0YGAsjzoeN2MM07y9o+91kx078RH0G76w=";
--    })
--    # Fix missing variable reference caused by the previous patch.
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gupnp-tools/commit/9b852d91175bc7607ad845459ba29d07a16fcbce.patch";
--      sha256 = "WjEBN/+snJSIg4SUP5iChdj2auIyzePI0TH3Ilks7fk=";
--    })
--  ];
--
    nativeBuildInputs = [
-     meson
-     ninja
+@@ -64,7 +65,6 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   checkInputs = [
+-    dbus
+     xvfb-run
+     at-spi2-atk
+     at-spi2-core
+@@ -84,12 +84,26 @@ stdenv.mkDerivation rec {
+   doCheck = !stdenv.isDarwin;
+ 
+   checkPhase = ''
+-    NO_AT_BRIDGE=1 \
+-    XDG_DATA_DIRS="$XDG_DATA_DIRS:${hicolor-icon-theme}/share" \
+-    GDK_PIXBUF_MODULE_FILE="${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
+-    xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
+-      --config-file=${dbus.daemon}/share/dbus-1/session.conf \
++    runHook preCheck
++
++    testEnvironment=(
++      # Disable portal since we cannot run it in tests.
++      HDY_DISABLE_PORTAL=1
++
++      "XDG_DATA_DIRS=${lib.concatStringsSep ":" [
++        # HdySettings needs to be initialized from “org.gnome.desktop.interface” GSettings schema when portal is not used for color scheme.
++        # It will not actually be used since the “color-scheme” key will only have been introduced in GNOME 42, falling back to detecting theme name.
++        # See hdy_settings_constructed function in https://gitlab.gnome.org/GNOME/libhandy/-/commit/bb68249b005c445947bfb2bee66c91d0fe9c41a4
++        "${glib.getSchemaPath gsettings-desktop-schemas}/../.."
++
++        # Some tests require icons
++        "${hicolor-icon-theme}/share"
++      ]}"
++    )
++    env "''${testEnvironment[@]}" xvfb-run \
+       meson test --print-errorlogs
++
++    runHook postCheck
+   '';
+ 
+   passthru = {
