@@ -1,41 +1,48 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glm: fix aarch64-darwin build by fixing cmake warnings
-Date: Mon, 22 Nov 2021 21:35:28 +0000
-Message-ID: <147051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glm: fix aarch64-darwin build by fixing cmake warnings
+Date: Mon, 22 Nov 2021 21:35:29 +0000
+Message-ID: <147051.patch.bebf8a19dd85@nixpkgs.nixlore.dev>
+In-Reply-To: <147051@nixpkgs.nixlore.dev>
+References: <147051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147051/commits/bebf8a19dd85b167d6c3f02f63a899982f9ab6c8
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF #144627, https://github.com/NixOS/nixpkgs/pull/146902#discussion_r754532532
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147051
-base-commit: ea55e013f0a9735bd384423bc057a3b367a5ce33
+ pkgs/development/libraries/glm/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/glm/default.nix b/pkgs/development/libraries/glm/default.nix
+index ef8cd49ba297..81b0b47d5ba8 100644
+--- a/pkgs/development/libraries/glm/default.nix
++++ b/pkgs/development/libraries/glm/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++}:
+ 
+ stdenv.mkDerivation rec {
+   version = "0.9.9.8";
+@@ -11,6 +16,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-F//+3L5Ozrw6s7t4LrcUmO7sN30ZSESdrPAYX57zgr8=";
+   };
+ 
++  # https://github.com/g-truc/glm/pull/1055
++  # Fix more implicit-int-float-conversion warnings
++  # (https://github.com/g-truc/glm/pull/986 wasn't enough, and -Werror is used)
++  patches = [(fetchpatch {
++    url = "https://github.com/kraj/glm/commit/bd9b5060bc3b9581090d44f15b4e236566ea86a6.patch";
++    sha256 = "sha256-QO4o/wV564kJimBcEyr9TWzREEnRJ1n0j0HPojN4pkI=";
++  })];
++
+   outputs = [ "out" "doc" ];
+ 
+   nativeBuildInputs = [ cmake ];
