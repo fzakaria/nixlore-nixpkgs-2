@@ -1,41 +1,50 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyahocorasick: use upstream patch
-Date: Mon, 22 Nov 2021 23:46:29 +0000
-Message-ID: <147066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyahocorasick: use upstream patch
+Date: Mon, 22 Nov 2021 23:46:30 +0000
+Message-ID: <147066.patch.5b2e2ba60c0b@nixpkgs.nixlore.dev>
+In-Reply-To: <147066@nixpkgs.nixlore.dev>
+References: <147066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147066/commits/5b2e2ba60c0b877f87bea336aeaa93aa482c9545
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Follow up to https://github.com/NixOS/nixpkgs/pull/146838, now with upstream patch (from https://github.com/WojciechMula/pyahocorasick/pull/156)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Follow up to 46c3452a16a (python3Packages.pyahocorasick: fix build on
+Hydra (x86_64-darwin), 2021-11-21), now with upstream patch.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147066
-base-commit: fbd3124b92cc7ba1b354261c9aba092d2f2b3c20
+ .../python-modules/pyahocorasick/default.nix         | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyahocorasick/default.nix b/pkgs/development/python-modules/pyahocorasick/default.nix
+index 7bb2f7c988a9..56e5636622b8 100644
+--- a/pkgs/development/python-modules/pyahocorasick/default.nix
++++ b/pkgs/development/python-modules/pyahocorasick/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pytestCheckHook
+ }:
+ 
+@@ -15,10 +16,13 @@ buildPythonPackage rec {
+     sha256 = "13x3718if28l50474xrz1b9709kvnvdg3nzm6y8bh7mc9a4zyss5";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace unittests.py \
+-        --replace '(tmp, "test.dat")' "(\"$TMPDIR\", \"test.dat\")"
+-  '';
++  patches = [
++    # Use proper temporary directory on Hydra
++    (fetchpatch {
++      url = "https://github.com/WojciechMula/pyahocorasick/commit/b6549e06f3cced7ffdf4d1b587cd7de12041f495.patch";
++      sha256 = "sha256-v3J/0aIPOnBhLlJ18r/l7O0MckqLOCtcmqIS9ZegaSI=";
++    })
++  ];
+ 
+   checkInputs = [ pytestCheckHook ];
+ 
