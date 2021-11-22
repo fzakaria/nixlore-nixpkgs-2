@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ZERO Hydra Failures 21.11
-Date: Mon, 22 Nov 2021 20:40:47 +0000
-Message-ID: <144627.c975900718@nixpkgs.nixlore.dev>
+Date: Mon, 22 Nov 2021 21:47:45 +0000
+Message-ID: <144627.c975947953@nixpkgs.nixlore.dev>
 In-Reply-To: <144627@nixpkgs.nixlore.dev>
 References: <144627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144627#issuecomment-975900718
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144627#issuecomment-975947953
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some help with NixOps 1.7 Python 2 dependencies will be very much appreciated: #147034
-
-It doesn't have to be pretty, imho, because it would be reasonable to drop NixOps 1.7 in favor of NixOps 2 (on Python 3) in the next release.
+The branch off just occurred a few moments ago. This means that any new fixes that land between now and the actual release should follow the usual backport procedure going forward. New fixes should go to `master` and backported to `release-21.11`.
