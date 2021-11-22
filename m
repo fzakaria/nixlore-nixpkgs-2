@@ -1,31 +1,55 @@
 From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python.pkgs.protobuf: Remove empty dev output
-Date: Mon, 22 Nov 2021 16:22:08 +0000
-Message-ID: <147016.patch.8c383061a3f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python.pkgs.protobuf: Fix C++ backend
+Date: Mon, 22 Nov 2021 16:22:09 +0000
+Message-ID: <147016.patch.69ee45f10448@nixpkgs.nixlore.dev>
 In-Reply-To: <147016@nixpkgs.nixlore.dev>
 References: <147016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147016/commits/8c383061a3f5bf63262da88803f70ed62743eed5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147016/commits/69ee45f10448280cfd81e32167a0fdb0d5640389
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/protobuf/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ .../python-modules/protobuf/default.nix       | 25 ++++---------------
+ 1 file changed, 5 insertions(+), 20 deletions(-)
 
 diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
-index db3b73d7462f..4f5878928bf5 100644
+index 4f5878928bf5..7dc1e8abd03b 100644
 --- a/pkgs/development/python-modules/protobuf/default.nix
 +++ b/pkgs/development/python-modules/protobuf/default.nix
-@@ -18,8 +18,6 @@ buildPythonPackage {
-   inherit disabled;
-   doCheck = doCheck && !isPy27; # setuptools>=41.4 no longer collects correctly on python2
+@@ -39,27 +39,12 @@ buildPythonPackage {
+     cd python
+   '';
  
--  outputs = [ "out" "dev" ];
+-  preConfigure = lib.optionalString (lib.versionAtLeast protobuf.version "2.6.0") ''
+-    export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=cpp
+-    export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION_VERSION=2
+-  '';
 -
-   propagatedBuildInputs = [ six ] ++ lib.optionals isPy27 [ google-apputils ];
-   propagatedNativeBuildInputs = [ buildPackages.protobuf ]; # For protoc.
-   nativeBuildInputs = [ pyext ] ++ lib.optionals isPy27 [ google-apputils ];
+-  preBuild = ''
+-    # Workaround for https://github.com/google/protobuf/issues/2895
+-    ${python.pythonForBuild.interpreter} setup.py build
+-  '' + lib.optionalString (lib.versionAtLeast protobuf.version "2.6.0") ''
+-    ${python.pythonForBuild.interpreter} setup.py build_ext --cpp_implementation
+-  '';
++  setupPyGlobalFlags = lib.optional (lib.versionAtLeast protobuf.version "2.6.0")
++    "--cpp_implementation";
+ 
+-  installFlags = lib.optional (lib.versionAtLeast protobuf.version "2.6.0")
+-    "--install-option='--cpp_implementation'";
+-
+-  # the _message.so isn't installed, so we'll do that manually.
+-  # if someone can figure out a less hacky way to get the _message.so to
+-  # install, please do replace this.
+-  postInstall = lib.optionalString (lib.versionAtLeast protobuf.version "2.6.0") ''
+-    cp -v $(find build -name "_message*") $out/${python.sitePackages}/google/protobuf/pyext
+-  '';
++  pythonImportsCheck = lib.optionals (lib.versionAtLeast protobuf.version "2.6.0") [
++    "google.protobuf.internal._api_implementation" # Verify that --cpp_implementation worked
++  ];
+ 
+   meta = with lib; {
+     description = "Protocol Buffers are Google's data interchange format";
