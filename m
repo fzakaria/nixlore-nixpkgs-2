@@ -1,15 +1,15 @@
-From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] nux: init at 0.1.4
-Date: Mon, 22 Nov 2021 17:00:11 +0000
-Message-ID: <146820.c975730584@nixpkgs.nixlore.dev>
-In-Reply-To: <146820@nixpkgs.nixlore.dev>
-References: <146820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-image-renderer: 3.2.1 -> 3.3.0
+Date: Mon, 22 Nov 2021 17:04:06 +0000
+Message-ID: <146890.merged.1637600646@nixpkgs.nixlore.dev>
+In-Reply-To: <146890@nixpkgs.nixlore.dev>
+References: <146890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146820#issuecomment-975730584
-X-GitHub-Login: jakobneufeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146890
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will make another fork with all the changes in one @legendofmiracles @r-burns.
+Merged into master as 4418f362e68c69226807a5837fcbfc94f0b92adb.
