@@ -1,52 +1,15 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gd: 2.3.2 -> 2.3.3
-Date: Mon, 22 Nov 2021 12:20:42 +0000
-Message-ID: <146992.patch.83779c0bdd98@nixpkgs.nixlore.dev>
-In-Reply-To: <146992@nixpkgs.nixlore.dev>
-References: <146992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 21.08.3.1 -> 21.08.4.1
+Date: Mon, 22 Nov 2021 12:24:46 +0000
+Message-ID: <146984.merged.1637583886@nixpkgs.nixlore.dev>
+In-Reply-To: <146984@nixpkgs.nixlore.dev>
+References: <146984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146992/commits/83779c0bdd98668d71b594a10f47eff44bf20da7
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146984
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gd/default.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
-index 3a64cc563979..3d2a83dca4f4 100644
---- a/pkgs/development/libraries/gd/default.nix
-+++ b/pkgs/development/libraries/gd/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch
-+{ lib, stdenv, fetchurl
- , autoconf
- , automake
- , pkg-config
-@@ -14,21 +14,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gd";
--  version = "2.3.2";
-+  version = "2.3.3";
- 
-   src = fetchurl {
-     url = "https://github.com/libgd/libgd/releases/download/${pname}-${version}/libgd-${version}.tar.xz";
--    sha256 = "1yypywkh8vphcy4qqpf51kxpb0a3r7rjqk3fc61rpn70hiq092j7";
-+    sha256 = "0qas3q9xz3wgw06dm2fj0i189rain6n60z1vyq50d5h7wbn25s1z";
-   };
- 
-   hardeningDisable = [ "format" ];
--  patches = [
--    (fetchpatch {
--      name = "CVE-2021-40812.partial.patch";
--      url = "https://github.com/libgd/libgd/commit/6f5136821be86e7068fcdf651ae9420b5d42e9a9.patch";
--      sha256 = "11rvhd23bl05ksj8z39hwrhqqjm66svr4hl3y230wrc64rvnd2d2";
--    })
--  ];
- 
-   # -pthread gets passed to clang, causing warnings
-   configureFlags = lib.optional stdenv.isDarwin "--enable-werror=no";
+Merged into master as 92b26546054776d5a383d2a3a04fe0a98f90c20d.
