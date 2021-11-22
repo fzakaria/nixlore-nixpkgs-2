@@ -1,30 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/systemd:_readd_dbus-org.freedesktop.login?= =?utf-8?q?1.service_to_upstreamS=E2=80=A6?=
-Date: Mon, 22 Nov 2021 16:16:00 +0000
-Message-ID: <146964.c975687169@nixpkgs.nixlore.dev>
-In-Reply-To: <146964@nixpkgs.nixlore.dev>
-References: <146964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: Add moduleType parameter
+Date: Mon, 22 Nov 2021 16:17:14 +0000
+Message-ID: <147000.c975688396@nixpkgs.nixlore.dev>
+In-Reply-To: <147000@nixpkgs.nixlore.dev>
+References: <147000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146964#issuecomment-975687169
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147000#issuecomment-975688396
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw
-```
-systemctl list-unit-files | grep dbus
-dbus-org.freedesktop.hostname1.service      alias           -
-dbus-org.freedesktop.import1.service        alias           -
-dbus-org.freedesktop.locale1.service        alias           -
-dbus-org.freedesktop.login1.service         alias           -
-dbus-org.freedesktop.machine1.service       alias           -
-dbus-org.freedesktop.ModemManager1.service  alias           -
-dbus-org.freedesktop.NetworkManager.service alias           -
-dbus-org.freedesktop.nm-dispatcher.service  alias           -
-dbus-org.freedesktop.timedate1.service      alias           -
-dbus-org.freedesktop.timesync1.service      alias           -
-```
+> I guess the only thing I have a slight worry about is name clashes in the module argument namespace. I don't think it's a big problem though
 
-systemctl lists dbus-org. services as aliases
+I've thought about that too. `type` certainly wasn't specific enough, unlike in the `evalModules` output. `moduleType` wasn't used in Nixpkgs and I don't expect out-of-tree modules to use it either.
