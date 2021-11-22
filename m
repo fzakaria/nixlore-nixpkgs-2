@@ -1,50 +1,15 @@
-From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyahocorasick: use upstream patch
-Date: Mon, 22 Nov 2021 23:46:30 +0000
-Message-ID: <147066.patch.5b2e2ba60c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <147066@nixpkgs.nixlore.dev>
-References: <147066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "wireguard-tools: allow system resolvconf implementation if available"
+Date: Mon, 22 Nov 2021 23:50:25 +0000
+Message-ID: <147062.c976013995@nixpkgs.nixlore.dev>
+In-Reply-To: <147062@nixpkgs.nixlore.dev>
+References: <147062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147066/commits/5b2e2ba60c0b877f87bea336aeaa93aa482c9545
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147062#issuecomment-976013995
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up to 46c3452a16a (python3Packages.pyahocorasick: fix build on
-Hydra (x86_64-darwin), 2021-11-21), now with upstream patch.
----
- .../python-modules/pyahocorasick/default.nix         | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyahocorasick/default.nix b/pkgs/development/python-modules/pyahocorasick/default.nix
-index 7bb2f7c988a9..56e5636622b8 100644
---- a/pkgs/development/python-modules/pyahocorasick/default.nix
-+++ b/pkgs/development/python-modules/pyahocorasick/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , pytestCheckHook
- }:
- 
-@@ -15,10 +16,13 @@ buildPythonPackage rec {
-     sha256 = "13x3718if28l50474xrz1b9709kvnvdg3nzm6y8bh7mc9a4zyss5";
-   };
- 
--  postPatch = ''
--    substituteInPlace unittests.py \
--        --replace '(tmp, "test.dat")' "(\"$TMPDIR\", \"test.dat\")"
--  '';
-+  patches = [
-+    # Use proper temporary directory on Hydra
-+    (fetchpatch {
-+      url = "https://github.com/WojciechMula/pyahocorasick/commit/b6549e06f3cced7ffdf4d1b587cd7de12041f495.patch";
-+      sha256 = "sha256-v3J/0aIPOnBhLlJ18r/l7O0MckqLOCtcmqIS9ZegaSI=";
-+    })
-+  ];
- 
-   checkInputs = [ pytestCheckHook ];
- 
+I will not discuss this further here. If you want to discuss the patch itself, resume discussion on the original PR. The burden of argument is when submitting a patch. You can't just submit a patch, merge it prematurely, and then shift that same burden to its revert. So for that reason I'd appreciate you reverting this sooner rather than later, and then we can resume discussion on a more proper basis.
