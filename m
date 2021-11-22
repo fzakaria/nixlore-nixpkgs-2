@@ -1,40 +1,76 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.qcelemental: 0.23.0 -> 0.24.0, python3.pkgs.qcengine: 0.20.1 -> 0.21.0
-Date: Mon, 22 Nov 2021 12:54:34 +0000
-Message-ID: <146995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.qcelemental: 0.23.0 -> 0.24.0
+Date: Mon, 22 Nov 2021 12:54:35 +0000
+Message-ID: <146995.patch.51f4d2d2cd98@nixpkgs.nixlore.dev>
+In-Reply-To: <146995@nixpkgs.nixlore.dev>
+References: <146995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146995/commits/51f4d2d2cd98f940f0baac3fb4f600036cf56ea8
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to the latest upstream release.
+python3.pkgs.qcelemental: whitespace
 
-###### Things done
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+whitespace
 
+
+whitespace
+
+
+qcelemental: checkPhase
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146995
-base-commit: 263ef4cc4146c9fab808085487438c625d4426a9
+ .../python-modules/qcelemental/default.nix    | 25 +++++++++++++------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/qcelemental/default.nix b/pkgs/development/python-modules/qcelemental/default.nix
+index c0992e982510..0f1aa5cee7a2 100644
+--- a/pkgs/development/python-modules/qcelemental/default.nix
++++ b/pkgs/development/python-modules/qcelemental/default.nix
+@@ -1,26 +1,35 @@
+-{ buildPythonPackage, lib, fetchPypi, numpy
+-, pydantic, pint,  networkx, pytest-runner, pytest-cov, pytest
++{ buildPythonPackage, lib, fetchPypi
++, networkx
++, numpy
++, pint
++, pydantic
++, pytestCheckHook
+ } :
+ 
+ buildPythonPackage rec {
+   pname = "qcelemental";
+-  version = "0.23.0";
+-
+-  checkInputs = [ pytest-runner pytest-cov pytest ];
+-  propagatedBuildInputs = [ numpy pydantic pint networkx ];
++  version = "0.24.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "642bc86ce937621ddfb1291cbff0851be16b26feb5eec562296999e36181cee3";
++    sha256 = "sha256-XcsR89tu26EG5AcXqmndkESLGWZ8eKmTkjaLziosawE=";
+   };
+ 
++  propagatedBuildInputs = [
++    numpy
++    pydantic
++    pint
++    networkx
++  ];
++
++  checkInputs = [ pytestCheckHook ];
++
+   doCheck = true;
+ 
+   meta = with lib; {
+     description = "Periodic table, physical constants, and molecule parsing for quantum chemistry";
+     homepage = "http://docs.qcarchive.molssi.org/projects/qcelemental/en/latest/";
+     license = licenses.bsd3;
+-    platforms = platforms.linux;
+     maintainers = [ maintainers.sheepforce ];
+   };
+ }
