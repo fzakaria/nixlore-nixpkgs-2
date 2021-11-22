@@ -1,22 +1,28 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: modules, types: A type modifier that requires explicit ordering
-Date: Mon, 22 Nov 2021 21:38:26 +0000
-Message-ID: <147052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heisenbridge: 1.7.0 -> 1.7.1
+Date: Mon, 22 Nov 2021 21:54:02 +0000
+Message-ID: <147024.c975951758@nixpkgs.nixlore.dev>
+In-Reply-To: <147024@nixpkgs.nixlore.dev>
+References: <147024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147052
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147024#issuecomment-975951758
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some options are sensitive to the order of definitions. In some cases this is somewhat acceptable, such as when constructing a `PATH` from packages that are known not to collide. In others it is certainly not, such as ACLs or the ordering of overlays. For these latter cases, we could introduce a type modifier similar to `types.uniq`, but which does allow multiple definitions as long as they declare an explicit ordering with `lib.mkBefore`/`mkAfter`.
-
-Alternatives:
- - _ban all lists_: this is generally the preferred solution, but isn't always realistic or significantly beneficial
- - _posets and toposort_: partial orderings are great, but error prone when written by humans. Did you really write down all dependencies? Is it even realistic to capture all of the necessary ordering when you're adding items in different modules?
-
-Even if it's currently a somewhat benign form of nondeterminism that eventually decides the ordering, it is still nondeterminism and we need all the good tools to make configs predictable. Specifying an explicit ordering using numbers is probably one of them.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/147052
+```
+  adding 'heisenbridge-1.7.1.dist-info/RECORD'
+  removing build/bdist.linux-x86_64/wheel
+  Finished executing setuptoolsBuildPhase
+  installing
+  Executing pipInstallPhase
+  /build/source/dist /build/source
+  Processing ./heisenbridge-1.7.1-py3-none-any.whl
+  Requirement already satisfied: mautrix<0.12,>=0.10.5 in /nix/store/s8j9i5z0z876ppgg38l64v6rzra1prir-python3.9-mautrix-0.11.3/lib/python3.9/site-packages (from heisenbridge==1.7.1) (0.11.3)
+  ERROR: Could not find a version that satisfies the requirement aiohttp<3.8,>=3.6 (from heisenbridge) (from versions: none)
+  ERROR: No matching distribution found for aiohttp<3.8,>=3.6
+cannot build derivation '/nix/store/sv1bq8d4c6jnjymmkd6261cvcn5z824x-review-shell.drv': 1 dependencies couldn't be built
+```
+Seems like it doesn't like the aiohttp version we have now
