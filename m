@@ -1,29 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-better-npm-completion: init at unstable-2019-11-19
-Date: Mon, 22 Nov 2021 15:34:12 +0000
-Message-ID: <144611.rc754392516@nixpkgs.nixlore.dev>
-In-Reply-To: <144611.patch.0235225a3c1a@nixpkgs.nixlore.dev>
-References: <144611@nixpkgs.nixlore.dev> <144611.patch.0235225a3c1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: enable tests
+Date: Mon, 22 Nov 2021 15:45:33 +0000
+Message-ID: <144762.c975658474@nixpkgs.nixlore.dev>
+In-Reply-To: <144762@nixpkgs.nixlore.dev>
+References: <144762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144611#discussion_r754392516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144762#issuecomment-975658474
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh/zsh-better-npm-completion/default.nix b/pkgs/shells/zsh/zsh-better-npm-completion/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    rev = "0a7cf042415324ec38a186fdcbc9af163f0d7e69";
-> +    sha256 = "sha256:16z7k5n1rcl9i61lrm7i5dsqsmhvdp1y4y5ii6hv2xpp470addgy";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/zsh-better-npm-completion
-> +
-> +    install -m 0644 zsh-better-npm-completion.plugin.zsh $out/share/zsh-better-npm-completion
+Fails while linking
 
-```suggestion
-    install -Dm 0644 zsh-better-npm-completion.plugin.zsh $out/share/zsh-better-npm-completion
+```
+libtool: link: gcc -I. -I/nix/store/prmivl5x54am0h20lrhzjpkf3v1cf495-nettle-3.7.3-dev/include/nettle -I/nix/store/svl0db2avck6c9nhkll8pn942lwwwrnb-libevent-2.1.12-dev/include -I/nix/store/x0ydb9015fz78syaprkvaqhdd5hnih5p-expat-2.4.1-dev/include -I/nix/store/qgpv5qmwkdwbk1kwv5gyn3sd9n6dcmi1-hiredis-1.0.2/include -I/nix/store/1m35q3vym6v2wpfm6drlay2hkaqyc3bb-nghttp2-1.43.0-dev/include -DSRCDIR=. -g -O2 -flto -fPIE -pthread -I/nix/store/pz7j4zi1i81n23hzvnzd0xf9lhql1g8m-protobuf-c-1.3.3/include/google -I/nix/store/vg8wpr00jm59jxb04qhpm3sbqcwr8bqm-libsodium-full/include -pie -Wl,-z -Wl,relro -Wl,-z -Wl,now -o testbound .libs/testbound.o .libs/replay.o .libs/fake_event.o .libs/testpkts.o .libs/worker.o .libs/acl_list.o .libs/daemon.o .libs/stats.o .libs/shm_main.o .libs/dns.o .libs/infra.o .libs/rrset.o .libs/dname.o .libs/msgencode.o .libs/as112.o .libs/msgparse.o .libs/msgreply.o .libs/packed_rrset.o .libs/iterator.o .libs/iter_delegpt.o .libs/iter_donotq.o .libs/iter_fwd.o .libs/iter_hints.o .libs/iter_priv.o .libs/iter_resptype.o .libs/iter_scrub.o .libs/iter_utils.o .libs/localzone.o .libs/mesh.o .libs/modstack.o .libs/view.o .libs/outbound_list.o .libs/alloc.o .libs/config_file.o .libs/configlexer.o .libs/configparser.o .libs/fptr_wlist.o .libs/edns.o .libs/locks.o .libs/log.o .libs/mini_event.o .libs/module.o .libs/net_help.o .libs/random.o .libs/rbtree.o .libs/regional.o .libs/rtt.o .libs/dnstree.o .libs/lookup3.o .libs/lruhash.o .libs/slabhash.o .libs/tcp_conn_limit.o .libs/timehist.o .libs/tube.o .libs/winsock_event.o .libs/autotrust.o .libs/val_anchor.o .libs/rpz.o .libs/validator.o .libs/val_kcache.o .libs/val_kentry.o .libs/val_neg.o .libs/val_nsec3.o .libs/val_nsec.o .libs/val_secalgo.o .libs/val_sigcrypt.o .libs/val_utils.o .libs/dns64.o .libs/cachedb.o .libs/redis.o .libs/authzone.o .libs/edns-subnet.o .libs/subnetmod.o .libs/addrtree.o .libs/subnet-whitelist.o .libs/dnstap.o .libs/dnstap.pb-c.o .libs/dnstap_fstrm.o .libs/dtstream.o .libs/dnscrypt.o .libs/respip.o .libs/ub_event.o .libs/keyraw.o .libs/sbuffer.o .libs/wire2str.o .libs/parse.o .libs/parseutil.o .libs/rrdef.o .libs/str2wire.o .libs/strlcat.o .libs/strlcpy.o .libs/arc4random.o .libs/arc4random_uniform.o .libs/arc4_lock.o  -L/nix/store/prmivl5x54am0h20lrhzjpkf3v1cf495-nettle-3.7.3-dev/lib -L/nix/store/svl0db2avck6c9nhkll8pn942lwwwrnb-libevent-2.1.12-dev/lib -L/nix/store/x0ydb9015fz78syaprkvaqhdd5hnih5p-expat-2.4.1-dev/lib -L/nix/store/qgpv5qmwkdwbk1kwv5gyn3sd9n6dcmi1-hiredis-1.0.2/lib -L/nix/store/1m35q3vym6v2wpfm6drlay2hkaqyc3bb-nghttp2-1.43.0-dev/lib -L/nix/store/pz7j4zi1i81n23hzvnzd0xf9lhql1g8m-protobuf-c-1.3.3/lib -L/nix/store/vg8wpr00jm59jxb04qhpm3sbqcwr8bqm-libsodium-full/lib /nix/store/w4cxxnd6n0lpcb5k96sv0bkkh1j4gqmd-libsodium-1.0.18/lib/libsodium.so /nix/store/pz7j4zi1i81n23hzvnzd0xf9lhql1g8m-protobuf-c-1.3.3/lib/libprotobuf-c.so -levent -L/nix/store/q0881awy50g4srnnwasci37y2jk5sf99-systemd-249.5/lib -lsystemd -lhogweed -lnettle -lgmp -lhiredis -lnghttp2 -pthread -Wl,-rpath -Wl,/nix/store/w4cxxnd6n0lpcb5k96sv0bkkh1j4gqmd-libsodium-1.0.18/lib -Wl,-rpath -Wl,/nix/store/pz7j4zi1i81n23hzvnzd0xf9lhql1g8m-protobuf-c-1.3.3/lib -Wl,-rpath -Wl,/nix/store/w4cxxnd6n0lpcb5k96sv0bkkh1j4gqmd-libsodium-1.0.18/lib -Wl,-rpath -Wl,/nix/store/pz7j4zi1i81n23hzvnzd0xf9lhql1g8m-protobuf-c-1.3.3/lib -Wl,-rpath -Wl,/nix/store/prmivl5x54am0h20lrhzjpkf3v1cf495-nettle-3.7.3-dev/lib -Wl,-rpath -Wl,/nix/store/svl0db2avck6c9nhkll8pn942lwwwrnb-libevent-2.1.12-dev/lib
+/nix/store/js66s0xwjnzg0ggi2lq9bcvlk6x2za13-binutils-2.35.2/bin/ld: /build/testbound.YBhctd.ltrans11.ltrans.o: in function `dtio_output_cb':
+/build/unbound-1.13.2/dnstap/dtstream.c:1488: undefined reference to `dtio_disable_brief_write'
 ```
