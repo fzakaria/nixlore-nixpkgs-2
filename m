@@ -1,45 +1,69 @@
-From: "kvark" <kvark@users.noreply.github.com>
+From: "Dzmitry Malyshau" <kvark@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] bikeshed: init at 3.3.2 & its dependencies
-Date: Mon, 22 Nov 2021 19:21:31 +0000
-Message-ID: <147036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.uri-template: init at 1.2.0
+Date: Mon, 22 Nov 2021 19:21:32 +0000
+Message-ID: <147036.patch.ea39bd5ffbcc@nixpkgs.nixlore.dev>
+In-Reply-To: <147036@nixpkgs.nixlore.dev>
+References: <147036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036/commits/ea39bd5ffbcc052f19ac837c71bef65e14677767
 X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bikeshed is needed to work on W3C specifications.
-https://tabatkins.github.io/bikeshed/
-
-I had to do some `sed`ding to work around https://github.com/plinss/widlparser/blob/807b3db92210026baefaf5c9696d107ef3de183a/setup.py#L10
-Perhaps, there is an easier way known to Python package maintainers?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147036
-base-commit: a579c6efc9655c9bc5c48fb9ae7d9264d1a61882
+ .../python-modules/uri-template/default.nix   | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uri-template/default.nix
+
+diff --git a/pkgs/development/python-modules/uri-template/default.nix b/pkgs/development/python-modules/uri-template/default.nix
+new file mode 100644
+index 000000000000..19f61989e5c2
+--- /dev/null
++++ b/pkgs/development/python-modules/uri-template/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildPythonPackage, fetchFromGitHub, python }:
++
++buildPythonPackage rec {
++  pname = "uri-template";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "plinss";
++    repo = "uri_template";
++    rev = "v${version}";
++    sha256 = "sha256-IAq6GpEwimq45FU0QugLZLSOhwAmC1KbpZKD0zyxsUs=";
++  };
++
++  postPatch = ''
++    sed -i -e 's/0.0.0/${version}/' setup.py
++  '';
++
++  checkPhase = ''
++    ${python.interpreter} test.py
++  '';
++
++  pythonImportsCheck = [ "uri_template" ];
++
++  meta = with lib; {
++    description = "An implementation of RFC 6570 URI Templates";
++    homepage = "https://github.com/plinss/uri_template/";
++    license = licenses.mit;
++    maintainers = [ maintainers.kvark ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9730bfe34544..1e9dea248cc3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10459,6 +10459,8 @@ in {
+ 
+   uritemplate = callPackage ../development/python-modules/uritemplate { };
+ 
++  uri-template = callPackage ../development/python-modules/uri-template { };
++
+   uritools = callPackage ../development/python-modules/uritools { };
+ 
+   url-normalize = callPackage ../development/python-modules/url-normalize { };
