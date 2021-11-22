@@ -1,23 +1,31 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bikeshed: init at 3.3.2 & its dependencies
-Date: Mon, 22 Nov 2021 21:59:08 +0000
-Message-ID: <147036.rc754666157@nixpkgs.nixlore.dev>
-In-Reply-To: <147036@nixpkgs.nixlore.dev>
-References: <147036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glm: fix aarch64-darwin build by fixing cmake warnings
+Date: Mon, 22 Nov 2021 21:59:11 +0000
+Message-ID: <147051.c975954866@nixpkgs.nixlore.dev>
+In-Reply-To: <147051@nixpkgs.nixlore.dev>
+References: <147051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036#discussion_r754666157
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147051#issuecomment-975954866
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.gitignore b/.gitignore
-> @@ -3,7 +3,7 @@
->  .*.swp
->  .*.swo
->  .idea/
-> -result
-> +/result
+Result of `nixpkgs-review pr 147051` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-why? please revert
+  1 package marked as broken and skipped:
+
+- asymptote
+
+  3 packages failed to build:
+
+- openrw
+- pymol
+- shadered
+
+  3 packages built:
+
+- glm
+- gource
+- projectm
