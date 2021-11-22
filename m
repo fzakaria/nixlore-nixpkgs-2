@@ -1,15 +1,15 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dolphin-emu-beta: add update script, 5.0-15260 -> 5.0-15445
-Date: Mon, 22 Nov 2021 17:18:47 +0000
-Message-ID: <146933.c975748156@nixpkgs.nixlore.dev>
-In-Reply-To: <146933@nixpkgs.nixlore.dev>
-References: <146933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.installer: increase the VM memory
+Date: Mon, 22 Nov 2021 17:22:02 +0000
+Message-ID: <146810.c975750940@nixpkgs.nixlore.dev>
+In-Reply-To: <146810@nixpkgs.nixlore.dev>
+References: <146810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146933#issuecomment-975748156
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146810#issuecomment-975750940
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if you noticed (just ignore this if you did), but I did switch to the beta version.
+It [succeeded on Hydra](https://hydra.nixos.org/build/159055651).  That makes me happy because of channel blocking, but it supports "weirdness" of this issue.
