@@ -1,17 +1,15 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: init at 1.4
-Date: Mon, 22 Nov 2021 16:50:41 +0000
-Message-ID: <146623.c975722951@nixpkgs.nixlore.dev>
-In-Reply-To: <146623@nixpkgs.nixlore.dev>
-References: <146623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: Add moduleType parameter
+Date: Mon, 22 Nov 2021 16:53:31 +0000
+Message-ID: <147000.merged.1637600011@nixpkgs.nixlore.dev>
+In-Reply-To: <147000@nixpkgs.nixlore.dev>
+References: <147000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146623#issuecomment-975722951
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147000
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you guys for your time. I learned **so much** just from this PR.
-
-I'll also run a node with p2pool in another machine here to confirm if it's running correctly.
+Merged into master as 322b3bff7c3e0095b3375b875268eb357e3f1cb3.
