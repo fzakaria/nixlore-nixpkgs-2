@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: unstable-2021-10-19 -> unstable-2021-10-29
-Date: Mon, 22 Nov 2021 15:27:18 +0000
-Message-ID: <143757.merged.1637594838@nixpkgs.nixlore.dev>
-In-Reply-To: <143757@nixpkgs.nixlore.dev>
-References: <143757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phosh: 0.13.1 -> 0.14.0, phoc: 0.8.0 -> 0.9.0
+Date: Mon, 22 Nov 2021 15:27:48 +0000
+Message-ID: <143726.merged.1637594868@nixpkgs.nixlore.dev>
+In-Reply-To: <143726@nixpkgs.nixlore.dev>
+References: <143726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143726
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 542206e00490153fc2c8d76014b802ce2e260369.
+Merged into master as 9ad4e86627374e18be3d7cb790e76b2431f75040.
