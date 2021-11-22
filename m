@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_16: 1.16.9 -> 1.16.10
-Date: Mon, 22 Nov 2021 14:48:10 +0000
-Message-ID: <145820.c975603526@nixpkgs.nixlore.dev>
-In-Reply-To: <145820@nixpkgs.nixlore.dev>
-References: <145820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pybind11: 2.8.0 -> 2.8.1
+Date: Mon, 22 Nov 2021 14:48:30 +0000
+Message-ID: <145863.r812630101@nixpkgs.nixlore.dev>
+In-Reply-To: <145863@nixpkgs.nixlore.dev>
+References: <145863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145820#issuecomment-975603526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145863#pullrequestreview-812630101
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I think this should go into 21.11.
+Should we target staging?
