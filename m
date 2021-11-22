@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentabletdriver: use buildDotnetModule
-Date: Mon, 22 Nov 2021 00:22:37 +0000
-Message-ID: <146935.c974931091@nixpkgs.nixlore.dev>
-In-Reply-To: <146935@nixpkgs.nixlore.dev>
-References: <146935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: set meta.mainProgram
+Date: Mon, 22 Nov 2021 00:24:21 +0000
+Message-ID: <146880.c974932522@nixpkgs.nixlore.dev>
+In-Reply-To: <146880@nixpkgs.nixlore.dev>
+References: <146880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146935#issuecomment-974931091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146880#issuecomment-974932522
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @prusnak, can you do one last review on the `buildDotnetModule`?
-
-@IvarWithoutBones forgot to say: great contribution! This looks much better than the old code BTW.
+Eval checks passed! Merging.
