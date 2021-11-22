@@ -1,15 +1,20 @@
 From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qemu, runInLinuxVM: fix KVM availability check
-Date: Mon, 22 Nov 2021 12:16:16 +0000
-Message-ID: <125948.c975462606@nixpkgs.nixlore.dev>
+Date: Mon, 22 Nov 2021 12:16:33 +0000
+Message-ID: <125948.c975462865@nixpkgs.nixlore.dev>
 In-Reply-To: <125948@nixpkgs.nixlore.dev>
 References: <125948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125948#issuecomment-975462606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125948#issuecomment-975462865
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the future I would also like to test this with your `qemu-6.2.0` branch @alyssais (https://github.com/NixOS/nixpkgs/pull/146526) to see if 6.2 will fix qemu getting stuck, so we could eventually revert to `-cpu max` in a future PR, but somehow I cannot fetch that branch from your fork right now.
+Working on this made me think it would make sense for a script that gets invoked before qemu to not only emit warnings but actually determine with which `-cpu` setting qemu gets invoked. For builds outside a VM the supported instruction has an impact on the output anyways, and `-max` already makes a machine-dependent determination of the emulated CPU based on the host CPU. If we made that determination ourselves we could
+* write to the log what CPU was emulated,
+* account for other factors, like access to `/dev/kvm` and
+* tell qemu more specifically what to emulate.
+
+The XML for describing CPUs and `host-model` concept from libvirt (as seen in [this presentation]( https://events19.linuxfoundation.org/wp-content/uploads/2017/12/Kashyap-Chamarthy_Effective-Virtual-CPU-Configuration-OSS-EU2018.pdf)) look interesting for that.
