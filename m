@@ -1,44 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slowlorust: init at 0.1.1
-Date: Mon, 22 Nov 2021 20:57:46 +0000
-Message-ID: <147047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slowlorust: init at 0.1.1
+Date: Mon, 22 Nov 2021 20:57:47 +0000
+Message-ID: <147047.patch.3987f2158275@nixpkgs.nixlore.dev>
+In-Reply-To: <147047@nixpkgs.nixlore.dev>
+References: <147047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147047/commits/3987f21582750fbcb18aa6f1d898f1a8bd0c2b9f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Lightweight slowloris (HTTP DoS) tool
-
-https://github.com/MJVL/slowlorust
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147047
-base-commit: d6d14adcb81353e6e1a175530257a37e511b3879
+ pkgs/tools/networking/slowlorust/default.nix | 26 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/networking/slowlorust/default.nix
+
+diff --git a/pkgs/tools/networking/slowlorust/default.nix b/pkgs/tools/networking/slowlorust/default.nix
+new file mode 100644
+index 000000000000..dc98d95828f5
+--- /dev/null
++++ b/pkgs/tools/networking/slowlorust/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "slowlorust";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "MJVL";
++    repo = pname;
++    rev = version;
++    sha256 = "c4NWkQ/QvlUo1YoV2s7rWB6wQskAP5Qp1WVM23wvV3c=";
++  };
++
++  cargoSha256 = "Wu1mm+yJw2SddddxC5NfnMWLr+dplnRxH3AJ1/mTAKM=";
++
++  meta = with lib; {
++    description = "Lightweight slowloris (HTTP DoS) tool";
++    homepage = "https://github.com/MJVL/slowlorust";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b36f2f8da7f6..eb46a6458eab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9492,6 +9492,8 @@ with pkgs;
+ 
+   slirp4netns = callPackage ../tools/networking/slirp4netns { };
+ 
++  slowlorust = callPackage ../tools/networking/slowlorust { };
++
+   slsnif = callPackage ../tools/misc/slsnif { };
+ 
+   slstatus = callPackage ../applications/misc/slstatus {
