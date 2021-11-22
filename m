@@ -1,37 +1,41 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: inherit meta from mpv-unwrapped
-Date: Mon, 22 Nov 2021 15:19:39 +0000
-Message-ID: <147003.rc754378429@nixpkgs.nixlore.dev>
-In-Reply-To: <147003.patch.5c706a49a629@nixpkgs.nixlore.dev>
-References: <147003@nixpkgs.nixlore.dev> <147003.patch.5c706a49a629@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_mill:_0.9.9_=E2=86=92_0.9.10?=
+Date: Mon, 22 Nov 2021 15:20:29 +0000
+Message-ID: <147008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147003#discussion_r754378429
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147008
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/wrapper.nix b/pkgs/applications/video/mpv/wrapper.nix
-> @@ -80,7 +80,7 @@ let
->          makeWrapper "${mpv}/Applications/mpv.app/Contents/MacOS/mpv" "$out/Applications/mpv.app/Contents/MacOS/mpv" ${mostMakeWrapperArgs}
->        '';
->  
-> -      meta.mainProgram = "mpv";
-> +      meta = mpv.meta // { mainProgram = "mpv"; };
+###### Motivation for this change
 
-It seems that you can't simply do this because:
+Supersedes #138396
 
-```
-evaluation aborted with the following error message: 'Failed to evaluate mpv-with-scripts-0.34.0: «broken-outputs»: has invalid meta.outputsToInstall'
-```
+###### Things done
 
-Probably inheriting the metas from `mpv` is better:
-```suggestion
-      meta = {
-        inherit (mpv.meta) homepage description longDescription maintainers;
-        mainProgram = "mpv";
-      };
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I explicitly didn't inherit `license` or `platforms` since it doesn't make too much sense in a wrapper context.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147008
+base-commit: b0623a9f46e4bf63373273814d2043a07b345650
