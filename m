@@ -1,27 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] xfce4-screensaver: init at 4.16.0
-Date: Mon, 22 Nov 2021 14:12:13 +0000
-Message-ID: <146665.rc754315118@nixpkgs.nixlore.dev>
-In-Reply-To: <146665@nixpkgs.nixlore.dev>
-References: <146665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable kTLS
+Date: Mon, 22 Nov 2021 14:12:18 +0000
+Message-ID: <146983.rc754315180@nixpkgs.nixlore.dev>
+In-Reply-To: <146983.rc754305541@nixpkgs.nixlore.dev>
+References: <146983@nixpkgs.nixlore.dev> <146983.rc754305541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146665#discussion_r754315118
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146983#discussion_r754315180
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix b/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  ];
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -213,6 +213,11 @@ let
+>        MPTCP           = whenAtLeast "5.6" yes;
+>        MPTCP_IPV6      = whenAtLeast "5.6" yes;
+>        INET_MPTCP_DIAG = whenAtLeast "5.9" (mkDefault module);
 > +
-> +  configureFlags = [ "--without-console-kit" ];
-> +
-> +  makeFlags = [ "DBUS_SESSION_SERVICE_DIR=$(out)/etc" ];
-> +
-> +  meta =  {
-> +    description = "Screensaver for Xfce";
+> +      # Kernel TLS
+> +      TLS         = whenAtLeast "4.13" yes;
+> +      TLS_DEVICE  = whenAtLeast "4.18" yes;
+> +      TLS_TOE     = whenAtLeast "5.5" yes;
 
-Is the rest of meta set automatically?
+What do other distros do?
