@@ -1,23 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.installer: increase the VM memory
-Date: Mon, 22 Nov 2021 13:07:44 +0000
-Message-ID: <146810.c975504459@nixpkgs.nixlore.dev>
-In-Reply-To: <146810@nixpkgs.nixlore.dev>
-References: <146810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.sanic: disable some flaky tests
+Date: Mon, 22 Nov 2021 13:14:17 +0000
+Message-ID: <146682.rc754265392@nixpkgs.nixlore.dev>
+In-Reply-To: <146682.patch.a11b863ecef8@nixpkgs.nixlore.dev>
+References: <146682@nixpkgs.nixlore.dev> <146682.patch.a11b863ecef8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146810#issuecomment-975504459
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146682#discussion_r754265392
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Later I found #146928, but that one did *not* solve the problem for me.  Maybe it's not showing OOM anymore but it still hangs.  And it's rather weird, given that it apparently worked OK until recently with way less RAM and increasing RAM broke it.
+> diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+> @@ -83,6 +83,8 @@ buildPythonPackage rec {
+>      "test_create_server_main_convenience"
+>      "test_debug"
+>      "test_auto_reload"
+> +    "test_no_exceptions_when_cancel_pending_request"
+> +    "test_ipv6_address_is_not_wrapped"
 
-The hang I'm repeatedly getting locally:
-```
-vm-test-run-installer-luksroot-format1> machine # copying channel...
-vm-test-run-installer-luksroot-format1> machine # [  946.595906] systemd[1]: Starting Cleanup of Temporary Directories...
-vm-test-run-installer-luksroot-format1> machine # [  947.720617] systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
-vm-test-run-installer-luksroot-format1> machine # [  947.746161] systemd[1]: Finished Cleanup of Temporary Directories.
-```
+there is a comment missing that those tests fail only when no IPv6 is enabled.
