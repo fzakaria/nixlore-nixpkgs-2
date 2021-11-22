@@ -1,80 +1,42 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "stephaneyfx" <stephaneyfx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Fix shellcheck SC2148 and SC1008
-Date: Mon, 22 Nov 2021 05:22:56 +0000
-Message-ID: <146601.rc753951421@nixpkgs.nixlore.dev>
-In-Reply-To: <146601.rc753598220@nixpkgs.nixlore.dev>
-References: <146601@nixpkgs.nixlore.dev> <146601.rc753598220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] numix-cursor-theme: 1.1 -> 1.2
+Date: Mon, 22 Nov 2021 05:56:24 +0000
+Message-ID: <146970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146601#discussion_r753951421
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146970
+X-GitHub-Login: stephaneyfx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/apparmor/fix-rc.apparmor.functions.sh b/pkgs/os-specific/linux/apparmor/fix-rc.apparmor.functions.sh
-> @@ -1,3 +1,4 @@
-> +# shellcheck shell=bash
+The patch was merged in https://github.com/numixproject/numix-cursor-theme/pull/7
 
-> It is already sh compatible.
+###### Motivation for this change
+Updating version to follow upstream and remove patch.
 
-Doesn't look like it; see in particular the "In POSIX sh, […]" messages:
+###### Things done
 
-```
-$ shellcheck --shell=sh pkgs/os-specific/linux/apparmor/fix-rc.apparmor.functions.sh
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-In pkgs/os-specific/linux/apparmor/fix-rc.apparmor.functions.sh line 5:
-  $*
-  ^-- SC2048: Use "$@" (with quotes) to prevent whitespace problems.
-
-
-In pkgs/os-specific/linux/apparmor/fix-rc.apparmor.functions.sh line 8:
-    aa_log_success_msg $"$STRING "
-                       ^---------^ SC3004: In POSIX sh, $".." is undefined.
-
-
-In pkgs/os-specific/linux/apparmor/fix-rc.apparmor.functions.sh line 10:
-    aa_log_failure_msg $"$STRING "
-                       ^---------^ SC3004: In POSIX sh, $".." is undefined.
-
-
-In pkgs/os-specific/linux/apparmor/fix-rc.apparmor.functions.sh line 16:
-   [ -n "$1" ] && echo -n $1
-                       ^-- SC3037: In POSIX sh, echo flags are undefined.
-                          ^-- SC2086: Double quote to prevent globbing and word splitting.
-
-Did you mean: 
-   [ -n "$1" ] && echo -n "$1"
-
-
-In pkgs/os-specific/linux/apparmor/fix-rc.apparmor.functions.sh line 21:
-   [ -n "$1" ] && echo -n $1
-                       ^-- SC3037: In POSIX sh, echo flags are undefined.
-                          ^-- SC2086: Double quote to prevent globbing and word splitting.
-
-Did you mean: 
-   [ -n "$1" ] && echo -n "$1"
-
-
-In pkgs/os-specific/linux/apparmor/fix-rc.apparmor.functions.sh line 26:
-   [ -n "$1" ] && echo -n $1
-                       ^-- SC3037: In POSIX sh, echo flags are undefined.
-                          ^-- SC2086: Double quote to prevent globbing and word splitting.
-
-Did you mean: 
-   [ -n "$1" ] && echo -n "$1"
-
-
-In pkgs/os-specific/linux/apparmor/fix-rc.apparmor.functions.sh line 31:
-   [ -n "$1" ] && echo -n $1
-                       ^-- SC3037: In POSIX sh, echo flags are undefined.
-                          ^-- SC2086: Double quote to prevent globbing and word splitting.
-
-Did you mean: 
-   [ -n "$1" ] && echo -n "$1"
-
-For more information:
-  https://www.shellcheck.net/wiki/SC2048 -- Use "$@" (with quotes) to prevent...
-  https://www.shellcheck.net/wiki/SC3004 -- In POSIX sh, $".." is undefined.
-  https://www.shellcheck.net/wiki/SC3037 -- In POSIX sh, echo flags are undef...
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146970
+base-commit: 726f7c9688bad4574abee4f47565bf272daf8f81
