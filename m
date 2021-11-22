@@ -1,19 +1,19 @@
-From: "Hoverbear" <Hoverbear@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] probe-run: 0.2.5 -> 0.3.0
-Date: Mon, 22 Nov 2021 05:29:25 +0000
-Message-ID: <146147.r812088737@nixpkgs.nixlore.dev>
-In-Reply-To: <146147@nixpkgs.nixlore.dev>
-References: <146147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreddit: 0.16.0 -> 0.19.1
+Date: Mon, 22 Nov 2021 08:14:07 +0000
+Message-ID: <146095.c975236892@nixpkgs.nixlore.dev>
+In-Reply-To: <146095@nixpkgs.nixlore.dev>
+References: <146095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146147#pullrequestreview-812088737
-X-GitHub-Login: Hoverbear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146095#issuecomment-975236892
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 146095` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks!
+  1 package built:
 
-Reviewed-by: Hoverbear <Hoverbear@users.noreply.github.com>
+- libreddit
