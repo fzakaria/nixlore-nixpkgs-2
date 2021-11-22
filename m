@@ -1,34 +1,30 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python.pkgs.protobuf: add google.protobuf to pythonImportsCheck
-Date: Mon, 22 Nov 2021 16:22:10 +0000
-Message-ID: <147016.patch.e106e3e01abf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python.pkgs.protobuf: Add myself as maintainer
+Date: Mon, 22 Nov 2021 16:22:11 +0000
+Message-ID: <147016.patch.fcbe3f1e37dd@nixpkgs.nixlore.dev>
 In-Reply-To: <147016@nixpkgs.nixlore.dev>
 References: <147016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147016/commits/e106e3e01abf0f72057868db7bc1295c5176002b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147016/commits/fcbe3f1e37dd0bcadbd70c08a4cf372db013b42b
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/python-modules/protobuf/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/protobuf/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
-index 7dc1e8abd03b..87a57a3bba23 100644
+index 87a57a3bba23..30e9fbf9ea75 100644
 --- a/pkgs/development/python-modules/protobuf/default.nix
 +++ b/pkgs/development/python-modules/protobuf/default.nix
-@@ -42,7 +42,9 @@ buildPythonPackage {
-   setupPyGlobalFlags = lib.optional (lib.versionAtLeast protobuf.version "2.6.0")
-     "--cpp_implementation";
+@@ -52,6 +52,7 @@ buildPythonPackage {
+     description = "Protocol Buffers are Google's data interchange format";
+     homepage = "https://developers.google.com/protocol-buffers/";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ knedlsepp ];
+   };
  
--  pythonImportsCheck = lib.optionals (lib.versionAtLeast protobuf.version "2.6.0") [
-+  pythonImportsCheck = [
-+    "google.protobuf"
-+  ] ++ lib.optionals (lib.versionAtLeast protobuf.version "2.6.0") [
-     "google.protobuf.internal._api_implementation" # Verify that --cpp_implementation worked
-   ];
- 
+   passthru.protobuf = protobuf;
