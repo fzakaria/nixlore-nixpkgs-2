@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Kernels 2021-11-21
-Date: Mon, 22 Nov 2021 21:39:30 +0000
-Message-ID: <146868.c975942488@nixpkgs.nixlore.dev>
+Date: Mon, 22 Nov 2021 21:40:03 +0000
+Message-ID: <146868.c975942815@nixpkgs.nixlore.dev>
 In-Reply-To: <146868@nixpkgs.nixlore.dev>
 References: <146868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146868#issuecomment-975942488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146868#issuecomment-975942815
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
