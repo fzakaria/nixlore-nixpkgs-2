@@ -1,102 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/smartctl-exporter: init
-Date: Mon, 22 Nov 2021 22:12:32 +0000
-Message-ID: <147056.patch.386a1e79eb2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/prometheus.exporters.smartctl: init
+Date: Mon, 22 Nov 2021 22:12:33 +0000
+Message-ID: <147056.patch.02316a456542@nixpkgs.nixlore.dev>
 In-Reply-To: <147056@nixpkgs.nixlore.dev>
 References: <147056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147056/commits/386a1e79eb2df31c43bdf2b27828467a655318a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147056/commits/02316a4565428d6c392dfa5f3ff3e87771783184
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Starts the exporter, checks it answers via HTTP, checks that it can't
+detect the device type of the virtual disk.
 ---
- .../monitoring/prometheus/exporters.nix       |  1 +
- .../prometheus/exporters/smartctl.nix         | 64 +++++++++++++++++++
- 2 files changed, 65 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
+ nixos/tests/prometheus-exporters.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index 62e90232e114..d29d50706ef6 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -61,6 +61,7 @@ let
-     "rtl_433"
-     "script"
-     "snmp"
-+    "smartctl"
-     "smokeping"
-     "sql"
-     "surfboard"
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-new file mode 100644
-index 000000000000..b6416b93e69c
---- /dev/null
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-@@ -0,0 +1,64 @@
-+{ config, lib, pkgs, options }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.prometheus.exporters.smartctl;
-+  format = pkgs.formats.yaml {};
-+  configFile = format.generate "smartctl-exporter.yml" {
-+    smartctl_exporter = {
-+      bind_to = "${cfg.listenAddress}:${toString cfg.port}";
-+      url_path = "/metrics";
-+      smartctl_location = "${pkgs.smartmontools}/bin/smartctl";
-+      collect_not_more_than_period = cfg.maxInterval;
-+      devices = cfg.devices;
-+    };
-+  };
-+in {
-+  port = 9633;
-+
-+  extraOpts = {
-+    devices = mkOption {
-+      type = types.listOf types.str;
-+      default = [];
-+      example = literalExpression ''
-+        [ "/dev/sda", "/dev/nvme0n1" ];
-+      '';
-+      description = ''
-+        Paths to disks that will be monitored.
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index d069854328a2..a875c3b60cd3 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -1015,6 +1015,25 @@ let
+       '';
+     };
+ 
++    smartctl = {
++      exporterConfig = {
++        enable = true;
++        devices = [
++          "/dev/vda"
++        ];
++      };
++      exporterTest = ''
++        wait_for_unit("prometheus-smartctl-exporter.service")
++        wait_for_open_port("9633")
++        wait_until_succeeds(
++          "curl -sSf 'localhost:9633/metrics'"
++        )
++        wait_until_succeeds(
++            'journalctl -eu prometheus-smartctl-exporter.service -o cat | grep "/dev/vda: Unable to detect device type"'
++        )
 +      '';
 +    };
-+    maxInterval = mkOption {
-+      type = types.str;
-+      default = "60s";
-+      example = "2m";
-+      description = ''
-+        Interval that limits how often a disk can be queried.
-+      '';
-+    };
-+  };
 +
-+  serviceOpts = {
-+    serviceConfig = {
-+      AmbientCapabilities = [
-+        "CAP_SYS_ADMIN"
-+      ];
-+      CapabilityBoundingSet = [
-+        "CAP_SYS_ADMIN"
-+      ];
-+      DevicePolicy = "closed";
-+      DeviceAllow = lib.mkForce cfg.devices;
-+      ExecStart = ''
-+        ${pkgs.prometheus-smartctl-exporter}/bin/smartctl_exporter -config ${configFile}
-+      '';
-+      PrivateDevices = lib.mkForce false;
-+      ProtectProc = "invisible";
-+      ProcSubset = "pid";
-+      SupplementaryGroups = [ "disk" ];
-+      SystemCallFilter = [
-+        "@system-service"
-+        "~@privileged @resources"
-+      ];
-+    };
-+  };
-+}
+     smokeping = {
+       exporterConfig = {
+         enable = true;
