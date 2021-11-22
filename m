@@ -1,67 +1,15 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] libretro.blastem: init at unstable-2021-11-22
-Date: Mon, 22 Nov 2021 02:19:00 +0000
-Message-ID: <146958.patch.0e8e7c819c7d@nixpkgs.nixlore.dev>
-In-Reply-To: <146958@nixpkgs.nixlore.dev>
-References: <146958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indilib: 1.9.2 -> 1.9.3
+Date: Mon, 22 Nov 2021 02:23:34 +0000
+Message-ID: <146922.c975012619@nixpkgs.nixlore.dev>
+In-Reply-To: <146922@nixpkgs.nixlore.dev>
+References: <146922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146958/commits/0e8e7c819c7d47b4b3dacda8ecedb81d3df6c8ab
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146922#issuecomment-975012619
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/retroarch/cores.nix   | 6 ++++++
- pkgs/misc/emulators/retroarch/hashes.json | 7 +++++++
- pkgs/misc/emulators/retroarch/update.py   | 1 +
- 3 files changed, 14 insertions(+)
-
-diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index e0b9c6ff33b9..c8a1b8983f32 100644
---- a/pkgs/misc/emulators/retroarch/cores.nix
-+++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -224,6 +224,12 @@ in
-     makefile = "Makefile";
-   };
- 
-+  blastem = mkLibRetroCore {
-+    core = "blastem";
-+    description = "Port of BlastEm to libretro";
-+    license = lib.licenses.gpl3Only;
-+  };
-+
-   bluemsx = mkLibRetroCore {
-     core = "bluemsx";
-     description = "Port of BlueMSX to libretro";
-diff --git a/pkgs/misc/emulators/retroarch/hashes.json b/pkgs/misc/emulators/retroarch/hashes.json
-index 9ca689d469d4..9eab19b29ad1 100644
---- a/pkgs/misc/emulators/retroarch/hashes.json
-+++ b/pkgs/misc/emulators/retroarch/hashes.json
-@@ -83,6 +83,13 @@
-         "sha256": "XHTzXlTt8op0bDLNn833Unt57zclXowlLhG3qvWwjXQ=",
-         "fetchSubmodules": false
-     },
-+    "blastem": {
-+        "owner": "libretro",
-+        "repo": "blastem",
-+        "rev": "0786858437ed71996f43b7af0fbe627eb88152fc",
-+        "sha256": "uEP5hSgLAle1cLv/EM7D11TJMAggu7pqWxfrUt3rhEg=",
-+        "fetchSubmodules": false
-+    },
-     "bluemsx": {
-         "owner": "libretro",
-         "repo": "bluemsx-libretro",
-diff --git a/pkgs/misc/emulators/retroarch/update.py b/pkgs/misc/emulators/retroarch/update.py
-index 2a623cb5062f..3c1ea2b755b1 100755
---- a/pkgs/misc/emulators/retroarch/update.py
-+++ b/pkgs/misc/emulators/retroarch/update.py
-@@ -22,6 +22,7 @@ CORES = {
-     "beetle-supergrafx": {"repo": "beetle-supergrafx-libretro"},
-     "beetle-vb": {"repo": "beetle-vb-libretro"},
-     "beetle-wswan": {"repo": "beetle-wswan-libretro"},
-+    "blastem": {"repo": "blastem"},
-     "bluemsx": {"repo": "bluemsx-libretro"},
-     "bsnes": {"repo": "bsnes-libretro"},
-     "bsnes-hd": {"repo": "bsnes-hd", "owner": "DerKoun"},
+@ofborg eval
