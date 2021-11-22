@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next: 21.11 iteration 2 - 2021-11-16
-Date: Sun, 21 Nov 2021 20:31:30 +0000
-Message-ID: <146259.c974891024@nixpkgs.nixlore.dev>
-In-Reply-To: <146259@nixpkgs.nixlore.dev>
-References: <146259@nixpkgs.nixlore.dev>
+Subject: Re: dendrite update to 0.5.1
+Date: Mon, 22 Nov 2021 00:10:39 +0000
+Message-ID: <146415.closed.1637539839@nixpkgs.nixlore.dev>
+In-Reply-To: <146415@nixpkgs.nixlore.dev>
+References: <146415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146259#issuecomment-974891024
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146415
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Able to do a nixos rebuild and home-manager switch into staging-next. Everything seems to be working fine. :3
+Closed.
