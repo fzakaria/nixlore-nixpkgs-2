@@ -1,18 +1,40 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "pmeiyu" <pmeiyu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOs 21.05 failed to update nvidia cudatoolkit failed
-Date: Mon, 22 Nov 2021 04:07:54 +0000
-Message-ID: <146960.c975069879@nixpkgs.nixlore.dev>
-In-Reply-To: <146960@nixpkgs.nixlore.dev>
-References: <146960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Add webdav-server-rs
+Date: Mon, 22 Nov 2021 04:24:47 +0000
+Message-ID: <146965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146960#issuecomment-975069879
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146965
+X-GitHub-Login: pmeiyu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not familiar with how cudatoolkit is used but if it is added to systemPackages https://nixos.wiki/wiki/Cheatsheet#Upgrading_individual_packages_to_a_different_channel can be used
+###### Motivation for this change
+New package: webdav-server-rs
 
-if it is a dependency to packages then you can use https://nixos.wiki/wiki/Nixpkgs/Reviewing_changes#Packages
-with the owner set to `nixos` and `branchname` set to `715f63411952c86c8f57ab9e3e3cb866a015b5f2`
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146965
+base-commit: 2f0f91fe692b040d79bc0fc8d9af7f166385b752
