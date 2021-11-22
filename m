@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bicgl: fix build for x86_64-darwin
-Date: Mon, 22 Nov 2021 04:53:30 +0000
-Message-ID: <146966.rc753943383@nixpkgs.nixlore.dev>
-In-Reply-To: <146966.patch.b91f4d0097fe@nixpkgs.nixlore.dev>
-References: <146966@nixpkgs.nixlore.dev> <146966.patch.b91f4d0097fe@nixpkgs.nixlore.dev>
+Date: Mon, 22 Nov 2021 04:57:05 +0000
+Message-ID: <146966.rc753944537@nixpkgs.nixlore.dev>
+In-Reply-To: <146966.rc753943383@nixpkgs.nixlore.dev>
+References: <146966@nixpkgs.nixlore.dev> <146966.rc753943383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146966#discussion_r753943383
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146966#discussion_r753944537
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,7 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    license   = licenses.free;
 > +    license = licenses.free;
 
-Could not find license in the repo https://github.com/BIC-MNI/bicgl
-```suggestion
-    license = licenses.unfree;
-```
+This project appears to be part of an umbrella project with a GPL-3.0 license: 
+
+https://github.com/BIC-MNI/minc-toolkit-v2
