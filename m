@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "billksun" <billksun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/grub: generate BLS entries
-Date: Tue, 09 Nov 2021 19:20:19 +0000
-Message-ID: <95901.c964460268@nixpkgs.nixlore.dev>
-In-Reply-To: <95901@nixpkgs.nixlore.dev>
-References: <95901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rstudio-server: Initial commit for rstudio-server and associated wrapper
+Date: Mon, 22 Nov 2021 22:32:24 +0000
+Message-ID: <95831.c975975742@nixpkgs.nixlore.dev>
+In-Reply-To: <95831@nixpkgs.nixlore.dev>
+References: <95831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95901#issuecomment-964460268
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#issuecomment-975975742
+X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@cfhammill, are you available to make the review edits? I am in need of this as well.
