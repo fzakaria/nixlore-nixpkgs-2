@@ -1,23 +1,53 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Codeowners: update teams and add entry for GNOME
-Date: Mon, 22 Nov 2021 00:32:43 +0000
-Message-ID: <146951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] CODEOWNERS: Update teams
+Date: Mon, 22 Nov 2021 00:32:44 +0000
+Message-ID: <146951.patch.d791ddbb5ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <146951@nixpkgs.nixlore.dev>
+References: <146951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146951/commits/d791ddbb5ea5aa1c467cf0aedeb62cbf846f007a
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Alas, we need to manually keep our teams in sync with this file. See #124085. Also added an entry for GNOME and the extensions.
-
-- @saschagrunert, @adisbladis, @vdemeester: Heads up, you just got added to the file.
-- @jtojnar, @hedning: I added the GNOME team to `/pkgs/desktops/gnome` and myself for `/pkgs/desktops/gnome/extensions`. 
-- @NixOS/darwin-maintainers: You are the only team left whose entries are broken. This affects `/pkgs/stdenv/darwin` and `/pkgs/os-specific/darwin`. I did not want to add over 30 people to the list, so please deal with this in a separate PR.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146951
-base-commit: 7bee9b54bcf3d1c5fc9e84ff4b5475125f3f7c19
+ .github/CODEOWNERS | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 7dc14a61cbae..9b2a52e9ae60 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -6,6 +6,13 @@
+ #
+ # For documentation on this file, see https://help.github.com/articles/about-codeowners/
+ # Mentioned users will get code review requests.
++#
++# IMPORTANT NOTE: in order to actually get pinged, commit access is required.
++# This also holds true for GitHub teams. Since almost none of our teams have write
++# permissions, you need to list all members of the team with commit access individually.
++# We still add the team to the list next to its members, this helps keeping things
++# in sync. (Put non team members before the team to distinguish them.)
++# See https://github.com/NixOS/nixpkgs/issues/124085 for more details
+ 
+ # This file
+ /.github/CODEOWNERS @edolstra
+@@ -210,11 +217,11 @@
+ /pkgs/top-level/php-packages.nix         @jtojnar @NixOS/php @aanderse @etu @globin @ma27 @talyz
+ 
+ # Podman, CRI-O modules and related
+-/nixos/modules/virtualisation/containers.nix @NixOS/podman @zowoq
+-/nixos/modules/virtualisation/cri-o.nix      @NixOS/podman @zowoq
+-/nixos/modules/virtualisation/podman.nix     @NixOS/podman @zowoq
+-/nixos/tests/cri-o.nix                       @NixOS/podman @zowoq
+-/nixos/tests/podman.nix                      @NixOS/podman @zowoq
++/nixos/modules/virtualisation/containers.nix @NixOS/podman @zowoq @adisbladis
++/nixos/modules/virtualisation/cri-o.nix      @NixOS/podman @zowoq @adisbladis
++/nixos/modules/virtualisation/podman.nix     @NixOS/podman @zowoq @adisbladis
++/nixos/tests/cri-o.nix                       @NixOS/podman @zowoq @adisbladis
++/nixos/tests/podman.nix                      @NixOS/podman @zowoq @adisbladis
+ 
+ # Docker tools
+ /pkgs/build-support/docker                   @roberth @utdemir
