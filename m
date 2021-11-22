@@ -1,22 +1,16 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "Marco-Sulla" <Marco-Sulla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcolor3 not working on wayland
-Date: Mon, 22 Nov 2021 18:27:11 +0000
-Message-ID: <146670.c975803286@nixpkgs.nixlore.dev>
-In-Reply-To: <146670@nixpkgs.nixlore.dev>
-References: <146670@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.frozendict` is failing its tests on darwin
+Date: Mon, 22 Nov 2021 18:27:52 +0000
+Message-ID: <146765.c975803843@nixpkgs.nixlore.dev>
+In-Reply-To: <146765@nixpkgs.nixlore.dev>
+References: <146765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146670#issuecomment-975803286
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146765#issuecomment-975803843
+X-GitHub-Login: Marco-Sulla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-$ echo $XDG_CURRENT_DESKTOP
-sway
-
-$ systemctl --user status xdg-desktop-portal.service
-$ systemctl --user status xdg-desktop-portal-wlr.service
-$ systemctl --user status xdg-desktop-portal-gtk.service
-
-Still no functioning eyedropper.
+This is a problem. I don't have the latest version of MacOS. So I can't test it myself. On my Mojave it works.
+Could I commit on my repo what I think should be the solution, and someone can test it for me?
