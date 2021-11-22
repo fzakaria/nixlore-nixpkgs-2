@@ -1,17 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Codeowners: update teams and add entry for GNOME
-Date: Mon, 22 Nov 2021 09:55:54 +0000
-Message-ID: <146951.c975347208@nixpkgs.nixlore.dev>
-In-Reply-To: <146951@nixpkgs.nixlore.dev>
-References: <146951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.05] onedrive: 2.4.11 -> 2.4.13
+Date: Mon, 22 Nov 2021 09:58:15 +0000
+Message-ID: <146978.r812300335@nixpkgs.nixlore.dev>
+In-Reply-To: <146978@nixpkgs.nixlore.dev>
+References: <146978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146951#issuecomment-975347208
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146978#pullrequestreview-812300335
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't it then just better to grant write access for the team?
+Approved.
 
-Maybe? I don't know what the policies on this are. I know that teams with write access can only have members with write access, and that only the security team has write access at the moment.
+Reviewed-by: tfc <tfc@users.noreply.github.com>
