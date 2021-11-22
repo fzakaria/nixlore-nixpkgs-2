@@ -1,23 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: init at 1.4
-Date: Mon, 22 Nov 2021 13:06:13 +0000
-Message-ID: <146623.rc754258019@nixpkgs.nixlore.dev>
-In-Reply-To: <146623.patch.4fa5db2775dd@nixpkgs.nixlore.dev>
-References: <146623@nixpkgs.nixlore.dev> <146623.patch.4fa5db2775dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.installer: increase the VM memory
+Date: Mon, 22 Nov 2021 13:07:44 +0000
+Message-ID: <146810.c975504459@nixpkgs.nixlore.dev>
+In-Reply-To: <146810@nixpkgs.nixlore.dev>
+References: <146810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146623#discussion_r754258019
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146810#issuecomment-975504459
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7940,6 +7940,8 @@ with pkgs;
->  
->    mtm = callPackage ../tools/misc/mtm { };
->  
-> +  p2pool = callPackage ../applications/misc/p2pool { };
+Later I found #146928, but that one did *not* solve the problem for me.  Maybe it's not showing OOM anymore but it still hangs.  And it's rather weird, given that it apparently worked OK until recently with way less RAM and increasing RAM broke it.
 
-If the package is considered an "application", this is the wrong section.
-Look for the comment at the top of `all-packages.nix`
+The hang I'm repeatedly getting locally:
+```
+vm-test-run-installer-luksroot-format1> machine # copying channel...
+vm-test-run-installer-luksroot-format1> machine # [  946.595906] systemd[1]: Starting Cleanup of Temporary Directories...
+vm-test-run-installer-luksroot-format1> machine # [  947.720617] systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+vm-test-run-installer-luksroot-format1> machine # [  947.746161] systemd[1]: Finished Cleanup of Temporary Directories.
+```
