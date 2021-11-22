@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.rjsmin: 1.1.0 -> 1.2.0
-Date: Mon, 22 Nov 2021 14:40:11 +0000
-Message-ID: <146090.closed.1637592011@nixpkgs.nixlore.dev>
-In-Reply-To: <146090@nixpkgs.nixlore.dev>
-References: <146090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.qtawesome: 1.0.3 -> 1.1.0
+Date: Mon, 22 Nov 2021 14:40:29 +0000
+Message-ID: <146085.merged.1637592029@nixpkgs.nixlore.dev>
+In-Reply-To: <146085@nixpkgs.nixlore.dev>
+References: <146085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146085
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3d069426b0269fc40030b09e8a01e53a4fecc22d.
