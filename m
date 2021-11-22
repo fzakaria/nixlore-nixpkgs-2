@@ -1,84 +1,116 @@
 From: "Dzmitry Malyshau" <kvark@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.result: init at 0.7.0
-Date: Mon, 22 Nov 2021 19:21:35 +0000
-Message-ID: <147036.patch.f23cb42acfeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] bikeshed: init at 3.4.3
+Date: Mon, 22 Nov 2021 19:21:36 +0000
+Message-ID: <147036.patch.e54be9a1383a@nixpkgs.nixlore.dev>
 In-Reply-To: <147036@nixpkgs.nixlore.dev>
 References: <147036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036/commits/f23cb42acfeb707ad416167490399bdc0cddd24f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036/commits/e54be9a1383a429e879732987c2e368b412d8d51
 X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/result/default.nix         | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/result/default.nix
+ pkgs/applications/misc/bikeshed/default.nix | 77 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/applications/misc/bikeshed/default.nix
 
-diff --git a/pkgs/development/python-modules/result/default.nix b/pkgs/development/python-modules/result/default.nix
+diff --git a/pkgs/applications/misc/bikeshed/default.nix b/pkgs/applications/misc/bikeshed/default.nix
 new file mode 100644
-index 000000000000..95fcc8295b22
+index 000000000000..330235b80d73
 --- /dev/null
-+++ b/pkgs/development/python-modules/result/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/applications/misc/bikeshed/default.nix
+@@ -0,0 +1,77 @@
 +{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
++, buildPythonApplication
++, fetchPypi
++# build inputs
++, aiofiles
++, aiohttp
++, attrs
++, certifi
++, cssselect
++, html5lib
++, isodate
++, json-home-client
++, lxml
++, pillow
++, pygments
++, requests
++, result
++, setuptools
++, tenacity
++, widlparser
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "result";
-+  version = "0.7.0";
++buildPythonApplication rec {
++  pname = "bikeshed";
++  version = "3.4.3";
 +
-+  src = fetchFromGitHub {
-+    owner = "rustedpy";
-+    repo = "result";
-+     rev = "v${version}";
-+    sha256 = "sha256-bEf3OJg6ksDvzZE7ezA58Q2FObb5V7BG8vkKtX284Jg=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-vJW4yNbKCZraJ5vx8FheNsBl+zObGoLFgAVqoU0p9QQ=";
 +  };
 +
++  # Relax requirements from "==" to ">="
++  # https://github.com/tabatkins/bikeshed/issues/2178
 +  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace '"--flake8",' "" \
-+      --replace '"--tb=short",' "" \
-+      --replace '"--cov=result",' "" \
-+      --replace '"--cov=tests",' "" \
-+      --replace '"--cov-report=term",' "" \
-+      --replace '"--cov-report=xml",' ""
++    substituteInPlace requirements.txt \
++      --replace "==" ">="
 +  '';
 +
-+  checkInputs = [
-+    pytestCheckHook
++  propagatedBuildInputs = [
++    aiofiles
++    aiohttp
++    attrs
++    certifi
++    cssselect
++    html5lib
++    isodate
++    json-home-client
++    lxml
++    pillow
++    pygments
++    requests
++    result
++    setuptools
++    tenacity
++    widlparser
 +  ];
 +
-+  disabledTestPaths = [
-+    #TODO: figure out the failure "match o:" Invalid Syntax
-+    "tests/test_pattern_matching.py"
-+  ];
++  checkPhase = ''
++    $out/bin/bikeshed test
++  '';
 +
-+  pythonImportsCheck = [ "result" ];
++  pythonImportsCheck = [ "bikeshed" ];
 +
 +  meta = with lib; {
-+    description = "A simple Result type for Python 3 inspired by Rust, fully type annotated";
-+    homepage = "https://github.com/rustedpy/result";
-+    license = licenses.mit;
++    description = "Preprocessor for anyone writing specifications that converts source files into actual specs";
++    longDescription = ''
++      Bikeshed is a pre-processor for spec documents, turning a source document
++      (containing only the actual spec content, plus several shorthands for linking
++      to terms and other things) into a final spec document, with appropriate boilerplate,
++      bibliography, indexes, etc all filled in. It's used on specs for CSS
++      and many other W3C working groups, WHATWG, the C++ standards committee, and elsewhere!
++    '';
++    homepage = "https://tabatkins.github.io/bikeshed/";
++    license = licenses.cc0;
 +    maintainers = [ maintainers.kvark ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e88812d4b1d..1cab3948c617 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8823,6 +8823,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5677de306b10..8ebb25f768af 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1071,6 +1071,8 @@ with pkgs;
  
-   restview = callPackage ../development/python-modules/restview { };
+   cf-vault = callPackage ../tools/admin/cf-vault { };
  
-+  result = callPackage ../development/python-modules/result { };
++  bikeshed = python3Packages.callPackage ../applications/misc/bikeshed { };
 +
-   rethinkdb = callPackage ../development/python-modules/rethinkdb { };
+   cope = callPackage ../tools/misc/cope { };
  
-   retry = callPackage ../development/python-modules/retry { };
+   ejson2env = callPackage ../tools/admin/ejson2env { };
