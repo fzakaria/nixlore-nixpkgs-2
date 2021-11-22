@@ -1,19 +1,22 @@
-From: "lostnet" <lostnet@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pmbootstrap: 1.30.0 -> 1.39.0
-Date: Mon, 22 Nov 2021 09:59:21 +0000
-Message-ID: <146576.r812301585@nixpkgs.nixlore.dev>
-In-Reply-To: <146576@nixpkgs.nixlore.dev>
-References: <146576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] burp: pull upstream fix for ncurses-6.3
+Date: Mon, 22 Nov 2021 10:03:47 +0000
+Message-ID: <146981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146576#pullrequestreview-812301585
-X-GitHub-Login: lostnet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146981
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Without the fix build on ncurses-6.3 fails as:
 
-It looks good to me as is. Maybe @SuperSandro2000 or @e3bc54b2 would like to review or comment on the matter of disabledTests.
+    src/client/monitor/status_client_ncurses.c:350:9:
+      error: format not a string literal and no format arguments [-Werror=format-security]
+      350 |         mvprintw(0, col-l-1, date);
+          |         ^~~~~~~~
 
-Reviewed-by: lostnet <lostnet@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146981
+base-commit: 119ff2d7a94939808618cd8bb2d92c82074d04fd
