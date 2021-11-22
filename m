@@ -1,13 +1,13 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Support XDG-conformant paths for internal Nix files
-Date: Mon, 22 Nov 2021 12:13:04 +0000
-Message-ID: <146515.rc754213308@nixpkgs.nixlore.dev>
+Date: Mon, 22 Nov 2021 12:30:27 +0000
+Message-ID: <146515.rc754227436@nixpkgs.nixlore.dev>
 In-Reply-To: <146515.rc752833126@nixpkgs.nixlore.dev>
 References: <146515@nixpkgs.nixlore.dev> <146515.rc752833126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146515#discussion_r754213308
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146515#discussion_r754227436
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            fi
 > +        fi
 
-Nix has a setup script that has to be sourced in order to bring nix into the PATH, with the proper ssl certs for packages to use. So that would be a good place to define the variable.
+That would require an update to be simultaneous in both Nix and nixpkgs, which is a lot more difficult to orchestrate correctly.
