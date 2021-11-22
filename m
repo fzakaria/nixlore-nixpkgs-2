@@ -1,16 +1,23 @@
-From: "Marco-Sulla" <Marco-Sulla@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.frozendict` is failing its tests on darwin
-Date: Mon, 22 Nov 2021 18:27:52 +0000
-Message-ID: <146765.c975803843@nixpkgs.nixlore.dev>
-In-Reply-To: <146765@nixpkgs.nixlore.dev>
-References: <146765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: use lib.getDev to allow building with boringssl
+Date: Mon, 22 Nov 2021 18:51:51 +0000
+Message-ID: <146646.rc754551182@nixpkgs.nixlore.dev>
+In-Reply-To: <146646.rc753596171@nixpkgs.nixlore.dev>
+References: <146646@nixpkgs.nixlore.dev> <146646.rc753596171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146765#issuecomment-975803843
-X-GitHub-Login: Marco-Sulla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146646#discussion_r754551182
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a problem. I don't have the latest version of MacOS. So I can't test it myself. On my Mojave it works.
-Could I commit on my repo what I think should be the solution, and someone can test it for me?
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -126,7 +126,7 @@ stdenv.mkDerivation rec {
+>      # Install completions
+>      make -C scripts install
+>    '' + lib.optionalString scpSupport ''
+> -    sed '/^dependency_libs/s|${libssh2.dev}|${libssh2.out}|' -i "$out"/lib/*.la
+> +    sed '/^dependency_libs/s|${lib.getDev libssh2}|${lib.getOutput "out" libssh2}|' -i "$out"/lib/*.la
+
+I'm happy to change it, but somebody with the merge rights needs to tell me which variant I need to push.
