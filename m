@@ -1,30 +1,40 @@
-From: "Luiz Ribeiro" <luizribeiro@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl88xxau-aircrack: enable for aarch64-linux
-Date: Mon, 22 Nov 2021 18:36:53 +0000
-Message-ID: <147031.patch.890632420d71@nixpkgs.nixlore.dev>
-In-Reply-To: <147031@nixpkgs.nixlore.dev>
-References: <147031@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_fwupd:_1.7.1_=E2=86=92_1.7.2?=
+Date: Mon, 22 Nov 2021 18:40:14 +0000
+Message-ID: <147032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147031/commits/890632420d71cb79b05a1c118f33b0b4e99c45ca
-X-GitHub-Login: luizribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147032
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+https://github.com/fwupd/fwupd/releases/tag/1.7.2
 
-diff --git a/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix b/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
-index 25dd61bc8a0b..1f27c262e673 100644
---- a/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
-+++ b/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
-@@ -39,6 +39,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/aircrack-ng/rtl8812au";
-     license = licenses.gpl2Only;
-     maintainers = [ maintainers.jethro ];
--    platforms = [ "x86_64-linux" "i686-linux" ];
-+    platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [x] [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - [x] and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147032
+base-commit: 55c7dfade090887ad5b8ea9004c08159d2dfd9a9
