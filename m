@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nginxMainline: enable ktls support
-Date: Mon, 22 Nov 2021 22:31:20 +0000
-Message-ID: <147027.c975975087@nixpkgs.nixlore.dev>
-In-Reply-To: <147027@nixpkgs.nixlore.dev>
-References: <147027@nixpkgs.nixlore.dev>
+Subject: Re: fwupd cannot find fwupd-efi payload
+Date: Mon, 22 Nov 2021 22:38:59 +0000
+Message-ID: <147040.c975979472@nixpkgs.nixlore.dev>
+In-Reply-To: <147040@nixpkgs.nixlore.dev>
+References: <147040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147027#issuecomment-975975087
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147040#issuecomment-975979472
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed nginx-variants tests.
+Thanks for reporting, hopefull #147032 fixes it.
