@@ -1,40 +1,39 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatoolkit: fix build
-Date: Mon, 22 Nov 2021 03:31:39 +0000
-Message-ID: <146962.patch.77c452b1323c@nixpkgs.nixlore.dev>
-In-Reply-To: <146962@nixpkgs.nixlore.dev>
-References: <146962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bwbasic: init at 3.20
+Date: Mon, 22 Nov 2021 03:55:30 +0000
+Message-ID: <146963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146962/commits/77c452b1323cb7cc04b43db876f5d94331c9c5ad
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146963
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a workaround for a segfault in patchelf
-when attempting to set an empty rpath
+###### Motivation for this change
 
-(cherry picked from commit 810e595e4e4d7a8dd10a694bb4103d694bebccaf)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/cudatoolkit/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
-index c18eb9d534a2..d5111880f2b8 100644
---- a/pkgs/development/compilers/cudatoolkit/common.nix
-+++ b/pkgs/development/compilers/cudatoolkit/common.nix
-@@ -189,11 +189,11 @@ stdenv.mkDerivation rec {
-           --set-interpreter "''$(cat $NIX_CC/nix-support/dynamic-linker)" $i
-       fi
-       if [[ $i =~ libcudart ]]; then
--        rpath2=
-+        patchelf --remove-rpath $i
-       else
-         rpath2=$rpath:$lib/lib:$out/jre/lib/amd64/jli:$out/lib:$out/lib64:$out/nvvm/lib:$out/nvvm/lib64
-+        patchelf --set-rpath "$rpath2" --force-rpath $i
-       fi
--      patchelf --set-rpath "$rpath2" --force-rpath $i
-     done < <(find $out $lib $doc -type f -print0)
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/146963
+base-commit: 57be0c5d9650a5c3970439ba7a1f4a017cd98cc0
