@@ -1,47 +1,52 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlab-runner: 14.4.0 -> 14.5.0
-Date: Mon, 22 Nov 2021 13:01:45 +0000
-Message-ID: <146996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlab-runner: don't bundle prebuilt docker images
+Date: Mon, 22 Nov 2021 13:01:46 +0000
+Message-ID: <146996.patch.c59944cf2713@nixpkgs.nixlore.dev>
+In-Reply-To: <146996@nixpkgs.nixlore.dev>
+References: <146996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146996/commits/c59944cf27130bc4c5a7d6c91013c452c9372856
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Gitlab runner pulls the helper image from their registry by default.
-
-The bundeled images used before are no longer available with 14.5.0.
-
-This is another attempt of https://github.com/NixOS/nixpkgs/pull/66225  which got reverted because of https://gitlab.com/gitlab-org/gitlab-runner/issues/4509. But this issue is fixed now.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-/cc @max-wittig
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146996
-base-commit: 92b26546054776d5a383d2a3a04fe0a98f90c20d
+ .../gitlab-runner/default.nix                    | 16 ----------------
+ 1 file changed, 16 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index e77da6d03813..68f4141c5656 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -2,16 +2,6 @@
+ 
+ let
+   version = "14.4.0";
+-  # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
+-  docker_x86_64 = fetchurl {
+-    url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/binaries/gitlab-runner-helper/gitlab-runner-helper.x86_64";
+-    sha256 = "0cd0bcqfy2cwkhgj1d4mmn0xv4n5mmhyf2yv42ynvv0yr5xk75n0";
+-  };
+-
+-  docker_arm = fetchurl {
+-    url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/binaries/gitlab-runner-helper/gitlab-runner-helper.arm";
+-    sha256 = "06dnxj1w1nnqkkxrbhz8p85g1afr49j8jizkf2g8j01dsk5b2gvi";
+-  };
+ in
+ buildGoPackage rec {
+   inherit version;
+@@ -34,12 +24,6 @@ buildGoPackage rec {
+ 
+   patches = [ ./fix-shell-path.patch ];
+ 
+-  postInstall = ''
+-    install -d $out/bin/helper-images
+-    ln -sf ${docker_x86_64} $out/bin/helper-images/prebuilt-x86_64.tar.xz
+-    ln -sf ${docker_arm} $out/bin/helper-images/prebuilt-arm.tar.xz
+-  '';
+-
+   meta = with lib; {
+     description = "GitLab Runner the continuous integration executor of GitLab";
+     license = licenses.mit;
