@@ -1,41 +1,43 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qemu: enable debug info
-Date: Mon, 22 Nov 2021 03:25:06 +0000
-Message-ID: <146961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] separateDebugInfo: skip files objcopy can't read
+Date: Mon, 22 Nov 2021 03:25:07 +0000
+Message-ID: <146961.patch.bea767e5fee7@nixpkgs.nixlore.dev>
+In-Reply-To: <146961@nixpkgs.nixlore.dev>
+References: <146961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146961/commits/bea767e5fee7cdf9ab6a3005dfeb84f1ef4b729f
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I dropped autoPatchelfHook because it got confused with the debug objects, and I can't reproduce the pixman linker errors that caused it to be introduced in #106988 ("qemu: 5.1.0 -> 5.2.0").
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/146961
-base-commit: 93e835bd92f18bbdb13ef4f3cb1cc64f1415bffb
+ .../setup-hooks/separate-debug-info.sh             | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+index 2481d8f50470..1a23e6b198ee 100644
+--- a/pkgs/build-support/setup-hooks/separate-debug-info.sh
++++ b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+@@ -28,10 +28,16 @@ _separateDebugInfo() {
+         # Extract the debug info.
+         header "separating debug info from $i (build ID $id)"
+         mkdir -p "$dst/${id:0:2}"
+-        $OBJCOPY --only-keep-debug "$i" "$dst/${id:0:2}/${id:2}.debug"
+-        $STRIP --strip-debug "$i"
+ 
+-        # Also a create a symlink <original-name>.debug.
+-        ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
++        # This may fail, e.g. if the binary is for a different
++        # architecture than we're building for.  (This happens with
++        # firmware blobs in QEMU.)
++        (
++            $OBJCOPY --only-keep-debug "$i" "$dst/${id:0:2}/${id:2}.debug"
++            $STRIP --strip-debug "$i"
++
++            # Also a create a symlink <original-name>.debug.
++            ln -sfn ".build-id/${id:0:2}/${id:2}.debug" "$dst/../$(basename "$i")"
++        ) || rmdir -p "$dst/${id:0:2}"
+     done < <(find "$prefix" -type f -print0)
+ }
