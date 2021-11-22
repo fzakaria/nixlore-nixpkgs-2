@@ -1,30 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_5: init at 3.5.1
-Date: Mon, 22 Nov 2021 14:28:19 +0000
-Message-ID: <146327.rc754329174@nixpkgs.nixlore.dev>
-In-Reply-To: <146327.patch.0641e7a0aae5@nixpkgs.nixlore.dev>
-References: <146327@nixpkgs.nixlore.dev> <146327.patch.0641e7a0aae5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mongodb: init at 4.4.10, init at 5.0.3, refactor and update tests
+Date: Mon, 22 Nov 2021 14:29:09 +0000
+Message-ID: <146324.rc754329942@nixpkgs.nixlore.dev>
+In-Reply-To: <146324.patch.1b73f5383c86@nixpkgs.nixlore.dev>
+References: <146324@nixpkgs.nixlore.dev> <146324.patch.1b73f5383c86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146327#discussion_r754329174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146324#discussion_r754329942
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/etcd/3.5.nix b/pkgs/servers/etcd/3.5.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/servers/nosql/mongodb/v5_0.nix b/pkgs/servers/nosql/mongodb/v5_0.nix
+> @@ -0,0 +1,18 @@
 > [...]
-> +    repo = "etcd";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Ip7JAWbZBZcc8MXd+Sw05QmTs448fQXpQ5XXo6RW+Gs=";
-> +  };
 > +
-> +  buildPhase = ''
-> +    patchShebangs .
-> +    ./build
+> +let
+> +  buildMongoDB = callPackage ./mongodb.nix {
+> +    inherit sasl;
+> +    inherit boost;
+> +    inherit Security;
+> +    inherit CoreFoundation;
+> +    inherit cctools;
 
 ```suggestion
-    ./build.sh
+    inherit sasl boost Security CoreFoundation cctools;
 ```
-script is deprecated.
+this could be simplified to this.
