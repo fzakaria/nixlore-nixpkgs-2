@@ -1,36 +1,31 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] maintainers: add lilyinstarlight
-Date: Mon, 22 Nov 2021 15:42:27 +0000
-Message-ID: <147011.patch.154d9a8d8ad9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] supercollider: change maintainer to lilyinstarlight
+Date: Mon, 22 Nov 2021 15:42:28 +0000
+Message-ID: <147011.patch.09f63fb46c65@nixpkgs.nixlore.dev>
 In-Reply-To: <147011@nixpkgs.nixlore.dev>
 References: <147011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147011/commits/154d9a8d8ad9a95c6a1e9d78569f7957bfcedf09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147011/commits/09f63fb46c65db37881d32afeb2913a6ce41b9b6
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/interpreters/supercollider/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 287a20b2f048..4fb243f8e202 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7184,6 +7184,13 @@
-     githubId = 714;
-     name = "Lily Ballard";
+diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+index 2a0ef3b0957c..b3eaf5839b15 100644
+--- a/pkgs/development/interpreters/supercollider/default.nix
++++ b/pkgs/development/interpreters/supercollider/default.nix
+@@ -33,7 +33,7 @@ mkDerivation rec {
+   meta = with lib; {
+     description = "Programming language for real time audio synthesis";
+     homepage = "https://supercollider.github.io";
+-    maintainers = with maintainers; [ mrmebelman ];
++    maintainers = with maintainers; [ lilyinstarlight ];
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
    };
-+  lilyinstarlight = {
-+    email = "lily@lily.flowers";
-+    matrix = "@lily:lily.flowers";
-+    github = "lilyinstarlight";
-+    githubId = 298109;
-+    name = "Lily Foster";
-+  };
-   limeytexan = {
-     email = "limeytexan@gmail.com";
-     github = "limeytexan";
