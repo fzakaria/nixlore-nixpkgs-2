@@ -1,23 +1,19 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ruby: remove build references from cross compiles
-Date: Mon, 22 Nov 2021 12:57:17 +0000
-Message-ID: <138368.rc754250110@nixpkgs.nixlore.dev>
-In-Reply-To: <138368.patch.4ac0f8e045b3@nixpkgs.nixlore.dev>
-References: <138368@nixpkgs.nixlore.dev> <138368.patch.4ac0f8e045b3@nixpkgs.nixlore.dev>
+Date: Mon, 22 Nov 2021 12:57:34 +0000
+Message-ID: <138368.r812500245@nixpkgs.nixlore.dev>
+In-Reply-To: <138368@nixpkgs.nixlore.dev>
+References: <138368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138368#discussion_r754250110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138368#pullrequestreview-812500245
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-> @@ -134,19 +129,17 @@ let
->          '';
->  
->          configureFlags = ["--enable-shared" "--enable-pthread" "--with-soname=ruby-${version}"]
-> -          ++ op useRailsExpress "--with-baseruby=${baseruby}/bin/ruby"
-> +          ++ op useBaseRuby "--with-baseruby=${baseRuby}/bin/ruby"
+Approved.
 
-I prefer `withFeatureAs useBaseRuby "baseruby" "${baseRuby}/bin/ruby"` here, but that's up to you.
+Haven't looked into it in great detail but looks sensible.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
