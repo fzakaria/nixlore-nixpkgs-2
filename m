@@ -1,56 +1,337 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libredirect: implement port-remapping
-Date: Mon, 22 Nov 2021 22:00:05 +0000
-Message-ID: <147054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libredirect: implement port-remapping
+Date: Mon, 22 Nov 2021 22:00:06 +0000
+Message-ID: <147054.patch.448ce9ec0fdb@nixpkgs.nixlore.dev>
+In-Reply-To: <147054@nixpkgs.nixlore.dev>
+References: <147054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147054/commits/448ce9ec0fdb535adaf848812df3b3502e207104
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is my proposed approach to address the perennial darwin problem of network port collisions during the check phases of multiple packages built in parallel.
-
-For anyone who hasn't experienced this problem - because darwin lacks network namespaces, tests which exercise network functionality share the same loopback interface, and two build processes attempting to claim the same port at the same time will interfere with each other, leading to unexplained test failures. You'd think this happens extremely rarely, but in fact it happens frequently with python packages as most changes will trigger a rebuild of both the `python38Packages` version and `python39Packages` version at the same time. This causes spurious failures both for reviewers running `nixpkgs-review` and also on hydra when both packages happen to get scheduled onto the same node at the same time.
-
-An example hydra package that's failing right now due to this is `python3Packages.zeroconf` on darwin: https://hydra.nixos.org/build/158208739
-
-This change gives `libredirect` the ability to intercept calls to the socket api and transparently remap the port to another. The remapping is controlled by the environment variable `NIX_PORT_REMAP_SEED`, the idea being that processes sharing the same "seed" value will be able to communicate with one another seamlessly while processes with a different seed value will be able to communicate over the same apparent port to _their_ cooperating processes without anything interfering with each other.
-
-It's intended that builds will set the `NIX_PORT_REMAP_SEED` to e.g. `$RANDOM` in the `preCheck`, thus assigning a unique value for each build. I know that might make some people uncomfortable introducing a possible source of nondeterminism here, but please consider the nondeterminism of the _existing_ situation on darwin.
-
-For the actual permutation of the ports, I was going to do some fancy pseudorandom nonsense, but for now I decided to keep it simple and effectively use the "seed" as an offset.
-
-Ports below `RESERVED_PORT_MAX` are excluded from the scheme - they shouldn't be used by test suites anyway and we don't want to risk remapping an unreserved port to a reserved port and throw failures that way.
-
-~This still needs tests, which I've started but I think I'm going to defer until 21.11 is out as ZHF (#144627) is more pressing right now.~ Done
-
-(why configure using a "seed" and not a literal offset value? after all `$RANDOM` gives you a 15bit integer... well, parsing integers can fail and `libredirect` doesn't have a nice way of handling failures. running a simple FNV hash can't really fail. also it's better not to make any promises to the user over how we're going to do the remapping)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+controlled by environment variable NIX_PORT_REMAP_SEED
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147054
-base-commit: 509e54103a3e6505e2ebe94622d3ff191d70749d
+ pkgs/build-support/libredirect/libredirect.c | 272 ++++++++++++++++++-
+ 1 file changed, 261 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
+index 7dac4684722f..961ffd7d3110 100644
+--- a/pkgs/build-support/libredirect/libredirect.c
++++ b/pkgs/build-support/libredirect/libredirect.c
+@@ -4,6 +4,7 @@
+ #include <stdlib.h>
+ #include <unistd.h>
+ #include <dlfcn.h>
++#include <sys/socket.h>
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <fcntl.h>
+@@ -11,8 +12,10 @@
+ #include <string.h>
+ #include <spawn.h>
+ #include <dirent.h>
++#include <netinet/in.h>
+ 
+ #define MAX_REDIRECTS 128
++#define RESERVED_PORT_MAX 1023
+ 
+ #ifdef __APPLE__
+   struct dyld_interpose {
+@@ -33,24 +36,15 @@
+ static int nrRedirects = 0;
+ static char * from[MAX_REDIRECTS];
+ static char * to[MAX_REDIRECTS];
++static int portRemapSeed = -1;
+ 
+ static int isInitialized = 0;
+ 
+-// FIXME: might run too late.
+-static void init() __attribute__((constructor));
+-
+-static void init()
++static void init_redirects()
+ {
+-    if (isInitialized) return;
+-
+     char * spec = getenv("NIX_REDIRECTS");
+     if (!spec) return;
+ 
+-    // Ensure we only run this code once.
+-    // We do not do `unsetenv("NIX_REDIRECTS")` to ensure that redirects
+-    // also get initialized for subprocesses.
+-    isInitialized = 1;
+-
+     char * spec2 = malloc(strlen(spec) + 1);
+     strcpy(spec2, spec);
+ 
+@@ -67,7 +61,40 @@ static void init()
+         *end = 0;
+         pos = end + 1;
+     }
++}
++
++static void init_port_remapping()
++{
++    char * seed_str = getenv("NIX_PORT_REMAP_SEED");
++    if (!seed_str) return;
++    // also perform no remapping if var is set but empty
++    if (seed_str[0] == '\0') return;
++
++    const uint32_t FNV_offset_basis = 0x811c9dc5;
++    const uint32_t FNV_prime = 0x01000193;
++
++    uint32_t seed = FNV_offset_basis;
++    for (int i=0; seed_str[i] != '\0'; i++) {
++        seed ^= seed_str[i];
++        seed *= FNV_prime;
++    }
++
++    portRemapSeed = (seed ^ (seed>>16)) % (USHRT_MAX - RESERVED_PORT_MAX);
++}
++
++// FIXME: might run too late.
++static void init() __attribute__((constructor));
+ 
++static void init()
++{
++    if (isInitialized) return;
++    // Ensure we only run this code once.
++    // We do not do `unsetenv("NIX_REDIRECTS")` to ensure that redirects
++    // also get initialized for subprocesses.
++    isInitialized = 1;
++
++    init_redirects();
++    init_port_remapping();
+ }
+ 
+ static const char * rewrite(const char * path, char * buf)
+@@ -352,3 +379,226 @@ WRAPPER(int, mkdirat)(int dirfd, const char *path, mode_t mode)
+     return mkdirat_real(dirfd, rewrite(path, buf), mode);
+ }
+ WRAPPER_DEF(mkdirat)
++
++// without this trick we aren't able to subtract past zero properly
++static uint16_t positive_modulo(int32_t v, uint16_t m) {
++    int32_t mod = v % m;
++    if (mod < 0) {
++        mod += m;
++    }
++    return (uint16_t)mod;
++}
++
++static in_port_t port_internal_to_external(in_port_t internal) {
++    if (ntohs(internal) <= RESERVED_PORT_MAX) {
++        return internal;
++    }
++
++    return htons(
++        RESERVED_PORT_MAX + positive_modulo(
++            ((((int32_t)ntohs(internal)) - RESERVED_PORT_MAX) + portRemapSeed),
++            USHRT_MAX - RESERVED_PORT_MAX
++        )
++    );
++}
++
++static in_port_t port_external_to_internal(in_port_t external) {
++    if (ntohs(external) <= RESERVED_PORT_MAX) {
++        return external;
++    }
++
++    return htons(
++        RESERVED_PORT_MAX + positive_modulo(
++            ((((int32_t)ntohs(external)) - RESERVED_PORT_MAX) - portRemapSeed),
++            USHRT_MAX - RESERVED_PORT_MAX
++        )
++    );
++}
++
++
++WRAPPER(int, bind)(int sockfd, const struct sockaddr *addr, socklen_t addrlen)
++{
++    int (*bind_real) (
++        int sockfd,
++        const struct sockaddr *addr,
++        socklen_t addrlen
++    ) = LOOKUP_REAL(bind);
++
++    struct sockaddr_in addr_in_new;
++
++    if (portRemapSeed >= 0 && addr != NULL && addr->sa_family == AF_INET) {
++        memcpy(&addr_in_new, addr, sizeof addr_in_new);
++        addr_in_new.sin_port = port_internal_to_external(addr_in_new.sin_port);
++        addr = (struct sockaddr *)&addr_in_new;
++    }
++
++    return bind_real(sockfd, addr, addrlen);
++}
++WRAPPER_DEF(bind)
++
++WRAPPER(int, connect)(int sockfd, const struct sockaddr *addr, socklen_t addrlen)
++{
++    int (*connect_real) (
++        int sockfd,
++        const struct sockaddr *addr,
++        socklen_t addrlen
++    ) = LOOKUP_REAL(connect);
++
++    struct sockaddr_in addr_in_new;
++
++    if (portRemapSeed >= 0 && addr != NULL && addr->sa_family == AF_INET) {
++        memcpy(&addr_in_new, addr, sizeof addr_in_new);
++        addr_in_new.sin_port = port_internal_to_external(addr_in_new.sin_port);
++        addr = (struct sockaddr *)&addr_in_new;
++    }
++
++    return connect_real(sockfd, addr, addrlen);
++}
++WRAPPER_DEF(connect)
++
++WRAPPER(int, accept)(int sockfd, struct sockaddr *addr, socklen_t *addrlen)
++{
++    int (*accept_real) (
++        int sockfd,
++        struct sockaddr *addr,
++        socklen_t *addrlen
++    ) = LOOKUP_REAL(accept);
++
++    int retval = accept_real(sockfd, addr, addrlen);
++
++    if (portRemapSeed >= 0 && addr != NULL && addr->sa_family == AF_INET) {
++        struct sockaddr_in *addr_in = (struct sockaddr_in *)addr;
++        addr_in->sin_port = port_external_to_internal(addr_in->sin_port);
++    }
++
++    return retval;
++}
++WRAPPER_DEF(accept)
++
++WRAPPER(ssize_t, recvfrom)(
++    int sockfd,
++    void *buf,
++    size_t len,
++    int flags,
++    struct sockaddr *src_addr,
++    socklen_t *addrlen
++) {
++    ssize_t (*recvfrom_real) (
++        int sockfd,
++        void *buf,
++        size_t len,
++        int flags,
++        struct sockaddr *src_addr,
++        socklen_t *addrlen
++    ) = LOOKUP_REAL(recvfrom);
++
++    ssize_t retval = recvfrom_real(sockfd, buf, len, flags, src_addr, addrlen);
++
++    if (portRemapSeed >= 0 && src_addr != NULL && src_addr->sa_family == AF_INET) {
++        struct sockaddr_in *src_addr_in = (struct sockaddr_in *)src_addr;
++        src_addr_in->sin_port = port_external_to_internal(src_addr_in->sin_port);
++    }
++
++    return retval;
++}
++WRAPPER_DEF(recvfrom)
++
++WRAPPER(ssize_t, recvmsg)(int sockfd, struct msghdr *msg, int flags)
++{
++    ssize_t (*recvmsg_real) (
++        int sockfd,
++        struct msghdr *msg,
++        int flags
++    ) = LOOKUP_REAL(recvmsg);
++
++    ssize_t retval = recvmsg_real(sockfd, msg, flags);
++
++    if (
++        portRemapSeed >= 0
++        && msg != NULL
++        && msg->msg_name != NULL
++        && ((struct sockaddr*)msg->msg_name)->sa_family == AF_INET
++    ) {
++        struct sockaddr_in *addr_in = (struct sockaddr_in *)msg->msg_name;
++        addr_in->sin_port = port_external_to_internal(addr_in->sin_port);
++    }
++
++    return retval;
++}
++WRAPPER_DEF(recvmsg)
++
++WRAPPER(ssize_t, sendto)(
++    int sockfd,
++    const void *buf,
++    size_t len,
++    int flags,
++    const struct sockaddr *dest_addr,
++    socklen_t addrlen
++) {
++    ssize_t (*sendto_real) (
++        int sockfd,
++        const void *buf,
++        size_t len,
++        int flags,
++        const struct sockaddr *dest_addr,
++        socklen_t addrlen
++    ) = LOOKUP_REAL(sendto);
++
++    struct sockaddr_in dest_addr_in_new;
++
++    if (portRemapSeed >= 0 && dest_addr != NULL && dest_addr->sa_family == AF_INET) {
++        memcpy(&dest_addr_in_new, dest_addr, sizeof dest_addr_in_new);
++        dest_addr_in_new.sin_port = port_internal_to_external(dest_addr_in_new.sin_port);
++        dest_addr = (struct sockaddr *)&dest_addr_in_new;
++    }
++
++    return sendto_real(sockfd, buf, len, flags, dest_addr, addrlen);
++}
++WRAPPER_DEF(sendto)
++
++WRAPPER(ssize_t, sendmsg)(int sockfd, const struct msghdr *msg, int flags)
++{
++    ssize_t (*sendmsg_real) (
++        int sockfd,
++        const struct msghdr *msg,
++        int flags
++    ) = LOOKUP_REAL(sendmsg);
++
++    struct msghdr msg_new;
++    struct sockaddr_in msg_name_new;
++
++    if (
++        portRemapSeed >= 0
++        && msg != NULL
++        && msg->msg_name != NULL
++        && ((struct sockaddr*)msg->msg_name)->sa_family == AF_INET
++    ) {
++        memcpy(&msg_new, msg, sizeof msg_new);
++        memcpy(&msg_name_new, msg->msg_name, sizeof msg_name_new);
++        msg_name_new.sin_port = port_internal_to_external(msg_name_new.sin_port);
++        msg_new.msg_name = &msg_name_new;
++        msg = &msg_new;
++    }
++
++    return sendmsg_real(sockfd, msg, flags);
++}
++WRAPPER_DEF(sendmsg)
++
++WRAPPER(int, getsockname)(int sockfd, struct sockaddr *addr, socklen_t *addrlen)
++{
++    int (*getsockname_real) (
++        int sockfd,
++        struct sockaddr *addr,
++        socklen_t *addrlen
++    ) = LOOKUP_REAL(getsockname);
++
++    int retval = getsockname_real(sockfd, addr, addrlen);
++
++    if (portRemapSeed >= 0 && addr != NULL && addr->sa_family == AF_INET) {
++        struct sockaddr_in *addr_in = (struct sockaddr_in *)addr;
++        addr_in->sin_port = port_external_to_internal(addr_in->sin_port);
++    }
++
++    return retval;
++}
++WRAPPER_DEF(getsockname)
