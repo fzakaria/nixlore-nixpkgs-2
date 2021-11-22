@@ -1,26 +1,25 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vengi-tools: init at 0.0.14
-Date: Mon, 22 Nov 2021 21:36:12 +0000
-Message-ID: <146902.rc754652495@nixpkgs.nixlore.dev>
-In-Reply-To: <146902.rc754532532@nixpkgs.nixlore.dev>
-References: <146902@nixpkgs.nixlore.dev> <146902.rc754532532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Kernels 2021-11-21
+Date: Mon, 22 Nov 2021 21:39:30 +0000
+Message-ID: <146868.c975942488@nixpkgs.nixlore.dev>
+In-Reply-To: <146868@nixpkgs.nixlore.dev>
+References: <146868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146902#discussion_r754652495
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146868#issuecomment-975942488
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glm/default.nix b/pkgs/development/libraries/glm/default.nix
-> @@ -11,6 +16,14 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-F//+3L5Ozrw6s7t4LrcUmO7sN30ZSESdrPAYX57zgr8=";
->    };
->  
-> +  # https://github.com/g-truc/glm/pull/1055
-> +  # Fix more implicit-int-float-conversion warnings
-> +  # (https://github.com/g-truc/glm/pull/986 wasn't enough, and -Werror is used)
-> +  patches = [(fetchpatch {
-> +    url = "https://github.com/g-truc/glm/commit/bd9b5060bc3b9581090d44f15b4e236566ea86a6.patch";
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-#147051
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-146868-to-release-21.05 origin/release-21.05
+cd .worktree/backport-146868-to-release-21.05
+git checkout -b backport-146868-to-release-21.05
+ancref=$(git merge-base 1a6840edd017ea52af43bf9308d2e2e2492da0a3 ef17d66328a06fc0720f824feec382c8f0070b6b)
+git cherry-pick -x $ancref..ef17d66328a06fc0720f824feec382c8f0070b6b
+```
