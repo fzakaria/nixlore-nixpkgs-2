@@ -1,39 +1,39 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable kTLS
-Date: Mon, 22 Nov 2021 14:25:15 +0000
-Message-ID: <146983.rc754326314@nixpkgs.nixlore.dev>
-In-Reply-To: <146983.rc754305541@nixpkgs.nixlore.dev>
-References: <146983@nixpkgs.nixlore.dev> <146983.rc754305541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: inherit meta from mpv-unwrapped
+Date: Mon, 22 Nov 2021 14:26:31 +0000
+Message-ID: <147003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146983#discussion_r754326314
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147003
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -213,6 +213,11 @@ let
->        MPTCP           = whenAtLeast "5.6" yes;
->        MPTCP_IPV6      = whenAtLeast "5.6" yes;
->        INET_MPTCP_DIAG = whenAtLeast "5.9" (mkDefault module);
-> +
-> +      # Kernel TLS
-> +      TLS         = whenAtLeast "4.13" yes;
-> +      TLS_DEVICE  = whenAtLeast "4.18" yes;
-> +      TLS_TOE     = whenAtLeast "5.5" yes;
+###### Motivation for this change
 
-Ubuntu does this:
-```
-CONFIG_TLS                                      policy<{'amd64': 'm', 'arm64': 'm', 'armhf': 'm', 'ppc64el': 'm', 's390x': 'm'}>
-CONFIG_TLS_DEVICE                               policy<{'amd64': 'y', 'arm64': 'y', 'armhf': 'y', 'ppc64el': 'y', 's390x': 'y'}>
-CONFIG_TLS_TOE                                  policy<{'amd64': 'n', 'arm64': 'n', 'armhf': 'n', 'ppc64el': 'n', 's390x': 'n'}>
-```
-And says in their changelog:
-```
-    - [Config] annotations: CRYPTO_DEV_CHELSIO_TLS depends on legacy (and largely
-      unmantained) TLS_TOE
-```
-Fedora (and RHEL) don't enable it either, see https://src.fedoraproject.org/rpms/kernel/blob/rawhide/f/kernel-x86_64-fedora.config and https://src.fedoraproject.org/rpms/kernel/blob/rawhide/f/kernel-x86_64-rhel.config.
+###### Things done
 
-So my vote would be `TLS` as module, `TLS_DEVICE` yes and no `TLS_TOE`.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147003
+base-commit: f8bbefb200660ba5fe2bb16728b46f39dd26ec00
