@@ -1,36 +1,39 @@
-From: "Vikram Narayanan" <vikram186@gmail.com>
+From: "cyplo" <cyplo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocaml: Fix aarch64-darwin build
-Date: Mon, 22 Nov 2021 20:27:45 +0000
-Message-ID: <147043.patch.528716bb8e61@nixpkgs.nixlore.dev>
-In-Reply-To: <147043@nixpkgs.nixlore.dev>
-References: <147043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] genpass: 0.4.12 -> 0.5.1
+Date: Mon, 22 Nov 2021 20:42:42 +0000
+Message-ID: <147044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147043/commits/528716bb8e61dfc443566c9f3345df4b25d72483
-X-GitHub-Login: arkivm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147044
+X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ocaml/generic.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
-index 1b6a3b56e622..3aa90733a92d 100644
---- a/pkgs/development/compilers/ocaml/generic.nix
-+++ b/pkgs/development/compilers/ocaml/generic.nix
-@@ -64,7 +64,12 @@ stdenv.mkDerivation (args // {
-     "-target ${stdenv.targetPlatform.config}"
-   ];
-   dontAddStaticConfigureFlags = lib.versionOlder version "4.08";
--  configurePlatforms = lib.optionals (lib.versionAtLeast version "4.08") [ "host" "target" ];
-+
-+  # on aarch64-darwin using --host and --target causes the build to invoke
-+  # `aarch64-apple-darwin-clang` while using assembler. However, such binary
-+  # does not exist. So, disable these configure flags on `aarch64-darwin`.
-+  # See #144785 for details.
-+  configurePlatforms = lib.optionals (lib.versionAtLeast version "4.08" && !(stdenv.isDarwin && stdenv.isAarch64)) [ "host" "target" ];
-   # x86_64-unknown-linux-musl-ld: -r and -pie may not be used together
-   hardeningDisable = lib.optional (lib.versionAtLeast version "4.09" && stdenv.hostPlatform.isMusl) "pie";
- 
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147044
+base-commit: 443b46dfdef7df346100987b9e443e952a897bca
