@@ -1,37 +1,41 @@
-From: "ElXreno" <elxreno@gmail.com>
+From: "koozz" <koozz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iwd: 1.19 -> 1.20
-Date: Mon, 22 Nov 2021 12:34:12 +0000
-Message-ID: <146993.patch.dfb34c9a7bb7@nixpkgs.nixlore.dev>
-In-Reply-To: <146993@nixpkgs.nixlore.dev>
-References: <146993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.yamlfix: init at 0.7.2
+Date: Mon, 22 Nov 2021 12:45:23 +0000
+Message-ID: <146994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146993/commits/dfb34c9a7bb7a60ff398b7006d8c4ae94db0bfa0
-X-GitHub-Login: ElXreno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146994
+X-GitHub-Login: koozz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iwd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index a7bc2ab7f618..3f725e3e5b26 100644
---- a/pkgs/os-specific/linux/iwd/default.nix
-+++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -12,12 +12,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iwd";
--  version = "1.19";
-+  version = "1.20";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
-     rev = version;
--    sha256 = "sha256-sMET4ouZ33SZRnkqJBadVvIDYMCOi7pib6d1zt1EJ8k=";
-+    sha256 = "sha256-GcqmMqrZSgvSrsY8FJbPynNWTzSi5A6kmyq+xJ+2i3Y=";
-   };
- 
-   outputs = [ "out" "man" ]
+The yamlfix Python package let's you quickly fix yaml files.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/146994
+base-commit: 14dd91f8d10e9878859bfbc004fba537ba0665af
