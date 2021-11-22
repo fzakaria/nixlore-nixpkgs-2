@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dovecot: use the count backend for quota plugin
-Date: Sun, 21 Nov 2021 18:37:08 +0000
-Message-ID: <141833.merged.1637519828@nixpkgs.nixlore.dev>
-In-Reply-To: <141833@nixpkgs.nixlore.dev>
-References: <141833@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.05]_dico:_python2_?= =?utf-8?q?=E2=86=92_python3?=
+Date: Mon, 22 Nov 2021 19:23:37 +0000
+Message-ID: <141686.merged.1637609017@nixpkgs.nixlore.dev>
+In-Reply-To: <141686@nixpkgs.nixlore.dev>
+References: <141686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141833
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141686
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5816eb198fd10d9ad3b9a9fa3a126bb678edcd3b.
+Merged into release-21.05 as 5097c8b9c979e72eadecfee7e02e39454b239cb6.
