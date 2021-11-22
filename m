@@ -1,48 +1,22 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glm: fix aarch64-darwin build by fixing cmake warnings
-Date: Mon, 22 Nov 2021 21:35:29 +0000
-Message-ID: <147051.patch.bebf8a19dd85@nixpkgs.nixlore.dev>
-In-Reply-To: <147051@nixpkgs.nixlore.dev>
-References: <147051@nixpkgs.nixlore.dev>
+Subject: modules, types: A type modifier that requires explicit ordering
+Date: Mon, 22 Nov 2021 21:38:26 +0000
+Message-ID: <147052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147051/commits/bebf8a19dd85b167d6c3f02f63a899982f9ab6c8
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147052
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glm/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+Some options are sensitive to the order of definitions. In some cases this is somewhat acceptable, such as when constructing a `PATH` from packages that are known not to collide. In others it is certainly not, such as ACLs or the ordering of overlays. For these latter cases, we could introduce a type modifier similar to `types.uniq`, but which does allow multiple definitions as long as they declare an explicit ordering with `lib.mkBefore`/`mkAfter`.
 
-diff --git a/pkgs/development/libraries/glm/default.nix b/pkgs/development/libraries/glm/default.nix
-index ef8cd49ba297..81b0b47d5ba8 100644
---- a/pkgs/development/libraries/glm/default.nix
-+++ b/pkgs/development/libraries/glm/default.nix
-@@ -1,4 +1,9 @@
--{ lib, stdenv, fetchFromGitHub, cmake }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, cmake
-+}:
- 
- stdenv.mkDerivation rec {
-   version = "0.9.9.8";
-@@ -11,6 +16,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-F//+3L5Ozrw6s7t4LrcUmO7sN30ZSESdrPAYX57zgr8=";
-   };
- 
-+  # https://github.com/g-truc/glm/pull/1055
-+  # Fix more implicit-int-float-conversion warnings
-+  # (https://github.com/g-truc/glm/pull/986 wasn't enough, and -Werror is used)
-+  patches = [(fetchpatch {
-+    url = "https://github.com/kraj/glm/commit/bd9b5060bc3b9581090d44f15b4e236566ea86a6.patch";
-+    sha256 = "sha256-QO4o/wV564kJimBcEyr9TWzREEnRJ1n0j0HPojN4pkI=";
-+  })];
-+
-   outputs = [ "out" "doc" ];
- 
-   nativeBuildInputs = [ cmake ];
+Alternatives:
+ - _ban all lists_: this is generally the preferred solution, but isn't always realistic or significantly beneficial
+ - _posets and toposort_: partial orderings are great, but error prone when written by humans. Did you really write down all dependencies? Is it even realistic to capture all of the necessary ordering when you're adding items in different modules?
+
+Even if it's currently a somewhat benign form of nondeterminism that eventually decides the ordering, it is still nondeterminism and we need all the good tools to make configs predictable. Specifying an explicit ordering using numbers is probably one of them.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147052
