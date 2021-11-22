@@ -1,27 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: init at 1.4
-Date: Mon, 22 Nov 2021 13:48:12 +0000
-Message-ID: <146623.rc754294861@nixpkgs.nixlore.dev>
-In-Reply-To: <146623.rc754253785@nixpkgs.nixlore.dev>
-References: <146623@nixpkgs.nixlore.dev> <146623.rc754253785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Make `rev` optional for `fetchFromGit` if `useFetchGit` is set to true
+Date: Mon, 22 Nov 2021 13:49:34 +0000
+Message-ID: <146991.c975543706@nixpkgs.nixlore.dev>
+In-Reply-To: <146991@nixpkgs.nixlore.dev>
+References: <146991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146623#discussion_r754294861
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146991#issuecomment-975543706
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/p2pool/default.nix b/pkgs/applications/misc/p2pool/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake pkg-config ];
-> +  buildInputs = [ libuv zeromq libsodium gss hwloc openssl ];
-> +
-> +  installPhase = ''
-> +    install -vD p2pool $out/bin/p2pool
-> +  '';
+In this case I think that another PR should address that, right?
 
-Even if this derivation itself doesn't use it, maybe someone will try to do `overrideAttrs` and just be confused when it doesn't work as expected.
+If that's not the case, I could try to fix it but I'd need some advice on proper Nix-fu
