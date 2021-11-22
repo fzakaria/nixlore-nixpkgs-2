@@ -1,20 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: add programs.ssh.knownHostsFiles option
-Date: Mon, 22 Nov 2021 13:47:16 +0000
-Message-ID: <146939.c975541354@nixpkgs.nixlore.dev>
-In-Reply-To: <146939@nixpkgs.nixlore.dev>
-References: <146939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p2pool: init at 1.4
+Date: Mon, 22 Nov 2021 13:47:42 +0000
+Message-ID: <146623.rc754294434@nixpkgs.nixlore.dev>
+In-Reply-To: <146623.rc754253785@nixpkgs.nixlore.dev>
+References: <146623@nixpkgs.nixlore.dev> <146623.rc754253785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146939#issuecomment-975541354
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146623#discussion_r754294434
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> /etc/ssh/ssh_known_hosts2 is another OpenSSH default that seems a bit
-> weird, but there's no real reason to change that so we'll leave it.
+> diff --git a/pkgs/applications/misc/p2pool/default.nix b/pkgs/applications/misc/p2pool/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake pkg-config ];
+> +  buildInputs = [ libuv zeromq libsodium gss hwloc openssl ];
+> +
+> +  installPhase = ''
+> +    install -vD p2pool $out/bin/p2pool
+> +  '';
 
-that file is a legacy artifact from when openssh protocol V2 https://salsa.debian.org/ssh-team/openssh/-/blob/master/pathnames.h#L30
-
-No one should be using those IMO.
+Without doing this if someone else adds a `preInstall` or `postInstall`, this will not work because since you have overridden `installPhase` `preInstall` and `postInstall` will not be called automatically anymore.
