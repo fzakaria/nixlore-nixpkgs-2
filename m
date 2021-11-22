@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_reproxy:_0.9.0_=E2=86=92_0.11.0?=
-Date: Mon, 22 Nov 2021 00:21:31 +0000
-Message-ID: <146885.merged.1637540491@nixpkgs.nixlore.dev>
-In-Reply-To: <146885@nixpkgs.nixlore.dev>
-References: <146885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentabletdriver: use buildDotnetModule
+Date: Mon, 22 Nov 2021 00:22:37 +0000
+Message-ID: <146935.c974931091@nixpkgs.nixlore.dev>
+In-Reply-To: <146935@nixpkgs.nixlore.dev>
+References: <146935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146885
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146935#issuecomment-974931091
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f9782cae21721bb0140a1aa204511eacb61c776.
+CC @prusnak, can you do one last review on the `buildDotnetModule`?
+
+@IvarWithoutBones forgot to say: great contribution! This looks much better than the old code BTW.
