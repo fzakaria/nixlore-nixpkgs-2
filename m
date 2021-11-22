@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add pythonPackages.csv-diff and dependencies
-Date: Mon, 22 Nov 2021 13:18:32 +0000
-Message-ID: <146990.rc754269210@nixpkgs.nixlore.dev>
-In-Reply-To: <146990.patch.dcd6a48987af@nixpkgs.nixlore.dev>
-References: <146990@nixpkgs.nixlore.dev> <146990.patch.dcd6a48987af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bwbasic: init at 3.20
+Date: Mon, 22 Nov 2021 13:18:41 +0000
+Message-ID: <146963.rc754269350@nixpkgs.nixlore.dev>
+In-Reply-To: <146963.patch.fd5df16c244d@nixpkgs.nixlore.dev>
+References: <146963@nixpkgs.nixlore.dev> <146963.patch.fd5df16c244d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146990#discussion_r754269210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146963#discussion_r754269350
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/csv-diff/default.nix b/pkgs/development/python-modules/csv-diff/default.nix
+> diff --git a/pkgs/development/interpreters/bwbasic/default.nix b/pkgs/development/interpreters/bwbasic/default.nix
 > @@ -0,0 +1,37 @@
 > [...]
-> +  version = "1.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1skbaxgn72qlpl8pmmmihpzlb28rvks78wwi9yydhzf6j9wi357z";
 > +  };
 > +
-> +  checkInputs = [
+> +  nativeBuildInputs = [ dos2unix ];
+> +
+> +  postPatch = ''
+> +    dos2unix configure
+> +    patchShebangs configure
+> +    chmod 700 configure
 
-checkInputs normally goes after propagatedBuildInputs.
+```suggestion
+    chmod +x configure
+```
+I find this cleaner, also makes the intent more clear
