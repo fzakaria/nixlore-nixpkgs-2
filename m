@@ -1,32 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't merge hierarchical options into submodule (or freeform option)
-Date: Mon, 22 Nov 2021 15:51:12 +0000
-Message-ID: <146882.c975663682@nixpkgs.nixlore.dev>
-In-Reply-To: <146882@nixpkgs.nixlore.dev>
-References: <146882@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild switch` crashes/quits DE/WM
+Date: Mon, 22 Nov 2021 15:54:17 +0000
+Message-ID: <146727.c975666425@nixpkgs.nixlore.dev>
+In-Reply-To: <146727@nixpkgs.nixlore.dev>
+References: <146727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146882#issuecomment-975663682
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146727#issuecomment-975666425
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is a bug, but it's very much something we should make easier. If we implement this, we should also implement the same functionality for submodules nested in `attrsOf`'s, because currently you need to do
-```nix
-{
-  # Adding a submodule to `options.foo`, which is an `attrsOf (submodule ...)`
-  options.foo = mkOption {
-    type = attrsOf (submodule ...);
-  };
-}
-```
-It would be nice if something like
-```nix
-{
-  options.foo._ = ...;
-  options.foo."*" = ...;
-  options.foo."<name>" = ...;
-}
-```
-was supported. This could then of course also be used to declare the option in the first place.
+Made this pr for an unrelated issue but could someone test if it helps https://github.com/NixOS/nixpkgs/pull/146964
+
+`systemd.additionalUpstreamSystemUnits = [ "dbus-org.freedesktop.login1.service" ];`
