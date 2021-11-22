@@ -1,16 +1,15 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken package: groove
-Date: Mon, 22 Nov 2021 17:49:40 +0000
-Message-ID: <146645.c975773229@nixpkgs.nixlore.dev>
-In-Reply-To: <146645@nixpkgs.nixlore.dev>
-References: <146645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu: enable debug info
+Date: Mon, 22 Nov 2021 18:13:30 +0000
+Message-ID: <146961.c975792209@nixpkgs.nixlore.dev>
+In-Reply-To: <146961@nixpkgs.nixlore.dev>
+References: <146961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146645#issuecomment-975773229
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146961#issuecomment-975792209
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've fixed it. I'll submit a PR soon.
-Also, I tested OpenJDK11 and it crashed there as well.
+Drafted because I reproduced the autoPatchelfHook issue when testing with the QEMU rc.
