@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightburn: 1.0.02 -> 1.0.04
-Date: Mon, 22 Nov 2021 07:43:13 +0000
-Message-ID: <144432.merged.1637566993@nixpkgs.nixlore.dev>
-In-Reply-To: <144432@nixpkgs.nixlore.dev>
-References: <144432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.dbus-python: 1.2.16 -> 1.2.18
+Date: Mon, 22 Nov 2021 10:23:28 +0000
+Message-ID: <144095.c975372836@nixpkgs.nixlore.dev>
+In-Reply-To: <144095@nixpkgs.nixlore.dev>
+References: <144095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144432
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144095#issuecomment-975372836
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14ca76d9d7898e245cfb992e34323ab8d4fce661.
+> not sure if we should care
+
+Maybe make it fail during evaluation time already?
+
+BTW, example package depending on this: https://hydra.nixos.org/build/158735128 (sounds insignificant to me)
