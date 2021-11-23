@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml: Fix aarch64-darwin build
-Date: Tue, 23 Nov 2021 09:11:10 +0000
-Message-ID: <147043.merged.1637658670@nixpkgs.nixlore.dev>
-In-Reply-To: <147043@nixpkgs.nixlore.dev>
-References: <147043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pympress: 1.6.3 -> 1.7.0
+Date: Tue, 23 Nov 2021 09:26:51 +0000
+Message-ID: <147046.c976326171@nixpkgs.nixlore.dev>
+In-Reply-To: <147046@nixpkgs.nixlore.dev>
+References: <147046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147043
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147046#issuecomment-976326171
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1799f8e87beb9d88c31401d53b92d245fc97857e.
+@ofborg eval
