@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] glm: fix aarch64-darwin build by fixing cmake warnings
-Date: Tue, 23 Nov 2021 07:21:13 +0000
-Message-ID: <147098.r813289028@nixpkgs.nixlore.dev>
-In-Reply-To: <147098@nixpkgs.nixlore.dev>
-References: <147098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] kicad: 5.1.11 -> 5.1.12
+Date: Tue, 23 Nov 2021 07:22:01 +0000
+Message-ID: <147091.merged.1637652121@nixpkgs.nixlore.dev>
+In-Reply-To: <147091@nixpkgs.nixlore.dev>
+References: <147091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147098#pullrequestreview-813289028
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147091
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into release-21.11 as 4350e484ec7db5937a0269cf6fcd0e930f421ceb.
