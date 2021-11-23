@@ -1,48 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyeclib: fix for darwin
-Date: Tue, 23 Nov 2021 21:50:19 +0000
-Message-ID: <147192.patch.01296d775d65@nixpkgs.nixlore.dev>
-In-Reply-To: <147192@nixpkgs.nixlore.dev>
-References: <147192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tldr: 1.3.0 -> 1.4.2
+Date: Tue, 23 Nov 2021 21:51:03 +0000
+Message-ID: <147108.merged.1637704263@nixpkgs.nixlore.dev>
+In-Reply-To: <147108@nixpkgs.nixlore.dev>
+References: <147108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147192/commits/01296d775d65f90688ada5df535ece01ab958596
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147108
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyeclib/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyeclib/default.nix b/pkgs/development/python-modules/pyeclib/default.nix
-index 2c4169ea73ca..d55fb416a79e 100644
---- a/pkgs/development/python-modules/pyeclib/default.nix
-+++ b/pkgs/development/python-modules/pyeclib/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, liberasurecode, six }:
-+{ lib, stdenv, buildPythonPackage, fetchPypi, liberasurecode, six }:
- 
- buildPythonPackage rec {
-   pname = "pyeclib";
-@@ -13,11 +13,16 @@ buildPythonPackage rec {
-     # patch dlopen call
-     substituteInPlace src/c/pyeclib_c/pyeclib_c.c \
-       --replace "liberasurecode.so" "${liberasurecode}/lib/liberasurecode.so"
-+    # python's platform.platform() doesn't return "Darwin" (anymore?)
-+    substituteInPlace setup.py \
-+      --replace '"Darwin"' '"macOS"'
-   '';
- 
--  preBuild = ''
--    # required for the custom find_library function in setup.py
--    export LD_LIBRARY_PATH="${lib.makeLibraryPath [ liberasurecode ]}"
-+  preBuild = let
-+    ldLibraryPathEnvName = if stdenv.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
-+  in ''
-+    # required for the custom _find_library function in setup.py
-+    export ${ldLibraryPathEnvName}="${lib.makeLibraryPath [ liberasurecode ]}"
-   '';
- 
-   buildInputs = [ liberasurecode ];
+Merged into master as 8ace007a97036dee20cea9b091f326fd124254d4.
