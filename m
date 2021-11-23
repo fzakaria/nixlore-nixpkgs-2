@@ -1,15 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PYBITMESSAGE not installing on NIXOS 21.05
-Date: Tue, 23 Nov 2021 08:34:11 +0000
-Message-ID: <147100.c976270997@nixpkgs.nixlore.dev>
-In-Reply-To: <147100@nixpkgs.nixlore.dev>
-References: <147100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.standard-library: 1.7 -> 1.7.1
+Date: Tue, 23 Nov 2021 08:46:04 +0000
+Message-ID: <147061.rc754899818@nixpkgs.nixlore.dev>
+In-Reply-To: <147061.patch.95d62a696c24@nixpkgs.nixlore.dev>
+References: <147061@nixpkgs.nixlore.dev> <147061.patch.95d62a696c24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147100#issuecomment-976270997
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147061#discussion_r754899818
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BitMessage is not compatible with Python 3 and since Python 2.7 is unsupported for almost 2 years (since January 2020) we will have to wait until the upstream releases new version that fixes that.
+> diff --git a/pkgs/development/libraries/agda/agda-categories/default.nix b/pkgs/development/libraries/agda/agda-categories/default.nix
+> @@ -11,6 +11,10 @@ mkDerivation rec {
+>      sha256 = "1acb693ad2nrmnn6jxsyrlkc0di3kk2ksj2w9wnyfxrgvfsil7rn";
+>    };
+>  
+> +  postPatch = ''
+> +    sed -ie 's/standard-library-1.7/standard-library-1.7.1/' agda-categories.agda-lib
+
+I think some people prefer `substituteInPlace` over `sed`
