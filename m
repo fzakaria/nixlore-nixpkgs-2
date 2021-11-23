@@ -1,50 +1,98 @@
-From: "Akshat Agarwal" <humancalico@disroot.org>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] linux-kernel: enable BPF_LSM
-Date: Tue, 23 Nov 2021 05:36:56 +0000
-Message-ID: <147092.patch.972d7e74f61e@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] vanity: Indent with spaces
+Date: Tue, 23 Nov 2021 05:36:57 +0000
+Message-ID: <147092.patch.90dbec47b7c8@nixpkgs.nixlore.dev>
 In-Reply-To: <147092@nixpkgs.nixlore.dev>
 References: <147092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147092/commits/972d7e74f61e2ded43e8ff998c1b8678c14f8e49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147092/commits/90dbec47b7c8eff5262fda73d97335fb29e079fa
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enables instrumentation of the security hooks with BPF programs for
-implementing dynamic MAC and Audit Policies.
-
-The BPF LSM was merged into the Linux kernel 5.7
-
-This has already been enabled in Fedora (version 33 onwards), Ubuntu
-(Hirsute Hippo), Flatcar Linux, Arch Linux.
-
-Distros like Ubuntu don't enable bpf in CONFIG_LSM by default to avoid
-any performance penalty so similar to that this commit enables
-CONFIG_BPF_LSM but doesn't add bpf to the default list in CONFIG_LSM,
-users willing to use this feature could boot with the lsm=...bpf
-parameter on the kernel
-
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=641cd7b06c911c5935c34f24850ea18690649917
-https://outflux.net/blog/archives/2020/09/21/security-things-in-linux-v5-7/
-https://lwn.net/Articles/813057/
-https://github.com/flatcar-linux/Flatcar/issues/343
-https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1905975
-https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=983329
+Some literal tabs within strings should probably be spaces `\t`, but
+I'm not familiar enough to make that call.
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+ maintainers/scripts/vanity.sh | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 207396b7d772..961d01b71fcc 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -41,6 +41,7 @@ let
-         (whenAtLeast "5.2" yes)
-       ];
-       DEBUG_INFO_BTF            = whenAtLeast "5.2" (option yes);
-+      BPF_LSM                   = whenAtLeast "5.7" (option yes);
-       DEBUG_KERNEL              = yes;
-       DEBUG_DEVRES              = no;
-       DYNAMIC_DEBUG             = yes;
+diff --git a/maintainers/scripts/vanity.sh b/maintainers/scripts/vanity.sh
+index aa7d4ec967da..a6e82e039422 100755
+--- a/maintainers/scripts/vanity.sh
++++ b/maintainers/scripts/vanity.sh
+@@ -30,7 +30,7 @@ fetchGithubName () {
+         curl https://github.com/NixOS/nixpkgs/commit/"$commitid" 2>/dev/null |
+         grep committed -B10 | grep 'href="/' |
+         sed -re 's@.* href="/@@; s@".*@@' |
+-	grep -v "/commit/"
++        grep -v "/commit/"
+     )";
+     echo "$userid"
+ }
+@@ -38,7 +38,7 @@ fetchGithubName () {
+ [ -n "$NIXPKGS_GITHUB_NAME_CACHE" ] && {
+     echo "$emails" | while read email; do
+         line="$(grep "$email	" "$NIXPKGS_GITHUB_NAME_CACHE")"
+-	[ -z "$line" ] && {
++        [ -z "$line" ] && {
+             echo "$email	$(fetchGithubName "$email")" >> \
+                 "$NIXPKGS_GITHUB_NAME_CACHE"
+         }
+@@ -47,11 +47,11 @@ fetchGithubName () {
+ 
+ # For RDF
+ normalize_name () {
+-	sed -e 's/%/%25/g; s/ /%20/g; s/'\''/%27/g; s/"/%22/g; s/`/%60/g; s/\^/%5e/g; '
++    sed -e 's/%/%25/g; s/ /%20/g; s/'\''/%27/g; s/"/%22/g; s/`/%60/g; s/\^/%5e/g; '
+ }
+ 
+ denormalize_name () {
+-	sed -e 's/%20/ /g; s/%27/'\''/g; s/%22/"/g; s/%60/`/g; s/%5e/^/g; s/%25/%/g;';
++    sed -e 's/%20/ /g; s/%27/'\''/g; s/%22/"/g; s/%60/`/g; s/%5e/^/g; s/%25/%/g;';
+ }
+ 
+ n3="$(mktemp --suffix .n3)"
+@@ -75,22 +75,22 @@ echo "$maintainers" | cut -f 2 | sed -e 's@.*@<my://name/&>	<my://is-name>	<my:/
+ # Get transitive closure
+ sparql="$(nix-build '<nixpkgs>' -Q -A apache-jena --no-out-link)/bin/sparql"
+ name_list="$(
+-	"$sparql" --results=TSV --data="$n3" "
++    "$sparql" --results=TSV --data="$n3" "
+ 	select ?x ?y ?g where {
+ 	  ?x <my://can-be>+ ?y.
+ 	  ?x <my://is-name> ?g.
+         }
+ 	" | tail -n +2 |
+-	sed -re 's@<my://name/@@g; s@<my://@@g; s@>@@g;' |
+-	sort -k 2,3 -t '	'
++    sed -re 's@<my://name/@@g; s@<my://@@g; s@>@@g;' |
++    sort -k 2,3 -t '	'
+ )"
+ github_name_list="$(
+-	"$sparql" --results=TSV --data="$n3" "
++    "$sparql" --results=TSV --data="$n3" "
+ 	select ?x ?y where {
+ 	  ?x (<my://can-be>+ / <my://at-github>) ?y.
+         }
+ 	" | tail -n +2 |
+-	sed -re 's@<my://(name|github)/@@g; s@<my://@@g; s@>@@g;'
++    sed -re 's@<my://(name|github)/@@g; s@<my://@@g; s@>@@g;'
+ )"
+ 
+ # Take first spelling option for every person
+@@ -104,10 +104,10 @@ if [ -n "$NIXPKGS_GITHUB_NAME_CACHE" ]; then
+     github_adder_script="$(mktemp)"
+     echo "$github_name_list" |
+         grep -E "$(echo "$name_list_canonical" | cut -f 2 |
+-	    tr '\n' '|' )" |
+-	sort | uniq |
++        tr '\n' '|' )" |
++    sort | uniq |
+         sed -re 's/(.*)\t(.*)/s| \1$| \1\t\2|g;/' |
+-	denormalize_name > "$github_adder_script"
++    denormalize_name > "$github_adder_script"
+ else
+     github_adder_script='/dev/null'
+ fi
