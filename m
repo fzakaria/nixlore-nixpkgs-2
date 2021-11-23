@@ -1,44 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.volkszaehler: 0.3.0 -> 0.3.2
-Date: Tue, 23 Nov 2021 11:51:21 +0000
-Message-ID: <147112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.volkszaehler: 0.2.2 -> 0.3.0
+Date: Tue, 23 Nov 2021 11:51:22 +0000
+Message-ID: <147112.patch.33bff3a785e2@nixpkgs.nixlore.dev>
+In-Reply-To: <147112@nixpkgs.nixlore.dev>
+References: <147112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147112/commits/33bff3a785e2af2039bfd6b77f4ea787062f18a0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.3.2
-
-Change log: https://github.com/home-assistant-ecosystem/python-volkszaehler/releases/tag/0.3.2
-
-Fix build (https://hydra.nixos.org/build/159218463)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147112
-base-commit: 1799f8e87beb9d88c31401d53b92d245fc97857e
+ .../python-modules/volkszaehler/default.nix    | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/volkszaehler/default.nix b/pkgs/development/python-modules/volkszaehler/default.nix
+index 6bd509d7cd40..3060985655bb 100644
+--- a/pkgs/development/python-modules/volkszaehler/default.nix
++++ b/pkgs/development/python-modules/volkszaehler/default.nix
+@@ -1,17 +1,21 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+ , aiohttp
+ , async-timeout
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "volkszaehler";
+-  version = "0.2.2";
++  version = "0.3.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-1oqzhC3Yq2V30F3ilr80vKFnTmI/CdIVLuzMlIr40xI=";
++    sha256 = "sha256-eIHL4o6PxSHRnhdT8XV2YsV57B2c6xQSuOKm0VXrb0M=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -22,10 +26,12 @@ buildPythonPackage rec {
+   # no tests are present
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "volkszaehler" ];
++  pythonImportsCheck = [
++    "volkszaehler"
++  ];
+ 
+   meta = with lib; {
+-    description = "Python Wrapper for interacting with the Volkszahler API";
++    description = "Python module for interacting with the Volkszahler API";
+     homepage = "https://github.com/home-assistant-ecosystem/python-volkszaehler";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
