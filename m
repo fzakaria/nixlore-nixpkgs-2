@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] yarn2nix: handle codeload.github.com uris in IFD mode
-Date: Mon, 22 Nov 2021 21:56:22 +0000
-Message-ID: <145212.closed.1637618182@nixpkgs.nixlore.dev>
-In-Reply-To: <145212@nixpkgs.nixlore.dev>
-References: <145212@nixpkgs.nixlore.dev>
+Subject: Re: Alloy 6
+Date: Tue, 23 Nov 2021 01:32:50 +0000
+Message-ID: <145300.closed.1637631170@nixpkgs.nixlore.dev>
+In-Reply-To: <145300@nixpkgs.nixlore.dev>
+References: <145300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145212
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145300
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
