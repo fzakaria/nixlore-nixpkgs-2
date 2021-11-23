@@ -1,54 +1,61 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] clj-kondo: use buildGraalvmNativeImage
-Date: Tue, 23 Nov 2021 15:39:33 +0000
-Message-ID: <147136.patch.a277e9d45792@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] jet: use buildGraalvmNativeImage
+Date: Tue, 23 Nov 2021 15:39:34 +0000
+Message-ID: <147136.patch.3100248dbb4b@nixpkgs.nixlore.dev>
 In-Reply-To: <147136@nixpkgs.nixlore.dev>
 References: <147136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147136/commits/a277e9d457925d917f1288d3cef16665d423320e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147136/commits/3100248dbb4b47c5b4f9fbc836feab46bed87e37
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/clj-kondo/default.nix | 36 +++++---------------
- 1 file changed, 8 insertions(+), 28 deletions(-)
+ pkgs/development/tools/jet/default.nix | 53 ++++++++------------------
+ 1 file changed, 16 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/development/tools/clj-kondo/default.nix b/pkgs/development/tools/clj-kondo/default.nix
-index 97f41b0c8a7e..efb97513a300 100644
---- a/pkgs/development/tools/clj-kondo/default.nix
-+++ b/pkgs/development/tools/clj-kondo/default.nix
+diff --git a/pkgs/development/tools/jet/default.nix b/pkgs/development/tools/jet/default.nix
+index 9ba85cb8fc4f..07855f8eabe5 100644
+--- a/pkgs/development/tools/jet/default.nix
++++ b/pkgs/development/tools/jet/default.nix
 @@ -1,6 +1,6 @@
 -{ stdenv, lib, graalvm11-ce, fetchurl }:
 +{ lib, buildGraalvmNativeImage, fetchurl }:
  
 -stdenv.mkDerivation rec {
 +buildGraalvmNativeImage rec {
-   pname = "clj-kondo";
-   version = "2021.10.19";
+   pname = "jet";
+   version = "0.1.0";
  
-@@ -9,38 +9,18 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-i0OeQPZfQPUeXC/Bs84I91IahBKK6W1mFix97s8/lVA=";
+@@ -14,46 +14,25 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-mOUiKEM5tYhtpBpm7KtslyPYFsJ+Wr+4ul6Zi4aS09Q=";
    };
  
 -  dontUnpack = true;
-+  executable = "clj-kondo";
- 
+-
 -  buildInputs = [ graalvm11-ce ];
 -
 -  buildPhase = ''
 -    runHook preBuild
 -
--    # https://github.com/clj-kondo/clj-kondo/blob/v2021.10.19/script/compile#L17-L21
+-    # https://github.com/borkdude/jet/blob/v0.1.0/script/compile#L16-L29
 -    args=("-jar" "$src"
 -          "-H:CLibraryPath=${graalvm11-ce.lib}/lib"
--          # Required to build babashka on darwin. Do not remove.
+-          # Required to build jet on darwin. Do not remove.
 -          "${lib.optionalString stdenv.isDarwin "-H:-CheckToolchain"}"
+-          "-H:Name=jet"
 -          "-H:+ReportExceptionStackTraces"
+-          "-J-Dclojure.spec.skip-macros=true"
+-          "-J-Dclojure.compiler.direct-linking=true"
+-          "-H:IncludeResources=JET_VERSION"
+-          "-H:ReflectionConfigurationFiles=${reflectionJson}"
+-          "--initialize-at-build-time"
+-          "-H:Log=registerResource:"
 -          "--verbose"
 -          "--no-fallback"
+-          "--no-server"
 -          "-J-Xmx3g")
 -
 -     native-image ''${args[@]}
@@ -58,19 +65,28 @@ index 97f41b0c8a7e..efb97513a300 100644
 -
 -  installPhase = ''
 -    mkdir -p $out/bin
--    cp clj-kondo $out/bin/clj-kondo
+-    cp jet $out/bin/jet
 -  '';
++  executable = "jet";
++
 +  extraNativeImageBuildArgs = [
 +    "-H:+ReportExceptionStackTraces"
++    "-J-Dclojure.spec.skip-macros=true"
++    "-J-Dclojure.compiler.direct-linking=true"
++    "-H:IncludeResources=JET_VERSION"
++    "-H:ReflectionConfigurationFiles=${reflectionJson}"
++    "--initialize-at-build-time"
++    "-H:Log=registerResource:"
 +    "--verbose"
 +    "--no-fallback"
++    "--no-server"
 +  ];
  
    meta = with lib; {
-     description = "A linter for Clojure code that sparks joy";
-     homepage = "https://github.com/clj-kondo/clj-kondo";
+     description = "CLI to transform between JSON, EDN and Transit, powered with a minimal query language";
+     homepage = "https://github.com/borkdude/jet";
      license = licenses.epl10;
 -    platforms = graalvm11-ce.meta.platforms;
-     maintainers = with maintainers; [ jlesquembre bandresen thiagokokada ];
+     maintainers = with maintainers; [ ericdallo ];
    };
  }
