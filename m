@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [21.05] Kernel backports
-Date: Tue, 23 Nov 2021 23:11:54 +0000
-Message-ID: <147137.c977263598@nixpkgs.nixlore.dev>
-In-Reply-To: <147137@nixpkgs.nixlore.dev>
-References: <147137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] python3Packages.detect-secrets: fix several disabled tests and build on darwin
+Date: Tue, 23 Nov 2021 23:12:41 +0000
+Message-ID: <147203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147137#issuecomment-977263598
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147203
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test simple
+Bot-based backport to `release-21.11`, triggered by a label in #147155.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147203
+base-commit: 70201e3246127f2a946936efdc1c6e49a841826d
