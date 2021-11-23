@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghcWithPackages: rename withLLVM to useLLVM
-Date: Tue, 23 Nov 2021 22:20:26 +0000
-Message-ID: <147195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghcWithPackages: rename withLLVM to useLLVM
+Date: Tue, 23 Nov 2021 22:20:27 +0000
+Message-ID: <147195.patch.fda3360f4bda@nixpkgs.nixlore.dev>
+In-Reply-To: <147195@nixpkgs.nixlore.dev>
+References: <147195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147195/commits/fda3360f4bda4e50662455094fd6facde5b84707
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,38 @@ useLLVM is what we are using in the GHC derivations already -- for
 better or for worse -- so we should rename the argument here for
 consistency which we are free to do as this is purely internal at the
 moment (with overriding being impossible).
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147195
-base-commit: d442ca39dcf4095d16e46d8c56ac84fafa6788c6
+ pkgs/development/haskell-modules/with-packages-wrapper.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index e20456b86075..f7bebbc4aa07 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, ghc, llvmPackages, packages, symlinkJoin, makeWrapper
+ # Include LLVM by default if GHC doesn't have native code generation support
+ # See https://gitlab.haskell.org/ghc/ghc/-/wikis/platforms
+-, withLLVM ? !(lib.any lib.id ([
++, useLLVM ? !(lib.any lib.id ([
+     stdenv.targetPlatform.isx86
+     stdenv.targetPlatform.isPowerPC
+     stdenv.targetPlatform.isSparc
+@@ -59,7 +59,7 @@ let
+                   ([ llvmPackages.llvm ]
+                    ++ lib.optional stdenv.targetPlatform.isDarwin llvmPackages.clang);
+ in
+-if paths == [] && !withLLVM then ghc else
++if paths == [] && !useLLVM then ghc else
+ symlinkJoin {
+   # this makes computing paths from the name attribute impossible;
+   # if such a feature is needed, the real compiler name should be saved
+@@ -82,7 +82,7 @@ symlinkJoin {
+           ${lib.optionalString (ghc.isGhcjs or false)
+             ''--set NODE_PATH "${ghc.socket-io}/lib/node_modules"''
+           } \
+-          ${lib.optionalString withLLVM ''--prefix "PATH" ":" "${llvm}"''}
++          ${lib.optionalString useLLVM ''--prefix "PATH" ":" "${llvm}"''}
+       fi
+     done
+ 
