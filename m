@@ -1,15 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu: enable debug info
-Date: Tue, 23 Nov 2021 21:11:58 +0000
-Message-ID: <146961.c977172493@nixpkgs.nixlore.dev>
-In-Reply-To: <146961@nixpkgs.nixlore.dev>
-References: <146961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mindustry: unbreak
+Date: Tue, 23 Nov 2021 22:03:18 +0000
+Message-ID: <146557.c977207911@nixpkgs.nixlore.dev>
+In-Reply-To: <146557@nixpkgs.nixlore.dev>
+References: <146557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146961#issuecomment-977172493
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146557#issuecomment-977207911
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[`654d6b0453aa6eb19af0d75b0f087a97a5776da7`](https://git.qemu.org/?p=qemu.git;a=commitdiff;h=654d6b0453aa6eb19af0d75b0f087a97a5776da7) is the first bad commit
+nix-review fails with 
+```
+error: anonymous function at /home/symphorien/.cache/nixpkgs-review/pr-146557/nixpkgs/pkgs/games/mindustry/default.nix:1:1 called with unexpected argument 'jdk'
+
+       at /home/symphorien/.cache/nixpkgs-review/pr-146557/nixpkgs/lib/customisation.nix:69:16:
+
+           68|     let
+           69|       result = f origArgs;
+             |                ^
+           70|
+(use '--show-trace' to show detailed location information)
+```
