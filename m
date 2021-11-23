@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 21.11
-Date: Tue, 23 Nov 2021 20:57:07 +0000
-Message-ID: <144627.c977162952@nixpkgs.nixlore.dev>
-In-Reply-To: <144627@nixpkgs.nixlore.dev>
-References: <144627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/setup: tell libtool about library paths
+Date: Tue, 23 Nov 2021 21:32:57 +0000
+Message-ID: <144749.c977186971@nixpkgs.nixlore.dev>
+In-Reply-To: <144749@nixpkgs.nixlore.dev>
+References: <144749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144627#issuecomment-977162952
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144749#issuecomment-977186971
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Staging is a valid target for a backport, so doesn't seem logical to remove it to me.
+I've been using a Nixpkgs with this in it for a few weeks, and have built a huge number of packages in this time.  @sternenseemann gave me the okay on Matrix as well, so I think we should just try it out, especially now 21.11 has been branched.
