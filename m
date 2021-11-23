@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `steam-run`: impossible to use opencl inside
-Date: Fri, 19 Nov 2021 14:48:41 +0000
-Message-ID: <101076.c974135042@nixpkgs.nixlore.dev>
-In-Reply-To: <101076@nixpkgs.nixlore.dev>
-References: <101076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: init at v0.20.0 [major wip]
+Date: Tue, 23 Nov 2021 11:06:45 +0000
+Message-ID: <101514.c976407240@nixpkgs.nixlore.dev>
+In-Reply-To: <101514@nixpkgs.nixlore.dev>
+References: <101514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101076#issuecomment-974135042
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101514#issuecomment-976407240
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'll take a look once https://github.com/NixOS/nixpkgs/pull/145150 is in master because currently clinfo doesn't show my devices https://nixpk.gs/pr-tracker.html?pr=145150
+I'll try to get this packaged as part of #147107
