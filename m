@@ -1,41 +1,66 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] httpdirfs: init at 1.2.2
-Date: Tue, 23 Nov 2021 20:45:50 +0000
-Message-ID: <147182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] httpdirfs: init at 1.2.2
+Date: Tue, 23 Nov 2021 20:45:51 +0000
+Message-ID: <147182.patch.c7cf604170af@nixpkgs.nixlore.dev>
+In-Reply-To: <147182@nixpkgs.nixlore.dev>
+References: <147182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147182/commits/c7cf604170afbb7e6f162ea2658b68d0edfa07d3
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [HTTPDirFS](https://github.com/fangfufu/httpdirfs).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+see https://git.sbruder.de/simon/nixpkgs-overlay/commit/d408a21736f685dec0426edd0bf12fbbd229b778
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147182
-base-commit: 39cb89ef2ffcbef8d2ac2d52267ac69121a6becb
+ pkgs/tools/filesystems/httpdirfs/default.nix | 26 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/httpdirfs/default.nix
+
+diff --git a/pkgs/tools/filesystems/httpdirfs/default.nix b/pkgs/tools/filesystems/httpdirfs/default.nix
+new file mode 100644
+index 000000000000..eefde7267921
+--- /dev/null
++++ b/pkgs/tools/filesystems/httpdirfs/default.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, curl, expat, fuse, gumbo, libuuid }:
++
++stdenv.mkDerivation rec {
++  pname = "httpdirfs";
++  version = "1.2.2";
++
++  src = fetchFromGitHub {
++    owner = "fangfufu";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-IR+keGTEr1bPW6NIa7msH8DhwXrO6k1oGKdhe9Zl/pI=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ curl expat fuse gumbo libuuid ];
++
++  makeFlags = [ "prefix=${placeholder "out"}" ];
++
++  meta = with lib; {
++    description = "A FUSE filesystem for HTTP directory listings";
++    homepage = "https://github.com/fangfufu/httpdirfs";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ sbruder ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24b91291488a..ba9a7e7dce75 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6317,6 +6317,8 @@ with pkgs;
+ 
+   http-getter = callPackage ../applications/networking/flent/http-getter.nix { };
+ 
++  httpdirfs = callPackage ../tools/filesystems/httpdirfs { };
++
+   httpdump = callPackage ../tools/security/httpdump { };
+ 
+   httpie = callPackage ../tools/networking/httpie { };
