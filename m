@@ -1,53 +1,47 @@
-From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] p11-kit: fix static build
-Date: Tue, 23 Nov 2021 18:52:25 +0000
-Message-ID: <147171.patch.6fd114667d37@nixpkgs.nixlore.dev>
-In-Reply-To: <147171@nixpkgs.nixlore.dev>
-References: <147171@nixpkgs.nixlore.dev>
+Subject: Re: `python3.9-watchdog-2.1.6` testing phase fails
+Date: Tue, 23 Nov 2021 18:58:14 +0000
+Message-ID: <147170.c977019922@nixpkgs.nixlore.dev>
+In-Reply-To: <147170@nixpkgs.nixlore.dev>
+References: <147170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147171/commits/6fd114667d37ca9e4b8b951c21827234dbdd6f21
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147170#issuecomment-977019922
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/p11-kit/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
-index fb762f44a75c..e0cc1b421a8b 100644
---- a/pkgs/development/libraries/p11-kit/default.nix
-+++ b/pkgs/development/libraries/p11-kit/default.nix
-@@ -1,8 +1,8 @@
- { lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, which
--, gettext, libffi, libiconv, libtasn1, bash-completion
-+, gettext, libffi, libiconv, libtasn1, bash-completion, mesonShlibsToStaticHook
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (rec {
-   pname = "p11-kit";
-   version = "0.24.0";
- 
-@@ -21,7 +21,8 @@ stdenv.mkDerivation rec {
-   # at the same time, libtasn1 in buildInputs provides the libasn1 library
-   # to link against for the target platform.
-   # hence, libtasn1 is required in both native and build inputs.
--  nativeBuildInputs = [ meson ninja pkg-config which libtasn1 ];
-+  nativeBuildInputs = [ meson ninja pkg-config which libtasn1 gettext ] ++
-+    lib.optional (stdenv.hostPlatform.isStatic) [ mesonShlibsToStaticHook ];
-   buildInputs = [ gettext libffi libiconv libtasn1 ];
-   propagatedBuildInputs = [ bash-completion ];
- 
-@@ -58,4 +59,8 @@ stdenv.mkDerivation rec {
-     platforms = platforms.all;
-     license = licenses.bsd3;
-   };
--}
-+} // lib.optionalAttrs stdenv.hostPlatform.isStatic {
-+  postPatch = ''
-+    sed -i '/install_data(pkcs11_conf_example/,+1d' p11-kit/meson.build
-+  '';
-+})
+better error message
+```
+python3.9-watchdog> E       AssertionError: assert not ['/nix/store/93x6vyn8h1r6qricjvhnvcxmmw672w13-python3.9-pytest-6.2.5/lib/python3.9/site-packages/_pytest/threadexcepti...ead_events\n    event_buffer = os.read(self._inotify_fd, event_buffer_size)\nOSError: [Errno 9] Bad file descriptor\n']
+python3.9-watchdog> filename   = '/nix/store/93x6vyn8h1r6qricjvhnvcxmmw672w13-python3.9-pytest-6.2.5/lib/python3.9/site-packages/_pytest/threadexception.py'
+python3.9-watchdog> message    = 'Exception in thread Thread-48\n\nTraceback (most recent call last):\n  File "/nix/store/yl510xpzpr17dsarb4mammnm829bw...read_events\n    event_buffer = os.read(self._inotify_fd, event_buffer_size)\nOSError: [Errno 9] Bad file descriptor\n'
+python3.9-watchdog> recwarn    = WarningsRecorder(record=True)
+python3.9-watchdog> warning    = <warnings.WarningMessage object at 0x7ffff66672e0>
+python3.9-watchdog> warnings   = ['/nix/store/93x6vyn8h1r6qricjvhnvcxmmw672w13-python3.9-pytest-6.2.5/lib/python3.9/site-packages/_pytest/threadexcepti...ead_events\n    event_buffer = os.read(self._inotify_fd, event_buffer_size)\nOSError: [Errno 9] Bad file descriptor\n']
+python3.9-watchdog> tests/conftest.py:55: AssertionError
+python3.9-watchdog> ===Flaky Test Report===
+python3.9-watchdog> test_delayed_get passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_nondelayed_get passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_create passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_close passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_create_wrong_encoding passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_delete passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_modify passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_chmod passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_move passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_case_change passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_move_to passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_move_from passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_separate_consecutive_moves passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_delete_self passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_passing_unicode_should_give_unicode passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_recursive_on passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_recursive_off passed 1 out of the required 1 times. Success!
+python3.9-watchdog> test_file_lifecyle passed 1 out of the required 1 times. Success!
+python3.9-watchdog> ===End Flaky Test Report===
+python3.9-watchdog> =========================== short test summary info ============================
+python3.9-watchdog> ERROR tests/test_inotify_buffer.py::test_move_internal_batch - AssertionError...
+python3.9-watchdog> =================== 107 passed, 5 skipped, 1 error in 53.13s ===================
+```
