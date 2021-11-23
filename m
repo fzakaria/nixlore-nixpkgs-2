@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixops: fix dependencies
-Date: Tue, 23 Nov 2021 11:47:54 +0000
-Message-ID: <147049.c976435859@nixpkgs.nixlore.dev>
-In-Reply-To: <147049@nixpkgs.nixlore.dev>
-References: <147049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nginxMainline: enable ktls support
+Date: Tue, 23 Nov 2021 12:21:37 +0000
+Message-ID: <147027.c976459227@nixpkgs.nixlore.dev>
+In-Reply-To: <147027@nixpkgs.nixlore.dev>
+References: <147027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147049#issuecomment-976435859
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147027#issuecomment-976459227
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixops
+Small fix.
