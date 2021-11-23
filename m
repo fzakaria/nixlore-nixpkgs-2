@@ -1,15 +1,21 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.openai: init at 0.11.4
-Date: Tue, 23 Nov 2021 22:26:17 +0000
-Message-ID: <147185.c977227897@nixpkgs.nixlore.dev>
-In-Reply-To: <147185@nixpkgs.nixlore.dev>
-References: <147185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.detect-secrets: fix several disabled tests and build on darwin
+Date: Tue, 23 Nov 2021 22:31:38 +0000
+Message-ID: <147155.c977231838@nixpkgs.nixlore.dev>
+In-Reply-To: <147155@nixpkgs.nixlore.dev>
+References: <147155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147185#issuecomment-977227897
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147155#issuecomment-977231838
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff, thanks! I've gone ahead and added myself as a maintainer on both packages, and included `pythonImportsCheck`.
+Result of `nixpkgs-review pr 147155` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- checkov
+- detect-secrets (python39Packages.detect-secrets)
+- python38Packages.detect-secrets
