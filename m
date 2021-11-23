@@ -1,39 +1,23 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-fzf-tab: unstable-2021-08-05 -> unstable-2021-11-12
-Date: Tue, 23 Nov 2021 00:40:49 +0000
-Message-ID: <147072.patch.d3db4bfcb3cf@nixpkgs.nixlore.dev>
-In-Reply-To: <147072@nixpkgs.nixlore.dev>
-References: <147072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "wireguard-tools: allow system resolvconf implementation if available"
+Date: Tue, 23 Nov 2021 00:43:23 +0000
+Message-ID: <147062.c976045461@nixpkgs.nixlore.dev>
+In-Reply-To: <147062@nixpkgs.nixlore.dev>
+References: <147062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147072/commits/d3db4bfcb3cfd93a031053809bf3bfc8cf2c07b6
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147062#issuecomment-976045461
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-fzf-tab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Oh well... That didn't go to plan. Sorry. 😅 
 
-diff --git a/pkgs/shells/zsh/zsh-fzf-tab/default.nix b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-index ad1b7d3d740c..4fc092330e37 100644
---- a/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-+++ b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
-@@ -4,13 +4,13 @@ let
-   INSTALL_PATH="${placeholder "out"}/share/fzf-tab";
- in stdenv.mkDerivation rec {
-   pname = "zsh-fzf-tab";
--  version = "unstable-2021-08-05";
-+  version = "unstable-2021-11-12";
- 
-   src = fetchFromGitHub {
-     owner = "Aloxaf";
-     repo = "fzf-tab";
--    rev = "89a33154707c09789177a893e5a8ebbb131d5d3d";
--    sha256 = "1g8011ldrghbw5ibchsp0p93r31cwyx2r1z5xplksd779jw79wdx";
-+    rev = "190500bf1de6a89416e2a74470d3b5cceab102ba";
-+    sha256 = "1dipsy0s67fr47ig5559bcp1h5yn8rdjshhs8zsq7j8plvvh99qb";
-   };
- 
-   buildInputs = [ ncurses ];
+The root cause of the issue is that systemd also has a resolvconf program which is a symlink to resolvectl which obviously will not work. I assumed changing the PATH order wouldn't break anything and only improve the situation for some people to make wireguard work for them. Since @Mic92 is a maintainer of this package and in addition to that a well known and trusted community member and also @Artturin said this should improve the current situation I thought I could safely count on there knowledge about nix but mistakes happen.
+
+PS: I wouldn't mind if you could be a bit more chilled about this. Mistakes happen and the discussion in the other PR evolved around what is the perfect solution which this never claimed to be and how nix should decide on which resolvctl to use which would also require a bigger refactor and would be totally out of scope of the PR. It was supposed to be a stop gap one off hack solution to make the situation a little bit better not a perfect solution.
+
+> resume discussion on the original PR
+
+This discussion would be better held in an issue which is not closed since GitHub does not allow re-opening merged PRs and notifications for such are easily discarded if you have multiple thousands.
