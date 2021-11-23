@@ -1,24 +1,15 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sagemath (sage) should also be packaged as a python package
-Date: Tue, 23 Nov 2021 17:41:03 +0000
-Message-ID: <147158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] corrosion: fix darwin build
+Date: Tue, 23 Nov 2021 17:41:05 +0000
+Message-ID: <147141.merged.1637689265@nixpkgs.nixlore.dev>
+In-Reply-To: <147141@nixpkgs.nixlore.dev>
+References: <147141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147158
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147141
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Sagemath is already packaged as the `sage` package.
-Why? It is currently not possible to import sage inside of python, this can be useful in some cases, but is also required for `sagetex` to work.
-If anyone could make this work, it would be much appreciated.
-
-**Metadata**
-
-* homepage URL: https://www.sagemath.org/
-* source URL: https://github.com/sagemath/sage
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/147158
+Merged into release-21.11 as 4dc72e79cf33f3209ea948e403b7e35d20326b17.
