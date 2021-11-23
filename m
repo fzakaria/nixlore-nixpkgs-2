@@ -1,53 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyzerproc: 0.4.9 -> 0.4.10
-Date: Tue, 23 Nov 2021 22:39:20 +0000
-Message-ID: <147200.patch.e171a2fb9cd1@nixpkgs.nixlore.dev>
-In-Reply-To: <147200@nixpkgs.nixlore.dev>
-References: <147200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.datatable: fix for non-x86
+Date: Tue, 23 Nov 2021 22:41:57 +0000
+Message-ID: <147201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147200/commits/e171a2fb9cd10dda1d225698e8a68a8e4f01d7ad
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147201
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pyzerproc/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
+ZHF: #144627 (@NixOS/nixos-release-managers)
 
-diff --git a/pkgs/development/python-modules/pyzerproc/default.nix b/pkgs/development/python-modules/pyzerproc/default.nix
-index 99f1ac7fd099..7f726d8ae7f8 100644
---- a/pkgs/development/python-modules/pyzerproc/default.nix
-+++ b/pkgs/development/python-modules/pyzerproc/default.nix
-@@ -12,14 +12,16 @@
- 
- buildPythonPackage rec {
-   pname = "pyzerproc";
--  version = "0.4.9";
--  disabled = pythonOlder "3.6";
-+  version = "0.4.10";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "emlove";
-     repo = pname;
-     rev = version;
--    sha256 = "11bsvmvazx9gpj0w80b6wgdp41z8y2sk6bhkj3ps7grsgr59n7rz";
-+    sha256 = "sha256-sfxyHpJzYYwxLsvfJpqI6cC/CKS7Jx0vXSLL3QD9qV4=";
-   };
- 
-   postPatch = ''
-@@ -39,7 +41,9 @@ buildPythonPackage rec {
-     asynctest
-   ];
- 
--  pythonImportsCheck = [ "pyzerproc" ];
-+  pythonImportsCheck = [
-+    "pyzerproc"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library to control Zerproc Bluetooth LED smart string lights";
+Straightforward removal of an `-m64` flag which AFAIK we shouldn't need on any platform.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147201
+base-commit: e4562b5e0ac5f32415e3ecc8017b31b5d5cf46db
