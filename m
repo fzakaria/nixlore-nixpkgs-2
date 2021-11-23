@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux: enable kTLS
-Date: Tue, 23 Nov 2021 11:42:59 +0000
-Message-ID: <146983.rc755043391@nixpkgs.nixlore.dev>
+Date: Tue, 23 Nov 2021 11:52:48 +0000
+Message-ID: <146983.rc755050424@nixpkgs.nixlore.dev>
 In-Reply-To: <146983.rc754552464@nixpkgs.nixlore.dev>
 References: <146983@nixpkgs.nixlore.dev> <146983.rc754552464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146983#discussion_r755043391
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146983#discussion_r755050424
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,9 @@ Content-Transfer-Encoding: 8bit
 > +      # Kernel TLS
 > +      TLS         = whenAtLeast "4.13" yes;
 
-> If use a hardened profile, the TLS module is not automatically loaded.
-
-What do you mean by a hardened profile in this context?  A hardened kernel?
+Yes, hardened kernel + profile `<nixpkgs/nixos/modules/profiles/hardened.nix>`
+```
+  imports = [
+    <nixpkgs/nixos/modules/profiles/hardened.nix>
+  ];
+```
