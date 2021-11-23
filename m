@@ -1,17 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-language-server hangs on some systems, but not on others
-Date: Tue, 23 Nov 2021 02:08:22 +0000
-Message-ID: <145791.c976101905@nixpkgs.nixlore.dev>
-In-Reply-To: <145791@nixpkgs.nixlore.dev>
-References: <145791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 8.1.0 -> 8.1.1
+Date: Tue, 23 Nov 2021 09:22:56 +0000
+Message-ID: <145938.c976320713@nixpkgs.nixlore.dev>
+In-Reply-To: <145938@nixpkgs.nixlore.dev>
+References: <145938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145791#issuecomment-976101905
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145938#issuecomment-976320713
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am honestly no expert in regard to OS details. In general I think hls shouldn‘t hang, no matter how weird the environment it’s in. So this is probably a bug worth reporting upstream?
-Have you tried to install hls via other means (e.g. ghcup) and witnessed a different behavior?
-One possible problem I can think of would be if you have a ghc or cabal from the host system in your environment. That could cause trouble. (But still, it shouldn‘t hang.)
+Result of `nixpkgs-review pr 145938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gitkraken
