@@ -1,28 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cwcwidth: fix tests on darwin
-Date: Tue, 23 Nov 2021 07:05:46 +0000
-Message-ID: <147068.r813280367@nixpkgs.nixlore.dev>
-In-Reply-To: <147068@nixpkgs.nixlore.dev>
-References: <147068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] glm: fix aarch64-darwin build by fixing cmake warnings
+Date: Tue, 23 Nov 2021 07:07:29 +0000
+Message-ID: <147098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147068#pullrequestreview-813280367
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147098
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #147051.
 
-LGTM
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Result of nixpkgs-review pr 147068 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-
-- python38Packages.bpython
-- python38Packages.curtsies
-- python38Packages.cwcwidth
-- python39Packages.bpython
-- python39Packages.curtsies
-- python39Packages.cwcwidth
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147098
+base-commit: b026e1cf87a108dd06fe521f224fdc72fd0b013d
