@@ -1,27 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdat2img: init at unstable-2021-11-9
-Date: Tue, 23 Nov 2021 13:00:01 +0000
-Message-ID: <145206.rc755099587@nixpkgs.nixlore.dev>
-In-Reply-To: <145206.rc754370742@nixpkgs.nixlore.dev>
-References: <145206@nixpkgs.nixlore.dev> <145206.rc754370742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.natsort: 7.1.1 -> 8.0.0
+Date: Tue, 23 Nov 2021 15:40:49 +0000
+Message-ID: <145148.merged.1637682049@nixpkgs.nixlore.dev>
+In-Reply-To: <145148@nixpkgs.nixlore.dev>
+References: <145148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145206#discussion_r755099587
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145148
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/sdat2img/default.nix b/pkgs/tools/filesystems/sdat2img/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    sha256 = "sha256-NCbf9H0hoJgeDtP6cQY0H280BQqgKXv3ConZ87QixVY=";
-> +  };
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  buildCommand = ''
-> +    install -D $src/sdat2img.py $out/bin/sdat2img
-> +    wrapProgram $out/bin/sdat2img --prefix PATH : ${lib.makeBinPath [ python3 ]}
-> +  '';
-> +  meta = {
-
-done, thanks!
+Merged into master as 1a0851d083b01804c713edf902f30c2f226b0a52.
