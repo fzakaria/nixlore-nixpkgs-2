@@ -1,15 +1,23 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "kvark" <kvark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nginxMainline: enable ktls support
-Date: Tue, 23 Nov 2021 12:21:37 +0000
-Message-ID: <147027.c976459227@nixpkgs.nixlore.dev>
-In-Reply-To: <147027@nixpkgs.nixlore.dev>
-References: <147027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bikeshed: init at 3.3.2 & its dependencies
+Date: Tue, 23 Nov 2021 12:44:47 +0000
+Message-ID: <147036.rc755087606@nixpkgs.nixlore.dev>
+In-Reply-To: <147036.rc754666157@nixpkgs.nixlore.dev>
+References: <147036@nixpkgs.nixlore.dev> <147036.rc754666157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147027#issuecomment-976459227
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036#discussion_r755087606
+X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small fix.
+> diff --git a/.gitignore b/.gitignore
+> @@ -3,7 +3,7 @@
+>  .*.swp
+>  .*.swo
+>  .idea/
+> -result
+> +/result
+
+One of the added packages is called "result" and it gets gitignored with the current setting
