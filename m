@@ -1,25 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable kTLS
-Date: Tue, 23 Nov 2021 12:15:29 +0000
-Message-ID: <146983.rc755066100@nixpkgs.nixlore.dev>
-In-Reply-To: <146983.rc754552464@nixpkgs.nixlore.dev>
-References: <146983@nixpkgs.nixlore.dev> <146983.rc754552464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/invoiceplane: Init module and package for InvoicePlane at 1.5.11
+Date: Tue, 23 Nov 2021 12:39:54 +0000
+Message-ID: <146909.rc755083908@nixpkgs.nixlore.dev>
+In-Reply-To: <146909.rc753858378@nixpkgs.nixlore.dev>
+References: <146909@nixpkgs.nixlore.dev> <146909.rc753858378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146983#discussion_r755066100
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146909#discussion_r755083908
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -213,6 +213,10 @@ let
->        MPTCP           = whenAtLeast "5.6" yes;
->        MPTCP_IPV6      = whenAtLeast "5.6" yes;
->        INET_MPTCP_DIAG = whenAtLeast "5.9" (mkDefault module);
+> diff --git a/pkgs/servers/web-apps/invoiceplane/default.nix b/pkgs/servers/web-apps/invoiceplane/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    owner = "InvoicePlane";
+> +    repo = "InvoicePlane";
+> +    rev = "v${version}";
+> +    sha256 = "0cnkgp4kirsp63yipb8n1f6x3fjmyb7zjgx6sij9cpsg924sf6nx";
+> +  };
 > +
-> +      # Kernel TLS
-> +      TLS         = whenAtLeast "4.13" yes;
+> +  installPhase = ''
+> +    mkdir -p $out/share/invoiceplane
 
-I do it myself.
-I would like the module to be automatically activated for other users, if there is support from the software.
+Guess that's better to put everything in $out. Even though Dokuwiki and Wordpress are doing it like this.
