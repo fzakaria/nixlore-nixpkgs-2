@@ -1,30 +1,51 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "io12" <io12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cwcwidth: fix tests on darwin
-Date: Tue, 23 Nov 2021 03:29:42 +0000
-Message-ID: <147068.c976132075@nixpkgs.nixlore.dev>
-In-Reply-To: <147068@nixpkgs.nixlore.dev>
-References: <147068@nixpkgs.nixlore.dev>
+Subject: Failure building pkgsCross.aarch64-android-prebuilt.bash
+Date: Tue, 23 Nov 2021 03:37:55 +0000
+Message-ID: <147084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147068#issuecomment-976132075
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147084
+X-GitHub-Login: io12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147068` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+When cross compiling bash for aarch64-android-prebuilt, the build fails.
 
-  2 packages marked as broken and skipped:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-build '<nixpkgs>' -A pkgsCross.aarch64-android-prebuilt.bash`
+2. Observe error
 
-- python38Packages.bpython
-- python39Packages.bpython
+### Expected behavior
+The build should succeed.
 
-  2 packages failed to build:
+### Additional context
+Output log: https://paste.rs/mnq
 
-- python38Packages.curtsies
-- python39Packages.curtsies
+### Notify maintainers
 
-  2 packages built:
+@dtzWill
 
-- python38Packages.cwcwidth
-- python39Packages.cwcwidth
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.0-9-amd64, Debian GNU/Linux, 11 (bullseye)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(user): `"nixpkgs-21.11pre333180.98747f27ecf"`
+ - channels(root): `"nixpkgs-21.11pre332724.73f81a044cf"`
+ - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: [pkgsCross.aarch64-android-prebuilt.bash]
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147084
