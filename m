@@ -1,15 +1,17 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "dmayle" <dmayle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hilbish: 0.6.1 -> 0.7.1
-Date: Tue, 23 Nov 2021 06:39:52 +0000
-Message-ID: <147082.c976201821@nixpkgs.nixlore.dev>
-In-Reply-To: <147082@nixpkgs.nixlore.dev>
-References: <147082@nixpkgs.nixlore.dev>
+Subject: Re: steam fails to install on fresh build on nixos 21.05 and on nixos unstable
+Date: Tue, 23 Nov 2021 06:44:35 +0000
+Message-ID: <147075.c976203750@nixpkgs.nixlore.dev>
+In-Reply-To: <147075@nixpkgs.nixlore.dev>
+References: <147075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147082#issuecomment-976201821
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147075#issuecomment-976203750
+X-GitHub-Login: dmayle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the built binary works and starts the Lua shell.
+No overlay, this is a fresh install.  This is my config:
+https://pastebin.com/FkQ2s9Vg
+https://pastebin.com/1Ng11eqs
