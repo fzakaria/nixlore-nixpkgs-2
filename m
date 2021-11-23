@@ -1,42 +1,17 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.holoviews: remove optional dependencies
-Date: Tue, 23 Nov 2021 17:34:51 +0000
-Message-ID: <147157.patch.1527df51c4c1@nixpkgs.nixlore.dev>
-In-Reply-To: <147157@nixpkgs.nixlore.dev>
-References: <147157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: enable nvidiaWayland by default
+Date: Tue, 23 Nov 2021 17:35:29 +0000
+Message-ID: <147153.c976905555@nixpkgs.nixlore.dev>
+In-Reply-To: <147153@nixpkgs.nixlore.dev>
+References: <147153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147157/commits/1527df51c4c16da0db0ee5eae0626b7490c32d3d
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147153#issuecomment-976905555
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was bringing in gdb as a transitive dependency, which is big.
----
- pkgs/development/python-modules/holoviews/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+I don't think so, there might be some more polishing up to do so I would prefer this change to be only on unstable for the time being.
 
-diff --git a/pkgs/development/python-modules/holoviews/default.nix b/pkgs/development/python-modules/holoviews/default.nix
-index a95d4816c497..e68499940ae6 100644
---- a/pkgs/development/python-modules/holoviews/default.nix
-+++ b/pkgs/development/python-modules/holoviews/default.nix
-@@ -25,16 +25,11 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     colorcet
--    param
-     numpy
--    pyviz-comms
--    ipython
--    notebook
-     pandas
--    matplotlib
--    bokeh
--    scipy
-     panel
-+    param
-+    pyviz-comms
-   ];
- 
-   # tests not fully included with pypi release
+I have noticed some issues with electron for example but havent been able to diagnose that.
