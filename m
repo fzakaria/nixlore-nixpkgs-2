@@ -1,27 +1,59 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add flutter support to nixpkgs
+Subject: [PATCH 1/1] lucene: remove builder.sh
 Date: Tue, 23 Nov 2021 11:52:06 +0000
-Message-ID: <147107.rc755049923@nixpkgs.nixlore.dev>
-In-Reply-To: <147107.rc755037954@nixpkgs.nixlore.dev>
-References: <147107@nixpkgs.nixlore.dev> <147107.rc755037954@nixpkgs.nixlore.dev>
+Message-ID: <147113.patch.cb30fd980bdb@nixpkgs.nixlore.dev>
+In-Reply-To: <147113@nixpkgs.nixlore.dev>
+References: <147113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147107#discussion_r755049923
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147113/commits/cb30fd980bdb8b0334fb0a06cea14511bba0d4f3
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/fluttertest.nix b/fluttertest.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    sha256 = "la+D8ifDQKJFYDuHZas1mjSqaZgz+jqKag7xhDIk2CM=";
-> +    fetchSubmodules = false;
-> +  };
-> +
-> +  sourceRoot = "source/packages/ubuntu_desktop_installer";
-> +}
-> +
-> +) {}
+---
+ pkgs/development/libraries/java/lucene/builder.sh  |  6 ------
+ pkgs/development/libraries/java/lucene/default.nix | 10 ++++++----
+ 2 files changed, 6 insertions(+), 10 deletions(-)
+ delete mode 100755 pkgs/development/libraries/java/lucene/builder.sh
 
-I know, but it's in the pr desc for testing, as otherwise how would you test it (as in the reviewer that wants to test, not me)? I'm currently packaging another app that makes sense to be in nixpkgs, but that's still WIP
+diff --git a/pkgs/development/libraries/java/lucene/builder.sh b/pkgs/development/libraries/java/lucene/builder.sh
+deleted file mode 100755
+index d95feb5eeb44..000000000000
+--- a/pkgs/development/libraries/java/lucene/builder.sh
++++ /dev/null
+@@ -1,6 +0,0 @@
+-set -e
+-source $stdenv/setup
+-
+-tar zxvf $src
+-mkdir -p $out
+-mv $name/* $out
+diff --git a/pkgs/development/libraries/java/lucene/default.nix b/pkgs/development/libraries/java/lucene/default.nix
+index 417c7b969000..9791c0ee4556 100644
+--- a/pkgs/development/libraries/java/lucene/default.nix
++++ b/pkgs/development/libraries/java/lucene/default.nix
+@@ -1,16 +1,18 @@
+-{lib, stdenv, fetchurl} :
++{ lib, stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "lucene";
+   version = "1.4.3";
+ 
+-  builder = ./builder.sh;
+-
+   src = fetchurl {
+-    url = "https://archive.apache.org/dist/jakarta/lucene/${pname}-${version}.tar.gz";
++    url = "https://archive.apache.org/dist/jakarta/lucene/lucene-${version}.tar.gz";
+     sha256 = "1mxaxg65f7v8n60irjwm24v7hcisbl0srmpvcy1l4scs6rjj1awh";
+   };
+ 
++  buildCommand = ''
++    cp -r . $out/
++  '';
++
+   meta = with lib; {
+     description = "Java full-text search engine";
+     platforms = platforms.unix;
