@@ -1,17 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Kernels 2021-11-21
-Date: Tue, 23 Nov 2021 11:37:55 +0000
-Message-ID: <146868.c976429643@nixpkgs.nixlore.dev>
-In-Reply-To: <146868@nixpkgs.nixlore.dev>
-References: <146868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable kTLS
+Date: Tue, 23 Nov 2021 11:42:59 +0000
+Message-ID: <146983.rc755043391@nixpkgs.nixlore.dev>
+In-Reply-To: <146983.rc754552464@nixpkgs.nixlore.dev>
+References: <146983@nixpkgs.nixlore.dev> <146983.rc754552464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146868#issuecomment-976429643
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146983#discussion_r755043391
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since noone backported it for a while, I wouldn't start with it now. But since it was updated independently I'd like to raise the question whether this should be part of the update script or not (in the end I'm interested in having a semi-automated backport mechanism).
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -213,6 +213,10 @@ let
+>        MPTCP           = whenAtLeast "5.6" yes;
+>        MPTCP_IPV6      = whenAtLeast "5.6" yes;
+>        INET_MPTCP_DIAG = whenAtLeast "5.9" (mkDefault module);
+> +
+> +      # Kernel TLS
+> +      TLS         = whenAtLeast "4.13" yes;
 
-cc @Mic92
+> If use a hardened profile, the TLS module is not automatically loaded.
+
+What do you mean by a hardened profile in this context?  A hardened kernel?
