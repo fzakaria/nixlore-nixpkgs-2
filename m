@@ -1,29 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable kTLS
-Date: Tue, 23 Nov 2021 11:52:48 +0000
-Message-ID: <146983.rc755050424@nixpkgs.nixlore.dev>
-In-Reply-To: <146983.rc754552464@nixpkgs.nixlore.dev>
-References: <146983@nixpkgs.nixlore.dev> <146983.rc754552464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.responses: 0.15.0 -> 0.16.0
+Date: Tue, 23 Nov 2021 11:53:07 +0000
+Message-ID: <146701.merged.1637668387@nixpkgs.nixlore.dev>
+In-Reply-To: <146701@nixpkgs.nixlore.dev>
+References: <146701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146983#discussion_r755050424
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146701
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -213,6 +213,10 @@ let
->        MPTCP           = whenAtLeast "5.6" yes;
->        MPTCP_IPV6      = whenAtLeast "5.6" yes;
->        INET_MPTCP_DIAG = whenAtLeast "5.9" (mkDefault module);
-> +
-> +      # Kernel TLS
-> +      TLS         = whenAtLeast "4.13" yes;
-
-Yes, hardened kernel + profile `<nixpkgs/nixos/modules/profiles/hardened.nix>`
-```
-  imports = [
-    <nixpkgs/nixos/modules/profiles/hardened.nix>
-  ];
-```
+Merged into staging as 28f38d0a0eb26fa16213631dfd826b6635053038.
