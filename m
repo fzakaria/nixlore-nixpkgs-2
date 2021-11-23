@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should we package the Discourse Beta branch?
-Date: Tue, 23 Nov 2021 12:04:00 +0000
-Message-ID: <146308.c976446543@nixpkgs.nixlore.dev>
-In-Reply-To: <146308@nixpkgs.nixlore.dev>
-References: <146308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-brother-hll2350dw: init at 4.0.0-1
+Date: Tue, 23 Nov 2021 12:52:32 +0000
+Message-ID: <146417.merged.1637671952@nixpkgs.nixlore.dev>
+In-Reply-To: <146417@nixpkgs.nixlore.dev>
+References: <146417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146308#issuecomment-976446543
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146417
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fine with packaging Beta instead, since that seems to be what most other projects would consider their stable version anyway. I don't see any reason to package both - that would be a lot of work and would potentially require version checking in the module, etc.
+Merged into master as c6e22b597b7e5abf69170ac7ae8ba73456e60a30.
