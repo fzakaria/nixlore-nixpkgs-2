@@ -1,38 +1,51 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.numpy: remove unneeded patch
-Date: Tue, 23 Nov 2021 06:05:56 +0000
-Message-ID: <147096.patch.0c260d13ae20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.luftdaten: 0.6.5 -> 0.7.0
+Date: Tue, 23 Nov 2021 06:05:57 +0000
+Message-ID: <147096.patch.9f112601cd3f@nixpkgs.nixlore.dev>
 In-Reply-To: <147096@nixpkgs.nixlore.dev>
 References: <147096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147096/commits/0c260d13ae207c2311f3ee149cd644608fa428aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147096/commits/9f112601cd3f84400714c9c06675e4fd47b77d4e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch was already merged upstream, no longer relevant
 ---
- pkgs/development/python-modules/numpy/default.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ .../python-modules/luftdaten/default.nix          | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index ce75f42c20ca..fef5dfb163bd 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -50,13 +50,7 @@ in buildPythonPackage rec {
-     sha256 = "423216d8afc5923b15df86037c6053bf030d15cc9e3224206ef868c2d63dd6dc";
+diff --git a/pkgs/development/python-modules/luftdaten/default.nix b/pkgs/development/python-modules/luftdaten/default.nix
+index 71daa4bdbfa4..88c8edc5fc13 100644
+--- a/pkgs/development/python-modules/luftdaten/default.nix
++++ b/pkgs/development/python-modules/luftdaten/default.nix
+@@ -1,17 +1,24 @@
+-{ lib, buildPythonPackage, isPy3k, fetchPypi, aiohttp, async-timeout }:
++{ lib, buildPythonPackage, isPy3k, fetchPypi, httpx }:
+ 
+ buildPythonPackage rec {
+   pname = "luftdaten";
+-  version = "0.6.5";
++  version = "0.7.0";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-5SFb+psULyg9UKVY3oJPNLF3TGS/W+Bxoj79iTzReL4=";
++    sha256 = "sha256-D1eMZ8lvqgW0u9DvzSR2wkoMu1aXUchbckhfTTAwH1I=";
    };
  
--  patches = [
--    # fix https://github.com/numpy/numpy/issues/19624
--    (fetchpatch {
--      url = "https://github.com/numpy/numpy/commit/ae279066d6bd253e8675428fac8946938b8d48d9.diff";
--      sha256 = "sha256-q8SoF/pMzLI4zYCx2YAZzR31cARlZXerNnBSevBO5pE=";
--    })
--  ] ++ lib.optionals python.hasDistutilsCxxPatch [
-+  patches = lib.optionals python.hasDistutilsCxxPatch [
-     # We patch cpython/distutils to fix https://bugs.python.org/issue1222585
-     # Patching of numpy.distutils is needed to prevent it from undoing the
-     # patch to distutils.
+-  propagatedBuildInputs = [ aiohttp async-timeout ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "httpx>=0.20.0,<0.21.0" "httpx"
++  '';
++
++  propagatedBuildInputs = [
++    httpx
++  ];
+ 
+   # No tests implemented
+   doCheck = false;
