@@ -1,75 +1,25 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stayrtr: init at 0.3.0
-Date: Tue, 23 Nov 2021 17:50:06 +0000
-Message-ID: <147159.patch.8039e186a10f@nixpkgs.nixlore.dev>
-In-Reply-To: <147159@nixpkgs.nixlore.dev>
-References: <147159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.21.1 -> 4.22.0
+Date: Tue, 23 Nov 2021 17:51:19 +0000
+Message-ID: <147087.c976933890@nixpkgs.nixlore.dev>
+In-Reply-To: <147087@nixpkgs.nixlore.dev>
+References: <147087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147159/commits/8039e186a10fb8e1540b6b2619d8d90a6eed1dcd
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147087#issuecomment-976933890
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/stayrtr/default.nix | 36 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/servers/stayrtr/default.nix
+Backport failed for `staging-21.11`, because it was unable to create/access the git worktree directory.
 
-diff --git a/pkgs/servers/stayrtr/default.nix b/pkgs/servers/stayrtr/default.nix
-new file mode 100644
-index 000000000000..cee68bd2f61b
---- /dev/null
-+++ b/pkgs/servers/stayrtr/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGoModule
-+, stayrtr
-+, testVersion
-+}:
-+
-+buildGoModule rec {
-+  pname = "stayrtr";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "bgp";
-+    repo = "stayrtr";
-+    rev = "v${version}";
-+    sha256 = "10ndb8p7znnjycwg56m63gzqf9zc6lq9mcvz4n48j0c4il5xyn8x";
-+  };
-+  vendorSha256 = "1nwrzbpqycr4ixk8a90pgaxcwakv5nlfnql6hmcc518qrva198wp";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${version}"
-+  ];
-+
-+  passthru.tests.version = testVersion {
-+    package = stayrtr;
-+  };
-+
-+  meta = with lib; {
-+    description = "Simple RPKI-To-Router server. (Hard fork of GoRTR)";
-+    homepage = "https://github.com/bgp/stayrtr/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ _0x4A6F ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eaf92ebfeffa..cf107454f808 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33668,6 +33668,8 @@ with pkgs;
- 
-   gortr = callPackage ../servers/gortr {};
- 
-+  stayrtr = callPackage ../servers/stayrtr {};
-+
-   sentencepiece = callPackage ../development/libraries/sentencepiece {};
- 
-   kcli = callPackage ../development/tools/kcli {};
+Please cherry-pick the changes locally.
+```bash
+git fetch origin staging-21.11
+git worktree add -d .worktree/backport-147087-to-staging-21.11 origin/staging-21.11
+cd .worktree/backport-147087-to-staging-21.11
+git checkout -b backport-147087-to-staging-21.11
+ancref=$(git merge-base 57be0c5d9650a5c3970439ba7a1f4a017cd98cc0 fff44a9c1a1c7fa5c103ea9535dec71ed622f305)
+git cherry-pick -x $ancref..fff44a9c1a1c7fa5c103ea9535dec71ed622f305
+```
