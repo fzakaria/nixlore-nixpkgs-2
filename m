@@ -1,65 +1,43 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] Revert "vmTools: Make msize larger to silence warning"
-Date: Tue, 23 Nov 2021 20:32:03 +0000
-Message-ID: <147180.patch.d31f81bf30b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] Revert "nixos/tests/installer: increase memorySize to 3G"
+Date: Tue, 23 Nov 2021 20:32:04 +0000
+Message-ID: <147180.patch.4d90678284e7@nixpkgs.nixlore.dev>
 In-Reply-To: <147180@nixpkgs.nixlore.dev>
 References: <147180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147180/commits/d31f81bf30b17a8835c1a4f8ab8981dae43d729f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147180/commits/4d90678284e74fbb7a19e25922d20c9319feebe5
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit ecf388e90b68e1437e124a02a4a7c44f71eaf342.
+This reverts commit 03e8e5848be209ddffa968ebe9de4dafb76bbf4e.
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 2 +-
- pkgs/build-support/vm/default.nix        | 9 ++-------
- 2 files changed, 3 insertions(+), 8 deletions(-)
+ nixos/tests/installer.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 493c407222f7..91356ac1d984 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -306,7 +306,7 @@ in
-     virtualisation.msize =
-       mkOption {
-         type = types.ints.positive;
--        default = pkgs.vmTools.default9PMsizeBytes;
-+        default = 16384;
-         description =
-           ''
-             The msize (maximum packet size) option passed to 9p file systems, in
-diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 91429bdbea26..7b517333d9e3 100644
---- a/pkgs/build-support/vm/default.nix
-+++ b/pkgs/build-support/vm/default.nix
-@@ -110,7 +110,7 @@ rec {
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 0748a74ee176..1ff3dc76f4b6 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -76,8 +76,8 @@ let
+       def assemble_qemu_flags():
+           flags = "-cpu max"
+           ${if (system == "x86_64-linux" || system == "i686-linux")
+-            then ''flags += " -m 1500"''
+-            else ''flags += " -m 1000 -enable-kvm -machine virt,gic-version=host"''
++            then ''flags += " -m 1024"''
++            else ''flags += " -m 768 -enable-kvm -machine virt,gic-version=host"''
+           }
+           return flags
  
-     echo "mounting Nix store..."
-     mkdir -p /fs${storeDir}
--    mount -t 9p store /fs${storeDir} -o trans=virtio,version=9p2000.L,cache=loose,msize=${toString default9PMsizeBytes}
-+    mount -t 9p store /fs${storeDir} -o trans=virtio,version=9p2000.L,cache=loose
+@@ -288,7 +288,7 @@ let
+           # builds stuff in the VM, needs more juice
+           virtualisation.diskSize = 8 * 1024;
+           virtualisation.cores = 8;
+-          virtualisation.memorySize = 3096;
++          virtualisation.memorySize = 2048;
  
-     mkdir -p /fs/tmp /fs/run /fs/var
-     mount -t tmpfs -o "mode=1777" none /fs/tmp
-@@ -119,7 +119,7 @@ rec {
- 
-     echo "mounting host's temporary directory..."
-     mkdir -p /fs/tmp/xchg
--    mount -t 9p xchg /fs/tmp/xchg -o trans=virtio,version=9p2000.L,msize=${toString default9PMsizeBytes}
-+    mount -t 9p xchg /fs/tmp/xchg -o trans=virtio,version=9p2000.L
- 
-     mkdir -p /fs/proc
-     mount -t proc none /fs/proc
-@@ -1174,9 +1174,4 @@ rec {
-      `debDistros' sets. */
-   diskImages = lib.mapAttrs (name: f: f {}) diskImageFuns;
- 
--  # The default 9P msize value is 8 KiB, which according to QEMU is
--  # insufficient and would degrade performance.
--  # See: https://wiki.qemu.org/Documentation/9psetup#msize
--  # Use 500 KiB as a conservative default, see also https://github.com/NixOS/nixpkgs/pull/142577#issuecomment-953848731
--  default9PMsizeBytes = 512000;
- }
+           # Use a small /dev/vdb as the root disk for the
+           # installer. This ensures the target disk (/dev/vda) is
