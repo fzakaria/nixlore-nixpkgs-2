@@ -1,17 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixops: fix dependencies
-Date: Tue, 23 Nov 2021 05:44:24 +0000
-Message-ID: <147049.r813244835@nixpkgs.nixlore.dev>
-In-Reply-To: <147049@nixpkgs.nixlore.dev>
-References: <147049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pympress: 1.6.3 -> 1.7.0
+Date: Tue, 23 Nov 2021 06:40:12 +0000
+Message-ID: <147046.c976201948@nixpkgs.nixlore.dev>
+In-Reply-To: <147046@nixpkgs.nixlore.dev>
+References: <147046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147049#pullrequestreview-813244835
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147046#issuecomment-976201948
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 147046` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+  1 package built:
+
+- pympress
