@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] asusctl: init and nixos/asusd: init
-Date: Tue, 23 Nov 2021 12:56:33 +0000
-Message-ID: <146751.rc755096948@nixpkgs.nixlore.dev>
-In-Reply-To: <146751.rc754724092@nixpkgs.nixlore.dev>
-References: <146751@nixpkgs.nixlore.dev> <146751.rc754724092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/invoiceplane: Init module and package for InvoicePlane at 1.5.11
+Date: Tue, 23 Nov 2021 13:04:30 +0000
+Message-ID: <146909.rc755103036@nixpkgs.nixlore.dev>
+In-Reply-To: <146909.rc753857979@nixpkgs.nixlore.dev>
+References: <146909@nixpkgs.nixlore.dev> <146909.rc753857979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146751#discussion_r755096948
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146909#discussion_r755103036
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/asusd.nix b/nixos/modules/services/misc/asusd.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/nixos/modules/services/web-apps/invoiceplane.nix b/nixos/modules/services/web-apps/invoiceplane.nix
+> @@ -0,0 +1,206 @@
 > [...]
-> +  cfg = config.services.asusd;
-> +  tomlFormat = pkgs.formats.toml {};
-> +in
-> +{
-> +  options = {
-> +    services.asusd = {
-> +      enable = mkEnableOption ''
-> +        Provides an interface for rootless control of some system functions most users wish to control such as fan speeds, keyboard LEDs, graphics modes.
+> +      }
+> +    )) eachSite;
+> +
+> +  }
+> +
+> +  {
+> +    systemd.tmpfiles.rules = flatten (mapAttrsToList (hostName: cfg: [
+> +      "d '${stateDir hostName}' 0750 ${user} ${webserver.group} - -"
 
-Sorry you still need to drop the trailing period! Sometimes `mkEnableOption` is more confusing than the value it provides...
+I'll have to symlink the stateDir, not yet implemented :)
