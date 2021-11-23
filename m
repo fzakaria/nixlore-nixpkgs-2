@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixops: fix dependencies
-Date: Tue, 23 Nov 2021 00:59:18 +0000
-Message-ID: <147049.rc754740730@nixpkgs.nixlore.dev>
-In-Reply-To: <147049.rc754738883@nixpkgs.nixlore.dev>
-References: <147049@nixpkgs.nixlore.dev> <147049.rc754738883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: Fix aarch64-darwin build
+Date: Tue, 23 Nov 2021 01:03:59 +0000
+Message-ID: <147043.c976074163@nixpkgs.nixlore.dev>
+In-Reply-To: <147043@nixpkgs.nixlore.dev>
+References: <147043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147049#discussion_r754740730
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147043#issuecomment-976074163
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/construct/2.10.54.nix b/pkgs/development/python-modules/construct/2.10.54.nix
-> @@ -14,9 +14,20 @@ buildPythonPackage rec {
-> [...]
-> +    "tests/test_compiler.py"
-> +  ];
-> +
-> +  disabledTests = [
-> +    "test_timestamp"
-> +  ] ++ (lib.optionals stdenv.isDarwin [
-> +    "test_multiprocessing"
-> +  ]);
-
-True. I have to remember they're only needed for `with`.
+@ofborg build ocaml
