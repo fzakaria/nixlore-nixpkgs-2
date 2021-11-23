@@ -1,33 +1,20 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] gtk4.updateScript: correct policy
-Date: Tue, 23 Nov 2021 15:14:55 +0000
-Message-ID: <147133.patch.4304d1e8524d@nixpkgs.nixlore.dev>
-In-Reply-To: <147133@nixpkgs.nixlore.dev>
-References: <147133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] flatpak-builder: 1.0.14 -> 1.2.0
+Date: Tue, 23 Nov 2021 15:25:56 +0000
+Message-ID: <147134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147133/commits/4304d1e8524d8752028e14582c3d127a5f3f1e64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147134
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.5.0 is unstable
+Bot-based backport to `release-21.11`, triggered by a label in #143672.
 
-(cherry picked from commit ad4ff3050df5292d8ab39e159dbe0f999a641d5a)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/development/libraries/gtk/4.x.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-index 5a61b78d85a8..d763c99882e0 100644
---- a/pkgs/development/libraries/gtk/4.x.nix
-+++ b/pkgs/development/libraries/gtk/4.x.nix
-@@ -216,6 +216,7 @@ stdenv.mkDerivation rec {
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = "gtk";
-+      versionPolicy = "odd-unstable";
-       attrPath = "gtk4";
-     };
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/147134
+base-commit: c6702166a675c64659dc9b48c7095856c52bccac
