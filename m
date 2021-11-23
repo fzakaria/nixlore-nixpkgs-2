@@ -1,51 +1,41 @@
-From: "io12" <io12@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Failure building pkgsCross.aarch64-android-prebuilt.bash
-Date: Tue, 23 Nov 2021 03:37:55 +0000
-Message-ID: <147084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.total-connect-client: 2021.11.4 -> 2021.11.5
+Date: Tue, 23 Nov 2021 03:44:21 +0000
+Message-ID: <147085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147084
-X-GitHub-Login: io12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147085
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When cross compiling bash for aarch64-android-prebuilt, the build fails.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-build '<nixpkgs>' -A pkgsCross.aarch64-android-prebuilt.bash`
-2. Observe error
+###### Motivation for this change
+https://github.com/craigjmidwinter/total-connect-client/releases/tag/2021.11.5
 
-### Expected behavior
-The build should succeed.
+###### Things done
 
-### Additional context
-Output log: https://paste.rs/mnq
-
-### Notify maintainers
-
-@dtzWill
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.0-9-amd64, Debian GNU/Linux, 11 (bullseye)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(user): `"nixpkgs-21.11pre333180.98747f27ecf"`
- - channels(root): `"nixpkgs-21.11pre332724.73f81a044cf"`
- - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: [pkgsCross.aarch64-android-prebuilt.bash]
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147084
+GitHub: https://github.com/NixOS/nixpkgs/pull/147085
+base-commit: 67e5945d357ffa2d9bf7aa40fa59ddfd99513f12
