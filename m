@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreoffice: replace `openjdk` runtime-input with minimal JRE
-Date: Tue, 23 Nov 2021 18:27:02 +0000
-Message-ID: <147167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice: replace `openjdk` runtime-input with minimal JRE
+Date: Tue, 23 Nov 2021 18:27:03 +0000
+Message-ID: <147167.patch.2f9426ad8312@nixpkgs.nixlore.dev>
+In-Reply-To: <147167@nixpkgs.nixlore.dev>
+References: <147167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147167/commits/2f9426ad8312101f4e84bcc4e28860695d28005f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Previously, `pkgs.libreoffice` had a total closure-size of 2.4GB where
 `pkgs.openjdk` was a significant part:
@@ -35,29 +35,67 @@ from `pkgs.openjdk`):
 
     $ nix path-info ./result -Sh
     /nix/store/zv34xijv64k7sz7rv50g3v6y59qg7p8k-libreoffice-7.1.7.2	   1.7G
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147167
-base-commit: e8ecc402a5ec3140a8484608fdecc01462af11f3
+ pkgs/applications/office/libreoffice/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 2ed4750b30d8..8572ff15c1db 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -2,7 +2,7 @@
+ , IOCompress, zlib, libjpeg, expat, freetype, libwpd
+ , libxml2, db, curl, fontconfig, libsndfile, neon
+ , bison, flex, zip, unzip, gtk3, libmspack, getopt, file, cairo, which
+-, icu, boost, jdk, ant, cups, xorg, fontforge
++, icu, boost, jdk, ant, cups, xorg, fontforge, jre_minimal
+ , openssl, gperf, cppunit, poppler, util-linux
+ , librsvg, libGLU, libGL, bsh, CoinMP, libwps, libabw, libmysqlclient
+ , autoconf, automake, openldap, bash, hunspell, librdf_redland, nss, nspr
+@@ -24,6 +24,10 @@
+ assert builtins.elem variant [ "fresh" "still" ];
+ 
+ let
++  jre' = jre_minimal.override {
++    modules = [ "java.base" "java.desktop" ];
++  };
++
+   importVariant = f: import (./. + "/src-${variant}/${f}");
+ 
+   primary-src = importVariant "primary.nix" { inherit fetchurl; };
+@@ -318,7 +322,6 @@ in (mkDrv rec {
+     "--enable-dbus"
+     "--enable-release-build"
+     "--enable-epm"
+-    "--with-jdk-home=${jdk.home}"
+     "--with-ant-home=${ant}/lib/ant"
+     "--with-system-cairo"
+     "--with-system-libs"
+@@ -379,7 +382,7 @@ in (mkDrv rec {
+   '';
+ 
+   nativeBuildInputs = [
+-    gdb fontforge autoconf automake bison pkg-config libtool
++    gdb fontforge autoconf automake bison pkg-config libtool jdk
+   ] ++ lib.optional (!kdeIntegration) wrapGAppsHook
+     ++ lib.optional kdeIntegration wrapQtAppsHook;
+ 
+@@ -387,7 +390,7 @@ in (mkDrv rec {
+     [ ant ArchiveZip boost box2d cairo clucene_core
+       IOCompress cppunit cups curl db dbus-glib expat file flex fontconfig
+       freetype getopt gperf gtk3
+-      hunspell icu jdk lcms libcdr libexttextcat unixODBC libjpeg
++      hunspell icu jre' lcms libcdr libexttextcat unixODBC libjpeg
+       libmspack librdf_redland librsvg libsndfile libvisio libwpd libwpg libX11
+       libXaw libXext libXi libXinerama libxml2 libxslt libXtst
+       libXdmcp libpthreadstubs libGLU libGL mythes
+@@ -407,7 +410,8 @@ in (mkDrv rec {
+     ++ lib.optional kdeIntegration [ qtbase qtx11extras kcoreaddons kio ];
+ 
+   passthru = {
+-    inherit srcs jdk;
++    inherit srcs;
++    jdk = jre';
+   };
+ 
+   requiredSystemFeatures = [ "big-parallel" ];
