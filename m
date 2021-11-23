@@ -1,15 +1,23 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "dudebout" <dudebout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.47.0 -> 1.47.1
-Date: Tue, 23 Nov 2021 12:35:45 +0000
-Message-ID: <147118.closed.1637670945@nixpkgs.nixlore.dev>
-In-Reply-To: <147118@nixpkgs.nixlore.dev>
-References: <147118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Documentation improvements for the CMake infrastructure
+Date: Tue, 23 Nov 2021 12:41:27 +0000
+Message-ID: <147119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147118
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147119
+X-GitHub-Login: dudebout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+* Fix a couple typos
+* Capitalize CMake, Ninja, and Make when used as project names
+* Clarify that CMAKE_ environment variable setting cannot be disabled
+* Explain why it is sufficient to override configurePhase
+* Explain how Ninja comes into play in a CMake project
+* Note the interaction between the Ninja and CMake setup hooks for disabling
+  purposes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147119
+base-commit: 62bec695652cf60a6d3de96075b7b33413d6ec99
