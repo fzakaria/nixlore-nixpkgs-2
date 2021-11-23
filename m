@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcWithPackages: rename withLLVM to useLLVM
-Date: Tue, 23 Nov 2021 22:20:38 +0000
-Message-ID: <147195.c977223366@nixpkgs.nixlore.dev>
-In-Reply-To: <147195@nixpkgs.nixlore.dev>
-References: <147195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.openai: init at 0.11.4
+Date: Tue, 23 Nov 2021 22:26:17 +0000
+Message-ID: <147185.c977227897@nixpkgs.nixlore.dev>
+In-Reply-To: <147185@nixpkgs.nixlore.dev>
+References: <147185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147195#issuecomment-977223366
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147185#issuecomment-977227897
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tests.haskell
+@fabaff, thanks! I've gone ahead and added myself as a maintainer on both packages, and included `pythonImportsCheck`.
