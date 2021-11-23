@@ -1,60 +1,54 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] pkgsMusl.valgrind-light: fix build
-Date: Tue, 23 Nov 2021 05:38:09 +0000
-Message-ID: <147092.patch.ae3ffded4524@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] setools: 4.3.0 -> 4.4.0
+Date: Tue, 23 Nov 2021 05:38:10 +0000
+Message-ID: <147092.patch.20fd3b100215@nixpkgs.nixlore.dev>
 In-Reply-To: <147092@nixpkgs.nixlore.dev>
 References: <147092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147092/commits/ae3ffded45243a77e0580845f293d17bd65e41d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147092/commits/20fd3b100215364e6d88cf5a6becc91827ad0a73
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to add autoreconfHook because the patch modifies configure.ac.
 ---
- .../tools/analysis/valgrind/default.nix        | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/setools/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
-index 341aba8e00b5..6e736df235f0 100644
---- a/pkgs/development/tools/analysis/valgrind/default.nix
-+++ b/pkgs/development/tools/analysis/valgrind/default.nix
-@@ -1,4 +1,7 @@
--{ lib, stdenv, fetchurl, perl, gdb, cctools, xnu, bootstrap_cmds }:
-+{ lib, stdenv, fetchurl, fetchpatch
-+, autoreconfHook, perl
-+, gdb, cctools, xnu, bootstrap_cmds
-+}:
+diff --git a/pkgs/os-specific/linux/setools/default.nix b/pkgs/os-specific/linux/setools/default.nix
+index 842a525353d4..9d547d2007ec 100644
+--- a/pkgs/os-specific/linux/setools/default.nix
++++ b/pkgs/os-specific/linux/setools/default.nix
+@@ -1,6 +1,5 @@
+ { lib, fetchFromGitHub, python3
+ , libsepol, libselinux, checkpolicy
+-, fetchpatch
+ , withGraphics ? false
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "valgrind";
-@@ -9,16 +12,25 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-AIWaoTp3Lt33giIl9LRu4NOa++Bx0yd42k2ZmECB9/U=";
+@@ -9,22 +8,15 @@ with python3.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "setools";
+-  version = "4.3.0";
++  version = "4.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "SELinuxProject";
+     repo = pname;
+     rev = version;
+-    sha256 = "0vr20bi8w147z5lclqz1l0j1b34137zg2r04pkafkgqqk7qbyjk6";
++    sha256 = "1qvd5j6zwq4fmlahg45swjplhif2z89x7s6pnp07gvcp2fbqdsh5";
    };
  
-+  patches = [
-+    # Fix tests on Musl.
-+    # https://bugs.kde.org/show_bug.cgi?id=445300
-+    (fetchpatch {
-+      url = "https://bugsfiles.kde.org/attachment.cgi?id=143535";
-+      sha256 = "036zyk30rixjvpylw3c7n171n4gpn6zcp7h6ya2dz4h5r478l9i6";
-+    })
-+  ];
-+
-   outputs = [ "out" "dev" "man" "doc" ];
- 
--  hardeningDisable = [ "stackprotector" ];
-+  hardeningDisable = [ "pie" "stackprotector" ];
- 
-   # GDB is needed to provide a sane default for `--db-command'.
-   # Perl is needed for `callgrind_{annotate,control}'.
-   buildInputs = [ gdb perl ]  ++ lib.optionals (stdenv.isDarwin) [ bootstrap_cmds xnu ];
- 
-   # Perl is also a native build input.
--  nativeBuildInputs = [ perl ];
-+  nativeBuildInputs = [ autoreconfHook perl ];
- 
-   enableParallelBuilding = true;
-   separateDebugInfo = stdenv.isLinux;
+-  patches = [
+-    (fetchpatch { # included in 4.4.0
+-      url = "https://github.com/SELinuxProject/setools/commit/f1b4a5d375be05fbccedb258c940d771bff8e524.diff";
+-      sha256 = "1r38s6i4i6bdr2zdp5wcg1yifpf3pd018c73a511mgynyg7d11xy";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cython ];
+   buildInputs = [ libsepol ];
+   propagatedBuildInputs = [ enum34 libselinux networkx ]
