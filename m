@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix NixOps 1.7 one last time
-Date: Mon, 22 Nov 2021 22:42:10 +0000
-Message-ID: <147055.c975981102@nixpkgs.nixlore.dev>
-In-Reply-To: <147055@nixpkgs.nixlore.dev>
-References: <147055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove mdlayher from golang team
+Date: Tue, 23 Nov 2021 00:15:46 +0000
+Message-ID: <147042.merged.1637626546@nixpkgs.nixlore.dev>
+In-Reply-To: <147042@nixpkgs.nixlore.dev>
+References: <147042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147055#issuecomment-975981102
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147042
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ohh, this is the second fix, but it looks more comprehensive. I'm not familiar enough with pythonPackages maintenance to compare the two solution strategies. Could you compare your work with #147049?
+Merged into master as 729193678cc36b67e927cf4d27af007daae2aaf1.
