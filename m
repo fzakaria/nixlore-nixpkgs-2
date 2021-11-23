@@ -1,41 +1,47 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux_zen: 5.15.2-zen1 -> 5.15.3-zen1
-Date: Tue, 23 Nov 2021 15:35:28 +0000
-Message-ID: <147135.patch.be370c57199a@nixpkgs.nixlore.dev>
-In-Reply-To: <147135@nixpkgs.nixlore.dev>
-References: <147135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] buildGraalvmNativeImage: init
+Date: Tue, 23 Nov 2021 15:39:29 +0000
+Message-ID: <147136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147135/commits/be370c57199aa62a4ea9344543d5a280338e3768
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147136
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ef17d66328a06fc0720f824feec382c8f0070b6b)
----
- pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
-index e259ec04f28a..a822f5d10805 100644
---- a/pkgs/os-specific/linux/kernel/linux-zen.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
-@@ -2,7 +2,7 @@
- 
- let
-   # having the full version string here makes it easier to update
--  modDirVersion = "5.15.2-zen1";
-+  modDirVersion = "5.15.3-zen1";
-   parts = lib.splitString "-" modDirVersion;
-   version = lib.elemAt parts 0;
-   suffix = lib.elemAt parts 1;
-@@ -19,7 +19,7 @@ buildLinux (args // {
-     owner = "zen-kernel";
-     repo = "zen-kernel";
-     rev = "v${modDirVersion}";
--    sha256 = "sha256-6cYKlRAd8kbphIThmTdWieH322Rj1KSmCJCmYRt8o2w=";
-+    sha256 = "sha256-GleOhTKLhnhepAlR+TkiCYcgEe5KfVvDKTPWP7/D8wQ=";
-   };
- 
-   structuredExtraConfig = with lib.kernel; {
+We have many packages using GraalVM's `native-image` in nixpkgs. However, building it wrong can result in huge closures (see https://github.com/NixOS/nixpkgs/pull/140287 and https://github.com/NixOS/nixpkgs/issues/140544).
+
+So this PR introduces `buildGraalvmNativeImage` builder, making it easier to package new derivations, and specially, making it easier to package them right.
+
+For now it is a simple builder that supports only one case: 1 Jar -> 1 Executable. However this should be the vast majority of the cases for a GraalVM case, and we can always expand it in the future to support new cases.
+
+Fixes #140544.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147136
+base-commit: 1e0f0b95471f56e56b2b57541ac639ff6209cc4f
