@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-geoip: init at 202112090029
-Date: Tue, 23 Nov 2021 02:03:45 +0000
-Message-ID: <147010.c976100379@nixpkgs.nixlore.dev>
-In-Reply-To: <147010@nixpkgs.nixlore.dev>
-References: <147010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] xfce4-screensaver: init at 4.16.0
+Date: Tue, 23 Nov 2021 03:40:25 +0000
+Message-ID: <146665.rc754784804@nixpkgs.nixlore.dev>
+In-Reply-To: <146665.rc753527136@nixpkgs.nixlore.dev>
+References: <146665@nixpkgs.nixlore.dev> <146665.rc753527136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147010#issuecomment-976100379
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146665#discussion_r754784804
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's the same as the one bundled in v2ray. I think it is more appropriate to replace that one with this, and would cover that in a later pr. The reason for a separate package is that those assets are usable outside the context of v2ray (as in other proxy clients), and the current expressions makes it hard to do so.
+> diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
+> @@ -168,5 +169,6 @@ in
+>        xfce4-notifyd
+>      ];
+>  
+> +    security.pam.services.xfce4-screensaver.unixAuth = true;
+
+> but wanting to be able to unlock the screen with just a fingerprint
+
+This is already possible by enabling the relevant pam option.
+
+Anyway, thanks for packaging xfce4-screensaver!
