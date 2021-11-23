@@ -1,27 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/invoiceplane: Init module and package for InvoicePlane at 1.5.11
-Date: Tue, 23 Nov 2021 12:39:54 +0000
-Message-ID: <146909.rc755083908@nixpkgs.nixlore.dev>
-In-Reply-To: <146909.rc753858378@nixpkgs.nixlore.dev>
-References: <146909@nixpkgs.nixlore.dev> <146909.rc753858378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] asusctl: init and nixos/asusd: init
+Date: Tue, 23 Nov 2021 12:54:07 +0000
+Message-ID: <146751.rc755094990@nixpkgs.nixlore.dev>
+In-Reply-To: <146751.rc754724092@nixpkgs.nixlore.dev>
+References: <146751@nixpkgs.nixlore.dev> <146751.rc754724092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146909#discussion_r755083908
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146751#discussion_r755094990
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/invoiceplane/default.nix b/pkgs/servers/web-apps/invoiceplane/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/nixos/modules/services/misc/asusd.nix b/nixos/modules/services/misc/asusd.nix
+> @@ -0,0 +1,77 @@
 > [...]
-> +    owner = "InvoicePlane";
-> +    repo = "InvoicePlane";
-> +    rev = "v${version}";
-> +    sha256 = "0cnkgp4kirsp63yipb8n1f6x3fjmyb7zjgx6sij9cpsg924sf6nx";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/invoiceplane
+> +  cfg = config.services.asusd;
+> +  tomlFormat = pkgs.formats.toml {};
+> +in
+> +{
+> +  options = {
+> +    services.asusd = {
+> +      enable = mkEnableOption ''
+> +        Provides an interface for rootless control of some system functions most users wish to control such as fan speeds, keyboard LEDs, graphics modes.
 
-Guess that's better to put everything in $out. Even though Dokuwiki and Wordpress are doing it like this.
+Ah indeed. Thanks for the heads-up. Updated the description to be more fitting.
