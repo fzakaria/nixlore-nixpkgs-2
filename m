@@ -1,43 +1,32 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] Revert "nixos/tests/installer: increase memorySize to 3G"
-Date: Tue, 23 Nov 2021 20:32:04 +0000
-Message-ID: <147180.patch.4d90678284e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] Revert "nixosTests.installer: increase the VM memory"
+Date: Tue, 23 Nov 2021 20:32:05 +0000
+Message-ID: <147180.patch.34daee8a9508@nixpkgs.nixlore.dev>
 In-Reply-To: <147180@nixpkgs.nixlore.dev>
 References: <147180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147180/commits/4d90678284e74fbb7a19e25922d20c9319feebe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147180/commits/34daee8a950837e097d8751716854a4442e5cc88
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 03e8e5848be209ddffa968ebe9de4dafb76bbf4e.
+This reverts commit 60c52309689d7a9260035b66e7a7f29f2b92880e.
 ---
- nixos/tests/installer.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/installer.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 0748a74ee176..1ff3dc76f4b6 100644
+index 1ff3dc76f4b6..513d2506e941 100644
 --- a/nixos/tests/installer.nix
 +++ b/nixos/tests/installer.nix
-@@ -76,8 +76,8 @@ let
-       def assemble_qemu_flags():
-           flags = "-cpu max"
-           ${if (system == "x86_64-linux" || system == "i686-linux")
--            then ''flags += " -m 1500"''
--            else ''flags += " -m 1000 -enable-kvm -machine virt,gic-version=host"''
-+            then ''flags += " -m 1024"''
-+            else ''flags += " -m 768 -enable-kvm -machine virt,gic-version=host"''
-           }
-           return flags
- 
 @@ -288,7 +288,7 @@ let
            # builds stuff in the VM, needs more juice
            virtualisation.diskSize = 8 * 1024;
            virtualisation.cores = 8;
--          virtualisation.memorySize = 3096;
-+          virtualisation.memorySize = 2048;
+-          virtualisation.memorySize = 2048;
++          virtualisation.memorySize = 1536;
  
            # Use a small /dev/vdb as the root disk for the
            # installer. This ensures the target disk (/dev/vda) is
