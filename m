@@ -1,31 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.qiskit: 0.32.0 -> 0.32.1
-Date: Tue, 23 Nov 2021 15:59:23 +0000
-Message-ID: <147048.c976763818@nixpkgs.nixlore.dev>
-In-Reply-To: <147048@nixpkgs.nixlore.dev>
-References: <147048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nux: init at 0.1.4
+Date: Tue, 23 Nov 2021 16:30:01 +0000
+Message-ID: <147021.c976810283@nixpkgs.nixlore.dev>
+In-Reply-To: <147021@nixpkgs.nixlore.dev>
+References: <147021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147048#issuecomment-976763818
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147021#issuecomment-976810283
+X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147048` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python39Packages.qiskit
-- python39Packages.qiskit-aqua
-
-  8 packages built:
-
-- python38Packages.qiskit
-- python38Packages.qiskit-aqua
-- python38Packages.qiskit-finance
-- python38Packages.qiskit-ibmq-provider
-- python38Packages.yfinance
-- python39Packages.qiskit-finance
-- python39Packages.qiskit-ibmq-provider
-- python39Packages.yfinance
+@legendofmiracles @r-burns I have squashed everything together. The maintainer add should be a separate commit. I think I fixed everything. Sorry for messing up the git history. `git rebase -i` is much more dangerous than I thought. Thanks to the video one of the nix maintainers sent me, I now understand what it `git rebase -i ` does.
