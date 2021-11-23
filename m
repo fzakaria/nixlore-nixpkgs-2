@@ -1,41 +1,38 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayland-protocols: 1.23 -> 1.24
-Date: Tue, 23 Nov 2021 20:13:20 +0000
-Message-ID: <147177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayland-protocols: 1.23 -> 1.24
+Date: Tue, 23 Nov 2021 20:13:21 +0000
+Message-ID: <147177.patch.65526dc4cd47@nixpkgs.nixlore.dev>
+In-Reply-To: <147177@nixpkgs.nixlore.dev>
+References: <147177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147177/commits/65526dc4cd47e9fcda1b15fcca9bf6b5dd5ee78a
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://lists.freedesktop.org/archives/wayland-devel/2021-November/042039.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147177
-base-commit: 2680bbd4b337f609d122d6215ce0188009fe219f
+ pkgs/development/libraries/wayland/protocols.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
+index 71131516f942..73fef21eccb7 100644
+--- a/pkgs/development/libraries/wayland/protocols.nix
++++ b/pkgs/development/libraries/wayland/protocols.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wayland-protocols";
+-  version = "1.23";
++  version = "1.24";
+ 
+   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
+ 
+   src = fetchurl {
+     url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "0xizccackgwszjhlq7jjiv2z2gwppljx0w32ga91bxlnby8z22kc";
++    sha256 = "1hlb6gvyqlmsdkv5179ccj07p04cn6xacjkgklakbszczv7xiw5z";
+   };
+ 
+   postPatch = lib.optionalString doCheck ''
