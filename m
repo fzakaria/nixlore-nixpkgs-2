@@ -1,41 +1,84 @@
-From: "billewanick" <billewanick@users.noreply.github.com>
+From: "Bill Ewanick" <bill@ewanick.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update lemmy webapp
-Date: Tue, 23 Nov 2021 23:15:10 +0000
-Message-ID: <147204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lemmy: change update script to be more idiomatic
+Date: Tue, 23 Nov 2021 23:15:11 +0000
+Message-ID: <147204.patch.0d44263cf698@nixpkgs.nixlore.dev>
+In-Reply-To: <147204@nixpkgs.nixlore.dev>
+References: <147204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147204/commits/0d44263cf698903552a09bb8e5be9a2b18243a38
 X-GitHub-Login: billewanick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changing the update script to be more idiomatic oil shell (namely using `const` instead of `var`)
-Also there has been a new update of lemmy, both server and ui. Using the update script it's been updated to 0.14.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Raphael Megzari <raphael@megzari.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147204
-base-commit: e4562b5e0ac5f32415e3ecc8017b31b5d5cf46db
+ pkgs/servers/web-apps/lemmy/update.sh | 31 ++++++++++++++-------------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/lemmy/update.sh b/pkgs/servers/web-apps/lemmy/update.sh
+index 846804a97e72..62159618ce2f 100755
+--- a/pkgs/servers/web-apps/lemmy/update.sh
++++ b/pkgs/servers/web-apps/lemmy/update.sh
+@@ -4,27 +4,27 @@
+ # TODO set to `verbose` or `extdebug` once implemented in oil
+ shopt --set xtrace
+ 
+-var directory = $(dirname $0 | xargs realpath)
+-var owner = "LemmyNet"
+-var ui_repo = "lemmy-ui"
+-var server_repo = "lemmy"
+-var latest_rev = $(curl -q https://api.github.com/repos/${owner}/${server_repo}/releases/latest | \
++const directory = $(dirname $0 | xargs realpath)
++const owner = "LemmyNet"
++const ui_repo = "lemmy-ui"
++const server_repo = "lemmy"
++const latest_rev = $(curl -q https://api.github.com/repos/${owner}/${server_repo}/releases/latest | \
+   jq -r '.tag_name')
+-var latest_version = $(echo $latest_rev)
+-var current_version = $(jq -r '.version' $directory/pin.json)
++const latest_version = $(echo $latest_rev)
++const current_version = $(jq -r '.version' $directory/pin.json)
+ if ($latest_version === $current_version) {
+   echo "lemmy is already up-to-date"
+   return 0
+ } else {
+   # for some strange reason, hydra fails on reading upstream package.json directly
+-  var source = "https://raw.githubusercontent.com/$owner/$ui_repo/$latest_version"
+-  var package_json = "$(curl -qf $source/package.json)"
++  const source = "https://raw.githubusercontent.com/$owner/$ui_repo/$latest_version"
++  const package_json = $(curl -qf $source/package.json)
+   echo $package_json > $directory/package.json
+ 
+-  var server_tarball_meta = $(nix-prefetch-github $owner $server_repo --rev "$latest_rev")
+-  var server_tarball_hash = "sha256-$(echo $server_tarball_meta | jq -r '.sha256')"
+-  var ui_tarball_meta = $(nix-prefetch-github $owner $ui_repo --rev "$latest_rev")
+-  var ui_tarball_hash = "sha256-$(echo $ui_tarball_meta | jq -r '.sha256')"
++  const server_tarball_meta = $(nix-prefetch-github $owner $server_repo --rev $latest_rev)
++  const server_tarball_hash = "sha256-$(echo $server_tarball_meta | jq -r '.sha256')"
++  const ui_tarball_meta = $(nix-prefetch-github $owner $ui_repo --rev $latest_rev)
++  const ui_tarball_hash = "sha256-$(echo $ui_tarball_meta | jq -r '.sha256')"
+ 
+   jq ".version = \"$latest_version\" | \
+       .\"serverSha256\" = \"$server_tarball_hash\" | \
+@@ -32,12 +32,12 @@ if ($latest_version === $current_version) {
+       .\"serverCargoSha256\" = \"\" | \
+       .\"uiYarnDepsSha256\" = \"\"" $directory/pin.json | sponge $directory/pin.json
+ 
+-  var new_cargo_sha256 = $(nix-build -A lemmy-server 2>&1 | \
++  const new_cargo_sha256 = $(nix-build -A lemmy-server 2>&1 | \
+     tail -n 2 | \
+     head -n 1 | \
+     sd '\s+got:\s+' '')
+ 
+-  var new_offline_cache_sha256 = $(nix-build -A lemmy-ui 2>&1 | \
++  const new_offline_cache_sha256 = $(nix-build -A lemmy-ui 2>&1 | \
+     tail -n 2 | \
+     head -n 1 | \
+     sd '\s+got:\s+' '')
+@@ -46,3 +46,4 @@ if ($latest_version === $current_version) {
+       .\"uiYarnDepsSha256\" = \"$new_offline_cache_sha256\"" \
+     $directory/pin.json | sponge $directory/pin.json
+ }
++
