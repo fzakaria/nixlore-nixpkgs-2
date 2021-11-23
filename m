@@ -1,15 +1,16 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dolphin-emu-beta: add update script, 5.0-15260 -> 5.0-15445
-Date: Tue, 23 Nov 2021 16:19:10 +0000
-Message-ID: <146933.c976792766@nixpkgs.nixlore.dev>
-In-Reply-To: <146933@nixpkgs.nixlore.dev>
-References: <146933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] nux: init at 0.1.4
+Date: Tue, 23 Nov 2021 16:40:50 +0000
+Message-ID: <146820.c976828562@nixpkgs.nixlore.dev>
+In-Reply-To: <146820@nixpkgs.nixlore.dev>
+References: <146820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146933#issuecomment-976792766
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146820#issuecomment-976828562
+X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also added an update script.
+I fixed everything on the new PR  #147021
+please continue reviewing on the new pr @legendofmiracles @r-burns. Thanks so much for being so patient!
