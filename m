@@ -1,26 +1,15 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] xfce4-screensaver: init at 4.16.0
-Date: Tue, 23 Nov 2021 03:40:25 +0000
-Message-ID: <146665.rc754784804@nixpkgs.nixlore.dev>
-In-Reply-To: <146665.rc753527136@nixpkgs.nixlore.dev>
-References: <146665@nixpkgs.nixlore.dev> <146665.rc753527136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-14 -> 7.1.0-15
+Date: Tue, 23 Nov 2021 03:59:58 +0000
+Message-ID: <146908.merged.1637639998@nixpkgs.nixlore.dev>
+In-Reply-To: <146908@nixpkgs.nixlore.dev>
+References: <146908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146665#discussion_r754784804
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146908
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
-> @@ -168,5 +169,6 @@ in
->        xfce4-notifyd
->      ];
->  
-> +    security.pam.services.xfce4-screensaver.unixAuth = true;
-
-> but wanting to be able to unlock the screen with just a fingerprint
-
-This is already possible by enabling the relevant pam option.
-
-Anyway, thanks for packaging xfce4-screensaver!
+Merged into master as 4d3d8e205c8f72e0dc9be5b0cd33f9419f6dbb46.
