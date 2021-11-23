@@ -1,38 +1,40 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/28] cinnamon.muffin: 4.8.1 -> 5.2.0
-Date: Tue, 23 Nov 2021 02:02:34 +0000
-Message-ID: <147080.patch.a8d1dab1a875@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/28] cinnamon.nemo: 5.0.3 -> 5.2.0
+Date: Tue, 23 Nov 2021 02:02:35 +0000
+Message-ID: <147080.patch.b64907452c37@nixpkgs.nixlore.dev>
 In-Reply-To: <147080@nixpkgs.nixlore.dev>
 References: <147080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147080/commits/a8d1dab1a8755503e06791a07c73859e6a464e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147080/commits/b64907452c37cb89bd3cb6bc76de154f6a50c81b
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/cinnamon/muffin/default.nix | 4 ++--
+ pkgs/desktops/cinnamon/nemo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/muffin/default.nix b/pkgs/desktops/cinnamon/muffin/default.nix
-index 5470933d619b..6377737d6b0e 100644
---- a/pkgs/desktops/cinnamon/muffin/default.nix
-+++ b/pkgs/desktops/cinnamon/muffin/default.nix
-@@ -35,13 +35,13 @@
+diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
+index c801342ff2c2..f931ac3158ae 100644
+--- a/pkgs/desktops/cinnamon/nemo/default.nix
++++ b/pkgs/desktops/cinnamon/nemo/default.nix
+@@ -22,7 +22,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "muffin";
--  version = "4.8.1";
+   pname = "nemo";
+-  version = "5.0.3";
 +  version = "5.2.0";
  
-   src = fetchFromGitHub {
+   # TODO: add plugins support (see https://github.com/NixOS/nixpkgs/issues/78327)
+ 
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
      owner = "linuxmint";
      repo = pname;
      rev = version;
--    hash = "sha256-zRW+hnoaKKTe4zIJpY1D0Ahc8k5zRbvYBF5Y4vZ6Rbs=";
-+    hash = "sha256-WAp0HbfRtwsPjJX1kPBqUStqLaudQPZ8E+h4jmggmw8=";
+-    sha256 = "sha256-Ah1Rp/o4LPdYm+wj2W5ljjMkCI3PgoAHrlM8yEQP77o=";
++    hash = "sha256-ehcqRlI1d/KWNas36dz+hb7KU1H8wtQHTpg2fz1XdXU=";
    };
  
-   buildInputs = [
+   outputs = [ "out" "dev" ];
