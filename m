@@ -1,12 +1,12 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agdaPackages.standard-library: 1.7 -> 1.7.1
-Date: Tue, 23 Nov 2021 08:46:04 +0000
-Message-ID: <147061.rc754899818@nixpkgs.nixlore.dev>
+Date: Tue, 23 Nov 2021 08:48:18 +0000
+Message-ID: <147061.rc754901478@nixpkgs.nixlore.dev>
 In-Reply-To: <147061.patch.95d62a696c24@nixpkgs.nixlore.dev>
 References: <147061@nixpkgs.nixlore.dev> <147061.patch.95d62a696c24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147061#discussion_r754899818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147061#discussion_r754901478
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,6 +18,5 @@ Content-Transfer-Encoding: 8bit
 >    };
 >  
 > +  postPatch = ''
-> +    sed -ie 's/standard-library-1.7/standard-library-1.7.1/' agda-categories.agda-lib
 
-I think some people prefer `substituteInPlace` over `sed`
+You could add a comment here referring to this MR telling us to remove this patch again once `agda-categories` is bumped. Then we can merge already now.
