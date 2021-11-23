@@ -1,19 +1,15 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: netatalk is broken on staging-next
-Date: Tue, 23 Nov 2021 04:55:40 +0000
-Message-ID: <147022.c976168655@nixpkgs.nixlore.dev>
-In-Reply-To: <147022@nixpkgs.nixlore.dev>
-References: <147022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcanberra-gtk3: mark as unbroken on darwin
+Date: Tue, 23 Nov 2021 05:10:30 +0000
+Message-ID: <147045.merged.1637644230@nixpkgs.nixlore.dev>
+In-Reply-To: <147045@nixpkgs.nixlore.dev>
+References: <147045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147022#issuecomment-976168655
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147045
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 2 minutes of looking at this:
- - it compiles with python3
- - the program `afpstats` isn't being patched to get the appropriate python interpreter and dependencies
-
-Any objection to not installing `afpstats`? I've never used it, and it seems to only be used for stats.
+Merged into master as 74d907ad052d0ebeb67dcda97c6f227de3c5a3a5.
