@@ -1,41 +1,38 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/28] cinnamon.mint-y-icons: 1.4.3 -> 1.5.8
-Date: Tue, 23 Nov 2021 02:02:33 +0000
-Message-ID: <147080.patch.c27e5b5e9d55@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/28] cinnamon.muffin: 4.8.1 -> 5.2.0
+Date: Tue, 23 Nov 2021 02:02:34 +0000
+Message-ID: <147080.patch.a8d1dab1a875@nixpkgs.nixlore.dev>
 In-Reply-To: <147080@nixpkgs.nixlore.dev>
 References: <147080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147080/commits/c27e5b5e9d55b91c2ff75d69e2ce6b407839c439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147080/commits/a8d1dab1a8755503e06791a07c73859e6a464e1d
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/cinnamon/mint-y-icons/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/cinnamon/muffin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/mint-y-icons/default.nix b/pkgs/desktops/cinnamon/mint-y-icons/default.nix
-index e04a1baa6696..e400ab14ff19 100644
---- a/pkgs/desktops/cinnamon/mint-y-icons/default.nix
-+++ b/pkgs/desktops/cinnamon/mint-y-icons/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/desktops/cinnamon/muffin/default.nix b/pkgs/desktops/cinnamon/muffin/default.nix
+index 5470933d619b..6377737d6b0e 100644
+--- a/pkgs/desktops/cinnamon/muffin/default.nix
++++ b/pkgs/desktops/cinnamon/muffin/default.nix
+@@ -35,13 +35,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "mint-y-icons";
--  version = "1.4.3";
-+  version = "1.5.8";
+   pname = "muffin";
+-  version = "4.8.1";
++  version = "5.2.0";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
      repo = pname;
--    # commit is named 1.4.3, tags=404
--    rev = "c997af402d425889f2e4277966eebe473f7451f7";
--    sha256 = "0yfas949xm85a28vgjqm9ym3bhhynrq256w9vfs8aiqq9nbm18mf";
-+    # they don't exactly do tags, it's just a named commit
-+    rev = "9489bd161e9503d071227dd36057386a34cfc0a3";
-+    hash = "sha256-53yTCWNSJjCpVvrxLfsiaCPNDEZWxJgGVAmVNMNql2M=";
+     rev = version;
+-    hash = "sha256-zRW+hnoaKKTe4zIJpY1D0Ahc8k5zRbvYBF5Y4vZ6Rbs=";
++    hash = "sha256-WAp0HbfRtwsPjJX1kPBqUStqLaudQPZ8E+h4jmggmw8=";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [
