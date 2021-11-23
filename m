@@ -1,27 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add missing libretro cores
-Date: Mon, 22 Nov 2021 23:33:05 +0000
-Message-ID: <146958.rc754711330@nixpkgs.nixlore.dev>
-In-Reply-To: <146958.patch.0e8e7c819c7d@nixpkgs.nixlore.dev>
-References: <146958@nixpkgs.nixlore.dev> <146958.patch.0e8e7c819c7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] asusctl: init and nixos/asusd: init
+Date: Tue, 23 Nov 2021 00:07:24 +0000
+Message-ID: <146751.rc754724092@nixpkgs.nixlore.dev>
+In-Reply-To: <146751.patch.67df18184c95@nixpkgs.nixlore.dev>
+References: <146751@nixpkgs.nixlore.dev> <146751.patch.67df18184c95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146958#discussion_r754711330
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146751#discussion_r754724092
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/retroarch/hashes.json b/pkgs/misc/emulators/retroarch/hashes.json
-> @@ -352,22 +380,22 @@
+> diff --git a/nixos/modules/services/misc/asusd.nix b/nixos/modules/services/misc/asusd.nix
+> @@ -0,0 +1,77 @@
 > [...]
->      },
->      "play": {
->          "owner": "jpd002",
->          "repo": "Play-",
-> -        "rev": "b8e16159734c2068db0f2f12b11bc16ef55058ce",
-> -        "sha256": "qjp1rEjmDAAB2wXITA3lAS+ERJuZinoneJToYiYRi/w=",
-> +        "rev": "6b9cc418004c01a195c78387752cc99245ba54d5",
-> +        "sha256": "sha256-7nU5fQ8pQLmKy9Swmshkv2oj+HV0oTcqQ93LfNSq1us=",
+> +  cfg = config.services.asusd;
+> +  tomlFormat = pkgs.formats.toml {};
+> +in
+> +{
+> +  options = {
+> +    services.asusd = {
+> +      enable = mkEnableOption ''
+> +        Provides an interface for rootless control of some system functions most users wish to control such as fan speeds, keyboard LEDs, graphics modes.
 
-Had to update the hash manually here, since the last update has some git module issues that `nix-prefetch-github` is having difficult to parse. This is why the hash here is in the new format (I am using `nix 2.4`).
+Please take a quick peek at the definition of `mkEnableOption` for desired string here.
