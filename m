@@ -1,24 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nnn:_4.3_=E2=86=92_4.4?=
-Date: Tue, 23 Nov 2021 19:13:45 +0000
-Message-ID: <147139.c977040398@nixpkgs.nixlore.dev>
-In-Reply-To: <147139@nixpkgs.nixlore.dev>
-References: <147139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiocurrencylayer: init at 1.0.2
+Date: Tue, 23 Nov 2021 19:14:21 +0000
+Message-ID: <147152.r814080525@nixpkgs.nixlore.dev>
+In-Reply-To: <147152@nixpkgs.nixlore.dev>
+References: <147152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147139#issuecomment-977040398
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147152#pullrequestreview-814080525
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Please fix the commit message:
-> > ```
-> > nnn: 4.3 -> 4.4
-> > ```
-> 
-> Why? Unicode arrow symbol is widely used and even prefered as discussed here https://discourse.nixos.org/t/vs-in-a-commit-message/11180
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
+LGTM
 
-Unless there is a consensus (e.g.: update `CONTRIBUTING.md`) I would much prefer to follow the document. So please update your commit message.
+Result of nixpkgs-review pr 147152 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.aiocurrencylayer
+- python39Packages.aiocurrencylayer
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
