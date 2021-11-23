@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: 3.2.3.1 -> 3.2.4.2
-Date: Tue, 23 Nov 2021 05:14:48 +0000
-Message-ID: <147038.c976174453@nixpkgs.nixlore.dev>
-In-Reply-To: <147038@nixpkgs.nixlore.dev>
-References: <147038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcanberra-gtk3: mark as unbroken on darwin
+Date: Tue, 23 Nov 2021 05:14:50 +0000
+Message-ID: <147045.c976174468@nixpkgs.nixlore.dev>
+In-Reply-To: <147045@nixpkgs.nixlore.dev>
+References: <147045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147038#issuecomment-976174453
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147045#issuecomment-976174468
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@smancill the test could be overly specific to linux. We could probably disable the tests on darwin if the output is still reasonable
+Successfully created backport PR #147090 for `release-21.11`.
