@@ -1,57 +1,42 @@
-From: "alciono" <alciono@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PYBITMESSAGE not installing on NIXOS 21.05
-Date: Tue, 23 Nov 2021 07:58:14 +0000
-Message-ID: <147100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tfsec: 0.60.0 -> 0.60.1
+Date: Tue, 23 Nov 2021 08:25:13 +0000
+Message-ID: <147101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147100
-X-GitHub-Login: alciono
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147101
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Bug Description
+###### Motivation for this change
+Update to latest upstream release 0.60.1
 
-_Installation of PYBITMESSAGE aborted with error message:_
+Change log: https://github.com/aquasecurity/tfsec/releases/tag/v0.60.1
 
-> nix-env -iA nixos.pybitmessage --show-trace
-> installing 'pybitmessage-0.6.3.2'
-> error: while evaluating the attribute 'drvPath' at /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/lib/customisation.nix:163:7:
-> while evaluating the attribute 'propagatedBuildInputs' of the derivation 'pybitmessage-0.6.3.2' at /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/pkgs/stdenv/generic/make-derivation.nix:201:11:
-> while evaluating the attribute 'out.outPath' at /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/lib/customisation.nix:156:13:
-> while evaluating the attribute 'propagatedBuildInputs' of the derivation 'python2.7-pyopencl-2021.1.4' at /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/pkgs/stdenv/generic/make-derivation.nix:201:11:
-> while evaluating 'getOutput' at /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/lib/attrsets.nix:486:23, called from undefined position:
-> while evaluating anonymous function at /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/pkgs/stdenv/generic/make-derivation.nix:166:17, called from undefined position:
-> while evaluating 'callPackageWith' at /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/lib/customisation.nix:117:35, called from /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/pkgs/top-level/python-packages.nix:6859:13:
-> while evaluating 'makeOverridable' at /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/lib/customisation.nix:67:24, called from /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/lib/customisation.nix:121:8:
-> while evaluating anonymous function at /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/pkgs/development/python-modules/pytools/default.nix:1:1, called from /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/lib/customisation.nix:69:16:
-> while evaluating 'makeOverridablePythonPackage' at /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/pkgs/top-level/python-packages.nix:32:37, called from /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/pkgs/development/python-modules/pytools/default.nix:12:1:
-> while evaluating 'makeOverridable' at /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/lib/customisation.nix:67:24, called from /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/pkgs/top-level/python-packages.nix:34:12:
-> while evaluating anonymous function at /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/pkgs/development/interpreters/python/mk-python-derivation.nix:30:1, called from /nix/store/fyfzbrgqy4ir0nia9ypzkhfskcpwx3j0-nixos-21.05.4132.24528474d2b/nixos/lib/customisation.nix:69:16:
-> pytools-2021.2.1 not supported for interpreter python2.7
+###### Things done
 
-### Notify maintainers
-
-@FRidh
-@fgaz
-@dezgeg
-@mguentner
-@vcunat
-@shak-mar
-@prusnak
-@OmnipotentEntity
-@Profpatsch
-@jgillich
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.79, NixOS, 21.05.4132.24528474d2b (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.05.4132.24528474d2b"`
- - channels(k): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147100
+GitHub: https://github.com/NixOS/nixpkgs/pull/147101
+base-commit: 5115825c85b32ec7ecffbb5286d3d4f06b0f697c
