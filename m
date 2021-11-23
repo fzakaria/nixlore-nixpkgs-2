@@ -1,41 +1,47 @@
-From: "dguenther" <dguenther@users.noreply.github.com>
+From: "Derek Guenther" <dguenther9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvscode-server: 1.62.0 -> 1.62.3
-Date: Tue, 23 Nov 2021 05:13:03 +0000
-Message-ID: <147089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvscode-server: 1.62.0 -> 1.62.3
+Date: Tue, 23 Nov 2021 05:13:04 +0000
+Message-ID: <147089.patch.1075e30c9264@nixpkgs.nixlore.dev>
+In-Reply-To: <147089@nixpkgs.nixlore.dev>
+References: <147089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147089/commits/1075e30c926488739d43bb3c307d7db0544a1079
 X-GitHub-Login: dguenther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Patch version update to openvscode-server. No significant changes to the build process.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147089
-base-commit: 74d907ad052d0ebeb67dcda97c6f227de3c5a3a5
+ pkgs/servers/openvscode-server/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
+index e6ada50152a4..67f525d46a07 100644
+--- a/pkgs/servers/openvscode-server/default.nix
++++ b/pkgs/servers/openvscode-server/default.nix
+@@ -26,13 +26,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "openvscode-server";
+-  version = "1.62.0";
++  version = "1.62.3";
+ 
+   src = fetchFromGitHub {
+     owner = "gitpod-io";
+     repo = "openvscode-server";
+     rev = "openvscode-server-v${version}";
+-    sha256 = "0lmka1hgf1703h70s7i2lx07535n2l867kmnc5h89c4vaswy6649";
++    sha256 = "0822181gbd6y8bzn65liv7prqv7pg067sbl8nac02zg7268qwi6j";
+   };
+ 
+   yarnCache = stdenv.mkDerivation {
+@@ -55,7 +55,7 @@ in stdenv.mkDerivation rec {
+ 
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "142m0vkddzv09rbbqw7y7x19q7akkn00dn6az5ppr86k6bmhyk6p";
++    outputHash = "0rmcixcn7lmrndb2pq0x895qp34hc271h1j0n3xq9rv603v1ayvk";
+   };
+ 
+   # Extract the Node.js source code which is used to compile packages with
