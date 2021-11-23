@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GOKOP" <GOKOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plugwise: 0.14.5 -> 0.15.2
-Date: Tue, 23 Nov 2021 14:15:18 +0000
-Message-ID: <146376.c976596998@nixpkgs.nixlore.dev>
-In-Reply-To: <146376@nixpkgs.nixlore.dev>
-References: <146376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] translate-shell: added missing (runtime) dependency on hexdump
+Date: Tue, 23 Nov 2021 14:29:17 +0000
+Message-ID: <146322.c976619078@nixpkgs.nixlore.dev>
+In-Reply-To: <146322@nixpkgs.nixlore.dev>
+References: <146322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146376#issuecomment-976596998
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146322#issuecomment-976619078
+X-GitHub-Login: GOKOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146376` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+When I build it and run in nix-shell simple `trans -s en -t pl "hello world" ` (I don't have access to a computer right now so options might be wrong in that example) fails with "hexdump: command not found". And indeed, the actual script calls hexdump.
 
-  1 package failed to build:
-
-- home-assistant
-
-  2 packages built:
-
-- python38Packages.plugwise
-- python39Packages.plugwise
+I'm building it from the nixpkgs channel cause I'm not on NixOS, if that matters
