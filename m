@@ -1,39 +1,59 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] xxh: init at 0.8.8
-Date: Tue, 23 Nov 2021 21:32:53 +0000
-Message-ID: <147189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] xxh: init at 0.8.7
+Date: Tue, 23 Nov 2021 21:32:54 +0000
+Message-ID: <147189.patch.424f07f328f2@nixpkgs.nixlore.dev>
+In-Reply-To: <147189@nixpkgs.nixlore.dev>
+References: <147189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147189/commits/424f07f328f2b696aa316da6b0302eae4152b46d
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147189
-base-commit: 966a7403df58a4a72295bce08414de90bb80bbc6
+ pkgs/tools/networking/xxh/default.nix | 20 ++++++++++++++++++++
+ pkgs/top-level/python-packages.nix    |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/tools/networking/xxh/default.nix
+
+diff --git a/pkgs/tools/networking/xxh/default.nix b/pkgs/tools/networking/xxh/default.nix
+new file mode 100644
+index 000000000000..99a0cc17e06d
+--- /dev/null
++++ b/pkgs/tools/networking/xxh/default.nix
+@@ -0,0 +1,20 @@
++{ lib, fetchFromGitHub, buildPythonApplication, pexpect, pyyaml, openssh }:
++buildPythonApplication rec{
++  pname = "xxh";
++  version = "0.8.7";
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = version;
++    hash = "sha256-AKfiFBaV8DC/Z7Bc+ZpwcJor/mzYomUaQKKobKXICn4=";
++  };
++  propagatedBuildInputs = [ pexpect pyyaml openssh ];
++  meta = with lib; {
++    description = "Bring your favorite shell wherever you go through the ssh";
++    homepage = "https://github.com/xxh/xxh";
++    license = licenses.bsd2;
++    maintainers = [ maintainers.pasqui23 ];
++    platforms = platforms.all;
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 76b708f76c84..aee551573508 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10165,6 +10165,8 @@ in {
+     inherit (pkgs.xorg) xorgserver;
+   };
+ 
++  xxh = callPackage ../tools/networking/xxh { };
++
+   xxhash = callPackage ../development/python-modules/xxhash { };
+ 
+   yahooweather = callPackage ../development/python-modules/yahooweather { };
