@@ -1,25 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixops: fix dependencies
-Date: Tue, 23 Nov 2021 17:57:32 +0000
-Message-ID: <147049.c976943146@nixpkgs.nixlore.dev>
-In-Reply-To: <147049@nixpkgs.nixlore.dev>
-References: <147049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.qiskit: 0.32.0 -> 0.32.1
+Date: Tue, 23 Nov 2021 19:46:02 +0000
+Message-ID: <147048.r814107833@nixpkgs.nixlore.dev>
+In-Reply-To: <147048@nixpkgs.nixlore.dev>
+References: <147048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147049#issuecomment-976943146
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147048#pullrequestreview-814107833
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-21.11`, because it was unable to create/access the git worktree directory.
+Approved.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin staging-21.11
-git worktree add -d .worktree/backport-147049-to-staging-21.11 origin/staging-21.11
-cd .worktree/backport-147049-to-staging-21.11
-git checkout -b backport-147049-to-staging-21.11
-ancref=$(git merge-base 40d43349e66e87b1009cc945e42acd90892f5306 192bbb938c50917e8a411ab0a73cba893dac0dbc)
-git cherry-pick -x $ancref..192bbb938c50917e8a411ab0a73cba893dac0dbc
-```
+LGTM
+
+Result of nixpkgs-review pr 147048 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  10 packages built:
+
+- python38Packages.qiskit
+- python38Packages.qiskit-aqua
+- python38Packages.qiskit-finance
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.yfinance
+- python39Packages.qiskit
+- python39Packages.qiskit-aqua
+- python39Packages.qiskit-finance
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.yfinance
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
