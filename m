@@ -1,15 +1,20 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] devpi-client: 5.2.2 -> 5.2.3
-Date: Tue, 23 Nov 2021 19:10:42 +0000
-Message-ID: <147138.merged.1637694642@nixpkgs.nixlore.dev>
-In-Reply-To: <147138@nixpkgs.nixlore.dev>
-References: <147138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] python3Packages.cwcwidth: fix tests on darwin
+Date: Tue, 23 Nov 2021 19:12:18 +0000
+Message-ID: <147172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147138
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147172
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95aad79a500930e61c31bd058c9692ae95592901.
+Bot-based backport to `release-21.11`, triggered by a label in #147068.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147172
+base-commit: fc9708b4202c9acb25fd0633c4fef5c3734645b8
