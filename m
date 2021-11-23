@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.moonscript: Correct package version to dev-1
-Date: Tue, 23 Nov 2021 13:09:29 +0000
-Message-ID: <147093.c976508382@nixpkgs.nixlore.dev>
-In-Reply-To: <147093@nixpkgs.nixlore.dev>
-References: <147093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-tools: remove myself as maintainer
+Date: Tue, 23 Nov 2021 13:10:16 +0000
+Message-ID: <147122.merged.1637673016@nixpkgs.nixlore.dev>
+In-Reply-To: <147122@nixpkgs.nixlore.dev>
+References: <147122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147093#issuecomment-976508382
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147122
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good. Would be nice to have a `nixpkgs-review pr 147093` with it. Can't run it since I have no space left on my disk :/
+Merged into master as 9980b200e74fe12f91f98229ae01794c9327f2cc.
