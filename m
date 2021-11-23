@@ -1,58 +1,36 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/28] cinnamon.cjs: 4.8.2 -> 5.2.0
-Date: Tue, 23 Nov 2021 02:02:29 +0000
-Message-ID: <147080.patch.b4aa62ec19b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/28] cinnamon.mint-artwork: 1.4.3 -> 1.5.4
+Date: Tue, 23 Nov 2021 02:02:30 +0000
+Message-ID: <147080.patch.403e4d7af6c8@nixpkgs.nixlore.dev>
 In-Reply-To: <147080@nixpkgs.nixlore.dev>
 References: <147080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147080/commits/b4aa62ec19b1110df9224037b412b7f5330b99e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147080/commits/403e4d7af6c8f6feff903e0a8a78ae3bce9de238
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/cinnamon/cjs/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/desktops/cinnamon/mint-artwork/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
-index 2e1c739c0f07..3ac4483c5c9a 100644
---- a/pkgs/desktops/cinnamon/cjs/default.nix
-+++ b/pkgs/desktops/cinnamon/cjs/default.nix
-@@ -25,23 +25,24 @@
- , makeWrapper
- , which
- , libxml2
-+, gtk4
- }:
+diff --git a/pkgs/desktops/cinnamon/mint-artwork/default.nix b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+index 5f348917656a..abc7c172cb77 100644
+--- a/pkgs/desktops/cinnamon/mint-artwork/default.nix
++++ b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+@@ -7,11 +7,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "cjs";
--  version = "4.8.2";
-+  version = "5.2.0";
+   pname = "mint-artwork";
+-  version = "1.4.3";
++  version = "1.5.4";
  
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "cjs";
-     rev = version;
--    hash = "sha256-6+zlWL0DmyP+RFp1ECA4XGbgYUlsMqqyTd6z46w99Ug=";
-+    hash = "sha256-06sTk513qVMdznSHJzzB3XIPTcfjgxTB2o+ALqwPpHM=";
+   src = fetchurl {
+     url = "http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz";
+-    sha256 = "126asxpg722qfg2wkwcr7bhsplchq3jn6bkdwf1scpc5za8dd62j";
++    hash = "sha256-ZRJK1fzIF36BdUlVhLwdFdfgQvN2ashzjgpCxoOIbK8=";
    };
  
-   outputs = [ "out" "dev" ];
- 
    nativeBuildInputs = [
--    meson # ADDING cmake breaks the build, ignore meson warning
-+    meson
-     ninja
-     pkg-config
-     makeWrapper
-@@ -50,6 +51,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    gtk4
-     gobject-introspection
-     cairo
-     readline
