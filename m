@@ -1,31 +1,42 @@
 From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] xxh:platform set by python
-Date: Tue, 23 Nov 2021 21:32:55 +0000
-Message-ID: <147189.patch.510ef1697788@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] xxh: formatting
+Date: Tue, 23 Nov 2021 21:32:56 +0000
+Message-ID: <147189.patch.a37d5183204a@nixpkgs.nixlore.dev>
 In-Reply-To: <147189@nixpkgs.nixlore.dev>
 References: <147189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147189/commits/510ef1697788b82d3caa5d60b84ffab3263a2418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147189/commits/a37d5183204a2587780691b52955a31487a17753
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: legendofmiracles <30902201+legendofmiracles@users.noreply.github.com>
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/tools/networking/xxh/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/networking/xxh/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/tools/networking/xxh/default.nix b/pkgs/tools/networking/xxh/default.nix
-index 99a0cc17e06d..c6a7769fd0b8 100644
+index c6a7769fd0b8..3cc862cb48ed 100644
 --- a/pkgs/tools/networking/xxh/default.nix
 +++ b/pkgs/tools/networking/xxh/default.nix
-@@ -14,7 +14,6 @@ buildPythonApplication rec{
-     homepage = "https://github.com/xxh/xxh";
-     license = licenses.bsd2;
-     maintainers = [ maintainers.pasqui23 ];
--    platforms = platforms.all;
+@@ -1,14 +1,18 @@
+ { lib, fetchFromGitHub, buildPythonApplication, pexpect, pyyaml, openssh }:
++
+ buildPythonApplication rec{
+   pname = "xxh";
+   version = "0.8.7";
++
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+     hash = "sha256-AKfiFBaV8DC/Z7Bc+ZpwcJor/mzYomUaQKKobKXICn4=";
    };
- 
- }
++
+   propagatedBuildInputs = [ pexpect pyyaml openssh ];
++
+   meta = with lib; {
+     description = "Bring your favorite shell wherever you go through the ssh";
+     homepage = "https://github.com/xxh/xxh";
