@@ -1,45 +1,38 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] sourceHighlight: fix tests on clang and gcc-12
-Date: Tue, 23 Nov 2021 05:36:59 +0000
-Message-ID: <147092.patch.20caa76219ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] libuninameslist: 20210917 -> 20211114
+Date: Tue, 23 Nov 2021 05:37:00 +0000
+Message-ID: <147092.patch.806b33a0493a@nixpkgs.nixlore.dev>
 In-Reply-To: <147092@nixpkgs.nixlore.dev>
 References: <147092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147092/commits/20caa76219ce345f334db86c1ba02a0d761a428d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147092/commits/806b33a0493a16c3b110936f505669a0f1eea05d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/source-highlight/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libuninameslist/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/source-highlight/default.nix b/pkgs/tools/text/source-highlight/default.nix
-index 4a7b588cd9d4..289740854f2e 100644
---- a/pkgs/tools/text/source-highlight/default.nix
-+++ b/pkgs/tools/text/source-highlight/default.nix
-@@ -18,6 +18,13 @@ stdenv.mkDerivation rec {
-       sha256 = "1wnj0jmkmrwjww7qk9dvfxh8h06jdn7mi8v2fvwh95b6x87z5l47";
-       excludes = [ "ChangeLog" ];
-     })
-+
-+    # Upstream fix for clang-13 and gcc-12 test support
-+    (fetchpatch {
-+      name = "gcc-12.patch";
-+      url = "http://git.savannah.gnu.org/cgit/src-highlite.git/patch/?id=ab9fe5cb9b85c5afab94f2a7f4b6d7d473c14ee9";
-+      sha256 = "1v33zd2766k7cdgmajw2lffw9wd7v4f8z01f40z53f6bp608nr62";
-+    })
-   ];
+diff --git a/pkgs/development/libraries/libuninameslist/default.nix b/pkgs/development/libraries/libuninameslist/default.nix
+index 90ea1947cb54..cd615ed81fe9 100644
+--- a/pkgs/development/libraries/libuninameslist/default.nix
++++ b/pkgs/development/libraries/libuninameslist/default.nix
+@@ -5,13 +5,13 @@
  
-   # source-highlight uses it's own binary to generate documentation.
-@@ -35,7 +42,7 @@ stdenv.mkDerivation rec {
-     "--with-bash-completion=${placeholder "out"}/share/bash_completion.d"
-   ];
+ stdenv.mkDerivation rec {
+   pname = "libuninameslist";
+-  version = "20210917";
++  version = "20211114";
  
--  doCheck = !stdenv.cc.isClang;
-+  doCheck = true;
+   src = fetchFromGitHub {
+     owner = "fontforge";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-bwMgNK3DhhWjijush27265Q1UoZOw7T17fKsaR6IV14=";
++    sha256 = "sha256-izxG2mx+D83s78eL19ERUaLrw9FPjlJRcFZw3+xzLDQ=";
+   };
  
-   enableParallelBuilding = true;
-   # Upstream uses the same intermediate files in multiple tests, running
+   nativeBuildInputs = [
