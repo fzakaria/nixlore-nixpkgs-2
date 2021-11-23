@@ -1,43 +1,56 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] gnutls: enable p11-kit by default
-Date: Tue, 23 Nov 2021 05:37:40 +0000
-Message-ID: <147092.patch.6f3b6a2fea32@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] nixos/tests/custom-ca: fix firefox test
+Date: Tue, 23 Nov 2021 05:37:41 +0000
+Message-ID: <147092.patch.a19b4efc77b7@nixpkgs.nixlore.dev>
 In-Reply-To: <147092@nixpkgs.nixlore.dev>
 References: <147092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147092/commits/6f3b6a2fea3278a91c120e67802b54a5823912d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147092/commits/a19b4efc77b76d5c66edb31e2ae285f5c1c3ca17
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GnuTLS has a single hard-coded location for the system trust store,
-currently set to the path used by NixOS, Debian, Arch, Gentoo, etc.
-Since not all distributions use the same path, notably Fedora and RHEL,
-the certificate validation will break on some non-NixOS system.
-
-This can be solved by enabling the p11-kit integration, so that by
-default p11-kit (properly configured for all major distos) will provide
-GnuTLS with the CA roots though the PKCS #11 API.
+- allocate more memory (yay!)
+- fix processes not being really killed
+- fix firefox process hanging
+- remove the p11-kit log: it's not really useful
 ---
- pkgs/development/libraries/gnutls/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ nixos/tests/custom-ca.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-index ace18afdeed8..0d39abe1ac3c 100644
---- a/pkgs/development/libraries/gnutls/default.nix
-+++ b/pkgs/development/libraries/gnutls/default.nix
-@@ -51,8 +51,10 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/tests/custom-ca.nix b/nixos/tests/custom-ca.nix
+index 4480519c7edc..6ed3510dd2cc 100644
+--- a/nixos/tests/custom-ca.nix
++++ b/nixos/tests/custom-ca.nix
+@@ -82,7 +82,7 @@ in
+       # chromium-based browsers refuse to run as root
+       test-support.displayManager.auto.user = "alice";
+       # browsers may hang with the default memory
+-      virtualisation.memorySize = 500;
++      virtualisation.memorySize = 600;
  
-   preConfigure = "patchShebangs .";
-   configureFlags =
--    lib.optional stdenv.isLinux "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
--  ++ [
-+    lib.optionals stdenv.isLinux [
-+    "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
-+    "--with-default-trust-store-pkcs11=pkcs11:"
-+  ] ++ [
-     "--disable-dependency-tracking"
-     "--enable-fast-install"
-     "--with-unbound-root-key-file=${dns-root-data}/root.key"
+       networking.hosts."127.0.0.1" = [ "good.example.com" "bad.example.com" ];
+       security.pki.certificateFiles = [ "${example-good-cert}/ca.crt" ];
+@@ -162,7 +162,7 @@ in
+         browser = command.split()[0]
+         with subtest("Good certificate is trusted in " + browser):
+             execute_as(
+-                "alice", f"env P11_KIT_DEBUG=trust {command} https://good.example.com & >&2"
++                "alice", f"{command} https://good.example.com >&2 &"
+             )
+             wait_for_window_as("alice", browser)
+             machine.wait_for_text("It works!")
+@@ -170,9 +170,9 @@ in
+             execute_as("alice", "xdotool key ctrl+w")  # close tab
+ 
+         with subtest("Unknown CA is untrusted in " + browser):
+-            execute_as("alice", f"{command} https://bad.example.com & >&2")
++            execute_as("alice", f"{command} https://bad.example.com >&2 &")
+             machine.wait_for_text(error)
+             machine.screenshot("bad" + browser)
+-            machine.succeed("pkill " + browser)
++            machine.succeed("pkill -f " + browser)
+   '';
+ })
