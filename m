@@ -1,64 +1,43 @@
-From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjdk17: 16.0.1 -> 17.0.1 on Darwin
-Date: Tue, 23 Nov 2021 00:26:39 +0000
-Message-ID: <147069.patch.d98172050e84@nixpkgs.nixlore.dev>
-In-Reply-To: <147069@nixpkgs.nixlore.dev>
-References: <147069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hangups: fix async-timeout
+Date: Tue, 23 Nov 2021 00:28:16 +0000
+Message-ID: <147070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147069/commits/d98172050e84c5f7fce937fb60b867c89a76c504
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147070
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/openjdk/darwin/default.nix      | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/openjdk/darwin/default.nix b/pkgs/development/compilers/openjdk/darwin/default.nix
-index 1d6776303bf0..98e6fc6216e2 100644
---- a/pkgs/development/compilers/openjdk/darwin/default.nix
-+++ b/pkgs/development/compilers/openjdk/darwin/default.nix
-@@ -1,26 +1,26 @@
- { lib, stdenv, fetchurl, unzip, setJavaClassPath }:
- let
--  # Details from https://www.azul.com/downloads/?version=java-16-sts&os=macos&package=jdk
-+  # Details from https://www.azul.com/downloads/?version=java-17-lts&os=macos&package=jdk
-   # Note that the latest build may differ by platform
-   dist = {
-     x86_64-darwin = {
-       arch = "x64";
--      zuluVersion = "16.30.15";
--      jdkVersion = "16.0.1";
--      sha256 = "1jihn125dmxr9y5h9jq89zywm3z6rbwv5q7msfzsf2wzrr13jh0z";
-+      zuluVersion = "17.30.15";
-+      jdkVersion = "17.0.1";
-+      sha256 = "sha256-CdZP5XY3O0MUQigRvIQC+7dwAXaCKw4eK/L/imytEOs=";
-     };
- 
-     aarch64-darwin = {
-       arch = "aarch64";
--      zuluVersion = "16.30.19";
--      jdkVersion = "16.0.1";
--      sha256 = "1i0bcjx3acb5dhslf6cabdcnd6mrz9728vxw9hb4al5y3f5fll4w";
-+      zuluVersion = "17.30.15";
-+      jdkVersion = "17.0.1";
-+      sha256 = "sha256-zhBCXOnO/fsj6+q+vAlEz7QVMRFKLVvYnjwZzFz6mRM=";
-     };
-   }."${stdenv.hostPlatform.system}";
- 
-   jce-policies = fetchurl {
-     # Ugh, unversioned URLs... I hope this doesn't change often enough to cause pain before we move to a Darwin source build of OpenJDK!
--    url    = "http://cdn.azul.com/zcek/bin/ZuluJCEPolicies.zip";
-+    url = "http://cdn.azul.com/zcek/bin/ZuluJCEPolicies.zip";
-     sha256 = "0nk7m0lgcbsvldq2wbfni2pzq8h818523z912i7v8hdcij5s48c0";
-   };
- 
-@@ -77,4 +77,5 @@ let
- 
-     meta = import ./meta.nix lib;
-   };
--in jdk
-+in
-+jdk
+`async-timeout` was updated, breaking `hangups` due to the version constraint.
+
+#144627
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147070
+base-commit: 729193678cc36b67e927cf4d27af007daae2aaf1
