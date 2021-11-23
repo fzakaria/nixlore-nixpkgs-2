@@ -1,15 +1,20 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk17: 16.0.1 -> 17.0.1 on Darwin
-Date: Tue, 23 Nov 2021 01:18:27 +0000
-Message-ID: <147069.c976086105@nixpkgs.nixlore.dev>
-In-Reply-To: <147069@nixpkgs.nixlore.dev>
-References: <147069@nixpkgs.nixlore.dev>
+Subject: Re: `mkShell` alternative that doesn't include stdenv, for use with `direnv` or impure `nix develop`
+Date: Tue, 23 Nov 2021 01:37:31 +0000
+Message-ID: <147060.c976092238@nixpkgs.nixlore.dev>
+In-Reply-To: <147060@nixpkgs.nixlore.dev>
+References: <147060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147069#issuecomment-976086105
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147060#issuecomment-976092238
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, I guess #143836 makes this obolete.
+If you can work without the shell hooks, there is already `nix shell`:
+```
+# env -i $(which nix) shell nixpkgs#hello -c /usr/bin/env | grep PATH
+PATH=/nix/store/lj6qjfzhk25ynvyk7d6i6a2v5k9aa5gp-hello-2.10/bin
+```
+Otherwise, unsetting of unwanted paths can be done in the `shellHook`.
