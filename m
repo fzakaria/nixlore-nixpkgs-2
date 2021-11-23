@@ -1,37 +1,40 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Revert msize related commits
-Date: Tue, 23 Nov 2021 21:51:27 +0000
-Message-ID: <147180.c977199152@nixpkgs.nixlore.dev>
-In-Reply-To: <147180@nixpkgs.nixlore.dev>
-References: <147180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmware-horizon-client: enable audio redirection
+Date: Tue, 23 Nov 2021 22:00:33 +0000
+Message-ID: <147193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147180#issuecomment-977199152
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147193
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`time nix build ".#nixosTests.installer.simple"`
+###### Motivation for this change
+These library additions allow audio output and microphone input to work with remote desktops.
 
-on master
- `10m 53s`
+###### Things done
 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-with the revert commits in this pr
-`10m 56s`
-
-```git revert --no-commit d1c3a49fdd110aee082467af8e9ae8213613971e 471183f245c3dd85221f5821d570d4fb84c52d5a e2ab6321ed156e0bc9479c118c80db691bff935a ecf388e90b68e1437e124a02a4a7c44f71eaf342```
-
-
-
-
-these 2 commits reverted on master
-60c52309689d7a9260035b66e7a7f29f2b92880e
-03e8e5848be209ddffa968ebe9de4dafb76bbf4e
-
-`5m 48s`
-
-```git revert --no-commit 03e8e5848be209ddffa968ebe9de4dafb76bbf4e 60c52309689d7a9260035b66e7a7f29f2b92880e```
-
-the most time is still spent on `vm-test-run-installer-simple> machine # copying channel...`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147193
+base-commit: 8ace007a97036dee20cea9b091f326fd124254d4
