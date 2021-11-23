@@ -1,48 +1,28 @@
-From: "Wael M. Nasreddine" <wael@keeptruckin.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel_4: Fix Bazel-built protoc segfault on macOS Monterey
-Date: Tue, 23 Nov 2021 07:03:54 +0000
-Message-ID: <147097.patch.dc8d4f31132e@nixpkgs.nixlore.dev>
-In-Reply-To: <147097@nixpkgs.nixlore.dev>
-References: <147097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cwcwidth: fix tests on darwin
+Date: Tue, 23 Nov 2021 07:05:46 +0000
+Message-ID: <147068.r813280367@nixpkgs.nixlore.dev>
+In-Reply-To: <147068@nixpkgs.nixlore.dev>
+References: <147068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147097/commits/dc8d4f31132eece959b481e30949ba5e3308e5ea
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147068#pullrequestreview-813280367
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed by enabling the user_link_flags_feature for macosx cc_toolchain_config.
+Approved.
 
-References:
-- https://github.com/bazelbuild/bazel/issues/14216
-- https://github.com/bazelbuild/bazel/pull/14275
----
- .../tools/build-managers/bazel/bazel_4/default.nix     | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+LGTM
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
-index 0e021d05ac37..3dd40ad1f8a4 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, callPackage, lib, fetchurl, fetchFromGitHub, installShellFiles
-+{ stdenv, callPackage, lib, fetchurl, fetchpatch, fetchFromGitHub, installShellFiles
- , runCommand, runCommandCC, makeWrapper, recurseIntoAttrs
- # this package (through the fixpoint glass)
- , bazel_self
-@@ -214,6 +214,14 @@ stdenv.mkDerivation rec {
-       src = ../bazel_rc.patch;
-       bazelSystemBazelRCPath = bazelRC;
-     })
-+
-+    # On macOS Monterey, protoc segfaults.
-+    # Issue: https://github.com/bazelbuild/bazel/issues/14216
-+    # Fix: https://github.com/bazelbuild/bazel/pull/14275
-+    (fetchpatch {
-+      url = "https://github.com/bazelbuild/bazel/commit/ae0a6c98d4f94abedbedb2d51c27de5febd7df67.patch";
-+      sha256 = "sha256-YcdxqjTMGI86k1wgFqxJqghv0kknAjlFQFpt4VccCTE=";
-+    })
-   ] ++ lib.optional enableNixHacks ../nix-hacks.patch;
- 
- 
+Result of nixpkgs-review pr 147068 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+
+- python38Packages.bpython
+- python38Packages.curtsies
+- python38Packages.cwcwidth
+- python39Packages.bpython
+- python39Packages.curtsies
+- python39Packages.cwcwidth
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
