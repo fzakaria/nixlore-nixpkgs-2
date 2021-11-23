@@ -1,22 +1,15 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminfo: add enableAllTerminfo option
-Date: Mon, 22 Nov 2021 18:09:13 +0000
-Message-ID: <140607.rc754522750@nixpkgs.nixlore.dev>
-In-Reply-To: <140607.rc754372590@nixpkgs.nixlore.dev>
-References: <140607@nixpkgs.nixlore.dev> <140607.rc754372590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fonttools: 4.21.1 -> 4.26.2; psautohint: 2.3.0 -> 2.3.1; afdko: 3.5.1 -> 3.7.1; nototools: 0.2.13 -> 0.2.16
+Date: Tue, 23 Nov 2021 00:31:55 +0000
+Message-ID: <140650.c976038661@nixpkgs.nixlore.dev>
+In-Reply-To: <140650@nixpkgs.nixlore.dev>
+References: <140650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140607#discussion_r754522750
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140650#issuecomment-976038661
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-> @@ -97,6 +98,10 @@ rustPlatform.buildRustPackage rec {
->      ln -s $out/bin/{wezterm,wezterm-mux-server,wezterm-gui,strip-ansi-escapes} "$OUT_APP"
->    '';
->  
-> +  passthru.tests = lib.optionalAttrs stdenv.isLinux {
-
-I am hoping someone will eventually fix it, why would you explicitly want to not filter out a failing test?
+Rebased on top of the last `staging-next` iteration and tested the font builds again. Gonna merge tomorrow, we could ponder backporting, but may be unnecessary hassle.
