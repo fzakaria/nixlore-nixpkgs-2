@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux: enable kTLS
-Date: Tue, 23 Nov 2021 12:11:40 +0000
-Message-ID: <146983.rc755063527@nixpkgs.nixlore.dev>
+Date: Tue, 23 Nov 2021 12:15:29 +0000
+Message-ID: <146983.rc755066100@nixpkgs.nixlore.dev>
 In-Reply-To: <146983.rc754552464@nixpkgs.nixlore.dev>
 References: <146983@nixpkgs.nixlore.dev> <146983.rc754552464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146983#discussion_r755063527
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146983#discussion_r755066100
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +      # Kernel TLS
 > +      TLS         = whenAtLeast "4.13" yes;
 
-iirc that only disables module loading after bootup, so you can still just put this module into `boot.kernelModules`
+I do it myself.
+I would like the module to be automatically activated for other users, if there is support from the software.
