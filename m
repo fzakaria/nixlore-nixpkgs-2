@@ -1,15 +1,15 @@
-From: "max-wittig" <max-wittig@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-runner: 14.4.0 -> 14.5.0
-Date: Tue, 23 Nov 2021 10:26:44 +0000
-Message-ID: <146996.c976377369@nixpkgs.nixlore.dev>
-In-Reply-To: <146996@nixpkgs.nixlore.dev>
-References: <146996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uboot: only apply raspberry pi patches to raspberry pi builds
+Date: Tue, 23 Nov 2021 10:42:10 +0000
+Message-ID: <146634.c976388621@nixpkgs.nixlore.dev>
+In-Reply-To: <146634@nixpkgs.nixlore.dev>
+References: <146634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146996#issuecomment-976377369
-X-GitHub-Login: max-wittig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146634#issuecomment-976388621
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin @zimbatm Build locally. This change is required to support GitLab Runner 14.5.0+
+I think we shouldn't be applying any patches (unless they're for buildability with nixpkgs, but we don't have any such patches and if we need them they should be upstreamed) in the _generic `buildUBoot`_ function. And since these patches only affect raspberry-pi-specific code, I think it makes sense to move them to the raspberry-pi-specific uboot builds.
