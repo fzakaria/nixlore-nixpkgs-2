@@ -1,50 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.volkszaehler: 0.3.0 -> 0.3.2
-Date: Tue, 23 Nov 2021 11:51:23 +0000
-Message-ID: <147112.patch.3705b869bd20@nixpkgs.nixlore.dev>
-In-Reply-To: <147112@nixpkgs.nixlore.dev>
-References: <147112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lucene: remove builder.sh
+Date: Tue, 23 Nov 2021 11:52:05 +0000
+Message-ID: <147113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147112/commits/3705b869bd20562aae2d1ca95111950752c05fb6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147113
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/volkszaehler/default.nix          | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+###### Motivation for this change
+"builder.sh" should be deprecated.
 
-diff --git a/pkgs/development/python-modules/volkszaehler/default.nix b/pkgs/development/python-modules/volkszaehler/default.nix
-index 3060985655bb..cbc51d024a6e 100644
---- a/pkgs/development/python-modules/volkszaehler/default.nix
-+++ b/pkgs/development/python-modules/volkszaehler/default.nix
-@@ -2,20 +2,22 @@
- , aiohttp
- , async-timeout
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "volkszaehler";
--  version = "0.3.0";
-+  version = "0.3.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-eIHL4o6PxSHRnhdT8XV2YsV57B2c6xQSuOKm0VXrb0M=";
-+  src = fetchFromGitHub {
-+    owner = "home-assistant-ecosystem";
-+    repo = "python-volkszaehler";
-+    rev = version;
-+    sha256 = "sha256-EiruMlhXvbUhCaDtHc3qCLbpp/KHp9rVpk2FmbR4A/k=";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147113
+base-commit: b5d11d62a3ee454acd8ce4cc7ad7040b3d9672fc
