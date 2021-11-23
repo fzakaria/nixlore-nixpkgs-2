@@ -1,17 +1,20 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_4: Fix Bazel-built protoc segfault on macOS Monterey
-Date: Tue, 23 Nov 2021 23:38:00 +0000
-Message-ID: <147097.r814288250@nixpkgs.nixlore.dev>
-In-Reply-To: <147097@nixpkgs.nixlore.dev>
-References: <147097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] actionlint: 1.6.6 -> 1.6.8
+Date: Tue, 23 Nov 2021 23:38:17 +0000
+Message-ID: <147208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147097#pullrequestreview-814288250
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147208
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #147150.
 
-Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147208
+base-commit: 70201e3246127f2a946936efdc1c6e49a841826d
