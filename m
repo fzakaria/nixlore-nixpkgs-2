@@ -1,21 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.detect-secrets: fix several disabled tests and build on darwin
-Date: Tue, 23 Nov 2021 22:31:38 +0000
-Message-ID: <147155.c977231838@nixpkgs.nixlore.dev>
-In-Reply-To: <147155@nixpkgs.nixlore.dev>
-References: <147155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bviplus: pull pending upstream inclusion fix for ncurses-6.3
+Date: Tue, 23 Nov 2021 22:32:41 +0000
+Message-ID: <147196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147155#issuecomment-977231838
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147196
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147155` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Without the fix build on ncurses-6.3 fails as:
 
-  3 packages built:
+    creadline.c:71:3: error: format not a string literal and no format arguments [-Werror=format-security]
+       71 |   mvwprintw(w, y, x, prompt);
+          |   ^~~~~~~~~
 
-- checkov
-- detect-secrets (python39Packages.detect-secrets)
-- python38Packages.detect-secrets
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147196
+base-commit: 9a94d3722537cff6b33e3350a2398ac20f9b6c9c
