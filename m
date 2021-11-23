@@ -1,27 +1,15 @@
-From: "pmeiyu" <pmeiyu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add webdav-server-rs
-Date: Tue, 23 Nov 2021 01:34:14 +0000
-Message-ID: <146965.rc754751049@nixpkgs.nixlore.dev>
-In-Reply-To: <146965.rc754371647@nixpkgs.nixlore.dev>
-References: <146965@nixpkgs.nixlore.dev> <146965.rc754371647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: reintroduce buildconfig patch to reduce closure size
+Date: Tue, 23 Nov 2021 01:35:23 +0000
+Message-ID: <146639.merged.1637631323@nixpkgs.nixlore.dev>
+In-Reply-To: <146639@nixpkgs.nixlore.dev>
+References: <146639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146965#discussion_r754751049
-X-GitHub-Login: pmeiyu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146639
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/webdav-server-rs.nix b/nixos/modules/services/network-filesystems/webdav-server-rs.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +with lib;
-> +let
-> +  cfg = config.services.webdav-server-rs;
-> +  format = pkgs.formats.toml { };
-> +  settings = recursiveUpdate
-> +    {
-> +      server.uid = config.users.users."${cfg.user}".uid;
-> +      server.gid = config.users.groups."${cfg.group}".gid;
-
-This software requires uid and gid instead of user name and group name for default file permission.  That's a bad design.  However, making this optional will allow the daemon be root account and root group.  There's a big security risk.  I prefer to add assertions to ensure these attributes are defined.
+Merged into master as c6154e7f810d7af0152fa479d7c278c9acb46f2f.
