@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.moonscript: Correct package version to dev-1
-Date: Tue, 23 Nov 2021 17:28:13 +0000
-Message-ID: <147093.merged.1637688493@nixpkgs.nixlore.dev>
-In-Reply-To: <147093@nixpkgs.nixlore.dev>
-References: <147093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] StormLib: 9.22 -> 9.23
+Date: Tue, 23 Nov 2021 17:30:40 +0000
+Message-ID: <147148.c976895993@nixpkgs.nixlore.dev>
+In-Reply-To: <147148@nixpkgs.nixlore.dev>
+References: <147148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147093
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147148#issuecomment-976895993
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8173c4a0e03f3f25601bf4c12175a9fa6a887f0.
+`smpq` doesn't build with the most recent `StormLib`, so we'll leave this version as is for now.
