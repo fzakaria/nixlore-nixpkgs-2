@@ -1,40 +1,46 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmware-horizon-client: enable audio redirection
-Date: Tue, 23 Nov 2021 22:00:33 +0000
-Message-ID: <147193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmware-horizon-client: enable audio redirection
+Date: Tue, 23 Nov 2021 22:00:34 +0000
+Message-ID: <147193.patch.ce9ab7364ed9@nixpkgs.nixlore.dev>
+In-Reply-To: <147193@nixpkgs.nixlore.dev>
+References: <147193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147193/commits/ce9ab7364ed9baa7dec58a0537f0a77a822c6898
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-These library additions allow audio output and microphone input to work with remote desktops.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147193
-base-commit: 8ace007a97036dee20cea9b091f326fd124254d4
+ .../networking/remote/vmware-horizon-client/default.nix       | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
+index 033386afd1ff..c745abe6d91d 100644
+--- a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
++++ b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
+@@ -16,9 +16,11 @@
+ , harfbuzz
+ , liberation_ttf
+ , libjpeg
++, libpulseaudio
+ , libtiff
+ , libudev0-shim
+ , libuuid
++, libv4l
+ , libX11
+ , libXcursor
+ , libXext
+@@ -99,9 +101,11 @@ let
+       harfbuzz
+       liberation_ttf
+       libjpeg
++      libpulseaudio
+       libtiff
+       libudev0-shim
+       libuuid
++      libv4l
+       libX11
+       libXcursor
+       libXext
