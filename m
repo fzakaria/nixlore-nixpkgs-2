@@ -1,31 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] translate-shell: added missing (runtime) dependency on hexdump
-Date: Tue, 23 Nov 2021 21:11:18 +0000
-Message-ID: <146322.c977172092@nixpkgs.nixlore.dev>
-In-Reply-To: <146322@nixpkgs.nixlore.dev>
-References: <146322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pam: Verify /etc/pam.d/* file contents
+Date: Tue, 23 Nov 2021 22:05:36 +0000
+Message-ID: <146467.rc755537471@nixpkgs.nixlore.dev>
+In-Reply-To: <146467.patch.595543a3149b@nixpkgs.nixlore.dev>
+References: <146467@nixpkgs.nixlore.dev> <146467.patch.595543a3149b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146322#issuecomment-977172092
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146467#discussion_r755537471
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me on master (89b869ac0b2d8aa28f4971dc9bba755e29ad25ee):
+> diff --git a/nixos/tests/pam/test_chfn.py b/nixos/tests/pam/test_chfn.py
+> @@ -0,0 +1,24 @@
+> +expected_lines = {
+> +    "account required pam_unix.so",
+> +    "account sufficient /nix/store/wba7p4ks843gb8178vwi17vq11ngilfb-pam-krb5-4.10/lib/security/pam_krb5.so",
+
+this will change once the derivation changes
+
+you'd need to dynamically get the path of the derivation and then put it in here
+
 ```
-❯ git rev-parse @
-89b869ac0b2d8aa28f4971dc9bba755e29ad25ee
-❯ nix-build -A translate-shell
-/nix/store/gcgpvva4kahyvc1zgs2vimnzqsqrnn4s-translate-shell-0.9.6.12
-❯ result/bin/trans -s en -t pl "hello world"
-hello world
-
-Witaj świecie
-
-Translations of hello world
-[ English -> Polski ]
-
-hello world
-    Witaj świecie, czeŚć Świecie, cześć świecie!
+testScript = builtins.replaceStrings [ "@@pam@@" ] [ pkgs.pam ] (builtins.readFile ./test_chfn.py)
 ```
