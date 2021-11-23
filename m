@@ -1,19 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.detect-secrets: fix several disabled tests and build on darwin
-Date: Tue, 23 Nov 2021 21:49:18 +0000
-Message-ID: <147155.r814205892@nixpkgs.nixlore.dev>
-In-Reply-To: <147155@nixpkgs.nixlore.dev>
-References: <147155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kops: add 1.22.2, 1.21.1 -> 1.21.4, 1.20.2 -> 1.20.3, drop kops_1_19
+Date: Tue, 23 Nov 2021 21:49:42 +0000
+Message-ID: <147067.c977198029@nixpkgs.nixlore.dev>
+In-Reply-To: <147067@nixpkgs.nixlore.dev>
+References: <147067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147155#pullrequestreview-814205892
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147067#issuecomment-977198029
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 147067` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64 (emulated)
+  3 packages built:
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+- kops
+- kops_1_20
+- kops_1_21
