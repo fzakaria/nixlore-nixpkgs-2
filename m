@@ -1,21 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] p11-kit: fix static build
-Date: Tue, 23 Nov 2021 19:59:57 +0000
-Message-ID: <147171.c977103582@nixpkgs.nixlore.dev>
-In-Reply-To: <147171@nixpkgs.nixlore.dev>
-References: <147171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpunit: remove builder.sh
+Date: Tue, 23 Nov 2021 20:00:45 +0000
+Message-ID: <147110.rc755463096@nixpkgs.nixlore.dev>
+In-Reply-To: <147110.rc755308895@nixpkgs.nixlore.dev>
+References: <147110@nixpkgs.nixlore.dev> <147110.rc755308895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147171#issuecomment-977103582
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147110#discussion_r755463096
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for breaking these out into smaller PRs.
+> diff --git a/pkgs/development/libraries/java/httpunit/default.nix b/pkgs/development/libraries/java/httpunit/default.nix
+> @@ -1,15 +1,23 @@
+> [...]
+> +    url = "mirror://sourceforge/httpunit/httpunit-${version}.zip";
+>      sha256 = "09gnayqgizd8cjqayvdpkxrc69ipyxawc96aznfrgdhdiwv8l5zf";
+>    };
+>  
+> -  inherit unzip;
+> +  nativeBuildInputs = [ unzip ];
+> +
+> +  installPhase = ''
 
-My understanding is that [it doesn't make sense to build p11-kit statically](https://github.com/p11-glue/p11-kit/issues/355#issuecomment-778777141).  Am I misunderstanding?
-
-I've been working on a bunch of static stuff recently, with some overlap with your work.  From what I've found, Meson projects that are explicitly calling `shared_library` are doing that for a reason (libglvnd is another example that doesn't make sense to build statically).
-
-So unless there's something I'm missing, I think a better path forward would be to disable p11-kit support in packages that optionally use it.  I have a [patch to do this for gnutls](https://spectrum-os.org/git/nixpkgs/commit/?h=rootfs&id=66e75d0187318a8d0c9c3455c8c76307b1a5c403) I could submit.
+thats good to know. thanks
