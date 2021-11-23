@@ -1,45 +1,36 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] libnftnl: 1.2.0 -> 1.2.1
-Date: Tue, 23 Nov 2021 05:37:35 +0000
-Message-ID: <147092.patch.fc598f268144@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] libnetfilter_log: 1.0.1 -> 1.0.2
+Date: Tue, 23 Nov 2021 05:37:36 +0000
+Message-ID: <147092.patch.9ee913d6c24c@nixpkgs.nixlore.dev>
 In-Reply-To: <147092@nixpkgs.nixlore.dev>
 References: <147092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147092/commits/fc598f2681440e4bd8a42efe7570f5c7cf2bfdeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147092/commits/9ee913d6c24cc53215ed34fb3d1a5dcf956704f8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libnftnl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libnetfilter_log/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libnftnl/default.nix b/pkgs/development/libraries/libnftnl/default.nix
-index 276ee52ed54d..2c351181ee22 100644
---- a/pkgs/development/libraries/libnftnl/default.nix
-+++ b/pkgs/development/libraries/libnftnl/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, pkg-config, libmnl }:
+diff --git a/pkgs/development/libraries/libnetfilter_log/default.nix b/pkgs/development/libraries/libnetfilter_log/default.nix
+index 4ac20cf29cb4..aadc3d92b597 100644
+--- a/pkgs/development/libraries/libnetfilter_log/default.nix
++++ b/pkgs/development/libraries/libnetfilter_log/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
--  version = "1.2.0";
-+  version = "1.2.1";
-   pname = "libnftnl";
+   pname = "libnetfilter_log";
+-  version = "1.0.1";
++  version = "1.0.2";
  
    src = fetchurl {
-     url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
--    sha256 = "1xblq1cbcxhr6qmjpy98i1qdza148idgz99vbhjc7s4vzvfizc4h";
-+    sha256 = "0z4khm2mnys9mcl8ckwf19cw20jgrv8650nfncy3xcgs2k2aa23m";
+     url = "https://netfilter.org/projects/libnetfilter_log/files/${pname}-${version}.tar.bz2";
+-    sha256 = "089vjcfxl5qjqpswrbgklf4wflh44irmw6sk2k0kmfixfmszxq3l";
++    sha256 = "1spy9xs41v76kid5ana8n126f3mvgq6fjibbfbj4kn0larbhix73";
    };
  
-   nativeBuildInputs = [ pkg-config ];
-@@ -17,6 +17,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://netfilter.org/projects/libnftnl";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ fpletz ];
-+    maintainers = with maintainers; [ fpletz ajs124 ];
-   };
- }
+   buildInputs = [ libmnl ];
