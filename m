@@ -1,20 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam fails to install on fresh build on nixos 21.05 and on nixos unstable
-Date: Tue, 23 Nov 2021 02:52:20 +0000
-Message-ID: <147075.c976115540@nixpkgs.nixlore.dev>
-In-Reply-To: <147075@nixpkgs.nixlore.dev>
-References: <147075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] python3Packages.hangups: fix async-timeout
+Date: Tue, 23 Nov 2021 02:55:56 +0000
+Message-ID: <147079.merged.1637636156@nixpkgs.nixlore.dev>
+In-Reply-To: <147079@nixpkgs.nixlore.dev>
+References: <147079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147075#issuecomment-976115540
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147079
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`21.11pre333218.263ef4cc414` is the unstable branch. I was able to build it lkocally on master. can you do:
-
-```
-sudo nix-channel --update
-sudo nixos-rebuild switch
-```
+Merged into release-21.11 as b026e1cf87a108dd06fe521f224fdc72fd0b013d.
