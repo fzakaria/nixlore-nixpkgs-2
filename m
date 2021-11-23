@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.detect-secrets: fix several disabled tests and build on darwin
-Date: Tue, 23 Nov 2021 22:50:27 +0000
-Message-ID: <147155.c977245263@nixpkgs.nixlore.dev>
-In-Reply-To: <147155@nixpkgs.nixlore.dev>
-References: <147155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zammad: init at 5.0.2
+Date: Tue, 23 Nov 2021 22:51:13 +0000
+Message-ID: <147194.c977245610@nixpkgs.nixlore.dev>
+In-Reply-To: <147194@nixpkgs.nixlore.dev>
+References: <147194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147155#issuecomment-977245263
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147194#issuecomment-977245610
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be backported to 21.11. Do I have to send it again?
+How could I currently test the progress of this? (It doesn't seem like there is a module yet)
