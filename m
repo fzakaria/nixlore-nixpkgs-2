@@ -1,15 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] Merge master into staging-next
-Date: Tue, 23 Nov 2021 05:38:23 +0000
-Message-ID: <147092.patch.78b670898cf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] Merge master into staging-next
+Date: Tue, 23 Nov 2021 05:38:24 +0000
+Message-ID: <147092.patch.a1d98b162f87@nixpkgs.nixlore.dev>
 In-Reply-To: <147092@nixpkgs.nixlore.dev>
 References: <147092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147092/commits/78b670898cf807274080cfc646a02c006d6d18d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147092/commits/a1d98b162f87b325e2119a7be0ec36430ca1687f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 78b670898cf807274080cfc646a02c006d6d18d6 is a merge and has no patch of its own.]
+[nixlore: commit a1d98b162f87b325e2119a7be0ec36430ca1687f is a merge and has no patch of its own.]
