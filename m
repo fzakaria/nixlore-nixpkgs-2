@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openh264: support cross-compilation
-Date: Tue, 23 Nov 2021 18:40:36 +0000
-Message-ID: <146877.c976997766@nixpkgs.nixlore.dev>
-In-Reply-To: <146877@nixpkgs.nixlore.dev>
-References: <146877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Kernels 2021-11-21
+Date: Tue, 23 Nov 2021 20:14:18 +0000
+Message-ID: <146868.c977123649@nixpkgs.nixlore.dev>
+In-Reply-To: <146868@nixpkgs.nixlore.dev>
+References: <146868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146877#issuecomment-976997766
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146868#issuecomment-977123649
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Since noone backported it for a while, I wouldn't start with it now. But since it was updated independently I'd like to raise the question whether this should be part of the update script or not (in the end I'm interested in having a semi-automated backport mechanism).
+> 
+> cc @Mic92
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/643
+I am ok, with having it backported. I just don't any machines with zen kernels on stable so it would be untested from my side.
