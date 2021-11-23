@@ -1,17 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.openai: init at 0.11.4
-Date: Tue, 23 Nov 2021 22:07:10 +0000
-Message-ID: <147185.r814218672@nixpkgs.nixlore.dev>
-In-Reply-To: <147185@nixpkgs.nixlore.dev>
-References: <147185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonrpc-websocket: 3.1.0 -> 3.1.1
+Date: Tue, 23 Nov 2021 22:11:12 +0000
+Message-ID: <147126.merged.1637705472@nixpkgs.nixlore.dev>
+In-Reply-To: <147126@nixpkgs.nixlore.dev>
+References: <147126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147185#pullrequestreview-814218672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147126
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New packages need a maintainer.
-
-Could you please add a `pythonImportsCheck`?
+Merged into master as f3fd381746b1e2072e3e963cbcc11184810d910b.
