@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.total-connect-client: 2021.11.4 -> 2021.11.5
-Date: Tue, 23 Nov 2021 03:44:32 +0000
-Message-ID: <147085.c976142411@nixpkgs.nixlore.dev>
-In-Reply-To: <147085@nixpkgs.nixlore.dev>
-References: <147085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfm: init at 0.6.6
+Date: Tue, 23 Nov 2021 03:47:42 +0000
+Message-ID: <147083.c976144907@nixpkgs.nixlore.dev>
+In-Reply-To: <147083@nixpkgs.nixlore.dev>
+References: <147083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147085#issuecomment-976142411
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147083#issuecomment-976144907
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build home-assistant python3Packages.total-connect-client
+Result of `nixpkgs-review pr 147083` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cfm
