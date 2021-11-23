@@ -1,107 +1,29 @@
-From: "Vladyslav Burzakovskyy" <vladislav.burzakovskij@satoshilabs.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kratos: 0.7.6-alpha.1 -> 0.8.0-alpha.3
-Date: Tue, 23 Nov 2021 15:12:02 +0000
-Message-ID: <147132.patch.4deec4ec53da@nixpkgs.nixlore.dev>
-In-Reply-To: <147132@nixpkgs.nixlore.dev>
-References: <147132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.moonscript: Correct package version to dev-1
+Date: Tue, 23 Nov 2021 15:13:36 +0000
+Message-ID: <147093.c976692575@nixpkgs.nixlore.dev>
+In-Reply-To: <147093@nixpkgs.nixlore.dev>
+References: <147093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147132/commits/4deec4ec53da8ba6cfd7b1cd2e0155ae233bb150
-X-GitHub-Login: MrMebelMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147093#issuecomment-976692575
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../from_md/release-notes/rl-2111.section.xml | 35 +++++++++++++++++++
- .../manual/release-notes/rl-2111.section.md   |  6 ++++
- pkgs/applications/misc/kratos/default.nix     |  6 ++--
- 3 files changed, 44 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index f1d803136aa0..f0e39471ecee 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -172,6 +172,41 @@
-           </listitem>
-         </itemizedlist>
-       </listitem>
-+      <listitem>
-+        <para>
-+          ORY Kratos was updated to version 0.8.0-alpha.3
-+        </para>
-+        <itemizedlist spacing="compact">
-+          <listitem>
-+            <para>
-+              This release requires you to run SQL migrations. Please,
-+              as always, create a backup of your database first!
-+            </para>
-+          </listitem>
-+          <listitem>
-+            <para>
-+              The SDKs are now generated with tag v0alpha2 to reflect
-+              that some signatures have changed in a breaking fashion.
-+              Please update your imports from v0alpha1 to v0alpha2.
-+            </para>
-+          </listitem>
-+          <listitem>
-+            <para>
-+              The SMTPS scheme used in courier config URL with
-+              cleartext/StartTLS/TLS SMTP connection types is now only
-+              supporting implicit TLS. For StartTLS and cleartext SMTP,
-+              please use the SMTP scheme instead.
-+            </para>
-+          </listitem>
-+          <listitem>
-+            <para>
-+              for more details, see
-+              <link xlink:href="https://github.com/ory/kratos/releases/tag/v0.8.0-alpha.1">Release
-+              Notes</link>.
-+            </para>
-+          </listitem>
-+        </itemizedlist>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-new-services">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 275ee7142d0e..3bdda82c026f 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -50,6 +50,12 @@ In addition to numerous new and upgraded packages, this release has the followin
-   - This breaks connections to old SSH daemons as ssh-rsa host keys and ssh-rsa public keys that were signed with SHA-1 are disabled by default now
-   - These can be re-enabled, see the [OpenSSH changelog](https://www.openssh.com/txt/release-8.8) for details
- 
-+- ORY Kratos was updated to version 0.8.0-alpha.3
-+  - This release requires you to run SQL migrations. Please, as always, create a backup of your database first!
-+  - The SDKs are now generated with tag v0alpha2 to reflect that some signatures have changed in a breaking fashion. Please update your imports from v0alpha1 to v0alpha2.
-+  - The SMTPS scheme used in courier config URL with cleartext/StartTLS/TLS SMTP connection types is now only supporting implicit TLS. For StartTLS and cleartext SMTP, please use the SMTP scheme instead.
-+  - for more details, see [Release Notes](https://github.com/ory/kratos/releases/tag/v0.8.0-alpha.1).
-+
- ## New Services {#sec-release-21.11-new-services}
- 
- - [btrbk](https://digint.ch/btrbk/index.html), a backup tool for btrfs subvolumes, taking advantage of btrfs specific capabilities to create atomic snapshots and transfer them incrementally to your backup locations. Available as [services.btrbk](options.html#opt-services.brtbk.instances).
-diff --git a/pkgs/applications/misc/kratos/default.nix b/pkgs/applications/misc/kratos/default.nix
-index a616378e9892..a0b67042ecac 100644
---- a/pkgs/applications/misc/kratos/default.nix
-+++ b/pkgs/applications/misc/kratos/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kratos";
--  version = "0.7.6-alpha.1";
-+  version = "0.8.0-alpha.3";
- 
-   src = fetchFromGitHub {
-     owner = "ory";
-     repo = "kratos";
-     rev = "v${version}";
--    sha256 = "1412jckfsm0d5gn7fhjpj212xbsf43sfpd8hgcz3pxc0q37dzfgh";
-+    sha256 = "0ihq2kxjackicxg0hrpmx6bsgz056xbaq3j8py37z2w6mwszarcg";
-   };
- 
--  vendorSha256 = "1gcdahs8x26kpwlng3wijqi12yjwj19v413wyyviim4vn1r4c0m7";
-+  vendorSha256 = "175pckj30cm5xkbvsdvwzarvwapsylyjgj4ss8v5r1sa0fjpj008";
- 
-   subPackages = [ "." ];
- 
+@teto I skipped it initially because AFAICT there aren't any downstream consumers of moonscript within nixpkgs. A run of nixpkgs-review has now confirmed this:
+```
+shados@dreamlogic[~/nixpkgs-pr (moonscript-correct-package-version ↩=)] λ nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
+$ git worktree add /home/shados/.cache/nixpkgs-review/rev-4a96192479dfeda6d21bb21664bcf027791ed7e8/nixpkgs 9c1e0e0244d978115924f77541eeb7dd2809022d
+Preparing worktree (detached HEAD 9c1e0e0244d)
+Updating files: 100% (29000/29000), done.
+HEAD is now at 9c1e0e0244d Merge pull request #147117 from VergeDX/arcmenu
+$ nix-env --option system x86_64-linux -f /home/shados/.cache/nixpkgs-review/rev-4a96192479dfeda6d21bb21664bcf027791ed7e8/nixpkgs -qaP --xml --out-path --show-trace
+$ git merge --no-commit --no-ff 4a96192479dfeda6d21bb21664bcf027791ed7e8
+Automatic merge went well; stopped before committing as requested
+$ nix-env --option system x86_64-linux -f /home/shados/.cache/nixpkgs-review/rev-4a96192479dfeda6d21bb21664bcf027791ed7e8/nixpkgs -qaP --xml --out-path --show-trace --meta
+4 packages updated:
+lua51Packages.moonscript (0.5.0-1 → 1) lua52Packages.moonscript (0.5.0-1 → 1) lua53Packages.moonscript (0.5.0-1 → 1) luajitPackages.moonscript (2.1.0-2021-10-27-moonscript-0.5.0-1 → 2.1.0-2021-10-27-moonscript-dev-1)
+```
