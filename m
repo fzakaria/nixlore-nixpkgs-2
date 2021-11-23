@@ -1,41 +1,41 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/28] cinnamon.mint-themes: 1.8.6 -> 1.8.8
-Date: Tue, 23 Nov 2021 02:02:31 +0000
-Message-ID: <147080.patch.652b0ea6fa0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/28] cinnamon.mint-x-icons: 1.5.5 -> 1.6.3
+Date: Tue, 23 Nov 2021 02:02:32 +0000
+Message-ID: <147080.patch.11372c16cfaa@nixpkgs.nixlore.dev>
 In-Reply-To: <147080@nixpkgs.nixlore.dev>
 References: <147080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147080/commits/652b0ea6fa0ae8b0619842bbdae55acfd49b73aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147080/commits/11372c16cfaa82b7d7042da367a287eff0c5ae90
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/cinnamon/mint-themes/default.nix | 8 ++++----
+ pkgs/desktops/cinnamon/mint-x-icons/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/mint-themes/default.nix b/pkgs/desktops/cinnamon/mint-themes/default.nix
-index 67020ce0b36a..acdd293050df 100644
---- a/pkgs/desktops/cinnamon/mint-themes/default.nix
-+++ b/pkgs/desktops/cinnamon/mint-themes/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/desktops/cinnamon/mint-x-icons/default.nix b/pkgs/desktops/cinnamon/mint-x-icons/default.nix
+index f4a04cf33a84..c0a82dd24a96 100644
+--- a/pkgs/desktops/cinnamon/mint-x-icons/default.nix
++++ b/pkgs/desktops/cinnamon/mint-x-icons/default.nix
+@@ -10,14 +10,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "mint-themes";
--  version = "1.8.6";
-+  version = "1.8.8";
+   pname = "mint-x-icons";
+-  version = "1.5.5";
++  version = "1.6.3";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
      repo = pname;
--    # commit is named 1.8.6, tags=404
--    rev = "fa0b9530f6e68c390aecd622b229072fcd08f05f";
--    sha256 = "0pgv5hglsscip5s7nv0mn301vkn0j6wp4rv34vr941yai1jfk2wb";
+-    # commit is named 1.5.5, tags=404
+-    rev = "ecfbeb62bba41e85a61099df467c4700ac63c1e0";
+-    sha256 = "1yxm7h7giag5hmymgxsg16vc0rhxb2vn3piaksc463mic4vwfa3i";
 +    # they don't exactly do tags, it's just a named commit
-+    rev = "a833fba6917043bf410dee4364c9a36af1ce4c83";
-+    hash = "sha256-8abjjD0XoApvqB8SNlWsqIEp7ozgiERGS0kWglw2DWA=";
++    rev = "286eb4acdfc3e3c77572dfd0cd70ffd4208d3a35";
++    hash = "sha256-mZkCEBC1O2mW8rM1kpOWdC5CwIeafyBS95cMY6x1yco=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
