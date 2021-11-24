@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-runner: 14.4.0 -> 14.5.0
-Date: Wed, 24 Nov 2021 17:24:03 +0000
-Message-ID: <146996.merged.1637774643@nixpkgs.nixlore.dev>
-In-Reply-To: <146996@nixpkgs.nixlore.dev>
-References: <146996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Systemd coredump zstd, enable elfutils support for stack traces in coredump
+Date: Wed, 24 Nov 2021 17:35:33 +0000
+Message-ID: <146573.c978089352@nixpkgs.nixlore.dev>
+In-Reply-To: <146573@nixpkgs.nixlore.dev>
+References: <146573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146996
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146573#issuecomment-978089352
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a973a785235b6e3d1d7b7d82a36a4d70826b47f8.
+I like this change a lot. Is this also backportworthy to staging-21.11?
