@@ -1,23 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "joamaki" <joamaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-setuptools: 57.4.2 -> 57.4.3
-Date: Wed, 24 Nov 2021 19:05:38 +0000
-Message-ID: <147285.c978148312@nixpkgs.nixlore.dev>
-In-Reply-To: <147285@nixpkgs.nixlore.dev>
-References: <147285@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation.vmware-guest: automatic resolution switching not working
+Date: Wed, 24 Nov 2021 19:09:32 +0000
+Message-ID: <147261.c978150633@nixpkgs.nixlore.dev>
+In-Reply-To: <147261@nixpkgs.nixlore.dev>
+References: <147261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147285#issuecomment-978148312
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147261#issuecomment-978150633
+X-GitHub-Login: joamaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147285` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- checkov
-- python38Packages.cyclonedx-python-lib
-- python38Packages.types-setuptools
-- python39Packages.cyclonedx-python-lib
-- python39Packages.types-setuptools
+Hey, I'm no longer using VMware with NixOS, so would be great to find new maintainers for the vmware-guest and open-vm-tools.
+@kjeremy, @rnhmjoj, @mschwaig: you've worked on vmware support recently. Would any of you be able and interested in taking over?
