@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] varnish70: 7.0.0 -> 7.0.1
-Date: Wed, 24 Nov 2021 17:15:05 +0000
-Message-ID: <147271.merged.1637774105@nixpkgs.nixlore.dev>
-In-Reply-To: <147271@nixpkgs.nixlore.dev>
-References: <147271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openjdk[8, 11, 16]: add zulu javaFx on darwin
+Date: Wed, 24 Nov 2021 17:16:47 +0000
+Message-ID: <147275.c978075157@nixpkgs.nixlore.dev>
+In-Reply-To: <147275@nixpkgs.nixlore.dev>
+References: <147275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147271
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147275#issuecomment-978075157
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as c146c3a5db7f4f8e86df680f8392bd9f045cb048.
+Guess it makes also sense to wait until #143836 is merged because it cleans up the many java versions.
