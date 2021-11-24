@@ -1,32 +1,39 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome.sushi: Enable more codecs
-Date: Wed, 24 Nov 2021 21:36:08 +0000
-Message-ID: <147301.patch.1eef408bf208@nixpkgs.nixlore.dev>
-In-Reply-To: <147301@nixpkgs.nixlore.dev>
-References: <147301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos-rebuild: log output to systemd journal
+Date: Wed, 24 Nov 2021 21:42:22 +0000
+Message-ID: <147272.c978272458@nixpkgs.nixlore.dev>
+In-Reply-To: <147272@nixpkgs.nixlore.dev>
+References: <147272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147301/commits/1eef408bf20853bf345e52345142c94a2224d3c8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147272#issuecomment-978272458
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f9212df975949c4a42fd53a4c691faf6eb8b09db)
----
- pkgs/desktops/gnome/core/sushi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+in the temp commit the systemd-cat output is
+```
+updating GRUB 2 menu...
+activating the configuration...
+setting up /etc...
+reloading user units for user...
+setting up tmpfiles
+```
+but only if --fast is used
 
-diff --git a/pkgs/desktops/gnome/core/sushi/default.nix b/pkgs/desktops/gnome/core/sushi/default.nix
-index 82ef5edb776d..00ac8e40aad0 100644
---- a/pkgs/desktops/gnome/core/sushi/default.nix
-+++ b/pkgs/desktops/gnome/core/sushi/default.nix
-@@ -55,6 +55,8 @@ stdenv.mkDerivation rec {
-     gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
-     gst_all_1.gst-plugins-good
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-plugins-ugly
-   ];
- 
-   # See https://github.com/NixOS/nixpkgs/issues/31168
+i think the cause is
+```bash
+# Re-execute nixos-rebuild from the Nixpkgs tree.
+# FIXME: get nixos-rebuild from $flake.
+if [[ -z $_NIXOS_REBUILD_REEXEC && -n $canRun && -z $fast && -z $flake ]]; then
+    if p=$(nix-build --no-out-link --expr 'with import <nixpkgs/nixos> {}; config.system.build.nixos-rebuild' "${extraBuildFlags[@]}"); then
+        export _NIXOS_REBUILD_REEXEC=1
+        exec "$p/bin/nixos-rebuild" "${origArgs[@]}"
+        exit 1
+    fi
+fi
+```
+specifically the `=p` line because my system channel has the unmodified nixos-rebuild
+
+i'll add `1>&3 2>&3` to other possible error sources too
