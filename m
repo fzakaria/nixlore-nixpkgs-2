@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.srpenergy: 1.3.2 -> 1.3.5
-Date: Wed, 24 Nov 2021 22:51:40 +0000
-Message-ID: <146319.merged.1637794300@nixpkgs.nixlore.dev>
-In-Reply-To: <146319@nixpkgs.nixlore.dev>
-References: <146319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ares: init at 126
+Date: Wed, 24 Nov 2021 22:52:52 +0000
+Message-ID: <146443.c978396571@nixpkgs.nixlore.dev>
+In-Reply-To: <146443@nixpkgs.nixlore.dev>
+References: <146443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146443#issuecomment-978396571
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54f7fcdd07ec620d338ed10adc6ef1ddf7036a6d.
+thanks.
+
+@Madouura please rebase on master to solve the merge conflict.
