@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.*: be clear about LLVM build->target role
-Date: Wed, 24 Nov 2021 12:52:04 +0000
-Message-ID: <147253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.*: be clear about LLVM build->target role
+Date: Wed, 24 Nov 2021 12:52:05 +0000
+Message-ID: <147253.patch.156d8d619c72@nixpkgs.nixlore.dev>
+In-Reply-To: <147253@nixpkgs.nixlore.dev>
+References: <147253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147253/commits/156d8d619c727351d40ba67df60521b33698bf0c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +16,177 @@ Since LLVM itself doesn't depend on target at all, this doesn't change
 anything *in effect* (i. e. rebuild count should be zero), but it is
 more clear about the intention and what LLVM is used for here (i. e. in
 depsBuildTarget).
-
-This also opens the possibility to use the prefixed `llvmPackages.bintools`
-instead of `llvmPackages.llvm`.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147253
-base-commit: 4ec0d5209fd24b7f02773bafd35327a56dff7668
+ pkgs/development/compilers/ghc/8.10.7.nix |  4 ++--
+ pkgs/development/compilers/ghc/8.8.4.nix  |  4 ++--
+ pkgs/development/compilers/ghc/9.0.1.nix  |  4 ++--
+ pkgs/development/compilers/ghc/9.2.1.nix  |  4 ++--
+ pkgs/development/compilers/ghc/head.nix   |  4 ++--
+ pkgs/top-level/haskell-packages.nix       | 12 ++++++------
+ 6 files changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index 7e59bd974a25..f0c57f7fae8b 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -15,7 +15,7 @@
+ , # LLVM is conceptually a run-time-only depedendency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+   # build-time dependency too.
+-  buildLlvmPackages, llvmPackages
++  buildTargetLlvmPackages, llvmPackages
+ 
+ , # If enabled, GHC will be built with the GPL-free but slower integer-simple
+   # library instead of the faster but GPLed integer-gmp library.
+@@ -122,7 +122,7 @@ let
+ 
+   toolsForTarget = [
+     pkgsBuildTarget.targetPackages.stdenv.cc
+-  ] ++ lib.optional useLLVM buildLlvmPackages.llvm;
++  ] ++ lib.optional useLLVM buildTargetLlvmPackages.llvm;
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index 1d31ffba4111..49f45d856270 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -14,7 +14,7 @@
+ , # LLVM is conceptually a run-time-only depedendency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+   # build-time dependency too.
+-  buildLlvmPackages, llvmPackages
++  buildTargetLlvmPackages, llvmPackages
+ 
+ , # If enabled, GHC will be built with the GPL-free but slower integer-simple
+   # library instead of the faster but GPLed integer-gmp library.
+@@ -130,7 +130,7 @@ let
+ 
+   toolsForTarget = [
+     pkgsBuildTarget.targetPackages.stdenv.cc
+-  ] ++ lib.optional useLLVM buildLlvmPackages.llvm;
++  ] ++ lib.optional useLLVM buildTargetLlvmPackages.llvm;
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
+index c0f42680bb87..005333a8d83e 100644
+--- a/pkgs/development/compilers/ghc/9.0.1.nix
++++ b/pkgs/development/compilers/ghc/9.0.1.nix
+@@ -16,7 +16,7 @@
+ , # LLVM is conceptually a run-time-only depedendency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+   # build-time dependency too.
+-  buildLlvmPackages, llvmPackages
++  buildTargetLlvmPackages, llvmPackages
+ 
+ , # If enabled, GHC will be built with the GPL-free but slower integer-simple
+   # library instead of the faster but GPLed integer-gmp library.
+@@ -117,7 +117,7 @@ let
+ 
+   toolsForTarget = [
+     pkgsBuildTarget.targetPackages.stdenv.cc
+-  ] ++ lib.optional useLLVM buildLlvmPackages.llvm;
++  ] ++ lib.optional useLLVM buildTargetLlvmPackages.llvm;
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+diff --git a/pkgs/development/compilers/ghc/9.2.1.nix b/pkgs/development/compilers/ghc/9.2.1.nix
+index e43dea9cffb7..2ebbdc63ac93 100644
+--- a/pkgs/development/compilers/ghc/9.2.1.nix
++++ b/pkgs/development/compilers/ghc/9.2.1.nix
+@@ -16,7 +16,7 @@
+ , # LLVM is conceptually a run-time-only depedendency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+   # build-time dependency too.
+-  buildLlvmPackages, llvmPackages
++  buildTargetLlvmPackages, llvmPackages
+ 
+ , # If enabled, GHC will be built with the GPL-free but slower integer-simple
+   # library instead of the faster but GPLed integer-gmp library.
+@@ -117,7 +117,7 @@ let
+ 
+   toolsForTarget = [
+     pkgsBuildTarget.targetPackages.stdenv.cc
+-  ] ++ lib.optional useLLVM buildLlvmPackages.llvm;
++  ] ++ lib.optional useLLVM buildTargetLlvmPackages.llvm;
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 1010d460b030..f50b3b76e15d 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -21,7 +21,7 @@
+ , # LLVM is conceptually a run-time-only depedendency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+   # build-time dependency too.
+-  buildLlvmPackages, llvmPackages
++  buildTargetLlvmPackages, llvmPackages
+ 
+ , # If enabled, GHC will be built with the GPL-free but slightly slower native
+   # bignum backend instead of the faster but GPLed gmp backend.
+@@ -130,7 +130,7 @@ let
+ 
+   toolsForTarget = [
+     pkgsBuildTarget.targetPackages.stdenv.cc
+-  ] ++ lib.optional useLLVM buildLlvmPackages.llvm;
++  ] ++ lib.optional useLLVM buildTargetLlvmPackages.llvm;
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index bf340c10cb3b..4cf186715b8b 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -1,4 +1,4 @@
+-{ buildPackages, pkgs, newScope, stdenv }:
++{ buildPackages, pkgsBuildTarget, pkgs, newScope, stdenv }:
+ 
+ let
+   # These are attributes in compiler and packages that don't support integer-simple.
+@@ -79,7 +79,7 @@ in {
+         else
+           packages.ghc865Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+-      buildLlvmPackages = buildPackages.llvmPackages_7;
++      buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_7;
+       llvmPackages = pkgs.llvmPackages_7;
+     };
+     ghc8107 = callPackage ../development/compilers/ghc/8.10.7.nix {
+@@ -96,7 +96,7 @@ in {
+       # https://github.com/xattr/xattr/issues/44 and
+       # https://github.com/xattr/xattr/issues/55 are solved.
+       inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+-      buildLlvmPackages = buildPackages.llvmPackages_9;
++      buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_9;
+       llvmPackages = pkgs.llvmPackages_9;
+     };
+     ghc901 = callPackage ../development/compilers/ghc/9.0.1.nix {
+@@ -109,7 +109,7 @@ in {
+           packages.ghc8107Binary;
+       inherit (buildPackages.python3Packages) sphinx;
+       inherit (buildPackages.darwin) autoSignDarwinBinariesHook;
+-      buildLlvmPackages = buildPackages.llvmPackages_10;
++      buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_10;
+       llvmPackages = pkgs.llvmPackages_10;
+     };
+     ghc921 = callPackage ../development/compilers/ghc/9.2.1.nix {
+@@ -124,7 +124,7 @@ in {
+       # https://github.com/xattr/xattr/issues/44 and
+       # https://github.com/xattr/xattr/issues/55 are solved.
+       inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+-      buildLlvmPackages = buildPackages.llvmPackages_10;
++      buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_10;
+       llvmPackages = pkgs.llvmPackages_10;
+     };
+     ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
+@@ -134,7 +134,7 @@ in {
+       # https://github.com/xattr/xattr/issues/44 and
+       # https://github.com/xattr/xattr/issues/55 are solved.
+       inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+-      buildLlvmPackages = buildPackages.llvmPackages_10;
++      buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_10;
+       llvmPackages = pkgs.llvmPackages_10;
+       libffi = pkgs.libffi;
+     };
