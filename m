@@ -1,38 +1,97 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] pantheon.appcenter: 3.8.2 -> 3.9.0
-Date: Wed, 24 Nov 2021 02:33:44 +0000
-Message-ID: <147216.patch.59c9786c5be3@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] pantheon.elementary-onboarding: 6.0.0 -> 6.1.0
+Date: Wed, 24 Nov 2021 02:33:45 +0000
+Message-ID: <147216.patch.a9f302e1a2de@nixpkgs.nixlore.dev>
 In-Reply-To: <147216@nixpkgs.nixlore.dev>
 References: <147216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147216/commits/59c9786c5be350cb2838ca63f88b63819b997b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147216/commits/a9f302e1a2dedd1ea74f9bc847c2aac1515da3e5
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/pantheon/apps/appcenter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../desktop/elementary-onboarding/default.nix | 28 +++++++++++++------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/appcenter/default.nix b/pkgs/desktops/pantheon/apps/appcenter/default.nix
-index a7e5af3370c3..18cf1787f6db 100644
---- a/pkgs/desktops/pantheon/apps/appcenter/default.nix
-+++ b/pkgs/desktops/pantheon/apps/appcenter/default.nix
-@@ -31,13 +31,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
+index 3235442e332f..a7ee4ee7455a 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
+@@ -1,5 +1,7 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , nix-update-script
+ , substituteAll
+ , pantheon
+@@ -14,6 +16,7 @@
+ , libgee
+ , elementary-icon-theme
+ , elementary-gtk-theme
++, elementary-settings-daemon
+ , gettext
+ , libhandy
+ , wrapGAppsHook
+@@ -22,7 +25,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "appcenter";
--  version = "3.8.2";
-+  version = "3.9.0";
+   pname = "elementary-onboarding";
+-  version = "6.0.0";
++  version = "6.1.0";
  
-   src = fetchFromGitHub {
+   repoName = "onboarding";
+ 
+@@ -30,13 +33,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = pname;
+     repo = repoName;
      rev = version;
--    sha256 = "sha256-NHKP1vzb8qu+EkUWDvLWLl4U4pW9ZxbE7YFI6Vwesfg=";
-+    sha256 = "sha256-+r19n42FPoBArZNDF4ZAdUBZqsSxpLwpeBoyaRJBCrg=";
+-    sha256 = "1mpw0j8ymb41py9v9qlk4nwy1lnwj7k388c7gqdv34ynck0ymfi4";
+-  };
+-
+-  passthru = {
+-    updateScript = nix-update-script {
+-      attrPath = "pantheon.${pname}";
+-    };
++    sha256 = "sha256-9voy9eje3VlV4IMM664EyjKWTfSVogX5JoRCqhsUXTE=";
    };
  
-   passthru = {
+   nativeBuildInputs = [
+@@ -52,6 +49,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     elementary-gtk-theme
+     elementary-icon-theme
++    elementary-settings-daemon # settings schema
+     glib
+     granite
+     gtk3
+@@ -64,6 +62,12 @@ stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       appcenter = appcenter;
+     })
++    # Provides the directory where the locales are actually installed
++    # https://github.com/elementary/onboarding/pull/147
++    (fetchpatch {
++      url = "https://github.com/elementary/onboarding/commit/af19c3dbefd1c0e0ec18eddacc1f21cb991f5513.patch";
++      sha256 = "sha256-fSFfjSd33W7rXXEUHY8b3rv9B9c31XfCjxjRxBBrqjs=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -71,6 +75,12 @@ stdenv.mkDerivation rec {
+     patchShebangs meson/post_install.py
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = "pantheon.${pname}";
++    };
++  };
++
+   meta = with lib; {
+     description = "Onboarding app for new users designed for elementary OS";
+     homepage = "https://github.com/elementary/onboarding";
