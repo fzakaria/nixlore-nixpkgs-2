@@ -1,26 +1,33 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "AkihiroSuda" <AkihiroSuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: add 9p virtfs support on Darwin
-Date: Tue, 23 Nov 2021 13:34:44 +0000
-Message-ID: <122420.c976542257@nixpkgs.nixlore.dev>
+Date: Wed, 24 Nov 2021 07:36:34 +0000
+Message-ID: <122420.c977608019@nixpkgs.nixlore.dev>
 In-Reply-To: <122420@nixpkgs.nixlore.dev>
 References: <122420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122420#issuecomment-976542257
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122420#issuecomment-977608019
+X-GitHub-Login: AkihiroSuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Tarik02!
+> While we wait on review of v2 -- I'm noticing that the original [Julia patch](https://lists.gnu.org/archive/html/qemu-devel/2018-06/msg04643.html) did do a [modification](https://lists.gnu.org/archive/html/qemu-devel/2018-06/msg04656.html) of `virtfs-proxy-helper`, which was removed when @mroi rebased to current. How important is that work from a performance perspective? Should that -- or some revision of the proof-of-concept above -- be considered for v3, assuming it'll need to be resubmitted again anyway?
 
-@AkihiroSuda and @alyssais --
-I've gone ahead and moved the v2 submission to https://gitlab.com/wwcohen/qemu/-/commits/9p-darwin-v2-archive for posterity/future reference.
 
-Since then I've rebased https://gitlab.com/wwcohen/qemu/-/commits/9p-darwin to latest master, tried an initial integration of `virtfs-proxy-helper`, and removed the `utimensat` fallback per https://github.com/NixOS/nixpkgs/pull/122420#issuecomment-975915207.
+virtfs-proxy-helper does not seem to have any performance benefit: https://github.com/qemu/qemu/blob/v6.2.0-rc1/docs/tools/virtfs-proxy-helper.rst
 
-Until now I've mostly been thinking about this patchset as a black box that gets QEMU to working with 9p in some acceptable form, but a combination of my unclear understanding of the role of the proxy helper plus my desire to fully incorporate the previous code review of the 2018 patch's v3 noted in https://github.com/NixOS/nixpkgs/pull/122420#issuecomment-975881390 means that I need to get more deeply into the actual changes that my most recent revisions are making. 
+> Pass-through security model in QEMU 9p server needs root privilege to do few file operations (like chown, chmod to any mode/uid:gid). There are two issues in pass-through security model:
+>
+> * TOCTTOU vulnerability: Following symbolic links in the server could provide access to files beyond 9p export path.
+> * Running QEMU with root privilege could be a security issue.
+>
+> To overcome above issues, following approach is used: A new filesystem type 'proxy' is introduced. Proxy FS uses chroot + socket combination for securing the vulnerability known with following symbolic links. Intention of adding a new filesystem type is to allow qemu to run in non-root mode, but doing privileged operations using socket IO.
+>
+>Proxy helper (a stand alone binary part of qemu) is invoked with root privileges. Proxy helper chroots into 9p export path and creates a socket pair or a named socket based on the command line parameter. QEMU and proxy helper communicate using this socket. QEMU proxy fs driver sends filesystem request to proxy helper and receives the response from it.
+>
+>The proxy helper is designed so that it can drop root privileges except for the capabilities needed for doing filesystem operations.
 
-@AkihiroSuda To that end, can you check to tell me if the proxy helper appears to be working with this branch? It compiles for me but I don't totally understand how to tell what's different, since 9p still seems to be working both before and after.
+And this is `currently not considered to be production grade` according to https://wiki.qemu.org/Documentation/9psetup .
 
-I assume the game plan now, pending additional commentary from upstream, is for me to try to keep working through code review, incorporate any feedback from you all, and resubmit v3 for 7.0 in December (version convention for QEMU means that's the first release in 2022 rather than 6.3) once 6.2 is out the door, as @alyssais noted.
+For Lima, I'm unlikely going to use `virtfs-proxy-helper`, so the patch for `virtfs-proxy-helper` can be another Merge Request from my perspective.
