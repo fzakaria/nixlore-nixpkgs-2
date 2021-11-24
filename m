@@ -1,66 +1,49 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] pantheon.elementary-icon-theme: 6.0.0 -> 6.1.0
-Date: Wed, 24 Nov 2021 02:33:49 +0000
-Message-ID: <147216.patch.87a5c67107cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] pantheon.elementary-dock: unstable-2021-07-16 -> unstable-2021-11-08
+Date: Wed, 24 Nov 2021 02:33:50 +0000
+Message-ID: <147216.patch.7e43f2f85004@nixpkgs.nixlore.dev>
 In-Reply-To: <147216@nixpkgs.nixlore.dev>
 References: <147216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147216/commits/87a5c67107cd6b803c743e55664bdd7319c3eb8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147216/commits/7e43f2f8500441e93a2fe75cb4ce5183d7eacca3
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../artwork/elementary-icon-theme/default.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ pkgs/desktops/pantheon/apps/elementary-dock/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
-index abaf8d6c31c5..2b5fa77b72ac 100644
---- a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
-+++ b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
+index 0a534e5e7d04..6b27441584a2 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
 @@ -1,4 +1,5 @@
 -{ lib, stdenv
 +{ lib
 +, stdenv
  , fetchFromGitHub
- , nix-update-script
- , pantheon
-@@ -13,7 +14,7 @@
+ , vala
+ , atk
+@@ -28,7 +29,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-icon-theme";
--  version = "6.0.0";
-+  version = "6.1.0";
+   pname = "elementary-dock";
+-  version = "unstable-2021-07-16";
++  version = "unstable-2021-11-08";
  
-   repoName = "icons";
+   outputs = [ "out" "dev" ];
  
-@@ -21,13 +22,7 @@ stdenv.mkDerivation rec {
+@@ -37,8 +38,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "elementary";
      repo = repoName;
-     rev = version;
--    sha256 = "0k94zi8fzi0nf5q471fmrlz8jjkv8m6vav1spzv7ynkg2hik8d9b";
--  };
--
--  passthru = {
--    updateScript = nix-update-script {
--      attrPath = "pantheon.${pname}";
--    };
-+    sha256 = "sha256-WR4HV0nJKj0WeSFHXLK64O0LhX8myAJE4w0aztyhPn4=";
+-    rev = "05fd6fccdf1a769f6737a0d7e57e092825348660";
+-    sha256 = "0lqqq5cx0kk8y7qyjx7z2k3v1kw2xxzns968ianarcji19wzcns4";
++    rev = "51e8d3ddfbed0dfce3158d80f997ab183e92567b";
++    sha256 = "sha256-w6HGxEAXNod/uMEEfSz9nRNTRrCbcEqJCP9EFkVbX1U=";
    };
  
    nativeBuildInputs = [
-@@ -57,6 +52,12 @@ stdenv.mkDerivation rec {
- 
-   postFixup = "gtk-update-icon-cache $out/share/icons/elementary";
- 
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = "pantheon.${pname}";
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Named, vector icons for elementary OS";
-     longDescription = ''
