@@ -1,41 +1,60 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] htop-vim: init at unstable-2021-10-1
-Date: Wed, 24 Nov 2021 13:00:58 +0000
-Message-ID: <147254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] htop-vim: init at unstable-2021-10-11
+Date: Wed, 24 Nov 2021 13:00:59 +0000
+Message-ID: <147254.patch.783de9e18e0b@nixpkgs.nixlore.dev>
+In-Reply-To: <147254@nixpkgs.nixlore.dev>
+References: <147254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147254/commits/783de9e18e0b2157f18e7c02e5042454dc91a055
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Manual backport of https://github.com/NixOS/nixpkgs/pull/146730/ since I forgot to tag the original PR with `backport release-21.11` label.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147254
-base-commit: b0ad37110045447f74207e45a970d7a27f9d1657
+ pkgs/tools/system/htop/htop-vim.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/tools/system/htop/htop-vim.nix
+
+diff --git a/pkgs/tools/system/htop/htop-vim.nix b/pkgs/tools/system/htop/htop-vim.nix
+new file mode 100644
+index 000000000000..cd29bfa6e8ac
+--- /dev/null
++++ b/pkgs/tools/system/htop/htop-vim.nix
+@@ -0,0 +1,21 @@
++{ lib, htop, fetchFromGitHub }:
++
++htop.overrideAttrs (oldAttrs: rec {
++  pname = "htop-vim";
++  version = "unstable-2021-10-11";
++
++  src = fetchFromGitHub {
++    owner = "KoffeinFlummi";
++    repo = pname;
++    rev = "ba6fd3891e9af60b41bd092524cc05f2469fec4b";
++    sha256 = "sha256-G83+5GgEz41begDkdK8zNx48UleufFCJ9pOQ9nbtFNs=";
++  };
++
++  meta = with lib; {
++    description = "An interactive process viewer for Linux, with vim-style keybindings";
++    homepage = "https://github.com/KoffeinFlummi/htop-vim";
++    license = licenses.gpl2Only;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ thiagokokada ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5fcf5076cb54..61d06a67dcc9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21997,6 +21997,8 @@ with pkgs;
+     inherit (darwin) IOKit;
+   };
+ 
++  htop-vim = callPackage ../tools/system/htop/htop-vim.nix { };
++
+   btop = callPackage ../tools/system/btop {
+     stdenv = gcc11Stdenv;
+   };
