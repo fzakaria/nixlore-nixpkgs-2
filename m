@@ -1,15 +1,19 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang-tools is broken (again)
-Date: Wed, 24 Nov 2021 11:36:10 +0000
-Message-ID: <146659.c977794156@nixpkgs.nixlore.dev>
-In-Reply-To: <146659@nixpkgs.nixlore.dev>
-References: <146659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htop-vim: init at unstable-2021-10-11
+Date: Wed, 24 Nov 2021 11:57:53 +0000
+Message-ID: <146730.r814796636@nixpkgs.nixlore.dev>
+In-Reply-To: <146730@nixpkgs.nixlore.dev>
+References: <146730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146659#issuecomment-977794156
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146730#pullrequestreview-814796636
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm listed as the maintainer of `clang-tools`, but unfortunately I no longer use it and no longer have time to maintain it. Would someone here be willing to take over maintainership for this package?
+Approved.
+
+LGTM
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
