@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: Update alicloud to v1.144.0
-Date: Wed, 24 Nov 2021 18:39:37 +0000
-Message-ID: <147225.merged.1637779177@nixpkgs.nixlore.dev>
-In-Reply-To: <147225@nixpkgs.nixlore.dev>
-References: <147225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_4: Fix Bazel-built protoc segfault on macOS Monterey
+Date: Wed, 24 Nov 2021 18:54:58 +0000
+Message-ID: <147097.c978141857@nixpkgs.nixlore.dev>
+In-Reply-To: <147097@nixpkgs.nixlore.dev>
+References: <147097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147225
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147097#issuecomment-978141857
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbd3a424a9a4ba035dbd4583d5d22f3d52f35eef.
+I'll merge it then, thank you @uri-canva.
