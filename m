@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password: Add aarch64-darwin to platforms list
-Date: Wed, 24 Nov 2021 23:17:18 +0000
-Message-ID: <147039.merged.1637795838@nixpkgs.nixlore.dev>
-In-Reply-To: <147039@nixpkgs.nixlore.dev>
-References: <147039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heisenbridge: 1.7.0 -> 1.7.1
+Date: Wed, 24 Nov 2021 23:23:22 +0000
+Message-ID: <147024.c978444311@nixpkgs.nixlore.dev>
+In-Reply-To: <147024@nixpkgs.nixlore.dev>
+References: <147024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147039
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147024#issuecomment-978444311
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f65ef93cb08757b9141059e99136ea8c3a92e596.
+@ajs124 hmm... I'm not able to reproduce with `nix-build -A heisenbridge`. How did you get that?
