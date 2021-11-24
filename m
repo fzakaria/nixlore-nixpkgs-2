@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Kernels 2021-11-21
-Date: Wed, 24 Nov 2021 12:01:24 +0000
-Message-ID: <146868.c977811394@nixpkgs.nixlore.dev>
-In-Reply-To: <146868@nixpkgs.nixlore.dev>
-References: <146868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htop-vim: init at unstable-2021-10-11
+Date: Wed, 24 Nov 2021 12:16:51 +0000
+Message-ID: <146730.r814819436@nixpkgs.nixlore.dev>
+In-Reply-To: <146730@nixpkgs.nixlore.dev>
+References: <146730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146868#issuecomment-977811394
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146730#pullrequestreview-814819436
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really mind whether or not it gets backported, but I'd like to not have it interfere with this update-script. So the other option is to exclude zen updates here to make sure these never break the backport-bot.
+Approved.
+
+LGTM
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
