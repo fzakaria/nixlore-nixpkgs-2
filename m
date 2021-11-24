@@ -1,57 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] pantheon.wingpanel-indicator-network: 2.3.1 -> 2.3.2
-Date: Wed, 24 Nov 2021 02:33:41 +0000
-Message-ID: <147216.patch.26c04f9942bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] pantheon.elementary-camera: 6.0.1 -> 6.0.2
+Date: Wed, 24 Nov 2021 02:33:42 +0000
+Message-ID: <147216.patch.079cbad8d958@nixpkgs.nixlore.dev>
 In-Reply-To: <147216@nixpkgs.nixlore.dev>
 References: <147216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147216/commits/26c04f9942bc8d462cef49e321ca470f17afb159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147216/commits/079cbad8d958e9f6835dbfc401462d100e11de2f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wingpanel-indicators/network/default.nix     | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/desktops/pantheon/apps/elementary-camera/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-index 560d16111c50..a7ba66707a6e 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-@@ -18,19 +18,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
+index 708041bd88a8..6a61c11d2dcb 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
+@@ -25,7 +25,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-indicator-network";
--  version = "2.3.1";
-+  version = "2.3.2";
+   pname = "elementary-camera";
+-  version = "6.0.1";
++  version = "6.0.2";
  
-   src = fetchFromGitHub {
+   repoName = "camera";
+ 
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = pname;
+     repo = repoName;
      rev = version;
--    sha256 = "sha256-xr1ZihWK8fU8M/rXRKk5dOjoQNe3aJO8ouKC/iVZ7Sk=";
--  };
--
--  passthru = {
--    updateScript = nix-update-script {
--      attrPath = "pantheon.${pname}";
--    };
-+    sha256 = "sha256-4Fg8/Gm9mUqaL3wEc8h+/pMvOfD75ILjo7LhLz6LQmo=";
+-    sha256 = "sha256-OdBinryF6XTcvtY4A1wdDVazjf/VritEGF97ts6d4RY=";
++    sha256 = "sha256-uVeV+LKA/W7WVUAvVWaSNRzeh1MUrhRjvS0HuhZZJ04=";
    };
  
    nativeBuildInputs = [
-@@ -49,6 +43,12 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
- 
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = "pantheon.${pname}";
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Network Indicator for Wingpanel";
-     homepage = "https://github.com/elementary/wingpanel-indicator-network";
