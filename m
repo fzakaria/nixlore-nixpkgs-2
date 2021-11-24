@@ -1,19 +1,20 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add flutter support to nixpkgs
-Date: Wed, 24 Nov 2021 00:16:02 +0000
-Message-ID: <147107.c977310277@nixpkgs.nixlore.dev>
-In-Reply-To: <147107@nixpkgs.nixlore.dev>
-References: <147107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] dolphin-emu-beta: add update script, 5.0-15260 -> 5.0-15445
+Date: Wed, 24 Nov 2021 00:19:27 +0000
+Message-ID: <147211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147107#issuecomment-977310277
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147211
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Look and behold, it works ^^
+Bot-based backport to `release-21.11`, triggered by a label in #146933.
 
-![fucking works](https://user-images.githubusercontent.com/7735145/143148647-7f64e97e-77c8-48f2-a117-9bbf849cabdf.png)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Now's time to clean this frankensteins monster
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147211
+base-commit: c06de2f6ab1813ca5f875f065dd853b22375a93c
