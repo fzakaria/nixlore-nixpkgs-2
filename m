@@ -1,13 +1,13 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ipfs: add pinContentIDList option
-Date: Wed, 24 Nov 2021 18:45:42 +0000
-Message-ID: <147050.rc756345989@nixpkgs.nixlore.dev>
+Date: Wed, 24 Nov 2021 18:55:07 +0000
+Message-ID: <147050.rc756351540@nixpkgs.nixlore.dev>
 In-Reply-To: <147050.rc756045157@nixpkgs.nixlore.dev>
 References: <147050@nixpkgs.nixlore.dev> <147050.rc756045157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147050#discussion_r756345989
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147050#discussion_r756351540
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +                map
 > +                  (x: "ipfs pin add ${x} &")
 
-Let's say you want to encode 100 CIDs to be pinned when IPFS starts up. That seems like a reasonable usage of this option.
+This is probably still fine - some of the [All Systems Go!](https://all-systems-go.io/) participants mention they run A LOT of these units. Let's make each pin an individual unit, It's less costly.
+
+Especially in the case of a lot of pins existing, and the addition of another one, we don't fork away all these `ipfs pin…` commands for stuff that's already pinned.
