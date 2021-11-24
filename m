@@ -1,17 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Add support for Plasma Mobile
-Date: Sun, 21 Nov 2021 12:14:23 +0000
-Message-ID: <121345.c974806101@nixpkgs.nixlore.dev>
-In-Reply-To: <121345@nixpkgs.nixlore.dev>
-References: <121345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xen: add 4.15 version
+Date: Wed, 24 Nov 2021 23:54:12 +0000
+Message-ID: <121513.rc756486702@nixpkgs.nixlore.dev>
+In-Reply-To: <121513.rc748881809@nixpkgs.nixlore.dev>
+References: <121513@nixpkgs.nixlore.dev> <121513.rc748881809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121345#issuecomment-974806101
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121513#discussion_r756486702
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot find any documentation on notification LEDs in plasma mobile, and the UI also doesn't seem to expose anything about it. So I think nothing is done with it.
+> diff --git a/pkgs/applications/virtualization/xen/4.15.nix b/pkgs/applications/virtualization/xen/4.15.nix
+> @@ -0,0 +1,181 @@
+> [...]
+> +# qemu
+> +, udev, pciutils, xorg, SDL, pixman, acl, glusterfs, spice-protocol, usbredir
+> +, alsa-lib, glib, python3
+> +, ... } @ args:
+> +
+> +assert withInternalSeabios -> !withSeabios;
+> +assert withInternalOVMF -> !withOVMF;
+> +assert !withLibHVM;
 
-I've been using this a little bit since I reviewed this, and haven't found any major issues otherwise. I think this is good to go in.
+I think we want to keep Xen 4.10 for now probably but we can safely remove the option if it isn't working at all.
