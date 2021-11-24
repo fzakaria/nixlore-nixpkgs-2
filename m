@@ -1,31 +1,16 @@
-From: "Vikram Narayanan" <vikram186@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] watchdog: mark as unbroken on aarch64-darwin
-Date: Wed, 24 Nov 2021 06:37:17 +0000
-Message-ID: <147230.patch.fbfdcba94780@nixpkgs.nixlore.dev>
-In-Reply-To: <147230@nixpkgs.nixlore.dev>
-References: <147230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: Update alicloud to v1.144.0
+Date: Wed, 24 Nov 2021 06:40:42 +0000
+Message-ID: <147225.c977577082@nixpkgs.nixlore.dev>
+In-Reply-To: <147225@nixpkgs.nixlore.dev>
+References: <147225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147230/commits/fbfdcba94780dfa4c7d5713654f4549630e50c95
-X-GitHub-Login: arkivm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147225#issuecomment-977577082
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/watchdog/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
-index de277749a6e7..6d2725796a09 100644
---- a/pkgs/development/python-modules/watchdog/default.nix
-+++ b/pkgs/development/python-modules/watchdog/default.nix
-@@ -46,6 +46,7 @@ buildPythonPackage rec {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ goibhniu ];
-     # error: use of undeclared identifier 'kFSEventStreamEventFlagItemCloned'
--    broken = stdenv.isDarwin;
-+    # builds fine on aarch64-darwin
-+    broken = stdenv.isDarwin && !stdenv.isAarch64;
-   };
- }
+One could apply patches to update the go mod file? https://github.com/NixOS/nixpkgs/blob/cee6c6ca4e65fa0c5931968bd03e404ba3436072/pkgs/development/go-modules/generic/default.nix#L73
+I don't know if `proxyVendor` is affected by this: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/go.section.md#go-modules-ssec-language-go
