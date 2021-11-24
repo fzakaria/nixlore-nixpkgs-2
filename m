@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools: Make msize larger to silence warning
-Date: Tue, 23 Nov 2021 20:13:54 +0000
-Message-ID: <142577.c977123053@nixpkgs.nixlore.dev>
-In-Reply-To: <142577@nixpkgs.nixlore.dev>
-References: <142577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: switch to the built-in RTMP implementation
+Date: Wed, 24 Nov 2021 10:31:58 +0000
+Message-ID: <142989.r814701820@nixpkgs.nixlore.dev>
+In-Reply-To: <142989@nixpkgs.nixlore.dev>
+References: <142989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142577#issuecomment-977123053
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142989#pullrequestreview-814701820
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i found this commit https://github.com/NixOS/nixpkgs/commit/a5bc11f9eb70482daf559019f9b775c285defb63
+Approved.
+
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>
