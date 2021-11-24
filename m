@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mosquitto: use libwebsockets 4.x
-Date: Tue, 23 Nov 2021 18:29:23 +0000
-Message-ID: <123917.c976981515@nixpkgs.nixlore.dev>
+Date: Wed, 24 Nov 2021 12:16:18 +0000
+Message-ID: <123917.merged.1637756178@nixpkgs.nixlore.dev>
 In-Reply-To: <123917@nixpkgs.nixlore.dev>
 References: <123917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123917#issuecomment-976981515
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123917
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/414
+Merged into master as 31c32857ac26a925bd5c3711397077ff264c1475.
