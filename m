@@ -1,28 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfm: init at 0.6.6
-Date: Wed, 24 Nov 2021 21:14:36 +0000
-Message-ID: <147083.r815379523@nixpkgs.nixlore.dev>
-In-Reply-To: <147083@nixpkgs.nixlore.dev>
-References: <147083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tensorflow: 2.4.2 -> 2.7.0
+Date: Wed, 24 Nov 2021 21:28:52 +0000
+Message-ID: <147081.rc756430797@nixpkgs.nixlore.dev>
+In-Reply-To: <147081.rc756417084@nixpkgs.nixlore.dev>
+References: <147081@nixpkgs.nixlore.dev> <147081.rc756417084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147083#pullrequestreview-815379523
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147081#discussion_r756430797
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -4,15 +4,15 @@
+> [...]
+>  , termcolor, grpcio, six, wrapt, protobuf, tensorflow-estimator_2
+>  , dill, flatbuffers-python, tblib, typing-extensions
+>  # Common deps
+>  , git, pybind11, which, binutils, glibcLocales, cython, perl
+>  # Common libraries
+>  , jemalloc, mpi, gast, grpc, sqlite, boringssl, jsoncpp
+> -, curl, snappy, flatbuffers-core, lmdb-core, icu, double-conversion, libpng, libjpeg_turbo, giflib
+> +, pkgs, re2, curl, snappy, flatbuffers-core, lmdb-core, icu, double-conversion, libpng, libjpeg_turbo, giflib
 
-diff LGTM
-gui launches fine
-upstream looks semi-active+
-
-```
-https://github.com/NixOS/nixpkgs/pull/147083
-
-1 package built:
-cfm
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Apparently it uses both `protobuf` and `pkgs.protobuf`.
