@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imap-tools: 0.50.0 -> 0.50.1
-Date: Wed, 24 Nov 2021 12:24:38 +0000
-Message-ID: <147233.merged.1637756678@nixpkgs.nixlore.dev>
-In-Reply-To: <147233@nixpkgs.nixlore.dev>
-References: <147233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.gnupg: init at 1.5.0
+Date: Wed, 24 Nov 2021 12:31:46 +0000
+Message-ID: <147175.c977835114@nixpkgs.nixlore.dev>
+In-Reply-To: <147175@nixpkgs.nixlore.dev>
+References: <147175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147233
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147175#issuecomment-977835114
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fff254979ad59a56b974a5f6a0549be6a0bf95c0.
+@ofborg build php74Extensions.gnupg php80Extensions.gnupg
