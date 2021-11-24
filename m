@@ -1,15 +1,17 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: Update alicloud to v1.144.0
-Date: Wed, 24 Nov 2021 13:28:56 +0000
-Message-ID: <147225.c977879079@nixpkgs.nixlore.dev>
-In-Reply-To: <147225@nixpkgs.nixlore.dev>
-References: <147225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] python3Packages.datatable: fix for non-x86
+Date: Wed, 24 Nov 2021 13:29:18 +0000
+Message-ID: <147231.r814905570@nixpkgs.nixlore.dev>
+In-Reply-To: <147231@nixpkgs.nixlore.dev>
+References: <147231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147225#issuecomment-977879079
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147231#pullrequestreview-814905570
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please review the new changes.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
