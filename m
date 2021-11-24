@@ -1,15 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytho3Packages.m3u8: use upstream patch
-Date: Wed, 24 Nov 2021 07:51:02 +0000
-Message-ID: <147163.c977616325@nixpkgs.nixlore.dev>
-In-Reply-To: <147163@nixpkgs.nixlore.dev>
-References: <147163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.glances-api: 0.2.1 -> 0.3.2
+Date: Wed, 24 Nov 2021 07:54:27 +0000
+Message-ID: <147234.c977618442@nixpkgs.nixlore.dev>
+In-Reply-To: <147234@nixpkgs.nixlore.dev>
+References: <147234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147163#issuecomment-977616325
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147234#issuecomment-977618442
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #147236 for `release-21.11`.
+Result of `nixpkgs-review pr 147234` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.glances-api
+- python39Packages.glances-api
