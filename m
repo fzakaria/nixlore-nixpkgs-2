@@ -1,65 +1,25 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] azure-cli: remove PEP420 patching to azure packages
-Date: Wed, 24 Nov 2021 05:57:38 +0000
-Message-ID: <147226.patch.4a8daeca18da@nixpkgs.nixlore.dev>
-In-Reply-To: <147226@nixpkgs.nixlore.dev>
-References: <147226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geogebra6 6-0-644-0 -> 6-0-676-0
+Date: Wed, 24 Nov 2021 06:03:28 +0000
+Message-ID: <147202.rc755724311@nixpkgs.nixlore.dev>
+In-Reply-To: <147202.patch.a34736a38fb8@nixpkgs.nixlore.dev>
+References: <147202@nixpkgs.nixlore.dev> <147202.patch.a34736a38fb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147226/commits/4a8daeca18daf819d19949ada60e6c55ee5bcfff
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147202#discussion_r755724311
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b731f025e0fc40717ecac8d9d426fae9695bfd41)
----
- .../tools/admin/azure-cli/python-packages.nix | 21 +++----------------
- 1 file changed, 3 insertions(+), 18 deletions(-)
+> diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
+> @@ -1,7 +1,7 @@
+> -{ lib, stdenv, unzip, fetchurl, electron_6, makeWrapper, geogebra }:
+> +{ lib, stdenv, unzip, fetchurl, electron_12, makeWrapper, geogebra }:
 
-diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
-index 46e0f3726ad8..2b820aa95699 100644
---- a/pkgs/tools/admin/azure-cli/python-packages.nix
-+++ b/pkgs/tools/admin/azure-cli/python-packages.nix
-@@ -1,24 +1,7 @@
- { stdenv, python, lib, src, version }:
- 
- let
--  buildAzureCliPackage = with py.pkgs; attrs: buildPythonPackage (attrs // {
--    # Remove overly restrictive version contraints and obsolete namespace setup
--    prePatch = (attrs.prePatch or "") + ''
--      rm -f azure_bdist_wheel.py tox.ini
--      substituteInPlace setup.py \
--        --replace "cryptography>=3.2,<3.4" "cryptography"
--      sed -i "/azure-namespace-package/c\ " setup.cfg
--    '';
--
--    # Prevent these __init__'s from violating PEP420, only needed for python2
--    pythonNamespaces = [ "azure.cli" ];
--
--    checkInputs = [ mock pytest ] ++ (attrs.checkInputs or []);
--    checkPhase = attrs.checkPhase or ''
--      cd azure
--      HOME=$TMPDIR pytest
--    '';
--  });
-+  buildAzureCliPackage = with py.pkgs; attrs: buildPythonPackage attrs;
- 
-   overrideAzureMgmtPackage = package: version: extension: sha256:
-     # check to make sure overriding is even necessary
-@@ -91,6 +74,7 @@ let
-             --replace "cryptography>=3.2,<3.4" "cryptography"
-         '';
- 
-+        checkInputs = with self; [ pytest ];
-         doCheck = stdenv.isLinux;
-         # ignore tests that does network call, or assume powershell
-         checkPhase = ''
-@@ -127,6 +111,7 @@ let
-             --replace "portalocker~=1.6" "portalocker"
-         '';
- 
-+        checkInputs = [ py.pkgs.pytest ];
-         # ignore flaky test
-         checkPhase = ''
-           cd azure
+Would be better to set it on top level:
+```
+  geogebra6 = callPackage ../applications/science/math/geogebra/geogebra6.nix {
+    electron = electron_12;
+  };
+```
