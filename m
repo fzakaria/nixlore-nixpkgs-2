@@ -1,22 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] varnish70: 7.0.0 -> 7.0.1
-Date: Wed, 24 Nov 2021 17:14:51 +0000
-Message-ID: <147271.c978073588@nixpkgs.nixlore.dev>
-In-Reply-To: <147271@nixpkgs.nixlore.dev>
-References: <147271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.coq-record-update: init
+Date: Wed, 24 Nov 2021 17:14:52 +0000
+Message-ID: <147263.r815195548@nixpkgs.nixlore.dev>
+In-Reply-To: <147263@nixpkgs.nixlore.dev>
+References: <147263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147271#issuecomment-978073588
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147263#pullrequestreview-815195548
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147271` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Given that `coq-record-update` is also the name of the repository, this looks good to me as is.
 
-- collectd
-- collectd-data
-- prometheus-varnish-exporter
-- varnish
+Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
