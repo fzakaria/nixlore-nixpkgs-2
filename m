@@ -1,41 +1,82 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Zen tweaks
-Date: Wed, 24 Nov 2021 07:07:40 +0000
-Message-ID: <147232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cfs-zen-tweaks: init at 1.2.0
+Date: Wed, 24 Nov 2021 07:07:41 +0000
+Message-ID: <147232.patch.9a94139d343a@nixpkgs.nixlore.dev>
+In-Reply-To: <147232@nixpkgs.nixlore.dev>
+References: <147232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147232/commits/9a94139d343aad265457d65632e6f70be306616f
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add new package
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147232
-base-commit: c52ea537b37afe1e2a4fcd33f4a8a5259a2da0ce
+ .../linux/cfs-zen-tweaks/default.nix          | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/cfs-zen-tweaks/default.nix
+
+diff --git a/pkgs/os-specific/linux/cfs-zen-tweaks/default.nix b/pkgs/os-specific/linux/cfs-zen-tweaks/default.nix
+new file mode 100644
+index 000000000000..a894e0bd4b69
+--- /dev/null
++++ b/pkgs/os-specific/linux/cfs-zen-tweaks/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, makeWrapper
++, gawk
++}:
++
++stdenv.mkDerivation rec {
++  pname = "cfs-zen-tweaks";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "igo95862";
++    repo = "cfs-zen-tweaks";
++    rev = version;
++    sha256 = "HRR2tdjNmWyrpbcMlihSdb/7g/tHma3YyXogQpRCVyo=";
++  };
++
++  postPatch = ''
++    patchShebangs set-cfs-zen-tweaks.bash
++    chmod +x set-cfs-zen-tweaks.bash
++    substituteInPlace set-cfs-zen-tweaks.bash \
++      --replace '$(gawk' '$(${gawk}/bin/gawk'
++  '';
++
++  buildInputs = [
++    gawk
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    makeWrapper
++  ];
++
++  meta = with lib; {
++    description = "Tweak Linux CPU scheduler for desktop responsiveness";
++    homepage = "https://github.com/igo95862/cfs-zen-tweaks";
++    license = licenses.gpl2Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ mkg20001 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eabb434a3299..92144e66330e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4251,6 +4251,8 @@ with pkgs;
+ 
+   cfssl = callPackage ../tools/security/cfssl { };
+ 
++  cfs-zen-tweaks = callPackage ../os-specific/linux/cfs-zen-tweaks { };
++
+   chafa = callPackage ../tools/misc/chafa {
+     inherit (darwin.apple_sdk.frameworks) Foundation;
+   };
