@@ -1,17 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] bazel_4: Fix Bazel-built protoc segfault on macOS Monterey
-Date: Wed, 24 Nov 2021 22:33:28 +0000
-Message-ID: <147284.r815421895@nixpkgs.nixlore.dev>
-In-Reply-To: <147284@nixpkgs.nixlore.dev>
-References: <147284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-media-driver: 21.4.1 -> 21.4.2
+Date: Wed, 24 Nov 2021 22:37:42 +0000
+Message-ID: <147298.c978371781@nixpkgs.nixlore.dev>
+In-Reply-To: <147298@nixpkgs.nixlore.dev>
+References: <147298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147284#pullrequestreview-815421895
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147298#issuecomment-978371781
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@cole-h 
 
-Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
+@ofborg eval
