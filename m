@@ -1,39 +1,20 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] build-support/rust/sysroot/src: Use `dont*` instead of phase list
-Date: Wed, 24 Nov 2021 23:48:13 +0000
-Message-ID: <147317.patch.1345e3174ffa@nixpkgs.nixlore.dev>
-In-Reply-To: <147317@nixpkgs.nixlore.dev>
-References: <147317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-21.11] build-support/rust: Fix sysroot for cross
+Date: Wed, 24 Nov 2021 23:48:19 +0000
+Message-ID: <147318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147317/commits/1345e3174ffac8f3ef052cbfb28c88072a071189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147318
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Making this separate commit because the original was moved out just the
-way it was done before.
+Bot-based backport to `release-21.11`, triggered by a label in #145107.
 
-(cherry picked from commit 05efb8ed913d5b0eee3736652fb91befc5e04233)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/build-support/rust/sysroot/src.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/rust/sysroot/src.nix b/pkgs/build-support/rust/sysroot/src.nix
-index e741326bd0d4..3d11b62dd315 100644
---- a/pkgs/build-support/rust/sysroot/src.nix
-+++ b/pkgs/build-support/rust/sysroot/src.nix
-@@ -5,7 +5,11 @@
- stdenv.mkDerivation {
-   name = "cargo-src";
-   preferLocalBuild = true;
--  phases = [ "installPhase" ];
-+
-+  unpackPhase = "true";
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-   installPhase = ''
-     export RUSTC_SRC=${rustPlatform.rustLibSrc.override { }}
-   ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/147318
+base-commit: 1066ac7ce99f5a84df6e3b547453859bbb556632
