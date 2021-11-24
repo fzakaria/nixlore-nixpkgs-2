@@ -1,41 +1,37 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: never use bundled Meson
-Date: Wed, 24 Nov 2021 00:14:35 +0000
-Message-ID: <147210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: never use bundled Meson
+Date: Wed, 24 Nov 2021 00:14:36 +0000
+Message-ID: <147210.patch.aa58876daf11@nixpkgs.nixlore.dev>
+In-Reply-To: <147210@nixpkgs.nixlore.dev>
+References: <147210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147210/commits/aa58876daf11fb082c5b74f143fba80f94b024a3
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It's better to fail to build if our version of Meson isn't compatible with QEMU's, so we'll know something is wrong.  Otherwise, we'll get subtle breakages that only manifest at runtime, which I think might be what happened in #106988 to necessitate autoPatchelfHook.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It's better to fail to build if our version of Meson isn't compatible
+with QEMU's, so we'll know something is wrong.  Otherwise, we'll get
+subtle breakages that only manifest at runtime, which I think might be
+what happened in 9e403b19a14 ("qemu: 5.1.0 -> 5.2.0") to necessitate
+autoPatchelfHook.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147210
-base-commit: e454b32eaa4c3063431153774dc1f6943e568849
+ pkgs/applications/virtualization/qemu/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 7442f883b5f6..41a05d519963 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -178,6 +178,9 @@ stdenv.mkDerivation rec {
+     "--enable-guest-agent"
+     "--localstatedir=/var"
+     "--sysconfdir=/etc"
++    # Always use our Meson, not the bundled version, which doesn't
++    # have our patches and will be subtly broken because of that.
++    "--meson=meson"
+   ] ++ lib.optional numaSupport "--enable-numa"
+     ++ lib.optional seccompSupport "--enable-seccomp"
+     ++ lib.optional smartcardSupport "--enable-smartcard"
