@@ -1,43 +1,191 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] put all option docs build flavors on equal footing
-Date: Wed, 24 Nov 2021 15:02:47 +0000
-Message-ID: <147265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/lib/make-options-doc: generate asciidoc/md in derivations
+Date: Wed, 24 Nov 2021 15:02:48 +0000
+Message-ID: <147265.patch.4670400309f5@nixpkgs.nixlore.dev>
+In-Reply-To: <147265@nixpkgs.nixlore.dev>
+References: <147265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147265/commits/4670400309f5fb898f4b63e7091d62cc531be46f
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+use the json file derivation we already have to also generate the asciidoc and
+md options docs instead of formatting the options in nix. docbook docs are
+already produced in derivations.
 
-in #142040 the option docs generation was changed to not sort options.xml in the nix build. in that spirit also stop generating ascii doc and MD doc in nix, and farm that out to scripts too. to make this easier we standardize on options.json as the primary source of options documentation, generating options.xml from options.json when needed. (hopefully docbook will go away soon :crossed_fingers:)
-
-this *may* slightly slow down the system build. the optionsDocBook build is definitely impacted, but the full system build seems to not be (or within the noise level of our measurements).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the new script produce the exact same output as the old in-nix generation.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147265
-base-commit: 3433c9f5c16562321e439c26c820032d785c646b
+ nixos/lib/make-options-doc/default.nix        | 74 +++----------------
+ .../lib/make-options-doc/generateAsciiDoc.py  | 37 ++++++++++
+ .../make-options-doc/generateCommonMark.py    | 27 +++++++
+ 3 files changed, 75 insertions(+), 63 deletions(-)
+ create mode 100644 nixos/lib/make-options-doc/generateAsciiDoc.py
+ create mode 100644 nixos/lib/make-options-doc/generateCommonMark.py
+
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index e058e70f3888..498a60134ab6 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -93,72 +93,20 @@ let
+ 
+   optionsNix = builtins.listToAttrs (map (o: { name = o.name; value = removeAttrs o ["name" "visible" "internal"]; }) optionsList);
+ 
+-  # TODO: declarations: link to github
+-  singleAsciiDoc = name: value: ''
+-    == ${name}
+-
+-    ${value.description}
+-
+-    [discrete]
+-    === details
+-
+-    Type:: ${value.type}
+-    ${ if lib.hasAttr "default" value
+-       then ''
+-        Default::
+-        +
+-        ----
+-        ${builtins.toJSON value.default}
+-        ----
+-      ''
+-      else "No Default:: {blank}"
+-    }
+-    ${ if value.readOnly
+-       then "Read Only:: {blank}"
+-      else ""
+-    }
+-    ${ if lib.hasAttr "example" value
+-       then ''
+-        Example::
+-        +
+-        ----
+-        ${builtins.toJSON value.example}
+-        ----
+-      ''
+-      else "No Example:: {blank}"
+-    }
+-  '';
+-
+-  singleMDDoc = name: value: ''
+-    ## ${lib.escape [ "<" ">" ] name}
+-    ${value.description}
+-
+-    ${lib.optionalString (value ? type) ''
+-      *_Type_*:
+-      ${value.type}
+-    ''}
+-
+-    ${lib.optionalString (value ? default) ''
+-      *_Default_*
+-      ```
+-      ${builtins.toJSON value.default}
+-      ```
+-    ''}
+-
+-    ${lib.optionalString (value ? example) ''
+-      *_Example_*
+-      ```
+-      ${builtins.toJSON value.example}
+-      ```
+-    ''}
+-  '';
+-
+-in {
++in rec {
+   inherit optionsNix;
+ 
+-  optionsAsciiDoc = lib.concatStringsSep "\n" (lib.mapAttrsToList singleAsciiDoc optionsNix);
++  optionsAsciiDoc = pkgs.runCommand "options.adoc" {} ''
++    ${pkgs.python3Minimal}/bin/python ${./generateAsciiDoc.py} \
++      < ${optionsJSON}/share/doc/nixos/options.json \
++      > $out
++  '';
+ 
+-  optionsMDDoc = lib.concatStringsSep "\n" (lib.mapAttrsToList singleMDDoc optionsNix);
++  optionsCommonMark = pkgs.runCommand "options.md" {} ''
++    ${pkgs.python3Minimal}/bin/python ${./generateCommonMark.py} \
++      < ${optionsJSON}/share/doc/nixos/options.json \
++      > $out
++  '';
+ 
+   optionsJSON = pkgs.runCommand "options.json"
+     { meta.description = "List of NixOS options in JSON format";
+diff --git a/nixos/lib/make-options-doc/generateAsciiDoc.py b/nixos/lib/make-options-doc/generateAsciiDoc.py
+new file mode 100644
+index 000000000000..48eadd248c5a
+--- /dev/null
++++ b/nixos/lib/make-options-doc/generateAsciiDoc.py
+@@ -0,0 +1,37 @@
++import json
++import sys
++
++options = json.load(sys.stdin)
++# TODO: declarations: link to github
++for (name, value) in options.items():
++    print(f'== {name}')
++    print()
++    print(value['description'])
++    print()
++    print('[discrete]')
++    print('=== details')
++    print()
++    print(f'Type:: {value["type"]}')
++    if 'default' in value:
++        print('Default::')
++        print('+')
++        print('----')
++        print(json.dumps(value['default'], ensure_ascii=False, separators=(',', ':')))
++        print('----')
++        print()
++    else:
++        print('No Default:: {blank}')
++    if value['readOnly']:
++        print('Read Only:: {blank}')
++    else:
++        print()
++    if 'example' in value:
++        print('Example::')
++        print('+')
++        print('----')
++        print(json.dumps(value['example'], ensure_ascii=False, separators=(',', ':')))
++        print('----')
++        print()
++    else:
++        print('No Example:: {blank}')
++    print()
+diff --git a/nixos/lib/make-options-doc/generateCommonMark.py b/nixos/lib/make-options-doc/generateCommonMark.py
+new file mode 100644
+index 000000000000..404e53b0df9c
+--- /dev/null
++++ b/nixos/lib/make-options-doc/generateCommonMark.py
+@@ -0,0 +1,27 @@
++import json
++import sys
++
++options = json.load(sys.stdin)
++for (name, value) in options.items():
++    print('##', name.replace('<', '\\<').replace('>', '\\>'))
++    print(value['description'])
++    print()
++    if 'type' in value:
++        print('*_Type_*:')
++        print(value['type'])
++        print()
++    print()
++    if 'default' in value:
++        print('*_Default_*')
++        print('```')
++        print(json.dumps(value['default'], ensure_ascii=False, separators=(',', ':')))
++        print('```')
++    print()
++    print()
++    if 'example' in value:
++        print('*_Example_*')
++        print('```')
++        print(json.dumps(value['example'], ensure_ascii=False, separators=(',', ':')))
++        print('```')
++    print()
++    print()
