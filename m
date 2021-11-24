@@ -1,15 +1,15 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] httpdirfs: init at 1.2.2
-Date: Wed, 24 Nov 2021 11:36:38 +0000
-Message-ID: <147182.c977794462@nixpkgs.nixlore.dev>
-In-Reply-To: <147182@nixpkgs.nixlore.dev>
-References: <147182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mariadb-connector-c: fix static build
+Date: Wed, 24 Nov 2021 12:00:46 +0000
+Message-ID: <147166.c977810988@nixpkgs.nixlore.dev>
+In-Reply-To: <147166@nixpkgs.nixlore.dev>
+References: <147166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147182#issuecomment-977794462
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147166#issuecomment-977810988
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I stumbled upon it looking for a replacement of httpfs2, so I am only really interested in the single-file mode. But I will probably be using that from time to time.
+Looks fine to me, but I don't know anything about mariadb, so I won't merge for a little bit to give people who do a chance to way in and let us know if there are any pitfalls we might need to know about here.
