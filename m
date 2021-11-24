@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ipfs: add pinContentIDList option
-Date: Wed, 24 Nov 2021 18:38:48 +0000
-Message-ID: <147050.rc756341937@nixpkgs.nixlore.dev>
+Date: Wed, 24 Nov 2021 18:45:42 +0000
+Message-ID: <147050.rc756345989@nixpkgs.nixlore.dev>
 In-Reply-To: <147050.rc756045157@nixpkgs.nixlore.dev>
 References: <147050@nixpkgs.nixlore.dev> <147050.rc756045157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147050#discussion_r756341937
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147050#discussion_r756345989
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                map
 > +                  (x: "ipfs pin add ${x} &")
 
-How large are we talking here?
-
-I'm trying to think exactly what would happen if you `fork` off a bunch of processes in a shell script that is run in the `ExecStartPre`... ping @arianvp and @flokli who probably have smart opinions on this.
+Let's say you want to encode 100 CIDs to be pinned when IPFS starts up. That seems like a reasonable usage of this option.
