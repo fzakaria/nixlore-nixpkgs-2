@@ -1,50 +1,42 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] internetarchive: 2.1.0 -> 2.2.0
-Date: Wed, 24 Nov 2021 05:38:18 +0000
-Message-ID: <147224.patch.5d7cfddadcc6@nixpkgs.nixlore.dev>
-In-Reply-To: <147224@nixpkgs.nixlore.dev>
-References: <147224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: Update alicloud to v1.144.0
+Date: Wed, 24 Nov 2021 05:49:01 +0000
+Message-ID: <147225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147224/commits/5d7cfddadcc6e07ec83b6664ae12b723c49f526f
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147225
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jjjake/internetarchive/releases/tag/v2.2.0
----
- pkgs/development/python-modules/internetarchive/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+The alicloud provider move from to aliyun/alicloud, update to the latest
+version.
 
-diff --git a/pkgs/development/python-modules/internetarchive/default.nix b/pkgs/development/python-modules/internetarchive/default.nix
-index 60a946291ad9..b87892906072 100644
---- a/pkgs/development/python-modules/internetarchive/default.nix
-+++ b/pkgs/development/python-modules/internetarchive/default.nix
-@@ -15,15 +15,16 @@
- , lib
- , glibcLocales
- , setuptools
-+, urllib3
- }:
- 
- buildPythonPackage rec {
-   pname = "internetarchive";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "72094f05df39bb1463f61f928f3a7fa0dd236cab185cb8b7e8eb6c85e09acdc4";
-+    sha256 = "ebd11ecd038c71e75a3aef8d87750b46480169ecaefb23074c4ae48440bf2836";
-   };
- 
-   propagatedBuildInputs = [
-@@ -36,6 +37,7 @@ buildPythonPackage rec {
-     args
-     schema
-     setuptools
-+    urllib3
-   ] ++ lib.optionals (!isPy3k) [ backports_csv ];
- 
-   checkInputs = [ pytest responses glibcLocales ];
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147225
+base-commit: 54514c38a45e0a6427b5a2045cd8b83d11b5d63b
