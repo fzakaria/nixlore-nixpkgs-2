@@ -1,102 +1,42 @@
-From: "midchildan" <git@midchildan.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fixup! llvmPackages_13.libcxx: fix darwin build
-Date: Wed, 24 Nov 2021 19:18:21 +0000
-Message-ID: <147289.patch.7994b1dfc0a5@nixpkgs.nixlore.dev>
-In-Reply-To: <147289@nixpkgs.nixlore.dev>
-References: <147289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.starkbank-ecdsa: 2.0.2 -> 2.0.3
+Date: Wed, 24 Nov 2021 19:20:14 +0000
+Message-ID: <147290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147289/commits/7994b1dfc0a5431cbb4c052c740db8992045af8c
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147290
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/13/default.nix   |  2 +-
- .../compilers/llvm/13/libcxx/default.nix         | 16 ++++++++--------
- pkgs/top-level/all-packages.nix                  |  2 --
- 3 files changed, 9 insertions(+), 11 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 2.0.3
 
-diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
-index b7a1f6533579..d1c950c4aeb3 100644
---- a/pkgs/development/compilers/llvm/13/default.nix
-+++ b/pkgs/development/compilers/llvm/13/default.nix
-@@ -254,7 +254,7 @@ let
-       cxx-headers = callPackage ./libcxx {
-         inherit llvm_meta;
-         stdenv = stdenv_;
--        isCxxHeaders = true;
-+        headersOnly = true;
-       };
-     in callPackage ./libcxxabi {
-       stdenv = stdenv_;
-diff --git a/pkgs/development/compilers/llvm/13/libcxx/default.nix b/pkgs/development/compilers/llvm/13/libcxx/default.nix
-index 87a7c86ca1c8..0ce73ed97af6 100644
---- a/pkgs/development/compilers/llvm/13/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/13/libcxx/default.nix
-@@ -2,22 +2,22 @@
- , libcxxabi
- , enableShared ? !stdenv.hostPlatform.isStatic
- 
--# If isCxxHeaders is true, the resulting package would only include the headers.
-+# If headersOnly is true, the resulting package would only include the headers.
- # Use this to break the circular dependency between libcxx and libcxxabi.
- #
- # Some context:
- # https://reviews.llvm.org/rG1687f2bbe2e2aaa092f942d4a97d41fad43eedfb
--, isCxxHeaders ? false
-+, headersOnly ? false
- }:
- 
- stdenv.mkDerivation rec {
--  pname = if isCxxHeaders then "cxx-headers" else "libcxx";
-+  pname = if headersOnly then "cxx-headers" else "libcxx";
-   inherit version;
- 
-   inherit src;
-   sourceRoot = "source/libcxx";
- 
--  outputs = [ "out" ] ++ lib.optional (!isCxxHeaders) "dev";
-+  outputs = [ "out" ] ++ lib.optional (!headersOnly) "dev";
- 
-   patches = [
-     ./gnu-install-dirs.patch
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake python3 ]
-     ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
- 
--  buildInputs = lib.optionals (!isCxxHeaders) [ libcxxabi ];
-+  buildInputs = lib.optionals (!headersOnly) [ libcxxabi ];
- 
-   cmakeFlags = [ "-DLIBCXX_CXX_ABI=libcxxabi" ]
-     ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
-@@ -43,12 +43,12 @@ stdenv.mkDerivation rec {
-       "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
-     ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF";
- 
--  buildFlags = lib.optional isCxxHeaders "generate-cxx-headers";
--  installTargets = lib.optional isCxxHeaders "install-cxx-headers";
-+  buildFlags = lib.optional headersOnly "generate-cxx-headers";
-+  installTargets = lib.optional headersOnly "install-cxx-headers";
- 
-   # At this point, cxxabi headers would be installed in the dev output, which
-   # prevents moveToOutput from doing its job later in the build process.
--  postInstall = lib.optionalString (!isCxxHeaders) ''
-+  postInstall = lib.optionalString (!headersOnly) ''
-     mv "$dev/include/c++/v1/"* "$out/include/c++/v1/"
-     pushd "$dev"
-     rmdir -p include/c++/v1
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e9cbe8434ce7..6d9cf52415c9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12578,8 +12578,6 @@ with pkgs;
-     targetLlvmLibraries = targetPackages.llvmPackages_13.libraries;
-   } // lib.optionalAttrs (stdenv.hostPlatform.isi686 && buildPackages.stdenv.cc.isGNU) {
-     stdenv = gcc7Stdenv;
--  } // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--    stdenv = llvmPackages_11.stdenv;
-   }));
- 
-   llvmPackages_latest = llvmPackages_13;
+Change log: https://github.com/starkbank/ecdsa-python/releases/tag/v2.0.3
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147290
+base-commit: 4f32620715e5ffe2d0e97a502b6977b76397b8f8
