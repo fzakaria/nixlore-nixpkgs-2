@@ -1,37 +1,22 @@
-From: "byrongibson" <byrongibson@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: Teapot, a compact, type-safe, 3D spreadsheet
-Date: Wed, 24 Nov 2021 00:44:43 +0000
-Message-ID: <147213@nixpkgs.nixlore.dev>
+Subject: Re: xorg.xf86videovmware is broken
+Date: Wed, 24 Nov 2021 00:55:31 +0000
+Message-ID: <147199.c977329001@nixpkgs.nixlore.dev>
+In-Reply-To: <147199@nixpkgs.nixlore.dev>
+References: <147199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147213
-X-GitHub-Login: byrongibson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147199#issuecomment-977329001
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+we may have to update xorgserver
+OUR https://github.com/archlinux/svntogit-packages/blob/2a7f97920df7552010297dd032ba241bb62e40bb/trunk/PKGBUILD#L115
 
-Teapot is an interesting project that implements a compact spreadsheet in roughly 140k, with the following features:
+there's a abi difference between the version were using now and the newest version
 
-- **UI:**  Ncurses terminal UI, FLTK windowed GUI, and a batch processing mode all available.
-- **Cell Syntax:**  Cell locations represented as lists of coordinates.  Eg, instead of "B1" or "R1C2", cells are referenced as "@(1,2,0)".
-- **Three Dimensions:**  This 3-coordinate style adds a third dimension to the spreadsheet, reducing the need for hiding columns or rows of intermediate results as is sometimes the case in traditional spreadsheets, among other things.
-- **Relative References:**  This also enables both relative cell and relative formula references that make refactoring the spreadsheet easier.
-- **Type-Safety:**  All values have a type, and all operations and formulas check types.  No more adding a float to a string and getting a (probably undesirable) result.
-- **Iterative Expressions:**  Modeled on clocked expressions, these solve problems with circular dependencies in traditional spreadsheets and effectively make teapot Turing-complete.
-- **Platform-Independent File format:**  Defined by XDR and portable across machines, especially floating point representation that may differ across platforms
-- **Legacy File format support:**  Portable ASCII file format, standard CSV, SpreadsheetCalculator SC and Lotus 1-2-3 WK1 format.
-- **Extensibility:**  Easily extended by new functions in C.
-- **Internationalization:**  Can be internationalized and comes with English, Dutch, German and Polish message catalogs.
-- **Interoperability:**  Interfaces to troff/tbl, LATEX, HTML and CSV which are well-suited for further processing, be it graphing, typesetting, accounting or anything else.
+NEW https://github.com/archlinux/svntogit-packages/blob/3ec992a18d8a4d9fbfbae977ac951402018b649d/trunk/PKGBUILD#L102
 
-**Metadata**
-
-* homepage URL:  https://www.syntax-k.de/projekte/teapot/
-* source URL:  https://www.syntax-k.de/projekte/teapot/ (bottom of page)
-* license: GPL3
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/147213
+xf86videovmware wants a newer abi than ours https://github.com/archlinux/svntogit-packages/commit/3adc4d4b05c6cc49b557a879f3793882ef21a5c2#diff-3e341d2d9c67be01819b25b25d5e53ea3cdf3a38d28846cda85a195eb9b7203a
