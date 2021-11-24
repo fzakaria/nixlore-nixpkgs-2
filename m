@@ -1,15 +1,21 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findimagedupes: init at 2.19.1
-Date: Wed, 24 Nov 2021 13:42:34 +0000
-Message-ID: <144306.c977890785@nixpkgs.nixlore.dev>
-In-Reply-To: <144306@nixpkgs.nixlore.dev>
-References: <144306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-language-server: 2021-05-20 -> 2021-09-08, use buildDotnetModule
+Date: Wed, 24 Nov 2021 16:47:55 +0000
+Message-ID: <144165.c978051413@nixpkgs.nixlore.dev>
+In-Reply-To: <144165@nixpkgs.nixlore.dev>
+References: <144165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144306#issuecomment-977890785
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144165#issuecomment-978051413
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I try to review this PR (`nixpkgs-review pr 144306) it starts downloading 3GB of data, and wants to build 9GB of files. Could we work on reducing depencies before going any further? Why does this package have such a huge closure?
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
