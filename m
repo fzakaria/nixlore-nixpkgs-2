@@ -1,48 +1,48 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: provide default value for python3Env
-Date: Wed, 24 Nov 2021 09:19:00 +0000
-Message-ID: <147241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim/wrapper: provide default value for python3Env
+Date: Wed, 24 Nov 2021 09:19:01 +0000
+Message-ID: <147241.patch.547b472fdf30@nixpkgs.nixlore.dev>
+In-Reply-To: <147241@nixpkgs.nixlore.dev>
+References: <147241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147241/commits/547b472fdf30bf30f7f5447a2262e452f9d092b6
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-if `withPython3` is true (the default value) and
-python3Env is null (the default value), then
-```
-makeWrapper ${python3Env}/bin/python3 ...
-```
-is executed - and this fails, since python3Env is null and null cannot
-be coerced to a string.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-   - [ ]   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - [x] and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147241
-base-commit: 864a143e6ddb1ee51c68209dfd4259806aaca60d
+ pkgs/applications/editors/neovim/wrapper.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index d94f3239f4bb..2a0d60ce5a79 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -3,6 +3,7 @@
+ , bundlerEnv, ruby
+ , nodejs
+ , nodePackages
++, python3
+ , python3Packages
+ , callPackage
+ }:
+@@ -17,7 +18,7 @@ let
+     , wrapperArgs ? []
+     , manifestRc ? null
+     , withPython2 ? false
+-    , withPython3 ? true,  python3Env ? null
++    , withPython3 ? true,  python3Env ? python3
+     , withNodeJs ? false
+     , rubyEnv ? null
+     , vimAlias ? false
+@@ -59,7 +60,7 @@ let
+           --replace 'Name=Neovim' 'Name=WrappedNeovim'
+       ''
+       + optionalString withPython3 ''
+-        makeWrapper ${python3Env}/bin/python3 $out/bin/nvim-python3 --unset PYTHONPATH
++        makeWrapper ${python3Env.interpreter} $out/bin/nvim-python3 --unset PYTHONPATH
+       ''
+       + optionalString (rubyEnv != null) ''
+         ln -s ${rubyEnv}/bin/neovim-ruby-host $out/bin/nvim-ruby
