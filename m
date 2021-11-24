@@ -1,18 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop (electron) audio not working with PipeWire
-Date: Wed, 24 Nov 2021 01:07:16 +0000
-Message-ID: <146887.c977351209@nixpkgs.nixlore.dev>
-In-Reply-To: <146887@nixpkgs.nixlore.dev>
-References: <146887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundwireserver: init at 3.0
+Date: Wed, 24 Nov 2021 02:29:44 +0000
+Message-ID: <146643.merged.1637720984@nixpkgs.nixlore.dev>
+In-Reply-To: <146643@nixpkgs.nixlore.dev>
+References: <146643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146887#issuecomment-977351209
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146643
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PipeWire isn't tied to Wayland, you can try it out with the instructions from https://nixos.wiki/wiki/PipeWire 
-If you run into problems check with the status tracking issue: #102547 
-
-If you have explicitly enabled pulseaudio or JACK daemons remember to disable them as PipeWire provides emulation layers for both.
+Merged into master as e75245614ee24b1e8bfafa836982013abca33642.
