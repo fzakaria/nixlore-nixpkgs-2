@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pandas: remove optional dependencies
-Date: Wed, 24 Nov 2021 08:54:34 +0000
-Message-ID: <147187.c977664547@nixpkgs.nixlore.dev>
-In-Reply-To: <147187@nixpkgs.nixlore.dev>
-References: <147187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.xorgserver: apply upstream patch
+Date: Wed, 24 Nov 2021 08:56:27 +0000
+Message-ID: <147238.c977666134@nixpkgs.nixlore.dev>
+In-Reply-To: <147238@nixpkgs.nixlore.dev>
+References: <147238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147187#issuecomment-977664547
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147238#issuecomment-977666134
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bit more rebuilds but it is Python
+- `xorg.xf86videomach64`: I'm abandoning [that one](https://en.wikipedia.org/wiki/ATI_Mach_series#Mach_64)
