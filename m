@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.qiskit: 0.32.0 -> 0.32.1
-Date: Tue, 23 Nov 2021 22:44:17 +0000
-Message-ID: <147048.c977241067@nixpkgs.nixlore.dev>
-In-Reply-To: <147048@nixpkgs.nixlore.dev>
-References: <147048@nixpkgs.nixlore.dev>
+Subject: Re: netatalk is broken on staging-next
+Date: Wed, 24 Nov 2021 00:37:30 +0000
+Message-ID: <147022.c977319397@nixpkgs.nixlore.dev>
+In-Reply-To: <147022@nixpkgs.nixlore.dev>
+References: <147022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147048#issuecomment-977241067
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147022#issuecomment-977319397
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that way as the tests are passing for Jon.
+I won't mind it, that's kinda not nice but better than nothing.
