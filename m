@@ -1,22 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/54] Darwin stdenv bump LLVM to 11
-Date: Wed, 24 Nov 2021 17:09:46 +0000
-Message-ID: <126411.rc756281635@nixpkgs.nixlore.dev>
-In-Reply-To: <126411.rc755611380@nixpkgs.nixlore.dev>
-References: <126411@nixpkgs.nixlore.dev> <126411.rc755611380@nixpkgs.nixlore.dev>
+Date: Wed, 24 Nov 2021 17:24:08 +0000
+Message-ID: <126411.c978080857@nixpkgs.nixlore.dev>
+In-Reply-To: <126411@nixpkgs.nixlore.dev>
+References: <126411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#discussion_r756281635
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#issuecomment-978080857
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-> @@ -113,6 +113,7 @@ qtModule {
->    ] ++ lib.optionals stdenv.isDarwin [
->      "-DMAC_OS_X_VERSION_MAX_ALLOWED=MAC_OS_X_VERSION_10_12"
->      "-DMAC_OS_X_VERSION_MIN_REQUIRED=MAC_OS_X_VERSION_10_12"
-> +    "-Wno-elaborated-enum-base"
-
-Yes, it should : )
+I think if you target staging, we can merge this, and use the next staging-next to stabilize the changes.
