@@ -1,27 +1,32 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: Update alicloud to v1.144.0
-Date: Wed, 24 Nov 2021 06:13:47 +0000
-Message-ID: <147225.rc755728124@nixpkgs.nixlore.dev>
-In-Reply-To: <147225.patch.40915ab80fd9@nixpkgs.nixlore.dev>
-References: <147225@nixpkgs.nixlore.dev> <147225.patch.40915ab80fd9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dtools: Fix aarch64-darwin build
+Date: Wed, 24 Nov 2021 06:18:10 +0000
+Message-ID: <147221.rc755729904@nixpkgs.nixlore.dev>
+In-Reply-To: <147221.patch.d051071e2079@nixpkgs.nixlore.dev>
+References: <147221@nixpkgs.nixlore.dev> <147221.patch.d051071e2079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147225#discussion_r755728124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147221#discussion_r755729904
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-> @@ -34,11 +34,13 @@
+> diff --git a/pkgs/development/tools/dtools/default.nix b/pkgs/development/tools/dtools/default.nix
+> @@ -1,34 +1,24 @@
 > [...]
-> +    "provider-source-address": "registry.terraform.io/aliyun/alicloud",
->      "repo": "terraform-provider-alicloud",
-> -    "rev": "v1.86.0",
-> -    "sha256": "1hbv9ah7fd173sapwgsbg7790piwxw9zx90wfj5vz5b96ggbg28d",
-> -    "version": "1.86.0"
-> +    "rev": "v1.144.0",
-> +    "sha256": "14nphpz15p83n6fsvvrnaz96nb87wvb10ri21hlhlsm2579zcbqd",
-> +    "vendorSha256": null,
+> +    rev = "v${version}";
+> +    sha256 = "sha256:0rdfk3mh3fjrb0h8pr8skwlq6ac9hdl1fkrkdl7n1fa2806b740b";
+> +    name = "dtools";
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/dlang/tools/pull/441.patch"; # Fix LDC arm64 build
 
-This one might need an actual value. You can insert a fake checksum and than trigger a build to get the actual one.
+More stable url:
+
+```suggestion
+      # part of https://github.com/dlang/tools/pull/441
+      url = "https://github.com/dlang/tools/commit/6c6a042d1b08e3ec1790bd07a7f69424625ee866.patch"; # Fix LDC arm64 build
+```
