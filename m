@@ -1,26 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.video-cutter: init at unstable-2021-02-03
-Date: Wed, 24 Nov 2021 21:49:28 +0000
-Message-ID: <146931.r815399034@nixpkgs.nixlore.dev>
-In-Reply-To: <146931@nixpkgs.nixlore.dev>
-References: <146931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: use lib.getDev to allow building with boringssl
+Date: Wed, 24 Nov 2021 21:52:31 +0000
+Message-ID: <146646.rc756441505@nixpkgs.nixlore.dev>
+In-Reply-To: <146646.rc753596171@nixpkgs.nixlore.dev>
+References: <146646@nixpkgs.nixlore.dev> <146646.rc753596171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146931#pullrequestreview-815399034
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146646#discussion_r756441505
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -126,7 +126,7 @@ stdenv.mkDerivation rec {
+>      # Install completions
+>      make -C scripts install
+>    '' + lib.optionalString scpSupport ''
+> -    sed '/^dependency_libs/s|${libssh2.dev}|${libssh2.out}|' -i "$out"/lib/*.la
+> +    sed '/^dependency_libs/s|${lib.getDev libssh2}|${lib.getOutput "out" libssh2}|' -i "$out"/lib/*.la
 
-LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/146931
-
-1 package built:
-mpvScripts.cutter
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Updated.
