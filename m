@@ -1,19 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Sushi can't show videos
-Date: Wed, 24 Nov 2021 19:34:05 +0000
-Message-ID: <89922.c978165489@nixpkgs.nixlore.dev>
+Date: Wed, 24 Nov 2021 19:54:15 +0000
+Message-ID: <89922.c978177368@nixpkgs.nixlore.dev>
 In-Reply-To: <89922@nixpkgs.nixlore.dev>
 References: <89922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89922#issuecomment-978165489
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89922#issuecomment-978177368
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Most of them depend on base so that would be a dependency cycle. Also we would need to move the wrappers into a separate derivation or we would have to rebuild everything.
+@doronbehar I was replying to Wout’s question above regarding a general solution pulling extra plug-ins into gst-plugins-base.
 
-@jtojnar if sushi is not a dependent of any package then why would we have to rebuild everything? What do you mean by everything? Perhaps until a separate wrapper derivation is composed we can add a configuration option to the `sushi` nixos module that would add these gstreamer `buildInputs` to it if needed.
+For now, I would be fine with adding everything unconditionally to sushi as mentioned in https://github.com/NixOS/nixpkgs/issues/89922#issuecomment-641293602.
 
-Also, `sushi` doesn't work at all for me nowadays, I think since Gnome 41.
+I must have forgotten to test it during the update when I removed libmusicbrainz but forgot to add libsoup:
+
+> org.gnome.NautilusPreviewer[1480843]: Unsatisfied dependency: Soup
+
+Could you try https://github.com/NixOS/nixpkgs/pull/147292
