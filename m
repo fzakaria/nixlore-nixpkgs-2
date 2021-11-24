@@ -1,15 +1,22 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varnish70: 7.0.0 -> 7.0.1
-Date: Wed, 24 Nov 2021 15:27:22 +0000
-Message-ID: <147168.c977982859@nixpkgs.nixlore.dev>
-In-Reply-To: <147168@nixpkgs.nixlore.dev>
-References: <147168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] cinnamon: package and add default xapps, upgrade to latest
+Date: Wed, 24 Nov 2021 15:37:28 +0000
+Message-ID: <147080.rc756195705@nixpkgs.nixlore.dev>
+In-Reply-To: <147080.patch.575e61ac7f1f@nixpkgs.nixlore.dev>
+References: <147080@nixpkgs.nixlore.dev> <147080.patch.575e61ac7f1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147168#issuecomment-977982859
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147080#discussion_r756195705
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fixes a bunch of bugs: https://github.com/varnishcache/varnish-cache/blob/7.0/doc/changes.rst#varnish-cache-701-2021-11-23
+> diff --git a/pkgs/desktops/cinnamon/cinnamon-session/default.nix b/pkgs/desktops/cinnamon/cinnamon-session/default.nix
+> @@ -54,6 +55,7 @@ stdenv.mkDerivation rec {
+>      xorg.libXcomposite
+>  
+>      systemd
+> +    elogind
+
+systemd should already provide the same features as elogind.
