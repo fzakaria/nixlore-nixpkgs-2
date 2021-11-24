@@ -1,15 +1,23 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] python3Packages.detect-secrets: fix several disabled tests and build on darwin
-Date: Wed, 24 Nov 2021 00:04:02 +0000
-Message-ID: <147203.merged.1637712242@nixpkgs.nixlore.dev>
-In-Reply-To: <147203@nixpkgs.nixlore.dev>
-References: <147203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] shaderc: include darwin libtool
+Date: Wed, 24 Nov 2021 00:05:23 +0000
+Message-ID: <147104.c977303379@nixpkgs.nixlore.dev>
+In-Reply-To: <147104@nixpkgs.nixlore.dev>
+References: <147104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147104#issuecomment-977303379
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 350af91884046217d324aafd56f9a7535daf0f11.
+Result of `nixpkgs-review pr 147104` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- libplacebo
+
+  1 package built:
+
+- shaderc
