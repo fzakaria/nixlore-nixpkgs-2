@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.discordpy: relax aiohttp constraint
-Date: Wed, 24 Nov 2021 12:21:43 +0000
-Message-ID: <147246.merged.1637756503@nixpkgs.nixlore.dev>
-In-Reply-To: <147246@nixpkgs.nixlore.dev>
-References: <147246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] xorg.xorgserver: apply upstream patch
+Date: Wed, 24 Nov 2021 12:23:26 +0000
+Message-ID: <147252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147246
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147252
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d61b0b3af8b188825ea1c95b45cf827a9b44ac6.
+Bot-based backport to `release-21.11`, triggered by a label in #147238.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147252
+base-commit: b0ad37110045447f74207e45a970d7a27f9d1657
