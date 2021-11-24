@@ -1,15 +1,21 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.34.0 -> 2.34.1
-Date: Wed, 24 Nov 2021 20:06:11 +0000
-Message-ID: <147293.c978184522@nixpkgs.nixlore.dev>
-In-Reply-To: <147293@nixpkgs.nixlore.dev>
-References: <147293@nixpkgs.nixlore.dev>
+Subject: nixosTests.keymap.qwertz fails on aarch64-linux
+Date: Wed, 24 Nov 2021 20:16:59 +0000
+Message-ID: <147294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147293#issuecomment-978184522
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147294
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gitMinimal git gitFull
+- https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.keymap.qwertz.aarch64-linux/all
+- https://hydra.nixos.org/job/nixos/release-21.11/nixos.tests.keymap.qwertz.aarch64-linux
+
+In combination with 21.11 adding it to the `tested` job, this prevents `nixos-21.11` channel.
+
+_The keymap tests don't have any maintainers.  That's quite an issue for channel-blocking jobs, I think._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147294
