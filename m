@@ -1,42 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildbot: 3.3.0 -> 3.4.0
-Date: Wed, 24 Nov 2021 18:33:30 +0000
-Message-ID: <147279.c978128872@nixpkgs.nixlore.dev>
-In-Reply-To: <147279@nixpkgs.nixlore.dev>
-References: <147279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dhallPackages.dhall-grafana: Small simplification
+Date: Wed, 24 Nov 2021 18:33:53 +0000
+Message-ID: <147281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147279#issuecomment-978128872
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147281
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  24 packages built:
+`dhallPackages.callPackage` can provide the `Prelude` package directly,
+and this change uses that to simplify the build for `dhall-grafana`
 
-- buildbot (python39Packages.buildbot)
-- buildbot-full (python39Packages.buildbot-full)
-- buildbot-ui (python39Packages.buildbot-ui)
-- buildbot-worker (python39Packages.buildbot-worker)
-- python38Packages.buildbot
-- python38Packages.buildbot-full
-- python38Packages.buildbot-pkg
-- python38Packages.buildbot-plugins.console-view
-- python38Packages.buildbot-plugins.grid-view
-- python38Packages.buildbot-plugins.waterfall-view
-- python38Packages.buildbot-plugins.wsgi-dashboards
-- python38Packages.buildbot-plugins.www
-- python38Packages.buildbot-ui
-- python38Packages.buildbot-worker
-- python38Packages.pypugjs
-- python38Packages.pyramid_mako
-- python39Packages.buildbot-pkg
-- python39Packages.buildbot-plugins.console-view
-- python39Packages.buildbot-plugins.grid-view
-- python39Packages.buildbot-plugins.waterfall-view
-- python39Packages.buildbot-plugins.wsgi-dashboards
-- python39Packages.buildbot-plugins.www
-- python39Packages.pypugjs
-- python39Packages.pyramid_mako
+###### Things done
+
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147281
+base-commit: ee80959132df729cde7fb3eb1ed5bcb1845ca4dd
