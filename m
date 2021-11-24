@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varnish70: 7.0.0 -> 7.0.1
-Date: Wed, 24 Nov 2021 16:46:18 +0000
-Message-ID: <147168.c978050065@nixpkgs.nixlore.dev>
-In-Reply-To: <147168@nixpkgs.nixlore.dev>
-References: <147168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corrosion: unstable-2021-02-23 -> unstable-2021-11-23
+Date: Wed, 24 Nov 2021 16:49:47 +0000
+Message-ID: <147244.c978052967@nixpkgs.nixlore.dev>
+In-Reply-To: <147244@nixpkgs.nixlore.dev>
+References: <147244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147168#issuecomment-978050065
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147244#issuecomment-978052967
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #147271 for `release-21.11`.
+Angelfish? I just tested this with some random crate of mine. It does not do what I want, so won't use it. But this update fixed macOS functionality
