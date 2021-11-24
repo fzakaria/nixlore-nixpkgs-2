@@ -1,41 +1,30 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_coq=5F8=5F14:_8.14.0_=E2=86=92_8.14.1?=
-Date: Wed, 24 Nov 2021 11:06:17 +0000
-Message-ID: <147249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coqPackages.serapi: remove with Coq 8.14
+Date: Wed, 24 Nov 2021 11:06:18 +0000
+Message-ID: <147249.patch.0b40bc9df9ff@nixpkgs.nixlore.dev>
+In-Reply-To: <147249@nixpkgs.nixlore.dev>
+References: <147249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147249/commits/0b40bc9df9ff70ba17773ba4c9cf3c5ee7163aac
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bugfix release.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147249
-base-commit: 9ee20db964e1aea3e4684a69b212af5e26df2bdd
+ pkgs/development/coq-modules/serapi/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/coq-modules/serapi/default.nix b/pkgs/development/coq-modules/serapi/default.nix
+index f70cdcc9322a..301e5975c576 100644
+--- a/pkgs/development/coq-modules/serapi/default.nix
++++ b/pkgs/development/coq-modules/serapi/default.nix
+@@ -28,7 +28,6 @@ in
+   inherit version release;
+ 
+   defaultVersion =  with versions; switch coq.version [
+-      { case = isEq "8.14"; out = "8.14+rc1+0.14.0"; }
+       { case = isEq "8.13"; out = "8.13.0+0.13.0"; }
+       { case = isEq "8.12"; out = "8.12.0+0.12.1"; }
+       { case = isEq "8.11"; out = "8.11.0+0.11.1"; }
