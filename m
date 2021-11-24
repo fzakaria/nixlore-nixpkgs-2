@@ -1,15 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix 2.4: Can't `nix search` without flake feature enabled
-Date: Wed, 24 Nov 2021 23:47:24 +0000
-Message-ID: <147287.closed.1637797644@nixpkgs.nixlore.dev>
-In-Reply-To: <147287@nixpkgs.nixlore.dev>
-References: <147287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-21.05] build-support/rust: Fix sysroot for cross
+Date: Wed, 24 Nov 2021 23:48:09 +0000
+Message-ID: <147317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147287
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147317
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-21.05`, triggered by a label in #145107.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147317
+base-commit: 71683e8f4179c0595e168251dedef63b1b2cec8f
