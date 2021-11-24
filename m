@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpExtensions.gnupg: init at 1.5.0
-Date: Wed, 24 Nov 2021 12:31:46 +0000
-Message-ID: <147175.c977835114@nixpkgs.nixlore.dev>
-In-Reply-To: <147175@nixpkgs.nixlore.dev>
-References: <147175@nixpkgs.nixlore.dev>
+Subject: Re: `python3.9-watchdog-2.1.6` testing phase fails
+Date: Wed, 24 Nov 2021 12:31:50 +0000
+Message-ID: <147170.c977835168@nixpkgs.nixlore.dev>
+In-Reply-To: <147170@nixpkgs.nixlore.dev>
+References: <147170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147175#issuecomment-977835114
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147170#issuecomment-977835168
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build php74Extensions.gnupg php80Extensions.gnupg
+I will test again when all non-failing packages of my system update are compiled (that will take a while), maybe it is load-dependent or such.
