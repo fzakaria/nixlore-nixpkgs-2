@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] build-support/rust: Fix sysroot for cross
-Date: Wed, 24 Nov 2021 23:44:13 +0000
-Message-ID: <145107.merged.1637797453@nixpkgs.nixlore.dev>
-In-Reply-To: <145107@nixpkgs.nixlore.dev>
-References: <145107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adds numerous keepass plugins
+Date: Wed, 24 Nov 2021 23:47:48 +0000
+Message-ID: <145536.c978484501@nixpkgs.nixlore.dev>
+In-Reply-To: <145536@nixpkgs.nixlore.dev>
+References: <145536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145107
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145536#issuecomment-978484501
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f721e0f8492def27a48fbf1252f598b682258a7a.
+> last thing I am not sure about is whether i should add any changelog/release entries myself?
+
+Probably not necessary. It isn't a breaking change and not major enough for everyone to read.
