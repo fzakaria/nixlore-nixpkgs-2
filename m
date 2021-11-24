@@ -1,30 +1,17 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qgis: add erictapen as maintainer
-Date: Wed, 24 Nov 2021 14:24:23 +0000
-Message-ID: <147262.patch.2d0c11c034fd@nixpkgs.nixlore.dev>
-In-Reply-To: <147262@nixpkgs.nixlore.dev>
-References: <147262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] htop-vim: add meta.mainProgram
+Date: Wed, 24 Nov 2021 14:24:32 +0000
+Message-ID: <147257.r814973694@nixpkgs.nixlore.dev>
+In-Reply-To: <147257@nixpkgs.nixlore.dev>
+References: <147257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147262/commits/2d0c11c034fd89678dcc717cd77819ac4437010c
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147257#pullrequestreview-814973694
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index b602dd4a6ea8..0ec81c785b4b 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -123,6 +123,6 @@ in mkDerivation rec {
-     homepage = "https://www.qgis.org";
-     license = lib.licenses.gpl2Plus;
-     platforms = with lib.platforms; linux;
--    maintainers = with lib.maintainers; [ lsix sikmir ];
-+    maintainers = with lib.maintainers; [ lsix sikmir erictapen ];
-   };
- }
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
