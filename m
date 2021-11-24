@@ -1,20 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asyncmy: init at 0.2.3
-Date: Wed, 24 Nov 2021 21:43:08 +0000
-Message-ID: <147300.c978274829@nixpkgs.nixlore.dev>
-In-Reply-To: <147300@nixpkgs.nixlore.dev>
-References: <147300@nixpkgs.nixlore.dev>
+Subject: clang-tidy no longer include in llvm 13
+Date: Wed, 24 Nov 2021 21:43:57 +0000
+Message-ID: <147302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147300#issuecomment-978274829
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147302
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147300` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  2 packages built:
+```
+$ nix-shell -p clang-tools --run 'clang-tidy --help'
+/nix/store/8v1mjgjahw321256p3ndl8mpk2gmnlx6-clang-tools-13.0.0/bin/clang-tidy: line 27: /nix/store/avxqsg0jzw64m6imirvwyif2mjr5dl1m-clang-13.0.0/bin/clang-tidy: No such file or directory
+```
 
-- python38Packages.asyncmy
-- python39Packages.asyncmy
+While llvmPackages_12.clang-unwrapped still has clang-tidy, llvmPackages_13 no longer has it.
+I assume we have to switch our build system to be llvm components: https://github.com/archlinux/svntogit-packages/blob/packages/clang/trunk/PKGBUILD
+
+Rather than changing to the clang directory and build tools from there.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147302
