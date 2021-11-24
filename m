@@ -1,15 +1,28 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-go-vtproto: init at 0.2.0
-Date: Tue, 23 Nov 2021 23:50:57 +0000
-Message-ID: <144449.c977293433@nixpkgs.nixlore.dev>
-In-Reply-To: <144449@nixpkgs.nixlore.dev>
-References: <144449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pyscf: 1.7.6.post1 -> 2.0.1
+Date: Wed, 24 Nov 2021 12:47:13 +0000
+Message-ID: <144253.c977846458@nixpkgs.nixlore.dev>
+In-Reply-To: <144253@nixpkgs.nixlore.dev>
+References: <144253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144449#issuecomment-977293433
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144253#issuecomment-977846458
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping? I've applied the requested changes.
+I am still getting random errors from the test suite:
+```
+  MemoryError: Insufficient memory! MP2 memory usage 0 MB (currently available -1 MB)
+  -------------------- >> begin captured stdout << ---------------------
+  output file: /dev/null
+  
+  --------------------- >> end captured stdout << ----------------------
+  
+  ----------------------------------------------------------------------
+  Ran 1820 tests in 2249.433s
+  
+  FAILED (SKIP=4, errors=2)
+```
+Note, that I ran this on a machine that had over 100 GB of free RAM!
