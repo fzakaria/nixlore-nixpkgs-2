@@ -1,25 +1,25 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] pantheon.elementary-gtk-theme: 6.1.0 -> 6.1.1
-Date: Wed, 24 Nov 2021 02:33:48 +0000
-Message-ID: <147216.patch.2361a73786b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] pantheon.elementary-icon-theme: 6.0.0 -> 6.1.0
+Date: Wed, 24 Nov 2021 02:33:49 +0000
+Message-ID: <147216.patch.87a5c67107cd@nixpkgs.nixlore.dev>
 In-Reply-To: <147216@nixpkgs.nixlore.dev>
 References: <147216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147216/commits/2361a73786b9c6eb125aaf31a2ae0b3a331f131b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147216/commits/87a5c67107cd6b803c743e55664bdd7319c3eb8f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../artwork/elementary-gtk-theme/default.nix  | 19 ++++++++++---------
+ .../artwork/elementary-icon-theme/default.nix | 19 ++++++++++---------
  1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-index 439a8986ea46..6af2cbb8866d 100644
---- a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
-+++ b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+index abaf8d6c31c5..2b5fa77b72ac 100644
+--- a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
++++ b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
 @@ -1,4 +1,5 @@
 -{ lib, stdenv
 +{ lib
@@ -27,33 +27,33 @@ index 439a8986ea46..6af2cbb8866d 100644
  , fetchFromGitHub
  , nix-update-script
  , pantheon
-@@ -10,7 +11,7 @@
+@@ -13,7 +14,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-gtk-theme";
--  version = "6.1.0";
-+  version = "6.1.1";
+   pname = "elementary-icon-theme";
+-  version = "6.0.0";
++  version = "6.1.0";
  
-   repoName = "stylesheet";
+   repoName = "icons";
  
-@@ -18,13 +19,7 @@ stdenv.mkDerivation rec {
+@@ -21,13 +22,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
      repo = repoName;
      rev = version;
--    sha256 = "sha256-YvBjMbC3aQtYc/jPZmGdL4VfBH/VuxQ70PD0BWg9DTg=";
+-    sha256 = "0k94zi8fzi0nf5q471fmrlz8jjkv8m6vav1spzv7ynkg2hik8d9b";
 -  };
 -
 -  passthru = {
 -    updateScript = nix-update-script {
 -      attrPath = "pantheon.${pname}";
 -    };
-+    sha256 = "sha256-gciBn5MQ5Cu+dROL5kCt2GCbNA7W4HOWXyjMBd4OP+8=";
++    sha256 = "sha256-WR4HV0nJKj0WeSFHXLK64O0LhX8myAJE4w0aztyhPn4=";
    };
  
    nativeBuildInputs = [
-@@ -34,6 +29,12 @@ stdenv.mkDerivation rec {
-     sassc
-   ];
+@@ -57,6 +52,12 @@ stdenv.mkDerivation rec {
+ 
+   postFixup = "gtk-update-icon-cache $out/share/icons/elementary";
  
 +  passthru = {
 +    updateScript = nix-update-script {
@@ -62,5 +62,5 @@ index 439a8986ea46..6af2cbb8866d 100644
 +  };
 +
    meta = with lib; {
-     description = "GTK theme designed to be smooth, attractive, fast, and usable";
-     homepage = "https://github.com/elementary/stylesheet";
+     description = "Named, vector icons for elementary OS";
+     longDescription = ''
