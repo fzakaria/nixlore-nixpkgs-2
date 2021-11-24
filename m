@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] haskellPackages: update stackage and hackage
-Date: Wed, 24 Nov 2021 09:41:56 +0000
-Message-ID: <146621.merged.1637746916@nixpkgs.nixlore.dev>
-In-Reply-To: <146621@nixpkgs.nixlore.dev>
-References: <146621@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild switch` crashes/quits DE/WM
+Date: Wed, 24 Nov 2021 10:11:17 +0000
+Message-ID: <146727.c977727752@nixpkgs.nixlore.dev>
+In-Reply-To: <146727@nixpkgs.nixlore.dev>
+References: <146727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146621
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146727#issuecomment-977727752
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ee20db964e1aea3e4684a69b212af5e26df2bdd.
+Seeing the same thing with X11+Openbox. I've updated my system to include #146964 but I think it's only clear if this works if a subsequent update would trigger a restart of the problem units, right?
