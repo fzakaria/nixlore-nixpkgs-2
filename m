@@ -1,50 +1,40 @@
-From: "Wael M. Nasreddine" <wael@keeptruckin.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel_4: Fix Bazel-built protoc segfault on macOS Monterey
-Date: Wed, 24 Nov 2021 19:00:09 +0000
-Message-ID: <147284.patch.b16d2ce85879@nixpkgs.nixlore.dev>
-In-Reply-To: <147284@nixpkgs.nixlore.dev>
-References: <147284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.types-setuptools: 57.4.2 -> 57.4.3
+Date: Wed, 24 Nov 2021 19:02:04 +0000
+Message-ID: <147285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147284/commits/b16d2ce858797a4b07f4159f1e9d794832c2e3c5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147285
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed by enabling the user_link_flags_feature for macosx cc_toolchain_config.
+###### Motivation for this change
+Update to latest upstream release 57.4.3
 
-References:
-- https://github.com/bazelbuild/bazel/issues/14216
-- https://github.com/bazelbuild/bazel/pull/14275
+###### Things done
 
-(cherry picked from commit dc8d4f31132eece959b481e30949ba5e3308e5ea)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tools/build-managers/bazel/bazel_4/default.nix     | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
-index 0e021d05ac37..3dd40ad1f8a4 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, callPackage, lib, fetchurl, fetchFromGitHub, installShellFiles
-+{ stdenv, callPackage, lib, fetchurl, fetchpatch, fetchFromGitHub, installShellFiles
- , runCommand, runCommandCC, makeWrapper, recurseIntoAttrs
- # this package (through the fixpoint glass)
- , bazel_self
-@@ -214,6 +214,14 @@ stdenv.mkDerivation rec {
-       src = ../bazel_rc.patch;
-       bazelSystemBazelRCPath = bazelRC;
-     })
-+
-+    # On macOS Monterey, protoc segfaults.
-+    # Issue: https://github.com/bazelbuild/bazel/issues/14216
-+    # Fix: https://github.com/bazelbuild/bazel/pull/14275
-+    (fetchpatch {
-+      url = "https://github.com/bazelbuild/bazel/commit/ae0a6c98d4f94abedbedb2d51c27de5febd7df67.patch";
-+      sha256 = "sha256-YcdxqjTMGI86k1wgFqxJqghv0kknAjlFQFpt4VccCTE=";
-+    })
-   ] ++ lib.optional enableNixHacks ../nix-hacks.patch;
- 
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/147285
+base-commit: c691e088d79dc154b15568b6dbaece1c1aa473e3
