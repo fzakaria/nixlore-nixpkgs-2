@@ -1,107 +1,44 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/26] haskell.compiler.*: use `isScript` over grepping for `#!`
-Date: Wed, 24 Nov 2021 14:01:41 +0000
-Message-ID: <147260.patch.a7c564596e19@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/26] ghcWithPackages: don't wrap GHC with LLVM unnecessarily
+Date: Wed, 24 Nov 2021 14:01:42 +0000
+Message-ID: <147260.patch.50f256f5efb8@nixpkgs.nixlore.dev>
 In-Reply-To: <147260@nixpkgs.nixlore.dev>
 References: <147260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147260/commits/a7c564596e195cf9aa46ad2762f78e4d9cc9789b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147260/commits/50f256f5efb8ec79a76c5de0c4d37d84643a98e8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since GHC now will have LLVM available when needed, we don't need to add
+it in the wrapper anymore. It can still be added if NCG is available,
+but -fllvm should be used (e. g. to work around an NCG bug).
 ---
- pkgs/development/compilers/ghc/8.10.7.nix | 6 +++---
- pkgs/development/compilers/ghc/8.8.4.nix  | 6 +++---
- pkgs/development/compilers/ghc/9.0.1.nix  | 6 +++---
- pkgs/development/compilers/ghc/9.2.1.nix  | 6 +++---
- pkgs/development/compilers/ghc/head.nix   | 6 +++---
- 5 files changed, 15 insertions(+), 15 deletions(-)
+ .../haskell-modules/with-packages-wrapper.nix      | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index f2f1bfc64e14..bfcd53141fa0 100644
---- a/pkgs/development/compilers/ghc/8.10.7.nix
-+++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -326,9 +326,9 @@ stdenv.mkDerivation (rec {
- 
-     # Patch scripts to include runtime dependencies in $PATH.
-     for i in "$out/bin/"*; do
--      test ! -h $i || continue
--      egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
-+      test ! -h "$i" || continue
-+      isScript "$i" || continue
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
-     done
-   '';
- 
-diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
-index 44d8d33fecc4..c3efc2f2a7ba 100644
---- a/pkgs/development/compilers/ghc/8.8.4.nix
-+++ b/pkgs/development/compilers/ghc/8.8.4.nix
-@@ -325,9 +325,9 @@ stdenv.mkDerivation (rec {
- 
-     # Patch scripts to include runtime dependencies in $PATH.
-     for i in "$out/bin/"*; do
--      test ! -h $i || continue
--      egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
-+      test ! -h "$i" || continue
-+      isScript "$i" || continue
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
-     done
-   '';
- 
-diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
-index a778fda31a73..e7da05871070 100644
---- a/pkgs/development/compilers/ghc/9.0.1.nix
-+++ b/pkgs/development/compilers/ghc/9.0.1.nix
-@@ -291,9 +291,9 @@ stdenv.mkDerivation (rec {
- 
-     # Patch scripts to include runtime dependencies in $PATH.
-     for i in "$out/bin/"*; do
--      test ! -h $i || continue
--      egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
-+      test ! -h "$i" || continue
-+      isScript "$i" || continue
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
-     done
-   '';
- 
-diff --git a/pkgs/development/compilers/ghc/9.2.1.nix b/pkgs/development/compilers/ghc/9.2.1.nix
-index 5442a423bdd0..78dbdb617e64 100644
---- a/pkgs/development/compilers/ghc/9.2.1.nix
-+++ b/pkgs/development/compilers/ghc/9.2.1.nix
-@@ -294,9 +294,9 @@ stdenv.mkDerivation (rec {
- 
-     # Patch scripts to include runtime dependencies in $PATH.
-     for i in "$out/bin/"*; do
--      test ! -h $i || continue
--      egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
-+      test ! -h "$i" || continue
-+      isScript "$i" || continue
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
-     done
-   '';
- 
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 40dbe131f9dd..053c43649f3f 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -314,9 +314,9 @@ stdenv.mkDerivation (rec {
- 
-     # Patch scripts to include runtime dependencies in $PATH.
-     for i in "$out/bin/"*; do
--      test ! -h $i || continue
--      egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
-+      test ! -h "$i" || continue
-+      isScript "$i" || continue
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
-     done
-   '';
- 
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index f7bebbc4aa07..e5fe60a0ae5c 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -1,14 +1,8 @@
+ { lib, stdenv, ghc, llvmPackages, packages, symlinkJoin, makeWrapper
+-# Include LLVM by default if GHC doesn't have native code generation support
+-# See https://gitlab.haskell.org/ghc/ghc/-/wikis/platforms
+-, useLLVM ? !(lib.any lib.id ([
+-    stdenv.targetPlatform.isx86
+-    stdenv.targetPlatform.isPowerPC
+-    stdenv.targetPlatform.isSparc
+-  ] ++ lib.optionals (lib.versionAtLeast ghc.version "9.2") [
+-    (stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isDarwin)
+-    # TODO(@sternenseemann): Is armv7a supported for iOS?
+-  ]))
++# GHC will have LLVM available if necessary for the respective target,
++# so useLLVM only needs to be changed if -fllvm is to be used for a
++# platform that has NCG support
++, useLLVM ? false
+ , postBuild ? ""
+ , ghcLibdir ? null # only used by ghcjs, when resolving plugins
+ }:
