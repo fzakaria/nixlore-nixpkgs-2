@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild switch` crashes/quits DE/WM
-Date: Wed, 24 Nov 2021 10:11:17 +0000
-Message-ID: <146727.c977727752@nixpkgs.nixlore.dev>
-In-Reply-To: <146727@nixpkgs.nixlore.dev>
-References: <146727@nixpkgs.nixlore.dev>
+Subject: Re: clang-tools is broken (again)
+Date: Wed, 24 Nov 2021 11:36:10 +0000
+Message-ID: <146659.c977794156@nixpkgs.nixlore.dev>
+In-Reply-To: <146659@nixpkgs.nixlore.dev>
+References: <146659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146727#issuecomment-977727752
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146659#issuecomment-977794156
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing the same thing with X11+Openbox. I've updated my system to include #146964 but I think it's only clear if this works if a subsequent update would trigger a restart of the problem units, right?
+I'm listed as the maintainer of `clang-tools`, but unfortunately I no longer use it and no longer have time to maintain it. Would someone here be willing to take over maintainership for this package?
