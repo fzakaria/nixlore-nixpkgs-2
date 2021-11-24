@@ -1,82 +1,67 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cfs-zen-tweaks: init at 1.2.0
-Date: Wed, 24 Nov 2021 07:07:41 +0000
-Message-ID: <147232.patch.9a94139d343a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/cfs-zen-tweaks: init
+Date: Wed, 24 Nov 2021 07:07:42 +0000
+Message-ID: <147232.patch.04d312589cc8@nixpkgs.nixlore.dev>
 In-Reply-To: <147232@nixpkgs.nixlore.dev>
 References: <147232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147232/commits/9a94139d343aad265457d65632e6f70be306616f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147232/commits/04d312589cc8a4daf74b565583379a873147247e
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Aaron Andersen <aaron@fosslib.net>
 ---
- .../linux/cfs-zen-tweaks/default.nix          | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/os-specific/linux/cfs-zen-tweaks/default.nix
+ nixos/modules/module-list.nix             |  1 +
+ nixos/modules/programs/cfs-zen-tweaks.nix | 28 +++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 nixos/modules/programs/cfs-zen-tweaks.nix
 
-diff --git a/pkgs/os-specific/linux/cfs-zen-tweaks/default.nix b/pkgs/os-specific/linux/cfs-zen-tweaks/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1d51fca02fbf..b8675145e5ac 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -127,6 +127,7 @@
+   ./programs/captive-browser.nix
+   ./programs/ccache.nix
+   ./programs/cdemu.nix
++  ./programs/cfs-zen-tweaks.nix
+   ./programs/chromium.nix
+   ./programs/clickshare.nix
+   ./programs/cnping.nix
+diff --git a/nixos/modules/programs/cfs-zen-tweaks.nix b/nixos/modules/programs/cfs-zen-tweaks.nix
 new file mode 100644
-index 000000000000..a894e0bd4b69
+index 000000000000..f168662bbefe
 --- /dev/null
-+++ b/pkgs/os-specific/linux/cfs-zen-tweaks/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, makeWrapper
-+, gawk
-+}:
++++ b/nixos/modules/programs/cfs-zen-tweaks.nix
+@@ -0,0 +1,28 @@
++# CFS Zen Tweaks
 +
-+stdenv.mkDerivation rec {
-+  pname = "cfs-zen-tweaks";
-+  version = "1.2.0";
++{ config, pkgs, lib, ... }:
 +
-+  src = fetchFromGitHub {
-+    owner = "igo95862";
-+    repo = "cfs-zen-tweaks";
-+    rev = version;
-+    sha256 = "HRR2tdjNmWyrpbcMlihSdb/7g/tHma3YyXogQpRCVyo=";
-+  };
++with lib;
 +
-+  postPatch = ''
-+    patchShebangs set-cfs-zen-tweaks.bash
-+    chmod +x set-cfs-zen-tweaks.bash
-+    substituteInPlace set-cfs-zen-tweaks.bash \
-+      --replace '$(gawk' '$(${gawk}/bin/gawk'
-+  '';
++let
 +
-+  buildInputs = [
-+    gawk
-+  ];
++  cfg = config.programs.cfs-zen-tweaks;
 +
-+  nativeBuildInputs = [
-+    cmake
-+    makeWrapper
-+  ];
++in
 +
-+  meta = with lib; {
-+    description = "Tweak Linux CPU scheduler for desktop responsiveness";
-+    homepage = "https://github.com/igo95862/cfs-zen-tweaks";
-+    license = licenses.gpl2Only;
-+    platforms = platforms.linux;
++{
++
++  meta = {
 +    maintainers = with maintainers; [ mkg20001 ];
 +  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eabb434a3299..92144e66330e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4251,6 +4251,8 @@ with pkgs;
- 
-   cfssl = callPackage ../tools/security/cfssl { };
- 
-+  cfs-zen-tweaks = callPackage ../os-specific/linux/cfs-zen-tweaks { };
 +
-   chafa = callPackage ../tools/misc/chafa {
-     inherit (darwin.apple_sdk.frameworks) Foundation;
-   };
++  options = {
++    programs.cfs-zen-tweaks.enable = mkEnableOption "CFS Zen Tweaks";
++  };
++
++  config = mkIf cfg.enable {
++    systemd.packages = [ pkgs.cfs-zen-tweaks ];
++
++    systemd.services.set-cfs-tweak.wantedBy = [ "multi-user.target" "suspend.target" "hibernate.target" "hybrid-sleep.target" "suspend-then-hibernate.target" ];
++  };
++}
