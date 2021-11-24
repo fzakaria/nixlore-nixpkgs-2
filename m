@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_4: Fix Bazel-built protoc segfault on macOS Monterey
-Date: Wed, 24 Nov 2021 19:00:10 +0000
-Message-ID: <147097.c978144885@nixpkgs.nixlore.dev>
-In-Reply-To: <147097@nixpkgs.nixlore.dev>
-References: <147097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvscode-server: 1.62.0 -> 1.62.3
+Date: Wed, 24 Nov 2021 19:08:37 +0000
+Message-ID: <147089.merged.1637780917@nixpkgs.nixlore.dev>
+In-Reply-To: <147089@nixpkgs.nixlore.dev>
+References: <147089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147097#issuecomment-978144885
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147089
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #147284 for `release-21.11`.
+Merged into master as 4f32620715e5ffe2d0e97a502b6977b76397b8f8.
