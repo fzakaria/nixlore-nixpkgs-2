@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] haskellPackages: improve LLVM handling for GHC
-Date: Wed, 24 Nov 2021 15:12:18 +0000
-Message-ID: <147260.c977969442@nixpkgs.nixlore.dev>
-In-Reply-To: <147260@nixpkgs.nixlore.dev>
-References: <147260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] translate-shell: added missing (runtime) dependency on hexdump
+Date: Wed, 24 Nov 2021 15:13:24 +0000
+Message-ID: <147259.merged.1637766804@nixpkgs.nixlore.dev>
+In-Reply-To: <147259@nixpkgs.nixlore.dev>
+References: <147259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147260#issuecomment-977969442
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147259
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly upgrading LLVM to 12 for GHC 8.10.7 doesn't solve some instances of LLVM's `opt` failing during compilation for `aarch64-darwin` that were reported on Matrix. This seems to be happening when compiling `haskellPackages.happy_1_19_12` which is required for ghcjs.
+Merged into release-21.11 as b1b29acdeeaa03d0c7a021de14a5eeb3da77a5eb.
