@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] adds numerous keepass plugins
-Date: Wed, 24 Nov 2021 23:47:48 +0000
-Message-ID: <145536.c978484501@nixpkgs.nixlore.dev>
-In-Reply-To: <145536@nixpkgs.nixlore.dev>
-References: <145536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] build-support/rust: Fix sysroot for cross
+Date: Wed, 24 Nov 2021 23:48:12 +0000
+Message-ID: <145107.c978485094@nixpkgs.nixlore.dev>
+In-Reply-To: <145107@nixpkgs.nixlore.dev>
+References: <145107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145536#issuecomment-978484501
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145107#issuecomment-978485094
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> last thing I am not sure about is whether i should add any changelog/release entries myself?
-
-Probably not necessary. It isn't a breaking change and not major enough for everyone to read.
+Successfully created backport PR #147317 for `release-21.05`.
