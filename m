@@ -1,38 +1,76 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python3Packages.azure-synapse-artifacts: 0.9.0 -> 0.10.0
-Date: Wed, 24 Nov 2021 05:57:35 +0000
-Message-ID: <147226.patch.12fce253ab83@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3Packages.azure-mgmt-servicelinker: init at 1.0.0b1
+Date: Wed, 24 Nov 2021 05:57:36 +0000
+Message-ID: <147226.patch.4b6eeee007e8@nixpkgs.nixlore.dev>
 In-Reply-To: <147226@nixpkgs.nixlore.dev>
 References: <147226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147226/commits/12fce253ab836301cf23180b8409b9dcf8c86e81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147226/commits/4b6eeee007e8e85a9eed5e1ec1b291e8da22f7aa
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8f9b6ec8147d53853d75602fb3d064fc88115f8b)
+(cherry picked from commit f60fbca1aff7541f71d7a7bd1852fd929b1bf468)
 ---
- .../python-modules/azure-synapse-artifacts/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../azure-mgmt-servicelinker/default.nix      | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-mgmt-servicelinker/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-synapse-artifacts/default.nix b/pkgs/development/python-modules/azure-synapse-artifacts/default.nix
-index f500e9068adb..4be6c43ba9ab 100644
---- a/pkgs/development/python-modules/azure-synapse-artifacts/default.nix
-+++ b/pkgs/development/python-modules/azure-synapse-artifacts/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-servicelinker/default.nix b/pkgs/development/python-modules/azure-mgmt-servicelinker/default.nix
+new file mode 100644
+index 000000000000..58d32853194b
+--- /dev/null
++++ b/pkgs/development/python-modules/azure-mgmt-servicelinker/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, azure-common
++, azure-mgmt-core
++, msrest
++}:
++
++buildPythonPackage rec {
++  pname = "azure-mgmt-servicelinker";
++  version = "1.0.0b1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "4f70d3bcd98ba539bfef870e3c497ebdc5efed3200c2627a61718baa9ab21a61";
++    extension = "zip";
++  };
++
++  propagatedBuildInputs = [
++    azure-common
++    azure-mgmt-core
++    msrest
++  ];
++
++  pythonImportsCheck = [ "azure.mgmt.servicelinker" ];
++
++  # no tests with sdist
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Microsoft Azure Servicelinker Management Client Library for Python";
++    homepage = "https://github.com/Azure/azure-sdk-for-python";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 40b820b3a0cc..2d4a2a1ded01 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -967,6 +967,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "azure-synapse-artifacts";
--  version = "0.9.0";
-+  version = "0.10.0";
+   azure-mgmt-servicefabricmanagedclusters = callPackage ../development/python-modules/azure-mgmt-servicefabricmanagedclusters { };
  
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "5e1d8f03939eafe29c301659c7b819053513be6f224861388b0048ca62e7a75d";
-+    sha256 = "3f782c9b590b8ae43678c6e003df8ca8cca675832039d270b0b7437ff01557fd";
-   };
++  azure-mgmt-servicelinker = callPackage ../development/python-modules/azure-mgmt-servicelinker { };
++
+   azure-mgmt-signalr = callPackage ../development/python-modules/azure-mgmt-signalr { };
  
-   propagatedBuildInputs = [
+   azure-mgmt-sql = callPackage ../development/python-modules/azure-mgmt-sql { };
