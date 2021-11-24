@@ -1,43 +1,57 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cagebreak: 1.8.0 -> 1.8.1
-Date: Wed, 24 Nov 2021 22:02:52 +0000
-Message-ID: <147306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cagebreak: 1.8.0 -> 1.8.1
+Date: Wed, 24 Nov 2021 22:02:53 +0000
+Message-ID: <147306.patch.077ba7f0dd99@nixpkgs.nixlore.dev>
+In-Reply-To: <147306@nixpkgs.nixlore.dev>
+References: <147306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147306/commits/077ba7f0dd992c0648cf595ffa9c5a61dfae85e9
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Cagebreak now installs a default configuration that it fallbacks to if it can't find the user configuration.
-
-**edit**: I tested that it worked by deleting my configuration.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Cagebreak now installs the default configuration.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147306
-base-commit: e5f9c5215ae48e0f0373787bb56c5deddbe2d9fb
+ .../window-managers/cagebreak/default.nix            | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
+index 124c1abe6f9c..93f5b788c7ce 100644
+--- a/pkgs/applications/window-managers/cagebreak/default.nix
++++ b/pkgs/applications/window-managers/cagebreak/default.nix
+@@ -24,13 +24,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cagebreak";
+-  version = "1.8.0";
++  version = "1.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "project-repo";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-tWfHJajAOYZJ73GckZWWTdVz75YmHA7t/qDhM7+tJgk=";
++    hash = "sha256-YaLGRlvppTUCSHFlt3sEfHgN3pYHuc5oGt3dt0DDw3I=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -63,14 +63,12 @@ stdenv.mkDerivation rec {
+     "-Dxwayland=${lib.boolToString withXwayland}"
+   ];
+ 
+-  # TODO: investigate why is this happening
+   postPatch = ''
++    # TODO: investigate why is this happening
+     sed -i -e 's|<drm_fourcc.h>|<libdrm/drm_fourcc.h>|' *.c
+-  '';
+ 
+-  postInstall = ''
+-    install -d $out/share/cagebreak/
+-    install -m644 $src/examples/config $out/share/cagebreak/
++    # Patch cagebreak to read its default configuration from $out/share/cagebreak
++    sed -i "s|/etc/xdg/cagebreak|$out/share/cagebreak|" meson.build cagebreak.c
+   '';
+ 
+   postFixup = lib.optionalString withXwayland ''
