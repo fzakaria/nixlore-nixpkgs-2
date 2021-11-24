@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] wireshark: 3.4.7 -> 3.4.8
-Date: Mon, 22 Nov 2021 19:45:37 +0000
-Message-ID: <135930.merged.1637610337@nixpkgs.nixlore.dev>
-In-Reply-To: <135930@nixpkgs.nixlore.dev>
-References: <135930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitlab: Improve support for GitLab Pages
+Date: Wed, 24 Nov 2021 09:22:45 +0000
+Message-ID: <135926.c977689006@nixpkgs.nixlore.dev>
+In-Reply-To: <135926@nixpkgs.nixlore.dev>
+References: <135926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135930
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135926#issuecomment-977689006
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 8f0f92fa64df8c462e16ad98ed3c8da2279ed718.
+Sorry, I didn't see your reply until just now :confused:
+
+I see. I didn't know any secrets went into the config file. Yes, a patch would be greatly appreciated!
