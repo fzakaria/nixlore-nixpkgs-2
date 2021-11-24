@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "rollschild" <rollschild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell.compiler: refactor LLVM handling, upgrade to latest LLVM version for each GHC version
-Date: Wed, 24 Nov 2021 13:50:34 +0000
-Message-ID: <146938.merged.1637761834@nixpkgs.nixlore.dev>
-In-Reply-To: <146938@nixpkgs.nixlore.dev>
-References: <146938@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild switch` crashes/quits DE/WM
+Date: Wed, 24 Nov 2021 13:51:29 +0000
+Message-ID: <146727.c977898085@nixpkgs.nixlore.dev>
+In-Reply-To: <146727@nixpkgs.nixlore.dev>
+References: <146727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146938
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146727#issuecomment-977898085
+X-GitHub-Login: rollschild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 48b60ee86f1206de7a4044f9f512385badcee408.
+The tricky part of this issue is that I was able to upgrade without quitting Sway and I thought the issue was resolved (although at the end of the text outputs of `nixos-rebuild switch` it still said `could not find any previously installed systemd-boot`). But a couple of days later when I tried upgrading again this issue resurfaced. Let me try to upgrade a couple more times and if this issue doesn't show up again I can close this.
