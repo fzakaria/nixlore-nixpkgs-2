@@ -1,42 +1,20 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium: 0.48.6 -> 0.48.7
-Date: Wed, 24 Nov 2021 07:50:30 +0000
-Message-ID: <147235.patch.d2f48288716a@nixpkgs.nixlore.dev>
-In-Reply-To: <147235@nixpkgs.nixlore.dev>
-References: <147235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] pytho3Packages.m3u8: use upstream patch
+Date: Wed, 24 Nov 2021 07:51:00 +0000
+Message-ID: <147236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147235/commits/d2f48288716a257fdc122bcef98a1b97e591ee41
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147236
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/trilium/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #147163.
 
-diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
-index 528b6786290a..0f07dd0efd3e 100644
---- a/pkgs/applications/office/trilium/default.nix
-+++ b/pkgs/applications/office/trilium/default.nix
-@@ -19,16 +19,16 @@ let
-     maintainers = with maintainers; [ fliegendewurst ];
-   };
- 
--  version = "0.48.6";
-+  version = "0.48.7";
- 
-   desktopSource = {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
--    sha256 = "1n7gm6mwzf5yyk8cpn70029p1iiv26bypyfi42sx14yyjvlny4rm";
-+    sha256 = "16clrn89mq2n30hb50y45s6qn5l7n1hj4b124wjxrkmmwpdbjwad";
-   };
- 
-   serverSource = {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
--    sha256 = "0z7cbw11mqf2mfv6ixnczg2i4jcdpvryzl0521ai26gq42jyyy0r";
-+    sha256 = "18zwplcai4s82pdy3l30862jdl22311qh78anrjz29fm6srx1y9l";
-   };
- 
- in {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147236
+base-commit: a7e4a67cc1a95780dc3bcd082339411d74489c0d
