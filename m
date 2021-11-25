@@ -1,17 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.*: disable useLLVM also for SPARC and PowerPC
-Date: Thu, 25 Nov 2021 20:23:07 +0000
-Message-ID: <147409.r816281785@nixpkgs.nixlore.dev>
-In-Reply-To: <147409@nixpkgs.nixlore.dev>
-References: <147409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules/lib: make postFixup more resilient
+Date: Thu, 25 Nov 2021 20:24:12 +0000
+Message-ID: <147304.rc757114947@nixpkgs.nixlore.dev>
+In-Reply-To: <147304.rc756669501@nixpkgs.nixlore.dev>
+References: <147304@nixpkgs.nixlore.dev> <147304.rc756669501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147409#pullrequestreview-816281785
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147304#discussion_r757114947
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/lib/compose.nix b/pkgs/development/haskell-modules/lib/compose.nix
+> @@ -285,7 +285,9 @@ rec {
+>      enableLibraryProfiling = false;
+>      isLibrary = false;
+>      doHaddock = false;
+> -    postFixup = "rm -rf $out/lib $out/nix-support $out/share/doc";
+> +    postFixup = drv.postFixup or "" + ''
+> +      rm -rf $out/lib $out/nix-support $out/share/doc
+> +    '';
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+fixed ptal
