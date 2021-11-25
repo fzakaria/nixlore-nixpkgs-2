@@ -1,39 +1,34 @@
-From: "ineol" <ineol@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Stefanesco?= <leo.lveb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.paco: 4.0.2 -> 4.1.1
-Date: Thu, 25 Nov 2021 17:51:29 +0000
-Message-ID: <147386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.paco: 4.0.2 -> 4.1.1
+Date: Thu, 25 Nov 2021 17:51:30 +0000
+Message-ID: <147386.patch.f127992f8600@nixpkgs.nixlore.dev>
+In-Reply-To: <147386@nixpkgs.nixlore.dev>
+References: <147386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147386/commits/f127992f86001f40ca361163df87058bc8392990
 X-GitHub-Login: ineol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147386
-base-commit: 7c52900af1e07e105c90c457a7069acd45a96be0
+ pkgs/development/coq-modules/paco/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/coq-modules/paco/default.nix b/pkgs/development/coq-modules/paco/default.nix
+index 0a8bb78eeb70..d01bfbed721b 100644
+--- a/pkgs/development/coq-modules/paco/default.nix
++++ b/pkgs/development/coq-modules/paco/default.nix
+@@ -5,9 +5,10 @@ with lib; mkCoqDerivation {
+   owner = "snu-sf";
+   inherit version;
+   defaultVersion = with versions; switch coq.coq-version [
+-    { case = range "8.6" "8.13"; out = "4.0.2"; }
++    { case = range "8.6" "8.13"; out = "4.1.1"; }
+     { case = isEq "8.5";         out = "1.2.8"; }
+   ] null;
++  release."4.1.1".sha256 = "1qap8cyv649lr1s11r7h5jzdjd4hsna8kph15qy5fw24h5nx6byy";
+   release."4.0.2".sha256 = "1q96bsxclqx84xn5vkid501jkwlc1p6fhb8szrlrp82zglj58b0b";
+   release."1.2.8".sha256 = "05fskx5x1qgaf9qv626m38y5izichzzqc7g2rglzrkygbskrrwsb";
+   releaseRev = v: "v${v}";
