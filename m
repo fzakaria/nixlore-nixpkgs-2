@@ -1,29 +1,27 @@
 From: "kvark" <kvark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Register moz-phab package and dependencies
-Date: Thu, 25 Nov 2021 16:10:50 +0000
-Message-ID: <146430.rc757014559@nixpkgs.nixlore.dev>
-In-Reply-To: <146430.rc756474338@nixpkgs.nixlore.dev>
-References: <146430@nixpkgs.nixlore.dev> <146430.rc756474338@nixpkgs.nixlore.dev>
+Date: Thu, 25 Nov 2021 16:13:15 +0000
+Message-ID: <146430.rc757016032@nixpkgs.nixlore.dev>
+In-Reply-To: <146430.rc753316225@nixpkgs.nixlore.dev>
+References: <146430@nixpkgs.nixlore.dev> <146430.rc753316225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430#discussion_r757014559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146430#discussion_r757016032
 X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/glean-parser/default.nix b/pkgs/development/python-modules/glean-parser/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/applications/misc/moz-phab/default.nix b/pkgs/applications/misc/moz-phab/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +  ];
-> +  nativeBuildInputs = [
-> +    setuptools-scm
-> +  ];
+> +, glean-sdk
+> +, python-hglib
+> +, sentry-sdk
+> +, setuptools
+> +}:
 > +
-> +  checkInputs = [
-> +    pytestCheckHook
-> +    pytest-runner
+> +buildPythonApplication rec {
+> +  pname = "MozPhab";
 
-Removing pytest-runner makes it fail with
-> ERROR: Could not find a version that satisfies the requirement pytest-runner (from versions: none)
-ERROR: No matching distribution found for pytest-runner
+Is the current approach acceptable? We are using `moz-phab` consistently now in the PR
