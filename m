@@ -1,23 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: include and utilize systemd service from upstream
-Date: Thu, 25 Nov 2021 03:43:16 +0000
-Message-ID: <147305.rc756551269@nixpkgs.nixlore.dev>
-In-Reply-To: <147305.rc756539523@nixpkgs.nixlore.dev>
-References: <147305@nixpkgs.nixlore.dev> <147305.rc756539523@nixpkgs.nixlore.dev>
+Subject: investigate using jdupes/fdupes to reduce package sizes
+Date: Thu, 25 Nov 2021 03:43:40 +0000
+Message-ID: <147329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147305#discussion_r756551269
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147329
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
-> @@ -15,6 +23,10 @@ buildGoModule rec {
->  
->    vendorSha256 = "sha256-NomgHqIiugSISbEtvIbJDn5GRn6Dn72adLPkAvLbUQU=";
->  
-> +  postInstall = ''
-> +    install -Dm644 ${dist}/init/caddy.service ${dist}/init/caddy-api.service -t $out/lib/systemd/system
+openSUSE runs fdupes in many of their builds
+https://github.com/bmwiedemann/openSUSE/blob/master/packages/f/fdupes/macros.fdupes
+https://github.com/bmwiedemann/openSUSE/search?q=fdupes
 
-We should definitely include the `caddy.service` file. We don't actually use the `caddy-api.service` so it is optional.
+but i think jdupes will be better than fdupes as it can create links automatically
+```
+ -l --link-soft         make relative symlinks for duplicates w/o prompting
+ -L --link-hard         hard link all duplicate files without prompting
+                        Windows allows a maximum of 1023 hard links per file
+```
+https://github.com/jbruchon/jdupes
+
+this could be a hook
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147329
