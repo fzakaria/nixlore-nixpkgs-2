@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init http3 libraries
-Date: Thu, 25 Nov 2021 19:54:23 +0000
-Message-ID: <147359.rc757106625@nixpkgs.nixlore.dev>
-In-Reply-To: <147359.rc757104941@nixpkgs.nixlore.dev>
-References: <147359@nixpkgs.nixlore.dev> <147359.rc757104941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: make sure top level exposed GHC is always host->target
+Date: Thu, 25 Nov 2021 19:55:14 +0000
+Message-ID: <147400.merged.1637870114@nixpkgs.nixlore.dev>
+In-Reply-To: <147400@nixpkgs.nixlore.dev>
+References: <147400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147359#discussion_r757106625
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147400
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nghttp3/default.nix b/pkgs/development/libraries/nghttp3/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/ngtcp2/nghttp3";
-> +    description = "nghttp3 is an implementation of HTTP/3 mapping over QUIC and QPACK in C.";
-> +    license = licenses.mit;
-> +    platforms = platforms.linux;
-> +     maintainers = with maintainers; [ izorkin ];
-
-Thanks, fixed :)
+Merged into haskell-updates as 303999a073fc1163faf32639bc67e73062a3a475.
