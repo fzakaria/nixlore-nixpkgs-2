@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init http3 libraries
-Date: Thu, 25 Nov 2021 13:33:38 +0000
-Message-ID: <147359.rc756894283@nixpkgs.nixlore.dev>
-In-Reply-To: <147359.patch.89dd3384d1e0@nixpkgs.nixlore.dev>
-References: <147359@nixpkgs.nixlore.dev> <147359.patch.89dd3384d1e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] radeontop: 1.3 -> 1.4
+Date: Thu, 25 Nov 2021 13:33:54 +0000
+Message-ID: <147336.merged.1637847234@nixpkgs.nixlore.dev>
+In-Reply-To: <147336@nixpkgs.nixlore.dev>
+References: <147336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147359#discussion_r756894283
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147336
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18806,6 +18808,9 @@ with pkgs;
->    nghttp2 = callPackage ../development/libraries/nghttp2 { };
->    libnghttp2 = nghttp2.lib;
->  
-> +  nghttp3 = callPackage ../development/libraries/nghttp3 { };
-> +  ngtcp2 = callPackage ../development/libraries/ngtcp2 { };
-
-```suggestion
-  nghttp3 = callPackage ../development/libraries/nghttp3 { };
-
-  ngtcp2 = callPackage ../development/libraries/ngtcp2 { };
-```
+Merged into release-21.11 as e40ee7f7b1f19bc6eee8c2a94a42a90bb679a8bc.
