@@ -1,32 +1,39 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `cni-plugins` should provide a systemd unit for dhcp pluign daemon
-Date: Thu, 25 Nov 2021 21:12:35 +0000
-Message-ID: <147415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlr-protocols: init at unstable-2021-11-01
+Date: Thu, 25 Nov 2021 21:12:51 +0000
+Message-ID: <147296.rc757128178@nixpkgs.nixlore.dev>
+In-Reply-To: <147296.rc757126330@nixpkgs.nixlore.dev>
+References: <147296@nixpkgs.nixlore.dev> <147296.rc757126330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147415
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147296#discussion_r757128178
+X-GitHub-Login: twitchyliquid64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dhcp` plugin needs to be running as a daemon for DHCP to work in podman containers.
+> diff --git a/pkgs/development/libraries/wlroots/protocols.nix b/pkgs/development/libraries/wlroots/protocols.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  '';
+> +
+> +  doCheck = true;
+> +  checkPhase = ''
+> +    make check
+> +  '';
+> +
+> +  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
 
-A dirty unit like this fixes the problem, though I think that a better version of it must be provided by the formula.
+Fixed:
+
+```shell
+[nix-shell:~/projects/nixpkgs]$ cat /nix/store/kh97lz3xvbgbbdz61c2qqbwri0jk9cd6-wlr-protocols-unstable-2021-11-01/share/pkgconfig/wlr-protocols.pc
+prefix=/nix/store/kh97lz3xvbgbbdz61c2qqbwri0jk9cd6-wlr-protocols-unstable-2021-11-01
+datarootdir=${prefix}/share
+pkgdatadir=${datarootdir}/wlr-protocols
+
+Name: wlroots Wayland protocols
+Description: Wayland protocol files
+Version: 1.0
 
 ```
-  systemd.services.cni-dhcp = {
-    description = "CNI DHCP Daemon";
-    serviceConfig = {
-      Type = "simple";
-      ExecStartPre = "${pkgs.coreutils.out}/bin/rm -f /run/cni/dhcp.sock";
-      ExecStart = "${pkgs.cni-plugins.out}/bin/dhcp daemon";
-      ExecStop = "${pkgs.coreutils.out}/bin/rm -f /run/cni/dhcp.sock";
-      Restart = "on-failure";
-    };
-    wantedBy = [ "default.target" ];
-  };
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/147415
