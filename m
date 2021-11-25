@@ -1,43 +1,105 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "Alexander Nortung" <alex_nortung@live.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] indicator-sound-switcher: init at 2.3.6
-Date: Thu, 25 Nov 2021 20:45:36 +0000
-Message-ID: <147413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] indicator-sound-switcher: init at 2.3.6
+Date: Thu, 25 Nov 2021 20:45:37 +0000
+Message-ID: <147413.patch.b416303513a5@nixpkgs.nixlore.dev>
+In-Reply-To: <147413@nixpkgs.nixlore.dev>
+References: <147413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147413/commits/b416303513a53b835a0aa53460dd8912d96bc628
 X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This package is added for a packaging request #136303
-
-There are also some -wrapped files in the bin/ folder, but I don't know if they should be there.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147413
-base-commit: 07e3b29217491dcee2c8e71d8da764342cd414d7
+ .../indicator-sound-switcher/default.nix      | 65 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/applications/audio/indicator-sound-switcher/default.nix
+
+diff --git a/pkgs/applications/audio/indicator-sound-switcher/default.nix b/pkgs/applications/audio/indicator-sound-switcher/default.nix
+new file mode 100644
+index 000000000000..72d765c8fbc7
+--- /dev/null
++++ b/pkgs/applications/audio/indicator-sound-switcher/default.nix
+@@ -0,0 +1,65 @@
++{ python3Packages
++, lib
++, fetchurl
++, perlPackages
++, gettext
++, gtk3
++, gobject-introspection
++, intltool, wrapGAppsHook, glib
++, librsvg
++, libayatana-appindicator-gtk3
++, libpulseaudio
++, keybinder3
++, gdk-pixbuf
++}:
++
++let
++  name = "indicator-sound-switcher";
++  version = "2.3.6";
++in
++python3Packages.buildPythonApplication {
++#python3Packages.buildPythonPackage {
++  pname = name;
++  inherit version;
++  src = fetchurl {
++    url = "https://github.com/yktoo/${name}/archive/v${version}.tar.gz";
++    sha256 = "sha256:0xrywmppzrr4x6hhlsgrhbh516djzb04ms717vfbpycy7316arvr";
++  };
++
++  nativeBuildInputs = [
++    gettext
++    intltool
++    wrapGAppsHook
++    glib
++    gdk-pixbuf
++  ];
++
++  buildInputs = [
++    librsvg
++  ];
++
++  propagatedBuildInputs = [
++    python3Packages.setuptools
++    python3Packages.pygobject3
++    gtk3
++    gobject-introspection
++    librsvg
++    libayatana-appindicator-gtk3
++    libpulseaudio
++    keybinder3
++  ];
++
++  makeWrapperArgs = [
++    "--prefix LD_LIBRARY_PATH : ${libpulseaudio}/lib"
++  ];
++
++  meta = with lib; {
++    description = "Sound input/output selector indicator for Linux";
++    homepage = "https://yktoo.com/en/software/sound-switcher-indicator/";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [
++      alexnortung
++    ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index de0fe8f020fd..09beab1c195a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17064,6 +17064,8 @@ with pkgs;
+   indicator-application-gtk2 = callPackage ../development/libraries/indicator-application/gtk2.nix { };
+   indicator-application-gtk3 = callPackage ../development/libraries/indicator-application/gtk3.nix { };
+ 
++  indicator-sound-switcher = callPackage ../applications/audio/indicator-sound-switcher { };
++
+   indilib = callPackage ../development/libraries/science/astronomy/indilib { };
+   indi-full = callPackage ../development/libraries/science/astronomy/indilib/indi-full.nix { };
+ 
