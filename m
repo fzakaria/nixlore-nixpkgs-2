@@ -1,27 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tensorflow: 2.4.2 -> 2.7.0
-Date: Thu, 25 Nov 2021 21:36:30 +0000
-Message-ID: <147081.c979478455@nixpkgs.nixlore.dev>
-In-Reply-To: <147081@nixpkgs.nixlore.dev>
-References: <147081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citra: add build options
+Date: Thu, 25 Nov 2021 21:37:44 +0000
+Message-ID: <147190.c979478835@nixpkgs.nixlore.dev>
+In-Reply-To: <147190@nixpkgs.nixlore.dev>
+References: <147190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147081#issuecomment-979478455
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147190#issuecomment-979478835
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure if it's in-scope for this particular change, but my colleague @iwanders and I have been experiencing some significant frustrations with the existing Tensorflow 2.4.2 from nixpkgs around version mismatches with protobuf and gRPC. Specifically, it seems like the existing `TF_SYSTEM_LIBS` wants to use gRPC from nixpkgs (which then propagates protobuf 3.18 from nixpkgs), whereas Tensorflow's vendored protobuf is 3.9, significantly older.
+I found out that if I build without Qt, Citra won't find the GPU drivers:
+```
+libGL error: MESA-LOADER: failed to open radeonsi: /nix/store/kgzhnlza09sw2kzzvmp3jp0bypsglqkp-libdrm-2.4.108/lib/libdrm_nouveau.so.2: undefined symbol: drmCloseBufferHandle (search paths /run/opengl-driver/lib/dri, suffix _dri)
+libGL error: failed to load driver: radeonsi
+libGL error: MESA-LOADER: failed to open swrast: /nix/store/kgzhnlza09sw2kzzvmp3jp0bypsglqkp-libdrm-2.4.108/lib/libdrm_nouveau.so.2: undefined symbol: drmCloseBufferHandle (search paths /run/opengl-driver/lib/dri, suffix _dri)
+libGL error: failed to load driver: swrast
+X Error of failed request:  BadValue (integer parameter out of range for operation)
+  Major opcode of failed request:  149 (GLX)
+  Minor opcode of failed request:  3 (X_GLXCreateContext)
+  Value in failed request:  0x0
+  Serial number of failed request:  100
+  Current serial number in output stream:  101
+```
 
-Could you file an issue with steps to reproduce?
+I should have tested for this...
+Why is it looking for `radeonsi` and not `amdgpu` though?
 
-> 
-> Given that the notes in that file about issues with `com_google_protobuf` are from a commit that's almost a year old, possibly there's a chance to reevaluate and try to bring some coherence to this story?
-
-That was done in the initial version of this PR, but it turned out that the issues are still there, so it had to be reverted.
-
-> 
-> As another example, googleapis is [now packaged for Nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/googleapis-common-protos/default.nix), I believe, so it should also be possible to also avoid using the vendored copy of that one as well.
-
-Many things should be possible, but, in the case of tensorflow/bazel, many things require an effort that is disproportional to the benefits.
+EDIT: Tried adding `libGL` to buildInputs, nothing changed.
+EDIT 2: I'm using an AMD Vega 6 (iGPU from Ryzen 4500U)
