@@ -1,19 +1,15 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qemu, runInLinuxVM: fix KVM availability check
-Date: Thu, 25 Nov 2021 00:28:18 +0000
-Message-ID: <125948.c978559626@nixpkgs.nixlore.dev>
+Date: Thu, 25 Nov 2021 00:57:12 +0000
+Message-ID: <125948.c978664230@nixpkgs.nixlore.dev>
 In-Reply-To: <125948@nixpkgs.nixlore.dev>
 References: <125948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125948#issuecomment-978559626
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125948#issuecomment-978664230
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The important change here is fixing the definition of `WARNCOL`, but I think everything else I've pointed out is also worth considering.
-
-Thanks for the review. I have addressed everything except for not dropping the `-cpu` parameter, and I hope 88899a82dac3c78805b28c490259f1a4c3dc82f8 does what you meant with `passAsFile` since I had not used that feature before.
-
-From comparing run times I can also confirm that hardware acceleration works still works with `-cpu qemu64`.
+Looks good on a first glance, but I'm too tired to say for sure tonight and will have a closer look tomorrow.  Could you squash all the warning stuff into a single commit, and add appropriate "Fixes:" lines to your commit messages please?
