@@ -1,39 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python3Packages.jsonwatch: 0.2.0 -> 0.6.0
-Date: Thu, 25 Nov 2021 22:49:23 +0000
-Message-ID: <147426.patch.83c05188fec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.jupyter_client: 7.0.6 -> 7.1.0
+Date: Thu, 25 Nov 2021 22:49:24 +0000
+Message-ID: <147426.patch.880c445069fb@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/83c05188fec052cb700b17dc2138e9189d2346e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/880c445069fb57a61b6c25ae850285f8a45478f7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsonwatch/default.nix | 4 ++--
+ pkgs/development/python-modules/jupyter-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonwatch/default.nix b/pkgs/development/python-modules/jsonwatch/default.nix
-index aec66d4ec4b7..d7080b71f79e 100644
---- a/pkgs/development/python-modules/jsonwatch/default.nix
-+++ b/pkgs/development/python-modules/jsonwatch/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/jupyter-client/default.nix b/pkgs/development/python-modules/jupyter-client/default.nix
+index b543008988ea..9cb465947551 100644
+--- a/pkgs/development/python-modules/jupyter-client/default.nix
++++ b/pkgs/development/python-modules/jupyter-client/default.nix
+@@ -14,11 +14,11 @@
  
  buildPythonPackage rec {
-   pname = "jsonwatch";
--  version = "0.2.0";
-+  version = "0.6.0";
-   disabled = isPyPy; # doesn't find setuptools
+   pname = "jupyter_client";
+-  version = "7.0.6";
++  version = "7.1.0";
  
-   src = fetchFromGitHub {
-     owner = "dbohdan";
-     repo = "jsonwatch";
-     rev = "v${version}";
--    sha256 = "sha256-yLN6jOxAz+B7zvV3tGT6Nxi17v9ZOtWpbtSi0o1h48U=";
-+    sha256 = "0abmyv3nrfqhjmfnvpn4q3yc05a1gamfxj5frlbn1lidzzhb8rac";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "8b6e06000eb9399775e0a55c52df6c1be4766666209c22f90c2691ded0e338dc";
++    sha256 = "a5f995a73cffb314ed262713ae6dfce53c6b8216cea9f332071b8ff44a6e1654";
    };
  
-   propagatedBuildInputs = [ six ];
+   propagatedBuildInputs = [
