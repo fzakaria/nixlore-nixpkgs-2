@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayr: 0.7.0 -> 0.10.0
-Date: Thu, 25 Nov 2021 13:41:17 +0000
-Message-ID: <146835.c979225090@nixpkgs.nixlore.dev>
-In-Reply-To: <146835@nixpkgs.nixlore.dev>
-References: <146835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.05] onedrive: 2.4.11 -> 2.4.13
+Date: Thu, 25 Nov 2021 15:58:41 +0000
+Message-ID: <146978.merged.1637855921@nixpkgs.nixlore.dev>
+In-Reply-To: <146978@nixpkgs.nixlore.dev>
+References: <146978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146835#issuecomment-979225090
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146978
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Merged into release-21.05 as 3a94afc8134f42fd15a278e04e886ff2ace47c58.
