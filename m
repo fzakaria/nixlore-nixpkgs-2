@@ -1,36 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.prettytable: 2.2.1 -> 2.4.0
-Date: Thu, 25 Nov 2021 22:50:06 +0000
-Message-ID: <147426.patch.c154822e004c@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.prometheus-client: 0.11.0 -> 0.12.0
+Date: Thu, 25 Nov 2021 22:50:07 +0000
+Message-ID: <147426.patch.4ba9a841a5a8@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/c154822e004c09f2af832e9444faffb85c8951ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/4ba9a841a5a8b0e18265ecbfc690b38d62be5176
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/prettytable/default.nix | 4 ++--
+ pkgs/development/python-modules/prometheus-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/prettytable/default.nix b/pkgs/development/python-modules/prettytable/default.nix
-index ddaa842e9b11..85aaa1e656d8 100644
---- a/pkgs/development/python-modules/prettytable/default.nix
-+++ b/pkgs/development/python-modules/prettytable/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/prometheus-client/default.nix b/pkgs/development/python-modules/prometheus-client/default.nix
+index 9a01769695ac..6c7cede280cf 100644
+--- a/pkgs/development/python-modules/prometheus-client/default.nix
++++ b/pkgs/development/python-modules/prometheus-client/default.nix
+@@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
-   pname = "prettytable";
--  version = "2.2.1";
-+  version = "2.4.0";
+   pname = "prometheus-client";
+-  version = "0.11.0";
++  version = "0.12.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6d465005573a5c058d4ca343449a5b28c21252b86afcdfa168cdc6a440f0b24c";
-+    sha256 = "18e56447f636b447096977d468849c1e2d3cfa0af8e7b5acfcf83a64790c0aca";
+   src = fetchFromGitHub {
+     owner = "prometheus";
+     repo = "client_python";
+     rev = "v${version}";
+-    sha256 = "14swmy4dgpk6cyjsm2advgc2c8api7xaca1sl7swznblh5fyzgzg";
++    sha256 = "1a0kllal5vkkdv325k0mx1mha2l9808mcz4dqx6qrgfskz8c2xjl";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   checkInputs = [
