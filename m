@@ -1,57 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hatasmota: 0.2.21 -> 0.3.0
-Date: Thu, 25 Nov 2021 22:53:42 +0000
-Message-ID: <147427.patch.0d808eea61ea@nixpkgs.nixlore.dev>
-In-Reply-To: <147427@nixpkgs.nixlore.dev>
-References: <147427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pycocotools: 2.0.2 -> 2.0.3
+Date: Thu, 25 Nov 2021 22:54:17 +0000
+Message-ID: <147428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147427/commits/0d808eea61eacd7651053a5b3b42f6e40eee47b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147428
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/hatasmota/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 2.0.3
 
-diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
-index e746c4c24850..6bb6e460f554 100644
---- a/pkgs/development/python-modules/hatasmota/default.nix
-+++ b/pkgs/development/python-modules/hatasmota/default.nix
-@@ -3,17 +3,21 @@
- , buildPythonPackage
- , fetchFromGitHub
- , voluptuous
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "hatasmota";
--  version = "0.2.21";
-+  version = "0.3.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "emontnemery";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-mtn/r6pvHeGMLkvUP4w6CT+2+viLna4Vvn9RFMEmqts=";
-+    sha256 = "sha256-KPFnlw6rk+jDKs8Ss/34lIt0MsAQGernCyyF1ImRylA=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -24,7 +28,9 @@ buildPythonPackage rec {
-   # Project has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [ "hatasmota" ];
-+  pythonImportsCheck = [
-+    "hatasmota"
-+  ];
- 
-   meta = with lib; {
-     description = "Python module to help parse and construct Tasmota MQTT messages";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147428
+base-commit: ae8025e4cfc937788cafd53a90716203e8013927
