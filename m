@@ -1,27 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kratos: 0.7.6-alpha.1 -> 0.8.0-alpha.3
-Date: Thu, 25 Nov 2021 13:18:53 +0000
-Message-ID: <147132.c979208327@nixpkgs.nixlore.dev>
+Date: Thu, 25 Nov 2021 13:18:57 +0000
+Message-ID: <147132.r815979455@nixpkgs.nixlore.dev>
 In-Reply-To: <147132@nixpkgs.nixlore.dev>
 References: <147132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147132#issuecomment-979208327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147132#pullrequestreview-815979455
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  1 package failed to build:
-
-- nixos-install-tools
-
-  1 package built:
-
-- kratos
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
