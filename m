@@ -1,41 +1,53 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dbus: fix static build
-Date: Thu, 25 Nov 2021 23:04:08 +0000
-Message-ID: <147429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] util-linux: fix static build
+Date: Thu, 25 Nov 2021 23:04:09 +0000
+Message-ID: <147429.patch.1f0ef842ca88@nixpkgs.nixlore.dev>
+In-Reply-To: <147429@nixpkgs.nixlore.dev>
+References: <147429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429/commits/1f0ef842ca88a57613faf1ef4cd9a5d4e77efd81
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Part of a bigger project to build Qt 5 statically https://github.com/NixOS/nixpkgs/pull/136107.
-
-###### Things done
-Fixed the build of pkgsStatic.dbus and pkgsStatic.util-linux.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147429
-base-commit: b3b6583cdcb87b08df723e094894981846ea6ac5
+ pkgs/os-specific/linux/util-linux/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index 0818d7bde794..b3536e038f0b 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -1,8 +1,11 @@
+ { lib, stdenv, fetchurl, pkg-config, zlib, shadow, libcap_ng
+ , ncurses ? null, pam, systemd ? null
+ , nlsSupport ? true
++, audit ? null
+ }:
+ 
++assert stdenv.hostPlatform.isStatic -> audit != null;
++
+ stdenv.mkDerivation rec {
+   pname = "util-linux";
+   version = "2.37.2";
+@@ -57,7 +60,17 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs =
+     [ zlib pam libcap_ng ]
+-    ++ lib.filter (p: p != null) [ ncurses systemd ];
++    ++ lib.filter (p: p != null) [ ncurses systemd ]
++    # not sure how util-linux is linking with linux-pam,
++    # probably just with a simplistic -lpam.
++    # linux-pam doesn't seem to have a .pc file so I can't
++    # add -laudit to the Requires.private.
++    # libaudit is also needed directly anyway cf login-utils/login.c
++    # and sys-utils/hwclock.c, not sure how we got it working
++    # without audit on dynamic builds.
++    ++ lib.optionals stdenv.hostPlatform.isStatic [ audit ];
++
++  NIX_CFLAGS_LINK = lib.optionalString stdenv.hostPlatform.isStatic "-laudit";
+ 
+   doCheck = false; # "For development purpose only. Don't execute on production system!"
+ 
