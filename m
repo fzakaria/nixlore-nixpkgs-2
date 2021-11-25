@@ -1,44 +1,31 @@
 From: "Victor Engmark" <vengmark@linz.govt.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] maintainers/script: Declare and assign separately
-Date: Thu, 25 Nov 2021 22:34:05 +0000
-Message-ID: <147424.patch.076768c30eb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] maintainers/scripts: Quote variable reference
+Date: Thu, 25 Nov 2021 22:34:06 +0000
+Message-ID: <147424.patch.e8f34200c9aa@nixpkgs.nixlore.dev>
 In-Reply-To: <147424@nixpkgs.nixlore.dev>
 References: <147424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147424/commits/076768c30eb0049fb8797409011a275165af890a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147424/commits/e8f34200c9aa95ac12b6af5008996ad527ae0f67
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoids masking return values
-<https://github.com/koalaman/shellcheck/wiki/SC2155>.
 ---
- maintainers/scripts/check-maintainer-github-handles.sh | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ maintainers/scripts/check-maintainer-github-handles.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/maintainers/scripts/check-maintainer-github-handles.sh b/maintainers/scripts/check-maintainer-github-handles.sh
-index 879a2e452cb3..978f50f081f2 100755
+index 978f50f081f2..df9ed233a1be 100755
 --- a/maintainers/scripts/check-maintainer-github-handles.sh
 +++ b/maintainers/scripts/check-maintainer-github-handles.sh
-@@ -10,14 +10,15 @@ set -e
- # if [ -n "$1" ]; then
- 
- function checkCommits {
--    local user="$1"
--    local tmp=$(mktemp)
-+    local ret status tmp user
-+    user="$1"
-+    tmp=$(mktemp)
-     curl --silent -w "%{http_code}" \
-          "https://github.com/NixOS/nixpkgs/commits?author=$user" \
-          > "$tmp"
-     # the last line of tmp contains the http status
--    local status=$(tail -n1 "$tmp")
--    local ret=
-+    status=$(tail -n1 "$tmp")
-+    ret=
-     case $status in
-         200) if <"$tmp" grep -i "no commits found" > /dev/null; then
-                  ret=1
+@@ -32,7 +32,7 @@ function checkCommits {
+              checkCommits "$user"
+              ret=$?
+              ;;
+-        *)   printf "BAD STATUS: $(tail -n1 $tmp) for %s\n" "$user"; ret=1
++        *)   printf "BAD STATUS: $(tail -n1 "$tmp") for %s\n" "$user"; ret=1
+              ret=1
+              ;;
+     esac
