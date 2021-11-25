@@ -1,23 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dbus: fix static build
-Date: Thu, 25 Nov 2021 23:42:22 +0000
-Message-ID: <147429.rc757159463@nixpkgs.nixlore.dev>
+Date: Thu, 25 Nov 2021 23:42:42 +0000
+Message-ID: <147429.rc757159520@nixpkgs.nixlore.dev>
 In-Reply-To: <147429.patch.9a57309c8283@nixpkgs.nixlore.dev>
 References: <147429@nixpkgs.nixlore.dev> <147429.patch.9a57309c8283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757159463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757159520
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-> @@ -50,7 +60,8 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" "lib" "doc" "man" ];
->  
-> -  nativeBuildInputs = [
-> +  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isStatic
+> @@ -32,15 +35,22 @@ stdenv.mkDerivation rec {
+> [...]
+> -      --replace 'install-localstatelibDATA:' 'disabled:' \
+> +    substituteInPlace bus/Makefile.am \
+> +      --replace 'install-data-hook:' 'disabled:'
+> +    substituteInPlace tools/Makefile.am \
+>        --replace 'install-data-local:' 'disabled:' \
+>        --replace 'installcheck-local:' 'disabled:'
+> -    substituteInPlace bus/Makefile.in \
+> -      --replace '$(mkinstalldirs) $(DESTDIR)$(localstatedir)/run/dbus' ':'
 
-Given that you changed the patching to am files, these will need to be unconditional.
+Why remove this?
