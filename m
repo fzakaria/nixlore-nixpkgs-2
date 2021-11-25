@@ -1,41 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.zigpy: 0.39.0 -> 0.41.0
-Date: Thu, 25 Nov 2021 19:30:08 +0000
-Message-ID: <147401.patch.0ab64335ae9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.zigpy-znp: 0.5.4 -> 0.6.1
+Date: Thu, 25 Nov 2021 19:30:09 +0000
+Message-ID: <147401.patch.1461ac6eddce@nixpkgs.nixlore.dev>
 In-Reply-To: <147401@nixpkgs.nixlore.dev>
 References: <147401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147401/commits/0ab64335ae9b00c9ac20359ada9c366765e7e060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147401/commits/1461ac6eddced5535980c0b591778a7620715b55
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zigpy-znp/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 70763446293e..e5f590b14323 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -15,13 +15,16 @@
+diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
+index f8413d9aa17f..74295782a4a6 100644
+--- a/pkgs/development/python-modules/zigpy-znp/default.nix
++++ b/pkgs/development/python-modules/zigpy-znp/default.nix
+@@ -18,13 +18,16 @@
  
  buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.39.0";
-+  version = "0.41.0";
+   pname = "zigpy-znp";
+-  version = "0.5.4";
++  version = "0.6.1";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
      owner = "zigpy";
-     repo = "zigpy";
-     rev = version;
--    sha256 = "sha256-cR63xzx62ZKCXJENoksJTwEU8vGL8HtdIN3+5OqIL1Y=";
-+    sha256 = "sha256-6B5JquShUhW2EudkhCD1s5eJLJU1q1HmX7C/avoI7vU=";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0jki9qmjazh0by02c0w17dyaz0nl3gzjiy064mj6pi502d175831";
++    sha256 = "sha256-Dj8gduDyE3JpcNwzXmDjZLbX0QmUQmptuAKRBQJkdaA=";
    };
  
    propagatedBuildInputs = [
+@@ -46,7 +49,9 @@ buildPythonPackage rec {
+     asynctest
+   ];
+ 
+-  pythonImportsCheck = [ "zigpy_znp" ];
++  pythonImportsCheck = [
++    "zigpy_znp"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library for zigpy which communicates with TI ZNP radios";
