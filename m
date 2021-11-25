@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] bazel_4: Fix Bazel-built protoc segfault on macOS Monterey
-Date: Thu, 25 Nov 2021 16:51:36 +0000
-Message-ID: <147284.merged.1637859096@nixpkgs.nixlore.dev>
-In-Reply-To: <147284@nixpkgs.nixlore.dev>
-References: <147284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis: 3.16.13 -> 3.16.14
+Date: Thu, 25 Nov 2021 16:52:04 +0000
+Message-ID: <147262.c979356913@nixpkgs.nixlore.dev>
+In-Reply-To: <147262@nixpkgs.nixlore.dev>
+References: <147262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147284
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147262#issuecomment-979356913
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as f0c8f373767274b79149bb34453043c82fd8229a.
+Btw would be interested in being a maintainer to qgis, so could you add me to maintainers if you prepare a bump anyway?
