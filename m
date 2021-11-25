@@ -1,24 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Channels advancing ahead of cache availability
-Date: Thu, 25 Nov 2021 01:58:56 +0000
-Message-ID: <147320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radeontop: 1.3 -> 1.4
+Date: Thu, 25 Nov 2021 01:59:29 +0000
+Message-ID: <147268.c978730535@nixpkgs.nixlore.dev>
+In-Reply-To: <147268@nixpkgs.nixlore.dev>
+References: <147268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147320
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147268#issuecomment-978730535
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I don't know if "channel update" and "git tag pushed" are separate events, but I have ANOTHER CI job from today where I updated to latest `nixos-unstable` and then had to wait an hour while the world built.
+Result of `nixpkgs-review pr 147268` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-A job that ran a bit later ran in 10 minutes and then failed to push the ref because the older, longer job finished.
+  1 package built:
 
-see also: https://github.com/NixOS/nixpkgs/issues/146719
-
-First things first:
-* is the "channel update" done synchronously with the git tag push?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/147320
+- radeontop
