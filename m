@@ -1,26 +1,39 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2021-10-25 -> 2021-11-29
-Date: Thu, 25 Nov 2021 16:52:52 +0000
-Message-ID: <147373.rc757040185@nixpkgs.nixlore.dev>
-In-Reply-To: <147373.patch.71d446eb25a7@nixpkgs.nixlore.dev>
-References: <147373@nixpkgs.nixlore.dev> <147373.patch.71d446eb25a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-node-exporter: 1.2.2 -> 1.3.0
+Date: Thu, 25 Nov 2021 17:00:37 +0000
+Message-ID: <147381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147373#discussion_r757040185
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147381
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-> @@ -28,32 +28,6 @@ rustPlatform.buildRustPackage rec {
->      ./ignore-git-and-rustfmt-tests.patch
->    ];
->  
-> -  # Revert edition 2021 related code since we have rust 1.55.0 in nixpkgs currently.
-> -  # Remove them when we have rust >= 1.56.0
-> -  # They change Cargo.toml so go `cargoPatches`.
-> -  cargoPatches = [
-> -    (fetchpatch {
+###### Motivation for this change
 
-`fetchpatch` is now unused in parameters.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147381
+base-commit: 414a0d6e2347ffa186b966f2253befe074352131
