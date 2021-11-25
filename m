@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlr-protocols: init at unstable-2021-11-01
-Date: Thu, 25 Nov 2021 19:59:54 +0000
-Message-ID: <147296.rc757108162@nixpkgs.nixlore.dev>
-In-Reply-To: <147296.patch.3664cbde798a@nixpkgs.nixlore.dev>
-References: <147296@nixpkgs.nixlore.dev> <147296.patch.3664cbde798a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] yfinance: fix build
+Date: Thu, 25 Nov 2021 20:07:37 +0000
+Message-ID: <147393.c979449293@nixpkgs.nixlore.dev>
+In-Reply-To: <147393@nixpkgs.nixlore.dev>
+References: <147393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147296#discussion_r757108162
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147393#issuecomment-979449293
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wlroots/protocols.nix b/pkgs/development/libraries/wlroots/protocols.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    domain = "gitlab.freedesktop.org";
-> +    owner = "wlroots";
-> +    repo = "wlr-protocols";
-> +    rev = "${rev}";
-> +    sha256 = "1vw8b10d1pwsj6f4sr3imvwsy55d3435sp068sj4hdszkxc6axsr";
-> +  };
-> +
-> +  depsBuildBuild = [ pkg-config ];
-
-this is only needed in depsBuildBuild when meson is used otherwise it only goes in nativeBuildInputs
+I am confused. `yfinance` appears to be building fine on 21.11 on all platforms: https://hydra.nixos.org/eval/1725502?filter=yfinance&compare=1725195&full= https://hydra.nixos.org/eval/1725427?filter=yfinance&compare=1725335&full=
