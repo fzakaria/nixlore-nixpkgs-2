@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] yoda: 1.9.2 -> 1.9.3
-Date: Thu, 25 Nov 2021 04:29:22 +0000
-Message-ID: <147331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yoda: 1.9.2 -> 1.9.3
+Date: Thu, 25 Nov 2021 04:29:23 +0000
+Message-ID: <147309.c978819859@nixpkgs.nixlore.dev>
+In-Reply-To: <147309@nixpkgs.nixlore.dev>
+References: <147309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147309#issuecomment-978819859
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #147309.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/147331
-base-commit: ac15fee49ccfd0aabfd9751ad68afbda8289b655
+Successfully created backport PR #147331 for `release-21.11`.
