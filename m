@@ -1,67 +1,42 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby: 2.7.4 -> 2.7.5, 3.0.2 -> 3.0.3
-Date: Thu, 25 Nov 2021 09:14:29 +0000
-Message-ID: <147343.patch.26038de2256e@nixpkgs.nixlore.dev>
-In-Reply-To: <147343@nixpkgs.nixlore.dev>
-References: <147343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.asyncio-nats-client: 0.11.4 -> 0.11.5
+Date: Thu, 25 Nov 2021 10:08:36 +0000
+Message-ID: <147344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147343/commits/26038de2256eae025045e4646d91a73285700ed3
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147344
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/ruby/default.nix   | 12 ++++++------
- pkgs/development/interpreters/ruby/patchsets.nix |  4 ++--
- 2 files changed, 8 insertions(+), 8 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.11.5
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index b6010cf32d10..7ab397bfc191 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -252,18 +252,18 @@ let
- 
- in {
-   ruby_2_7 = generic {
--    version = rubyVersion "2" "7" "4" "";
-+    version = rubyVersion "2" "7" "5" "";
-     sha256 = {
--      src = "0nxwkxh7snmjqf787qsp4i33mxd1rbf9yzyfiky5k230i680jhrh";
--      git = "1prsrqwkla4k5japlm54k0j700j4824rg8z8kpswr9r3swrmrf5p";
-+      src = "1wc1hwmz4m6iqlmqag8liyld917p6a8dvnhnpd1v8d8jl80bjm97";
-+      git = "16565fyl7141hr6q6d74myhsz46lvgam8ifnacshi68vzibwjbbh";
-     };
-   };
- 
-   ruby_3_0 = generic {
--    version = rubyVersion "3" "0" "2" "";
-+    version = rubyVersion "3" "0" "3" "";
-     sha256 = {
--      src = "1wg6yyzc6arzikcy48igqbxfcdc79bmfpiyfi9m9j1lzmphdx1ah";
--      git = "1kbkxqichi11vli080jgyvjf2xgnlbl9l2f2n1hv4s8b31gjib3r";
-+      src = "1b4j39zyyvdkf1ax2c6qfa40b4mxfkr87zghhw19fmnzn8f8d1im";
-+      git = "1q19w5i1jkfxn7qq6f9v9ngax9h52gxwijk7hp312dx6amwrkaim";
-     };
-   };
- }
-diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
-index 3ea358c349a3..31a9a9f1c08d 100644
---- a/pkgs/development/interpreters/ruby/patchsets.nix
-+++ b/pkgs/development/interpreters/ruby/patchsets.nix
-@@ -1,12 +1,12 @@
- { patchSet, useRailsExpress, ops, patchLevel, fetchpatch }:
- 
- {
--  "2.7.4" = ops useRailsExpress [
-+  "2.7.5" = ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.7/head/railsexpress/01-fix-broken-tests-caused-by-ad.patch"
-     "${patchSet}/patches/ruby/2.7/head/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.7/head/railsexpress/03-more-detailed-stacktrace.patch"
-   ];
--  "3.0.2" = ops useRailsExpress [
-+  "3.0.3" = ops useRailsExpress [
-     "${patchSet}/patches/ruby/3.0/head/railsexpress/01-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/3.0/head/railsexpress/02-malloc-trim.patch"
-   ];
+Change log: https://github.com/nats-io/nats.py/releases/tag/v0.11.5
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147344
+base-commit: ee31eb664c2c2d7d46a2e0ea0495a988e77076fc
