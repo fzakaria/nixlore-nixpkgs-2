@@ -1,53 +1,153 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] haskell.compiler: use wrapper scripts over propagating
-Date: Thu, 25 Nov 2021 13:16:03 +0000
-Message-ID: <147361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] haskell.compiler.ghc*Binary: don't propagate LLVM, use wrapper
+Date: Thu, 25 Nov 2021 13:16:04 +0000
+Message-ID: <147361.patch.579bc49e9485@nixpkgs.nixlore.dev>
+In-Reply-To: <147361@nixpkgs.nixlore.dev>
+References: <147361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147361/commits/579bc49e9485b337b0b13671fc3e368c6c93483b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently the C compiler and LLVM binaries used by GHC are `propagatedBuildInputs`. This has several downsides:
-
-* If used outside of `stdenv` or `nixpkgs`, propagation is not respected and these binaries will not be in `PATH` — and GHC won't work.
-* The precedence rules of propagation may cause (especially) the wrong LLVM version to leak into a build environment:
-  * while bootstrapping GHC, the build->target LLVM version takes precedence over the LLVM version propagated by
-    the binary GHC, causing a lot of warnings about unsupported LLVM versions to show up.
-  * The LLVM version used by GHC leaks into Haskell derivations with higher precedence than one passed directly. This causes e. g. `llvm-hs` 9.0.1 to fail on `aarch64-linux` when compiling with a GHC which uses the LLVM backend and a more recent LLVM version.
-
-TODO:
-
-- [x] sanity checking (ideally especially on `aarch64-linux`)
-- [x] applying the changes to the other GHCs
-- [x] Adjust `ghcWithPackages` wrapper for the fact that LLVM only needs to be injected after explicit request now
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Copy the approach from the normal GHC derivations for adding an
+`export PATH` into the scripts in `$out/bin` and use it to put the
+specific LLVM version of the binary GHC into its PATH. This will
+prevent the LLVM version of the GHC we are building later to take
+precedence over the LLVM version this GHC needs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147361
-base-commit: a6f258f49fcd1644f08b7b3677da2c5e55713291
+ pkgs/development/compilers/ghc/8.10.2-binary.nix | 16 ++++++++++++++--
+ pkgs/development/compilers/ghc/8.10.7-binary.nix | 16 +++++++++++++---
+ pkgs/development/compilers/ghc/8.6.5-binary.nix  | 14 +++++++++++++-
+ 3 files changed, 40 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+index 93ebca2b6c4a..d610e4bcd8cb 100644
+--- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+@@ -140,6 +140,10 @@ let
+   libEnvVar = lib.optionalString stdenv.hostPlatform.isDarwin "DY"
+     + "LD_LIBRARY_PATH";
+ 
++  runtimeDeps = lib.optionals useLLVM [
++    (lib.getBin llvmPackages.llvm)
++  ];
++
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -156,7 +160,6 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ perl ];
+   propagatedBuildInputs =
+-    lib.optionals useLLVM [ llvmPackages.llvm ]
+     # Because musl bindists currently provide no way to tell where
+     # libgmp is (see not [musl bindists have no .buildinfo]), we need
+     # to propagate `gmp`, otherwise programs built by this ghc will
+@@ -177,7 +180,7 @@ stdenv.mkDerivation rec {
+     # fixing the above-mentioned release issue,
+     # and for GHC >= 9.* it is not clear as of writing whether that switch
+     # will be made there too.
+-    ++ lib.optionals stdenv.hostPlatform.isMusl [ gmp ]; # musl bindist needs this
++    lib.optionals stdenv.hostPlatform.isMusl [ gmp ]; # musl bindist needs this
+ 
+   # Set LD_LIBRARY_PATH or equivalent so that the programs running as part
+   # of the bindist installer can find the libraries they expect.
+@@ -278,6 +281,15 @@ stdenv.mkDerivation rec {
+   # calls install-strip ...
+   dontBuild = true;
+ 
++  # Patch scripts to include runtime dependencies in $PATH.
++  postInstall = ''
++    for i in "$out/bin/"*; do
++      test ! -h "$i" || continue
++      isScript "$i" || continue
++      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
++    done
++  '';
++
+   # Apparently necessary for the ghc Alpine (musl) bindist:
+   # When we strip, and then run the
+   #     patchelf --set-rpath "${libPath}:$(patchelf --print-rpath $p)" $p
+diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+index a8ec751d2d24..b8164ae9f6f3 100644
+--- a/pkgs/development/compilers/ghc/8.10.7-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+@@ -155,6 +155,10 @@ let
+   libEnvVar = lib.optionalString stdenv.hostPlatform.isDarwin "DY"
+     + "LD_LIBRARY_PATH";
+ 
++  runtimeDeps = lib.optionals useLLVM [
++    (lib.getBin llvmPackages.llvm)
++  ];
++
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -175,9 +179,6 @@ stdenv.mkDerivation rec {
+   #       and update this comment accordingly.
+ 
+   nativeBuildInputs = [ perl ];
+-  propagatedBuildInputs =
+-    lib.optionals useLLVM [ llvmPackages.llvm ]
+-    ;
+ 
+   # Set LD_LIBRARY_PATH or equivalent so that the programs running as part
+   # of the bindist installer can find the libraries they expect.
+@@ -278,6 +279,15 @@ stdenv.mkDerivation rec {
+   # calls install-strip ...
+   dontBuild = true;
+ 
++  # Patch scripts to include runtime dependencies in $PATH.
++  postInstall = ''
++    for i in "$out/bin/"*; do
++      test ! -h "$i" || continue
++      isScript "$i" || continue
++      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
++    done
++  '';
++
+   # Apparently necessary for the ghc Alpine (musl) bindist:
+   # When we strip, and then run the
+   #     patchelf --set-rpath "${libPath}:$(patchelf --print-rpath $p)" $p
+diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+index e8ae6761be8d..95b381b955fd 100644
+--- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
++++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+@@ -30,6 +30,10 @@ let
+ 
+   downloadsUrl = "https://downloads.haskell.org/ghc";
+ 
++  runtimeDeps = lib.optionals useLLVM [
++    (lib.getBin llvmPackages.llvm)
++  ];
++
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -62,7 +66,6 @@ stdenv.mkDerivation rec {
+     or (throw "cannot bootstrap GHC on this platform"));
+ 
+   nativeBuildInputs = [ perl ];
+-  propagatedBuildInputs = lib.optionals useLLVM [ llvmPackages.llvm ];
+ 
+   # Cannot patchelf beforehand due to relative RPATHs that anticipate
+   # the final install location/
+@@ -130,6 +133,15 @@ stdenv.mkDerivation rec {
+   # calls install-strip ...
+   dontBuild = true;
+ 
++  # Patch scripts to include runtime dependencies in $PATH.
++  postInstall = ''
++    for i in "$out/bin/"*; do
++      test ! -h "$i" || continue
++      isScript "$i" || continue
++      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
++    done
++  '';
++
+   # On Linux, use patchelf to modify the executables so that they can
+   # find editline/gmp.
+   postFixup = lib.optionalString stdenv.isLinux ''
