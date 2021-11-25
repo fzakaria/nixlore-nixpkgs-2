@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add "Lightweight Music Server" application + service
-Date: Thu, 25 Nov 2021 18:12:07 +0000
-Message-ID: <147206.c979408154@nixpkgs.nixlore.dev>
-In-Reply-To: <147206@nixpkgs.nixlore.dev>
-References: <147206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdeltachat: 1.65.0 -> 1.66.0
+Date: Thu, 25 Nov 2021 18:41:04 +0000
+Message-ID: <147165.merged.1637865664@nixpkgs.nixlore.dev>
+In-Reply-To: <147165@nixpkgs.nixlore.dev>
+References: <147165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147206#issuecomment-979408154
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147165
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be worth closing this PR and creating a new one so we don't spam all the people who accidentally were subscribed to this.
+Merged into master as 14217c548b49c1f9c936719cc9838e3b8df83d5d.
