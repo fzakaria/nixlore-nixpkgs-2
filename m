@@ -1,38 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.kombu: 5.2.1 -> 5.2.2
-Date: Thu, 25 Nov 2021 22:49:28 +0000
-Message-ID: <147426.patch.2d7a757ffb46@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.labelbox: 3.6.1 -> 3.10.0
+Date: Thu, 25 Nov 2021 22:49:29 +0000
+Message-ID: <147426.patch.583eefaac70d@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/2d7a757ffb46f3d93729e2fc6335b9233f246138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/583eefaac70d5b7d815b7fc69099bbb65d5ed55b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/kombu/default.nix | 4 ++--
+ pkgs/development/python-modules/labelbox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kombu/default.nix b/pkgs/development/python-modules/kombu/default.nix
-index 53b83fe95755..319461b98344 100644
---- a/pkgs/development/python-modules/kombu/default.nix
-+++ b/pkgs/development/python-modules/kombu/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
+index 5c7d7afedc43..ba7579d10670 100644
+--- a/pkgs/development/python-modules/labelbox/default.nix
++++ b/pkgs/development/python-modules/labelbox/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "kombu";
--  version = "5.2.1";
-+  version = "5.2.2";
- 
+   pname = "labelbox";
+-  version = "3.6.1";
++  version = "3.10.0";
    disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f262a2adc71b53e5b7dad4933bbdee65d8766ca4df6a9043b13edaad2144aaec";
-+    sha256 = "0f5d0763fb916808f617b886697b2be28e6bc35026f08e679697fc814b48a608";
+   src = fetchFromGitHub {
+     owner = "Labelbox";
+     repo = "labelbox-python";
+     rev = "v${version}";
+-    sha256 = "0mix7ajdvyhyvi8nwmxz62mzwl3242h2pzj84zikrmh1ampwvg3g";
++    sha256 = "0afrzxy8hmsvqp84mf89k7sqlzzyh6xwp2pz5abj0981mqlzf2x9";
    };
  
    propagatedBuildInputs = [
