@@ -1,17 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/lib: make postFixup more resilient
-Date: Thu, 25 Nov 2021 00:13:08 +0000
-Message-ID: <147304.c978525750@nixpkgs.nixlore.dev>
-In-Reply-To: <147304@nixpkgs.nixlore.dev>
-References: <147304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-21.11] build-support/rust: Fix sysroot for cross
+Date: Thu, 25 Nov 2021 00:33:56 +0000
+Message-ID: <147318.merged.1637800436@nixpkgs.nixlore.dev>
+In-Reply-To: <147318@nixpkgs.nixlore.dev>
+References: <147318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147304#issuecomment-978525750
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147318
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems reasonable to me.
-
-Could you rebase on `haskell-updates` and change the base branch on github?
+Merged into release-21.11 as ac15fee49ccfd0aabfd9751ad68afbda8289b655.
