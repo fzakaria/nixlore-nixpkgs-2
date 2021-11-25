@@ -1,38 +1,24 @@
-From: "Vikram Narayanan" <vikram186@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yfinance: fix build
-Date: Thu, 25 Nov 2021 03:27:07 +0000
-Message-ID: <147328.patch.7402bc6c2e12@nixpkgs.nixlore.dev>
-In-Reply-To: <147328@nixpkgs.nixlore.dev>
-References: <147328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: include and utilize systemd service from upstream
+Date: Thu, 25 Nov 2021 03:30:10 +0000
+Message-ID: <147305.rc756547486@nixpkgs.nixlore.dev>
+In-Reply-To: <147305.rc756541161@nixpkgs.nixlore.dev>
+References: <147305@nixpkgs.nixlore.dev> <147305.rc756541161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147328/commits/7402bc6c2e12081e81ccb68ed32d638c5b62710d
-X-GitHub-Login: arkivm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147305#discussion_r756547486
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yfinance/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -171,34 +171,24 @@ in
+>    };
+>  
+>    config = mkIf cfg.enable {
+> +    systemd.packages = [ cfg.package ];
 
-diff --git a/pkgs/development/python-modules/yfinance/default.nix b/pkgs/development/python-modules/yfinance/default.nix
-index b449ec59e967..059316f7a99c 100644
---- a/pkgs/development/python-modules/yfinance/default.nix
-+++ b/pkgs/development/python-modules/yfinance/default.nix
-@@ -5,6 +5,7 @@
- , numpy
- , pandas
- , requests
-+, lxml
- }:
- 
- buildPythonPackage rec {
-@@ -23,6 +24,7 @@ buildPythonPackage rec {
-     numpy
-     pandas
-     requests
-+    lxml
-   ];
- 
-   doCheck = false;  # Tests require internet access
+Good question. I haven't ever really gone through the implementation in detail. `caddy-api.service` won't be activated, though, because we don't add a `wantedBy` declaration to it in the module. See https://github.com/NixOS/nixpkgs/issues/81138 for details.
+
+With `systemd` you can reset prior values of `ExecStart` by providing an empty value in your override, hence the `[ "<empty>" "<actual command>" ]` - so what I have in `ExecStart` and `ExecReload` completely tramples the upstream values.
