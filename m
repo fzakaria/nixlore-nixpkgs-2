@@ -1,15 +1,27 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "sefidel" <sefidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.keras: 2.4.3 -> 2.7.0
-Date: Thu, 25 Nov 2021 22:10:34 +0000
-Message-ID: <147418.c979489007@nixpkgs.nixlore.dev>
-In-Reply-To: <147418@nixpkgs.nixlore.dev>
-References: <147418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lite-xl: 2.0.1 -> 2.0.3
+Date: Thu, 25 Nov 2021 22:12:31 +0000
+Message-ID: <147335.rc757141855@nixpkgs.nixlore.dev>
+In-Reply-To: <147335.rc756811392@nixpkgs.nixlore.dev>
+References: <147335@nixpkgs.nixlore.dev> <147335.rc756811392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147418#issuecomment-979489007
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147335#discussion_r757141855
+X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like you forgot to add `format = "wheel"`? That hash is correct for the wheel.
+> diff --git a/pkgs/applications/editors/lite-xl/default.nix b/pkgs/applications/editors/lite-xl/default.nix
+> @@ -16,30 +16,18 @@
+> [...]
+> -    sha256 = "sha256-+RbmT6H/5Ldhv3qOClxMjCSGMudbkGtkjo2SpGqExao=";
+> +    sha256 = "sha256-8Hw2zDYynWG/NwxtWgbEVUCzrtRVkOhwtsisURNqUn8=";
+>    };
+>  
+>    patches = [
+> -    # Fixes compatibility with Lua5.2, remove patch when PR merged
+> -    # https://github.com/lite-xl/lite-xl/pull/435
+> -    (fetchpatch {
+
+Ah, didn't notice that. My bad.
