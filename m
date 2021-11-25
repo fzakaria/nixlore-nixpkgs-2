@@ -1,39 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.natsort: 7.1.1 -> 7.2.0
-Date: Thu, 25 Nov 2021 22:49:47 +0000
-Message-ID: <147426.patch.d8b34fe5220d@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.nbconvert: 6.2.0 -> 6.3.0
+Date: Thu, 25 Nov 2021 22:49:48 +0000
+Message-ID: <147426.patch.8c8c33262031@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/d8b34fe5220d919703355498348dcdfbc9dc3370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/8c8c33262031dc9bce0aba8043cca2e28f18aec7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/natsort/default.nix | 4 ++--
+ pkgs/development/python-modules/nbconvert/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/natsort/default.nix b/pkgs/development/python-modules/natsort/default.nix
-index 0aad9299f5b9..3c9d625db70f 100644
---- a/pkgs/development/python-modules/natsort/default.nix
-+++ b/pkgs/development/python-modules/natsort/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
+index a6b09cbe31e9..400d59272ee1 100644
+--- a/pkgs/development/python-modules/nbconvert/default.nix
++++ b/pkgs/development/python-modules/nbconvert/default.nix
+@@ -23,11 +23,11 @@
  
  buildPythonPackage rec {
-   pname = "natsort";
--  version = "7.1.1";
-+  version = "7.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
+   pname = "nbconvert";
+-  version = "6.2.0";
++  version = "6.3.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "00c603a42365830c4722a2eb7663a25919551217ec09a243d3399fa8dd4ac403";
-+    sha256 = "e7054b4e1f47365f141602a742685165a552291b643a214652d0dd9d6cea58d1";
+-    sha256 = "16ceecd0afaa8fd26c245fa32e2c52066c02f13aa73387fffafd84750baea863";
++    sha256 = "5e77d6203854944520105e38f2563a813a4a3708e8563aa598928a3b5ee1081a";
    };
  
-   propagatedBuildInputs = [
+   # Add $out/share/jupyter to the list of paths that are used to search for
