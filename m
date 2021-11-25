@@ -1,19 +1,20 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskell.compiler: use wrapper scripts over propagating
-Date: Thu, 25 Nov 2021 19:52:25 +0000
-Message-ID: <147361.r816271126@nixpkgs.nixlore.dev>
-In-Reply-To: <147361@nixpkgs.nixlore.dev>
-References: <147361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] qemu: only include alsa-lib for alsa support
+Date: Thu, 25 Nov 2021 19:52:45 +0000
+Message-ID: <147406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147361#pullrequestreview-816271126
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147406
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #146483.
 
-Looks good to me!
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147406
+base-commit: 7918d1c96b32b0d5a36dcaaf75d69607e6cc436c
