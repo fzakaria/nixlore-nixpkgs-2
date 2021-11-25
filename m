@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] glymur: fix build
-Date: Thu, 25 Nov 2021 12:04:12 +0000
-Message-ID: <147356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glymur: fix build
+Date: Thu, 25 Nov 2021 12:04:13 +0000
+Message-ID: <147356.patch.dcd36cba1384@nixpkgs.nixlore.dev>
+In-Reply-To: <147356@nixpkgs.nixlore.dev>
+References: <147356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147356/commits/dcd36cba1384ae26c8f08190a466f34e3743776e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #147326.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 6dc23393d9a24abfff423a2ea4bfc574cebd4eca)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147356
-base-commit: 9ef5252db89fb9b9f7bab1e98cca5f07414e4569
+ pkgs/development/python-modules/glymur/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/glymur/default.nix b/pkgs/development/python-modules/glymur/default.nix
+index f14245865f59..40748f86954e 100644
+--- a/pkgs/development/python-modules/glymur/default.nix
++++ b/pkgs/development/python-modules/glymur/default.nix
+@@ -10,6 +10,7 @@
+ , mock
+ , importlib-resources
+ , isPy27
++, lxml
+ }:
+ 
+ buildPythonPackage rec {
+@@ -31,6 +32,7 @@ buildPythonPackage rec {
+     scikitimage
+     procps
+     pytestCheckHook
++    lxml
+   ];
+ 
+   postConfigure = ''
