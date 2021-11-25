@@ -1,45 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos-rebuild: log output to systemd journal
-Date: Thu, 25 Nov 2021 01:53:25 +0000
-Message-ID: <147272.c978728558@nixpkgs.nixlore.dev>
-In-Reply-To: <147272@nixpkgs.nixlore.dev>
-References: <147272@nixpkgs.nixlore.dev>
+Subject: Channels advancing ahead of cache availability
+Date: Thu, 25 Nov 2021 01:58:56 +0000
+Message-ID: <147320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147272#issuecomment-978728558
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147320
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed it. apply this patch to test it
+### Describe the bug
+I don't know if "channel update" and "git tag pushed" are separate events, but I have ANOTHER CI job from today where I updated to latest `nixos-unstable` and then had to wait an hour while the world built.
 
-`journalctl -t nixos-rebuild --follow` can be used to view the journal auto refreshing
+A job that ran a bit later ran in 10 minutes and then failed to push the ref because the older, longer job finished.
 
-`nix build ".#nixos-rebuild" && sudo ./result/bin/nixos-rebuild switch`
-```diff
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-index 5ca0a847d05..21276ce8187 100755
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-@@ -327,7 +327,7 @@ fi
- # Re-execute nixos-rebuild from the Nixpkgs tree.
- # FIXME: get nixos-rebuild from $flake.
- if [[ -z $_NIXOS_REBUILD_REEXEC && -n $canRun && -z $fast && -z $flake ]]; then
--    if p=$(nix-build --no-out-link --expr 'with import <nixpkgs/nixos> {}; config.system.build.nixos-rebuild' "${extraBuildFlags[@]}"); then
-+    if p=$(nix-build --no-out-link --expr 'with import ./nixos/. {}; config.system.build.nixos-rebuild' "${extraBuildFlags[@]}"); then
-         export _NIXOS_REBUILD_REEXEC=1
-         exec "$p/bin/nixos-rebuild" "${origArgs[@]}"
-         exit 1
-```
-current journal output
-```
-building Nix...
-building the system configuration...
-updating GRUB 2 menu...
-activating the configuration...
-setting up /etc...
-reloading user units for user...
-setting up tmpfiles
-```
-lmk if you can spot other commands which outputs should be logged
+see also: https://github.com/NixOS/nixpkgs/issues/146719
+
+First things first:
+* is the "channel update" done synchronously with the git tag push?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147320
