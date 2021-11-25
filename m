@@ -1,39 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.numpy: 1.21.2 -> 1.21.4
-Date: Thu, 25 Nov 2021 22:49:51 +0000
-Message-ID: <147426.patch.6044d785ec38@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.openstacksdk: 0.59.0 -> 0.60.0
+Date: Thu, 25 Nov 2021 22:49:52 +0000
+Message-ID: <147426.patch.f589b2d3f661@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/6044d785ec3812b7830104c00c76c5f49004aea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/f589b2d3f6616852dbae723fc281d148a1b51223
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numpy/default.nix | 4 ++--
+ pkgs/development/python-modules/openstacksdk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index fef5dfb163bd..945828fbc19f 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -40,14 +40,14 @@ let
-   };
- in buildPythonPackage rec {
-   pname = "numpy";
--  version = "1.21.2";
-+  version = "1.21.4";
-   format = "pyproject.toml";
-   disabled = pythonOlder "3.7";
+diff --git a/pkgs/development/python-modules/openstacksdk/default.nix b/pkgs/development/python-modules/openstacksdk/default.nix
+index db2043a6f929..9bb807784ca7 100644
+--- a/pkgs/development/python-modules/openstacksdk/default.nix
++++ b/pkgs/development/python-modules/openstacksdk/default.nix
+@@ -18,11 +18,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "openstacksdk";
+-  version = "0.59.0";
++  version = "0.60.0";
  
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    sha256 = "423216d8afc5923b15df86037c6053bf030d15cc9e3224206ef868c2d63dd6dc";
-+    sha256 = "e6c76a87633aa3fa16614b61ccedfae45b91df2767cf097aa9c933932a7ed1e0";
+-    sha256 = "sha256-PfdgzScjmKv6yM6+Yu64LLxJe7JdTdcHV290qM6avw0=";
++    sha256 = "aa6efead2ac116482f29aecc2c14ba3b4c76a6f8dede93bf296a2b65492ef420";
    };
  
-   patches = lib.optionals python.hasDistutilsCxxPatch [
+   propagatedBuildInputs = [
