@@ -1,209 +1,73 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] quictls: init at v3.0.0+quic_unstable-2021-11-02
-Date: Thu, 25 Nov 2021 13:10:25 +0000
-Message-ID: <147359.patch.4aa1a4d8a220@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nghttp3: init at unstable-2021-11-10
+Date: Thu, 25 Nov 2021 13:10:26 +0000
+Message-ID: <147359.patch.955e944d95cf@nixpkgs.nixlore.dev>
 In-Reply-To: <147359@nixpkgs.nixlore.dev>
 References: <147359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147359/commits/4aa1a4d8a220cd937fab8eeb16d4fa9b82a030b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147359/commits/955e944d95cfc34ffe941afebdd2894f7641b13d
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/quictls/default.nix | 170 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 172 insertions(+)
- create mode 100644 pkgs/development/libraries/quictls/default.nix
+ .../development/libraries/nghttp3/default.nix | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 35 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/nghttp3/default.nix
 
-diff --git a/pkgs/development/libraries/quictls/default.nix b/pkgs/development/libraries/quictls/default.nix
+diff --git a/pkgs/development/libraries/nghttp3/default.nix b/pkgs/development/libraries/nghttp3/default.nix
 new file mode 100644
-index 000000000000..a91015e1b8a7
+index 000000000000..85a66f940658
 --- /dev/null
-+++ b/pkgs/development/libraries/quictls/default.nix
-@@ -0,0 +1,170 @@
-+{ lib, stdenv, fetchurl, buildPackages, perl, coreutils, fetchFromGitHub
-+, withCryptodev ? false, cryptodev
-+, enableSSL2 ? false
-+, enableSSL3 ? false
-+, static ? stdenv.hostPlatform.isStatic
-+# Used to avoid cross compiling perl, for example, in darwin bootstrap tools.
-+# This will cause c_rehash to refer to perl via the environment, but otherwise
-+# will produce a perfectly functional openssl binary and library.
-+, withPerl ? stdenv.hostPlatform == stdenv.buildPlatform
++++ b/pkgs/development/libraries/nghttp3/default.nix
+@@ -0,0 +1,34 @@
++{ lib, stdenv, fetchFromGitHub
++, autoreconfHook, pkg-config
++, cunit, file
 +}:
 +
-+assert (
-+  lib.assertMsg (!withPerl -> stdenv.hostPlatform != stdenv.buildPlatform)
-+  "withPerl should not be disabled unless cross compiling"
-+);
-+
 +stdenv.mkDerivation rec {
-+  pname = "quictls";
-+  version = "3.0.0+quick_unstable-2021-11.02";
++  pname = "nghttp3";
++  version = "unstable-2021-11-10";
 +
 +  src = fetchFromGitHub {
-+    owner = "quictls";
-+    repo = "openssl";
-+    rev = "62d4de00abfa82fc01efa2eba1982a86c4864f39";
-+    sha256 = "11mi4bkkyy4qd2wml6p7xcsbps0mabk3bp537rp7n43qnhwyg1g3";
++    owner = "ngtcp2";
++    repo = pname;
++    rev = "270e75447ed9e2a05b78ba89d0699d076230ea60";
++    sha256 = "01cla03cv8nd2rf5p77h0xzvn9f8sfwn8pp3r2jshvqp9ipa8065";
 +  };
 +
-+  patches = [
-+    ../openssl/3.0/nix-ssl-cert-file.patch
++  nativeBuildInputs = [ autoreconfHook pkg-config cunit file ];
 +
-+    # openssl will only compile in KTLS if the current kernel supports it.
-+    # This patch disables build-time detection.
-+    ../openssl/3.0/openssl-disable-kernel-detection.patch
-+
-+    (if stdenv.hostPlatform.isDarwin
-+      then ../openssl/use-etc-ssl-certs-darwin.patch
-+      else ../openssl/use-etc-ssl-certs.patch)
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs Configure
-+  ''
-+  # config is a configure script which is not installed.
-+  + ''
-+    substituteInPlace config --replace '/usr/bin/env' '${buildPackages.coreutils}/bin/env'
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    substituteInPlace crypto/async/arch/async_posix.h \
-+      --replace '!defined(__ANDROID__) && !defined(__OpenBSD__)' \
-+                '!defined(__ANDROID__) && !defined(__OpenBSD__) && 0'
++  preConfigure = ''
++    substituteInPlace ./configure --replace /usr/bin/file ${file}/bin/file
 +  '';
 +
-+  outputs = [ "bin" "dev" "out" "man" "doc" ];
-+  setOutputFlags = false;
-+  separateDebugInfo =
-+    !stdenv.hostPlatform.isDarwin &&
-+    !(stdenv.hostPlatform.useLLVM or false) &&
-+    stdenv.cc.isGNU;
++  outputs = [ "out" "dev" ];
 +
-+  nativeBuildInputs = [ perl ];
-+  buildInputs = lib.optional withCryptodev cryptodev
-+    # perl is included to allow the interpreter path fixup hook to set the
-+    # correct interpreter in c_rehash.
-+    ++ lib.optional withPerl perl;
-+
-+  # TODO(@Ericson2314): Improve with mass rebuild
-+  configurePlatforms = [];
-+  configureScript = {
-+      armv5tel-linux = "./Configure linux-armv4 -march=armv5te";
-+      armv6l-linux = "./Configure linux-armv4 -march=armv6";
-+      armv7l-linux = "./Configure linux-armv4 -march=armv7-a";
-+      x86_64-darwin  = "./Configure darwin64-x86_64-cc";
-+      aarch64-darwin = "./Configure darwin64-arm64-cc";
-+      x86_64-linux = "./Configure linux-x86_64";
-+      x86_64-solaris = "./Configure solaris64-x86_64-gcc";
-+      riscv64-linux = "./Configure linux64-riscv64";
-+    }.${stdenv.hostPlatform.system} or (
-+      if stdenv.hostPlatform == stdenv.buildPlatform
-+        then "./config"
-+      else if stdenv.hostPlatform.isBSD && stdenv.hostPlatform.isx86_64
-+        then "./Configure BSD-x86_64"
-+      else if stdenv.hostPlatform.isBSD && stdenv.hostPlatform.isx86_32
-+        then "./Configure BSD-x86" + lib.optionalString (stdenv.hostPlatform.parsed.kernel.execFormat.name == "elf") "-elf"
-+      else if stdenv.hostPlatform.isBSD
-+        then "./Configure BSD-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
-+      else if stdenv.hostPlatform.isMinGW
-+        then "./Configure mingw${lib.optionalString
-+                                   (stdenv.hostPlatform.parsed.cpu.bits != 32)
-+                                   (toString stdenv.hostPlatform.parsed.cpu.bits)}"
-+      else if stdenv.hostPlatform.isLinux
-+        then "./Configure linux-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
-+      else if stdenv.hostPlatform.isiOS
-+        then "./Configure ios${toString stdenv.hostPlatform.parsed.cpu.bits}-cross"
-+      else
-+        throw "Not sure what configuration to use for ${stdenv.hostPlatform.config}"
-+    );
-+
-+  # OpenSSL doesn't like the `--enable-static` / `--disable-shared` flags.
-+  dontAddStaticConfigureFlags = true;
-+  configureFlags = [
-+    "shared" # "shared" builds both shared and static libraries
-+    "--libdir=lib"
-+    "--openssldir=etc/ssl"
-+    "enable-ktls"
-+  ] ++ lib.optionals withCryptodev [
-+    "-DHAVE_CRYPTODEV"
-+    "-DUSE_CRYPTODEV_DIGESTS"
-+  ] ++ lib.optional enableSSL2 "enable-ssl2"
-+    ++ lib.optional enableSSL3 "enable-ssl3"
-+    ++ lib.optional stdenv.hostPlatform.isAarch64 "no-afalgeng"
-+    # OpenSSL needs a specific `no-shared` configure flag.
-+    # See https://wiki.openssl.org/index.php/Compilation_and_Installation#Configure_Options
-+    # for a comprehensive list of configuration options.
-+    ++ lib.optional static "no-shared";
-+
-+  makeFlags = [
-+    "MANDIR=$(man)/share/man"
-+    # This avoids conflicts between man pages of openssl subcommands (for
-+    # example 'ts' and 'err') man pages and their equivalent top-level
-+    # command in other packages (respectively man-pages and moreutils).
-+    # This is done in ubuntu and archlinux, and possiibly many other distros.
-+    "MANSUFFIX=ssl"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  postInstall = lib.optionalString (!static) ''
-+    # If we're building dynamic libraries, then don't install static
-+    # libraries.
-+    if [ -n "$(echo $out/lib/*.so $out/lib/*.dylib $out/lib/*.dll)" ]; then
-+        rm "$out/lib/"*.a
-+    fi
-+  '' + lib.optionalString (!stdenv.hostPlatform.isWindows)
-+    # Fix bin/c_rehash's perl interpreter line
-+    #
-+    # - openssl 1_0_2: embeds a reference to buildPackages.perl
-+    # - openssl 1_1:   emits "#!/usr/bin/env perl"
-+    #
-+    # In the case of openssl_1_0_2, reset the invalid reference and let the
-+    # interpreter hook take care of it.
-+    #
-+    # In both cases, if withPerl = false, the intepreter line is expected be
-+    # "#!/usr/bin/env perl"
-+  ''
-+    substituteInPlace $out/bin/c_rehash --replace ${buildPackages.perl}/bin/perl "/usr/bin/env perl"
-+  '' + ''
-+    mkdir -p $bin
-+    mv $out/bin $bin/bin
-+    mkdir $dev
-+    mv $out/include $dev/
-+    # remove dependency on Perl at runtime
-+    rm -r $out/etc/ssl/misc
-+    rmdir $out/etc/ssl/{certs,private}
-+  '';
-+
-+  postFixup = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
-+    # Check to make sure the main output doesn't depend on perl
-+    if grep -r '${buildPackages.perl}' $out; then
-+      echo "Found an erroneous dependency on perl ^^^" >&2
-+      exit 1
-+    fi
-+  '';
++  doCheck = true;
 +
 +  meta = with lib; {
-+    homepage = "https://quictls.github.io/openssl/";
-+    description = "TLS/SSL and crypto library with QUIC APIs";
-+    license = licenses.openssl;
-+    platforms = platforms.all;
++    homepage = "https://github.com/ngtcp2/nghttp3";
++    description = "nghttp3 is an implementation of HTTP/3 mapping over QUIC and QPACK in C.";
++    license = licenses.mit;
++    platforms = platforms.linux;
 +    maintainers = with maintainers; [ izorkin ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 76ca8774dcfe..3d0139a65376 100644
+index 3d0139a65376..924f47c7fcc7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8948,6 +8948,8 @@ with pkgs;
+@@ -18829,7 +18829,7 @@ with pkgs;
+   nghttp2 = callPackage ../development/libraries/nghttp2 { };
+   libnghttp2 = nghttp2.lib;
  
-   quickserve = callPackage ../tools/networking/quickserve { };
+-  nix-plugins = callPackage ../development/libraries/nix-plugins { };
++  nghttp3 = callPackage ../development/libraries/nghttp3 { };
  
-+  quictls = callPackage ../development/libraries/quictls { };
-+
-   quicktun = callPackage ../tools/networking/quicktun { };
+   nika-fonts = callPackage ../data/fonts/nika-fonts { };
  
-   quilt = callPackage ../development/tools/quilt { };
