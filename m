@@ -1,15 +1,19 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: investigate using jdupes/fdupes to reduce package sizes
-Date: Thu, 25 Nov 2021 11:16:03 +0000
-Message-ID: <147329.c979106937@nixpkgs.nixlore.dev>
-In-Reply-To: <147329@nixpkgs.nixlore.dev>
-References: <147329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.16.2 -> 1.16.3
+Date: Thu, 25 Nov 2021 11:18:18 +0000
+Message-ID: <147352.c979108641@nixpkgs.nixlore.dev>
+In-Reply-To: <147352@nixpkgs.nixlore.dev>
+References: <147352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147329#issuecomment-979106937
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147352#issuecomment-979108641
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's also rmlint: https://github.com/sahib/rmlint
+Result of `nixpkgs-review pr 147352` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- deno
