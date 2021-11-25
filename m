@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trinsic-cli: init at 1.1.0
-Date: Thu, 25 Nov 2021 00:05:37 +0000
-Message-ID: <146458.merged.1637798737@nixpkgs.nixlore.dev>
-In-Reply-To: <146458@nixpkgs.nixlore.dev>
-References: <146458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtile: set PYTHONPATH before launching command
+Date: Thu, 25 Nov 2021 03:58:58 +0000
+Message-ID: <146290.c978805965@nixpkgs.nixlore.dev>
+In-Reply-To: <146290@nixpkgs.nixlore.dev>
+References: <146290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146458
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146290#issuecomment-978805965
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c7f67b57a16aef8a9e3012cb49833fd0058c6e1.
+
+> Next, I copied the `pkgs/applications/window-managers/qtile/default.nix` in your PR, replacing the one in my repo. **I assume there's a smarter way to do this?**
+
+
+https://nixos.wiki/wiki/Nixpkgs/Reviewing_changes#Packages
