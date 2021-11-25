@@ -1,34 +1,41 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nodePackages.thelounge 4.2.0 -> 4.3.0
-Date: Thu, 25 Nov 2021 12:25:35 +0000
-Message-ID: <147357@nixpkgs.nixlore.dev>
+Subject: unbound-full is broken on unstable
+Date: Thu, 25 Nov 2021 12:40:52 +0000
+Message-ID: <147358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147357
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147358
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+### Describe the bug
+unbound-full cannot be built on the unstable channel
+error message:
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+```
+/nix/store/js66s0xwjnzg0ggi2lq9bcvlk6x2za13-binutils-2.35.2/bin/ld: /build/testbound.vQYPwg.ltrans11.ltrans.o: in function `dtio_output_cb':
+/build/unbound-1.13.2/dnstap/dtstream.c:1488: undefined reference to `dtio_disable_brief_write'
+```
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix build .#unbound-full
 
-###### Project name
-`nix search` name:
+### Expected behavior
+It should obviously build
 
-current version:
-desired version:
+### Notify maintainers
+cc @ehmry @fpletz @globin
 
-###### Notify maintainers
-
-maintainers:
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: unbound-full
+# a list of nixos modules affected by the problem
+module:
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147357
+GitHub: https://github.com/NixOS/nixpkgs/issues/147358
