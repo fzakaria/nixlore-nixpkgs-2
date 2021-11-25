@@ -1,40 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.libcst: 0.3.21 -> 0.3.23
-Date: Thu, 25 Nov 2021 22:49:32 +0000
-Message-ID: <147426.patch.7c887c96083f@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.limnoria: 2021.10.9 -> 2021.11.20
+Date: Thu, 25 Nov 2021 22:49:33 +0000
+Message-ID: <147426.patch.4483ea6e175c@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/7c887c96083f63a73cd1d301673688ae561c2886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/4483ea6e175c8597093df1833cebd59afa3de8aa
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libcst/default.nix | 4 ++--
+ pkgs/development/python-modules/limnoria/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
-index 712b15f17f22..8ef73f48e856 100644
---- a/pkgs/development/python-modules/libcst/default.nix
-+++ b/pkgs/development/python-modules/libcst/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
+index 1753b0dce8c1..ba45ffbdeac4 100644
+--- a/pkgs/development/python-modules/limnoria/default.nix
++++ b/pkgs/development/python-modules/limnoria/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "libcst";
--  version = "0.3.21";
-+  version = "0.3.23";
-   format = "setuptools";
+   pname = "limnoria";
+-  version = "2021.10.9";
++  version = "2021.11.20";
+   disabled = isPy27; # abandoned upstream
  
-   disabled = pythonOlder "3.6";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "instagram";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "063bl21gyyd25i2v0j6kz29cxxdfhng2nins4i2qblmac90f2nqy";
-+    sha256 = "1r4aiqpndqa75119faknsghi7zxyjrx5r6i7cb3d0liwiqrkzrvx";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "907a4a0765ab29ccd1c2247efa0eda7a9bd82d3be3a2ecfdeb9b9e6fbb9aa56e";
++    sha256 = "da9c33497a09b4ed0cff6ed44954bbde6cb317edb68d56c73ef235128a802c11";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
