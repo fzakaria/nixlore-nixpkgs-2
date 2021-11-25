@@ -1,54 +1,43 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audacious: 4.0.5 -> 4.1
-Date: Thu, 25 Nov 2021 11:30:39 +0000
-Message-ID: <147353.patch.4cbacf85dc40@nixpkgs.nixlore.dev>
-In-Reply-To: <147353@nixpkgs.nixlore.dev>
-References: <147353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: pid1 crash fix
+Date: Thu, 25 Nov 2021 11:31:23 +0000
+Message-ID: <147354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147353/commits/4cbacf85dc40705b3d35ae41a3e5da306e9863d7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147354
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee718148c8d8e115e7143ee0dec94301358e1577)
----
- pkgs/applications/audio/audacious/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/audacious/default.nix b/pkgs/applications/audio/audacious/default.nix
-index a6c8221c9f72..7cd22d258315 100644
---- a/pkgs/applications/audio/audacious/default.nix
-+++ b/pkgs/applications/audio/audacious/default.nix
-@@ -11,15 +11,15 @@
- 
- mkDerivation rec {
-   pname = "audacious";
--  version = "4.0.5";
-+  version = "4.1";
- 
-   src = fetchurl {
-     url = "http://distfiles.audacious-media-player.org/audacious-${version}.tar.bz2";
--    sha256 = "028zjgz0p7ys15lk2a30m5zcv9xrx3ga50wjsh4m4zxilgkakbji";
-+    sha256 = "0p734psjjvjcmla2hg5h6a9v1prvy63jj9xm2g2ngs49jy7qan0z";
-   };
-   pluginsSrc = fetchurl {
-     url = "http://distfiles.audacious-media-player.org/audacious-plugins-${version}.tar.bz2";
--    sha256 = "0ny5w1agr9jaz5w3wyyxf1ygmzmd1sivaf97lcm4z4w6529520lz";
-+    sha256 = "0k0xnqmxi5lna034i2cnzvfzrykxmv4fbs1nkrc9sd2ma1igrmns";
-   };
- 
-   nativeBuildInputs = [ gettext pkg-config ];
-@@ -36,8 +36,10 @@ mkDerivation rec {
-     libopenmpt
-   ];
- 
-+  configureFlags = [ "--disable-gtk" ];
-+
-   # Here we build both audacious and audacious-plugins in one
--  # derivations, since they really expect to be in the same prefix.
-+  # derivation, since they really expect to be in the same prefix.
-   # This is slighly tricky.
-   builder = builtins.toFile "builder.sh" ''
-     # First build audacious.
+Fixes #147103 (pid1 crash)
+
+While backporting the patch I noticed we weren't up to date, so also updated along the way.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147354
+base-commit: 2d9202d70cc48faec343631f2a4af8f404a45284
