@@ -1,36 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.rjsmin: 1.1.0 -> 1.2.0
-Date: Thu, 25 Nov 2021 22:50:48 +0000
-Message-ID: <147426.patch.52cb0a32ded9@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.robotframework-sshlibrary: 3.7.0 -> 3.8.0
+Date: Thu, 25 Nov 2021 22:50:49 +0000
+Message-ID: <147426.patch.82b235137a3f@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/52cb0a32ded9d63f8799992db6f006ddc59a9e24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/82b235137a3f71f539ae6611932b577baaddf2b4
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rjsmin/default.nix | 4 ++--
+ .../python-modules/robotframework-sshlibrary/default.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rjsmin/default.nix b/pkgs/development/python-modules/rjsmin/default.nix
-index d78c445a3e56..2dbc72b1d0ca 100644
---- a/pkgs/development/python-modules/rjsmin/default.nix
-+++ b/pkgs/development/python-modules/rjsmin/default.nix
-@@ -1,11 +1,11 @@
- { lib, buildPythonPackage, fetchPypi }:
+diff --git a/pkgs/development/python-modules/robotframework-sshlibrary/default.nix b/pkgs/development/python-modules/robotframework-sshlibrary/default.nix
+index 82a5fd3fed67..e72a72308643 100644
+--- a/pkgs/development/python-modules/robotframework-sshlibrary/default.nix
++++ b/pkgs/development/python-modules/robotframework-sshlibrary/default.nix
+@@ -7,12 +7,12 @@
+ }:
+ 
  buildPythonPackage rec {
-   pname = "rjsmin";
--  version = "1.1.0";
-+  version = "1.2.0";
+-  version = "3.7.0";
++  version = "3.8.0";
+   pname = "robotframework-sshlibrary";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0cmc72rlkvzz8fl89bc83czkx0pcvhzj7yn7m29r8pgnf5fcfpdi";
-+    sha256 = "6c529feb6c400984452494c52dd9fdf59185afeacca2afc5174a28ab37751a1b";
+-    sha256 = "55bd5a11bb1fe60a5a83446e6a3e1e81b13fc671e3b660aa55912a263c1f63aa";
++    sha256 = "aedf8a02bcb7344404cf8575d0ada25d6c7dc2fcb65de2113c4e07c63d2446c2";
    };
  
-   # The package does not ship tests, and the setup machinary confuses
+   # unit tests are impure
