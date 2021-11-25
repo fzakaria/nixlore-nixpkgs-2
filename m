@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pybind11: 2.8.0 -> 2.8.1
-Date: Wed, 24 Nov 2021 23:33:50 +0000
-Message-ID: <145863.merged.1637796830@nixpkgs.nixlore.dev>
-In-Reply-To: <145863@nixpkgs.nixlore.dev>
-References: <145863@nixpkgs.nixlore.dev>
+Subject: Re: haskell-language-server hangs on some systems, but not on others
+Date: Thu, 25 Nov 2021 03:48:59 +0000
+Message-ID: <145791.c978799664@nixpkgs.nixlore.dev>
+In-Reply-To: <145791@nixpkgs.nixlore.dev>
+References: <145791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145863
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145791#issuecomment-978799664
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bb64901d62b0b6f5596fc28019fa79f79c0794f5.
+I tried building using stack(1), but it complains that no binary distribution found for my (libc, curses) version.
+I tried to rebuild on my hls on my box from Nix sources (substitute = false) with no avail.
