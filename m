@@ -1,36 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.pyfaidx: 0.6.2 -> 0.6.3.1
-Date: Thu, 25 Nov 2021 22:50:18 +0000
-Message-ID: <147426.patch.e5a276ef0ee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.pyfakefs: 4.5.1 -> 4.5.3
+Date: Thu, 25 Nov 2021 22:50:19 +0000
+Message-ID: <147426.patch.5546399af13d@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/e5a276ef0ee86b4c9056e188320f010d3a6dfd29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/5546399af13d31bf0c1f797781883917357244d5
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyfaidx/default.nix | 4 ++--
+ pkgs/development/python-modules/pyfakefs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfaidx/default.nix b/pkgs/development/python-modules/pyfaidx/default.nix
-index 317691066f47..a50c8accb858 100644
---- a/pkgs/development/python-modules/pyfaidx/default.nix
-+++ b/pkgs/development/python-modules/pyfaidx/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/pyfakefs/default.nix b/pkgs/development/python-modules/pyfakefs/default.nix
+index 217e552aa0e1..eb5eb993ef48 100644
+--- a/pkgs/development/python-modules/pyfakefs/default.nix
++++ b/pkgs/development/python-modules/pyfakefs/default.nix
+@@ -7,13 +7,13 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "pyfaidx";
--  version = "0.6.2";
-+  version = "0.6.3.1";
+-  version = "4.5.1";
++  version = "4.5.3";
+   pname = "pyfakefs";
+   disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d1258f8d053cba0c90fe329254e8ec59eb28b535b48d9d06e8c7f1d74b8e4531";
-+    sha256 = "93adf036a75e08dc9b1dcd59de6a4db2f65a48c603edabe2e499764b6535ed50";
+-    sha256 = "002a065dcbf59c2caa039e4fc4ba01d1d636aa63ee9c794d4c9fc01f0e2d6dc0";
++    sha256 = "f49db689c1d5db6172131479ca77bd474ba2cb886c869b9867fb89cdab2df397";
    };
  
-   propagatedBuildInputs = [ six ];
+   postPatch = ''
