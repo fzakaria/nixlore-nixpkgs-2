@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-21.11] yfinance: fix build
-Date: Thu, 25 Nov 2021 21:31:51 +0000
-Message-ID: <147393.closed.1637875911@nixpkgs.nixlore.dev>
+Date: Thu, 25 Nov 2021 21:32:05 +0000
+Message-ID: <147393.reopened.1637875925@nixpkgs.nixlore.dev>
 In-Reply-To: <147393@nixpkgs.nixlore.dev>
 References: <147393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
