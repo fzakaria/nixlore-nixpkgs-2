@@ -1,17 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSUserEnvBubblewrap: mount vulkan ICDs
-Date: Thu, 25 Nov 2021 17:05:18 +0000
-Message-ID: <135024.c979364006@nixpkgs.nixlore.dev>
-In-Reply-To: <135024@nixpkgs.nixlore.dev>
-References: <135024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] sogo: 5.1.1 -> 5.2.0
+Date: Thu, 25 Nov 2021 21:01:02 +0000
+Message-ID: <134956.closed.1637874062@nixpkgs.nixlore.dev>
+In-Reply-To: <134956@nixpkgs.nixlore.dev>
+References: <134956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135024#issuecomment-979364006
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134956
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m not familiar with the steam sandboxes, but does Vulkan work on your host system? I.e.
-Does `vulkaninfo` (from `vulkan-tools`) show your nvidia GPU?
-And I assume there is an nvidia icd json in `/run/opengl-driver/share/vulkan/icd.d/` that references some nvidia .so library in `/nix/store`?
+Closed without merging.
