@@ -1,36 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.python-swiftclient: 3.12.0 -> 3.13.0
-Date: Thu, 25 Nov 2021 22:50:35 +0000
-Message-ID: <147426.patch.59391a4bfdc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.pytwitchapi: 2.5.0 -> 2.5.1
+Date: Thu, 25 Nov 2021 22:50:36 +0000
+Message-ID: <147426.patch.809760dc0e84@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/59391a4bfdc880a76e130b8dca9490ec9e6fcf31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/809760dc0e846b952fcf5adf00d8928da0584e53
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/python-swiftclient/default.nix | 4 ++--
+ pkgs/development/python-modules/pytwitchapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-swiftclient/default.nix b/pkgs/development/python-modules/python-swiftclient/default.nix
-index adb675c0db55..cb3b5b850e36 100644
---- a/pkgs/development/python-modules/python-swiftclient/default.nix
-+++ b/pkgs/development/python-modules/python-swiftclient/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/pytwitchapi/default.nix b/pkgs/development/python-modules/pytwitchapi/default.nix
+index 423f87c1f7d3..27289a13d5d6 100644
+--- a/pkgs/development/python-modules/pytwitchapi/default.nix
++++ b/pkgs/development/python-modules/pytwitchapi/default.nix
+@@ -10,14 +10,14 @@
  
- buildPythonApplication rec {
-   pname = "python-swiftclient";
--  version = "3.12.0";
-+  version = "3.13.0";
+ buildPythonPackage rec {
+   pname = "pytwitchapi";
+-  version = "2.5.0";
++  version = "2.5.1";
+   disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-MTtEShTQ+bYoy/PoxS8sQnFlj56KM9QiKFHC5PD3t6A=";
-+    sha256 = "b200dcfbc6842bd4cac29efd0ea9ef34d3b8625957472ba7aa3ae0242437e2cc";
+   src = fetchFromGitHub {
+     owner = "Teekeks";
+     repo = "pyTwitchAPI";
+     rev = "v${version}";
+-    sha256 = "0sbzl9a4zxnvnvkmmmfc9c157dgq7y6qfb2cid5nym6jhxkixnqk";
++    sha256 = "091p9yx0cc7aclj76s1n1jdzkypicy9b2mxgmk2fym5viqlgpbkk";
    };
  
-   propagatedBuildInputs = [ pbr python-keystoneclient ];
+   propagatedBuildInputs = [
