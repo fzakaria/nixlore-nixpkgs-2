@@ -1,60 +1,60 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/22] pantheon.granite: 6.1.2 -> 6.2.0
-Date: Thu, 25 Nov 2021 14:38:48 +0000
-Message-ID: <147369.patch.2a4ad08206ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/22] pantheon.elementary-gtk-theme: 6.1.0 -> 6.1.1
+Date: Thu, 25 Nov 2021 14:38:49 +0000
+Message-ID: <147369.patch.482605125659@nixpkgs.nixlore.dev>
 In-Reply-To: <147369@nixpkgs.nixlore.dev>
 References: <147369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147369/commits/2a4ad08206ea46f0319fb6d9df163d4082331a38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147369/commits/4826051256590fcd624c69d55d7694f69e78f36c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 110e1931cec2162d4976a44382d43e5f445c32cb)
+(cherry picked from commit 2361a73786b9c6eb125aaf31a2ae0b3a331f131b)
 ---
- pkgs/desktops/pantheon/granite/default.nix | 19 ++++++++++---------
+ .../artwork/elementary-gtk-theme/default.nix  | 19 ++++++++++---------
  1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/granite/default.nix b/pkgs/desktops/pantheon/granite/default.nix
-index 20b5729ac302..68ea9eb1417f 100644
---- a/pkgs/desktops/pantheon/granite/default.nix
-+++ b/pkgs/desktops/pantheon/granite/default.nix
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
+index 439a8986ea46..6af2cbb8866d 100644
+--- a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
++++ b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
 @@ -1,4 +1,5 @@
 -{ lib, stdenv
 +{ lib
 +, stdenv
  , fetchFromGitHub
  , nix-update-script
- , python3
-@@ -18,7 +19,7 @@
+ , pantheon
+@@ -10,7 +11,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "granite";
--  version = "6.1.2";
-+  version = "6.2.0";
+   pname = "elementary-gtk-theme";
+-  version = "6.1.0";
++  version = "6.1.1";
  
-   outputs = [ "out" "dev" ];
+   repoName = "stylesheet";
  
-@@ -26,13 +27,7 @@ stdenv.mkDerivation rec {
+@@ -18,13 +19,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = pname;
+     repo = repoName;
      rev = version;
--    sha256 = "sha256-d48KQH8uwkSZWQEFSq1BD+TVUi9PWVVtMjKYmleRW58=";
+-    sha256 = "sha256-YvBjMbC3aQtYc/jPZmGdL4VfBH/VuxQ70PD0BWg9DTg=";
 -  };
 -
 -  passthru = {
 -    updateScript = nix-update-script {
 -      attrPath = "pantheon.${pname}";
 -    };
-+    sha256 = "sha256-WM0Wo9giVP5pkMFaPCHsMfnAP6xD71zg6QLCYV6lmkY=";
++    sha256 = "sha256-gciBn5MQ5Cu+dROL5kCt2GCbNA7W4HOWXyjMBd4OP+8=";
    };
  
    nativeBuildInputs = [
-@@ -58,6 +53,12 @@ stdenv.mkDerivation rec {
-     patchShebangs meson/post_install.py
-   '';
+@@ -34,6 +29,12 @@ stdenv.mkDerivation rec {
+     sassc
+   ];
  
 +  passthru = {
 +    updateScript = nix-update-script {
@@ -63,5 +63,5 @@ index 20b5729ac302..68ea9eb1417f 100644
 +  };
 +
    meta = with lib; {
-     description = "An extension to GTK used by elementary OS";
-     longDescription = ''
+     description = "GTK theme designed to be smooth, attractive, fast, and usable";
+     homepage = "https://github.com/elementary/stylesheet";
