@@ -1,15 +1,31 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httplib2: 0.20.1 -> 0.20.3
-Date: Thu, 25 Nov 2021 15:00:21 +0000
-Message-ID: <147368.c979283197@nixpkgs.nixlore.dev>
-In-Reply-To: <147368@nixpkgs.nixlore.dev>
-References: <147368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inav-configurator: init at 3.0.2
+Date: Thu, 25 Nov 2021 15:04:12 +0000
+Message-ID: <147367.rc756965973@nixpkgs.nixlore.dev>
+In-Reply-To: <147367.patch.5989d544011c@nixpkgs.nixlore.dev>
+References: <147367@nixpkgs.nixlore.dev> <147367.patch.5989d544011c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147368#issuecomment-979283197
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147367#discussion_r756965973
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff I noticed that the `meta.homepage` attribute points to a different [GitHub repo](https://github.com/jcgregorio/httplib2/releases) than where the [source](https://github.com/httplib2/httplib2) is pulled from. The latter repo seems to be unmaintained. Could you update the `homepage` attribute? Doesn't matter for the mergeability of this PR though.
+> diff --git a/pkgs/applications/science/robotics/inav-configurator/default.nix b/pkgs/applications/science/robotics/inav-configurator/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin \
+> +             $out/opt/${pname}
+> +
+> +    cp -r ${pname} inav-configurator $out/opt/${pname}/
+> +    install -m 444 -D $icon $out/share/icons/hicolor/128x128/apps/${pname}.png
+> +    cp -r ${desktopItem}/share/applications $out/share/
+
+```suggestion
+```
+We don't need to copy manually if you make the desktopItem a real attribute and then add copyDesktopItems to nativeBuildInputs.
+
+See here for an example: https://github.com/fufexan/nixpkgs/blob/71d0e49b24ce41dffe5b6d492cb122ccd084536f/pkgs/applications/audio/helvum/default.nix#L33
