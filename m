@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "AdrianKoshka" <AdrianKoshka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] yoda: 1.9.2 -> 1.9.3
-Date: Thu, 25 Nov 2021 05:55:16 +0000
-Message-ID: <147331.merged.1637819716@nixpkgs.nixlore.dev>
-In-Reply-To: <147331@nixpkgs.nixlore.dev>
-References: <147331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.303.1 -> 2.303.3
+Date: Thu, 25 Nov 2021 05:57:44 +0000
+Message-ID: <147327.c978863582@nixpkgs.nixlore.dev>
+In-Reply-To: <147327@nixpkgs.nixlore.dev>
+References: <147327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147331
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147327#issuecomment-978863582
+X-GitHub-Login: AdrianKoshka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 6d58566abd4b8aac24746725870b7683cbbfd986.
+Yeah sure, no problem :)
