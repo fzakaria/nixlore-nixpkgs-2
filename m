@@ -1,42 +1,50 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hydrus: 462 -> 463
-Date: Thu, 25 Nov 2021 19:14:49 +0000
-Message-ID: <147399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/doc: Add note about big updates regarding hydrus to release notes
+Date: Thu, 25 Nov 2021 19:14:50 +0000
+Message-ID: <147399.patch.40fb87f5ca84@nixpkgs.nixlore.dev>
+In-Reply-To: <147399@nixpkgs.nixlore.dev>
+References: <147399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147399/commits/40fb87f5ca84fb7d5299041a9aa632410108f6e7
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Weekly update of hydrus. I will begin backporting these now for 21.11.
-Upgrading with 6 months  between releases is not supported by the program, and for users of the public tag repository, network versions need to be kept up to date.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147399
-base-commit: 5d6a70c260cc0eae4ec096ae62e889ea2128b4c4
+ .../manual/from_md/release-notes/rl-2111.section.xml   | 10 ++++++++++
+ nixos/doc/manual/release-notes/rl-2111.section.md      |  2 ++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index eb620a3e3edc..fe37a74d7107 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -2013,6 +2013,16 @@ Superuser created successfully.
+           file.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          hydrus has been upgraded from version <literal>438</literal>
++          to <literal>462</literal>. Since upgrading between releases
++          this old is advised against, be sure to have a backup of your
++          data before upgrading. For details, see
++          <link xlink:href="https://hydrusnetwork.github.io/hydrus/help/getting_started_installing.html#big_updates">the
++          hydrus manual</link>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+ </section>
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index c01514799038..f197f75d31ff 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -547,3 +547,5 @@ In addition to numerous new and upgraded packages, this release has the followin
+ - `julia` now refers to `julia-stable` instead of `julia-lts`. In practice this means it has been upgraded from `1.0.4` to `1.5.4`.
+ 
+ - RetroArch has been upgraded from version `1.8.5` to `1.9.13.2`. Since the previous release was quite old, if you're having issues after the upgrade, please delete your `$XDG_CONFIG_HOME/retroarch/retroarch.cfg` file.
++
++- hydrus has been upgraded from version `438` to `462`. Since upgrading between releases this old is advised against, be sure to have a backup of your data before upgrading. For details, see [the hydrus manual](https://hydrusnetwork.github.io/hydrus/help/getting_started_installing.html#big_updates).
