@@ -1,69 +1,60 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] pantheon.switchboard-plug-pantheon-shell: 6.0.0 -> 6.1.0
-Date: Thu, 25 Nov 2021 14:38:47 +0000
-Message-ID: <147369.patch.9337a88fc266@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] pantheon.granite: 6.1.2 -> 6.2.0
+Date: Thu, 25 Nov 2021 14:38:48 +0000
+Message-ID: <147369.patch.2a4ad08206ea@nixpkgs.nixlore.dev>
 In-Reply-To: <147369@nixpkgs.nixlore.dev>
 References: <147369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147369/commits/9337a88fc266eb45bef1b6b18278f02f2e8cbf2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147369/commits/2a4ad08206ea46f0319fb6d9df163d4082331a38
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e5afe95fe7d4e2028741a3721eeb846e328925dd)
+(cherry picked from commit 110e1931cec2162d4976a44382d43e5f445c32cb)
 ---
- .../pantheon-shell/default.nix                | 29 +++++++------------
- 1 file changed, 10 insertions(+), 19 deletions(-)
+ pkgs/desktops/pantheon/granite/default.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
-index 69242e8132f1..4932694eebd3 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/desktops/pantheon/granite/default.nix b/pkgs/desktops/pantheon/granite/default.nix
+index 20b5729ac302..68ea9eb1417f 100644
+--- a/pkgs/desktops/pantheon/granite/default.nix
++++ b/pkgs/desktops/pantheon/granite/default.nix
+@@ -1,4 +1,5 @@
 -{ lib, stdenv
 +{ lib
 +, stdenv
  , fetchFromGitHub
--, fetchpatch
  , nix-update-script
- , pantheon
- , meson
-@@ -25,28 +25,13 @@
+ , python3
+@@ -18,7 +19,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-pantheon-shell";
--  version = "6.0.0";
-+  version = "6.1.0";
+   pname = "granite";
+-  version = "6.1.2";
++  version = "6.2.0";
  
-   src = fetchFromGitHub {
+   outputs = [ "out" "dev" ];
+ 
+@@ -26,13 +27,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "0349150kxdv14ald79pzn7lasiqipyc37fgchygbc8hsy62d9a32";
+-    sha256 = "sha256-d48KQH8uwkSZWQEFSq1BD+TVUi9PWVVtMjKYmleRW58=";
 -  };
--
--  patches = [
--    # Upstream code not respecting our localedir
--    # https://github.com/elementary/switchboard-plug-pantheon-shell/pull/286
--    (fetchpatch {
--      url = "https://github.com/elementary/switchboard-plug-pantheon-shell/commit/0c3207ffaeaa82ca3c743bc9ec772185fbd7e8cf.patch";
--      sha256 = "11ymzqx6has4zf8y0xy7pfhymcl128hzzjcgp46inshjf99v5kiv";
--    })
--  ];
 -
 -  passthru = {
 -    updateScript = nix-update-script {
 -      attrPath = "pantheon.${pname}";
 -    };
-+    sha256 = "sha256-rwneQ1bqpWDyTHULMtGqhPdpSDa4ObnVortmL0E+gHA=";
++    sha256 = "sha256-WM0Wo9giVP5pkMFaPCHsMfnAP6xD71zg6QLCYV6lmkY=";
    };
  
    nativeBuildInputs = [
-@@ -73,6 +58,12 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
+@@ -58,6 +53,12 @@ stdenv.mkDerivation rec {
+     patchShebangs meson/post_install.py
+   '';
  
 +  passthru = {
 +    updateScript = nix-update-script {
@@ -72,5 +63,5 @@ index 69242e8132f1..4932694eebd3 100644
 +  };
 +
    meta = with lib; {
-     description = "Switchboard Desktop Plug";
-     homepage = "https://github.com/elementary/switchboard-plug-pantheon-shell";
+     description = "An extension to GTK used by elementary OS";
+     longDescription = ''
