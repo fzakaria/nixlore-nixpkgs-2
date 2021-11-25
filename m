@@ -1,39 +1,36 @@
-From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlr-protocols: init at unstable-2021-11-01
-Date: Thu, 25 Nov 2021 21:12:51 +0000
-Message-ID: <147296.rc757128178@nixpkgs.nixlore.dev>
-In-Reply-To: <147296.rc757126330@nixpkgs.nixlore.dev>
-References: <147296@nixpkgs.nixlore.dev> <147296.rc757126330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: Init at 8.1.1
+Date: Thu, 25 Nov 2021 21:14:28 +0000
+Message-ID: <147411.c979471640@nixpkgs.nixlore.dev>
+In-Reply-To: <147411@nixpkgs.nixlore.dev>
+References: <147411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147296#discussion_r757128178
-X-GitHub-Login: twitchyliquid64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147411#issuecomment-979471640
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wlroots/protocols.nix b/pkgs/development/libraries/wlroots/protocols.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  '';
-> +
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    make check
-> +  '';
-> +
-> +  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
+Note: We tend to not set the absolute new version as default right at the
+release.
 
-Fixed:
+On Thu, Nov 25, 2021, 22:08 Pol Dellaiera ***@***.***> wrote:
 
-```shell
-[nix-shell:~/projects/nixpkgs]$ cat /nix/store/kh97lz3xvbgbbdz61c2qqbwri0jk9cd6-wlr-protocols-unstable-2021-11-01/share/pkgconfig/wlr-protocols.pc
-prefix=/nix/store/kh97lz3xvbgbbdz61c2qqbwri0jk9cd6-wlr-protocols-unstable-2021-11-01
-datarootdir=${prefix}/share
-pkgdatadir=${datarootdir}/wlr-protocols
-
-Name: wlroots Wayland protocols
-Description: Wayland protocol files
-Version: 1.0
-
-```
+> @drupol <https://github.com/drupol> requested your review on: #147411
+> <https://github.com/NixOS/nixpkgs/pull/147411> Add PHP 8.1.0 and set it
+> as default. as a code owner.
+>
+> —
+> You are receiving this because your review was requested.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/147411#event-5674776525>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AADQZEXWVCZDBNDC3FZMCOTUN2QVHANCNFSM5IZJFJBQ>
+> .
+> Triage notifications on the go with GitHub Mobile for iOS
+> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
+> or Android
+> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>.
+>
+>
