@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add missing libretro cores
-Date: Thu, 25 Nov 2021 18:19:07 +0000
-Message-ID: <146958.c979411028@nixpkgs.nixlore.dev>
-In-Reply-To: <146958@nixpkgs.nixlore.dev>
-References: <146958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mindustry: unbreak
+Date: Thu, 25 Nov 2021 19:11:27 +0000
+Message-ID: <146557.merged.1637867487@nixpkgs.nixlore.dev>
+In-Reply-To: <146557@nixpkgs.nixlore.dev>
+References: <146557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146958#issuecomment-979411028
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146557
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #147391 for `release-21.11`.
+Merged into master as 9d4747aec438d7e9b73ab73ba38f27e84fa3dcc4.
