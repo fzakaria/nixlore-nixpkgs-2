@@ -1,15 +1,20 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: make sure top level exposed GHC is always host->target
-Date: Thu, 25 Nov 2021 19:55:14 +0000
-Message-ID: <147400.merged.1637870114@nixpkgs.nixlore.dev>
-In-Reply-To: <147400@nixpkgs.nixlore.dev>
-References: <147400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] qemu: never use bundled Meson
+Date: Thu, 25 Nov 2021 19:57:22 +0000
+Message-ID: <147407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147400
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147407
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 303999a073fc1163faf32639bc67e73062a3a475.
+Bot-based backport to `release-21.11`, triggered by a label in #147210.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147407
+base-commit: 7918d1c96b32b0d5a36dcaaf75d69607e6cc436c
