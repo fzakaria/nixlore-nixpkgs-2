@@ -1,135 +1,202 @@
 From: "Arthur Lee" <me@arthur.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lms: Init at v3.27.0
-Date: Thu, 25 Nov 2021 20:09:08 +0000
-Message-ID: <147408.patch.be6076c8bcee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/lms: Init at v3.27.0
+Date: Thu, 25 Nov 2021 20:09:09 +0000
+Message-ID: <147408.patch.aa4477e9f128@nixpkgs.nixlore.dev>
 In-Reply-To: <147408@nixpkgs.nixlore.dev>
 References: <147408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147408/commits/be6076c8bceeb16c0a83afa9ec8510e80113c6aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147408/commits/aa4477e9f1285843d3a98dd2bccd9d36817d11b2
 X-GitHub-Login: arthurl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/misc/lms/default.nix | 96 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 +
- 2 files changed, 98 insertions(+)
- create mode 100644 pkgs/servers/misc/lms/default.nix
+ nixos/modules/module-list.nix       |   1 +
+ nixos/modules/services/misc/lms.nix | 164 ++++++++++++++++++++++++++++
+ 2 files changed, 165 insertions(+)
+ create mode 100644 nixos/modules/services/misc/lms.nix
 
-diff --git a/pkgs/servers/misc/lms/default.nix b/pkgs/servers/misc/lms/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1d51fca02fbf..ce244f6fffc3 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -548,6 +548,7 @@
+   ./services/misc/lidarr.nix
+   ./services/misc/libreddit.nix
+   ./services/misc/lifecycled.nix
++  ./services/misc/lms.nix
+   ./services/misc/mame.nix
+   ./services/misc/matrix-appservice-discord.nix
+   ./services/misc/matrix-appservice-irc.nix
+diff --git a/nixos/modules/services/misc/lms.nix b/nixos/modules/services/misc/lms.nix
 new file mode 100644
-index 000000000000..b77b8829dc74
+index 000000000000..e1e3731f95fb
 --- /dev/null
-+++ b/pkgs/servers/misc/lms/default.nix
-@@ -0,0 +1,96 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, writeText
-+, cmake
-+, pkg-config
-+, gtest
-+, boost
-+, zlib
-+, ffmpeg_4
-+, graphicsmagick
-+, libconfig
-+, taglib
-+, wt, useMinimalWt ? false
-+}:
++++ b/nixos/modules/services/misc/lms.nix
+@@ -0,0 +1,164 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
 +
 +let
-+  ffmpeg = ffmpeg_4;
-+
-+  # Wt with the minimum set of optional dependencies required for LMS
-+  wt-minimal = wt.override {
-+    # Docs not needed
-+    doxygen = null;
-+    # Graphics libraries not needed
-+    glew = null; libharu = null; pango = null; graphicsmagick = null;
-+    # LMS uses only sqlite
-+    firebird = null; libmysqlclient = null; postgresql = null;
-+    # Qt not used
-+    qt48Full = null;
-+  };
-+
-+  wt-lms = if useMinimalWt then wt-minimal else wt;
++  cfg = config.services.lms;
++  settingsFormat = pkgs.formats.toml {};
 +in
++{
++  options.services.lms = {
++    enable = mkEnableOption "LMS (Lightweight Music Server). A self-hosted, music streaming server";
 +
-+stdenv.mkDerivation rec {
-+  pname = "lms";
-+  version = "3.27.0";
++    stateDir = mkOption {
++      type = types.path;
++      default = "/var/lib/lms";
++      description = ''
++        The directory where lms uses as a working directory to store its state.
++        If left as the default value this directory will automatically be
++        created before the lms server starts, otherwise the sysadmin is
++        responsible for ensuring the directory exists with appropriate ownership
++        and permissions.
++      '';
++    };
 +
-+  src = fetchFromGitHub {
-+    owner = "epoupon";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0rkky9c1yiqlgs9amrcnqsxdcwc7s7qghc1s1m0mbannsr1rb8rn";
++    virtualHost = mkOption {
++      type = types.nullOr types.str;
++      default = null;
++      description = ''
++        Name of the nginx virtualhost to setup as reverse proxy. If null, do
++        not setup any virtualhost.
++      '';
++    };
++
++    user = mkOption {
++      type = types.str;
++      default = "lms";
++      description = ''
++        User account under which LMS runs. If left as the default value this
++        user will automatically be created on system activation, otherwise the
++        sysadmin is responsible for ensuring the user exists before the lms
++        service starts.
++      '';
++    };
++
++    settings = mkOption {
++      type = types.submodule {
++        freeformType = settingsFormat.type;
++        options = {
++          listen-addr = mkOption {
++           type = types.str;
++           default = "127.0.0.1";
++           description = ''
++             The address on which to bind LMS.
++           '';
++          };
++
++          listen-port = mkOption {
++           type = types.port;
++           default = 5082;
++           description = ''
++             The port on which LMS will listen to.
++           '';
++          };
++
++          api-subsonic = mkOption {
++            type = types.bool;
++            default = true;
++            description = ''
++              Enable the Subsonic API.
++            '';
++          };
++        };
++      };
++      default = {};
++      description = ''
++        Configuration for LMS, see
++        <link xlink:href="https://github.com/epoupon/lms/blob/master/conf/lms.conf"/>
++        for full list of supported values.
++      '';
++    };
 +  };
 +
-+  nativeBuildInputs = [ cmake pkg-config gtest ];
-+  buildInputs = [
-+    boost.dev zlib.dev ffmpeg.dev graphicsmagick libconfig taglib wt-lms
-+  ];
++  config = mkIf cfg.enable {
++    services.lms.settings = {
++      working-dir = cfg.stateDir;
++      behind-reverse-proxy = cfg.virtualHost != null;
++      docroot = "${pkgs.lms}/share/lms/docroot/;/resources,/css,/images,/js,/favicon.ico";
++      approot = "${pkgs.lms}/share/lms/approot";
++      cover-max-file-size = mkDefault 10;
++      cover-max-cache-size = mkDefault 30;
++    };
 +
-+  patches = [
-+    (writeText "hardcode-dependency-paths.patch" ''
-+      diff --git a/src/libs/av/impl/Transcoder.cpp b/src/libs/av/impl/Transcoder.cpp
-+      index 7efa044..16a6e4c 100644
-+      --- a/src/libs/av/impl/Transcoder.cpp
-+      +++ b/src/libs/av/impl/Transcoder.cpp
-+      @@ -38,7 +38,7 @@ static std::filesystem::path	ffmpegPath;
-+       void
-+       Transcoder::init()
-+       {
-+      -	ffmpegPath = Service<IConfig>::get()->getPath("ffmpeg-file", "/usr/bin/ffmpeg");
-+      +	ffmpegPath = Service<IConfig>::get()->getPath("ffmpeg-file", "${ffmpeg.bin}/bin/ffmpeg");
-+       	if (!std::filesystem::exists(ffmpegPath))
-+       		throw Exception {"File '" + ffmpegPath.string() + "' does not exist!"};
-+       }
-+      diff --git a/src/lms/main.cpp b/src/lms/main.cpp
-+      index 98c0cec..b60e26a 100644
-+      --- a/src/lms/main.cpp
-+      +++ b/src/lms/main.cpp
-+      @@ -53,7 +53,7 @@ generateWtConfig(std::string execPath)
-+       	const std::filesystem::path wtConfigPath {Service<IConfig>::get()->getPath("working-dir") / "wt_config.xml"};
-+       	const std::filesystem::path wtLogFilePath {Service<IConfig>::get()->getPath("log-file", "/var/log/lms.log")};
-+       	const std::filesystem::path wtAccessLogFilePath {Service<IConfig>::get()->getPath("access-log-file", "/var/log/lms.access.log")};
-+      -	const std::filesystem::path wtResourcesPath {Service<IConfig>::get()->getPath("wt-resources", "/usr/share/Wt/resources")};
-+      +	const std::filesystem::path wtResourcesPath {Service<IConfig>::get()->getPath("wt-resources", "${wt-lms}/share/Wt/resources")};
-+       	const unsigned long configHttpServerThreadCount {Service<IConfig>::get()->getULong("http-server-thread-count", 0)};
-+       
-+       	args.push_back(execPath);
-+    '')
-+  ];
++    systemd.services.lms = {
++      description = "Lightweight Music Server";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
 +
-+  meta = with lib; {
-+    description = "Lightweight / low memory music streaming server";
-+    longDescription = ''
-+      LMS is a self-hosted music streaming software: access your music
-+      collection from anywhere using a web interface or the subsonic API!
-+      Written in C++, it has a low memory footprint and even comes with a
-+      recommendation engine.
-+    '';
-+    homepage = https://github.com/epoupon/lms;
-+    downloadPage = "https://github.com/epoupon/lms";
-+    maintainers = with maintainers; [ arthur ];
-+    license = licenses.gpl3;
-+    platforms = platforms.all;
++      serviceConfig = mkMerge [
++        {
++          ExecStart =
++            let lmsConfig = settingsFormat.generate "lms.conf" cfg.settings;
++            in "${pkgs.lms}/bin/lms ${lmsConfig}";
++          Restart = "on-failure";
++          RestartSec = 5;
++          User = cfg.user;
++          Group = "lms";
++          WorkingDirectory = cfg.stateDir;
++          UMask = "0022";
++
++          NoNewPrivileges = true;
++          ProtectSystem = true;
++          ProtectHome = true;
++          PrivateTmp = true;
++          PrivateDevices = true;
++          ProtectClock = true;
++          ProtectKernelTunables = true;
++          ProtectKernelModules = true;
++          ProtectKernelLogs = true;
++          ProtectControlGroups = true;
++        }
++        (mkIf (cfg.stateDir == "/var/lib/lms") {
++          StateDirectory = "/var/lib/lms";
++        })
++      ];
++    };
++
++    # from: https://github.com/epoupon/lms#reverse-proxy-settings
++    services.nginx = mkIf (cfg.virtualHost != null) {
++      enable = true;
++      virtualHosts.${cfg.virtualHost} = {
++        locations."/" = {
++          proxyPass = "http://${cfg.settings.listen-addr}:${toString cfg.settings.listen-port}";
++          extraConfig = ''
++            proxy_set_header Host $host;
++            proxy_set_header X-Real-IP $remote_addr;
++            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
++            proxy_set_header X-Forwarded-Proto $scheme;
++            proxy_read_timeout 120;
++          '';
++        };
++        extraConfig = ''
++          proxy_request_buffering off;
++          proxy_buffering off;
++          proxy_buffer_size 4k;
++          proxy_read_timeout 10m;
++          proxy_send_timeout 10m;
++          keepalive_timeout 10m;
++        '';
++      };
++    };
++
++    users.users = mkIf (cfg.user == "lms") {
++      "${cfg.user}" = {
++        isSystemUser = true;
++        description = "LMS service user";
++        name = cfg.user;
++        group = "lms";
++        home = cfg.stateDir;
++      };
++    };
++
++    users.groups.lms = {};
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9f13a81e66b1..c93b1109c884 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20948,6 +20948,8 @@ with pkgs;
- 
-   livepeer = callPackage ../servers/livepeer { };
- 
-+  lms = callPackage ../servers/misc/lms { };
-+
-   lwan = callPackage ../servers/http/lwan { };
- 
-   labelImg = callPackage ../applications/science/machine-learning/labelimg { };
