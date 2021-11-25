@@ -1,36 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.python-cinderclient: 8.1.0 -> 8.2.0
-Date: Thu, 25 Nov 2021 22:50:30 +0000
-Message-ID: <147426.patch.0a54aa3fb0b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.python-dotenv: 0.19.0 -> 0.19.2
+Date: Thu, 25 Nov 2021 22:50:31 +0000
+Message-ID: <147426.patch.1d819642eb81@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/0a54aa3fb0b7ced65d22c4937e8a89ec819b4d40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/1d819642eb817ee9d508bf758b14a3ea454aa632
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-cinderclient/default.nix            | 4 ++--
+ pkgs/development/python-modules/python-dotenv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-cinderclient/default.nix b/pkgs/development/python-modules/python-cinderclient/default.nix
-index 8346074c9c51..fe421fa55d38 100644
---- a/pkgs/development/python-modules/python-cinderclient/default.nix
-+++ b/pkgs/development/python-modules/python-cinderclient/default.nix
-@@ -17,11 +17,11 @@
+diff --git a/pkgs/development/python-modules/python-dotenv/default.nix b/pkgs/development/python-modules/python-dotenv/default.nix
+index 22bf7ea7ece4..774ca6855aee 100644
+--- a/pkgs/development/python-modules/python-dotenv/default.nix
++++ b/pkgs/development/python-modules/python-dotenv/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
-   pname = "python-cinderclient";
--  version = "8.1.0";
-+  version = "8.2.0";
+   pname = "python-dotenv";
+-  version = "0.19.0";
++  version = "0.19.2";
+   disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b57b432b2ac9161c2482a569a023211d2d3d0ada81c4da62c8f6e47f0b2bf82d";
-+    sha256 = "7b2f08a2d1cc05d2c1f84f02fadb2208678b1acb501acfe2de33720078ec7b9f";
+-    sha256 = "f521bc2ac9a8e03c736f62911605c5d83970021e3fa95b37d769e2bbbe9b6172";
++    sha256 = "a5de49a31e953b45ff2d2fd434bbc2670e8db5273606c1e737cc6b93eff3655f";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ click ];
