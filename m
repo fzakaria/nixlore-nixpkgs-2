@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05 staging] astroid: 2.5.1 -> 2.5.3
-Date: Tue, 23 Nov 2021 19:00:41 +0000
-Message-ID: <139643.r814068480@nixpkgs.nixlore.dev>
-In-Reply-To: <139643@nixpkgs.nixlore.dev>
-References: <139643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hasura: 2.0.7 -> 2.0.9
+Date: Thu, 25 Nov 2021 17:59:36 +0000
+Message-ID: <139621.c979395756@nixpkgs.nixlore.dev>
+In-Reply-To: <139621@nixpkgs.nixlore.dev>
+References: <139621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139643#pullrequestreview-814068480
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139621#issuecomment-979395756
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 139643 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- azure-cli
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@Lassulus Would you be able to help or instruct, how to upgrade hasura 2.0.9 to 2.0.10?
