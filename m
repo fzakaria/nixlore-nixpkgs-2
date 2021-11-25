@@ -1,15 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Channels advancing ahead of cache availability
-Date: Thu, 25 Nov 2021 07:21:23 +0000
-Message-ID: <147320.c978901935@nixpkgs.nixlore.dev>
-In-Reply-To: <147320@nixpkgs.nixlore.dev>
-References: <147320@nixpkgs.nixlore.dev>
+Subject: [osu-lazer] Out-of-date, 2021.1113.0 -> 2021.1120.0
+Date: Thu, 25 Nov 2021 08:08:43 +0000
+Message-ID: <147339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147320#issuecomment-978901935
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147339
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This time we had no significant cancellations or failures, though.
+###### Checklist
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: osu-lazer
+current version: 2021.1113.0
+desired version: 2021.1120.0
+
+###### Notify maintainers
+maintainers: @oxalica 
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147339
