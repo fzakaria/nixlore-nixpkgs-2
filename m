@@ -1,83 +1,43 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlr-protocols: init at unstable-2021-11-01
-Date: Thu, 25 Nov 2021 20:44:16 +0000
-Message-ID: <147296.c979461757@nixpkgs.nixlore.dev>
-In-Reply-To: <147296@nixpkgs.nixlore.dev>
-References: <147296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] indicator-sound-switcher: init at 2.3.6
+Date: Thu, 25 Nov 2021 20:45:36 +0000
+Message-ID: <147413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147296#issuecomment-979461757
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147413
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please apply
-```diff
-diff --git a/pkgs/development/libraries/wlroots/protocols.nix b/pkgs/development/libraries/wlroots/protocols.nix
-index 3c2478b8e16..a4b56abca74 100644
---- a/pkgs/development/libraries/wlroots/protocols.nix
-+++ b/pkgs/development/libraries/wlroots/protocols.nix
-@@ -2,26 +2,42 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wlr-protocols";
--  rev = "d998ee6fc64ea7e066014023653d1271b7702c09";
-   version = "unstable-2021-11-01";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "wlroots";
-     repo = "wlr-protocols";
--    rev = "${rev}";
-+    rev = "d998ee6fc64ea7e066014023653d1271b7702c09";
-     sha256 = "1vw8b10d1pwsj6f4sr3imvwsy55d3435sp068sj4hdszkxc6axsr";
-   };
- 
--  depsBuildBuild = [ pkg-config ];
--  nativeBuildInputs = [ wayland-scanner ];
-+  checkInputs = [ wayland-scanner ];
-+
-+  patchPhase = ''
-+    substituteInPlace Makefile \
-+      --replace "/usr" "$out"
-+    substituteInPlace wlr-protocols.pc.in \
-+      --replace '=''${pc_sysrootdir}' "="
-+  '';
-+
-+  buildPhase = ''
-+    make wlr-protocols.pc
-+  '';
- 
-   installPhase = ''
--    mkdir -pv $out/share/wlr-protocols/unstable
--    install -v --mode=644 -t $out/share/wlr-protocols/unstable ./unstable/*
-+    make install-pc
-+    mkdir -p $out/share/wlr-protocols/unstable
-+    install -Dm644 -t $out/share/wlr-protocols/unstable ./unstable/*
-+  '';
-+
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    make check
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "Wayland roots protocol extensions";
-     longDescription = ''
-       wlr-protocols contains Wayland protocols that add functionality not
-@@ -31,8 +47,8 @@ stdenv.mkDerivation rec {
-       or some other protocol in wayland-protocols.
-     '';
-     homepage    = "https://gitlab.freedesktop.org/wlroots/wlr-protocols";
--    license     = lib.licenses.mit; # See file headers
--    platforms   = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ twitchyliquid64 ];
-+    license     = licenses.mit; # See file headers
-+    platforms   = platforms.linux;
-+    maintainers = with maintainers; [ twitchyliquid64 ];
-   };
- }
-```
+###### Motivation for this change
+
+This package is added for a packaging request #136303
+
+There are also some -wrapped files in the bin/ folder, but I don't know if they should be there.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147413
+base-commit: 07e3b29217491dcee2c8e71d8da764342cd414d7
