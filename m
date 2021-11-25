@@ -1,27 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lite-xl: 2.0.1 -> 2.0.3
-Date: Thu, 25 Nov 2021 20:55:04 +0000
-Message-ID: <147335.rc757123371@nixpkgs.nixlore.dev>
-In-Reply-To: <147335.rc756811392@nixpkgs.nixlore.dev>
-References: <147335@nixpkgs.nixlore.dev> <147335.rc756811392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add "Lightweight Music Server" application + service
+Date: Thu, 25 Nov 2021 20:57:11 +0000
+Message-ID: <147408.c979465688@nixpkgs.nixlore.dev>
+In-Reply-To: <147408@nixpkgs.nixlore.dev>
+References: <147408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147335#discussion_r757123371
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147408#issuecomment-979465688
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/lite-xl/default.nix b/pkgs/applications/editors/lite-xl/default.nix
-> @@ -16,30 +16,18 @@
-> [...]
-> -    sha256 = "sha256-+RbmT6H/5Ldhv3qOClxMjCSGMudbkGtkjo2SpGqExao=";
-> +    sha256 = "sha256-8Hw2zDYynWG/NwxtWgbEVUCzrtRVkOhwtsisURNqUn8=";
->    };
->  
->    patches = [
-> -    # Fixes compatibility with Lua5.2, remove patch when PR merged
-> -    # https://github.com/lite-xl/lite-xl/pull/435
-> -    (fetchpatch {
+> It doesn't matter here since the config file here is just a trivial set of key value pairs, of types int / bool / string. So either of toml or ini will work just fine. I just don't see why the ini format should fail.
 
-remove the fetchpatch in the input arguments line 3
+The `ini` format requires a top level section.
+
+I'll try to get back to this and review it tonight!
