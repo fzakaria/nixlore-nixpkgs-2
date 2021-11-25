@@ -1,39 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.mayavi: 4.7.3 -> 4.7.4
-Date: Thu, 25 Nov 2021 22:49:40 +0000
-Message-ID: <147426.patch.c0273b6a743a@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.metakernel: 0.27.5 -> 0.28.1
+Date: Thu, 25 Nov 2021 22:49:41 +0000
+Message-ID: <147426.patch.62238fb3124b@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/c0273b6a743a772ba5104a6cdc695c4fff46f5d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/62238fb3124b90c4362baacefa06b9910461c38e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mayavi/default.nix | 4 ++--
+ pkgs/development/python-modules/metakernel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
-index 169928e48b68..6f13e63b9341 100644
---- a/pkgs/development/python-modules/mayavi/default.nix
-+++ b/pkgs/development/python-modules/mayavi/default.nix
-@@ -4,14 +4,14 @@
+diff --git a/pkgs/development/python-modules/metakernel/default.nix b/pkgs/development/python-modules/metakernel/default.nix
+index b87b87a1e4b8..b07f68401e25 100644
+--- a/pkgs/development/python-modules/metakernel/default.nix
++++ b/pkgs/development/python-modules/metakernel/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "mayavi";
--  version = "4.7.3";
-+  version = "4.7.4";
- 
-   disabled = pythonOlder "3.8";
+   pname = "metakernel";
+-  version = "0.27.5";
++  version = "0.28.1";
  
    src = fetchPypi {
      inherit pname version;
-     extension = "tar.gz";
--    sha256 = "Zw0AI7nNLSNGxFHbm6L2HaI6XfUDOyWuqJy22BuUZPA=";
-+    sha256 = "ec50e7ec6afb0f9224ad1863d104a0d1ded6c8deb13e720652007aaca2303332";
+-    sha256 = "0aqq9zil6h7kxsg3v2008nr6lv47qvcsash8qzmi1xh6r4x606zy";
++    sha256 = "3b57eb7b3b332614dcba1fa53c8cc1253dbccf962b111517ea16cbecce9a11d5";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [ ipykernel ];
