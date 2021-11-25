@@ -1,74 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.seaborn: add missing dependencies
-Date: Thu, 25 Nov 2021 20:54:42 +0000
-Message-ID: <147414.patch.e822c34ff960@nixpkgs.nixlore.dev>
-In-Reply-To: <147414@nixpkgs.nixlore.dev>
-References: <147414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lite-xl: 2.0.1 -> 2.0.3
+Date: Thu, 25 Nov 2021 20:55:04 +0000
+Message-ID: <147335.rc757123371@nixpkgs.nixlore.dev>
+In-Reply-To: <147335.rc756811392@nixpkgs.nixlore.dev>
+References: <147335@nixpkgs.nixlore.dev> <147335.rc756811392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147414/commits/e822c34ff96092aafa25c85ad745b62b1766f3e8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147335#discussion_r757123371
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/seaborn/default.nix        | 30 ++++++++++++-------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/applications/editors/lite-xl/default.nix b/pkgs/applications/editors/lite-xl/default.nix
+> @@ -16,30 +16,18 @@
+> [...]
+> -    sha256 = "sha256-+RbmT6H/5Ldhv3qOClxMjCSGMudbkGtkjo2SpGqExao=";
+> +    sha256 = "sha256-8Hw2zDYynWG/NwxtWgbEVUCzrtRVkOhwtsisURNqUn8=";
+>    };
+>  
+>    patches = [
+> -    # Fixes compatibility with Lua5.2, remove patch when PR merged
+> -    # https://github.com/lite-xl/lite-xl/pull/435
+> -    (fetchpatch {
 
-diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
-index a57acebb4ad2..d1095b199972 100644
---- a/pkgs/development/python-modules/seaborn/default.nix
-+++ b/pkgs/development/python-modules/seaborn/default.nix
-@@ -1,15 +1,19 @@
- { lib
- , buildPythonPackage
--, pythonOlder
- , fetchPypi
--, nose
--, pandas
- , matplotlib
-+, pytestCheckHook
-+, numpy
-+, pandas
-+, pythonOlder
-+, scipy
- }:
- 
- buildPythonPackage rec {
-   pname = "seaborn";
-   version = "0.11.2";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-@@ -17,16 +21,20 @@ buildPythonPackage rec {
-     sha256 = "cf45e9286d40826864be0e3c066f98536982baf701a7caa386511792d61ff4f6";
-   };
- 
--  checkInputs = [ nose ];
--  propagatedBuildInputs = [ pandas matplotlib ];
-+  propagatedBuildInputs = [
-+    matplotlib
-+    numpy
-+    pandas
-+    scipy
-+  ];
- 
--  checkPhase = ''
--    nosetests -v
--  '';
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--  # Computationally very demanding tests
--  doCheck = false;
--  pythonImportsCheck= [ "seaborn" ];
-+  pythonImportsCheck= [
-+    "seaborn"
-+  ];
- 
-   meta = {
-     description = "Statisitical data visualization";
+remove the fetchpatch in the input arguments line 3
