@@ -1,18 +1,15 @@
-From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake8-polyfill: fix build
-Date: Thu, 25 Nov 2021 14:56:14 +0000
-Message-ID: <147332.c979280353@nixpkgs.nixlore.dev>
-In-Reply-To: <147332@nixpkgs.nixlore.dev>
-References: <147332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.httplib2: 0.20.1 -> 0.20.3
+Date: Thu, 25 Nov 2021 15:00:21 +0000
+Message-ID: <147368.c979283197@nixpkgs.nixlore.dev>
+In-Reply-To: <147368@nixpkgs.nixlore.dev>
+References: <147368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147332#issuecomment-979280353
-X-GitHub-Login: AleXoundOS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147368#issuecomment-979283197
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~@arkivm, why not switch to https://github.com/pycqa/flake8-polyfill altogether? Currently specified [homepage](https://gitlab.com/pycqa/flake8-polyfill) states:~~
-> This has migrated to GitHub.com/pycqa/flake8-polyfill
-
-Fresh version builds (https://github.com/AleXoundOS/nixpkgs/commit/42944c204cba81016504e58784fb5160b7e59d42) fine and does not require patching.
+@fabaff I noticed that the `meta.homepage` attribute points to a different [GitHub repo](https://github.com/jcgregorio/httplib2/releases) than where the [source](https://github.com/httplib2/httplib2) is pulled from. The latter repo seems to be unmaintained. Could you update the `homepage` attribute? Doesn't matter for the mergeability of this PR though.
