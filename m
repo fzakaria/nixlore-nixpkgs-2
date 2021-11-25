@@ -1,36 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.pycparser: 2.20 -> 2.21
-Date: Thu, 25 Nov 2021 22:50:14 +0000
-Message-ID: <147426.patch.513147e144d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.pydeck: 0.7.0 -> 0.7.1
+Date: Thu, 25 Nov 2021 22:50:15 +0000
+Message-ID: <147426.patch.b1b1d64f99af@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/513147e144d8fd5b4415304d8831169d707d7004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/b1b1d64f99af31f54a1059eaa38419a207a747aa
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycparser/default.nix | 4 ++--
+ pkgs/development/python-modules/pydeck/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycparser/default.nix b/pkgs/development/python-modules/pycparser/default.nix
-index 5fe7cab1cdb2..c8283f93c512 100644
---- a/pkgs/development/python-modules/pycparser/default.nix
-+++ b/pkgs/development/python-modules/pycparser/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pydeck/default.nix b/pkgs/development/python-modules/pydeck/default.nix
+index 7e95c60be828..6626ee19d920 100644
+--- a/pkgs/development/python-modules/pydeck/default.nix
++++ b/pkgs/development/python-modules/pydeck/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "pycparser";
--  version = "2.20";
-+  version = "2.21";
+   pname = "pydeck";
+-  version = "0.7.0";
++  version = "0.7.1";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2d475327684562c3a96cc71adf7dc8c4f0565175cf86b6d7a404ff4c771f15f0";
-+    sha256 = "e644fdec12f7872f86c58ff790da456218b10f863970249516d60a5eaca77206";
+-    sha256 = "1zi0gqzd0byj16ja74m2dm99a1hmrlhk26y0x7am07vb1d8lvvsy";
++    sha256 = "907601c99f7510e16d27d7cb62bfa145216d166a2b5c9c50cfe2b65b032ebd2e";
    };
  
-   checkPhase = ''
+   pythonImportsCheck = [ "pydeck" ];
