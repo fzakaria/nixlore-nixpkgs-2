@@ -1,19 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Zen tweaks
-Date: Thu, 25 Nov 2021 12:14:59 +0000
-Message-ID: <147232.r815917576@nixpkgs.nixlore.dev>
-In-Reply-To: <147232@nixpkgs.nixlore.dev>
-References: <147232@nixpkgs.nixlore.dev>
+Subject: Re: systemd (pid 1) segfault on nixos-rebuild switch on nixos-unstable, perhaps unmountable mountpoint related?
+Date: Thu, 25 Nov 2021 13:09:29 +0000
+Message-ID: <147103.c979200838@nixpkgs.nixlore.dev>
+In-Reply-To: <147103@nixpkgs.nixlore.dev>
+References: <147103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147232#pullrequestreview-815917576
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147103#issuecomment-979200838
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> As per the stable policy we can't touch systemd until after the release (or so). Lets pick this up after that is done...
 
-The module LGTM 👍
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+This applies to major version bumps, but not minor bumps released in systemd-stable. Also see https://github.com/NixOS/nixpkgs/pull/147354#pullrequestreview-815968147.
