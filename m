@@ -1,38 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.pydmd: 0.3.3 -> 0.4
-Date: Thu, 25 Nov 2021 22:50:17 +0000
-Message-ID: <147426.patch.54322b045b2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.pyfaidx: 0.6.2 -> 0.6.3.1
+Date: Thu, 25 Nov 2021 22:50:18 +0000
+Message-ID: <147426.patch.e5a276ef0ee8@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/54322b045b2cf00b821530026e0b7f4bd31da107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/e5a276ef0ee86b4c9056e188320f010d3a6dfd29
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydmd/default.nix | 4 ++--
+ pkgs/development/python-modules/pyfaidx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydmd/default.nix b/pkgs/development/python-modules/pydmd/default.nix
-index 32f0dde17af8..dd166b78f862 100644
---- a/pkgs/development/python-modules/pydmd/default.nix
-+++ b/pkgs/development/python-modules/pydmd/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/pyfaidx/default.nix b/pkgs/development/python-modules/pyfaidx/default.nix
+index 317691066f47..a50c8accb858 100644
+--- a/pkgs/development/python-modules/pyfaidx/default.nix
++++ b/pkgs/development/python-modules/pyfaidx/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "pydmd";
--  version = "0.3.3";
-+  version = "0.4";
+   pname = "pyfaidx";
+-  version = "0.6.2";
++  version = "0.6.3.1";
  
-   src = fetchFromGitHub {
-     owner = "mathLab";
-     repo = "PyDMD";
-     rev = "v${version}";
--    sha256 = "1516dhmpwi12v9ly9jj18wpz9k696q5k6aamlrbby8wp8smajgrv";
-+    sha256 = "1qwa3dyrrm20x0pzr7rklcw7433fd822n4m8bbbdd7z83xh6xm8g";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d1258f8d053cba0c90fe329254e8ec59eb28b535b48d9d06e8c7f1d74b8e4531";
++    sha256 = "93adf036a75e08dc9b1dcd59de6a4db2f65a48c603edabe2e499764b6535ed50";
    };
  
-   propagatedBuildInputs = [ future numpy scipy matplotlib ];
+   propagatedBuildInputs = [ six ];
