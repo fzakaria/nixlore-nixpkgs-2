@@ -1,40 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.pysam: 0.17.0 -> 0.18.0
-Date: Thu, 25 Nov 2021 22:50:25 +0000
-Message-ID: <147426.patch.e21c4b303660@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.pytest-asyncio: 0.15.1 -> 0.16.0
+Date: Thu, 25 Nov 2021 22:50:26 +0000
+Message-ID: <147426.patch.4b780ecc5d26@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/e21c4b303660322f0fc240f13d800b9b77e39c01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/4b780ecc5d26e7152d48e98499e04a0533cc5985
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysam/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-asyncio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysam/default.nix b/pkgs/development/python-modules/pysam/default.nix
-index 41cdcad20385..2f65aa899e39 100644
---- a/pkgs/development/python-modules/pysam/default.nix
-+++ b/pkgs/development/python-modules/pysam/default.nix
-@@ -15,7 +15,7 @@
- 
+diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
+index 3ec6392f884c..9e09724624c2 100644
+--- a/pkgs/development/python-modules/pytest-asyncio/default.nix
++++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
+@@ -1,13 +1,13 @@
+ { lib, buildPythonPackage, fetchPypi, pytest, isPy3k, isPy35, async_generator }:
  buildPythonPackage rec {
-   pname   = "pysam";
--  version = "0.17.0";
-+  version = "0.18.0";
+   pname = "pytest-asyncio";
+-  version = "0.15.1";
++  version = "0.16.0";
  
-   # Fetching from GitHub instead of PyPi cause the 0.13 src release on PyPi is
-   # missing some files which cause test failures.
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "pysam-developers";
-     repo = "pysam";
-     rev = "v${version}";
--    sha256 = "sha256-RDeBq6pwBGCBNIn8YOPQr96GuL6FKEYeLAPQD6XN0iE=";
-+    sha256 = "042ca27r6634xg2ixgvq1079cp714wmm6ml7bwc1snn0wxxzywfg";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "2564ceb9612bbd560d19ca4b41347b54e7835c2f792c504f698e05395ed63f6f";
++    sha256 = "7496c5977ce88c34379df64a66459fe395cd05543f0a2f837016e7144391fcfb";
    };
  
-   nativeBuildInputs = [ samtools ];
+   buildInputs = [ pytest ]
