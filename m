@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pythonegardia: add patch for search path
-Date: Thu, 25 Nov 2021 23:16:07 +0000
-Message-ID: <147423.merged.1637882167@nixpkgs.nixlore.dev>
-In-Reply-To: <147423@nixpkgs.nixlore.dev>
-References: <147423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.seaborn: add missing dependencies
+Date: Thu, 25 Nov 2021 23:16:23 +0000
+Message-ID: <147414.merged.1637882183@nixpkgs.nixlore.dev>
+In-Reply-To: <147414@nixpkgs.nixlore.dev>
+References: <147414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147414
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed0b3bb0e8858e04e483fde1d3e43a10f1b12112.
+Merged into master as 96cf0b7f273370aaa4cdef40e0282a139170cba3.
