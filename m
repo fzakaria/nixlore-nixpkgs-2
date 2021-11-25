@@ -1,17 +1,27 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citra: add build options
-Date: Thu, 25 Nov 2021 01:33:07 +0000
-Message-ID: <147190.r815483602@nixpkgs.nixlore.dev>
-In-Reply-To: <147190@nixpkgs.nixlore.dev>
-References: <147190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacious: 4.0.5 -> 4.1
+Date: Thu, 25 Nov 2021 02:33:56 +0000
+Message-ID: <147247.rc756531236@nixpkgs.nixlore.dev>
+In-Reply-To: <147247.patch.ee718148c8d8@nixpkgs.nixlore.dev>
+References: <147247@nixpkgs.nixlore.dev> <147247.patch.ee718148c8d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147190#pullrequestreview-815483602
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147247#discussion_r756531236
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/audio/audacious/default.nix b/pkgs/applications/audio/audacious/default.nix
+> @@ -36,6 +36,8 @@ mkDerivation rec {
+>      libopenmpt
+>    ];
+>  
+> +  configureFlags = [ "--disable-gtk" ];
+> +
+>    # Here we build both audacious and audacious-plugins in one
+>    # derivations, since they really expect to be in the same prefix.
 
-Just a few comments 😊
+```suggestion
+  # derivation, since they really expect to be in the same prefix.
+```
