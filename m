@@ -1,25 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/lib: make postFixup more resilient
-Date: Thu, 25 Nov 2021 20:24:12 +0000
-Message-ID: <147304.rc757114947@nixpkgs.nixlore.dev>
-In-Reply-To: <147304.rc756669501@nixpkgs.nixlore.dev>
-References: <147304@nixpkgs.nixlore.dev> <147304.rc756669501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydrus: 462 -> 463
+Date: Thu, 25 Nov 2021 20:25:18 +0000
+Message-ID: <147399.r816282477@nixpkgs.nixlore.dev>
+In-Reply-To: <147399@nixpkgs.nixlore.dev>
+References: <147399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147304#discussion_r757114947
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147399#pullrequestreview-816282477
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/lib/compose.nix b/pkgs/development/haskell-modules/lib/compose.nix
-> @@ -285,7 +285,9 @@ rec {
->      enableLibraryProfiling = false;
->      isLibrary = false;
->      doHaddock = false;
-> -    postFixup = "rm -rf $out/lib $out/nix-support $out/share/doc";
-> +    postFixup = drv.postFixup or "" + ''
-> +      rm -rf $out/lib $out/nix-support $out/share/doc
-> +    '';
+Approved.
 
-fixed ptal
+Reviewed-by: evanjs <evanjs@users.noreply.github.com>
