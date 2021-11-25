@@ -1,41 +1,73 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python2Packages.keyring: drop
-Date: Thu, 25 Nov 2021 16:46:07 +0000
-Message-ID: <147380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python2Packages.keyring: drop
+Date: Thu, 25 Nov 2021 16:46:08 +0000
+Message-ID: <147380.patch.d9823c39ce1a@nixpkgs.nixlore.dev>
+In-Reply-To: <147380@nixpkgs.nixlore.dev>
+References: <147380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147380/commits/d9823c39ce1a0730c633b62c2cd2f96163158985
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 It's not used by any leaf package.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147380
-base-commit: 414a0d6e2347ffa186b966f2253befe074352131
+ pkgs/development/python-modules/keyring/2.nix | 33 -------------------
+ pkgs/top-level/python2-packages.nix           |  2 --
+ 2 files changed, 35 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/keyring/2.nix
+
+diff --git a/pkgs/development/python-modules/keyring/2.nix b/pkgs/development/python-modules/keyring/2.nix
+deleted file mode 100644
+index 553b649b6382..000000000000
+--- a/pkgs/development/python-modules/keyring/2.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib, stdenv, buildPythonPackage, fetchPypi
+-, dbus-python, setuptools-scm, entrypoints, secretstorage
+-, pytest, pytest-flake8 }:
+-
+-buildPythonPackage rec {
+-  pname = "keyring";
+-  version = "18.0.1";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0f58jq58jhfzlhix7x2zz7c4ycdvcs1z3sgs4lkr4xxx680wrmk7";
+-  };
+-
+-  nativeBuildInputs = [ setuptools-scm ];
+-
+-  checkInputs = [ pytest pytest-flake8 ];
+-
+-  propagatedBuildInputs = [ dbus-python entrypoints ] ++ lib.optional stdenv.isLinux secretstorage;
+-
+-  doCheck = !stdenv.isDarwin;
+-
+-  checkPhase = ''
+-    py.test
+-  '';
+-
+-  meta = with lib; {
+-    description = "Store and access your passwords safely";
+-    homepage    = "https://pypi.python.org/pypi/keyring";
+-    license     = licenses.psfl;
+-    maintainers = with maintainers; [ lovek323 orivej ];
+-    platforms   = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index f9f9dc3bdb66..d96d5a4252f7 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -218,8 +218,6 @@ with self; with super; {
+ 
+   jupyter_console = callPackage ../development/python-modules/jupyter_console/5.nix { };
+ 
+-  keyring = callPackage ../development/python-modules/keyring/2.nix { };
+-
+   koji = callPackage ../development/python-modules/koji { };
+ 
+   konfig = callPackage ../development/python-modules/konfig { };
