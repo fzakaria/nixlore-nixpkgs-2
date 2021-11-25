@@ -1,153 +1,174 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] haskell.compiler.ghc*Binary: don't propagate LLVM, use wrapper
-Date: Thu, 25 Nov 2021 13:16:04 +0000
-Message-ID: <147361.patch.579bc49e9485@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] haskell.compiler.ghc*Binary: add all missing runtimeDeps to PATH
+Date: Thu, 25 Nov 2021 13:16:05 +0000
+Message-ID: <147361.patch.5384a35a0c51@nixpkgs.nixlore.dev>
 In-Reply-To: <147361@nixpkgs.nixlore.dev>
 References: <147361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147361/commits/579bc49e9485b337b0b13671fc3e368c6c93483b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147361/commits/5384a35a0c5198e224435b7295b3d273e645243d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copy the approach from the normal GHC derivations for adding an
-`export PATH` into the scripts in `$out/bin` and use it to put the
-specific LLVM version of the binary GHC into its PATH. This will
-prevent the LLVM version of the GHC we are building later to take
-precedence over the LLVM version this GHC needs.
+This brings the binary GHCs on parity with the source built ones in
+terms of the wrapper. The upshot of this is that compiling something
+using the binary GHCs no longer depends on PATH being populated with
+the tools included in stdenv at all. We can even test this by running
+the installCheck with an empty environment (via `env -i`).
 ---
- pkgs/development/compilers/ghc/8.10.2-binary.nix | 16 ++++++++++++++--
- pkgs/development/compilers/ghc/8.10.7-binary.nix | 16 +++++++++++++---
- pkgs/development/compilers/ghc/8.6.5-binary.nix  | 14 +++++++++++++-
- 3 files changed, 40 insertions(+), 6 deletions(-)
+ .../compilers/ghc/8.10.2-binary.nix            | 18 +++++++++++++++---
+ .../compilers/ghc/8.10.7-binary.nix            | 16 +++++++++++++---
+ .../development/compilers/ghc/8.6.5-binary.nix | 16 +++++++++++++---
+ 3 files changed, 41 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-index 93ebca2b6c4a..d610e4bcd8cb 100644
+index d610e4bcd8cb..a29a5b0b5ab6 100644
 --- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
 +++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-@@ -140,6 +140,10 @@ let
+@@ -3,6 +3,8 @@
+ , ncurses5
+ , ncurses6, gmp, libiconv, numactl
+ , llvmPackages
++, coreutils
++, targetPackages
+ 
+   # minimal = true; will remove files that aren't strictly necessary for
+   # regular builds and GHC bootstrapping.
+@@ -140,8 +142,17 @@ let
    libEnvVar = lib.optionalString stdenv.hostPlatform.isDarwin "DY"
      + "LD_LIBRARY_PATH";
  
-+  runtimeDeps = lib.optionals useLLVM [
-+    (lib.getBin llvmPackages.llvm)
-+  ];
-+
+-  runtimeDeps = lib.optionals useLLVM [
++  runtimeDeps = [
++    targetPackages.stdenv.cc
++    targetPackages.stdenv.cc.bintools
++    coreutils # for cat
++  ]
++  ++ lib.optionals useLLVM [
+     (lib.getBin llvmPackages.llvm)
++  ]
++  # On darwin, we need unwrapped bintools as well (for otool)
++  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
++    targetPackages.stdenv.cc.bintools.bintools
+   ];
+ 
  in
+@@ -372,7 +383,6 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-@@ -156,7 +160,6 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ perl ];
-   propagatedBuildInputs =
--    lib.optionals useLLVM [ llvmPackages.llvm ]
-     # Because musl bindists currently provide no way to tell where
-     # libgmp is (see not [musl bindists have no .buildinfo]), we need
-     # to propagate `gmp`, otherwise programs built by this ghc will
-@@ -177,7 +180,7 @@ stdenv.mkDerivation rec {
-     # fixing the above-mentioned release issue,
-     # and for GHC >= 9.* it is not clear as of writing whether that switch
-     # will be made there too.
--    ++ lib.optionals stdenv.hostPlatform.isMusl [ gmp ]; # musl bindist needs this
-+    lib.optionals stdenv.hostPlatform.isMusl [ gmp ]; # musl bindist needs this
- 
-   # Set LD_LIBRARY_PATH or equivalent so that the programs running as part
-   # of the bindist installer can find the libraries they expect.
-@@ -278,6 +281,15 @@ stdenv.mkDerivation rec {
-   # calls install-strip ...
-   dontBuild = true;
- 
-+  # Patch scripts to include runtime dependencies in $PATH.
-+  postInstall = ''
-+    for i in "$out/bin/"*; do
-+      test ! -h "$i" || continue
-+      isScript "$i" || continue
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
-+    done
-+  '';
-+
-   # Apparently necessary for the ghc Alpine (musl) bindist:
-   # When we strip, and then run the
-   #     patchelf --set-rpath "${libPath}:$(patchelf --print-rpath $p)" $p
+   doInstallCheck = true;
+   installCheckPhase = ''
+-    unset ${libEnvVar}
+     # Sanity check, can ghc create executables?
+     cd $TMP
+     mkdir test-ghc; cd test-ghc
+@@ -381,7 +391,9 @@ stdenv.mkDerivation rec {
+       module Main where
+       main = putStrLn \$([|"yes"|])
+     EOF
+-    $out/bin/ghc --make main.hs || exit 1
++    # can't use env -i here because otherwise we don't find -lgmp on musl
++    env ${libEnvVar}= PATH= \
++      $out/bin/ghc --make main.hs || exit 1
+     echo compilation ok
+     [ $(./main) == "yes" ]
+   '';
 diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
-index a8ec751d2d24..b8164ae9f6f3 100644
+index b8164ae9f6f3..7b10f60affda 100644
 --- a/pkgs/development/compilers/ghc/8.10.7-binary.nix
 +++ b/pkgs/development/compilers/ghc/8.10.7-binary.nix
-@@ -155,6 +155,10 @@ let
+@@ -3,6 +3,8 @@
+ , ncurses5
+ , ncurses6, gmp, libiconv, numactl
+ , llvmPackages
++, coreutils
++, targetPackages
+ 
+   # minimal = true; will remove files that aren't strictly necessary for
+   # regular builds and GHC bootstrapping.
+@@ -155,8 +157,17 @@ let
    libEnvVar = lib.optionalString stdenv.hostPlatform.isDarwin "DY"
      + "LD_LIBRARY_PATH";
  
-+  runtimeDeps = lib.optionals useLLVM [
-+    (lib.getBin llvmPackages.llvm)
-+  ];
-+
+-  runtimeDeps = lib.optionals useLLVM [
++  runtimeDeps = [
++    targetPackages.stdenv.cc
++    targetPackages.stdenv.cc.bintools
++    coreutils # for cat
++  ]
++  ++ lib.optionals useLLVM [
+     (lib.getBin llvmPackages.llvm)
++  ]
++  # On darwin, we need unwrapped bintools as well (for otool)
++  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
++    targetPackages.stdenv.cc.bintools.bintools
+   ];
+ 
  in
+@@ -370,7 +381,6 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-@@ -175,9 +179,6 @@ stdenv.mkDerivation rec {
-   #       and update this comment accordingly.
- 
-   nativeBuildInputs = [ perl ];
--  propagatedBuildInputs =
--    lib.optionals useLLVM [ llvmPackages.llvm ]
--    ;
- 
-   # Set LD_LIBRARY_PATH or equivalent so that the programs running as part
-   # of the bindist installer can find the libraries they expect.
-@@ -278,6 +279,15 @@ stdenv.mkDerivation rec {
-   # calls install-strip ...
-   dontBuild = true;
- 
-+  # Patch scripts to include runtime dependencies in $PATH.
-+  postInstall = ''
-+    for i in "$out/bin/"*; do
-+      test ! -h "$i" || continue
-+      isScript "$i" || continue
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
-+    done
-+  '';
-+
-   # Apparently necessary for the ghc Alpine (musl) bindist:
-   # When we strip, and then run the
-   #     patchelf --set-rpath "${libPath}:$(patchelf --print-rpath $p)" $p
+   doInstallCheck = true;
+   installCheckPhase = ''
+-    unset ${libEnvVar}
+     # Sanity check, can ghc create executables?
+     cd $TMP
+     mkdir test-ghc; cd test-ghc
+@@ -379,7 +389,7 @@ stdenv.mkDerivation rec {
+       module Main where
+       main = putStrLn \$([|"yes"|])
+     EOF
+-    $out/bin/ghc --make main.hs || exit 1
++    env -i $out/bin/ghc --make main.hs || exit 1
+     echo compilation ok
+     [ $(./main) == "yes" ]
+   '';
 diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
-index e8ae6761be8d..95b381b955fd 100644
+index 95b381b955fd..22bfae79c0ce 100644
 --- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
 +++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
-@@ -30,6 +30,10 @@ let
+@@ -2,6 +2,8 @@
+ , fetchurl, perl, gcc
+ , ncurses5, ncurses6, gmp, glibc, libiconv
+ , llvmPackages
++, coreutils
++, targetPackages
+ }:
+ 
+ # Prebuilt only does native
+@@ -30,8 +32,17 @@ let
  
    downloadsUrl = "https://downloads.haskell.org/ghc";
  
-+  runtimeDeps = lib.optionals useLLVM [
-+    (lib.getBin llvmPackages.llvm)
-+  ];
-+
+-  runtimeDeps = lib.optionals useLLVM [
++  runtimeDeps = [
++    targetPackages.stdenv.cc
++    targetPackages.stdenv.cc.bintools
++    coreutils # for cat
++  ]
++  ++ lib.optionals useLLVM [
+     (lib.getBin llvmPackages.llvm)
++  ]
++  # On darwin, we need unwrapped bintools as well (for otool)
++  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
++    targetPackages.stdenv.cc.bintools.bintools
+   ];
+ 
  in
+@@ -175,7 +186,6 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-@@ -62,7 +66,6 @@ stdenv.mkDerivation rec {
-     or (throw "cannot bootstrap GHC on this platform"));
- 
-   nativeBuildInputs = [ perl ];
--  propagatedBuildInputs = lib.optionals useLLVM [ llvmPackages.llvm ];
- 
-   # Cannot patchelf beforehand due to relative RPATHs that anticipate
-   # the final install location/
-@@ -130,6 +133,15 @@ stdenv.mkDerivation rec {
-   # calls install-strip ...
-   dontBuild = true;
- 
-+  # Patch scripts to include runtime dependencies in $PATH.
-+  postInstall = ''
-+    for i in "$out/bin/"*; do
-+      test ! -h "$i" || continue
-+      isScript "$i" || continue
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
-+    done
-+  '';
-+
-   # On Linux, use patchelf to modify the executables so that they can
-   # find editline/gmp.
-   postFixup = lib.optionalString stdenv.isLinux ''
+   doInstallCheck = true;
+   installCheckPhase = ''
+-    unset ${libEnvVar}
+     # Sanity check, can ghc create executables?
+     cd $TMP
+     mkdir test-ghc; cd test-ghc
+@@ -184,7 +194,7 @@ stdenv.mkDerivation rec {
+       module Main where
+       main = putStrLn \$([|"yes"|])
+     EOF
+-    $out/bin/ghc --make main.hs || exit 1
++    env -i $out/bin/ghc --make main.hs || exit 1
+     echo compilation ok
+     [ $(./main) == "yes" ]
+   '';
