@@ -1,33 +1,20 @@
-From: "ajs124" <git@ajs124.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] varnish60: 6.0.8 -> 6.0.9
-Date: Thu, 25 Nov 2021 17:04:55 +0000
-Message-ID: <147382.patch.31fdf8b75e8f@nixpkgs.nixlore.dev>
-In-Reply-To: <147382@nixpkgs.nixlore.dev>
-References: <147382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] protoc-gen-go-vtproto: init at 0.2.0
+Date: Thu, 25 Nov 2021 17:06:03 +0000
+Message-ID: <147383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147382/commits/31fdf8b75e8fb9b5593644405d650d0ad8341a6f
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147383
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/varnish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #144449.
 
-diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
-index 3e61e318aca9..5988c3a211e6 100644
---- a/pkgs/servers/varnish/default.nix
-+++ b/pkgs/servers/varnish/default.nix
-@@ -47,8 +47,8 @@ let
- in
- {
-   varnish60 = common {
--    version = "6.0.8";
--    sha256 = "1zk83hfxgjq1d0n4zx86q3f05y9f2zc6a1miz1zcvfa052q4bljx";
-+    version = "6.0.9";
-+    sha256 = "1g0pwyckc0xh6ag6wj082x9wn4q6p6krjgc16fkw1arl71c18wsh";
-   };
-   varnish70 = (common {
-     version = "7.0.1";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147383
+base-commit: f0c8f373767274b79149bb34453043c82fd8229a
