@@ -1,15 +1,20 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.303.1 -> 2.303.3
-Date: Thu, 25 Nov 2021 04:29:05 +0000
-Message-ID: <147327.c978819747@nixpkgs.nixlore.dev>
-In-Reply-To: <147327@nixpkgs.nixlore.dev>
-References: <147327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] yoda: 1.9.2 -> 1.9.3
+Date: Thu, 25 Nov 2021 04:29:22 +0000
+Message-ID: <147331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147327#issuecomment-978819747
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147331
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The built binary works and is the version it's updated to.
+Bot-based backport to `release-21.11`, triggered by a label in #147309.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147331
+base-commit: ac15fee49ccfd0aabfd9751ad68afbda8289b655
