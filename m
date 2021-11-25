@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kubernetes: certmgr.service fails on pre start because of legacy Common Name field
-Date: Tue, 21 Sep 2021 19:25:23 +0000
-Message-ID: <96083.c924315134@nixpkgs.nixlore.dev>
-In-Reply-To: <96083@nixpkgs.nixlore.dev>
-References: <96083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tippecanoe: 1.35.0 -> 1.36.0
+Date: Thu, 25 Nov 2021 20:06:25 +0000
+Message-ID: <96409.c979448764@nixpkgs.nixlore.dev>
+In-Reply-To: <96409@nixpkgs.nixlore.dev>
+References: <96409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96083#issuecomment-924315134
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96409#issuecomment-979448764
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@risicle I've just tried to build tippecanoe on my aarch64 machine and it works just fine. Can we unbroke it on aarch64 and perhaps disable this test on aarch64 to not fail on CI?
