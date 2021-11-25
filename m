@@ -1,40 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python3Packages.scikit-hep-testdata: 0.4.10 -> 0.4.11
-Date: Thu, 25 Nov 2021 22:50:55 +0000
-Message-ID: <147426.patch.eb73d15d3bbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3Packages.scipy: 1.7.1 -> 1.7.3
+Date: Thu, 25 Nov 2021 22:50:56 +0000
+Message-ID: <147426.patch.efc0861b651c@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/eb73d15d3bbf68d5830b955655b3d727867b3535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/efc0861b651c10ffcf574834b54f61773bf35cf6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scikit-hep-testdata/default.nix            | 4 ++--
+ pkgs/development/python-modules/scipy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-index 0f76efe2ea59..d8240fd83333 100644
---- a/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-+++ b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+index 2e19d2d42042..9c3b28e0a9ac 100644
+--- a/pkgs/development/python-modules/scipy/default.nix
++++ b/pkgs/development/python-modules/scipy/default.nix
+@@ -15,11 +15,11 @@
  
  buildPythonPackage rec {
-   pname = "scikit-hep-testdata";
--  version = "0.4.10";
-+  version = "0.4.11";
-   format = "pyproject";
+   pname = "scipy";
+-  version = "1.7.1";
++  version = "1.7.3";
  
-   # fetch from github as we want the data files
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "scikit-hep";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0x6ba02f3sba9341nhyg9jdcbl9c1h880d8m75ybdpbn7zlaya1d";
-+    sha256 = "18r5nk8d5y79ihzjkjm5l0hiw2sjgj87px7vwb0bxbs73f5v353b";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6b47d5fa7ea651054362561a28b1ccc8da9368a39514c1bbf6c0977a1c376764";
++    sha256 = "ab5875facfdef77e0a47d5fd39ea178b58e60e454a4c85aa1e52fcb80db7babf";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ cython gfortran pythran ];
