@@ -1,37 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.pymongo: 3.12.0 -> 3.12.1
-Date: Thu, 25 Nov 2021 22:50:23 +0000
-Message-ID: <147426.patch.3397bdbeed76@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.pymunk: 6.2.0 -> 6.2.1
+Date: Thu, 25 Nov 2021 22:50:24 +0000
+Message-ID: <147426.patch.435d2e1037dd@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/3397bdbeed76f163a6ba847dd7612bc9df55bd79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/435d2e1037ddba14da950ad9c7f1120584cf0666
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymongo/default.nix | 4 ++--
+ pkgs/development/python-modules/pymunk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
-index 0d18175d7e6d..6b627ca672ff 100644
---- a/pkgs/development/python-modules/pymongo/default.nix
-+++ b/pkgs/development/python-modules/pymongo/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/development/python-modules/pymunk/default.nix b/pkgs/development/python-modules/pymunk/default.nix
+index 4d8dbee2c2e7..c98fb6dddcf8 100644
+--- a/pkgs/development/python-modules/pymunk/default.nix
++++ b/pkgs/development/python-modules/pymunk/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "pymongo";
--  version = "3.12.0";
-+  version = "3.12.1";
-   disabled = pythonOlder "3.6";
+   pname = "pymunk";
+-  version = "6.2.0";
++  version = "6.2.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-uI0XQhWbyToHhzP5eJ9WPO8m9eNw66gQR2pxqpjl+8I=";
-+    sha256 = "704879b6a54c45ad76cea7c6789c1ae7185050acea7afd15b58318fa1932ed45";
+     extension = "zip";
+-    sha256 = "1r3jfjg4cpdilrmlyml514hqmjgabyrrs4cvmdr56rylg1sp4gf3";
++    sha256 = "18ae0f83ec2dc20892b98c84127ce9149ab40fa3c3120097377e1506884b27b8";
    };
  
-   # Tests call a running mongodb instance
+   propagatedBuildInputs = [ cffi ];
