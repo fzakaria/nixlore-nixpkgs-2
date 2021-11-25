@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ArchiSteamFarm: fix build
-Date: Thu, 25 Nov 2021 07:11:30 +0000
-Message-ID: <147322.merged.1637824290@nixpkgs.nixlore.dev>
-In-Reply-To: <147322@nixpkgs.nixlore.dev>
-References: <147322@nixpkgs.nixlore.dev>
+Subject: Re: investigate using jdupes/fdupes to reduce package sizes
+Date: Thu, 25 Nov 2021 07:11:39 +0000
+Message-ID: <147329.c978896212@nixpkgs.nixlore.dev>
+In-Reply-To: <147329@nixpkgs.nixlore.dev>
+References: <147329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147322
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147329#issuecomment-978896212
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa0945dc719928decac34a0f29b9503ebaf7e5ab.
+See also https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/filesystems/rdfind/default.nix
