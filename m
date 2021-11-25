@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.*: disable useLLVM also for SPARC and PowerPC
-Date: Thu, 25 Nov 2021 20:20:03 +0000
-Message-ID: <147409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.*: disable useLLVM also for SPARC and PowerPC
+Date: Thu, 25 Nov 2021 20:20:04 +0000
+Message-ID: <147409.patch.38f4c87e6484@nixpkgs.nixlore.dev>
+In-Reply-To: <147409@nixpkgs.nixlore.dev>
+References: <147409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147409/commits/38f4c87e6484a8156fb2d36207cd14ce6980e3e2
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,33 +17,82 @@ SPARC seems to be untested atm) and may have issues. In such cases being
 able to fallback to -fllvm without rebuilding the compiler could be
 useful. OTOH GHC will default to -fasm and the backends probably work
 well enough in most cases.
-
-What do you think?
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147409
-base-commit: 7ee7afedc8c1469c07fda990996c3126f77854d0
+ pkgs/development/compilers/ghc/8.10.7.nix | 4 +++-
+ pkgs/development/compilers/ghc/8.8.4.nix  | 4 +++-
+ pkgs/development/compilers/ghc/9.0.1.nix  | 4 +++-
+ pkgs/development/compilers/ghc/9.2.1.nix  | 2 ++
+ pkgs/development/compilers/ghc/head.nix   | 2 ++
+ 5 files changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index bfcd53141fa0..fa419c241967 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -11,7 +11,9 @@
+ , # GHC can be built with system libffi or a bundled one.
+   libffi ? null
+ 
+-, useLLVM ? !stdenv.targetPlatform.isx86
++, useLLVM ? !(stdenv.targetPlatform.isx86
++              || stdenv.targetPlatform.isPowerPC
++              || stdenv.targetPlatform.isSparc)
+ , # LLVM is conceptually a run-time-only depedendency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+   # build-time dependency too.
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index c3efc2f2a7ba..b855ac2f2885 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -10,7 +10,9 @@
+ , # GHC can be built with system libffi or a bundled one.
+   libffi ? null
+ 
+-, useLLVM ? !stdenv.targetPlatform.isx86
++, useLLVM ? !(stdenv.targetPlatform.isx86
++              || stdenv.targetPlatform.isPowerPC
++              || stdenv.targetPlatform.isSparc)
+ , # LLVM is conceptually a run-time-only depedendency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+   # build-time dependency too.
+diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
+index e7da05871070..a7382265234c 100644
+--- a/pkgs/development/compilers/ghc/9.0.1.nix
++++ b/pkgs/development/compilers/ghc/9.0.1.nix
+@@ -12,7 +12,9 @@
+ , # GHC can be built with system libffi or a bundled one.
+   libffi ? null
+ 
+-, useLLVM ? !stdenv.targetPlatform.isx86
++, useLLVM ? !(stdenv.targetPlatform.isx86
++              || stdenv.targetPlatform.isPowerPC
++              || stdenv.targetPlatform.isSparc)
+ , # LLVM is conceptually a run-time-only depedendency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+   # build-time dependency too.
+diff --git a/pkgs/development/compilers/ghc/9.2.1.nix b/pkgs/development/compilers/ghc/9.2.1.nix
+index 2401a8900530..248ca01e9a8f 100644
+--- a/pkgs/development/compilers/ghc/9.2.1.nix
++++ b/pkgs/development/compilers/ghc/9.2.1.nix
+@@ -13,6 +13,8 @@
+   libffi ? null
+ 
+ , useLLVM ? !(stdenv.targetPlatform.isx86
++              || stdenv.targetPlatform.isPowerPC
++              || stdenv.targetPlatform.isSparc
+               || (stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isDarwin))
+ , # LLVM is conceptually a run-time-only depedendency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 5be02df13b4a..091c55570cc2 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -18,6 +18,8 @@
+ , elfutils # for DWARF support
+ 
+ , useLLVM ? !(stdenv.targetPlatform.isx86
++              || stdenv.targetPlatform.isPowerPC
++              || stdenv.targetPlatform.isSparc
+               || (stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isDarwin))
+ , # LLVM is conceptually a run-time-only depedendency, but for
+   # non-x86, we need LLVM to bootstrap later stages, so it becomes a
