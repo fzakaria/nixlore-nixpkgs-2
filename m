@@ -1,26 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_13.libcxx: fix darwin build
-Date: Thu, 25 Nov 2021 18:21:03 +0000
-Message-ID: <147289.rc757078125@nixpkgs.nixlore.dev>
-In-Reply-To: <147289.rc757050103@nixpkgs.nixlore.dev>
-References: <147289@nixpkgs.nixlore.dev> <147289.rc757050103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-eval-jobs: switch to nix stable
+Date: Thu, 25 Nov 2021 18:26:51 +0000
+Message-ID: <147387.r816239051@nixpkgs.nixlore.dev>
+In-Reply-To: <147387@nixpkgs.nixlore.dev>
+References: <147387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147289#discussion_r757078125
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147387#pullrequestreview-816239051
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
-> @@ -247,11 +247,18 @@ let
->                 else stdenv;
->      };
->  
-> -    libcxxabi = callPackage ./libcxxabi {
-> -      inherit llvm_meta;
-> -      stdenv = if stdenv.hostPlatform.useLLVM or false
-> +    libcxxabi = let
-> +      stdenv_ = if stdenv.hostPlatform.useLLVM or false
+Approved.
 
-Hmm, I guess leave it if you've tested it on Darwin anyway?
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
