@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-httpauth: 4.4.0 -> 4.5.0
-Date: Wed, 24 Nov 2021 23:46:15 +0000
-Message-ID: <145054.merged.1637797575@nixpkgs.nixlore.dev>
-In-Reply-To: <145054@nixpkgs.nixlore.dev>
-References: <145054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] meson: 0.57.1 -> 0.60.3, gst-plugins-base 1.18.4 -> 1.18.5
+Date: Thu, 25 Nov 2021 08:06:54 +0000
+Message-ID: <144779.c978928992@nixpkgs.nixlore.dev>
+In-Reply-To: <144779@nixpkgs.nixlore.dev>
+References: <144779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145054
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144779#issuecomment-978928992
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36a49b67d05987d9134b3b727badab53a1b57fa4.
+Yes in principle, but it's a matter of priorities / time.  I know of two similar feature-jobsets that were paused in the past couple weeks due to Hydra being overloaded a bit.  (It's quite common at periods around forking a release.)
