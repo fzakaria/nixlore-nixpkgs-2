@@ -1,17 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ArchiSteamFarm: fix build
-Date: Thu, 25 Nov 2021 03:34:43 +0000
-Message-ID: <147322.r815529537@nixpkgs.nixlore.dev>
-In-Reply-To: <147322@nixpkgs.nixlore.dev>
-References: <147322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radeontop: 1.3 -> 1.4
+Date: Thu, 25 Nov 2021 03:35:20 +0000
+Message-ID: <147268.merged.1637811320@nixpkgs.nixlore.dev>
+In-Reply-To: <147268@nixpkgs.nixlore.dev>
+References: <147268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147322#pullrequestreview-815529537
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147268
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: VergeDX <VergeDX@users.noreply.github.com>
+Merged into master as 6182b708a8841c6bf61fb12bd97949b746f8663e.
