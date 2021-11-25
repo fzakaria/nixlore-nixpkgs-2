@@ -1,17 +1,27 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "arthurl" <arthurl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Teapot, a compact, type-safe, 3D spreadsheet
-Date: Thu, 25 Nov 2021 17:00:20 +0000
-Message-ID: <147213.c979361280@nixpkgs.nixlore.dev>
-In-Reply-To: <147213@nixpkgs.nixlore.dev>
-References: <147213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add "Lightweight Music Server" application + service
+Date: Thu, 25 Nov 2021 17:09:12 +0000
+Message-ID: <147206.rc757048992@nixpkgs.nixlore.dev>
+In-Reply-To: <147206.rc756061652@nixpkgs.nixlore.dev>
+References: <147206@nixpkgs.nixlore.dev> <147206.rc756061652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147213#issuecomment-979361280
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147206#discussion_r757048992
+X-GitHub-Login: arthurl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the deb working successfully (even created a desktop entry for the GUI client, although no icon).
+> diff --git a/nixos/modules/services/misc/lms.nix b/nixos/modules/services/misc/lms.nix
+> @@ -0,0 +1,234 @@
+> [...]
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.lms;
+> +in
+> +{
+> +  options.services.lms = {
+> +    enable = mkEnableOption "LMS (Lightweight Music Server). A self-hosted, music streaming server.";
 
-I'm going to keep trying with the source today (it is an issue regarding mbslen not being recognized), but if I can't get that, then I will post the working one.
+Changed.
