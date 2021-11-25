@@ -1,18 +1,26 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd (pid 1) segfault on nixos-rebuild switch on nixos-unstable, perhaps unmountable mountpoint related?
-Date: Thu, 25 Nov 2021 11:42:35 +0000
-Message-ID: <147103.c979133246@nixpkgs.nixlore.dev>
-In-Reply-To: <147103@nixpkgs.nixlore.dev>
-References: <147103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tensorflow: 2.4.2 -> 2.7.0
+Date: Thu, 25 Nov 2021 11:51:58 +0000
+Message-ID: <147081.rc756822504@nixpkgs.nixlore.dev>
+In-Reply-To: <147081.patch.148be0ecca65@nixpkgs.nixlore.dev>
+References: <147081@nixpkgs.nixlore.dev> <147081.patch.148be0ecca65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147103#issuecomment-979133246
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147081#discussion_r756822504
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As per the stable policy we can't touch systemd until after the release (or so). Lets pick this up after that is done...
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -28,7 +28,7 @@
+>  , avx2Support  ? stdenv.hostPlatform.avx2Support
+>  , fmaSupport   ? stdenv.hostPlatform.fmaSupport
+>  # Darwin deps
+> -, Foundation, Security
+> +, Foundation, Security, cctools, llvmPackages_11
+>  }:
+>  
+>  assert cudaSupport -> cudatoolkit != null
 
-Oh.
-I can agree we don't want the rebase, but surely we want the fix patch? pid1 crash means people losing access to remote systems... I'll definitely be running with the patch on my system so I don't really care but it doesn't seem optimal.
+Those packages are never null unless you override them to null. Also this hides bugs and typos.
