@@ -1,34 +1,47 @@
 From: "Alexander Nortung" <alex_nortung@live.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] indicator-sound-switcher: etc
-Date: Thu, 25 Nov 2021 20:45:39 +0000
-Message-ID: <147413.patch.ef41f3e0adb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] indicator-sound-switcher: etc
+Date: Thu, 25 Nov 2021 20:45:40 +0000
+Message-ID: <147413.patch.bea5657702b7@nixpkgs.nixlore.dev>
 In-Reply-To: <147413@nixpkgs.nixlore.dev>
 References: <147413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147413/commits/ef41f3e0adb47a40b6b54be8d9d9a8141d73beaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147413/commits/bea5657702b7ab7fba6aaac1d518ed7ceb8bcfed
 X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removed redundant let in
-
-Co-authored-by: legendofmiracles <30902201+legendofmiracles@users.noreply.github.com>
+Using substituteInPlace instead of prefixing libpulseaudio to the LD_LIBRARY_PATH
 ---
- pkgs/applications/audio/indicator-sound-switcher/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ .../audio/indicator-sound-switcher/default.nix         | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/audio/indicator-sound-switcher/default.nix b/pkgs/applications/audio/indicator-sound-switcher/default.nix
-index ae786757c125..d7c4a16c531d 100644
+index d7c4a16c531d..25d6bb0ae7de 100644
 --- a/pkgs/applications/audio/indicator-sound-switcher/default.nix
 +++ b/pkgs/applications/audio/indicator-sound-switcher/default.nix
-@@ -13,8 +13,6 @@
- , gdk-pixbuf
- }:
+@@ -23,6 +23,12 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "APU8Y0xUhRd9RbMSG9TD0TBvFLu/VlLGauf56z8gZDw=";
+   };
  
--let
--in
- python3Packages.buildPythonApplication rec {
-   pname = "indicator-sound-switcher";
-   version = "2.3.6";
++  postPatch = ''
++    ls -lah lib
++    substituteInPlace lib/indicator_sound_switcher/lib_pulseaudio.py \
++      --replace "CDLL('libpulse.so.0')" "CDLL('${libpulseaudio}/lib/libpulse.so')"
++  '';
++
+   nativeBuildInputs = [
+     gettext
+     intltool
+@@ -46,10 +52,6 @@ python3Packages.buildPythonApplication rec {
+     keybinder3
+   ];
+ 
+-  makeWrapperArgs = [
+-    "--prefix LD_LIBRARY_PATH : ${libpulseaudio}/lib"
+-  ];
+-
+   meta = with lib; {
+     description = "Sound input/output selector indicator for Linux";
+     homepage = "https://yktoo.com/en/software/sound-switcher-indicator/";
