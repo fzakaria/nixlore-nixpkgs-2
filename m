@@ -1,31 +1,56 @@
-From: "ajs124" <git@ajs124.de>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] php80Extensions.xmlreader: fix build
-Date: Thu, 25 Nov 2021 20:41:16 +0000
-Message-ID: <147411.patch.4e9870ffa2a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] php81Extensions.tokenizer: fix build
+Date: Thu, 25 Nov 2021 20:41:17 +0000
+Message-ID: <147411.patch.2dbf96e7cc59@nixpkgs.nixlore.dev>
 In-Reply-To: <147411@nixpkgs.nixlore.dev>
 References: <147411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147411/commits/4e9870ffa2a43e6538a31301c3e2cc50193a1f43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147411/commits/2dbf96e7cc594162706e88e01f406e27ca8ebd82
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cede244af9bbda364b2f27892984d78923d5a6ed)
+(cherry picked from commit cf7f4c058e822ee8eeaa2120c45f04b5b460a5db)
 ---
- pkgs/top-level/php-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../interpreters/php/fix-tokenizer-php81.patch       | 12 ++++++++++++
+ pkgs/top-level/php-packages.nix                      |  6 +++++-
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/interpreters/php/fix-tokenizer-php81.patch
 
+diff --git a/pkgs/development/interpreters/php/fix-tokenizer-php81.patch b/pkgs/development/interpreters/php/fix-tokenizer-php81.patch
+new file mode 100644
+index 000000000000..b43eeefa3c28
+--- /dev/null
++++ b/pkgs/development/interpreters/php/fix-tokenizer-php81.patch
+@@ -0,0 +1,12 @@
++diff --git a/ext/tokenizer/Makefile.frag b/ext/tokenizer/Makefile.frag
++index 745cbfce91..07bace6022 100644
++--- a/ext/tokenizer/Makefile.frag
+++++ b/ext/tokenizer/Makefile.frag
++@@ -1,5 +1,5 @@
++-$(top_srcdir)/ext/tokenizer/tokenizer_data.c: $(top_srcdir)/Zend/zend_language_parser.y
+++$(top_srcdir)/tokenizer_data.c: $(top_srcdir)/../../Zend/zend_language_parser.y
++ 	@if test ! -z "$(PHP)"; then \
++ 		$(PHP) $(srcdir)/tokenizer_data_gen.php; \
++ 	fi;
++-$(builddir)/tokenizer.lo: $(top_srcdir)/Zend/zend_language_parser.c $(top_srcdir)/Zend/zend_language_scanner.c
+++$(builddir)/tokenizer.lo: $(top_srcdir)/../../Zend/zend_language_parser.c $(top_srcdir)/../../Zend/zend_language_scanner.c
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index e8baa541f3b1..6426b7846f5d 100644
+index 6426b7846f5d..f26fb015e605 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -565,6 +565,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -543,7 +543,11 @@ lib.makeScope pkgs.newScope (self: with self; {
+         { name = "sysvsem"; }
+         { name = "sysvshm"; }
+         { name = "tidy"; configureFlags = [ "--with-tidy=${html-tidy}" ]; doCheck = false; }
+-        { name = "tokenizer"; }
++        {
++          name = "tokenizer";
++          patches = lib.optional (lib.versionAtLeast php.version "8.1")
++            ../development/interpreters/php/fix-tokenizer-php81.patch;
++        }
+         {
+           name = "wddx";
            buildInputs = [ libxml2 ];
-           internalDeps = [ php.extensions.dom ];
-           NIX_CFLAGS_COMPILE = [ "-I../.." "-DHAVE_DOM" ];
-+          doCheck = false;
-           configureFlags = [ "--enable-xmlreader" ]
-             # Required to build on darwin.
-             ++ lib.optionals (lib.versionOlder php.version "7.4") [ "--with-libxml-dir=${libxml2.dev}" ];
