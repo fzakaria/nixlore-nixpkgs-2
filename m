@@ -1,39 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.requests-kerberos: 0.12.0 -> 0.13.0
-Date: Thu, 25 Nov 2021 22:50:45 +0000
-Message-ID: <147426.patch.b3b33e4882a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.rfc6555: 0.0.0 -> 0.1.0
+Date: Thu, 25 Nov 2021 22:50:46 +0000
+Message-ID: <147426.patch.c5405da7dc22@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/b3b33e4882a3614b15a96a34f7211d766983f61b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/c5405da7dc2285cff56dc1495fc3b754be751ee2
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/requests-kerberos/default.nix | 4 ++--
+ pkgs/development/python-modules/rfc6555/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-kerberos/default.nix b/pkgs/development/python-modules/requests-kerberos/default.nix
-index 0a023dab8714..37455d8f78b7 100644
---- a/pkgs/development/python-modules/requests-kerberos/default.nix
-+++ b/pkgs/development/python-modules/requests-kerberos/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/rfc6555/default.nix b/pkgs/development/python-modules/rfc6555/default.nix
+index 4e47915bdf76..e38ad9c2a337 100644
+--- a/pkgs/development/python-modules/rfc6555/default.nix
++++ b/pkgs/development/python-modules/rfc6555/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "requests-kerberos";
--  version = "0.12.0";
-+  version = "0.13.0";
+   pname = "rfc6555";
+-  version = "0.0.0";
++  version = "0.1.0";
  
-   # tests are not present in the PyPI version
-   src = fetchFromGitHub {
-     owner = "requests";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1qw96aw84nljh9cip372mfv50p1yyirfgigavvavgpc3c5g278s6";
-+    sha256 = "0yvfg2cj3d10l8fd8kyal4hmpd7fd1c3bca13cj9ril5l573in76";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "05sjrd6jc0sdvx0z7d3llk82rx366jlmc7ijam0nalsv66hbn70r";
++    sha256 = "123905b8f68e2bec0c15f321998a262b27e2eaadea29a28bd270021ada411b67";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = with pythonPackages; [ selectors2 ];
