@@ -1,15 +1,16 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: switch from 14.x to 16.x to keep up with the lts release
-Date: Thu, 25 Nov 2021 13:50:21 +0000
-Message-ID: <142915.c979231551@nixpkgs.nixlore.dev>
-In-Reply-To: <142915@nixpkgs.nixlore.dev>
-References: <142915@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 107: mitmproxy-6.0.2: 1 advisory [9.8]
+Date: Thu, 25 Nov 2021 15:19:01 +0000
+Message-ID: <142997.c979296825@nixpkgs.nixlore.dev>
+In-Reply-To: <142997@nixpkgs.nixlore.dev>
+References: <142997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142915#issuecomment-979231551
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142997#issuecomment-979296825
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed, node16 fails to build on aarch64-darwin. @marsam is this normal or is this just a transitive failure ? (no worries if you don't know). Given that nixos supports darwin on tier1, we can't just merge this then ? (let me know if I'm wrong).
+Upstream doesn't provide any patches for version 6: https://github.com/mitmproxy/mitmproxy/security/advisories/GHSA-22gh-3r9q-xf38
+Probably not worth it to bump on the stable release?
