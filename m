@@ -1,15 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd (pid 1) segfault on nixos-rebuild switch on nixos-unstable, perhaps unmountable mountpoint related?
-Date: Thu, 25 Nov 2021 11:34:25 +0000
-Message-ID: <147103.c979127653@nixpkgs.nixlore.dev>
-In-Reply-To: <147103@nixpkgs.nixlore.dev>
-References: <147103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citra: add build options
+Date: Thu, 25 Nov 2021 11:34:34 +0000
+Message-ID: <147190.c979127745@nixpkgs.nixlore.dev>
+In-Reply-To: <147190@nixpkgs.nixlore.dev>
+References: <147190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147103#issuecomment-979127653
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147190#issuecomment-979127745
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per the stable policy we can't touch systemd until after the release (or so). Lets pick this up after that is done...
+Done.
+What about the remaining questions? (If the defaults are ok, the overkill assert, whether `libusb` is devendored, and the breaking change)
