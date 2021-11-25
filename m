@@ -1,36 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.qtconsole: 5.1.1 -> 5.2.1
-Date: Thu, 25 Nov 2021 22:50:40 +0000
-Message-ID: <147426.patch.f72419a917c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.r2pipe: 1.6.4 -> 1.6.5
+Date: Thu, 25 Nov 2021 22:50:41 +0000
+Message-ID: <147426.patch.8c47bfd53353@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/f72419a917c1128cae189278f160b15388547c0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/8c47bfd533535b20fc5bc2b673b5a54e3e39bc5b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qtconsole/default.nix | 4 ++--
+ pkgs/development/python-modules/r2pipe/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtconsole/default.nix b/pkgs/development/python-modules/qtconsole/default.nix
-index 9d6a483071be..b56e80eb80c7 100644
---- a/pkgs/development/python-modules/qtconsole/default.nix
-+++ b/pkgs/development/python-modules/qtconsole/default.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/development/python-modules/r2pipe/default.nix b/pkgs/development/python-modules/r2pipe/default.nix
+index 1d7b4e95e854..7498c9c1e0f2 100644
+--- a/pkgs/development/python-modules/r2pipe/default.nix
++++ b/pkgs/development/python-modules/r2pipe/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "qtconsole";
--  version = "5.1.1";
-+  version = "5.2.1";
+   pname = "r2pipe";
+-  version = "1.6.4";
++  version = "1.6.5";
+ 
+   postPatch = let
+     r2lib = "${lib.getOutput "lib" radare2}/lib";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "bbc34bca14f65535afcb401bc74b752bac955e5313001ba640383f7e5857dc49";
-+    sha256 = "bb3b9f0d674055e627c1097779c0d5e028176706d3b6be39cf52235f6ddcc88e";
+-    sha256 = "a79877781b8e8e9bd5612faebd3991d75d7189f2941021d2adea9b4b4c5b9b7b";
++    sha256 = "512d2aca27c4515e55743852e0ab227190739d9595d2c4b6ae97b23d1a2bdd26";
    };
  
-   checkInputs = [ nose ] ++ lib.optionals isPy27 [mock];
+   # Tiny sanity check to make sure r2pipe finds radare2 (since r2pipe doesn't
