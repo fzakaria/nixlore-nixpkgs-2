@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: include and utilize systemd service from upstream
-Date: Thu, 25 Nov 2021 03:30:36 +0000
-Message-ID: <147305.rc756547585@nixpkgs.nixlore.dev>
-In-Reply-To: <147305.rc756537868@nixpkgs.nixlore.dev>
-References: <147305@nixpkgs.nixlore.dev> <147305.rc756537868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: fix build
+Date: Thu, 25 Nov 2021 03:34:43 +0000
+Message-ID: <147322.r815529537@nixpkgs.nixlore.dev>
+In-Reply-To: <147322@nixpkgs.nixlore.dev>
+References: <147322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147305#discussion_r756547585
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147322#pullrequestreview-815529537
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
-> @@ -1,8 +1,16 @@
-> [...]
-> +  dist = fetchFromGitHub {
-> +    owner = "caddyserver";
-> +    repo = "dist";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-EXs+LNb87RWkmSWvs8nZIVqRJMutn+ntR241gqI7CUg=";
-> +  };
-> +in
->  buildGoModule rec {
+Approved.
 
-Good catch. Thanks!
+Reviewed-by: VergeDX <VergeDX@users.noreply.github.com>
