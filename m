@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jperras" <jperras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nzbget: add declarative configuration
-Date: Thu, 18 Nov 2021 14:49:53 +0000
-Message-ID: <134252.rc752316154@nixpkgs.nixlore.dev>
-In-Reply-To: <134252.rc689649299@nixpkgs.nixlore.dev>
-References: <134252@nixpkgs.nixlore.dev> <134252.rc689649299@nixpkgs.nixlore.dev>
+Subject: Re: macOS BigSur: libresolv: 'dnsinfo.h' file not found
+Date: Thu, 25 Nov 2021 17:09:32 +0000
+Message-ID: <134292.c979366268@nixpkgs.nixlore.dev>
+In-Reply-To: <134292@nixpkgs.nixlore.dev>
+References: <134292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134252#discussion_r752316154
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134292#issuecomment-979366268
+X-GitHub-Login: jperras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nzbget.nix b/nixos/modules/services/misc/nzbget.nix
-> @@ -64,10 +96,27 @@ in
-> [...]
->        ];
-> -      preStart = ''
-> +      preStart = if cfg.declarativeConfig == null then ''
->          if [ ! -f ${configFile} ]; then
->            ${pkgs.coreutils}/bin/install -m 0700 ${pkg}/share/nzbget/nzbget.conf ${configFile}
->          fi
-> +      '' else ''
-> +        set -u
-
-No problem at all. Please never hesitate to ask in this community! I'm glad I could help.
+Also happening on Monterey (`12.0.1`) on an M1.
