@@ -1,116 +1,236 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] pkgs/development: switch to fetchFromGitHub part 3
-Date: Wed, 24 Nov 2021 23:38:50 +0000
-Message-ID: <143870.c978468128@nixpkgs.nixlore.dev>
-In-Reply-To: <143870@nixpkgs.nixlore.dev>
-References: <143870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OpenJDK: expose more versions
+Date: Thu, 25 Nov 2021 02:37:33 +0000
+Message-ID: <143836.c978769176@nixpkgs.nixlore.dev>
+In-Reply-To: <143836@nixpkgs.nixlore.dev>
+References: <143836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870#issuecomment-978468128
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143836#issuecomment-978769176
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+Result of `nixpkgs-review pr 143836` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 143870` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  13 packages marked as broken and skipped:
 
-  5 packages failed to build and are new build failures:
+- gscan2pdf
+- impressive
+- jboss
+- octave-jit
+- odpdown
+- openfire
+- picolisp
+- plm
+- portmod
+- python38Packages.skein
+- python39Packages.skein
+- shattered-pixel-dungeon
+- vuze
 
-- ocamlPackages.eliom: log was empty
-- ocamlPackages.js_of_ocaml-tyxml: log was empty
-- ocamlPackages.ocsigen-start: log was empty
-- ocamlPackages.ocsigen-toolkit: log was empty
-- ocamlPackages.reactivedata: log was empty
+  4 packages failed to build:
 
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
+- dcs
+- librsb
+- python38Packages.hydra
+- scenic-view
 
-ocamlPackages.eliom:
+  137 packages built:
 
-warning: unclear-gpl
-`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+- ammonite (ammonite_2_13)
+- ammonite_2_12
+- apkleaks
+- apksigcopier
+- apktool
+- asciidoc-full-with-plugins
+- asciidoctorj
+- aspectj
+- astrolabe-generator
+- awstats
+- axis2
+- basex
+- bfg-repo-cleaner
+- bftools
+- bloop
+- boot
+- briss
+- cfr
+- clooj
+- closurecompiler
+- confluent-platform
+- davmail
+- ditaa
+- domination
+- emem
+- emscripten
+- epubcheck
+- ergo
+- exhibitor
+- fabric-installer
+- fdroidserver
+- flink
+- flyway
+- frostwire
+- gama
+- geoipjava
+- global-platform-pro
+- gogui
+- google-java-format
+- gpsprune
+- gradle (gradle_7)
+- groove
+- groovy
+- haskellPackages.hzk
+- haxePackages.hxjava
+- hsqldb
+- html5validator
+- hydraAntLogger
+- jadx
+- jameica
+- java-language-server
+- jbang
+- jd-gui
+- jdiskreport
+- jedit
+- jenkins
+- jflex
+- jing (jing-trang)
+- jmeter
+- jmusicbot
+- jruby
+- jsvc
+- jugglinglab
+- key
+- kotlin
+- kotlin-native
+- leiningen
+- liquibase
+- logisim
+- logisim-evolution
+- lombok
+- lumo
+- ma1sd
+- macse
+- mars-mips
+- maven (maven3)
+- micronaut
+- minc_widgets
+- minecraft-server
+- mkgmap
+- mkgmap-splitter
+- msgviewer
+- octave
+- octaveFull
+- opa
+- optifine
+- papermc
+- pdftk
+- perl532Packages.NetZooKeeper
+- perl534Packages.NetZooKeeper
+- picard-tools
+- plantuml
+- plantuml-server
+- prometheus-jmx-httpserver
+- python38Packages.omegaconf
+- python38Packages.pytm
+- python38Packages.sphinxcontrib-plantuml
+- python39Packages.hydra
+- python39Packages.omegaconf
+- python39Packages.pytm
+- python39Packages.sphinxcontrib-plantuml
+- quantomatic
+- rascal
+- riemann
+- saxon
+- saxon-he
+- saxonb (saxonb_8_8)
+- saxonb_9_1
+- sbt (simpleBuildTool)
+- sbt-extras
+- sbt-with-scala-native
+- selendroid
+- selenium-server-standalone
+- seyren
+- snpeff
+- solr
+- sonar-scanner-cli
+- sourcetrail
+- spring-boot-cli
+- sshoogr
+- storm
+- subgit
+- subsonic
+- swingsane
+- tabula
+- tabula-java
+- tomcat-native
+- tomcat_connectors
+- umlet
+- varscan
+- vassal
+- visualvm
+- weka
+- xmloscopy
+- yuicompressor
+- zipkin
+- zookeeper_mt
 
-Near pkgs/development/ocaml-modules/eliom/default.nix:54:5:
+Failed build details
 ```
-   |
-54 |     license = lib.licenses.lgpl21;
-   |     ^
+error: builder for '/nix/store/80r752dv2qfwm8alnajn1n5a4mdmghaf-scenic-view-11.0.2.drv' failed with exit code 1;
+       last 10 log lines:
+       >
+       > You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+       >
+       > See https://docs.gradle.org/7.3/userguide/command_line_interface.html#sec:command_line_warnings
+       >
+       > BUILD FAILED in 13s
+       > 1 actionable task: 1 executed
+       >
+       >
+       > <-------------> 0% WAITING> IDLE
+       For full logs, run 'nix log /nix/store/80r752dv2qfwm8alnajn1n5a4mdmghaf-scenic-view-11.0.2.drv'.
+error: builder for '/nix/store/wh2hplyzg5dk1gdla38d57anbh0rppkp-librsb-1.2.0.9.drv' failed with exit code 2;
+       last 10 log lines:
+       > In file included from ./rsb_test_matops.h:78:
+       > ./rsb_common.h:56:10: fatal error: 'omp.h' file not found
+       > #include <omp.h>
+       >          ^~~~~~~
+       > 1 error generated.
+       > make[2]: *** [Makefile:1864: rsbench-rsbench.o] Error 1
+       > make[2]: Leaving directory '/private/tmp/nix-build-librsb-1.2.0.9.drv-1/librsb-1.2.0.9'
+       > make[1]: *** [Makefile:2078: all-recursive] Error 1
+       > make[1]: Leaving directory '/private/tmp/nix-build-librsb-1.2.0.9.drv-1/librsb-1.2.0.9'
+       > make: *** [Makefile:969: all] Error 2
+       For full logs, run 'nix log /nix/store/wh2hplyzg5dk1gdla38d57anbh0rppkp-librsb-1.2.0.9.drv'.
+error: builder for '/nix/store/7iryryjsqlvzxnsf33aq8gynpcihjf36-dcs-unstable-2021-04-07.drv' failed with exit code 1;
+       last 10 log lines:
+       >       __cgo_e594035b463f_Cfunc_p4nenc256v32 in _x002.o
+       >      (maybe you meant: __cgo_e594035b463f_Cfunc_p4nenc256v32)
+       >   "_p4nenc32", referenced from:
+       >       __cgo_e594035b463f_Cfunc_p4nenc32 in _x002.o
+       >      (maybe you meant: __cgo_e594035b463f_Cfunc_p4nenc32)
+       >   "_p4nzenc32", referenced from:
+       >       __cgo_e594035b463f_Cfunc_p4nzenc32 in _x002.o
+       >      (maybe you meant: __cgo_e594035b463f_Cfunc_p4nzenc32)
+       > ld: symbol(s) not found for architecture x86_64
+       > clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+       For full logs, run 'nix log /nix/store/7iryryjsqlvzxnsf33aq8gynpcihjf36-dcs-unstable-2021-04-07.drv'.
+error: builder for '/nix/store/zi4rwwln0ycb02a82lw0cww999li1kmp-python3.8-hydra-1.1.1.drv' failed with exit code 1;
+       last 10 log lines:
+       > tests/test_core_utils.py: 1 warning
+       >   /private/tmp/nix-build-python3.8-hydra-1.1.1.drv-0/source/hydra/_internal/core_plugins/importlib_resources_config_source.py:66: DeprecationWarning: is_resource is deprecated. Use files() instead. Refer to https://importlib-resources.readthedocs.io/en/latest/using.html#migrating-from-legacy for migration advice.
+       >     ret = resources.is_resource(self.path, "__init__.py")  # type:ignore
+       >
+       > -- Docs: https://docs.pytest.org/en/stable/warnings.html
+       > =========================== short test summary info ============================
+       > FAILED tests/test_examples/test_advanced_config_search_path.py::test_config_search_path[args0-expected0-None]
+       > FAILED tests/test_examples/test_advanced_config_search_path.py::test_config_search_path[args1-expected1-None]
+       > FAILED tests/test_examples/test_advanced_config_search_path.py::test_config_search_path[args2-expected2-Could not find 'dataset/imagenet']
+       > = 3 failed, 1942 passed, 120 skipped, 3 deselected, 1 xfailed, 81 warnings in 114.48s (0:01:54) =
+       For full logs, run 'nix log /nix/store/zi4rwwln0ycb02a82lw0cww999li1kmp-python3.8-hydra-1.1.1.drv'.
+error: 4 dependencies of derivation '/nix/store/5kk9lbi8srl7vc0maybvcw11x75yqngz-env.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/d7nq48r4gv42pbqs00fyhqpnih4hl973-review-shell.drv' failed to build
 ```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
-warning: build-tools-in-build-inputs
-which is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/ocaml-modules/eliom/default.nix:21:3:
-```
-   |
-21 |   buildInputs = [ ocaml which findlib js_of_ocaml-ocamlbuild
-   |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
-
-ocamlPackages.js_of_ocaml-tyxml:
-
-warning: unclear-gpl
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix:24:5:
-```
-   |
-24 |     license = lib.licenses.gpl2;
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
-warning: unused-argument
-Unused argument: `ocaml`.
-Near pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix:2:3:
-```
-  |
-2 | , ocaml, cmdliner, cppo, yojson, ppxlib
-  |   ^
-```
-ocamlPackages.ocsigen-start:
-
-warning: name-and-version
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/ocaml-modules/ocsigen-start/default.nix:8:3:
-```
-  |
-8 |   name = "ocaml${ocaml.version}-ocsigen-start-${version}";
-  |   ^
-```
-Near pkgs/development/ocaml-modules/ocsigen-start/default.nix:9:3:
-```
-  |
-9 |   version = "4.3.0";
-  |   ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md
-
-ocamlPackages.ocsigen-toolkit:
-
-warning: unclear-gpl
-`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix:32:5:
-```
-   |
-32 |     license = lib.licenses.lgpl21;
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
-
-ocamlPackages.reactivedata:
-
-warning: unclear-gpl
-`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/development/ocaml-modules/reactivedata/default.nix:28:5:
-```
-   |
-28 |     license = licenses.lgpl21;
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
