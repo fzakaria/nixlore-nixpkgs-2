@@ -1,31 +1,29 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acme-selfsigned-ca.service fails
-Date: Thu, 25 Nov 2021 11:08:44 +0000
-Message-ID: <147348.c979101255@nixpkgs.nixlore.dev>
-In-Reply-To: <147348@nixpkgs.nixlore.dev>
-References: <147348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages_13.libcxx: fix darwin build
+Date: Thu, 25 Nov 2021 11:11:16 +0000
+Message-ID: <147289.rc756794210@nixpkgs.nixlore.dev>
+In-Reply-To: <147289.patch.7994b1dfc0a5@nixpkgs.nixlore.dev>
+References: <147289@nixpkgs.nixlore.dev> <147289.patch.7994b1dfc0a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147348#issuecomment-979101255
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147289#discussion_r756794210
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, that's not it. The conditionPathExists would only block it from running and produces this status:
-```
-○ acme-selfsigned-ca.service - Generate self-signed certificate authority
-     Loaded: loaded (/etc/systemd/system/acme-selfsigned-ca.service; linked;>
-     Active: inactive (dead)
-  Condition: start condition failed at Wed 2021-11-24 20:40:30 GMT; 14h ago
-             └─ ConditionPathExists=!/var/lib/acme/.minica/key.pem was not met
-```
+> diff --git a/pkgs/development/compilers/llvm/13/libcxx/default.nix b/pkgs/development/compilers/llvm/13/libcxx/default.nix
+> @@ -24,15 +32,29 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +  # At this point, cxxabi headers would be installed in the dev output, which
+> +  # prevents moveToOutput from doing its job later in the build process.
+> +  postInstall = lib.optionalString (!isCxxHeaders) ''
+> +    mv "$dev/include/c++/v1/"* "$out/include/c++/v1/"
+> +    pushd "$dev"
+> +    rmdir -p include/c++/v1
+> +    popd
 
-The real question here is why it's in condition start-limit-hit. I just created a loop on my own system to restart it 100 times in a loop and it dis not happen, as expected. I'm on systemd 249.4 (slightly behind?) and I would hedge a guess this is an upstream issue at the moment. That or you have a globally configured start limit? I'm still skeptical start limit takes precedence over start condition failed
-
-As a test can you try this (typing on mobile please autocorrect typos 😉 )
-```
-systemctl reset-failed acme-selfsigned-ca
-for i in {1..50}; do systemctl start acme-selfsigned-ca; done
-systemctl status acme-selfsigned-ca
+```suggestion
+    rmdir -p $dev/include/c++/v1
 ```
