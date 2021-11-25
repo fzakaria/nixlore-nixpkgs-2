@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] ArchiSteamFarm: fix build
-Date: Thu, 25 Nov 2021 17:22:57 +0000
-Message-ID: <147337.merged.1637860977@nixpkgs.nixlore.dev>
-In-Reply-To: <147337@nixpkgs.nixlore.dev>
-References: <147337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yfinance: fix build
+Date: Thu, 25 Nov 2021 17:37:49 +0000
+Message-ID: <147328.c979380025@nixpkgs.nixlore.dev>
+In-Reply-To: <147328@nixpkgs.nixlore.dev>
+References: <147328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147337
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147328#issuecomment-979380025
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as cfe433d34f1be8501374361af08c2c24175ecc8a.
+@SuperSandro2000 this patch needs to be backported as well. Could you please add a label?
