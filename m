@@ -1,40 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.seaborn: add missing dependencies
-Date: Thu, 25 Nov 2021 20:54:41 +0000
-Message-ID: <147414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.seaborn: add missing dependencies
+Date: Thu, 25 Nov 2021 20:54:42 +0000
+Message-ID: <147414.patch.e822c34ff960@nixpkgs.nixlore.dev>
+In-Reply-To: <147414@nixpkgs.nixlore.dev>
+References: <147414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147414/commits/e822c34ff96092aafa25c85ad745b62b1766f3e8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/159617525)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147414
-base-commit: 07e3b29217491dcee2c8e71d8da764342cd414d7
+ .../python-modules/seaborn/default.nix        | 30 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
+index a57acebb4ad2..d1095b199972 100644
+--- a/pkgs/development/python-modules/seaborn/default.nix
++++ b/pkgs/development/python-modules/seaborn/default.nix
+@@ -1,15 +1,19 @@
+ { lib
+ , buildPythonPackage
+-, pythonOlder
+ , fetchPypi
+-, nose
+-, pandas
+ , matplotlib
++, pytestCheckHook
++, numpy
++, pandas
++, pythonOlder
++, scipy
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "seaborn";
+   version = "0.11.2";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+@@ -17,16 +21,20 @@ buildPythonPackage rec {
+     sha256 = "cf45e9286d40826864be0e3c066f98536982baf701a7caa386511792d61ff4f6";
+   };
+ 
+-  checkInputs = [ nose ];
+-  propagatedBuildInputs = [ pandas matplotlib ];
++  propagatedBuildInputs = [
++    matplotlib
++    numpy
++    pandas
++    scipy
++  ];
+ 
+-  checkPhase = ''
+-    nosetests -v
+-  '';
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  # Computationally very demanding tests
+-  doCheck = false;
+-  pythonImportsCheck= [ "seaborn" ];
++  pythonImportsCheck= [
++    "seaborn"
++  ];
+ 
+   meta = {
+     description = "Statisitical data visualization";
