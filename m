@@ -1,15 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.luftdaten: 0.6.5 -> 0.7.1
-Date: Thu, 25 Nov 2021 23:28:10 +0000
-Message-ID: <147396.c979514098@nixpkgs.nixlore.dev>
+Date: Thu, 25 Nov 2021 23:31:26 +0000
+Message-ID: <147396.c979514758@nixpkgs.nixlore.dev>
 In-Reply-To: <147396@nixpkgs.nixlore.dev>
 References: <147396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147396#issuecomment-979514098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147396#issuecomment-979514758
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked it from #141974 and update to 0.7.1 applied.
+Result of `nixpkgs-review pr 147396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.luftdaten
+- python39Packages.luftdaten
