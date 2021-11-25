@@ -1,77 +1,108 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/22] pantheon.wingpanel-indicator-datetime: use upstreamed patch
-Date: Thu, 25 Nov 2021 14:38:55 +0000
-Message-ID: <147369.patch.f8bd98726b6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/22] pantheon.switchboard-plug-onlineaccounts: 6.2.1 -> 6.2.2
+Date: Thu, 25 Nov 2021 14:38:56 +0000
+Message-ID: <147369.patch.dd160ba3c71d@nixpkgs.nixlore.dev>
 In-Reply-To: <147369@nixpkgs.nixlore.dev>
 References: <147369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147369/commits/f8bd98726b6e93f58194d958648460d338780435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147369/commits/dd160ba3c71d43d51cb5daa166346bf5279d5265
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ca71d0b22a47e07bfe0008737e238fd50e27b83b)
+(cherry picked from commit 9949f1009d9ce7c58d94cf69b4de3bd58087cf98)
 ---
- .../wingpanel-indicators/datetime/default.nix |  6 ++++-
- .../datetime/fix-incorrect-month.patch        | 26 -------------------
- 2 files changed, 5 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/fix-incorrect-month.patch
+ .../onlineaccounts/default.nix                | 40 ++++++-------------
+ 1 file changed, 12 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix
-index 8226ed5b0b3c..d9c2cdc90338 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
+index 5e8447f629a3..409679407d81 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
+@@ -1,42 +1,30 @@
+-{ lib, stdenv
++{ lib
++, stdenv
  , fetchFromGitHub
-+, fetchpatch
  , nix-update-script
- , substituteAll
- , pantheon
-@@ -40,7 +41,10 @@ stdenv.mkDerivation rec {
-     })
-     # Fix incorrect month shown on re-opening indicator if previously changed month
-     # https://github.com/elementary/wingpanel-indicator-datetime/pull/284
--    ./fix-incorrect-month.patch
-+    (fetchpatch {
-+      url = "https://github.com/elementary/wingpanel-indicator-datetime/commit/9b0bed98e09dfdad62f43a95d956d2f53d824e65.patch";
-+      sha256 = "sha256-MQfz4Uzo59SmmfQNi58OA7CIHHkm2TODQz2fmmIall4=";
-+    })
-   ];
+-, pantheon
+ , meson
+ , ninja
+ , pkg-config
+ , vala
+-, libgee
++, evolution-data-server
++, glib
+ , granite
+ , gtk3
+-, libaccounts-glib
+ , libgdata
+ , libhandy
+-, libsignon-glib
+-, json-glib
+-, librest
+-, webkitgtk
+-, libsoup
+ , sqlite
+ , switchboard
+-, evolution-data-server
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "switchboard-plug-onlineaccounts";
+-  version = "6.2.1";
++  version = "6.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "1q3f7zr04p2100mb255zy38il2i47l6vqdc9a9acjbk3n7q5sf92";
+-  };
+-
+-  passthru = {
+-    updateScript = nix-update-script {
+-      attrPath = "pantheon.${pname}";
+-    };
++    sha256 = "sha256-L1SL8YbsYKdE+mvRW/fxjNoiyXRXTyV2ru7/tZzgTfM=";
+   };
  
    nativeBuildInputs = [
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/fix-incorrect-month.patch b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/fix-incorrect-month.patch
-deleted file mode 100644
-index 7e0dc09b16c2..000000000000
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/fix-incorrect-month.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--From 401cb05d7181e69ae8edd347644f2518904e9acb Mon Sep 17 00:00:00 2001
--From: Jeremy Paul Wootten <jeremywootten@gmail.com>
--Date: Sat, 30 Oct 2021 17:44:12 +0100
--Subject: [PATCH] Reset position and relative position after rebuilding
-- carousel
+@@ -48,23 +36,20 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     evolution-data-server
++    glib
+     granite
+     gtk3
+-    json-glib
+-    libaccounts-glib
+     libgdata
+-    libgee
+     libhandy
+-    libsignon-glib
+-    libsoup
+-    librest
+     sqlite # needed for camel-1.2
+     switchboard
+-    webkitgtk
+   ];
+ 
+-  PKG_CONFIG_LIBACCOUNTS_GLIB_PROVIDERFILESDIR = "${placeholder "out"}/share/accounts/providers";
+-  PKG_CONFIG_LIBACCOUNTS_GLIB_SERVICEFILESDIR = "${placeholder "out"}/share/accounts/services";
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = "pantheon.${pname}";
++    };
++  };
+ 
+   meta = with lib; {
+     description = "Switchboard Online Accounts Plug";
+@@ -73,5 +58,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     maintainers = teams.pantheon.members;
+   };
 -
-----
-- src/Widgets/calendar/CalendarView.vala | 4 ++++
-- 1 file changed, 4 insertions(+)
--
--diff --git a/src/Widgets/calendar/CalendarView.vala b/src/Widgets/calendar/CalendarView.vala
--index a41b37a4..f946b91c 100644
----- a/src/Widgets/calendar/CalendarView.vala
--+++ b/src/Widgets/calendar/CalendarView.vala
--@@ -216,7 +216,11 @@ public class DateTime.Widgets.CalendarView : Gtk.Grid {
--             carousel.add (right_grid);
--             carousel.scroll_to (start_month_grid);
--             label.label = calmodel.month_start.format (_("%OB, %Y"));
--+
--+            position = 1;
--+            rel_postion = 0;
--         }
--+
--         carousel.no_show_all = false;
--     }
-- 
+ }
