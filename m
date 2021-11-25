@@ -1,42 +1,38 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glymur: fix build
-Date: Thu, 25 Nov 2021 03:14:31 +0000
-Message-ID: <147326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glymur: fix build
+Date: Thu, 25 Nov 2021 03:14:32 +0000
+Message-ID: <147326.patch.6dc23393d9a2@nixpkgs.nixlore.dev>
+In-Reply-To: <147326@nixpkgs.nixlore.dev>
+References: <147326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147326/commits/6dc23393d9a24abfff423a2ea4bfc574cebd4eca
 X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-glymur: fix build
-
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147326
-base-commit: f5f9557cb4cee01b7e90d58039fae40cc6f14b09
+ pkgs/development/python-modules/glymur/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/glymur/default.nix b/pkgs/development/python-modules/glymur/default.nix
+index f14245865f59..40748f86954e 100644
+--- a/pkgs/development/python-modules/glymur/default.nix
++++ b/pkgs/development/python-modules/glymur/default.nix
+@@ -10,6 +10,7 @@
+ , mock
+ , importlib-resources
+ , isPy27
++, lxml
+ }:
+ 
+ buildPythonPackage rec {
+@@ -31,6 +32,7 @@ buildPythonPackage rec {
+     scikitimage
+     procps
+     pytestCheckHook
++    lxml
+   ];
+ 
+   postConfigure = ''
