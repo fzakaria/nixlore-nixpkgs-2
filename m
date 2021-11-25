@@ -1,15 +1,20 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init http3 libraries
-Date: Thu, 25 Nov 2021 18:33:35 +0000
-Message-ID: <147359.c979416546@nixpkgs.nixlore.dev>
-In-Reply-To: <147359@nixpkgs.nixlore.dev>
-References: <147359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] yfinance: fix build
+Date: Thu, 25 Nov 2021 18:37:26 +0000
+Message-ID: <147393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147359#issuecomment-979416546
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147393
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed PR.
+Bot-based backport to `release-21.11`, triggered by a label in #147328.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147393
+base-commit: 7918d1c96b32b0d5a36dcaaf75d69607e6cc436c
