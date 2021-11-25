@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: switch from 14.x to 16.x to keep up with the lts release
-Date: Thu, 25 Nov 2021 17:29:37 +0000
-Message-ID: <142915.merged.1637861377@nixpkgs.nixlore.dev>
-In-Reply-To: <142915@nixpkgs.nixlore.dev>
-References: <142915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] linuxPackages.nvidia_x11: 470.74 -> 495.44
+Date: Thu, 25 Nov 2021 22:03:26 +0000
+Message-ID: <143053.c979487063@nixpkgs.nixlore.dev>
+In-Reply-To: <143053@nixpkgs.nixlore.dev>
+References: <143053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142915
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143053#issuecomment-979487063
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4c60ee3da1e3a9c2441ebeb1c755049555624924.
+Merge or not?
