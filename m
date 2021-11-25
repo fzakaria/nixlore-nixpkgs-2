@@ -1,37 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.mlflow: 1.20.2 -> 1.21.0
-Date: Thu, 25 Nov 2021 22:49:42 +0000
-Message-ID: <147426.patch.829b980e077c@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.mocket: 3.10.0 -> 3.10.1
+Date: Thu, 25 Nov 2021 22:49:43 +0000
+Message-ID: <147426.patch.9770d52fdabc@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/829b980e077ce9cd1c02e6f485124057f37d8c9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/9770d52fdabc315f9f57acdfd45bb626c091d1d2
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mlflow/default.nix | 4 ++--
+ pkgs/development/python-modules/mocket/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
-index abd79d22dc16..255c9039ae97 100644
---- a/pkgs/development/python-modules/mlflow/default.nix
-+++ b/pkgs/development/python-modules/mlflow/default.nix
-@@ -24,12 +24,12 @@
+diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
+index 8739c0812833..7225e695c878 100644
+--- a/pkgs/development/python-modules/mocket/default.nix
++++ b/pkgs/development/python-modules/mocket/default.nix
+@@ -19,12 +19,12 @@
  
  buildPythonPackage rec {
-   pname = "mlflow";
--  version = "1.20.2";
-+  version = "1.21.0";
-   disabled = isPy27;
+   pname = "mocket";
+-  version = "3.10.0";
++  version = "3.10.1";
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b15ff0c7e5e64f864a0b40c99b9a582227315eca2065d9f831db9aeb8f24637b";
-+    sha256 = "5524a371f19c66a18e7ebe9b1085a77f63a6ae514271e487428f28187d79fc8f";
+-    sha256 = "1fcb4203ae257145b97c865135b3a064b47f20f42dde88c8579f43d88f1a7dfb";
++    sha256 = "c77e75432c21108e5a28a529793eb2b82753b6f7050ac9f59fc5d7a72fa74c0f";
    };
  
-   # run into https://stackoverflow.com/questions/51203641/attributeerror-module-alembic-context-has-no-attribute-config
+   propagatedBuildInputs = [
