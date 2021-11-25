@@ -1,21 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httplib2: 0.20.1 -> 0.20.3
-Date: Thu, 25 Nov 2021 15:11:58 +0000
-Message-ID: <147368.rc756971594@nixpkgs.nixlore.dev>
-In-Reply-To: <147368.patch.fc6c927e702f@nixpkgs.nixlore.dev>
-References: <147368@nixpkgs.nixlore.dev> <147368.patch.fc6c927e702f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inav-configurator: init at 3.0.2
+Date: Thu, 25 Nov 2021 15:19:44 +0000
+Message-ID: <147367.rc756977470@nixpkgs.nixlore.dev>
+In-Reply-To: <147367.patch.5989d544011c@nixpkgs.nixlore.dev>
+References: <147367@nixpkgs.nixlore.dev> <147367.patch.5989d544011c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147368#discussion_r756971594
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147367#discussion_r756977470
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
-> @@ -45,12 +39,25 @@ buildPythonPackage rec {
->      pytestCheckHook
+> diff --git a/pkgs/applications/science/robotics/inav-configurator/default.nix b/pkgs/applications/science/robotics/inav-configurator/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    desktopName = "iNav Configurator";
+> +    genericName = "Flight controller configuration tool";
+> +  };
+> +in
+> +stdenv.mkDerivation rec {
+> +  inherit pname;
+> +  version = "3.0.2";
+> +  src = fetchTarball {
 
-When rebasing this ontop of `git merge-base origin/staging origin/master`, I got `ModuleNotFoundError: No module named 'cryptography'` during checkPhase.
-
-Adding `cryptography` to `checkInputs` fixed the build for me.
+Using fetchTarball is discouraged. Please use fetchurl or fetchzip.
