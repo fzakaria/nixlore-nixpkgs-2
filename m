@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.datagrip: 2021.2.4 -> 2021.3.1
-Date: Thu, 25 Nov 2021 11:27:16 +0000
-Message-ID: <147351.merged.1637839636@nixpkgs.nixlore.dev>
-In-Reply-To: <147351@nixpkgs.nixlore.dev>
-References: <147351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] audacious: 4.0.5 -> 4.1
+Date: Thu, 25 Nov 2021 11:30:38 +0000
+Message-ID: <147353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147351
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147353
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e4859940e34cbf5d940f0aa2c2801ea506475e9.
+Bot-based backport to `release-21.11`, triggered by a label in #147247.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147353
+base-commit: 9ef5252db89fb9b9f7bab1e98cca5f07414e4569
