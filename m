@@ -1,36 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.Markups: 3.1.2 -> 3.1.3
-Date: Thu, 25 Nov 2021 22:49:37 +0000
-Message-ID: <147426.patch.74e16f491fbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.matplotlib: 3.4.3 -> 3.5.0
+Date: Thu, 25 Nov 2021 22:49:38 +0000
+Message-ID: <147426.patch.ebb34bc2e6e4@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/74e16f491fbfdb5dd7e0d50f0975b91940d760c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/ebb34bc2e6e4851ce5343b79a8774e34e4944d86
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/Markups/default.nix | 4 ++--
+ pkgs/development/python-modules/matplotlib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/Markups/default.nix b/pkgs/development/python-modules/Markups/default.nix
-index bacfe95a9a13..1fa304f57a8a 100644
---- a/pkgs/development/python-modules/Markups/default.nix
-+++ b/pkgs/development/python-modules/Markups/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index 0e874d25f679..72a32ae4b4fe 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -17,14 +17,14 @@ let
+ in
  
  buildPythonPackage rec {
-   pname = "Markups";
--  version = "3.1.2";
-+  version = "3.1.3";
+-  version = "3.4.3";
++  version = "3.5.0";
+   pname = "matplotlib";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2954d53656d9ec84f2f6c077e91a1de534e05647f20d327757283bbb5a857770";
-+    sha256 = "ab9747a72c1c6457418eb4276c79871977c13a654618e4f12e2a1f0990fbf2fc";
+-    sha256 = "06032j0ccjxldx4z9kf97qps2g36mfgvy1nap3b9n75kzmnm4kzw";
++    sha256 = "38892a254420d95594285077276162a5e9e9c30b6da08bdc2a4d53331ad9a6fa";
    };
  
-   checkInputs = [ markdown docutils pygments pyyaml ];
+   XDG_RUNTIME_DIR = "/tmp";
