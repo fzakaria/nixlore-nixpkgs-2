@@ -1,19 +1,35 @@
-From: "mikepurvis" <mikepurvis@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tensorflow: 2.4.2 -> 2.7.0
-Date: Thu, 25 Nov 2021 20:17:33 +0000
-Message-ID: <147081.c979452731@nixpkgs.nixlore.dev>
-In-Reply-To: <147081@nixpkgs.nixlore.dev>
-References: <147081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citra: add build options
+Date: Thu, 25 Nov 2021 20:29:24 +0000
+Message-ID: <147190.c979456828@nixpkgs.nixlore.dev>
+In-Reply-To: <147190@nixpkgs.nixlore.dev>
+References: <147190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147081#issuecomment-979452731
-X-GitHub-Login: mikepurvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147190#issuecomment-979456828
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if it's in-scope for this particular change, but my colleague @iwanders and I have been experiencing some significant frustrations with the existing Tensorflow 2.4.2 from nixpkgs around version mismatches with protobuf and gRPC. Specifically, it seems like the existing `TF_SYSTEM_LIBS` wants to use gRPC from nixpkgs (which then propagates protobuf 3.18 from nixpkgs), whereas Tensorflow's vendored protobuf is 3.9, significantly older.
+Apologies about answering the questions a bit later than code review, I got busy the other day.
 
-Given that the notes in that file about issues with `com_google_protobuf` are from a commit that's almost a year old, possibly there's a chance to reevaluate and try to bring some coherence to this story?
+> I'm not sure if all of these options should be true by default. Should I respect Citra's CMakeLists.txt defaults or the more stuff is true the better?
 
-As another example, googleapis is [now packaged for Nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/googleapis-common-protos/default.nix), I believe, so it should also be possible to also avoid using the vendored copy of that one as well.
+I'd say the more stuff the better. Closure size isn't massively effected, so having CI build this with support for as much stuff as possible makes sense to me.
+
+> I changed one option name. It's technically a breaking change, but I doubt that anyone overrode that option.
+
+I think that should be fine, as you said it probably won't affect anyone.
+
+> That assert maybe is overkill, if one simply has both options true the only effect is that FDK won't be enabled.
+
+IMO can't hurt to have it, it can potentially save a fair bit of debugging.
+
+> I didn't put any option for ENABLE_QT_TRANSLATION.
+
+Why not?
+
+> Is libusb being devendored if it's just being put in buildInputs?
+
+Yes! See https://github.com/citra-emu/citra/blob/324e88d6e08ab8bc95671e6ba8011fc8812ac2c9/CMakeLists.txt#L205.
