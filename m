@@ -1,32 +1,28 @@
-From: "Mathieu Westphal" <mathieu.westphal@kitware.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Updating F3D URLs for F3D migration
-Date: Thu, 25 Nov 2021 08:16:47 +0000
-Message-ID: <147341.patch.29adfbfdd46e@nixpkgs.nixlore.dev>
-In-Reply-To: <147341@nixpkgs.nixlore.dev>
-References: <147341@nixpkgs.nixlore.dev>
+Subject: clangStdenv can't produce c++ binaries on x86_64-linux
+Date: Thu, 25 Nov 2021 08:27:08 +0000
+Message-ID: <147342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147341/commits/29adfbfdd46e2034e3d39a60be551c5fc679941a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147342
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3cff8804fa4d11993d0054598f9cb36764446b8)
----
- pkgs/applications/graphics/f3d/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It seems that `clangStdenv` is unable to produce c++ binaries. The reason being that there's a mismatch between compiler and binutils.
 
-diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
-index bcf707bcced6..d2313313dfa3 100644
---- a/pkgs/applications/graphics/f3d/default.nix
-+++ b/pkgs/applications/graphics/f3d/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Fast and minimalist 3D viewer using VTK";
--    homepage = "https://kitware.github.io/F3D";
-+    homepage = "https://f3d-app.github.io/f3d";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ bcdarwin ];
-     platforms = with platforms; unix;
+```
+nix-repl> llvmPackages_10.bintools.bintools
+«derivation /nix/store/bjp4rhvbr06xnfsy61kqxla3hsxdjmvb-llvm-binutils-10.0.1.drv»
+
+nix-repl> llvmPackages_10.stdenv.cc.bintools.bintools
+«derivation /nix/store/jl9gi8jxn2bdqvwcjibrjrh2yfwnq3cp-binutils-2.35.2.drv»
+```
+
+this is terrible because the gcc binutils wrapper will add things like `-lgcc` to LD_FLAGS which makes linking impossible as there isn't a corresponding library available.
+
+probably related: #142901
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147342
