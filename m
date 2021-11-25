@@ -1,40 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.pylint: 2.11.1 -> 2.12.1
-Date: Thu, 25 Nov 2021 22:50:21 +0000
-Message-ID: <147426.patch.db81fb28832d@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.pymavlink: 2.4.17 -> 2.4.18
+Date: Thu, 25 Nov 2021 22:50:22 +0000
+Message-ID: <147426.patch.650bcd9992e3@nixpkgs.nixlore.dev>
 In-Reply-To: <147426@nixpkgs.nixlore.dev>
 References: <147426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/db81fb28832dd25390e5053f1099af337e103926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426/commits/650bcd9992e347995788adb416bf7bfcfe4b5125
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylint/default.nix | 4 ++--
+ pkgs/development/python-modules/pymavlink/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 4bf6c4ad93e8..ebe73e7287f9 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/pymavlink/default.nix b/pkgs/development/python-modules/pymavlink/default.nix
+index 50dc87a926f2..66eb934a2a9d 100644
+--- a/pkgs/development/python-modules/pymavlink/default.nix
++++ b/pkgs/development/python-modules/pymavlink/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pylint";
--  version = "2.11.1";
-+  version = "2.12.1";
+   pname = "pymavlink";
+-  version = "2.4.17";
++  version = "2.4.18";
  
-   disabled = pythonOlder "3.6";
- 
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "08kc9139v1sd0vhna0rqikyds0xq8hxv0j9707n2i1nbv2z6xhsv";
-+    sha256 = "0vvf5b9cwp85mcz7j7zn2pa1m5avmnadi4z50jh3dga9njp8hl97";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "84e2af4d8099afd37c5d887261a168e7bde4ec2354f12f65c72dad1a4cd8f21d";
++    sha256 = "ee40af9fad9c054237800cc835df5c0975504de13e5c29001be496893083fa83";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [ future lxml ];
