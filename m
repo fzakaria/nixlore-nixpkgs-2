@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php74: 7.4.25 -> 7.4.26, php80: 8.0.12 -> 8.0.13
-Date: Thu, 25 Nov 2021 17:17:12 +0000
-Message-ID: <146488.c979370160@nixpkgs.nixlore.dev>
-In-Reply-To: <146488@nixpkgs.nixlore.dev>
-References: <146488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: only include alsa-lib for alsa support
+Date: Thu, 25 Nov 2021 19:48:49 +0000
+Message-ID: <146483.merged.1637869729@nixpkgs.nixlore.dev>
+In-Reply-To: <146483@nixpkgs.nixlore.dev>
+References: <146483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146488#issuecomment-979370160
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146483
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the build log of `php80Extensions.xmlreader`on master, it currently just skips all tests, so I'll just `doCheck = false` and will merge this tomorrow (aka in the next 24 to 48 hours), if nobody objects.
+Merged into master as 4b5c3d9376a829f454d195d0c8053a160f6b4fbe.
