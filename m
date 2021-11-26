@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hydra-unstable: 2021-08-11 -> 2021-10-27
-Date: Thu, 25 Nov 2021 22:39:03 +0000
-Message-ID: <143216.rc757147659@nixpkgs.nixlore.dev>
-In-Reply-To: <143216.rc737843534@nixpkgs.nixlore.dev>
-References: <143216@nixpkgs.nixlore.dev> <143216.rc737843534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/binfmt: Add QEMU wrapper to preserve argv[0]
+Date: Fri, 26 Nov 2021 02:04:07 +0000
+Message-ID: <143060.r816164090@nixpkgs.nixlore.dev>
+In-Reply-To: <143060@nixpkgs.nixlore.dev>
+References: <143060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143216#discussion_r757147659
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143060#pullrequestreview-816164090
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/hydra/common.nix b/pkgs/development/tools/misc/hydra/common.nix
-> @@ -18,7 +18,7 @@ let
->    perlDeps = buildEnv {
->      name = "hydra-perl-deps";
->      paths = with perlPackages; lib.closePropagation
-> -      [ ModulePluggable
-> +      [
->          CatalystActionREST
->          CatalystAuthenticationStoreDBIxClass
+Approved.
 
-> Would you prefer I run nixpkgs-fmt on this?
+Just need more docs. It works pretty fine now.
+I've started a build of riscv64 `coreutils` with binfmt from this PR. Hope it could pass tests.
 
-That wouldn't move the ``[`` back up unfortunately.
+Reviewed-by: oxalica <oxalica@users.noreply.github.com>
