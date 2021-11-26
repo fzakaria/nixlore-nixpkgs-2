@@ -1,13 +1,13 @@
-From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: added variant with Wayland support (Ozone flags)
-Date: Fri, 26 Nov 2021 11:43:38 +0000
-Message-ID: <142042.rc757436604@nixpkgs.nixlore.dev>
+Date: Fri, 26 Nov 2021 14:56:54 +0000
+Message-ID: <142042.rc757564126@nixpkgs.nixlore.dev>
 In-Reply-To: <142042.rc731316394@nixpkgs.nixlore.dev>
 References: <142042@nixpkgs.nixlore.dev> <142042.rc731316394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142042#discussion_r757436604
-X-GitHub-Login: jmc-figueira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142042#discussion_r757564126
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  signal-desktop-wayland = signal-desktop.override {
 
-> What would happen if I would open brav now under wayland without any extra flags?
-
-It would open under XWayland.
+So can we agree on a global solution? I think it's a quick win...
