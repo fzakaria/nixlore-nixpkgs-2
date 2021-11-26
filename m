@@ -1,20 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: move llvmPackages to depsHostHost
-Date: Thu, 25 Nov 2021 21:37:03 +0000
-Message-ID: <146583.rc757134056@nixpkgs.nixlore.dev>
-In-Reply-To: <146583.rc753699463@nixpkgs.nixlore.dev>
-References: <146583@nixpkgs.nixlore.dev> <146583.rc753699463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxklavier: support cross-compilation
+Date: Fri, 26 Nov 2021 11:33:54 +0000
+Message-ID: <146884.merged.1637926434@nixpkgs.nixlore.dev>
+In-Reply-To: <146884@nixpkgs.nixlore.dev>
+References: <146884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146583#discussion_r757134056
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146884
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -1,4 +1,4 @@
-> -{ stdenv, lib, fetchurl, fetchpatch, buildPackages
-> +{ stdenv, lib, fetchurl, fetchpatch, buildPackages, pkgs
-
-Is the current test acceptable? Or should I move the test into an individual one of nixosTests?
+Merged into master as fbfb2d1d653ace503eed14671044fa38700e3714.
