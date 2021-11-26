@@ -1,19 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tensorflowWithCuda: fix build
-Date: Fri, 26 Nov 2021 22:52:32 +0000
-Message-ID: <147509.r817081447@nixpkgs.nixlore.dev>
-In-Reply-To: <147509@nixpkgs.nixlore.dev>
-References: <147509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.flake8-polyfill: disable failing tests
+Date: Fri, 26 Nov 2021 22:54:10 +0000
+Message-ID: <147531.c980460992@nixpkgs.nixlore.dev>
+In-Reply-To: <147531@nixpkgs.nixlore.dev>
+References: <147531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147509#pullrequestreview-817081447
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147531#issuecomment-980460992
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM although I haven't tested personally
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+@ofborg build python39Packages.flake8-polyfill python39Packages.pylint-django python39Packages.pep8-naming
