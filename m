@@ -1,16 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/pantheon: remove unused `pantheon` from args
-Date: Fri, 26 Nov 2021 09:04:24 +0000
-Message-ID: <147474.c979802997@nixpkgs.nixlore.dev>
-In-Reply-To: <147474@nixpkgs.nixlore.dev>
-References: <147474@nixpkgs.nixlore.dev>
+Subject: Re: coqPackages.QuickChick missing dependency on perl and ocaml
+Date: Fri, 26 Nov 2021 09:08:00 +0000
+Message-ID: <147471.c979805486@nixpkgs.nixlore.dev>
+In-Reply-To: <147471@nixpkgs.nixlore.dev>
+References: <147471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147474#issuecomment-979802997
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147471#issuecomment-979805486
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
-@ofborg test pantheon
+It seems that the perl dependency will go away in the next version: https://github.com/QuickChick/QuickChick/pull/239
