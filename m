@@ -1,163 +1,82 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libvgm: init at unstable-2022-05-27
-Date: Fri, 26 Nov 2021 13:48:04 +0000
-Message-ID: <147503.patch.0454ad0dcf45@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] vgmplay-libvgm: init at unstable-2022-03-17
+Date: Fri, 26 Nov 2021 13:48:05 +0000
+Message-ID: <147503.patch.bcef993bd285@nixpkgs.nixlore.dev>
 In-Reply-To: <147503@nixpkgs.nixlore.dev>
 References: <147503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147503/commits/0454ad0dcf454ce4b67b45993790005584bda6d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147503/commits/bcef993bd2854b61b94cab833fabc3c6dc324ff5
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libvgm/default.nix | 122 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   4 +
- 2 files changed, 126 insertions(+)
- create mode 100644 pkgs/development/libraries/libvgm/default.nix
+ .../audio/vgmplay-libvgm/default.nix          | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/audio/vgmplay-libvgm/default.nix
 
-diff --git a/pkgs/development/libraries/libvgm/default.nix b/pkgs/development/libraries/libvgm/default.nix
+diff --git a/pkgs/applications/audio/vgmplay-libvgm/default.nix b/pkgs/applications/audio/vgmplay-libvgm/default.nix
 new file mode 100644
-index 000000000000..6575561691a6
+index 000000000000..9647eef681ac
 --- /dev/null
-+++ b/pkgs/development/libraries/libvgm/default.nix
-@@ -0,0 +1,122 @@
++++ b/pkgs/applications/audio/vgmplay-libvgm/default.nix
+@@ -0,0 +1,43 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
 +, unstableGitUpdater
 +, cmake
-+, libiconv
++, pkg-config
 +, zlib
-+, enableShared ? true
-+
-+, enableAudio ? true
-+, withWaveWrite ? true
-+, withWinMM ? stdenv.hostPlatform.isWindows
-+, withDirectSound ? stdenv.hostPlatform.isWindows
-+, withXAudio2 ? stdenv.hostPlatform.isWindows
-+, withWASAPI ? stdenv.hostPlatform.isWindows
-+, withOSS ? stdenv.hostPlatform.isFreeBSD
-+, withSADA ? stdenv.hostPlatform.isSunOS
-+, withALSA ? stdenv.hostPlatform.isLinux
-+, alsa-lib
-+, withPulseAudio ? stdenv.hostPlatform.isLinux
-+, libpulseaudio
-+, withCoreAudio ? stdenv.hostPlatform.isDarwin
-+, CoreAudio
-+, AudioToolbox
-+, withLibao ? true
-+, libao
-+
-+, enableEmulation ? true
-+, withAllEmulators ? true
-+, emulators ? [ ]
-+
-+, enableLibplayer ? true
-+
-+, enableTools ? false
++, libvgm
++, inih
 +}:
 +
-+assert enableTools -> enableAudio && enableEmulation && enableLibplayer;
-+
-+let
-+  inherit (lib) optional optionals;
-+  onOff = val: if val then "ON" else "OFF";
-+in
 +stdenv.mkDerivation rec {
-+  pname = "libvgm";
-+  version = "unstable-2022-05-27";
++  pname = "vgmplay-libvgm";
++  version = "unstable-2022-03-17";
 +
 +  src = fetchFromGitHub {
 +    owner = "ValleyBell";
-+    repo = "libvgm";
-+    rev = "ec6ddae3e3488b6dc9e993cb0f76d3015d2f6fff";
-+    sha256 = "AwIx4LuVSuCf7xgtximcB6N+rzC7g1ajeBdaBz6RSyk=";
++    repo = "vgmplay-libvgm";
++    rev = "a2c21cb134b58043a013ac2efc060144cdecf13d";
++    sha256 = "0g251laqjvvzblyflkg8xac424dbxm1v35ckfazsfchmcqiaqfw4";
 +  };
 +
-+  outputs = [
-+    "out"
-+    "dev"
-+  ] ++ optional enableTools "bin";
++  nativeBuildInputs = [ cmake pkg-config ];
 +
-+  nativeBuildInputs = [
-+    cmake
-+  ];
++  buildInputs = [ zlib libvgm inih ];
 +
-+  propagatedBuildInputs = [
-+    libiconv
-+    zlib
-+  ] ++ optionals withALSA [
-+    alsa-lib
-+  ] ++ optionals withPulseAudio [
-+    libpulseaudio
-+  ] ++ optionals withCoreAudio [
-+    CoreAudio
-+    AudioToolbox
-+  ] ++ optionals withLibao [
-+    libao
-+  ];
-+
-+  cmakeFlags = [
-+    "-DBUILD_LIBAUDIO=${onOff enableAudio}"
-+    "-DBUILD_LIBEMU=${onOff enableEmulation}"
-+    "-DBUILD_LIBPLAYER=${onOff enableLibplayer}"
-+    "-DBUILD_TESTS=${onOff enableTools}"
-+    "-DBUILD_PLAYER=${onOff enableTools}"
-+    "-DBUILD_VGM2WAV=${onOff enableTools}"
-+    "-DLIBRARY_TYPE=${if enableShared then "SHARED" else "STATIC"}"
-+    "-DUSE_SANITIZERS=ON"
-+  ] ++ optionals enableAudio [
-+    "-DAUDIODRV_WAVEWRITE=${onOff withWaveWrite}"
-+    "-DAUDIODRV_WINMM=${onOff withWinMM}"
-+    "-DAUDIODRV_DSOUND=${onOff withDirectSound}"
-+    "-DAUDIODRV_XAUDIO2=${onOff withXAudio2}"
-+    "-DAUDIODRV_WASAPI=${onOff withWASAPI}"
-+    "-DAUDIODRV_OSS=${onOff withOSS}"
-+    "-DAUDIODRV_SADA=${onOff withSADA}"
-+    "-DAUDIODRV_ALSA=${onOff withALSA}"
-+    "-DAUDIODRV_PULSE=${onOff withPulseAudio}"
-+    "-DAUDIODRV_APPLE=${onOff withCoreAudio}"
-+    "-DAUDIODRV_LIBAO=${onOff withLibao}"
-+  ] ++ optionals enableEmulation ([
-+    "-DSNDEMU__ALL=${onOff withAllEmulators}"
-+  ] ++ optionals (!withAllEmulators)
-+    (lib.lists.forEach emulators (x: "-DSNDEMU_${x}=ON"))
-+  ) ++ optionals enableTools [
-+    "-DUTIL_CHARCNV_ICONV=ON"
-+    "-DUTIL_CHARCNV_WINAPI=${onOff stdenv.hostPlatform.isWindows}"
-+  ];
++  postInstall = ''
++    install -Dm644 ../VGMPlay.ini $out/share/vgmplay/VGMPlay.ini
++  '';
 +
 +  passthru.updateScript = unstableGitUpdater {
-+    url = "https://github.com/ValleyBell/libvgm.git";
++    url = "https://github.com/ValleyBell/vgmplay-libvgm.git";
 +  };
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/ValleyBell/libvgm";
-+    description = "More modular rewrite of most components from VGMPlay";
-+    license =
-+      if (enableEmulation && (withAllEmulators || (lib.lists.any (core: core == "WSWAN_ALL") emulators))) then
-+        licenses.unfree # https://github.com/ValleyBell/libvgm/issues/43
-+      else
-+        licenses.gpl2Only;
++    mainProgram = "vgmplay";
++    homepage = "https://github.com/ValleyBell/vgmplay-libvgm";
++    description = "New VGMPlay, based on libvgm";
++    license = licenses.unfree; # no licensing text anywhere yet
 +    maintainers = with maintainers; [ OPNA2608 ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 63f42a7a800e..42b558c02e83 100644
+index 42b558c02e83..465f72ca18db 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19348,6 +19348,10 @@ with pkgs;
+@@ -28825,6 +28825,8 @@ with pkgs;
  
-   libversion = callPackage ../development/libraries/libversion { };
+   owamp = callPackage ../applications/networking/owamp { };
  
-+  libvgm = callPackage ../development/libraries/libvgm {
-+    inherit (darwin.apple_sdk.frameworks) CoreAudio AudioToolbox;
-+  };
++  vgmplay-libvgm = callPackage ../applications/audio/vgmplay-libvgm { };
 +
-   libvirt = callPackage ../development/libraries/libvirt {
-     inherit (darwin.apple_sdk.frameworks) Carbon AppKit;
-   };
+   vieb = callPackage ../applications/networking/browsers/vieb { };
+ 
+   vivaldi = callPackage ../applications/networking/browsers/vivaldi {};
