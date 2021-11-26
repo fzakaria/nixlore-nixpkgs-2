@@ -1,27 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus: fix static build
-Date: Fri, 26 Nov 2021 17:17:24 +0000
-Message-ID: <147429.rc757635185@nixpkgs.nixlore.dev>
-In-Reply-To: <147429.patch.9a57309c8283@nixpkgs.nixlore.dev>
-References: <147429@nixpkgs.nixlore.dev> <147429.patch.9a57309c8283@nixpkgs.nixlore.dev>
+Subject: SSH in initrd is broken because extra-utils.out/bin is linked to /bin/bin/ instead of /bin
+Date: Fri, 26 Nov 2021 17:18:51 +0000
+Message-ID: <147513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757635185
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147513
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-> @@ -32,15 +35,23 @@ stdenv.mkDerivation rec {
-> [...]
-> +        sha256 = "1d8ay55n2ksw5faqx3hsdpfni3xl3gq9hnjl65073xcfnx67x8d2";
-> +      })];
->  
->    postPatch = ''
-> -    substituteInPlace tools/Makefile.in \
-> -      --replace 'install-localstatelibDATA:' 'disabled:' \
-> +    substituteInPlace bus/Makefile.am \
-> +      --replace 'install-data-hook:' 'disabled:'
+initrd openssh script tries to execute `/bin/sshd` though `/bin` in initrd contains just one symlink, `/bin/bin` which points to `extra-utils.out`.
 
-Missing  `\` leading to a build failure.
+UPD: seems like it happens only in case I define custom `boot.initrd.extraFiles`:
+
+```
+boot.initrd = {
+      extraFiles."/bin/busybox".source = pkgs.busybox;
+      extraFiles."/bin/ip".source = pkgs.iproute2;
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147513
