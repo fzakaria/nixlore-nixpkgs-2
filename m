@@ -1,23 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos-install: ask which admin account to set password for
-Date: Fri, 26 Nov 2021 07:50:16 +0000
-Message-ID: <124602.c979759923@nixpkgs.nixlore.dev>
+Date: Fri, 26 Nov 2021 10:57:57 +0000
+Message-ID: <124602.c979881060@nixpkgs.nixlore.dev>
 In-Reply-To: <124602@nixpkgs.nixlore.dev>
 References: <124602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#issuecomment-979759923
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#issuecomment-979881060
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Didn't know about this pr
-> > > In #146642 I add the ability to create a user and a hashed password when running nixos-generate-config which imo is a better solution
-> > 
-> > 
-> > It won't cover existing configurations and will leak user password to nix store, which is questionable default from a security POV.
-> 
-> It won't leak the password because it uses mkpasswd to generate a hashed password
-
-There is a reason why `/etc/shadow` is not readable by all users. Hashed user passwords in /nix/store is basically `chmod +r /etc/shadow`. This should be an opt-in, not default.
+Tbh, I don't see the point in this at all and I just see myself annoyed by having to specify `n` 20 times when recovering production servers or having to look up the new option from the manual every time.
