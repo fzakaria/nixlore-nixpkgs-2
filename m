@@ -1,20 +1,49 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] nixos/acme: add an option for reloading systemd services after renewal
-Date: Fri, 26 Nov 2021 13:58:49 +0000
-Message-ID: <147504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/acme: add an option for reloading systemd services after renewal
+Date: Fri, 26 Nov 2021 13:58:50 +0000
+Message-ID: <147504.patch.cc47d0d2f925@nixpkgs.nixlore.dev>
+In-Reply-To: <147504@nixpkgs.nixlore.dev>
+References: <147504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147504/commits/cc47d0d2f92589540eaa18025ff93212dcfae624
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #140743.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 88ad030bba8b90da97ac9638b0eec693fe78fc03)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147504
-base-commit: 8d73a6659936abbca3c786d2e60f4cde2bd1cf5a
+ nixos/modules/security/acme.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index cfbc8e91903e..88c5774d187c 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -314,6 +314,9 @@ let
+           if [ -e renewed ]; then
+             rm renewed
+             ${data.postRun}
++            ${optionalString (data.reloadServices != [])
++                "systemctl --no-block try-reload-or-restart ${escapeShellArgs data.reloadServices}"
++            }
+           fi
+         '');
+       };
+@@ -474,6 +477,15 @@ let
+         description = "Group running the ACME client.";
+       };
+ 
++      reloadServices = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        description = ''
++          The list of systemd services to call <code>systemctl try-reload-or-restart</code>
++          on.
++        '';
++      };
++
+       postRun = mkOption {
+         type = types.lines;
+         default = "";
