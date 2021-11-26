@@ -1,17 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: enable nvidiaWayland by default
-Date: Fri, 26 Nov 2021 12:40:57 +0000
-Message-ID: <147153.r816746193@nixpkgs.nixlore.dev>
-In-Reply-To: <147153@nixpkgs.nixlore.dev>
-References: <147153@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Teapot, a compact, type-safe, 3D spreadsheet
+Date: Fri, 26 Nov 2021 13:05:09 +0000
+Message-ID: <147213.c979964423@nixpkgs.nixlore.dev>
+In-Reply-To: <147213@nixpkgs.nixlore.dev>
+References: <147213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147153#pullrequestreview-816746193
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147213#issuecomment-979964423
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but maybe someone with more knowledge with Gnome can help here?
+> I'm going to keep trying with the source today (it is an issue regarding mbslen not being recognized), but if I can't get that, then I will post the working one.
 
-CC @jtojnar @dasj19 @maxeaubrey @hedning.
+`mbslen` is just a warning, it can be fixed with a simple patch.
+
+The more serious problems are compiling with FLTK support and build the docs. Maybe more patches are needed.
+
+(On the other hand, it can be useful to package the already-given binary targz.)
