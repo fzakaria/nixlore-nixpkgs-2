@@ -1,17 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Introduce `lib.updateManyAttrsByPath`
-Date: Fri, 26 Nov 2021 16:57:44 +0000
-Message-ID: <147077.c980143598@nixpkgs.nixlore.dev>
-In-Reply-To: <147077@nixpkgs.nixlore.dev>
-References: <147077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pdftotext: 2.2.1 -> 2.2.2
+Date: Fri, 26 Nov 2021 17:02:55 +0000
+Message-ID: <147181.rc757629675@nixpkgs.nixlore.dev>
+In-Reply-To: <147181.rc757467274@nixpkgs.nixlore.dev>
+References: <147181@nixpkgs.nixlore.dev> <147181.rc757467274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147077#issuecomment-980143598
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147181#discussion_r757629675
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it shouldn't be the same, we'd want to sort `[ "a" "b" ]` *after* `[ "a" "b" "c" ]` (it'd be an easy change to to the nix version though by just flipping the booleans in the first two checks). that way you could run through the sorted list start to finish without further processing and still get the same order of applications you've specified for updateManyAttrPaths, but still have an easy optimization route of finding the end of operations to the current subtree with binary search (while nestedList generation is a linear time operation).
+> diff --git a/pkgs/development/python-modules/pdftotext/default.nix b/pkgs/development/python-modules/pdftotext/default.nix
+> @@ -2,18 +2,13 @@
+> [...]
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "a067c121654917ecbe07fbd71c807c34bbdb1ea029e269ddd11925ee7e191d3f";
+> +    sha256 = "sha256-Kpqom8YgIkCHgbOdGI+r9aOtEQO2Yw8yxOJ+OV95Zu4=";
+>    };
+>  
+> -  postPatch = lib.optionalString stdenv.isDarwin ''
 
-not sure how much difference it'd make in practice, we haven't benchmarked anything. making it more easily understandable does seem like it'd be very helpful though, your documentation makes it look like quite a monster right now :sweat_smile:
+Done
