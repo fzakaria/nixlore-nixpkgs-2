@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] openmpi: 4.1.1 -> 4.1.2
-Date: Fri, 26 Nov 2021 21:21:39 +0000
-Message-ID: <147533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmpi: 4.1.1 -> 4.1.2
+Date: Fri, 26 Nov 2021 21:21:40 +0000
+Message-ID: <147533.patch.b294ab366a58@nixpkgs.nixlore.dev>
+In-Reply-To: <147533@nixpkgs.nixlore.dev>
+References: <147533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147533/commits/b294ab366a5897f8dabbd192355572a79827fa0e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #147529.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 7287bf05aa441bba567cb2a98dc1987f2b8e79e0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147533
-base-commit: 91c12917e11dddeee8dff8a830ea3e4ac98d7a3d
+ pkgs/development/libraries/openmpi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
+index d3323b1fa9e0..aac11dc83bda 100644
+--- a/pkgs/development/libraries/openmpi/default.nix
++++ b/pkgs/development/libraries/openmpi/default.nix
+@@ -27,11 +27,11 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   pname = "openmpi";
+-  version = "4.1.1";
++  version = "4.1.2";
+ 
+   src = with lib.versions; fetchurl {
+     url = "https://www.open-mpi.org/software/ompi/v${major version}.${minor version}/downloads/${pname}-${version}.tar.bz2";
+-    sha256 = "1nkwq123vvmggcay48snm9qqmrh0bdzpln0l1jnp26niidvplkz2";
++    sha256 = "09xmlr4mfs02kwcf5cmdgkcdjj81fjwjmpa3rz2k28f3gz7wfy4v";
+   };
+ 
+   postPatch = ''
