@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] modules/nix-daemon: Add missing mk(Rename|Removed)OptionModule
-Date: Fri, 26 Nov 2021 22:35:45 +0000
-Message-ID: <147545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modules/nix-daemon: Add missing mk(Rename|Removed)OptionModule
+Date: Fri, 26 Nov 2021 22:35:46 +0000
+Message-ID: <147545.patch.ba2f392d5528@nixpkgs.nixlore.dev>
+In-Reply-To: <147545@nixpkgs.nixlore.dev>
+References: <147545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147545/commits/ba2f392d552876a7feb211edd96d5a7dd86703ed
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #147490.
+Commit 3a92a1a replaced the nix.daemonNiceLevel and nix.daemonIONiceLevel
+options. This commit adds appropriate mk(Rename|Removed)OptionModule.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 257e92258e0da135e560d1c36f366e9ceb932378)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147545
-base-commit: 91c12917e11dddeee8dff8a830ea3e4ac98d7a3d
+ nixos/modules/services/misc/nix-daemon.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index a3e0f3e0d120..fb643e7a66e1 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -74,6 +74,8 @@ in
+   imports = [
+     (mkRenamedOptionModule [ "nix" "useChroot" ] [ "nix" "useSandbox" ])
+     (mkRenamedOptionModule [ "nix" "chrootDirs" ] [ "nix" "sandboxPaths" ])
++    (mkRenamedOptionModule [ "nix" "daemonIONiceLevel" ] [ "nix" "daemonIOSchedPriority" ])
++    (mkRemovedOptionModule [ "nix" "daemonNiceLevel" ] "Consider nix.daemonCPUSchedPolicy instead.")
+   ];
+ 
+   ###### interface
