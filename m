@@ -1,41 +1,62 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] De-lint installer scripts
-Date: Fri, 26 Nov 2021 06:05:01 +0000
-Message-ID: <147456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/installer: Mark scripts as Bash for ShellCheck
+Date: Fri, 26 Nov 2021 06:05:02 +0000
+Message-ID: <147456.patch.adb8f5c85866@nixpkgs.nixlore.dev>
+In-Reply-To: <147456@nixpkgs.nixlore.dev>
+References: <147456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147456/commits/adb8f5c858665d4e7f5cc85dc99d25c8b3395bf9
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Existing issues requesting ShellCheck compliance: #133088, #21166. [Request](https://github.com/NixOS/nixpkgs/pull/147412#issuecomment-979580023) from @Artturin.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See <https://github.com/koalaman/shellcheck/wiki/SC2239>.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147456
-base-commit: 02cea625b00fec97ffc5da1a3e992db05b624696
+ nixos/modules/installer/tools/nixos-build-vms/nixos-build-vms.sh | 1 +
+ nixos/modules/installer/tools/nixos-enter.sh                     | 1 +
+ nixos/modules/installer/tools/nixos-install.sh                   | 1 +
+ nixos/modules/installer/tools/nixos-version.sh                   | 1 +
+ 4 files changed, 4 insertions(+)
+
+diff --git a/nixos/modules/installer/tools/nixos-build-vms/nixos-build-vms.sh b/nixos/modules/installer/tools/nixos-build-vms/nixos-build-vms.sh
+index 2a6c3ab11497..ed167b389d03 100644
+--- a/nixos/modules/installer/tools/nixos-build-vms/nixos-build-vms.sh
++++ b/nixos/modules/installer/tools/nixos-build-vms/nixos-build-vms.sh
+@@ -1,4 +1,5 @@
+ #! @runtimeShell@ -e
++# shellcheck shell=bash
+ 
+ # Shows the usage of this command to the user
+ 
+diff --git a/nixos/modules/installer/tools/nixos-enter.sh b/nixos/modules/installer/tools/nixos-enter.sh
+index 00883205e8b5..6469d9faa038 100644
+--- a/nixos/modules/installer/tools/nixos-enter.sh
++++ b/nixos/modules/installer/tools/nixos-enter.sh
+@@ -1,4 +1,5 @@
+ #! @runtimeShell@
++# shellcheck shell=bash
+ 
+ set -e
+ 
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index 135ee1305f12..fc4a69aa17d3 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -1,4 +1,5 @@
+ #! @runtimeShell@
++# shellcheck shell=bash
+ 
+ set -e
+ shopt -s nullglob
+diff --git a/nixos/modules/installer/tools/nixos-version.sh b/nixos/modules/installer/tools/nixos-version.sh
+index f5e3f32b3c63..59a9c572b418 100644
+--- a/nixos/modules/installer/tools/nixos-version.sh
++++ b/nixos/modules/installer/tools/nixos-version.sh
+@@ -1,4 +1,5 @@
+ #! @runtimeShell@
++# shellcheck shell=bash
+ 
+ case "$1" in
+   -h|--help)
