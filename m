@@ -1,87 +1,40 @@
-From: "pennae" <github@quasiparticle.net>
+From: "syvb" <syvb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/*: escape pkgs reference in examples and descriptions
-Date: Fri, 26 Nov 2021 01:00:30 +0000
-Message-ID: <147441.patch.c694c35f9da1@nixpkgs.nixlore.dev>
-In-Reply-To: <147441@nixpkgs.nixlore.dev>
-References: <147441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pngoptimizer: init at 2.7
+Date: Fri, 26 Nov 2021 01:01:00 +0000
+Message-ID: <147442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147441/commits/c694c35f9da13e7008b281d757385e6ad525e22a
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147442
+X-GitHub-Login: syvb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/navidrome.nix            | 2 +-
- nixos/modules/services/misc/gitea.nix                 | 2 +-
- nixos/modules/services/video/epgstation/default.nix   | 2 +-
- nixos/modules/services/video/mirakurun.nix            | 2 +-
- nixos/modules/system/activation/activation-script.nix | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
+This packages PngOptimizer, a PNG optimization and conversion program with a terminal (`pngoptimizercl`) and UI  (`pngoptimizer`) interface.
 
-diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
-index c2fe429f9844..3660e05310be 100644
---- a/nixos/modules/services/audio/navidrome.nix
-+++ b/nixos/modules/services/audio/navidrome.nix
-@@ -9,7 +9,7 @@ in {
-   options = {
-     services.navidrome = {
- 
--      enable = mkEnableOption pkgs.navidrome.meta.description;
-+      enable = mkEnableOption "Navidrome music server";
- 
-       settings = mkOption rec {
-         type = settingsFormat.type;
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index c0f7661c5698..022a73c2b596 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -299,7 +299,7 @@ in
-               ENABLED = true;
-               MAILER_TYPE = "sendmail";
-               FROM = "do-not-reply@example.org";
--              SENDMAIL_PATH = "${pkgs.system-sendmail}/bin/sendmail";
-+              SENDMAIL_PATH = "''${pkgs.system-sendmail}/bin/sendmail";
-             };
-             other = {
-               SHOW_FOOTER_VERSION = false;
-diff --git a/nixos/modules/services/video/epgstation/default.nix b/nixos/modules/services/video/epgstation/default.nix
-index 36f7b937d5ac..56bd9d9eeeca 100644
---- a/nixos/modules/services/video/epgstation/default.nix
-+++ b/nixos/modules/services/video/epgstation/default.nix
-@@ -48,7 +48,7 @@ let
- in
- {
-   options.services.epgstation = {
--    enable = mkEnableOption pkgs.epgstation.meta.description;
-+    enable = mkEnableOption "EPGStation: DTV Software in Japan";
- 
-     usePreconfiguredStreaming = mkOption {
-       type = types.bool;
-diff --git a/nixos/modules/services/video/mirakurun.nix b/nixos/modules/services/video/mirakurun.nix
-index 16efb56cfd61..35303b2332c6 100644
---- a/nixos/modules/services/video/mirakurun.nix
-+++ b/nixos/modules/services/video/mirakurun.nix
-@@ -24,7 +24,7 @@ in
-   {
-     options = {
-       services.mirakurun = {
--        enable = mkEnableOption mirakurun.meta.description;
-+        enable = mkEnableOption "the Mirakurun DVR Tuner Server";
- 
-         port = mkOption {
-           type = with types; nullOr port;
-diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
-index 8dbfe393f109..4a32387db8da 100644
---- a/nixos/modules/system/activation/activation-script.nix
-+++ b/nixos/modules/system/activation/activation-script.nix
-@@ -150,7 +150,7 @@ in
-       example = literalExpression ''
-         { plasmaSetup = {
-             text = '''
--              ${pkgs.libsForQt5.kservice}/bin/kbuildsycoca5"
-+              ''${pkgs.libsForQt5.kservice}/bin/kbuildsycoca5"
-             ''';
-             deps = [];
-           };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147442
+base-commit: 9dc12546ab3d3b619a79ebecc1d6759b4f1f2024
