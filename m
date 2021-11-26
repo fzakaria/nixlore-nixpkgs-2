@@ -1,55 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ACME: Removing extraDomain from certificate does not work
-Date: Fri, 26 Nov 2021 22:12:26 +0000
-Message-ID: <147540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] put all option docs build flavors on equal footing
+Date: Fri, 26 Nov 2021 22:13:36 +0000
+Message-ID: <147265.c980452489@nixpkgs.nixlore.dev>
+In-Reply-To: <147265@nixpkgs.nixlore.dev>
+References: <147265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147540
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147265#issuecomment-980452489
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After removing a domain from my list of extraDomains the acme service or that certificate still tried to renew the validation for the removed domain, which was only left as a SAN in the existing certificate at this point.
-
-This is caused by extraDomains not being part of the calculcated hash that would force a renewal of the certificate.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Request a certificate with an extraDomain
-2. Drop the extraDomain
-3. Renew and see how it still tries to renew the removed extraDomain
-
-### Expected behavior
-Consider removed extraDomain entries for forced renewals.
-
-### Screenshots
-n/a
-
-### Additional context
-n/a
-
-### Notify maintainers
-
-@m1cr0man
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.80, NixOS, 21.05pre-git (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - nixpkgs: `/nix/store/04icm0sla3xs908n4vvzw95z5rarkyz7-dvzrqx9961f3m5inyakllsh34sxz3gv4-nixos-21.05-src`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: security.acme
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/147540
+to set a stage for this a little, this is part of an effort to cache most of the options doc build as well. json is much easier to merge than the xml output nix produces, and caching parts of the doc build requires merging options descriptions. the MD and asciidoc changes happened to line up with the need to make json the primary export format for option docs so they ended up converted as well.
