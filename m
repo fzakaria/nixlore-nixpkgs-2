@@ -1,40 +1,41 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.equations:_1.2.4_=E2=86=92_1.3_(for_Coq?= =?utf-8?q?_8.13)?=
-Date: Fri, 26 Nov 2021 18:19:20 +0000
-Message-ID: <147515.patch.ad50413d542d@nixpkgs.nixlore.dev>
-In-Reply-To: <147515@nixpkgs.nixlore.dev>
-References: <147515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] dhcpcd: 8.1.4 -> 9.4.1, module updates, enable privsep
+Date: Fri, 26 Nov 2021 18:21:01 +0000
+Message-ID: <147516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147515/commits/ad50413d542d63713778aa2202bcb70dfae91ad9
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147516
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/equations/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/coq-modules/equations/default.nix b/pkgs/development/coq-modules/equations/default.nix
-index e6d5e11fcc5f..f563d1728744 100644
---- a/pkgs/development/coq-modules/equations/default.nix
-+++ b/pkgs/development/coq-modules/equations/default.nix
-@@ -7,7 +7,7 @@ with lib; mkCoqDerivation {
-   inherit version;
-   defaultVersion = switch coq.coq-version [
-     { case = "8.14"; out = "1.3-8.14"; }
--    { case = "8.13"; out = "1.2.4+coq8.13"; }
-+    { case = "8.13"; out = "1.3-8.13"; }
-     { case = "8.12"; out = "1.2.4+coq8.12"; }
-     { case = "8.11"; out = "1.2.4+coq8.11"; }
-     { case = "8.10"; out = "1.2.1+coq8.10-2"; }
-@@ -44,6 +44,8 @@ with lib; mkCoqDerivation {
-     release."1.2.4+coq8.12".sha256    = "1n0w8is464qcq8mk2mv7amaf0khbjz5mpc9phf0rhpjm0lb22cb3";
-     release."1.2.4+coq8.13".rev       = "v1.2.4-8.13";
-     release."1.2.4+coq8.13".sha256    = "0i014lshsdflzw6h0qxra9d2f0q82vffxv2f29awbb9ad0p4rq4q";
-+    release."1.3-8.13".rev            = "v1.3-8.13";
-+    release."1.3-8.13".sha256         = "1jwjbkkkk4bwf6pz4zzz8fy5bb17aqyf4smkja59rgj9ya6nrdhg";
-     release."1.3-8.14".rev            = "v1.3-8.14";
-     release."1.3-8.14".sha256         = "19bj9nncd1r9g4273h5qx35gs3i4bw5z9bhjni24b413hyj55hkv";
- 
+@erictapen can't continue with #116220. also having privsep in dhcpcd would be nice, since it's been enabled for quite a while on other distros with no apparent ill effects.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147516
+base-commit: 47291630c41cb207087b9bf96b20b5d1d455a43a
