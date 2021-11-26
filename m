@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "holykol" <holykol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: add an option for reloading systemd services after renewal
-Date: Fri, 26 Nov 2021 13:58:51 +0000
-Message-ID: <140743.c979997192@nixpkgs.nixlore.dev>
-In-Reply-To: <140743@nixpkgs.nixlore.dev>
-References: <140743@nixpkgs.nixlore.dev>
+Subject: Re: Installing the bind package does not enable `dig` command
+Date: Fri, 26 Nov 2021 14:23:41 +0000
+Message-ID: <140897.c980012143@nixpkgs.nixlore.dev>
+In-Reply-To: <140897@nixpkgs.nixlore.dev>
+References: <140897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140743#issuecomment-979997192
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140897#issuecomment-980012143
+X-GitHub-Login: holykol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #147504 for `release-21.11`.
+you can also get `dig` from `dnsutils`
+
+`nix-shell -p dnsutils --run dig`
