@@ -1,40 +1,15 @@
-From: "msackman" <msackman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 5.15 breaks bcache caches, causing data loss.
-Date: Fri, 26 Nov 2021 11:22:58 +0000
-Message-ID: <146384.c979901808@nixpkgs.nixlore.dev>
-In-Reply-To: <146384@nixpkgs.nixlore.dev>
-References: <146384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreddit: 0.16.0 -> 0.19.1
+Date: Fri, 26 Nov 2021 12:04:40 +0000
+Message-ID: <146095.merged.1637928280@nixpkgs.nixlore.dev>
+In-Reply-To: <146095@nixpkgs.nixlore.dev>
+References: <146095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146384#issuecomment-979901808
-X-GitHub-Login: msackman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146095
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@duzun Might be of interest: I've just written and added this to my configuration.nix:
-
-```nix
-let
-  latestKernel = pkgs.linuxPackages_latest.kernel;
-  latestPatch = lib.toInt (lib.versions.patch latestKernel.version);
-  latestMinor = lib.toInt (lib.versions.minor latestKernel.version);
-  latestMajor = lib.versions.major latestKernel.version;
-
-  sensibleKernel = if latestPatch >= 5
-                   then
-                     pkgs.linuxPackages_latest
-                   else
-                     let
-                       minor = latestMinor - 1;
-                       attr = "linuxPackages_${latestMajor}_${toString minor}";
-                     in builtins.getAttr attr pkgs;
-in
-{
-  ...
-  boot.kernelPackages = sensibleKernel;
-  ...
-}
-```
-
-Yes, this will absolutely go wrong when the major gets bumped. But still, may be useful until then.
+Merged into master as a04d634068870dc3d86e6f5bdff0fcda0910d8fe.
