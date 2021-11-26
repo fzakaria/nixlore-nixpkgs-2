@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] De-lint lib/tests scripts
-Date: Fri, 26 Nov 2021 02:21:46 +0000
-Message-ID: <147412.rc757191521@nixpkgs.nixlore.dev>
-In-Reply-To: <147412.patch.44a15ab801fe@nixpkgs.nixlore.dev>
-References: <147412@nixpkgs.nixlore.dev> <147412.patch.44a15ab801fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv/generic: Fix generic builder lints
+Date: Fri, 26 Nov 2021 02:22:19 +0000
+Message-ID: <147448.rc757191654@nixpkgs.nixlore.dev>
+In-Reply-To: <147448.rc757187819@nixpkgs.nixlore.dev>
+References: <147448@nixpkgs.nixlore.dev> <147448.rc757187819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147412#discussion_r757191521
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147448#discussion_r757191654
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-> @@ -13,126 +16,121 @@ fail=0
-> [...]
-> -    shift;
-> -    local script="import ./default.nix { modules = [ $@ ];}"
-> +    shift
-> +    local script="import ./default.nix { modules = [ $* ];}"
->      echo 2>&1 "$ nix-instantiate -E '$script' -A '$attr' --eval-only"
-> -    evalConfig "$attr" "$@"
-> -    fail=$((fail + 1))
-> +    evalConfig "$attr" "$@" || true
+> diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
+> @@ -1,10 +1,12 @@
+> +set -o errexit -o noclobber -o nounset
 
-Does the function still abort if we catch the error here like it did before?
+Yes, repeated `> foo`s would fail. I'd consider that a code smell (why clobber a file during a single build?), but I guess we'll see if that happens.
+
+IMO `set -o errexit -o pipefail -o nounset` is readable, while `set -eou pipefail` is not. Also, `set -eou pipefail` is not actually what you want, it's `set -euo pipefail`, so it's easier to get wrong :wink: .
