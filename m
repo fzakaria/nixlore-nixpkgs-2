@@ -1,31 +1,20 @@
-From: "midchildan" <git@midchildan.org>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvmPackages_13: build with llvmPackages_11 on Darwin
-Date: Fri, 26 Nov 2021 17:23:46 +0000
-Message-ID: <147514.patch.24f63486608c@nixpkgs.nixlore.dev>
-In-Reply-To: <147514@nixpkgs.nixlore.dev>
-References: <147514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [21.11] nixStable: 2.4 -> 2.3.16
+Date: Fri, 26 Nov 2021 17:29:10 +0000
+Message-ID: <147511.c980192443@nixpkgs.nixlore.dev>
+In-Reply-To: <147511@nixpkgs.nixlore.dev>
+References: <147511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147514/commits/24f63486608cec2c4fce2503b5a1a280c4b45904
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147511#issuecomment-980192443
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Alias nixFlakes to ~nixUnstable~ nix_2_4 to ensure the named version actually supports flakes.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 51889f8427b4..8897eb8325a7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12558,6 +12558,8 @@ with pkgs;
-     targetLlvmLibraries = targetPackages.llvmPackages_13.libraries;
-   } // lib.optionalAttrs (stdenv.hostPlatform.isi686 && buildPackages.stdenv.cc.isGNU) {
-     stdenv = gcc7Stdenv;
-+  } // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    inherit (llvmPackages_11) stdenv;
-   }));
- 
-   llvmPackages_latest = llvmPackages_13;
+Additional relevant issues:
+#145237
+#147485 
+#147387
