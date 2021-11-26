@@ -1,15 +1,27 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit (Part 1)
-Date: Thu, 25 Nov 2021 23:52:50 +0000
-Message-ID: <144553.c979519929@nixpkgs.nixlore.dev>
-In-Reply-To: <144553@nixpkgs.nixlore.dev>
-References: <144553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kde-rounded-corners: init at unstable-2021-11-06
+Date: Fri, 26 Nov 2021 11:31:52 +0000
+Message-ID: <144196.rc757429984@nixpkgs.nixlore.dev>
+In-Reply-To: <144196.patch.ba40ccec6c9a@nixpkgs.nixlore.dev>
+References: <144196@nixpkgs.nixlore.dev> <144196.patch.ba40ccec6c9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144553#issuecomment-979519929
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144196#discussion_r757429984
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 While you're technically correct with your suggestions, I've already asked you multiple times not to review any formatting changes anymore. This is my last polite warning, and I would not like to have to escalate this.
+> diff --git a/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix b/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  };
+> +
+> +  postConfigure = ''
+> +    substituteInPlace cmake_install.cmake \
+> +      --replace "${kdelibs4support}" "$out"
+> +  '';
+> +
+> +  nativeBuildInputs = [ cmake extra-cmake-modules wrapQtAppsHook kdelibs4support epoxy libXdmcp ];
+
+Aren't the last 3 also libs which go to buildInputs?
