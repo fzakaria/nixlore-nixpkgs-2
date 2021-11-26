@@ -1,29 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bikeshed: init at 3.3.2 & its dependencies
-Date: Fri, 26 Nov 2021 12:21:33 +0000
-Message-ID: <147036.rc757458133@nixpkgs.nixlore.dev>
-In-Reply-To: <147036.patch.625c48898573@nixpkgs.nixlore.dev>
-References: <147036@nixpkgs.nixlore.dev> <147036.patch.625c48898573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mod_itk: init at 2.4.7-04
+Date: Fri, 26 Nov 2021 12:26:02 +0000
+Message-ID: <147015.c979942214@nixpkgs.nixlore.dev>
+In-Reply-To: <147015@nixpkgs.nixlore.dev>
+References: <147015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036#discussion_r757458133
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147015#issuecomment-979942214
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/widlparser/default.nix b/pkgs/development/python-modules/widlparser/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    sed -i -e 's/0.0.0/${version}/' setup.py
-> +  '';
-> +
-> +  propagatedBuildInputs = [
-> +    typing-extensions
-> +  ];
-> +
-> +  pythonImportsCheck = [ "${pname}" ];
+@karantan
 
-```suggestion
-  pythonImportsCheck = [ "widlparser" ];
-```
+`PHP-FPM` is very tweakable. When both `PHP-FPM` and `httpd` are tuned properly they should have superior performance to `mod_php` - and in theory a better footprint. Again, when configured properly the security is going to be far superior to `mod_itk` as well.
+
+I can understand how `mod_itk` would be a reasonable choice for legacy `cgi` stuff, but my hunch is with a bit of work you're going to be more secure and performant, with a comparable to better footprint, than you would be with `mod_itk`.
+
+I think this is a good PR to continue with regardless... but if you want a hand with your setup I could take a look, offer some ideas, and possibly get you in better shape.
+
+Obviously I don't know all the details so I could be wrong, but let me know if you want a second set of eyes.
+
+@NorfairKing did you want to go ahead and modify the `httpd` module to add `mod_itk` support in the `mpm` option?
