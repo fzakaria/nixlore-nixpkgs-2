@@ -1,29 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gforth: 0.7.3 -> 0.7.9_20211111
-Date: Fri, 26 Nov 2021 01:50:24 +0000
-Message-ID: <146234.rc757184064@nixpkgs.nixlore.dev>
-In-Reply-To: <146234.patch.3b050bd9c3a9@nixpkgs.nixlore.dev>
-References: <146234@nixpkgs.nixlore.dev> <146234.patch.3b050bd9c3a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ueforth: init
+Date: Fri, 26 Nov 2021 01:57:04 +0000
+Message-ID: <146235.rc757185696@nixpkgs.nixlore.dev>
+In-Reply-To: <146235.rc750835598@nixpkgs.nixlore.dev>
+References: <146235@nixpkgs.nixlore.dev> <146235.rc750835598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146234#discussion_r757184064
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146235#discussion_r757185696
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gforth/default.nix b/pkgs/development/compilers/gforth/default.nix
-> @@ -1,19 +1,40 @@
+> diff --git a/pkgs/development/interpreters/ueforth/default.nix b/pkgs/development/interpreters/ueforth/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +  buildInputs = [
-> +    swig libffi
-> +  ];
->  
-> -  configureFlags = lib.optional stdenv.isDarwin [ "--build=x86_64-apple-darwin" ];
-> +  passthru = { inherit bootForth; };
+> +    sha256 = "0xc5s3vyq3h5xjkvdxrq3fklg6pq1xsq7gy1p7aih937x4vcrlgh";
+> +  };
 > +
-> +  configureFlags = # [ "--enable-lib" ] ++
+> +  postUnpack = ''
+> +    sourceRoot=$sourceRoot/ueforth
+> +  '';
+> +
+> +  patchPhase = ''
 
-```suggestion
-  configureFlags =
-```
+fixed
