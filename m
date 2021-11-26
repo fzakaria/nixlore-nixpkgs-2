@@ -1,17 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.potentials: add missing dependencies
-Date: Fri, 26 Nov 2021 21:20:34 +0000
-Message-ID: <147528.r817055348@nixpkgs.nixlore.dev>
-In-Reply-To: <147528@nixpkgs.nixlore.dev>
-References: <147528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] openmpi: 4.1.1 -> 4.1.2
+Date: Fri, 26 Nov 2021 21:21:39 +0000
+Message-ID: <147533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147528#pullrequestreview-817055348
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147533
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #147529.
 
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147533
+base-commit: 91c12917e11dddeee8dff8a830ea3e4ac98d7a3d
