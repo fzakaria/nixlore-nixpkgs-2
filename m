@@ -1,37 +1,51 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages: remove self from aliases
-Date: Fri, 26 Nov 2021 11:08:55 +0000
-Message-ID: <147481.patch.c998b1cc7dda@nixpkgs.nixlore.dev>
-In-Reply-To: <147481@nixpkgs.nixlore.dev>
-References: <147481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez5: add experimental variant
+Date: Fri, 26 Nov 2021 11:11:15 +0000
+Message-ID: <147482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147481/commits/c998b1cc7dda9a1c4cb8d0b8518456f382f36564
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147482
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-aliases.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index ccd42a21a627..d863ce5c21b1 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -96,10 +96,10 @@ mapAliases ({
-   smmap2 = throw "smmap2 has been deprecated, use smmap instead."; # added 2020-03-14
-   sphinxcontrib_plantuml = sphinxcontrib-plantuml; # added 2021-08-02
-   sqlalchemy_migrate = sqlalchemy-migrate; # added 2021-10-28
--  tensorflow-bin_2 = self.tensorflow-bin; # added 2021-11-25
--  tensorflow-build_2 = self.tensorflow-build; # added 2021-11-25
--  tensorflow-estimator_2 = self.tensorflow-estimator; # added 2021-11-25
--  tensorflow-tensorboard_2 = self.tensorflow-tensorboard; # added 2021-11-25
-+  tensorflow-bin_2 = tensorflow-bin; # added 2021-11-25
-+  tensorflow-build_2 = tensorflow-build; # added 2021-11-25
-+  tensorflow-estimator_2 = tensorflow-estimator; # added 2021-11-25
-+  tensorflow-tensorboard_2 = tensorflow-tensorboard; # added 2021-11-25
-   topydo = throw "topydo was moved to pkgs.topydo"; # added 2017-09-22
-   tvnamer = throw "tvnamer was moved to pkgs.tvnamer"; # added 2021-07-05
-   WazeRouteCalculator = wazeroutecalculator; # added 2021-09-29
+Some of the newer features of bluez are still considered experimental and require an additional configure flag to be compiled. This patch provides bluez with this additional flag as `bluez5-experimental`.
+
+To use the experimental bluez and enable the additional features, you will need to add the following to your config:
+```nix
+hardware.bluetooth = {
+  package = pkgs.bluez5-experimental;
+  settings.General.Experimental = true;
+};
+```
+
+I have been running bluez like this since before 21.05 without any issue.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147482
+base-commit: 3a3691a7d2e7cf9e859b1b7afc53046feec0964d
