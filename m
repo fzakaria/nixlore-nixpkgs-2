@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: Init at 8.1.1
-Date: Fri, 26 Nov 2021 08:19:29 +0000
-Message-ID: <147411.c979776206@nixpkgs.nixlore.dev>
-In-Reply-To: <147411@nixpkgs.nixlore.dev>
-References: <147411@nixpkgs.nixlore.dev>
+Subject: Re: `yescrypt` user passwords do not function
+Date: Fri, 26 Nov 2021 08:32:32 +0000
+Message-ID: <147312.c979784082@nixpkgs.nixlore.dev>
+In-Reply-To: <147312@nixpkgs.nixlore.dev>
+References: <147312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147411#issuecomment-979776206
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147312#issuecomment-979784082
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if this is related: https://bugs.php.net/bug.php?id=70750 but maybe we should try to run that `./genfiles` ?
+I can at least confirm that enabling `withLibxcrypt` in linux-pam allows login with yescrypt-hashed passwords. I’m not certain the broader implications of that change, but it’s probably a long-term goal. FWIW the [users-groups module presently warns if a yescrypt hash is configured](https://github.com/NixOS/nixpkgs/blob/27abb57b7fff5c4164de6ec3dd6840177e83a11e/nixos/modules/config/users-groups.nix#L658-L683).
 
-Edit: Never mind, it's done already in `generic.nix`.
+Where in the manual does it recommend bare `mkpasswd`? In [NixOS installation](https://nixos.org/manual/nixos/stable/#sec-installation) it has `mkpasswd -m sha-512`.
