@@ -1,19 +1,28 @@
-From: "Ptival" <Ptival@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.paco: 4.0.2 -> 4.1.1
-Date: Fri, 26 Nov 2021 00:57:00 +0000
-Message-ID: <147386.r816347427@nixpkgs.nixlore.dev>
-In-Reply-To: <147386@nixpkgs.nixlore.dev>
-References: <147386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add "Lightweight Music Server" application + service
+Date: Fri, 26 Nov 2021 00:58:14 +0000
+Message-ID: <147408.rc757172845@nixpkgs.nixlore.dev>
+In-Reply-To: <147408.patch.be6076c8bcee@nixpkgs.nixlore.dev>
+References: <147408@nixpkgs.nixlore.dev> <147408.patch.be6076c8bcee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147386#pullrequestreview-816347427
-X-GitHub-Login: Ptival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147408#discussion_r757172845
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/misc/lms/default.nix b/pkgs/servers/misc/lms/default.nix
+> @@ -0,0 +1,98 @@
+> +{ stdenv
+> +, lib
+> +, fetchFromGitHub
+> +, writeText
+> +, cmake
+> +, pkgconfig
 
-Looks good to me!
+```suggestion
+, pkg-config
+```
 
-Reviewed-by: Ptival <Ptival@users.noreply.github.com>
+was renamed.
