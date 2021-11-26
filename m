@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] bikeshed: init at 3.3.2 & its dependencies
-Date: Fri, 26 Nov 2021 12:18:17 +0000
-Message-ID: <147036.rc757456234@nixpkgs.nixlore.dev>
-In-Reply-To: <147036.patch.e54be9a1383a@nixpkgs.nixlore.dev>
-References: <147036@nixpkgs.nixlore.dev> <147036.patch.e54be9a1383a@nixpkgs.nixlore.dev>
+Date: Fri, 26 Nov 2021 12:18:32 +0000
+Message-ID: <147036.rc757456385@nixpkgs.nixlore.dev>
+In-Reply-To: <147036.patch.d82ad375116c@nixpkgs.nixlore.dev>
+References: <147036@nixpkgs.nixlore.dev> <147036.patch.d82ad375116c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036#discussion_r757456234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036#discussion_r757456385
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bikeshed/default.nix b/pkgs/applications/misc/bikeshed/default.nix
-> @@ -0,0 +1,72 @@
+> diff --git a/pkgs/development/python-modules/json-home-client/default.nix b/pkgs/development/python-modules/json-home-client/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +    pygments
-> +    requests
-> +    result
-> +    setuptools
-> +    tenacity
-> +    widlparser
-> +  ];
+> +, pythonOlder
+> +# build inputs
+> +, typing-extensions
+> +, uri-template
+> +}:
 > +
+> +buildPythonPackage rec {
+> +  pname = "json_home_client";
 
-Package has tests we can run and a pythonImportsCheck can also be added.
+```suggestion
+  pname = "json-home-client";
+```
