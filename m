@@ -1,136 +1,54 @@
-From: "P. R. d. O" <d.ol.rod@protonmail.com>
+From: "robintown" <robintown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonvpn-gui-legacy: init at 2.1.1
-Date: Fri, 26 Nov 2021 19:02:02 +0000
-Message-ID: <147521.patch.13435fe388ce@nixpkgs.nixlore.dev>
-In-Reply-To: <147521@nixpkgs.nixlore.dev>
-References: <147521@nixpkgs.nixlore.dev>
+Subject: minecraft-launcher incompatible with 1.18-pre2 onwards
+Date: Fri, 26 Nov 2021 19:07:15 +0000
+Message-ID: <147522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147521/commits/13435fe388ce822e76ea3b862682b044e9281ce6
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147522
+X-GitHub-Login: robintown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../protonvpn-gui-legacy/default.nix          | 97 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 99 insertions(+)
- create mode 100644 pkgs/applications/networking/protonvpn-gui-legacy/default.nix
+### Describe the bug
 
-diff --git a/pkgs/applications/networking/protonvpn-gui-legacy/default.nix b/pkgs/applications/networking/protonvpn-gui-legacy/default.nix
-new file mode 100644
-index 000000000000..db62ef21be16
---- /dev/null
-+++ b/pkgs/applications/networking/protonvpn-gui-legacy/default.nix
-@@ -0,0 +1,97 @@
-+{ lib
-+, buildPythonApplication
-+, fetchFromGitHub
-+, copyDesktopItems
-+, makeDesktopItem
-+, wrapGAppsHook
-+, gobject-introspection
-+, imagemagick
-+, libappindicator-gtk3
-+, libnotify
-+, procps
-+, protonvpn-cli
-+, openvpn
-+# Python libraries
-+, configparser
-+, pycairo
-+, pygobject3
-+, requests }:
-+
-+buildPythonApplication rec {
-+  pname = "protonvpn-gui-legacy";
-+  version = "2.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "calexandru2018";
-+    repo = "linux-gui-legacy";
-+    rev = "v${version}";
-+    sha256 = "avo5/2eq53HSHCnnjtxrsmpURtHvxmLZn2BxActImGY=";
-+  };
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "ProtonVPN";
-+      desktopName = "ProtonVPN GUI";
-+      type = "Application";
-+      exec = "protonvpn-gui";
-+      icon = "protonvpn";
-+      categories = "Network;";
-+      terminal = "false";
-+    })
-+    (makeDesktopItem {
-+      name = "ProtonVPN Tray";
-+      desktopName = "ProtonVPN Tray";
-+      type = "Application";
-+      exec = "protonvpn-tray";
-+      icon = "protonvpn";
-+      categories = "Network;";
-+      terminal = "false";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    gobject-introspection
-+    imagemagick
-+    wrapGAppsHook
-+  ];
-+
-+  propagatedBuildInputs = [
-+    configparser
-+    # Although built as an Python application, it is also a package,
-+    # hence it is needed here
-+    protonvpn-cli
-+    pycairo
-+    pygobject3
-+    requests
-+  ];
-+
-+  buildInputs = [
-+    gobject-introspection
-+    libnotify
-+    libappindicator-gtk3
-+    procps
-+    openvpn
-+  ];
-+
-+  postInstall = ''
-+    # create icons
-+    for size in 16 32 48 64 72 96 128 192 512 1024; do
-+      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-+      convert -resize "$size"x"$size" \
-+        linux_gui/resources/img/logo/protonvpn_logo.png \
-+        $out/share/icons/hicolor/"$size"x"$size"/apps/protonvpn.png
-+    done
-+  '';
-+
-+  # No tests
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "GTK3 GUI client with systray, for ProtonVPN (legacy)";
-+    homepage = "https://github.com/calexandru2018/linux-gui-legacy";
-+    maintainers = with maintainers; [ offline wolfangaukang ];
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7f416796262d..65a3899a9baa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27729,6 +27729,8 @@ with pkgs;
- 
-   protonvpn-gui = callPackage ../applications/networking/protonvpn-gui { };
- 
-+  protonvpn-gui-legacy = python3Packages.callPackage ../applications/networking/protonvpn-gui-legacy { };
-+
-   ps2client = callPackage ../applications/networking/ps2client { };
- 
-   psi = libsForQt5.callPackage ../applications/networking/instant-messengers/psi { };
+minecraft-launcher is unable to launch Minecraft versions from 1.18-pre2 onwards, since they [require Java 17](https://minecraft.fandom.com/wiki/Java_Edition_1.18_Pre-release_2#General).
+
+### Steps To Reproduce
+
+Launch an installation of Minecraft 1.18-rc3
+
+### Expected behavior
+
+The game should launch.
+
+### Additional context
+
+The game crashes with an error message saying that it cannot read version 61.0 class files, indicating an outdated JRE. This can be worked around by manually specifying a Java 17 executable in the installation's properties.
+
+The launcher hasn't been updated in a while due to https://github.com/NixOS/nixpkgs/issues/114732, which has been fine so far, but some kind of solution needs to be found for the upcoming update to be accessible.
+
+### Notify maintainers
+
+@cpages @ryantm @Infinisil
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.0, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5pre20211007_844dd90`
+ - channels(root): `"node2nix, nixos-21.11pre323079.2cf9db0e3d4, home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: minecraft
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147522
