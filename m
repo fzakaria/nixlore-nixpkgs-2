@@ -1,33 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CrystFEL: init at 0.10.1
-Date: Fri, 26 Nov 2021 13:39:41 +0000
-Message-ID: <147486.rc757503960@nixpkgs.nixlore.dev>
-In-Reply-To: <147486.patch.93332c27798a@nixpkgs.nixlore.dev>
-References: <147486@nixpkgs.nixlore.dev> <147486.patch.93332c27798a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teapot: init at 2.3.0
+Date: Fri, 26 Nov 2021 13:40:03 +0000
+Message-ID: <147440.rc757504156@nixpkgs.nixlore.dev>
+In-Reply-To: <147440.patch.c86da07d5df5@nixpkgs.nixlore.dev>
+References: <147440@nixpkgs.nixlore.dev> <147440.patch.c86da07d5df5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147486#discussion_r757503960
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147440#discussion_r757504156
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/physics/crystfel/default.nix b/pkgs/applications/science/physics/crystfel/default.nix
-> @@ -0,0 +1,133 @@
+> diff --git a/pkgs/applications/office/teapot/default.nix b/pkgs/applications/office/teapot/default.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +    buildInputs = [ eigen ];
-> +  };
-> +
-> +  crystfel-general = { withGui, withXgandalf }: stdenv.mkDerivation rec {
-> +    name = "crystfel";
-> +    version = "0.10.0";
-> +    src = fetchurl {
-> +      url = "https://www.desy.de/~twhite/${name}/${name}-${version}.tar.gz";
+> +      since it breaks compatibility with the usual notions of big spreadsheet
+> +      packages, it can also throw old syntactic cruft over board which many
+> +      spreadsheets still inherit from the days of VisiCalc on ancient CP/M
+> +      systems.
+> +    '';
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ AndersonTorres ];
+> +    platforms = platforms.unix;
 
+This AFAIK is the default value, so it is not needed.
 ```suggestion
-    pname = "crystfel";
-    version = "0.10.0";
-    src = fetchurl {
-      url = "https://www.desy.de/~twhite/${pname}/${pname}-${version}.tar.gz";
 ```
-otherwise version is not amended to the final name.
