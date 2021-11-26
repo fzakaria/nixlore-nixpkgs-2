@@ -1,23 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nodePackages.teck-programmer: fix build
-Date: Fri, 26 Nov 2021 14:03:20 +0000
-Message-ID: <147495.r816827791@nixpkgs.nixlore.dev>
-In-Reply-To: <147495@nixpkgs.nixlore.dev>
-References: <147495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages_13.libcxx: fix darwin build
+Date: Fri, 26 Nov 2021 14:11:49 +0000
+Message-ID: <147289.merged.1637935909@nixpkgs.nixlore.dev>
+In-Reply-To: <147289@nixpkgs.nixlore.dev>
+References: <147289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147495#pullrequestreview-816827791
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147289
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 147495` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- teck-programmer
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+Merged into staging as 845225e7ab34d00bae7b20f47d06c7418210a631.
