@@ -1,32 +1,17 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-bash-completions: Reduce priority for Nix 2.4
-Date: Fri, 26 Nov 2021 07:21:13 +0000
-Message-ID: <147459.patch.8608d393e87a@nixpkgs.nixlore.dev>
-In-Reply-To: <147459@nixpkgs.nixlore.dev>
-References: <147459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensorflow: remove aliases with _2 suffix
+Date: Fri, 26 Nov 2021 07:26:00 +0000
+Message-ID: <147444.r816482577@nixpkgs.nixlore.dev>
+In-Reply-To: <147444@nixpkgs.nixlore.dev>
+References: <147444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147459/commits/8608d393e87a33d8ebc95f76f4c5fa03467d096e
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147444#pullrequestreview-816482577
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reducing the priority makes the system build prefer the Nix-provided
-completions, for e.g. the new `nix` commands.
----
- pkgs/shells/bash/nix-bash-completions/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/shells/bash/nix-bash-completions/default.nix b/pkgs/shells/bash/nix-bash-completions/default.nix
-index 2034eed1f5da..2e8b49385fb4 100644
---- a/pkgs/shells/bash/nix-bash-completions/default.nix
-+++ b/pkgs/shells/bash/nix-bash-completions/default.nix
-@@ -32,5 +32,7 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd3;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ hedning ];
-+    # Set a lower priority such that the newly provided completion from Nix 2.4 are preferred.
-+    priority = 10;
-   };
- }
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
