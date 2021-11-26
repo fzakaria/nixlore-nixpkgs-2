@@ -1,34 +1,20 @@
-From: "Mark Martinez" <mark@cyberia.tv>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.DistZilla: shortenPerlShebang on Darwin
-Date: Fri, 26 Nov 2021 12:13:49 +0000
-Message-ID: <147492.patch.1324c7b8a76a@nixpkgs.nixlore.dev>
-In-Reply-To: <147492@nixpkgs.nixlore.dev>
-References: <147492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-15 -> 7.1.0-16
+Date: Fri, 26 Nov 2021 12:20:55 +0000
+Message-ID: <147493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147492/commits/1324c7b8a76a952e69d1ec008c56c56180daf07e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147493
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b382ed47fde7a896fd65eeb8cfe19469c1b2b09d)
----
- pkgs/top-level/perl-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-21.11`, triggered by a label in #147156.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 70b7926d30ec..9609c122727a 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -6887,6 +6887,10 @@ let
-     };
-     buildInputs = [ CPANMetaCheck TestDeep TestFailWarnings TestFatal TestFileShareDir ];
-     propagatedBuildInputs = [ AppCmd CPANUploader ConfigMVPReaderINI DateTime FileCopyRecursive FileFindRule FileShareDirInstall Filepushd LogDispatchouli MooseXLazyRequire MooseXSetOnce MooseXTypesPerl PathTiny PerlPrereqScanner SoftwareLicense TermEncoding TermUI YAMLTiny ];
-+    nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
-+    postInstall = lib.optionalString stdenv.isDarwin ''
-+      shortenPerlShebang $out/bin/dzil
-+    '';
-     meta = {
-       homepage = "http://dzil.org/";
-       description = "Distribution builder; installer not included!";
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147493
+base-commit: 8d73a6659936abbca3c786d2e60f4cde2bd1cf5a
