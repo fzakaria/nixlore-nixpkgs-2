@@ -1,15 +1,24 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "serialized-kirin" <serialized-kirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] llvmPackages_13.libcxx: fix darwin build
-Date: Fri, 26 Nov 2021 20:38:10 +0000
-Message-ID: <147514.merged.1637959090@nixpkgs.nixlore.dev>
-In-Reply-To: <147514@nixpkgs.nixlore.dev>
-References: <147514@nixpkgs.nixlore.dev>
+Subject: Dear ImGui package request
+Date: Fri, 26 Nov 2021 20:40:25 +0000
+Message-ID: <147527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147514
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147527
+X-GitHub-Login: serialized-kirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as af2b7bf4b0c1e1e0a41ce88adbdad37b76c89ad4.
+**Project description**
+Dear ImGui is a bloat-free graphical user interface library for C++. It outputs optimized vertex buffers that you can render anytime in your 3D-pipeline enabled application. It is fast, portable, renderer agnostic and self-contained (no external dependencies).
+
+**Metadata**
+
+homepage URL: https://github.com/ocornut/imgui/wiki
+source URL: https://github.com/ocornut/imgui
+license: mit
+platforms: unix, linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147527
