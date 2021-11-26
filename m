@@ -1,29 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/waydroid: enable kernel psi interface if required
-Date: Fri, 26 Nov 2021 21:32:44 +0000
-Message-ID: <147365.rc757698862@nixpkgs.nixlore.dev>
-In-Reply-To: <147365.patch.64a0cf0df2ad@nixpkgs.nixlore.dev>
-References: <147365@nixpkgs.nixlore.dev> <147365.patch.64a0cf0df2ad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pylama: 7.7.1 -> 8.0.6
+Date: Fri, 26 Nov 2021 21:33:59 +0000
+Message-ID: <147524.rc757699094@nixpkgs.nixlore.dev>
+In-Reply-To: <147524.patch.93935c113d9a@nixpkgs.nixlore.dev>
+References: <147524@nixpkgs.nixlore.dev> <147524.patch.93935c113d9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147365#discussion_r757698862
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147524#discussion_r757699094
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/waydroid.nix b/nixos/modules/virtualisation/waydroid.nix
-> @@ -36,6 +36,10 @@ in {
->        (isEnabled "ASHMEM")
->      ];
+> diff --git a/pkgs/development/python-modules/pydocstyle/default.nix b/pkgs/development/python-modules/pydocstyle/default.nix
+> @@ -1,33 +1,40 @@
+> [...]
 >  
-> +    boot.kernelParams = mkIf
-> +      (config.lib.kernelConfig.isEnabled "CONFIG_PSI_DEFAULT_DISABLED")
-> +      [ "psi=1" ];
-> +
+> -  checkPhase = ''
+> -    # test_integration.py installs packages via pip
+> -    py.test --cache-clear -vv src/tests -k "not test_integration"
+> -  '';
+> +  disabledTestPaths = [
+> +    "src/tests/test_integration.py"
+> +  ];
 
-Reading the kernelConfig is not always possible.[citation needed]
-
-It might be preferable to always add `psi=1` when waydroid is enabled.
-
-This is because `psi=1` would be a no=op if the feature is not enabled in the kernel. If it is ***not** default disabled*, it would be a no-op too I presume.
+Please leave a comment explaining why this test path is disabled.
