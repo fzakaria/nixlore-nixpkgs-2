@@ -1,26 +1,15 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus: fix static build
-Date: Fri, 26 Nov 2021 13:45:53 +0000
-Message-ID: <147429.rc757507809@nixpkgs.nixlore.dev>
-In-Reply-To: <147429.rc757159887@nixpkgs.nixlore.dev>
-References: <147429@nixpkgs.nixlore.dev> <147429.rc757159887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factor98: add longDescription
+Date: Fri, 26 Nov 2021 13:46:34 +0000
+Message-ID: <147500.merged.1637934394@nixpkgs.nixlore.dev>
+In-Reply-To: <147500@nixpkgs.nixlore.dev>
+References: <147500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757507809
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147500
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-> @@ -32,15 +35,22 @@ stdenv.mkDerivation rec {
->      # Also applied upstream in https://gitlab.freedesktop.org/dbus/dbus/-/merge_requests/189,
->      # expected in version 1.14
->      ./docs-reproducible-ids.patch
-> -  ] ++ (lib.optional stdenv.isSunOS ./implement-getgrouplist.patch);
-> +  ] ++ (lib.optional stdenv.isSunOS ./implement-getgrouplist.patch)
-> +    # AC_PATH_XTRA doesn't seem to find X11 libs even though libX11 seems
-> +    # to provide valid pkg-config files. This replace AC_PATH_XTRA with
-> +    # PKG_CHECK_MODULES
-
-Fixed.
+Merged into master as 67bd5b40681f1a380679825e86d0908c49e8c22f.
