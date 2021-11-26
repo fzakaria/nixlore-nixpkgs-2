@@ -1,39 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv/generic: Fix generic builder lints
-Date: Fri, 26 Nov 2021 02:33:03 +0000
-Message-ID: <147448.rc757194311@nixpkgs.nixlore.dev>
-In-Reply-To: <147448.rc757187819@nixpkgs.nixlore.dev>
-References: <147448@nixpkgs.nixlore.dev> <147448.rc757187819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] De-lint lib/tests scripts
+Date: Fri, 26 Nov 2021 02:34:59 +0000
+Message-ID: <147412.rc757194830@nixpkgs.nixlore.dev>
+In-Reply-To: <147412.rc757191319@nixpkgs.nixlore.dev>
+References: <147412@nixpkgs.nixlore.dev> <147412.rc757191319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147448#discussion_r757194311
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147412#discussion_r757194830
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
-> @@ -1,10 +1,12 @@
-> +set -o errexit -o noclobber -o nounset
+> diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+> @@ -13,126 +16,121 @@ fail=0
+> [...]
+>          echo 2>&1 "error: Expected error code, got exit code 0, while evaluating"
+>          reportFailure "$@"
+> -        return 1
+>      else
+>          if echo "$err" | grep -zP --silent "$errorContains" ; then
+> -            pass=$((pass + 1))
+> -            return 0;
+> +            ((++pass))
 
-> Yes, repeated > foos would fail.
-
-You mean by repeated when I redirect twice to foo or also when I redirect to foo and that file was already in the source tarball?
-
-> why reuse the same file during a single build?
-
-Sure it is not ideal but bug hunting packages that do that and then solve the issue is also not ideal. I think we have way bigger code smells in the shell scripts which cause way more bugs. One that come in mind is that quoting of the most args like options in mkDerivation does not matter to much.
-
-> I guess we'll see if that happens.
-
-The main problem here is that we would need to rebuild (almost) every package to make sure that nothing major breaks and then researching if it was this change or another one on staging is probably not fund and takes a while.
-
-> Also, set -eou pipefail is not actually what you want, it's set -euo pipefail, so it's easier to get wrong 😉 .
-
-I had that discussion before. It does not matter. Both works.
-
-You can try that for example like so:
-```ShellSession
-$ (set -oeu pipefai)
-bash: set: pipefai: invalid option name
-```
+ShellCheck doesn't detect any of these changes. I removed the semicolon because it's unnecessary noise, I removed the `return` because the return code isn't used, and I changed from `pass=$((pass + 1))` to `((++pass))` because I've had to do that elsewhere to ensure that I don't get a zero arithmetic result, which results in a non-zero exit code.
