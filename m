@@ -1,20 +1,25 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/binfmt: Add QEMU wrapper to preserve argv[0]
-Date: Fri, 26 Nov 2021 02:04:07 +0000
-Message-ID: <143060.r816164090@nixpkgs.nixlore.dev>
-In-Reply-To: <143060@nixpkgs.nixlore.dev>
-References: <143060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hydra-unstable: 2021-08-11 -> 2021-10-27
+Date: Fri, 26 Nov 2021 06:42:12 +0000
+Message-ID: <143216.rc757260551@nixpkgs.nixlore.dev>
+In-Reply-To: <143216.rc737843534@nixpkgs.nixlore.dev>
+References: <143216@nixpkgs.nixlore.dev> <143216.rc737843534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143060#pullrequestreview-816164090
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143216#discussion_r757260551
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/hydra/common.nix b/pkgs/development/tools/misc/hydra/common.nix
+> @@ -18,7 +18,7 @@ let
+>    perlDeps = buildEnv {
+>      name = "hydra-perl-deps";
+>      paths = with perlPackages; lib.closePropagation
+> -      [ ModulePluggable
+> +      [
+>          CatalystActionREST
+>          CatalystAuthenticationStoreDBIxClass
 
-Just need more docs. It works pretty fine now.
-I've started a build of riscv64 `coreutils` with binfmt from this PR. Hope it could pass tests.
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+It's moved up now
