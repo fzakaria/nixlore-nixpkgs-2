@@ -1,62 +1,42 @@
 From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.tensorflowWithCuda: fix patchelf failures
-Date: Fri, 26 Nov 2021 16:37:17 +0000
-Message-ID: <147509.patch.f5798c8f3d07@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.tensorflowWithCuda: upgrade cuda to recommended 11.2 to fix runtime warning
+Date: Fri, 26 Nov 2021 16:37:18 +0000
+Message-ID: <147509.patch.9327db355462@nixpkgs.nixlore.dev>
 In-Reply-To: <147509@nixpkgs.nixlore.dev>
 References: <147509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147509/commits/f5798c8f3d07cee4d192e9e5fe68ed75e59fc983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147509/commits/9327db355462f78f7c85fe8d40851ebea8266c2f
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tensorflow/bin.nix     | 4 +++-
- pkgs/development/python-modules/tensorflow/default.nix | 5 +++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-index 4184e3aff02b..221c75112b9b 100644
---- a/pkgs/development/python-modules/tensorflow/bin.nix
-+++ b/pkgs/development/python-modules/tensorflow/bin.nix
-@@ -22,6 +22,7 @@
- , cudaSupport ? false
- , cudatoolkit
- , cudnn
-+, patchelfUnstable
- , zlib
- , python
- , keras-applications
-@@ -78,7 +79,8 @@ in buildPythonPackage {
-   ] ++ lib.optional (!isPy3k) mock
-     ++ lib.optionals (pythonOlder "3.4") [ backports_weakref ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6b883ad139d2..43cca608b0b2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9225,15 +9225,15 @@ in {
  
--  nativeBuildInputs = [ wheel ] ++ lib.optional cudaSupport addOpenGLRunpath;
-+  # remove patchelfUnstable once patchelf 0.14 with https://github.com/NixOS/patchelf/pull/256 becomes the default
-+  nativeBuildInputs = [ wheel ] ++ lib.optional cudaSupport [ addOpenGLRunpath patchelfUnstable ];
+   tensorflow-bin = callPackage ../development/python-modules/tensorflow/bin.nix {
+     cudaSupport = pkgs.config.cudaSupport or false;
+-    cudatoolkit = pkgs.cudatoolkit_11_0;
+-    cudnn = pkgs.cudnn_cudatoolkit_11_0;
++    cudatoolkit = pkgs.cudatoolkit_11_2;
++    cudnn = pkgs.cudnn_cudatoolkit_11_2;
+   };
  
-   preConfigure = ''
-     unset SOURCE_DATE_EPOCH
-diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index 01af29ceda41..b43ac71ba41e 100644
---- a/pkgs/development/python-modules/tensorflow/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, bazel_3, buildBazelPackage, isPy3k, lib, fetchFromGitHub, symlinkJoin
--, addOpenGLRunpath, fetchpatch
-+, addOpenGLRunpath, fetchpatch, patchelfUnstable
- # Python deps
- , buildPythonPackage, pythonOlder, python
- # Python libraries
-@@ -465,7 +465,8 @@ in buildPythonPackage {
-     tensorflow-tensorboard
-   ];
- 
--  nativeBuildInputs = lib.optional cudaSupport addOpenGLRunpath;
-+  # remove patchelfUnstable once patchelf 0.14 with https://github.com/NixOS/patchelf/pull/256 becomes the default
-+  nativeBuildInputs = lib.optional cudaSupport [ addOpenGLRunpath patchelfUnstable ];
- 
-   postFixup = lib.optionalString cudaSupport ''
-     find $out -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
+   tensorflow-build = callPackage ../development/python-modules/tensorflow {
+     inherit (pkgs.darwin) cctools;
+     cudaSupport = pkgs.config.cudaSupport or false;
+-    cudatoolkit = pkgs.cudatoolkit_11_0;
+-    cudnn = pkgs.cudnn_cudatoolkit_11_0;
++    cudatoolkit = pkgs.cudatoolkit_11_2;
++    cudnn = pkgs.cudnn_cudatoolkit_11_2;
+     nccl = pkgs.nccl_cudatoolkit_11;
+     inherit (pkgs.darwin.apple_sdk.frameworks) Foundation Security;
+     flatbuffers-core = pkgs.flatbuffers;
