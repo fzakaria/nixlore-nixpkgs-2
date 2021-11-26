@@ -1,15 +1,15 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samtools: pull upstream fix for ncurses-6.3
-Date: Fri, 26 Nov 2021 16:31:45 +0000
-Message-ID: <147499.c980110051@nixpkgs.nixlore.dev>
-In-Reply-To: <147499@nixpkgs.nixlore.dev>
-References: <147499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release 21.11] buildGraalvmNativeImage: init
+Date: Fri, 26 Nov 2021 16:35:25 +0000
+Message-ID: <147508.merged.1637944525@nixpkgs.nixlore.dev>
+In-Reply-To: <147508@nixpkgs.nixlore.dev>
+References: <147508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147499#issuecomment-980110051
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147508
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-samtools 1.14 is out since October. Shall we bump the version instead of cherry-picking patches?
+Merged into release-21.11 as 89369f880adf04514f682caff704a62673a7f292.
