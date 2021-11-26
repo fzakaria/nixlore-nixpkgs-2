@@ -1,149 +1,46 @@
-From: "genofire" <geno+dev@fireorbit.de>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.pop-shell: init at unstable-2021-11-30
-Date: Fri, 26 Nov 2021 22:22:47 +0000
-Message-ID: <147542.patch.753c1f5a975b@nixpkgs.nixlore.dev>
-In-Reply-To: <147542@nixpkgs.nixlore.dev>
-References: <147542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_13.libcxx: require gcc >=10 on gcc platforms
+Date: Fri, 26 Nov 2021 22:23:40 +0000
+Message-ID: <147543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147542/commits/753c1f5a975b9d62bcaf78e8f5c082860b1f342d
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147543
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome/extensions/manuallyPackaged.nix     |  1 +
- .../gnome/extensions/pop-shell/default.nix    | 36 ++++++++++
- .../gnome/extensions/pop-shell/fix-gjs.patch  | 67 +++++++++++++++++++
- 3 files changed, 104 insertions(+)
- create mode 100644 pkgs/desktops/gnome/extensions/pop-shell/default.nix
- create mode 100644 pkgs/desktops/gnome/extensions/pop-shell/fix-gjs.patch
+###### Motivation for this change
+ZHF: #144627 @NixOS/nixos-release-managers
 
-diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-index 1c648e4a047c..a47fb16011d0 100644
---- a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-+++ b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-@@ -15,6 +15,7 @@
-   "no-title-bar@jonaspoehler.de" = callPackage ./no-title-bar { };
-   "paperwm@hedning:matrix.org" = callPackage ./paperwm { };
-   "pidgin@muffinmad" = callPackage ./pidgin-im-integration { };
-+  "pop-shell@system76.com" = callPackage ./pop-shell { };
-   "sound-output-device-chooser@kgshank.net" = callPackage ./sound-output-device-chooser { };
-   "system-monitor@paradoxxx.zero.gmail.com" = callPackage ./system-monitor { };
-   "taskwhisperer-extension@infinicode.de" = callPackage ./taskwhisperer { };
-diff --git a/pkgs/desktops/gnome/extensions/pop-shell/default.nix b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-new file mode 100644
-index 000000000000..759deb98b19d
---- /dev/null
-+++ b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, lib, fetchFromGitHub, glib, nodePackages, gjs }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gnome-shell-extension-pop-shell";
-+  version = "unstable-2021-11-30";
-+
-+  src = fetchFromGitHub {
-+    owner = "pop-os";
-+    repo = "shell";
-+    rev = "4b65ee865d01436ec75a239a0586a2fa6051b8c3";
-+    sha256 = "DHmp3kzBgbyxRe0TjER/CAqyUmD9LeRqAFQ9apQDzfk=";
-+  };
-+
-+  nativeBuildInputs = [ glib nodePackages.typescript gjs ];
-+
-+  buildInputs = [ gjs ];
-+
-+  patches = [
-+    ./fix-gjs.patch
-+  ];
-+
-+  makeFlags = [ "XDG_DATA_HOME=$(out)/share" ];
-+
-+  passthru = {
-+    extensionUuid = "pop-shell@system76.com";
-+    extensionPortalSlug = "pop-shell";
-+  };
-+
-+  meta = with lib; {
-+    description = "Keyboard-driven layer for GNOME Shell";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.genofire ];
-+    homepage = "https://github.com/pop-os/shell";
-+  };
-+}
-diff --git a/pkgs/desktops/gnome/extensions/pop-shell/fix-gjs.patch b/pkgs/desktops/gnome/extensions/pop-shell/fix-gjs.patch
-new file mode 100644
-index 000000000000..e1e6fb7a839a
---- /dev/null
-+++ b/pkgs/desktops/gnome/extensions/pop-shell/fix-gjs.patch
-@@ -0,0 +1,67 @@
-+diff --git a/src/color_dialog/src/main.ts b/src/color_dialog/src/main.ts
-+index 9522499..9911530 100644
-+--- a/src/color_dialog/src/main.ts
-++++ b/src/color_dialog/src/main.ts
-+@@ -1,4 +1,4 @@
-+-#!/usr/bin/gjs
-++#!/usr/bin/env gjs
-+ 
-+ imports.gi.versions.Gtk = '3.0';
-+ 
-+@@ -84,4 +84,4 @@ function launch_color_dialog() {
-+ 
-+ Gtk.init(null);
-+ 
-+-launch_color_dialog()
-+\ No newline at end of file
-++launch_color_dialog()
-+diff --git a/src/extension.ts b/src/extension.ts
-+index 7417c46..00d5829 100644
-+--- a/src/extension.ts
-++++ b/src/extension.ts
-+@@ -534,7 +534,7 @@ export class Ext extends Ecs.System<ExtEvent> {
-+             return true
-+         }
-+ 
-+-        const ipc = utils.async_process_ipc(["gjs", path])
-++        const ipc = utils.async_process_ipc([path])
-+ 
-+         if (ipc) {
-+             const generator = (stdout: any, res: any) => {
-+diff --git a/src/floating_exceptions/src/main.ts b/src/floating_exceptions/src/main.ts
-+index f298ec7..87a6bc4 100644
-+--- a/src/floating_exceptions/src/main.ts
-++++ b/src/floating_exceptions/src/main.ts
-+@@ -1,4 +1,4 @@
-+-#!/usr/bin/gjs
-++#!/usr/bin/env gjs
-+ 
-+ imports.gi.versions.Gtk = '3.0'
-+ 
-+@@ -329,4 +329,4 @@ function main() {
-+     Gtk.main()
-+ }
-+ 
-+-main()
-+\ No newline at end of file
-++main()
-+diff --git a/src/panel_settings.ts b/src/panel_settings.ts
-+index 83ff56c..1bc1e98 100644
-+--- a/src/panel_settings.ts
-++++ b/src/panel_settings.ts
-+@@ -338,7 +338,7 @@ function color_selector(ext: Ext, menu: any) {
-+     color_selector_item.add_child(color_button);
-+     color_button.connect('button-press-event', () => {
-+         let path = Me.dir.get_path() + "/color_dialog/main.js";
-+-        let resp = GLib.spawn_command_line_async(`gjs ${path}`);
-++        let resp = GLib.spawn_command_line_async(path);
-+         if (!resp) {
-+ 
-+             return null;
-+@@ -353,4 +353,4 @@ function color_selector(ext: Ext, menu: any) {
-+     });
-+ 
-+     return color_selector_item;
-+-}
-+\ No newline at end of file
-++}
+Specifically aarch64-linux is targeted here. As of version 13 `libcxx` does not build on gcc9: https://www.mail-archive.com/llvm-bugs@lists.llvm.org/msg53136.html
+
+This is probably not the neatest way of doing this, mostly because it disobeys the `stdenv` that is passed in to the metapackage, instead sourcing it from `pkgs` in this case.
+
+Most of the alternatives I could see though looked just about as bad. One possibility would be build all of `llvmPackages_13` with gcc10, which could be done with a neater injection from `all-packages.nix`. But if a platform has stuck with gcc9, I'm assuming the issues with 10 are severe enough to not want to build an entire toolchain with it.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147543
+base-commit: f6d5c5fe01bf57a9ac82946bdd9250b6cab1e136
