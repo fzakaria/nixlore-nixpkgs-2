@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pngoptimizer: init at 2.7
-Date: Fri, 26 Nov 2021 11:30:21 +0000
-Message-ID: <147442.rc757429103@nixpkgs.nixlore.dev>
-In-Reply-To: <147442.patch.06371f386848@nixpkgs.nixlore.dev>
-References: <147442@nixpkgs.nixlore.dev> <147442.patch.06371f386848@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.keymap.qwertz fails on aarch64-linux
+Date: Fri, 26 Nov 2021 11:30:38 +0000
+Message-ID: <147294.c979906397@nixpkgs.nixlore.dev>
+In-Reply-To: <147294@nixpkgs.nixlore.dev>
+References: <147294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147442#discussion_r757429103
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147294#issuecomment-979906397
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/pngoptimizer/default.nix b/pkgs/tools/graphics/pngoptimizer/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "pngoptimizer";
-> +  version = "2.7";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "hadrien-psydk";
-> +    repo = "pngoptimizer";
-> +    # no tag for latest release
+> Well, we could remove keymap.qwertz.aarch64-linux from the blocking set, at least for now. It certainly doesn't feel so critical to me. (Though qwertz layout gets vast majority in my country actually.)
 
-```suggestion
-    # no tag for latest release https://github.com/hadrien-psydk/pngoptimizer/issues/21
-```
+Yes, It is at least surprising that a large part of the channel tests is about keyboard layouts.
