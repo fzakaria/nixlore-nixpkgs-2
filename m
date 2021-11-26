@@ -1,24 +1,19 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus: fix static build
+Subject: Re: [PATCH 0/2] libresolv: fix build on aarch64-darwin
 Date: Fri, 26 Nov 2021 14:49:57 +0000
-Message-ID: <147429.rc757559739@nixpkgs.nixlore.dev>
-In-Reply-To: <147429.rc757160682@nixpkgs.nixlore.dev>
-References: <147429@nixpkgs.nixlore.dev> <147429.rc757160682@nixpkgs.nixlore.dev>
+Message-ID: <147453.c980035450@nixpkgs.nixlore.dev>
+In-Reply-To: <147453@nixpkgs.nixlore.dev>
+References: <147453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757559739
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147453#issuecomment-980035450
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-> @@ -57,7 +60,8 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ pkg-config ];
->    buildInputs =
->      [ zlib pam libcap_ng ]
-> -    ++ lib.filter (p: p != null) [ ncurses systemd ];
-> +    ++ lib.filter (p: p != null) [ ncurses systemd ]
-> +    ++ lib.optional stdenv.hostPlatform.isStatic [ audit ];
+> Didn't work, might have to target staging
 
-Fixed.
+`libresolv` changed to take `configdHeaders` instead of `configd`, so I don’t think a rebuild is avoidable. I wonder whether [this conditional][1] should be made unconditional once `libresolv` is building on aarch64-darwin.
+
+[1]: https://github.com/NixOS/nixpkgs/blob/94d91a448b87a70204485bd768977c07575911e8/pkgs/stdenv/darwin/make-bootstrap-tools.nix#L88
