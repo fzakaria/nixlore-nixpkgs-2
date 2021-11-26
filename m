@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't launch sway in a vmware virtual machine.
-Date: Fri, 26 Nov 2021 20:48:15 +0000
-Message-ID: <147392.closed.1637959695@nixpkgs.nixlore.dev>
-In-Reply-To: <147392@nixpkgs.nixlore.dev>
-References: <147392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix some nixos-rebuild lints
+Date: Fri, 26 Nov 2021 20:53:22 +0000
+Message-ID: <147449.c980431562@nixpkgs.nixlore.dev>
+In-Reply-To: <147449@nixpkgs.nixlore.dev>
+References: <147449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147392
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147449#issuecomment-980431562
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg eval
