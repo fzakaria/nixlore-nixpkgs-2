@@ -1,22 +1,18 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos-install: ask which admin account to set password for
-Date: Fri, 26 Nov 2021 11:26:57 +0000
-Message-ID: <124602.rc757427169@nixpkgs.nixlore.dev>
+Date: Fri, 26 Nov 2021 12:16:19 +0000
+Message-ID: <124602.c979936556@nixpkgs.nixlore.dev>
 In-Reply-To: <124602@nixpkgs.nixlore.dev>
 References: <124602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#discussion_r757427169
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#issuecomment-979936556
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-> @@ -70,6 +70,7 @@ let
->        ln -s ${config.system.build.etc}/etc $out/etc
->        ln -s ${config.system.path} $out/sw
->        ln -s "$systemd" $out/systemd
-> +      ln -s ${config.system.build.users-groups-spec} $out/users-groups.json
+> Tbh, I don't see the point in this at all and I just see myself annoyed by having to specify `n` 20 times when recovering production servers or having to look up the new option from the manual every time.
 
-Maybe we should stop cluttering $out
+There is a linked issue with main pain points: https://github.com/NixOS/nixpkgs/issues/97422
+What would you recommend doing instead? I really don't like the current state of things, it's an awful experience when onboarding people.
