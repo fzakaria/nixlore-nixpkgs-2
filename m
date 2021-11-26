@@ -1,27 +1,27 @@
-From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-mirror: init at 0.5.0
-Date: Fri, 26 Nov 2021 17:02:45 +0000
-Message-ID: <147297.rc757629620@nixpkgs.nixlore.dev>
-In-Reply-To: <147297.rc756819613@nixpkgs.nixlore.dev>
-References: <147297@nixpkgs.nixlore.dev> <147297.rc756819613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: fix static build
+Date: Fri, 26 Nov 2021 17:10:43 +0000
+Message-ID: <147429.rc757632686@nixpkgs.nixlore.dev>
+In-Reply-To: <147429.rc757622519@nixpkgs.nixlore.dev>
+References: <147429@nixpkgs.nixlore.dev> <147429.rc757622519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147297#discussion_r757629620
-X-GitHub-Login: twitchyliquid64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757632686
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/wl-mirror/default.nix b/pkgs/tools/wayland/wl-mirror/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+> @@ -15,12 +16,19 @@
 > [...]
-> +
-> +  postUnpack = ''
-> +    (
-> +      cd "$sourceRoot"
-> +      sed -i 's@WL_PROTOCOL_DIR "/usr@WL_PROTOCOL_DIR "${wayland-protocols}@g' CMakeLists.txt
-> +      sed -i 's@WLR_PROTOCOL_DIR "/usr@WLR_PROTOCOL_DIR "${wlr-protocols}@g' CMakeLists.txt
-> +    )
-> +  '';
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "dbus";
+>    version = "1.12.20";
+>  
+> +  ## WARNING when updating:
+> +  # AC_PATH_XTRA patch below should be included
 
-Done, and switched to substituteInPlace
+Should be fixed now, though I didn't had to time the build because it triggered a massive rebuild.
