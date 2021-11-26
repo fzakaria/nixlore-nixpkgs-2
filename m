@@ -1,27 +1,20 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus: fix static build
-Date: Fri, 26 Nov 2021 13:56:52 +0000
-Message-ID: <147429.rc757515511@nixpkgs.nixlore.dev>
-In-Reply-To: <147429.rc757160732@nixpkgs.nixlore.dev>
-References: <147429@nixpkgs.nixlore.dev> <147429.rc757160732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nixos/acme: add an option for reloading systemd services after renewal
+Date: Fri, 26 Nov 2021 13:58:49 +0000
+Message-ID: <147504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757515511
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147504
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-> @@ -32,15 +35,22 @@ stdenv.mkDerivation rec {
-> [...]
->      ./docs-reproducible-ids.patch
-> -  ] ++ (lib.optional stdenv.isSunOS ./implement-getgrouplist.patch);
-> +  ] ++ (lib.optional stdenv.isSunOS ./implement-getgrouplist.patch)
-> +    # AC_PATH_XTRA doesn't seem to find X11 libs even though libX11 seems
-> +    # to provide valid pkg-config files. This replace AC_PATH_XTRA with
-> +    # PKG_CHECK_MODULES
-> +    ++ lib.optional stdenv.hostPlatform.isStatic
-> +      (fetchpatch {
+Bot-based backport to `release-21.11`, triggered by a label in #140743.
 
-Fixed.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147504
+base-commit: 8d73a6659936abbca3c786d2e60f4cde2bd1cf5a
