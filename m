@@ -1,123 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pylama: 7.7.1 -> 8.0.6
-Date: Fri, 26 Nov 2021 19:31:04 +0000
-Message-ID: <147524.patch.0e7e2de613e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.trio: don't depend on pylint
+Date: Fri, 26 Nov 2021 19:31:05 +0000
+Message-ID: <147524.patch.085053eefd48@nixpkgs.nixlore.dev>
 In-Reply-To: <147524@nixpkgs.nixlore.dev>
 References: <147524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147524/commits/0e7e2de613e9ca5cff2dbc345ede37a92211c01e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147524/commits/085053eefd48933656e29c0a4ce4195950d379eb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/klen/pylama/blob/8.0.6/Changelog
 ---
- .../python-modules/pylama/default.nix         | 56 +++++++++++++++----
- .../python-modules/pylama/paths.patch         | 13 +++++
- 2 files changed, 57 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/development/python-modules/pylama/paths.patch
+ pkgs/development/python-modules/trio/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylama/default.nix b/pkgs/development/python-modules/pylama/default.nix
-index 1aa96dfe464d..12378cfd72d1 100644
---- a/pkgs/development/python-modules/pylama/default.nix
-+++ b/pkgs/development/python-modules/pylama/default.nix
-@@ -1,34 +1,66 @@
--{ lib, buildPythonPackage, fetchPypi
--, eradicate, mccabe, pycodestyle, pydocstyle, pyflakes
--, pytest, ipdb }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, substituteAll
-+, git
-+, eradicate
-+, mccabe
-+, mypy
-+, pycodestyle
-+, pydocstyle
-+, pyflakes
-+, vulture
-+, pytestCheckHook
-+}:
- 
- buildPythonPackage rec {
-   pname = "pylama";
--  version = "7.7.1";
-+  version = "8.0.6";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "9bae53ef9c1a431371d6a8dca406816a60d547147b60a4934721898f553b7d8f";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "klen";
-+    repo = "pylama";
-+    rev = version;
-+    sha256 = "sha256-Olq/CZ/t1wqACoknAKsvdDKnyLZkxRtHokpu33I3trg=";
+diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
+index acd7c7acfb47..0e95da38eaea 100644
+--- a/pkgs/development/python-modules/trio/default.nix
++++ b/pkgs/development/python-modules/trio/default.nix
+@@ -11,7 +11,6 @@
+ , sniffio
+ , stdenv
+ , jedi
+-, pylint
+ , astor
+ , yapf
+ }:
+@@ -26,7 +25,7 @@ buildPythonPackage rec {
+     sha256 = "895e318e5ec5e8cea9f60b473b6edb95b215e82d99556a03eb2d20c5e027efe1";
    };
  
-+  patches = [
-+    (substituteAll {
-+      src = ./paths.patch;
-+      git = "${lib.getBin git}/bin/git";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     eradicate
-     mccabe
-+    mypy
-     pycodestyle
-     pydocstyle
-     pyflakes
-+    vulture
-   ];
- 
--  checkInputs = [ pytest ipdb ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--  # tries to mess with the file system
--  doCheck = false;
-+  disabledTests = [
-+    "test_pylint" # infinite recursion
-+    "test_quotes" # FIXME package pylama-quotes
-+    "test_radon" # FIXME package radon
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pylama.main"
-+  ];
- 
-   meta = with lib; {
-     description = "Code audit tool for python";
-     homepage = "https://github.com/klen/pylama";
--    # ambiguous license declarations: https://github.com/klen/pylama/issues/64
--    license = [ licenses.lgpl3 ];
-+    license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
-   };
- }
-diff --git a/pkgs/development/python-modules/pylama/paths.patch b/pkgs/development/python-modules/pylama/paths.patch
-new file mode 100644
-index 000000000000..ab6a4719f354
---- /dev/null
-+++ b/pkgs/development/python-modules/pylama/paths.patch
-@@ -0,0 +1,13 @@
-+diff --git a/pylama/hook.py b/pylama/hook.py
-+index 029c9dc..9f1a9b9 100644
-+--- a/pylama/hook.py
-++++ b/pylama/hook.py
-+@@ -26,7 +26,7 @@ def run(command: str) -> Tuple[int, List[bytes], List[bytes]]:
-+ 
-+ def git_hook(error=True):
-+     """Run pylama after git commit."""
-+-    _, files_modified, _ = run("git diff-index --cached --name-only HEAD")
-++    _, files_modified, _ = run("@git@ diff-index --cached --name-only HEAD")
-+ 
-+     options = parse_options()
-+     setup_logger(options)
+-  checkInputs = [ astor pytestCheckHook pyopenssl trustme jedi pylint yapf ];
++  checkInputs = [ astor pytestCheckHook pyopenssl trustme jedi yapf ];
+   # It appears that the build sandbox doesn't include /etc/services, and these tests try to use it.
+   disabledTests = [
+     "getnameinfo"
