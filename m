@@ -1,23 +1,29 @@
-From: "karantan" <karantan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mod_itk: init at 2.4.7-04
-Date: Fri, 26 Nov 2021 09:21:10 +0000
-Message-ID: <147015.c979814349@nixpkgs.nixlore.dev>
-In-Reply-To: <147015@nixpkgs.nixlore.dev>
-References: <147015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bikeshed: init at 3.3.2 & its dependencies
+Date: Fri, 26 Nov 2021 12:17:48 +0000
+Message-ID: <147036.rc757455927@nixpkgs.nixlore.dev>
+In-Reply-To: <147036.patch.e54be9a1383a@nixpkgs.nixlore.dev>
+References: <147036@nixpkgs.nixlore.dev> <147036.patch.e54be9a1383a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147015#issuecomment-979814349
-X-GitHub-Login: karantan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147036#discussion_r757455927
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After reading through the documentation I'm fairly confident the "proper" way to do this would be what I said.
+> diff --git a/pkgs/applications/misc/bikeshed/default.nix b/pkgs/applications/misc/bikeshed/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +      to terms and other things) into a final spec document, with appropriate boilerplate,
+> +      bibliography, indexes, etc all filled in. It's used on specs for CSS
+> +      and many other W3C working groups, WHATWG, the C++ standards committee, and elsewhere!
+> +    '';
+> +    homepage = "https://tabatkins.github.io/bikeshed/";
+> +    license = licenses.cc0;
+> +    maintainers = [ maintainers.kvark ];
+> +    platforms = platforms.unix;
 
-👍 
-
-> If you don't mind me asking what is your usecase for this mpm? Perhaps a bunch of sites running legacy cgi scripts?
-
-I was testing WordPress performance with apache & PHP-FPM vs apache & mod_itk. I had cases where PHP-FPM pools were consuming a lot of CPU and I wanted to test if anything changes if I remove it.
-
-Technically I didn't need mod_itk for this, but it added the layer of security which PHP-FPM provided (i.e. stricter file and folder permissions).
+```suggestion
+```
+buildPythonApplication defaults to this.
