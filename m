@@ -1,15 +1,16 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Asusctl
-Date: Sun, 21 Nov 2021 12:11:50 +0000
-Message-ID: <131811.c974805631@nixpkgs.nixlore.dev>
-In-Reply-To: <131811@nixpkgs.nixlore.dev>
-References: <131811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] Python: further migrate packages from 2 to 3
+Date: Fri, 26 Nov 2021 07:07:22 +0000
+Message-ID: <131719.c979740898@nixpkgs.nixlore.dev>
+In-Reply-To: <131719@nixpkgs.nixlore.dev>
+References: <131719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131811#issuecomment-974805631
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131719#issuecomment-979740898
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made a PR to introduce the asusctl package as well as a NixOS module to run asusd. Can someone give this a try, I personally do not have Asus hardware to test it properly. You can find the PR here: https://github.com/NixOS/nixpkgs/pull/146751
+appleseed.studio still depends on [python2](https://github.com/appleseedhq/appleseed/blob/015adb503af58cb80103e0c3ddeefc20d99d204f/src/appleseed.studio/CMakeLists.txt#L37) and there is an open issue for [python3](https://github.com/appleseedhq/appleseed/issues/2817) support.
+However, freebsd ports successfully migrated to python3 with these [set of patches](https://svnweb.freebsd.org/ports/head/graphics/appleseed/files/). It's a bit non-trivial though. Tagging appleseed maintainer @hodapp
