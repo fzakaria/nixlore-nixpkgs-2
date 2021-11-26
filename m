@@ -1,49 +1,19 @@
-From: "Poscat" <poscat@mail.poscat.moe>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/acme: add an option for reloading systemd services after renewal
-Date: Fri, 26 Nov 2021 13:58:50 +0000
-Message-ID: <147504.patch.cc47d0d2f925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/acme: add an option for reloading systemd services after renewal
+Date: Fri, 26 Nov 2021 14:00:05 +0000
+Message-ID: <147504.r816824863@nixpkgs.nixlore.dev>
 In-Reply-To: <147504@nixpkgs.nixlore.dev>
 References: <147504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147504/commits/cc47d0d2f92589540eaa18025ff93212dcfae624
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147504#pullrequestreview-816824863
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 88ad030bba8b90da97ac9638b0eec693fe78fc03)
----
- nixos/modules/security/acme.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index cfbc8e91903e..88c5774d187c 100644
---- a/nixos/modules/security/acme.nix
-+++ b/nixos/modules/security/acme.nix
-@@ -314,6 +314,9 @@ let
-           if [ -e renewed ]; then
-             rm renewed
-             ${data.postRun}
-+            ${optionalString (data.reloadServices != [])
-+                "systemctl --no-block try-reload-or-restart ${escapeShellArgs data.reloadServices}"
-+            }
-           fi
-         '');
-       };
-@@ -474,6 +477,15 @@ let
-         description = "Group running the ACME client.";
-       };
- 
-+      reloadServices = mkOption {
-+        type = types.listOf types.str;
-+        default = [];
-+        description = ''
-+          The list of systemd services to call <code>systemctl try-reload-or-restart</code>
-+          on.
-+        '';
-+      };
-+
-       postRun = mkOption {
-         type = types.lines;
-         default = "";
+Looks correct. There were no major changes in the last release to acme anyway.
+
+Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
