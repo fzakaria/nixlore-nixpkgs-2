@@ -1,21 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Teapot, a compact, type-safe, 3D spreadsheet
-Date: Fri, 26 Nov 2021 13:05:09 +0000
-Message-ID: <147213.c979964423@nixpkgs.nixlore.dev>
-In-Reply-To: <147213@nixpkgs.nixlore.dev>
-References: <147213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opendrop: init at 0.13.0
+Date: Fri, 26 Nov 2021 13:24:42 +0000
+Message-ID: <147127.rc757495015@nixpkgs.nixlore.dev>
+In-Reply-To: <147127.rc757454393@nixpkgs.nixlore.dev>
+References: <147127@nixpkgs.nixlore.dev> <147127.rc757454393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147213#issuecomment-979964423
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147127#discussion_r757495015
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm going to keep trying with the source today (it is an issue regarding mbslen not being recognized), but if I can't get that, then I will post the working one.
+> diff --git a/pkgs/development/python-modules/fleep/default.nix b/pkgs/development/python-modules/fleep/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-yPYrJY7lNk1/bB7R8/J46ZAg/D8KYKJK0eEIRuMdEEw=";
+> +  };
+> +
+> +  pythonImportsCheck = [ "fleep" ];
+> +
 
-`mbslen` is just a warning, it can be fixed with a simple patch.
-
-The more serious problems are compiling with FLTK support and build the docs. Maybe more patches are needed.
-
-(On the other hand, it can be useful to package the already-given binary targz.)
+Yes, the Pypi package does not include them, so I had to fetch it from Github instead and patch the paths on the tests. Now it is verifying them.
