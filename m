@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypoolstation: 0.4.0 -> 0.4.1
-Date: Fri, 26 Nov 2021 07:48:59 +0000
-Message-ID: <147465.c979759321@nixpkgs.nixlore.dev>
-In-Reply-To: <147465@nixpkgs.nixlore.dev>
-References: <147465@nixpkgs.nixlore.dev>
+Subject: Re: `yescrypt` user passwords do not function
+Date: Fri, 26 Nov 2021 07:50:07 +0000
+Message-ID: <147312.c979759840@nixpkgs.nixlore.dev>
+In-Reply-To: <147312@nixpkgs.nixlore.dev>
+References: <147312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147465#issuecomment-979759321
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147312#issuecomment-979759840
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147465` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> If yescrypt is now the default then I consider this a release blocker as we recommend mkpasswd in the manual
+> 
+> @amarshall
 
-  2 packages built:
-
-- python38Packages.pypoolstation
-- python39Packages.pypoolstation
+That might not be true with `passwd`, but for declarative passwords yes. I think for installation, the manual is still imperative, correct?
