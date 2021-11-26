@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium: 0.48.6 -> 0.48.7
-Date: Fri, 26 Nov 2021 07:33:54 +0000
-Message-ID: <147235.c979752566@nixpkgs.nixlore.dev>
-In-Reply-To: <147235@nixpkgs.nixlore.dev>
-References: <147235@nixpkgs.nixlore.dev>
+Subject: Re: systemd (pid 1) segfault on nixos-rebuild switch on nixos-unstable, perhaps unmountable mountpoint related?
+Date: Fri, 26 Nov 2021 09:57:33 +0000
+Message-ID: <147103.c979838633@nixpkgs.nixlore.dev>
+In-Reply-To: <147103@nixpkgs.nixlore.dev>
+References: <147103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147235#issuecomment-979752566
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147103#issuecomment-979838633
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #147461 for `release-21.11`.
+@martinetd the fix has been merged into systemd-stable, and I asked in https://github.com/systemd/systemd/pull/21498#issuecomment-979837703 for a new tag.
+
+How severe is this, as in how likely is it that others switching to 21.11 run into this?
