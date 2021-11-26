@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_linkchecker:_10.0.0_=E2=86=92_10.0.1?=
-Date: Fri, 26 Nov 2021 12:33:20 +0000
-Message-ID: <147030.c979946246@nixpkgs.nixlore.dev>
-In-Reply-To: <147030@nixpkgs.nixlore.dev>
-References: <147030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl88xxau-aircrack: enable for aarch64-linux
+Date: Fri, 26 Nov 2021 12:34:48 +0000
+Message-ID: <147031.c979947022@nixpkgs.nixlore.dev>
+In-Reply-To: <147031@nixpkgs.nixlore.dev>
+References: <147031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147030#issuecomment-979946246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147031#issuecomment-979947022
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-@cole-h 
 
 @ofborg eval
