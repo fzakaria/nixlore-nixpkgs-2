@@ -1,15 +1,18 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] arrow-cpp: 6.0.0 -> 6.0.1
-Date: Fri, 26 Nov 2021 20:53:07 +0000
-Message-ID: <146823.merged.1637959987@nixpkgs.nixlore.dev>
-In-Reply-To: <146823@nixpkgs.nixlore.dev>
-References: <146823@nixpkgs.nixlore.dev>
+Subject: Re: Sway refuses to start with LightDM
+Date: Fri, 26 Nov 2021 20:53:51 +0000
+Message-ID: <146912.c980431677@nixpkgs.nixlore.dev>
+In-Reply-To: <146912@nixpkgs.nixlore.dev>
+References: <146912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146823
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146912#issuecomment-980431677
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc9ee3bc0b9e6d30f76f4b37084711ae03114e21.
+Sounds like a LightDM regression (I guess?). Maybe it affects all Wayland sessions?
+Unfortunately I cannot really help with this as I don't use any display manager.
+
+cc (FYI) LightDM maintainers: @davidak @bobby285271
