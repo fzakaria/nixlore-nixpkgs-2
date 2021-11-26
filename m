@@ -1,40 +1,71 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iina: init at 1.2.0
-Date: Fri, 26 Nov 2021 21:16:05 +0000
-Message-ID: <147532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iina: init at 1.2.0
+Date: Fri, 26 Nov 2021 21:16:06 +0000
+Message-ID: <147532.patch.ddbcb09c23b3@nixpkgs.nixlore.dev>
+In-Reply-To: <147532@nixpkgs.nixlore.dev>
+References: <147532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147532/commits/ddbcb09c23b32cbb519e69bbe83cc124337b3f58
 X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-iina: init at 1.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147532
-base-commit: d4cb356679379b4aec5e53b6cd820869b2d919dd
+ pkgs/applications/video/iina/default.nix | 32 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/video/iina/default.nix
+
+diff --git a/pkgs/applications/video/iina/default.nix b/pkgs/applications/video/iina/default.nix
+new file mode 100644
+index 000000000000..3adb2a926d28
+--- /dev/null
++++ b/pkgs/applications/video/iina/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, fetchurl
++, stdenv
++, undmg
++}:
++
++stdenv.mkDerivation rec {
++  pname = "iina";
++  version = "1.2.0";
++
++  src = fetchurl {
++    url = "https://github.com/iina/iina/releases/download/v${version}/IINA.v${version}.dmg";
++    sha256 = "sha256-kbh+gAVfCXoct6jJGXnetTAzFfIGdVLL5zh/SL/EJzY=";
++  };
++
++  nativeBuildInputs = [ undmg ];
++
++  sourceRoot = "IINA.app";
++
++  installPhase = ''
++    mkdir -p "$out/Applications/IINA.app"
++    cp -R . "$out/Applications/IINA.app"
++  '';
++
++  meta = with lib; {
++    homepage = "https://iina.io/";
++    description = "The modern media player for macOS";
++    platforms = platforms.darwin;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ arkivm ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 931c290d4193..f273974897ea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3233,6 +3233,8 @@ with pkgs;
+ 
+   ifm = callPackage ../tools/graphics/ifm {};
+ 
++  iina = callPackage ../applications/video/iina { };
++
+   ink = callPackage ../tools/misc/ink { };
+ 
+   inklecate = callPackage ../development/compilers/inklecate {};
