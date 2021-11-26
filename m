@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] trilium: 0.48.6 -> 0.48.7
-Date: Fri, 26 Nov 2021 07:33:53 +0000
-Message-ID: <147461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trilium: 0.48.6 -> 0.48.7
+Date: Fri, 26 Nov 2021 07:33:54 +0000
+Message-ID: <147461.patch.1eda1b012128@nixpkgs.nixlore.dev>
+In-Reply-To: <147461@nixpkgs.nixlore.dev>
+References: <147461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147461/commits/1eda1b0121285a68130acbabcdeac785eee5dc9b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #147235.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit d2f48288716a257fdc122bcef98a1b97e591ee41)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147461
-base-commit: 191d498f2065569335c2a16b29365971e685a7d9
+ pkgs/applications/office/trilium/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
+index 528b6786290a..0f07dd0efd3e 100644
+--- a/pkgs/applications/office/trilium/default.nix
++++ b/pkgs/applications/office/trilium/default.nix
+@@ -19,16 +19,16 @@ let
+     maintainers = with maintainers; [ fliegendewurst ];
+   };
+ 
+-  version = "0.48.6";
++  version = "0.48.7";
+ 
+   desktopSource = {
+     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
+-    sha256 = "1n7gm6mwzf5yyk8cpn70029p1iiv26bypyfi42sx14yyjvlny4rm";
++    sha256 = "16clrn89mq2n30hb50y45s6qn5l7n1hj4b124wjxrkmmwpdbjwad";
+   };
+ 
+   serverSource = {
+     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
+-    sha256 = "0z7cbw11mqf2mfv6ixnczg2i4jcdpvryzl0521ai26gq42jyyy0r";
++    sha256 = "18zwplcai4s82pdy3l30862jdl22311qh78anrjz29fm6srx1y9l";
+   };
+ 
+ in {
