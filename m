@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setzer: 0.4.1 -> 0.4.2
-Date: Fri, 26 Nov 2021 18:48:00 +0000
-Message-ID: <147073.merged.1637952480@nixpkgs.nixlore.dev>
-In-Reply-To: <147073@nixpkgs.nixlore.dev>
-References: <147073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Introduce `lib.updateManyAttrsByPath`
+Date: Fri, 26 Nov 2021 19:08:31 +0000
+Message-ID: <147077.c980314667@nixpkgs.nixlore.dev>
+In-Reply-To: <147077@nixpkgs.nixlore.dev>
+References: <147077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147073
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147077#issuecomment-980314667
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de46ae8f404f65a1cf4074eb123dc91b08f8ebd2.
+that'd the be the order, yes. thought that might save you a search, but on closer inspection that doesn't seem to actually be the case. ignore everything i said :sweat_smile:
