@@ -1,80 +1,95 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pylint-django: disable failing tests
-Date: Fri, 26 Nov 2021 21:09:36 +0000
-Message-ID: <147531.patch.82e26e0974a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.flake8-polyfill: disable failing tests
+Date: Fri, 26 Nov 2021 21:09:37 +0000
+Message-ID: <147531.patch.8959f7b21109@nixpkgs.nixlore.dev>
 In-Reply-To: <147531@nixpkgs.nixlore.dev>
 References: <147531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147531/commits/82e26e0974a5541d3592cc446ee2d300c0291791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147531/commits/8959f7b2110972fce5f5025517399f7297dad040
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylint-django/default.nix  | 41 +++++++++++--------
- 1 file changed, 23 insertions(+), 18 deletions(-)
+ .../flake8-polyfill/default.nix               | 37 +++++++++++++------
+ .../python-modules/pep8-naming/default.nix    |  1 -
+ 2 files changed, 26 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint-django/default.nix b/pkgs/development/python-modules/pylint-django/default.nix
-index 701163bb3d0c..c93c8d4207fe 100644
---- a/pkgs/development/python-modules/pylint-django/default.nix
-+++ b/pkgs/development/python-modules/pylint-django/default.nix
-@@ -1,16 +1,12 @@
--{ buildPythonPackage
+diff --git a/pkgs/development/python-modules/flake8-polyfill/default.nix b/pkgs/development/python-modules/flake8-polyfill/default.nix
+index 050a6d4f9c8a..60ee3558d1d4 100644
+--- a/pkgs/development/python-modules/flake8-polyfill/default.nix
++++ b/pkgs/development/python-modules/flake8-polyfill/default.nix
+@@ -1,6 +1,12 @@
+-{ lib, fetchPypi, buildPythonPackage
 +{ lib
 +, buildPythonPackage
-+, coverage
-+, django
-+, factory_boy
- , fetchFromGitHub
- , isPy3k
--, lib
--
--# pythonPackages
--, django
- , pylint-plugin-utils
--
--# pythonPackages for checkInputs
--, coverage
--, factory_boy
--, pytest
++, fetchpatch
++, fetchPypi
+ , flake8
+-, mock, pep8, pytest }:
++, mock
++, pep8
 +, pytestCheckHook
- }:
++}:
  
  buildPythonPackage rec {
-@@ -30,17 +26,26 @@ buildPythonPackage rec {
-     pylint-plugin-utils
-   ];
+   pname = "flake8-polyfill";
+@@ -11,12 +17,6 @@ buildPythonPackage rec {
+     sha256 = "1nlf1mkqw856vi6782qcglqhaacb23khk9wkcgn55npnjxshhjz4";
+   };
  
--  checkInputs = [ coverage factory_boy pytest ];
-+  checkInputs = [
-+    coverage
-+    factory_boy
+-  postPatch = ''
+-    # Failed: [pytest] section in setup.cfg files is no longer supported, change to [tool:pytest] instead.
+-    substituteInPlace setup.cfg \
+-      --replace pytest 'tool:pytest'
+-  '';
+-
+   propagatedBuildInputs = [
+     flake8
+   ];
+@@ -24,13 +24,28 @@ buildPythonPackage rec {
+   checkInputs = [
+     mock
+     pep8
+-    pytest
 +    pytestCheckHook
 +  ];
 +
-+  disabledTests = [
-+    # Skip outdated tests and the one with a missing dependency (django_tables2)
-+    "external_django_tables2_noerror_meta_class"
-+    "external_factory_boy_noerror"
-+    "func_noerror_foreign_key_attributes"
-+    "func_noerror_foreign_key_key_cls_unbound"
-+  ];
++  patches = [
++    # Skip unnecessary tests on Flake8, https://github.com/PyCQA/pep8-naming/pull/181
++    (fetchpatch {
++      name = "skip-tests.patch";
++      url = "https://github.com/PyCQA/flake8-polyfill/commit/3cf414350e82ceb835ca2edbd5d5967d33e9ff35.patch";
++      sha256 = "mElZafodq8dF3wLO/LOqwFb7eLMsPLlEjNSu5AWqets=";
++    })
+   ];
  
--  # Check command taken from scripts/test.sh
--  # Skip test external_django_tables2_noerror_meta_class:
--  # requires an unpackaged django_tables2
 -  checkPhase = ''
--      python pylint_django/tests/test_func.py -v -k "not tables2"
--  '';
-+  pythonImportsCheck = [
-+    "pylint_django"
-+  ];
+-    pytest tests
++  postPatch = ''
++    # Failed: [pytest] section in setup.cfg files is no longer supported, change to [tool:pytest] instead.
++    substituteInPlace setup.cfg \
++      --replace pytest 'tool:pytest'
+   '';
  
++  pythonImportsCheck = [
++    "flake8_polyfill"
++  ];
++
    meta = with lib; {
--    description = "A Pylint plugin to analyze Django applications";
-+    description = "Pylint plugin to analyze Django applications";
-     homepage = "https://github.com/PyCQA/pylint-django";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ kamadorueda ];
+     homepage = "https://gitlab.com/pycqa/flake8-polyfill";
+     description = "Polyfill package for Flake8 plugins";
+diff --git a/pkgs/development/python-modules/pep8-naming/default.nix b/pkgs/development/python-modules/pep8-naming/default.nix
+index ce2b89ddb4f4..ee8535d089aa 100644
+--- a/pkgs/development/python-modules/pep8-naming/default.nix
++++ b/pkgs/development/python-modules/pep8-naming/default.nix
+@@ -30,7 +30,6 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-
+   checkPhase = ''
+     runHook preCheck
+     ${python.interpreter} run_tests.py
