@@ -1,15 +1,20 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81: init at 8.1.0
-Date: Fri, 26 Nov 2021 12:11:04 +0000
-Message-ID: <147491.c979933367@nixpkgs.nixlore.dev>
-In-Reply-To: <147491@nixpkgs.nixlore.dev>
-References: <147491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] perlPackages.DistZilla: shortenPerlShebang on Darwin
+Date: Fri, 26 Nov 2021 12:13:48 +0000
+Message-ID: <147492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147491#issuecomment-979933367
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147492
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-whoopsie :sweat_smile:
+Bot-based backport to `release-21.11`, triggered by a label in #147188.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147492
+base-commit: 8d73a6659936abbca3c786d2e60f4cde2bd1cf5a
