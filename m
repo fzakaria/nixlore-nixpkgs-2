@@ -1,25 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/*: add trivial defaultText to options where applicable
-Date: Fri, 26 Nov 2021 03:12:05 +0000
-Message-ID: <147441.rc757204388@nixpkgs.nixlore.dev>
-In-Reply-To: <147441.patch.25124556397b@nixpkgs.nixlore.dev>
-References: <147441@nixpkgs.nixlore.dev> <147441.patch.25124556397b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-11-24 -> 2021-11-25
+Date: Fri, 26 Nov 2021 03:13:02 +0000
+Message-ID: <147447.c979655926@nixpkgs.nixlore.dev>
+In-Reply-To: <147447@nixpkgs.nixlore.dev>
+References: <147447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147441#discussion_r757204388
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147447#issuecomment-979655926
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
-> @@ -241,6 +241,10 @@ in
->            + FPing
->            binary = ${config.security.wrapperDir}/fping
->          '';
-> +        defaultText = literalExpression ''
-> +          + FPing
-> +          binary = ''${config.security.wrapperDir}/fping
-> +        '';
+> so I want someone to run `nixpkgs-review` to verify that this error does not occur.
 
-This is a string, not an expression.
+Do you have nixpkgs-review 2.6.3?
