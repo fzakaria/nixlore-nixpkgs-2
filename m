@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nix-plugins:_6.0.0_=E2=86=92_8.0.0.?=
-Date: Fri, 26 Nov 2021 12:29:09 +0000
-Message-ID: <147484.rc757462427@nixpkgs.nixlore.dev>
-In-Reply-To: <147484.patch.c2f37f240c02@nixpkgs.nixlore.dev>
-References: <147484@nixpkgs.nixlore.dev> <147484.patch.c2f37f240c02@nixpkgs.nixlore.dev>
+Subject: Re: `yescrypt` user passwords do not function
+Date: Fri, 26 Nov 2021 12:30:41 +0000
+Message-ID: <147312.c979944785@nixpkgs.nixlore.dev>
+In-Reply-To: <147312@nixpkgs.nixlore.dev>
+References: <147312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147484#discussion_r757462427
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147312#issuecomment-979944785
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nix-plugins/default.nix b/pkgs/development/libraries/nix-plugins/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->      owner = "shlevy";
->      repo = "nix-plugins";
->      rev = version;
-> -    sha256 = "08kxdci0sijj1hfkn3dbr7nbpb9xck0xr3xa3a0j116n4kvwb6qv";
-> +    hash = "sha256-Zz8cPHK4w0qimYu6III6XfiKVQIzEMMV9P6ER5fveZY=";
->    };
->  
->    nativeBuildInputs = [ cmake pkg-config ];
+> I can at least confirm that enabling `withLibxcrypt` in linux-pam allows login with yescrypt-hashed passwords. I’m not certain the broader implications of that change, but it’s probably a long-term goal. FWIW the [users-groups module presently warns if a yescrypt hash is configured](https://github.com/NixOS/nixpkgs/blob/27abb57b7fff5c4164de6ec3dd6840177e83a11e/nixos/modules/config/users-groups.nix#L658-L683).
+> 
+> Where in the manual does it recommend bare `mkpasswd`? In [NixOS installation](https://nixos.org/manual/nixos/stable/#sec-installation) it has `mkpasswd -m sha-512`.
 
-Maybe you want to add yourself as a maintainer of the package.
+Ah nevermind then it's not as urgent now
