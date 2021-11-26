@@ -1,40 +1,140 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-21.11] llvmPackages_13.libcxx: fix darwin build
-Date: Fri, 26 Nov 2021 17:23:44 +0000
-Message-ID: <147514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_13.libcxx: fix darwin build
+Date: Fri, 26 Nov 2021 17:23:45 +0000
+Message-ID: <147514.patch.eb7ebfb59cf9@nixpkgs.nixlore.dev>
+In-Reply-To: <147514@nixpkgs.nixlore.dev>
+References: <147514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147514/commits/eb7ebfb59cf9776193a0ddae58eb5c73645d57c0
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport #147289
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 845225e7ab34d00bae7b20f47d06c7418210a631)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147514
-base-commit: fc9708b4202c9acb25fd0633c4fef5c3734645b8
+ .../development/compilers/llvm/13/default.nix | 13 +++++--
+ .../compilers/llvm/13/libcxx/default.nix      | 37 ++++++++++++++-----
+ .../compilers/llvm/13/libcxxabi/default.nix   |  4 +-
+ 3 files changed, 40 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
+index 13be73967143..d1c950c4aeb3 100644
+--- a/pkgs/development/compilers/llvm/13/default.nix
++++ b/pkgs/development/compilers/llvm/13/default.nix
+@@ -247,11 +247,18 @@ let
+                else stdenv;
+     };
+ 
+-    libcxxabi = callPackage ./libcxxabi {
+-      inherit llvm_meta;
+-      stdenv = if stdenv.hostPlatform.useLLVM or false
++    libcxxabi = let
++      stdenv_ = if stdenv.hostPlatform.useLLVM or false
+                then overrideCC stdenv buildLlvmTools.clangNoLibcxx
+                else stdenv;
++      cxx-headers = callPackage ./libcxx {
++        inherit llvm_meta;
++        stdenv = stdenv_;
++        headersOnly = true;
++      };
++    in callPackage ./libcxxabi {
++      stdenv = stdenv_;
++      inherit llvm_meta cxx-headers;
+     };
+ 
+     libunwind = callPackage ./libunwind {
+diff --git a/pkgs/development/compilers/llvm/13/libcxx/default.nix b/pkgs/development/compilers/llvm/13/libcxx/default.nix
+index c60039274deb..0ce73ed97af6 100644
+--- a/pkgs/development/compilers/llvm/13/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/13/libcxx/default.nix
+@@ -1,15 +1,23 @@
+ { lib, stdenv, llvm_meta, src, cmake, python3, fixDarwinDylibNames, version
++, libcxxabi
+ , enableShared ? !stdenv.hostPlatform.isStatic
++
++# If headersOnly is true, the resulting package would only include the headers.
++# Use this to break the circular dependency between libcxx and libcxxabi.
++#
++# Some context:
++# https://reviews.llvm.org/rG1687f2bbe2e2aaa092f942d4a97d41fad43eedfb
++, headersOnly ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "libcxx";
++  pname = if headersOnly then "cxx-headers" else "libcxx";
+   inherit version;
+ 
+   inherit src;
+-  sourceRoot = "source/${pname}";
++  sourceRoot = "source/libcxx";
+ 
+-  outputs = [ "out" "dev" ];
++  outputs = [ "out" ] ++ lib.optional (!headersOnly) "dev";
+ 
+   patches = [
+     ./gnu-install-dirs.patch
+@@ -24,15 +32,29 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake python3 ]
+     ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+ 
+-  cmakeFlags = [
+-  ] ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
++  buildInputs = lib.optionals (!headersOnly) [ libcxxabi ];
++
++  cmakeFlags = [ "-DLIBCXX_CXX_ABI=libcxxabi" ]
++    ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
+     ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
+-    ++ lib.optional stdenv.hostPlatform.isWasm [
++    ++ lib.optionals stdenv.hostPlatform.isWasm [
+       "-DLIBCXX_ENABLE_THREADS=OFF"
+       "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
+       "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
+     ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF";
+ 
++  buildFlags = lib.optional headersOnly "generate-cxx-headers";
++  installTargets = lib.optional headersOnly "install-cxx-headers";
++
++  # At this point, cxxabi headers would be installed in the dev output, which
++  # prevents moveToOutput from doing its job later in the build process.
++  postInstall = lib.optionalString (!headersOnly) ''
++    mv "$dev/include/c++/v1/"* "$out/include/c++/v1/"
++    pushd "$dev"
++    rmdir -p include/c++/v1
++    popd
++  '';
++
+   passthru = {
+     isLLVM = true;
+   };
+@@ -45,9 +67,6 @@ stdenv.mkDerivation rec {
+       C++14 and above.
+     '';
+ 
+-    # https://github.com/NixOS/nixpkgs/pull/133217#issuecomment-895742807
+-    broken = stdenv.isDarwin;
+-
+     # "All of the code in libc++ is dual licensed under the MIT license and the
+     # UIUC License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
+diff --git a/pkgs/development/compilers/llvm/13/libcxxabi/default.nix b/pkgs/development/compilers/llvm/13/libcxxabi/default.nix
+index 6267678c46d5..96856e6b03e7 100644
+--- a/pkgs/development/compilers/llvm/13/libcxxabi/default.nix
++++ b/pkgs/development/compilers/llvm/13/libcxxabi/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, llvm_meta, cmake, python3, src, libunwind, version
++{ lib, stdenv, llvm_meta, cmake, python3, src, cxx-headers, libunwind, version
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ , libcxx
+ }:
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm) libunwind;
+ 
+   cmakeFlags = [
+-    "-DLIBCXXABI_LIBCXX_INCLUDES=${libcxx.dev}/include/c++/v1"
++    "-DLIBCXXABI_LIBCXX_INCLUDES=${cxx-headers}/include/c++/v1"
+   ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
