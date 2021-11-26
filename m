@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus: fix static build
-Date: Fri, 26 Nov 2021 15:07:27 +0000
-Message-ID: <147429.rc757570636@nixpkgs.nixlore.dev>
-In-Reply-To: <147429.rc757159520@nixpkgs.nixlore.dev>
-References: <147429@nixpkgs.nixlore.dev> <147429.rc757159520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CrystFEL: init at 0.10.1
+Date: Fri, 26 Nov 2021 15:11:04 +0000
+Message-ID: <147486.rc757572883@nixpkgs.nixlore.dev>
+In-Reply-To: <147486.rc757500394@nixpkgs.nixlore.dev>
+References: <147486@nixpkgs.nixlore.dev> <147486.rc757500394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757570636
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147486#discussion_r757572883
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-> @@ -32,15 +35,22 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/science/physics/crystfel/default.nix b/pkgs/applications/science/physics/crystfel/default.nix
+> @@ -0,0 +1,133 @@
 > [...]
-> -      --replace 'install-localstatelibDATA:' 'disabled:' \
-> +    substituteInPlace bus/Makefile.am \
-> +      --replace 'install-data-hook:' 'disabled:'
-> +    substituteInPlace tools/Makefile.am \
->        --replace 'install-data-local:' 'disabled:' \
->        --replace 'installcheck-local:' 'disabled:'
-> -    substituteInPlace bus/Makefile.in \
-> -      --replace '$(mkinstalldirs) $(DESTDIR)$(localstatedir)/run/dbus' ':'
+> +    src = fetchurl {
+> +      url = "https://gitlab.desy.de/thomas.white/${name}/-/archive/${version}/${name}-${version}.tar.gz";
+> +      sha256 = "1vbrjbbi0bra814i4fbdcbh5x3i6kn8yz72hv0gf67hz1l25pxms";
+> +    };
+> +
+> +    # - pkg-config to find eigen
+> +    # - meson/ninja is the build system
+> +    # - why it needs git, I don't know
 
-Yeah, but I do not see the corresponding change in `Makefile.am`.
+Nit: `gitMinimal` might be better than `git`.
