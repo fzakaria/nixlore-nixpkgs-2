@@ -1,15 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factor98: add longDescription
-Date: Fri, 26 Nov 2021 13:46:34 +0000
-Message-ID: <147500.merged.1637934394@nixpkgs.nixlore.dev>
-In-Reply-To: <147500@nixpkgs.nixlore.dev>
-References: <147500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: fix static build
+Date: Fri, 26 Nov 2021 13:47:47 +0000
+Message-ID: <147429.rc757509019@nixpkgs.nixlore.dev>
+In-Reply-To: <147429.rc757160172@nixpkgs.nixlore.dev>
+References: <147429@nixpkgs.nixlore.dev> <147429.rc757160172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147500
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757509019
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67bd5b40681f1a380679825e86d0908c49e8c22f.
+> diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+> @@ -72,4 +76,6 @@ stdenv.mkDerivation rec {
+>      platforms = platforms.linux;
+>      priority = 6; # lower priority than coreutils ("kill") and shadow ("login" etc.) packages
+>    };
+> -}
+> +} // lib.optionalAttrs stdenv.hostPlatform.isStatic {
+> +  NIX_CFLAGS_LINK = "-laudit";
+
+Should I rebase to staging ?
