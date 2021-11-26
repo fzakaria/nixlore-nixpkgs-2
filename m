@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.crownstone-sse: relax aiohttp constraint
-Date: Fri, 26 Nov 2021 08:42:41 +0000
-Message-ID: <147472.c979789812@nixpkgs.nixlore.dev>
-In-Reply-To: <147472@nixpkgs.nixlore.dev>
-References: <147472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: pull upstream fix for gcc-12
+Date: Fri, 26 Nov 2021 08:43:23 +0000
+Message-ID: <147470.r816538675@nixpkgs.nixlore.dev>
+In-Reply-To: <147470@nixpkgs.nixlore.dev>
+References: <147470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147472#issuecomment-979789812
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147470#pullrequestreview-816538675
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147472` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Hi @trofi ,
 
-  2 packages built:
-
-- python38Packages.crownstone-sse
-- python39Packages.crownstone-sse
+Thanks for the PR.  This looks overall good, but considering the number of rebuilds that GDB causes, I think this PR should be targeting `staging`, not `main`.
