@@ -1,15 +1,20 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-pam: enable libxcrypt by default
-Date: Fri, 26 Nov 2021 08:38:54 +0000
-Message-ID: <147468.c979787757@nixpkgs.nixlore.dev>
-In-Reply-To: <147468@nixpkgs.nixlore.dev>
-References: <147468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crownstone-sse: relax aiohttp constraint
+Date: Fri, 26 Nov 2021 08:42:41 +0000
+Message-ID: <147472.c979789812@nixpkgs.nixlore.dev>
+In-Reply-To: <147472@nixpkgs.nixlore.dev>
+References: <147472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147468#issuecomment-979787757
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147472#issuecomment-979789812
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, the regex [here](https://github.com/NixOS/nixpkgs/blob/27abb57b7fff5c4164de6ec3dd6840177e83a11e/nixos/modules/config/users-groups.nix#L658-L683) should probably get updated to match the new algorithms, maybe.
+Result of `nixpkgs-review pr 147472` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.crownstone-sse
+- python39Packages.crownstone-sse
