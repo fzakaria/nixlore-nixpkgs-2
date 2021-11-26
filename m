@@ -1,25 +1,26 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libresolv: fix build on aarch64-darwin
-Date: Fri, 26 Nov 2021 13:42:21 +0000
-Message-ID: <147453.rc757505577@nixpkgs.nixlore.dev>
-In-Reply-To: <147453.rc757294794@nixpkgs.nixlore.dev>
-References: <147453@nixpkgs.nixlore.dev> <147453.rc757294794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: fix static build
+Date: Fri, 26 Nov 2021 13:45:53 +0000
+Message-ID: <147429.rc757507809@nixpkgs.nixlore.dev>
+In-Reply-To: <147429.rc757159887@nixpkgs.nixlore.dev>
+References: <147429@nixpkgs.nixlore.dev> <147429.rc757159887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147453#discussion_r757505577
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757507809
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-> @@ -238,7 +238,7 @@ let
->  
->  in
->  
-> -developerToolsPackages_11_3_1 // macosPackages_11_0_1 // {
-> +developerToolsPackages_11_3_1 // macosPackages_11_0_1 // rec {
+> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+> @@ -32,15 +35,22 @@ stdenv.mkDerivation rec {
+>      # Also applied upstream in https://gitlab.freedesktop.org/dbus/dbus/-/merge_requests/189,
+>      # expected in version 1.14
+>      ./docs-reproducible-ids.patch
+> -  ] ++ (lib.optional stdenv.isSunOS ./implement-getgrouplist.patch);
+> +  ] ++ (lib.optional stdenv.isSunOS ./implement-getgrouplist.patch)
+> +    # AC_PATH_XTRA doesn't seem to find X11 libs even though libX11 seems
+> +    # to provide valid pkg-config files. This replace AC_PATH_XTRA with
+> +    # PKG_CHECK_MODULES
 
-Okay. I can update it to call `applePackage` like the other derivations. It shouldn’t use `pkgs.darwin.configd` because that will get replaced by the SDK package on `aarch64-darwin`, which is the problem that’s being worked around. Should I add a comment explaining why it’s not following the pattern of the other headers-only variants?
-
-Also, would it be better to default `Security` to `null` in the call or pass it in even though it’s not going to be used in the headers-only derivation?
+Fixed.
