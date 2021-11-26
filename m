@@ -1,82 +1,135 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vgmplay-libvgm: init at unstable-2022-03-17
-Date: Fri, 26 Nov 2021 13:48:05 +0000
-Message-ID: <147503.patch.bcef993bd285@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] mmlgui: init at unstable-2022-05-24
+Date: Fri, 26 Nov 2021 13:48:06 +0000
+Message-ID: <147503.patch.65db75774bcb@nixpkgs.nixlore.dev>
 In-Reply-To: <147503@nixpkgs.nixlore.dev>
 References: <147503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147503/commits/bcef993bd2854b61b94cab833fabc3c6dc324ff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147503/commits/65db75774bcbbd64afe58147e70191003bd3d504
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/vgmplay-libvgm/default.nix          | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/applications/audio/vgmplay-libvgm/default.nix
+ pkgs/applications/audio/mmlgui/default.nix | 87 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            | 11 +++
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/applications/audio/mmlgui/default.nix
 
-diff --git a/pkgs/applications/audio/vgmplay-libvgm/default.nix b/pkgs/applications/audio/vgmplay-libvgm/default.nix
+diff --git a/pkgs/applications/audio/mmlgui/default.nix b/pkgs/applications/audio/mmlgui/default.nix
 new file mode 100644
-index 000000000000..9647eef681ac
+index 000000000000..0a29b7aad939
 --- /dev/null
-+++ b/pkgs/applications/audio/vgmplay-libvgm/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/applications/audio/mmlgui/default.nix
+@@ -0,0 +1,87 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
 +, unstableGitUpdater
-+, cmake
 +, pkg-config
-+, zlib
++, glfw
 +, libvgm
-+, inih
++, libX11
++, libXau
++, libXdmcp
++, Carbon
++, Cocoa
++, cppunit
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "vgmplay-libvgm";
-+  version = "unstable-2022-03-17";
++  pname = "mmlgui";
++  version = "unstable-2022-05-24";
 +
 +  src = fetchFromGitHub {
-+    owner = "ValleyBell";
-+    repo = "vgmplay-libvgm";
-+    rev = "a2c21cb134b58043a013ac2efc060144cdecf13d";
-+    sha256 = "0g251laqjvvzblyflkg8xac424dbxm1v35ckfazsfchmcqiaqfw4";
++    owner = "superctr";
++    repo = "mmlgui";
++    rev = "fe2b298c1eddae4cc38096f6c1ba1ccaed562cf1";
++    fetchSubmodules = true;
++    sha256 = "Q34zzZthdThMbduXcc/qMome89mAMrn1Vinr073u4zo=";
 +  };
 +
-+  nativeBuildInputs = [ cmake pkg-config ];
++  postPatch = ''
++    # Actually wants pkgconf but that seems abit broken:
++    # https://github.com/NixOS/nixpkgs/pull/147503#issuecomment-1055943897
++    # Removing a pkgconf-specific option makes it work with pkg-config
++    substituteInPlace libvgm.mak \
++      --replace '--with-path=/usr/local/lib/pkgconfig' ""
++    substituteInPlace Makefile \
++      --replace 'all: $(MMLGUI_BIN) test' 'all: $(MMLGUI_BIN)'
++  '';
 +
-+  buildInputs = [ zlib libvgm inih ];
++  nativeBuildInputs = [
++    pkg-config
++  ];
 +
-+  postInstall = ''
-+    install -Dm644 ../VGMPlay.ini $out/share/vgmplay/VGMPlay.ini
++  buildInputs = [
++    glfw
++    libvgm
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libX11
++    libXau
++    libXdmcp
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    Carbon
++    Cocoa
++  ];
++
++  checkInputs = [
++    cppunit
++  ];
++
++  makeFlags = [
++    "RELEASE=1"
++  ];
++
++  enableParallelBuilding = true;
++
++  doCheck = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 {,$out/}bin/mmlgui
++    mkdir -p $out/share/ctrmml
++    mv ctrmml/sample $out/share/ctrmml/
++
++    runHook postInstall
 +  '';
 +
 +  passthru.updateScript = unstableGitUpdater {
-+    url = "https://github.com/ValleyBell/vgmplay-libvgm.git";
++    url = "https://github.com/superctr/mmlgui.git";
 +  };
 +
 +  meta = with lib; {
-+    mainProgram = "vgmplay";
-+    homepage = "https://github.com/ValleyBell/vgmplay-libvgm";
-+    description = "New VGMPlay, based on libvgm";
-+    license = licenses.unfree; # no licensing text anywhere yet
++    homepage = "https://github.com/superctr/mmlgui";
++    description = "MML (Music Macro Language) editor and compiler GUI, powered by the ctrmml framework";
++    license = licenses.gpl2Only;
 +    maintainers = with maintainers; [ OPNA2608 ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 42b558c02e83..465f72ca18db 100644
+index 465f72ca18db..5a1a4dcc18ba 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28825,6 +28825,8 @@ with pkgs;
+@@ -28153,6 +28153,17 @@ with pkgs;
+     };
+   };
  
-   owamp = callPackage ../applications/networking/owamp { };
- 
-+  vgmplay-libvgm = callPackage ../applications/audio/vgmplay-libvgm { };
++  mmlgui = callPackage ../applications/audio/mmlgui {
++    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
++    libvgm = libvgm.override {
++      withAllEmulators = false;
++      emulators = [
++        "_PRESET_SMD"
++      ];
++      enableLibplayer = false;
++    };
++  };
 +
-   vieb = callPackage ../applications/networking/browsers/vieb { };
+   mmsd = callPackage ../tools/networking/mmsd { };
  
-   vivaldi = callPackage ../applications/networking/browsers/vivaldi {};
+   mmtc = callPackage ../applications/audio/mmtc { };
