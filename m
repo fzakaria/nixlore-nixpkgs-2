@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddnet: 15.6.2 -> 15.7
-Date: Fri, 26 Nov 2021 16:05:30 +0000
-Message-ID: <147455.c980079399@nixpkgs.nixlore.dev>
-In-Reply-To: <147455@nixpkgs.nixlore.dev>
-References: <147455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] safe: 1.5.1 -> 1.6.1
+Date: Fri, 26 Nov 2021 16:05:34 +0000
+Message-ID: <147340.r816935811@nixpkgs.nixlore.dev>
+In-Reply-To: <147340@nixpkgs.nixlore.dev>
+References: <147340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147455#issuecomment-980079399
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147340#pullrequestreview-816935811
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work fine.
+Approved.
+
+Reviewed-by: eonpatapon <eonpatapon@users.noreply.github.com>
