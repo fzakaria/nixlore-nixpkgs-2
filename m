@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] nodePackages.teck-programmer: fix build
-Date: Fri, 26 Nov 2021 12:39:58 +0000
-Message-ID: <147495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.teck-programmer: fix build
+Date: Fri, 26 Nov 2021 12:39:59 +0000
+Message-ID: <147495.patch.94ebde0d0ef4@nixpkgs.nixlore.dev>
+In-Reply-To: <147495@nixpkgs.nixlore.dev>
+References: <147495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147495/commits/94ebde0d0ef4b5feac3729e67e5857724c954185
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #146166.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+(cherry picked from commit 7be91b05bb9b01115e07c91fe610f3b1874050c3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147495
-base-commit: 8d73a6659936abbca3c786d2e60f4cde2bd1cf5a
+ pkgs/development/node-packages/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index 9738d16353d4..7b8583b6db31 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -392,6 +392,7 @@ let
+     };
+ 
+     teck-programmer = super.teck-programmer.override {
++      nativeBuildInputs = [ self.node-gyp-build ];
+       buildInputs = [ pkgs.libusb1 ];
+     };
+ 
