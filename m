@@ -1,26 +1,37 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: Init at 8.1.1
-Date: Fri, 26 Nov 2021 07:42:56 +0000
-Message-ID: <147411.c979756480@nixpkgs.nixlore.dev>
-In-Reply-To: <147411@nixpkgs.nixlore.dev>
-References: <147411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musescore: Fix some qt issues
+Date: Fri, 26 Nov 2021 07:44:29 +0000
+Message-ID: <147464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147411#issuecomment-979756480
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147464
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be two different errors in building the default set of extensions, one is `php81.extensions.xmlreader` and the other one is `php81.extensions.tokenizer`
+###### Motivation for this change
 
-The XMLreader one is already solved in #146488 by ignoring the tests, the errors I get from that one seems to be network related and it tries to use network for tests.
+cc @orivej for the revert of c3cd2be2e2f504a0e054275b705bd09c39e3038a .
 
-The real error from the tokenizer extension is the following:
-```
-building
-build flags: -j8 -l8 SHELL=/nix/store/l0wlqpbsvh1pgvhcdhw7qkka3d31si7k-bash-5.1-p8/bin/bash
-make: *** No rule to make target '/build/php-8.1.0/ext/tokenizer/Zend/zend_language_parser.y', needed by '/build/php-8.1.0/ext/tokenizer/Zend/zend_language_parser.c'.  Stop.
-```
 
-No rule to make target is the key here I'd guess.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147464
+base-commit: 96155f10fd14ecf3972aa0f59f35ede995f8196e
