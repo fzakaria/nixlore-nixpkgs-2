@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-11-24 -> 2021-11-25
-Date: Fri, 26 Nov 2021 03:18:29 +0000
-Message-ID: <147447.merged.1637896709@nixpkgs.nixlore.dev>
-In-Reply-To: <147447@nixpkgs.nixlore.dev>
-References: <147447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] De-lint lib/tests scripts
+Date: Fri, 26 Nov 2021 03:20:19 +0000
+Message-ID: <147412.rc757206327@nixpkgs.nixlore.dev>
+In-Reply-To: <147412.rc757190550@nixpkgs.nixlore.dev>
+References: <147412@nixpkgs.nixlore.dev> <147412.rc757190550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147412#discussion_r757206327
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02cea625b00fec97ffc5da1a3e992db05b624696.
+> diff --git a/lib/tests/sources.sh b/lib/tests/sources.sh
+> @@ -9,17 +10,18 @@ die() {
+>  }
+>  
+>  if test -n "${TEST_LIB:-}"; then
+> -  export NIX_PATH=nixpkgs="$(dirname "$TEST_LIB")"
+> +  NIX_PATH=nixpkgs="$(dirname "$TEST_LIB")"
+>  else
+> -  export NIX_PATH=nixpkgs="$(cd $(dirname ${BASH_SOURCE[0]})/../..; pwd)"
+> +  NIX_PATH=nixpkgs="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.."; pwd)"
+
+I mean https://github.com/koalaman/shellcheck/wiki/SC2164
