@@ -1,27 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus: fix static build
-Date: Fri, 26 Nov 2021 15:44:28 +0000
-Message-ID: <147429.rc757592184@nixpkgs.nixlore.dev>
-In-Reply-To: <147429.patch.9a57309c8283@nixpkgs.nixlore.dev>
-References: <147429@nixpkgs.nixlore.dev> <147429.patch.9a57309c8283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: pull upstream fix for gcc-12
+Date: Fri, 26 Nov 2021 15:46:17 +0000
+Message-ID: <147470.c980068501@nixpkgs.nixlore.dev>
+In-Reply-To: <147470@nixpkgs.nixlore.dev>
+References: <147470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757592184
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147470#issuecomment-980068501
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-> @@ -32,14 +35,24 @@ stdenv.mkDerivation rec {
-> [...]
-> +        url = "https://gitlab.freedesktop.org/dbus/dbus/-/commit/6bfaea0707ba1a7788c4b6d30c18fb094f3a1dd4.patch";
-> +        sha256 = "1d8ay55n2ksw5faqx3hsdpfni3xl3gq9hnjl65073xcfnx67x8d2";
-> +      });
->  
->    postPatch = ''
-> -    substituteInPlace tools/Makefile.in \
-> -      --replace 'install-localstatelibDATA:' 'disabled:' \
-> +    substituteInPlace bus/Makefile.am \
+Hi,
 
-Now you seem to update bus twice and the changes also differ?
+I actually have more question. gcc-12 is not out yet, and is not within `nixpkgs` as a pre-release. In what situation do you have this failure? I am not necessarily opposed to this change, but as gcc-12 is not in `nixpkgs`, I do not see a situation where this build failure can be seen within the packages set.  Am I wrong?
+
+Also, if you include this patch, can you add in your comment a note telling to remove it when bumping to gdb-12 ?  It is usually easier to know that this patch is only referenced in `nixpkgs` for a limited time, this avoid having to check why it does not apply when doing the upgrade.
+
+Thanks.
