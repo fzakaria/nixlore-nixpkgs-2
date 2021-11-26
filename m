@@ -1,21 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: switch to the built-in RTMP implementation
-Date: Fri, 26 Nov 2021 11:50:43 +0000
-Message-ID: <142989.c979921427@nixpkgs.nixlore.dev>
-In-Reply-To: <142989@nixpkgs.nixlore.dev>
-References: <142989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfp: init at 0.5.5
+Date: Fri, 26 Nov 2021 13:24:49 +0000
+Message-ID: <142772.rc757495083@nixpkgs.nixlore.dev>
+In-Reply-To: <142772.rc735186382@nixpkgs.nixlore.dev>
+References: <142772@nixpkgs.nixlore.dev> <142772.rc735186382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142989#issuecomment-979921427
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142772#discussion_r757495083
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With under a 100 rebuilds we can also target master here.
+> diff --git a/pkgs/tools/compression/zfp/default.nix b/pkgs/tools/compression/zfp/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    ++ lib.optional enableOpenMp "-DZFP_WITH_OPENMP=ON"
+> +    ++ lib.optional enablePython "-DBUILD_ZFPY=ON"
+> +    ++ (if enableUtilities then [ "-DBUILD_UTILITIES=ON" ] else [ "-DBUILD_UTILITIES=OFF" ]);
+> +
+> +  # makeFlags = lib.optional stdenv.isDarwin "LDFLAGS=-Wl,-install_name,$(out)/lib/libzfp.${version}.dylib";
+> +
+> +  preConfigure = ''
+> +    export cmakeFlags="-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=$out/bin -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=$out/lib -DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=$out/lib $cmakeFlags"
 
-
-----
-
-@ofborg eval
-@ofborg build
+What about using `${placeholder "out"}`?
