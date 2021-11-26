@@ -1,17 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pdftotext: 2.2.1 -> 2.2.2
-Date: Fri, 26 Nov 2021 22:53:23 +0000
-Message-ID: <147181.r817081566@nixpkgs.nixlore.dev>
-In-Reply-To: <147181@nixpkgs.nixlore.dev>
-References: <147181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] p11-kit: fix static build
+Date: Fri, 26 Nov 2021 23:08:52 +0000
+Message-ID: <147171.c980463525@nixpkgs.nixlore.dev>
+In-Reply-To: <147171@nixpkgs.nixlore.dev>
+References: <147171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147181#pullrequestreview-817081566
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147171#issuecomment-980463525
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+https://discourse.nixos.org/t/libudev-as-static-library/16272/2
