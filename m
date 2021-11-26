@@ -1,30 +1,20 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-pam: enable libxcrypt by default
-Date: Fri, 26 Nov 2021 07:53:44 +0000
-Message-ID: <147468.patch.83a79a0f4bd0@nixpkgs.nixlore.dev>
-In-Reply-To: <147468@nixpkgs.nixlore.dev>
-References: <147468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-requests: 2.26.0 -> 2.26.1
+Date: Fri, 26 Nov 2021 07:54:03 +0000
+Message-ID: <147466.c979761756@nixpkgs.nixlore.dev>
+In-Reply-To: <147466@nixpkgs.nixlore.dev>
+References: <147466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147468/commits/83a79a0f4bd000eaa0bc7a2ec7419a5afd1150bc
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147466#issuecomment-979761756
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pam/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 147466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-index 12ff9f493a37..a567472f08b6 100644
---- a/pkgs/os-specific/linux/pam/default.nix
-+++ b/pkgs/os-specific/linux/pam/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, buildPackages, fetchurl, flex, cracklib, db4, gettext, audit
- , nixosTests
--, withLibxcrypt ? false, libxcrypt
-+, withLibxcrypt ? true, libxcrypt
- }:
- 
- stdenv.mkDerivation rec {
+  2 packages built:
+
+- python38Packages.types-requests
+- python39Packages.types-requests
