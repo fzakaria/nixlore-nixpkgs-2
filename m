@@ -1,20 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "syvb" <syvb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [21.11] nixStable: 2.4 -> 2.3.16
-Date: Fri, 26 Nov 2021 17:29:10 +0000
-Message-ID: <147511.c980192443@nixpkgs.nixlore.dev>
-In-Reply-To: <147511@nixpkgs.nixlore.dev>
-References: <147511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pngoptimizer: init at 2.7
+Date: Fri, 26 Nov 2021 17:35:29 +0000
+Message-ID: <147442.rc757641536@nixpkgs.nixlore.dev>
+In-Reply-To: <147442.rc757429103@nixpkgs.nixlore.dev>
+References: <147442@nixpkgs.nixlore.dev> <147442.rc757429103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147511#issuecomment-980192443
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147442#discussion_r757641536
+X-GitHub-Login: syvb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alias nixFlakes to ~nixUnstable~ nix_2_4 to ensure the named version actually supports flakes.
+> diff --git a/pkgs/tools/graphics/pngoptimizer/default.nix b/pkgs/tools/graphics/pngoptimizer/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "pngoptimizer";
+> +  version = "2.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "hadrien-psydk";
+> +    repo = "pngoptimizer";
+> +    # no tag for latest release
 
-Additional relevant issues:
-#145237
-#147485 
-#147387
+A tag has been created, using that now.
