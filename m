@@ -1,17 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] De-lint lib/tests scripts
-Date: Fri, 26 Nov 2021 01:25:40 +0000
-Message-ID: <147412.c979584616@nixpkgs.nixlore.dev>
-In-Reply-To: <147412@nixpkgs.nixlore.dev>
-References: <147412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/*: add trivial defaultText to options where applicable
+Date: Fri, 26 Nov 2021 01:25:42 +0000
+Message-ID: <147441.c979584623@nixpkgs.nixlore.dev>
+In-Reply-To: <147441@nixpkgs.nixlore.dev>
+References: <147441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147412#issuecomment-979584616
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147441#issuecomment-979584623
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you lint the shell scripts in https://github.com/NixOS/nixpkgs/tree/master/nixos/modules/installer/tools and https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+Note that I originally suggested per-module commits for modules with non-trivial changes (which would include the trivial changes for said module too). For trivial only changes, maybe some grouping in bite-sized chunks.
 
-For sure! If you have any other specific scripts in mind, please let me know. I was just getting started on `pkgs/stdenv/generic/builder.sh` (after reading a bunch of https://ianthehenry.com/posts/how-to-learn-nix/), which I figure has a 95% chance of breaking stuff in interesting, possibly bug-revealing ways. :grin:
+I did also say that if it was my opinion only, I would do it just like this was done now, so I don't mind personally, I only know other contributors, maintainers and devs don't like a flood of discrete commits :).
