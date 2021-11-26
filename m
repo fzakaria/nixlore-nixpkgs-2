@@ -1,135 +1,83 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mmlgui: init at unstable-2022-05-24
-Date: Fri, 26 Nov 2021 13:48:06 +0000
-Message-ID: <147503.patch.65db75774bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] vgmtools: init at unstable-2022-05-23
+Date: Fri, 26 Nov 2021 13:48:07 +0000
+Message-ID: <147503.patch.1cda678ea067@nixpkgs.nixlore.dev>
 In-Reply-To: <147503@nixpkgs.nixlore.dev>
 References: <147503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147503/commits/65db75774bcbbd64afe58147e70191003bd3d504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147503/commits/1cda678ea067236ffd98476bf1084c2d45ada81c
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/mmlgui/default.nix | 87 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            | 11 +++
- 2 files changed, 98 insertions(+)
- create mode 100644 pkgs/applications/audio/mmlgui/default.nix
+ pkgs/tools/audio/vgmtools/default.nix | 44 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/tools/audio/vgmtools/default.nix
 
-diff --git a/pkgs/applications/audio/mmlgui/default.nix b/pkgs/applications/audio/mmlgui/default.nix
+diff --git a/pkgs/tools/audio/vgmtools/default.nix b/pkgs/tools/audio/vgmtools/default.nix
 new file mode 100644
-index 000000000000..0a29b7aad939
+index 000000000000..ce6add702e74
 --- /dev/null
-+++ b/pkgs/applications/audio/mmlgui/default.nix
-@@ -0,0 +1,87 @@
++++ b/pkgs/tools/audio/vgmtools/default.nix
+@@ -0,0 +1,44 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
 +, unstableGitUpdater
-+, pkg-config
-+, glfw
-+, libvgm
-+, libX11
-+, libXau
-+, libXdmcp
-+, Carbon
-+, Cocoa
-+, cppunit
++, cmake
++, zlib
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "mmlgui";
-+  version = "unstable-2022-05-24";
++  pname = "vgmtools";
++  version = "unstable-2022-05-23";
 +
 +  src = fetchFromGitHub {
-+    owner = "superctr";
-+    repo = "mmlgui";
-+    rev = "fe2b298c1eddae4cc38096f6c1ba1ccaed562cf1";
-+    fetchSubmodules = true;
-+    sha256 = "Q34zzZthdThMbduXcc/qMome89mAMrn1Vinr073u4zo=";
++    owner = "vgmrips";
++    repo = "vgmtools";
++    rev = "e0df1511ddf7b1207b448487616ff18a9049c278";
++    sha256 = "2nM3E/XeZ1OeOj3fPqvuJgQcPOtBerduGpVfpGLVhHQ=";
 +  };
 +
-+  postPatch = ''
-+    # Actually wants pkgconf but that seems abit broken:
-+    # https://github.com/NixOS/nixpkgs/pull/147503#issuecomment-1055943897
-+    # Removing a pkgconf-specific option makes it work with pkg-config
-+    substituteInPlace libvgm.mak \
-+      --replace '--with-path=/usr/local/lib/pkgconfig' ""
-+    substituteInPlace Makefile \
-+      --replace 'all: $(MMLGUI_BIN) test' 'all: $(MMLGUI_BIN)'
-+  '';
-+
 +  nativeBuildInputs = [
-+    pkg-config
++    cmake
 +  ];
 +
 +  buildInputs = [
-+    glfw
-+    libvgm
-+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    libX11
-+    libXau
-+    libXdmcp
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    Carbon
-+    Cocoa
++    zlib
 +  ];
 +
-+  checkInputs = [
-+    cppunit
-+  ];
-+
++  # Some targets are not enabled by default
 +  makeFlags = [
-+    "RELEASE=1"
++    "all" "opt_oki" "optdac" "optvgm32"
 +  ];
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 {,$out/}bin/mmlgui
-+    mkdir -p $out/share/ctrmml
-+    mv ctrmml/sample $out/share/ctrmml/
-+
-+    runHook postInstall
-+  '';
 +
 +  passthru.updateScript = unstableGitUpdater {
-+    url = "https://github.com/superctr/mmlgui.git";
++    url = "https://github.com/vgmrips/vgmtools.git";
 +  };
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/superctr/mmlgui";
-+    description = "MML (Music Macro Language) editor and compiler GUI, powered by the ctrmml framework";
-+    license = licenses.gpl2Only;
++    homepage = "https://github.com/vgmrips/vgmtools";
++    description = "A collection of tools for the VGM file format";
++    license = licenses.gpl2; # Not clarified whether Only or Plus
 +    maintainers = with maintainers; [ OPNA2608 ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 465f72ca18db..5a1a4dcc18ba 100644
+index 5a1a4dcc18ba..d296e2c518f4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28153,6 +28153,17 @@ with pkgs;
-     };
-   };
+@@ -28838,6 +28838,8 @@ with pkgs;
  
-+  mmlgui = callPackage ../applications/audio/mmlgui {
-+    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
-+    libvgm = libvgm.override {
-+      withAllEmulators = false;
-+      emulators = [
-+        "_PRESET_SMD"
-+      ];
-+      enableLibplayer = false;
-+    };
-+  };
+   vgmplay-libvgm = callPackage ../applications/audio/vgmplay-libvgm { };
+ 
++  vgmtools = callPackage ../tools/audio/vgmtools { };
 +
-   mmsd = callPackage ../tools/networking/mmsd { };
+   vieb = callPackage ../applications/networking/browsers/vieb { };
  
-   mmtc = callPackage ../applications/audio/mmtc { };
+   vivaldi = callPackage ../applications/networking/browsers/vivaldi {};
