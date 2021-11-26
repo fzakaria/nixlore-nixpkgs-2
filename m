@@ -1,45 +1,99 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Replace Squeak VM with OpenSmalltalk VM
-Date: Fri, 26 Nov 2021 10:45:18 +0000
-Message-ID: <147478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opensmalltalk-vm-squeak: init at 5.0-202003021730
+Date: Fri, 26 Nov 2021 10:45:19 +0000
+Message-ID: <147478.patch.2dd1d8de4a06@nixpkgs.nixlore.dev>
+In-Reply-To: <147478@nixpkgs.nixlore.dev>
+References: <147478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147478/commits/2dd1d8de4a06161c72ae1e3e5cdfd40b3e5c79e1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is the OpenSmalltalk (a.k.a. the Cog VM) virtual machine for Squeak. It replaces the "classic Squeak VM".
-
-This is a patched binary job, the OpenSmalltalk build system tries to download, configure, and build its own dependencies.
-
-Our Squeak maintainer retired in 2018 (0f84673f3dd72c3194ca861a5eafb218bbbcc43a) and I am willing to take this over.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is the OpenSmalltalk (a.k.a. the Cog VM) virtual machine for
+Squeak. It replaces the "classic" Squeak VM.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147478
-base-commit: f57e1a4dab4d7a9f350232db85f4ed4883d6a784
+ .../opensmalltalk-vm-squeak/default.nix       | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/compilers/opensmalltalk-vm-squeak/default.nix
+
+diff --git a/pkgs/development/compilers/opensmalltalk-vm-squeak/default.nix b/pkgs/development/compilers/opensmalltalk-vm-squeak/default.nix
+new file mode 100644
+index 000000000000..b0f3d6cd9ef3
+--- /dev/null
++++ b/pkgs/development/compilers/opensmalltalk-vm-squeak/default.nix
+@@ -0,0 +1,59 @@
++{ lib, stdenv, fetchurl, makeWrapper, alsa-lib, libGL, libpulseaudio, libuuid
++, xorg }:
++
++let rev = "202003021730";
++in stdenv.mkDerivation rec {
++  pname = "squeak";
++  version = "5.0-${rev}";
++
++  src = fetchurl {
++    url =
++      "https://github.com/OpenSmalltalk/opensmalltalk-vm/releases/download/${rev}/squeak.cog.spur_linux64x64_${rev}.tar.gz";
++    hash = "sha256-BJv7EPfIrGpwF/I8sltol4IX+gfo3Dm6+16r/JpYi1w=";
++  };
++
++  squeakSources = fetchurl {
++    url = "https://files.squeak.org/sources_files/SqueakV50.sources.gz";
++    hash = "sha256-ZViZ1VgI32LwLTEyw7utp8oaAK3UmCNJnHqsGm1IKYE=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontStrip = true;
++  dontPatchELF = true;
++
++  installPhase = ''
++    mkdir -p $out/bin
++
++    patchelf \
++      --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++      "lib/squeak/${version}/squeak"
++    cp -r lib $out/
++    gunzip < $squeakSources > $out/lib/squeak/${version}/SqueakV50.sources
++
++    makeWrapper "$out/lib/squeak/${version}/squeak" "$out/bin/squeak" \
++      --set SQUEAK_PLUGINS "$out/lib/squeak/${version}" \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath (with xorg; [
++          stdenv.cc.libc
++          alsa-lib
++          libGL
++          libICE
++          libSM
++          libX11
++          libXext
++          libXrender
++          libpulseaudio
++          libuuid
++        ])
++      }
++  '';
++
++  meta = with lib; {
++    description = "OpenSmalltalk virtual machine for Squeak";
++    homepage = "https://opensmalltalk.org/";
++    license = with licenses; [ mit ];
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ ehmry ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5df9d009bf48..d2a641a2c78c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13089,6 +13089,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) SystemConfiguration CoreFoundation Security;
+   };
+ 
++  opensmalltalk-vm-squeak = callPackage ../development/compilers/opensmalltalk-vm-squeak { };
+   squeak = callPackage ../development/compilers/squeak { };
+ 
+   squirrel-sql = callPackage ../development/tools/database/squirrel-sql {
