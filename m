@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: use qemu_kvm
-Date: Fri, 26 Nov 2021 12:55:47 +0000
-Message-ID: <144106.c979958951@nixpkgs.nixlore.dev>
-In-Reply-To: <144106@nixpkgs.nixlore.dev>
-References: <144106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-daemon: fix collision warning of bash completions
+Date: Fri, 26 Nov 2021 13:38:48 +0000
+Message-ID: <144154.c979985301@nixpkgs.nixlore.dev>
+In-Reply-To: <144154@nixpkgs.nixlore.dev>
+References: <144154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144106#issuecomment-979958951
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144154#issuecomment-979985301
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But I missed the fact that this test is just very flaky
-
-Indeed. These tests have caused trouble in the past, when the script was even more flaky. IMHO, they're nice to have, but they shouldn't block the channel.
+Fixed by: https://github.com/NixOS/nixpkgs/pull/147459
