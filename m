@@ -1,21 +1,23 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv/generic: Fix generic builder lints
-Date: Fri, 26 Nov 2021 02:22:19 +0000
-Message-ID: <147448.rc757191654@nixpkgs.nixlore.dev>
-In-Reply-To: <147448.rc757187819@nixpkgs.nixlore.dev>
-References: <147448@nixpkgs.nixlore.dev> <147448.rc757187819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maintainers/scripts: Lint check-maintainer-github-handles.sh
+Date: Fri, 26 Nov 2021 02:22:48 +0000
+Message-ID: <147424.rc757191794@nixpkgs.nixlore.dev>
+In-Reply-To: <147424.patch.6c09f1e50f5e@nixpkgs.nixlore.dev>
+References: <147424@nixpkgs.nixlore.dev> <147424.patch.6c09f1e50f5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147448#discussion_r757191654
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147424#discussion_r757191794
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
-> @@ -1,10 +1,12 @@
-> +set -o errexit -o noclobber -o nounset
+> diff --git a/maintainers/scripts/check-maintainer-github-handles.sh b/maintainers/scripts/check-maintainer-github-handles.sh
+> @@ -62,5 +61,3 @@ export -f checkUser
+>  nix-instantiate -A lib.maintainers --eval --strict --json \
+>      | jq -r '.[]|.github|select(.)' \
+>      | parallel -j5 checkUser
+> -
+> -# parallel -j100 checkUser ::: "eelco" "profpatsch" "Profpatsch" "a"
 
-Yes, repeated `> foo`s would fail. I'd consider that a code smell (why clobber a file during a single build?), but I guess we'll see if that happens.
-
-IMO `set -o errexit -o pipefail -o nounset` is readable, while `set -eou pipefail` is not. Also, `set -eou pipefail` is not actually what you want, it's `set -euo pipefail`, so it's easier to get wrong :wink: .
+That should probably be kept.
