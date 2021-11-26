@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CrystFEL: init at 0.10.1
-Date: Fri, 26 Nov 2021 13:39:21 +0000
-Message-ID: <147486.rc757503723@nixpkgs.nixlore.dev>
+Date: Fri, 26 Nov 2021 13:39:41 +0000
+Message-ID: <147486.rc757503960@nixpkgs.nixlore.dev>
 In-Reply-To: <147486.patch.93332c27798a@nixpkgs.nixlore.dev>
 References: <147486@nixpkgs.nixlore.dev> <147486.patch.93332c27798a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147486#discussion_r757503723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147486#discussion_r757503960
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,17 +18,16 @@ Content-Transfer-Encoding: 8bit
 > +    buildInputs = [ eigen ];
 > +  };
 > +
-> +  fdip = stdenv.mkDerivation rec {
-> +    name = "fdip";
-> +    version = "4469a69d13eb529b52aa15e50847f302b1520014";
+> +  crystfel-general = { withGui, withXgandalf }: stdenv.mkDerivation rec {
+> +    name = "crystfel";
+> +    version = "0.10.0";
 > +    src = fetchurl {
-> +      url = "https://gitlab.desy.de/thomas.white/${name}/-/archive/${version}/${name}-${version}.tar.gz";
-
-I wanted to visit the repo to figure out why it needs git but since you substituted nane I can't easily do that.
+> +      url = "https://www.desy.de/~twhite/${name}/${name}-${version}.tar.gz";
 
 ```suggestion
-    pname = "fdip";
-    version = "4469a69d13eb529b52aa15e50847f302b1520014";
+    pname = "crystfel";
+    version = "0.10.0";
     src = fetchurl {
-      url = "https://gitlab.desy.de/thomas.white/fdip/-/archive/${version}/fdip-${version}.tar.gz";
+      url = "https://www.desy.de/~twhite/${pname}/${pname}-${version}.tar.gz";
 ```
+otherwise version is not amended to the final name.
