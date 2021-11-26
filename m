@@ -1,54 +1,19 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] privacyidea: 3.6.2 -> 3.6.3
-Date: Fri, 26 Nov 2021 16:58:29 +0000
-Message-ID: <147510.patch.a805549e4384@nixpkgs.nixlore.dev>
-In-Reply-To: <147510@nixpkgs.nixlore.dev>
-References: <147510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appleseed: migrate to boost168
+Date: Fri, 26 Nov 2021 16:59:08 +0000
+Message-ID: <147458.c980145616@nixpkgs.nixlore.dev>
+In-Reply-To: <147458@nixpkgs.nixlore.dev>
+References: <147458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147510/commits/a805549e43843f9f799531fe11cc4a62164e1fd8
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147458#issuecomment-980145616
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/privacyidea/privacyidea/blob/v3.6.3/Changelog#L1-L5
+> Can you try to get it to compile?
 
-* This package still needs `sqlsoup`, so I unmarked it as broken which
-  is fine since it's building with sqlalchemy v1.3.
-* There's a small difference between the `git`-tag and the PyPI tarball,
-  but it's non-functional[1].
-
-[1] https://github.com/privacyidea/privacyidea/issues/2921
----
- pkgs/applications/misc/privacyidea/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/privacyidea/default.nix b/pkgs/applications/misc/privacyidea/default.nix
-index b8e4ebf841cd..6757cd3f7fa0 100644
---- a/pkgs/applications/misc/privacyidea/default.nix
-+++ b/pkgs/applications/misc/privacyidea/default.nix
-@@ -22,18 +22,21 @@ let
-       });
-       werkzeug = self.callPackage ../../../development/python-modules/werkzeug/1.nix { };
-       flask = self.callPackage ../../../development/python-modules/flask/1.nix { };
-+      sqlsoup = super.sqlsoup.overrideAttrs ({ meta ? {}, ... }: {
-+        meta = meta // { broken = false; };
-+      });
-     };
-   };
- in
- python3'.pkgs.buildPythonPackage rec {
-   pname = "privacyIDEA";
--  version = "3.6.2";
-+  version = "3.6.3";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-kv6XqsbGkaGEhfNxSOjCe6JbFOJnuqwM8CR/J9lJjks=";
-+    sha256 = "sha256-SsOEmbyEAKU3pdzsyqi5SwDgJMGEAzyCywoio9iFQAA=";
-     fetchSubmodules = true;
-   };
- 
+Still fails as appleseed was migrated to python3 as part of https://github.com/NixOS/nixpkgs/pull/131719.
+The only better way to fix it is to follow freebsd ports and patch everything. More details: https://github.com/NixOS/nixpkgs/pull/131719#issuecomment-979740898
+I don't think switching back to python2 is an option as py2 reached EOL. let me know if you think otherwise
