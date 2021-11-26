@@ -1,57 +1,27 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] buildGraalvmNativeImage: allow nativeImageBuildArgs to be overwritten
-Date: Fri, 26 Nov 2021 15:50:08 +0000
-Message-ID: <147508.patch.529c0edf72ea@nixpkgs.nixlore.dev>
-In-Reply-To: <147508@nixpkgs.nixlore.dev>
-References: <147508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: fix static build
+Date: Fri, 26 Nov 2021 15:52:51 +0000
+Message-ID: <147429.rc757596939@nixpkgs.nixlore.dev>
+In-Reply-To: <147429.rc757592184@nixpkgs.nixlore.dev>
+References: <147429@nixpkgs.nixlore.dev> <147429.rc757592184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147508/commits/529c0edf72ea1f047bcabca7d858ddf90205dcb2
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757596939
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5c0f59bf732419674e15bed4188a6c0e881116e)
----
- .../build-graalvm-native-image/default.nix    | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+> @@ -32,14 +35,24 @@ stdenv.mkDerivation rec {
+> [...]
+> +        url = "https://gitlab.freedesktop.org/dbus/dbus/-/commit/6bfaea0707ba1a7788c4b6d30c18fb094f3a1dd4.patch";
+> +        sha256 = "1d8ay55n2ksw5faqx3hsdpfni3xl3gq9hnjl65073xcfnx67x8d2";
+> +      });
+>  
+>    postPatch = ''
+> -    substituteInPlace tools/Makefile.in \
+> -      --replace 'install-localstatelibDATA:' 'disabled:' \
+> +    substituteInPlace bus/Makefile.am \
 
-diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
-index d85a5c457744..0ed8ea0486b6 100644
---- a/pkgs/build-support/build-graalvm-native-image/default.nix
-+++ b/pkgs/build-support/build-graalvm-native-image/default.nix
-@@ -6,6 +6,15 @@
-   # JAR used as input for GraalVM derivation, defaults to src
- , jar ? args.src
- , dontUnpack ? (jar == args.src)
-+  # Default native-image arguments. You probably don't want to set this,
-+  # except in special cases. In most cases, use extraNativeBuildArgs instead
-+, nativeImageBuildArgs ? [
-+    "-jar" jar
-+    "-H:CLibraryPath=${lib.getLib graalvm}/lib"
-+    (lib.optionalString stdenv.isDarwin "-H:-CheckToolchain")
-+    "-H:Name=${executable}"
-+    "--verbose"
-+  ]
-   # Extra arguments to be passed to the native-image
- , extraNativeImageBuildArgs ? [ ]
-   # XMX size of GraalVM during build
-@@ -20,16 +29,7 @@ stdenv.mkDerivation (args // {
- 
-   nativeBuildInputs = (args.nativeBuildInputs or [ ]) ++ [ graalvm glibcLocales ];
- 
--  nativeImageBuildArgs = lib.flatten ([
--    "-jar"
--    jar
--    "-H:CLibraryPath=${lib.getLib graalvm}/lib"
--    "${lib.optionalString stdenv.isDarwin "-H:-CheckToolchain"}"
--    "-H:Name=${executable}"
--    "--verbose"
--    extraNativeImageBuildArgs
--    graalvmXmx
--  ]);
-+  nativeImageBuildArgs = nativeImageBuildArgs ++ extraNativeImageBuildArgs ++ [ graalvmXmx ];
- 
-   buildPhase = args.buildPhase or ''
-     runHook preBuild
+The disabling of install-localstatelibDATA in tools/Makefile.in was useless, is it fixed now ?
