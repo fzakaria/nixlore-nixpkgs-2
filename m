@@ -1,40 +1,75 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.pylama: 7.7.1 -> 8.0.6
-Date: Fri, 26 Nov 2021 19:31:02 +0000
-Message-ID: <147524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pydocstyle: 5.0.2 -> 6.1.1
+Date: Fri, 26 Nov 2021 19:31:03 +0000
+Message-ID: <147524.patch.93935c113d9a@nixpkgs.nixlore.dev>
+In-Reply-To: <147524@nixpkgs.nixlore.dev>
+References: <147524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147524/commits/93935c113d9a120f512348347feee12d41101b0c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/klen/pylama/blob/8.0.6/Changelog
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147524
-base-commit: 9845b94ab645e2bbd4f56c98d0ddcd58b001cc05
+ .../python-modules/pydocstyle/default.nix     | 31 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydocstyle/default.nix b/pkgs/development/python-modules/pydocstyle/default.nix
+index 36c61ace8563..0658e1857174 100644
+--- a/pkgs/development/python-modules/pydocstyle/default.nix
++++ b/pkgs/development/python-modules/pydocstyle/default.nix
+@@ -1,33 +1,40 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy3k
+-, mock
+-, pytest
++{ lib
++, buildPythonPackage
++, isPy3k
++, fetchFromGitHub
+ , snowballstemmer
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pydocstyle";
+-  version = "5.0.2";
++  version = "6.1.1";
+   disabled = !isPy3k;
+ 
++  format = "setuptools";
++
+   src = fetchFromGitHub {
+     owner = "PyCQA";
+     repo = pname;
+     rev = version;
+-    sha256 = "03z8miyppm2xncrc9yjilwl7z5c5cpv51zha580v64p8sb2l0j7j";
++    sha256 = "sha256-j0WMD2qKDdMaKG2FxrrM/O7zX4waJ1afaRPRv70djkE=";
+   };
+ 
+-  propagatedBuildInputs = [ snowballstemmer ];
++  propagatedBuildInputs = [
++    snowballstemmer
++  ];
+ 
+-  checkInputs = [ pytest mock ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  checkPhase = ''
+-    # test_integration.py installs packages via pip
+-    py.test --cache-clear -vv src/tests -k "not test_integration"
+-  '';
++  disabledTestPaths = [
++    "src/tests/test_integration.py" # runs pip install
++  ];
+ 
+   meta = with lib; {
+     description = "Python docstring style checker";
+-    homepage = "https://github.com/PyCQA/pydocstyle/";
++    homepage = "https://github.com/PyCQA/pydocstyle";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dzabraev ];
+   };
