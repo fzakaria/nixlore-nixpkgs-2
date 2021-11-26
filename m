@@ -1,45 +1,73 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] discourse: 2.7.9 -> 2.8.0.beta9
-Date: Fri, 26 Nov 2021 15:26:45 +0000
-Message-ID: <147506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nodejs: Provide a static v8 library output
+Date: Fri, 26 Nov 2021 15:26:46 +0000
+Message-ID: <147506.patch.679398b160cc@nixpkgs.nixlore.dev>
+In-Reply-To: <147506@nixpkgs.nixlore.dev>
+References: <147506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147506/commits/679398b160ccb36674b2b21ccf79896daf2d9f70
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Update Discourse to the latest beta release, as discussed in #146308
-- Add a `libv8` output to `nodejs` as an alternative to `v8`, which is a lot of work to update
-- Update Discourse plugins to the latest releases and make it possible to update `discourse-prometheus`
-- Replace `up-plugins.sh` with a `README` pointing to the plugin packaging docs
-- Improve version handling in the `update.py` script
-- Implement Discourse's [plugin pinning algorithm](https://meta.discourse.org/t/pinning-plugin-and-theme-versions-for-older-discourse-installs/156971) in the `update.py` script
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since building nodejs also builds v8, one way to get a static v8
+library is to manually assemble it from the leftover object
+files. This seems like an easier way to get an up-to-date v8 library
+than trying to keep the v8 package updated.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147506
-base-commit: 160682f3487ac9f2ccbd8b51d98ae43610e0c2e0
+ pkgs/development/web/nodejs/nodejs.nix | 33 ++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 3f0f0e78e07a..56c83e38c4ff 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -58,6 +58,10 @@ let
+     nativeBuildInputs = [ which pkg-config python ]
+       ++ optionals stdenv.isDarwin [ xcbuild ];
+ 
++    outputs = [ "out" "libv8" ];
++    setOutputFlags = false;
++    moveToDev = false;
++
+     configureFlags = let
+       isCross = stdenv.hostPlatform != stdenv.buildPlatform;
+       inherit (stdenv.hostPlatform) gcc isAarch32;
+@@ -130,6 +134,35 @@ let
+ 
+       # install the missing headers for node-gyp
+       cp -r ${concatStringsSep " " copyLibHeaders} $out/include/node
++
++      # assemble a static v8 library and put it in the 'libv8' output
++      mkdir -p $libv8/lib
++      pushd out/Release/obj.target
++      find . -path "./torque_*/**/*.o" -or -path "./v8*/**/*.o" | sort -u >files
++      ${if stdenv.buildPlatform.isGnu then ''
++        ar -cqs $libv8/lib/libv8.a @files
++      '' else ''
++        cat files | while read -r file; do
++          ar -cqS $libv8/lib/libv8.a $file
++        done
++      ''}
++      popd
++
++      # copy v8 headers
++      cp -r deps/v8/include $libv8/
++
++      # create a pkgconfig file for v8
++      major=$(grep V8_MAJOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)
++      minor=$(grep V8_MINOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)
++      patch=$(grep V8_PATCH_LEVEL deps/v8/include/v8-version.h | cut -d ' ' -f 3)
++      mkdir -p $libv8/lib/pkgconfig
++      cat > $libv8/lib/pkgconfig/v8.pc << EOF
++      Name: v8
++      Description: V8 JavaScript Engine
++      Version: $major.$minor.$patch
++      Libs: -L$libv8/lib -lv8 -pthread -licui18n
++      Cflags: -I$libv8/include
++      EOF
+     '' + optionalString (stdenv.isDarwin && enableNpm) ''
+       sed -i 's/raise.*No Xcode or CLT version detected.*/version = "7.0.0"/' $out/lib/node_modules/npm/node_modules/node-gyp/gyp/pylib/gyp/xcode_emulation.py
+     '';
