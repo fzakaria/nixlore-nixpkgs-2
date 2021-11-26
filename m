@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tribler: 7.4.4 -> 7.10.0
-Date: Wed, 24 Nov 2021 23:50:13 +0000
-Message-ID: <128145.merged.1637797813@nixpkgs.nixlore.dev>
-In-Reply-To: <128145@nixpkgs.nixlore.dev>
-References: <128145@nixpkgs.nixlore.dev>
+Subject: Re: Protonvpn-GUI fails to connect
+Date: Fri, 26 Nov 2021 19:04:00 +0000
+Message-ID: <128114.c980309517@nixpkgs.nixlore.dev>
+In-Reply-To: <128114@nixpkgs.nixlore.dev>
+References: <128114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128114#issuecomment-980309517
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b3b13c9c708eca591ce659f9922133e1d0f69de.
+FYI, I also use ZSH but I'm not able to reproduce this issue.
+
+Also, there is a new version packaged. Can you please check if the same issue persists?
