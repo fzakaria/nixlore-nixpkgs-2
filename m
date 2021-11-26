@@ -1,27 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/mandoc: init; nixos/documentation: refactor
-Date: Thu, 25 Nov 2021 19:25:41 +0000
-Message-ID: <139333.rc757098254@nixpkgs.nixlore.dev>
-In-Reply-To: <139333.rc756262971@nixpkgs.nixlore.dev>
-References: <139333@nixpkgs.nixlore.dev> <139333.rc756262971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.taskcat: Init at 0.9.25
+Date: Fri, 26 Nov 2021 12:14:28 +0000
+Message-ID: <139330.rc757454019@nixpkgs.nixlore.dev>
+In-Reply-To: <139330.rc748389221@nixpkgs.nixlore.dev>
+References: <139330@nixpkgs.nixlore.dev> <139330.rc748389221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139333#discussion_r757098254
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139330#discussion_r757454019
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-> @@ -113,36 +109,27 @@ in
+> diff --git a/pkgs/development/python-modules/dataclasses-jsonschema/default.nix b/pkgs/development/python-modules/dataclasses-jsonschema/default.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> -          Whether to generate the manual page index caches using
-> -          <literal>mandb(8)</literal>. This allows searching for a page or
-> -          keyword using utilities like <literal>apropos(1)</literal>.
-> -        '';
-> -      };
-> -
-> -      man.manualPages = mkOption {
-> -        type = types.path;
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace ", 'pytest-ordering'" ""
+> +  '';
+> +
+> +  nativeBuildInputs = [
+> +    setuptools-scm
+> +    pytest-runner
 
-Nope, `mkRenamedOptionModule` should mean that this only becomes a warning and is forwarded to the new place gracefully. Changelog entry is mostly for completeness' sake.
+We can just remove the requirement from here https://github.com/s-knibbs/dataclasses-jsonschema/blob/master/setup.py#L29
