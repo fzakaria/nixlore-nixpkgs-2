@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nux: init at 0.1.4
-Date: Fri, 26 Nov 2021 12:27:23 +0000
-Message-ID: <147021.c979942965@nixpkgs.nixlore.dev>
-In-Reply-To: <147021@nixpkgs.nixlore.dev>
-References: <147021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.gramma: init at 1.6.0
+Date: Fri, 26 Nov 2021 12:32:12 +0000
+Message-ID: <147013.c979945624@nixpkgs.nixlore.dev>
+In-Reply-To: <147013@nixpkgs.nixlore.dev>
+References: <147013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147021#issuecomment-979942965
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147013#issuecomment-979945624
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixpk.gs/pr-tracker.html?pr=147021
+@Kranzes merge conflict
