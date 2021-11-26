@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Replace Squeak VM with OpenSmalltalk VM
-Date: Fri, 26 Nov 2021 11:23:52 +0000
-Message-ID: <147478.rc757425324@nixpkgs.nixlore.dev>
-In-Reply-To: <147478.patch.2dd1d8de4a06@nixpkgs.nixlore.dev>
-References: <147478@nixpkgs.nixlore.dev> <147478.patch.2dd1d8de4a06@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nix-plugins:_6.0.0_=E2=86=92_8.0.0.?=
+Date: Fri, 26 Nov 2021 11:24:54 +0000
+Message-ID: <147484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147478#discussion_r757425324
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147484
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/opensmalltalk-vm-squeak/default.nix b/pkgs/development/compilers/opensmalltalk-vm-squeak/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  src = fetchurl {
-> +    url =
-> +      "https://github.com/OpenSmalltalk/opensmalltalk-vm/releases/download/${rev}/squeak.cog.spur_linux64x64_${rev}.tar.gz";
-> +    hash = "sha256-BJv7EPfIrGpwF/I8sltol4IX+gfo3Dm6+16r/JpYi1w=";
-> +  };
-> +
-> +  squeakSources = fetchurl {
-> +    url = "http://files.squeak.org/sources_files/SqueakV50.sources.gz";
+Works with Nix 2.4 now.
 
-```suggestion
-    url = "https://files.squeak.org/sources_files/SqueakV50.sources.gz";
-```
+Fixes shlevy/nix-plugins#9
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147484
+base-commit: 8efe977574bce56cc91115a5bb2cb2b8a0536d07
