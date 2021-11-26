@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-sam-cli: 1.35.0 -> 1.36.0
-Date: Fri, 26 Nov 2021 12:36:51 +0000
-Message-ID: <147278.merged.1637930211@nixpkgs.nixlore.dev>
-In-Reply-To: <147278@nixpkgs.nixlore.dev>
-References: <147278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nodePackages.teck-programmer: fix build
+Date: Fri, 26 Nov 2021 12:39:58 +0000
+Message-ID: <147495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147278
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147495
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40990e3f06d25e1653bb4599ce195185252a830b.
+Bot-based backport to `release-21.11`, triggered by a label in #146166.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147495
+base-commit: 8d73a6659936abbca3c786d2e60f4cde2bd1cf5a
