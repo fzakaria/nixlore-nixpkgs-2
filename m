@@ -1,23 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix some nixos-rebuild lints
-Date: Fri, 26 Nov 2021 02:39:22 +0000
-Message-ID: <147449.rc757195929@nixpkgs.nixlore.dev>
+Date: Fri, 26 Nov 2021 02:43:28 +0000
+Message-ID: <147449.rc757197005@nixpkgs.nixlore.dev>
 In-Reply-To: <147449.patch.311bfc8b7107@nixpkgs.nixlore.dev>
 References: <147449@nixpkgs.nixlore.dev> <147449.patch.311bfc8b7107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147449#discussion_r757195929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147449#discussion_r757197005
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -89,7 +90,7 @@ while [ "$#" -gt 0 ]; do
+> @@ -464,15 +464,15 @@ fi
+> [...]
+>              pathToConfig="$(nixBuild '<nixpkgs/nixos>' --no-out-link -A system "${extraBuildFlags[@]}")"
+>          else
+>              pathToConfig="$(nixFlakeBuild "$flake#$flakeAttr.config.system.build.toplevel" "${extraBuildFlags[@]}" "${lockFlags[@]}")"
 >          fi
->          if [ "$1" != system ]; then
->              profile="/nix/var/nix/profiles/system-profiles/$1"
-> -            mkdir -p -m 0755 "$(dirname "$profile")"
-> +            mkdir -m 0755 "$(dirname "$profile")"
+>          copyToTarget "$pathToConfig"
+>          targetHostCmd nix-env -p "$profile" --set "$pathToConfig"
+> -    elif [ "$action" = test -o "$action" = build -o "$action" = dry-build -o "$action" = dry-activate ]; then
+> +    elif [[ "$action" = test ]] || [[ "$action" = build ]] || [[ "$action" = dry-build ]] || [[ "$action" = dry-activate ]]; then
 
-I am not sure if this path could be taken twice because if the directory would exist right now the command would error. Or is that the weird case in mkdir where -p is implied?
+```suggestion
+    elif [[ "$action" = test || "$action" = build || "$action" = dry-build || "$action" = dry-activate ]]; then
+```
+I think we should at least remove the optional ]] [[ in between. It makes the code shorter and for me personally way easier to understand. I would also be fine with keeping the -o to reduce the diff.
