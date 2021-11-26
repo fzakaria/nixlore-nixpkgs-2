@@ -1,37 +1,17 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_13.libcxx: require gcc >=10 on gcc platforms
-Date: Fri, 26 Nov 2021 22:23:41 +0000
-Message-ID: <147543.patch.54a487505a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <147543@nixpkgs.nixlore.dev>
-References: <147543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.flake8-polyfill: disable failing tests
+Date: Fri, 26 Nov 2021 22:27:15 +0000
+Message-ID: <147531.c980455308@nixpkgs.nixlore.dev>
+In-Reply-To: <147531@nixpkgs.nixlore.dev>
+References: <147531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147543/commits/54a487505a9c14fa4271ac6858a2af8c23eecbd0
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147531#issuecomment-980455308
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-specifically aarch64. as of version 13 libcxx does not build on gcc9.
----
- pkgs/development/compilers/llvm/13/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> Alternatively, you can fetchpatch this: PyCQA/flake8-polyfill@3cf4143
 
-diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
-index 13be73967143..6c87366ea315 100644
---- a/pkgs/development/compilers/llvm/13/default.nix
-+++ b/pkgs/development/compilers/llvm/13/default.nix
-@@ -244,7 +244,12 @@ let
-       inherit llvm_meta;
-       stdenv = if stdenv.hostPlatform.useLLVM or false
-                then overrideCC stdenv buildLlvmTools.clangNoLibcxx
--               else stdenv;
-+               else (
-+                 # libcxx >= 13 does not build on gcc9
-+                 if stdenv.cc.isGNU && lib.versionOlder stdenv.cc.version "10"
-+                 then pkgs.gcc10Stdenv
-+                 else stdenv
-+               );
-     };
- 
-     libcxxabi = callPackage ./libcxxabi {
+Thanks. Switched to using the patch.
