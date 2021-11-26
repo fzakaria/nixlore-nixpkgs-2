@@ -1,30 +1,23 @@
-From: "Victor Engmark" <vengmark@linz.govt.nz>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] stdenv/generic: Add explicit "non-empty string" operator
-Date: Fri, 26 Nov 2021 01:38:53 +0000
-Message-ID: <147448.patch.e1b138da7f90@nixpkgs.nixlore.dev>
-In-Reply-To: <147448@nixpkgs.nixlore.dev>
-References: <147448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-onlineaccounts: 6.2.1 -> 6.2.2
+Date: Fri, 26 Nov 2021 02:03:24 +0000
+Message-ID: <147445.c979594992@nixpkgs.nixlore.dev>
+In-Reply-To: <147445@nixpkgs.nixlore.dev>
+References: <147445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147448/commits/e1b138da7f903596b5711e8ca649ca6cc5e2a39f
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147445#issuecomment-979594992
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/builder.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 147445` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
-index 3c2e4fcffc96..d0e6576ffa60 100644
---- a/pkgs/stdenv/generic/builder.sh
-+++ b/pkgs/stdenv/generic/builder.sh
-@@ -21,6 +21,6 @@ mkdir "$out"
- # in stdenv.
- mkdir "$out/nix-support"
- 
--if [ "${propagatedUserEnvPkgs[*]}" ]; then
-+if [ -n "${propagatedUserEnvPkgs[*]:-}" ]; then
-     printf '%s ' "${propagatedUserEnvPkgs[@]}" > "$out/nix-support/propagated-user-env-packages"
- fi
+  5 packages built:
+
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
