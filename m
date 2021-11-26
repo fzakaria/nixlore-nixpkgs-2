@@ -1,76 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tsung: use Python 3
-Date: Fri, 26 Nov 2021 21:43:24 +0000
-Message-ID: <147536.patch.bf730c8e2f53@nixpkgs.nixlore.dev>
-In-Reply-To: <147536@nixpkgs.nixlore.dev>
-References: <147536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/nix-daemon: Add missing mk(Rename|Removed)OptionModule
+Date: Fri, 26 Nov 2021 21:44:03 +0000
+Message-ID: <147490.r817060244@nixpkgs.nixlore.dev>
+In-Reply-To: <147490@nixpkgs.nixlore.dev>
+References: <147490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147536/commits/bf730c8e2f53e3dcd40e6a19f105cd16594832e5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147490#pullrequestreview-817060244
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/tsung/default.nix | 29 ++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/tsung/default.nix b/pkgs/applications/networking/tsung/default.nix
-index 346fd1752578..a811d7c73eda 100644
---- a/pkgs/applications/networking/tsung/default.nix
-+++ b/pkgs/applications/networking/tsung/default.nix
-@@ -1,25 +1,34 @@
--{ fetchurl, stdenv, lib, makeWrapper,
--  erlang,
--  python2, python2Packages,
--  perlPackages,
--  gnuplot }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, makeWrapper
-+, erlang
-+, python3
-+, python3Packages
-+, perlPackages
-+, gnuplot
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "tsung";
-   version = "1.7.0";
-+
-   src = fetchurl {
-     url = "http://tsung.erlang-projects.org/dist/tsung-${version}.tar.gz";
-     sha256 = "6394445860ef34faedf8c46da95a3cb206bc17301145bc920151107ffa2ce52a";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-   propagatedBuildInputs = [
-     erlang
-     gnuplot
-     perlPackages.perl
-     perlPackages.TemplateToolkit
--    python2
--    python2Packages.matplotlib
-+    python3
-+    python3Packages.matplotlib
-   ];
- 
- 
-@@ -43,8 +52,8 @@ stdenv.mkDerivation rec {
-       can currently be used to stress HTTP, WebDAV, SOAP, PostgreSQL, MySQL,
-       AMQP, MQTT, LDAP and Jabber/XMPP servers.
-     '';
--    license = licenses.gpl2;
--    maintainers = [ maintainers.uskudnik ];
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ uskudnik ];
-     platforms = platforms.unix;
-   };
- }
+I **have not tested**, but it looks like the correct fix. Thanks!
+
+Reviewed-by: samueldr <samueldr@users.noreply.github.com>
