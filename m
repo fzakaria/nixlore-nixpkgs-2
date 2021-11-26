@@ -1,36 +1,17 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmpi: 4.1.1 -> 4.1.2
-Date: Fri, 26 Nov 2021 20:47:55 +0000
-Message-ID: <147529.patch.7287bf05aa44@nixpkgs.nixlore.dev>
-In-Reply-To: <147529@nixpkgs.nixlore.dev>
-References: <147529@nixpkgs.nixlore.dev>
+Subject: Re: Can't launch sway in a vmware virtual machine.
+Date: Fri, 26 Nov 2021 20:48:15 +0000
+Message-ID: <147392.c980430148@nixpkgs.nixlore.dev>
+In-Reply-To: <147392@nixpkgs.nixlore.dev>
+References: <147392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147529/commits/7287bf05aa441bba567cb2a98dc1987f2b8e79e0
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147392#issuecomment-980430148
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openmpi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the link to the upstream issue @SuperSamus! :)
 
-diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index d3323b1fa9e0..aac11dc83bda 100644
---- a/pkgs/development/libraries/openmpi/default.nix
-+++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -27,11 +27,11 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "openmpi";
--  version = "4.1.1";
-+  version = "4.1.2";
- 
-   src = with lib.versions; fetchurl {
-     url = "https://www.open-mpi.org/software/ompi/v${major version}.${minor version}/downloads/${pname}-${version}.tar.bz2";
--    sha256 = "1nkwq123vvmggcay48snm9qqmrh0bdzpln0l1jnp26niidvplkz2";
-+    sha256 = "09xmlr4mfs02kwcf5cmdgkcdjj81fjwjmpa3rz2k28f3gz7wfy4v";
-   };
- 
-   postPatch = ''
+I'll close this issue then.
