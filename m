@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] Fix bash completion for stable nix-* commands with Nix 2.4
-Date: Fri, 26 Nov 2021 15:43:10 +0000
-Message-ID: <147501.merged.1637941390@nixpkgs.nixlore.dev>
-In-Reply-To: <147501@nixpkgs.nixlore.dev>
-References: <147501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: fix static build
+Date: Fri, 26 Nov 2021 15:44:28 +0000
+Message-ID: <147429.rc757592184@nixpkgs.nixlore.dev>
+In-Reply-To: <147429.patch.9a57309c8283@nixpkgs.nixlore.dev>
+References: <147429@nixpkgs.nixlore.dev> <147429.patch.9a57309c8283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147501
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429#discussion_r757592184
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 0450d82508e807de9dfb41987afce45497d1e289.
+> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+> @@ -32,14 +35,24 @@ stdenv.mkDerivation rec {
+> [...]
+> +        url = "https://gitlab.freedesktop.org/dbus/dbus/-/commit/6bfaea0707ba1a7788c4b6d30c18fb094f3a1dd4.patch";
+> +        sha256 = "1d8ay55n2ksw5faqx3hsdpfni3xl3gq9hnjl65073xcfnx67x8d2";
+> +      });
+>  
+>    postPatch = ''
+> -    substituteInPlace tools/Makefile.in \
+> -      --replace 'install-localstatelibDATA:' 'disabled:' \
+> +    substituteInPlace bus/Makefile.am \
+
+Now you seem to update bus twice and the changes also differ?
