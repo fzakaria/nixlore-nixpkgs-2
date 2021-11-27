@@ -1,30 +1,18 @@
-From: "Thomas Wu" <ixnij.wu@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinyscheme: add aarch64-darwin to badplatforms
-Date: Sat, 27 Nov 2021 06:53:20 +0000
-Message-ID: <147570.patch.f104c1434bb9@nixpkgs.nixlore.dev>
-In-Reply-To: <147570@nixpkgs.nixlore.dev>
-References: <147570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: enable ozone via $NIXOS_OZONE_WL
+Date: Sat, 27 Nov 2021 07:54:37 +0000
+Message-ID: <147557.c980520818@nixpkgs.nixlore.dev>
+In-Reply-To: <147557@nixpkgs.nixlore.dev>
+References: <147557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147570/commits/f104c1434bb9458da9b49c0c9a7066c8e3d967c3
-X-GitHub-Login: ixnij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147557#issuecomment-980520818
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tinyscheme is not supported for aarch64-darwin
----
- pkgs/development/interpreters/tinyscheme/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Btw arch instead reads the flags from a file 
+https://github.com/archlinux/svntogit-community/blob/packages/electron/trunk/electron-launcher.sh
 
-diff --git a/pkgs/development/interpreters/tinyscheme/default.nix b/pkgs/development/interpreters/tinyscheme/default.nix
-index 3d4cfea465a6..0590062b3a4b 100644
---- a/pkgs/development/interpreters/tinyscheme/default.nix
-+++ b/pkgs/development/interpreters/tinyscheme/default.nix
-@@ -29,5 +29,6 @@ stdenv.mkDerivation rec {
-     license = licenses.bsdOriginal;
-     maintainers = [ maintainers.ebzzry ];
-     platforms = platforms.unix;
-+    badPlatforms = [ "aarch64-darwin" ];
-   };
- }
+and for chrom* https://wiki.archlinux.org/title/Chromium#Making_flags_persistent
