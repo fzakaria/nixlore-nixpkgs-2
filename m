@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.1.15 -> 6.1.16
-Date: Sat, 27 Nov 2021 10:29:24 +0000
-Message-ID: <147580.c980537284@nixpkgs.nixlore.dev>
-In-Reply-To: <147580@nixpkgs.nixlore.dev>
-References: <147580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] electron_16: 16.0.1 -> 16.0.2
+Date: Sat, 27 Nov 2021 10:30:17 +0000
+Message-ID: <147582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147580#issuecomment-980537284
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147582
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147580` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #147550.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- msf (metasploit)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147582
+base-commit: 415728e90587d3948f8ac333876d14603ae4de52
