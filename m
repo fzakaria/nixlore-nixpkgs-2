@@ -1,70 +1,50 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] gnushogi: refactor, unbreak on darwin
-Date: Sat, 27 Nov 2021 02:38:54 +0000
-Message-ID: <147559.patch.2119607b04a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] fastly: 10.0.1 -> 10.1.0
+Date: Sat, 27 Nov 2021 02:38:55 +0000
+Message-ID: <147559.patch.3e0437200250@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/2119607b04a3cbbf099fe7110c948c97a767da2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/3e04372002501d5ff5e2af7b7086d9cb4f6df593
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 60849da99ace9040f454eb616488293a63f6b0ab)
+(cherry picked from commit 3a5076501f838a7d268e0edb7051ddcfdfba0977)
 ---
- pkgs/games/gnushogi/default.nix | 27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ pkgs/misc/fastly/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/gnushogi/default.nix b/pkgs/games/gnushogi/default.nix
-index ee23585cf645..2557b0571ea9 100644
---- a/pkgs/games/gnushogi/default.nix
-+++ b/pkgs/games/gnushogi/default.nix
-@@ -1,21 +1,31 @@
--{ lib, stdenv, fetchurl, zlib }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, zlib
-+}:
+diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
+index e06777c13251..2eec7227fc6d 100644
+--- a/pkgs/misc/fastly/default.nix
++++ b/pkgs/misc/fastly/default.nix
+@@ -10,13 +10,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnushogi";
-   version = "1.4.2";
--  buildInputs = [ zlib ];
+ buildGoModule rec {
+   pname = "fastly";
+-  version = "10.0.1";
++  version = "10.1.0";
  
-   src = fetchurl {
-     url = "mirror://gnu/gnushogi/${pname}-${version}.tar.gz";
--    sha256 = "0a9bsl2nbnb138lq0h14jfc5xvz7hpb2bcsj4mjn6g1hcsl4ik0y";
-+    hash = "sha256-HsxIqGYwPGNlJVKzJdaF5+9emJMkQIApGmHZZQXVKyk=";
-   };
- 
--  env.LDFLAGS = lib.optionalString (!stdenv.isDarwin) "-Wl,-z,muldefs";
-+  patches = [
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/g/gnushogi/1.4.2-7/debian/patches/01-make-dont-ignore";
-+      hash = "sha256-Aw0zfH+wkj+rQQzKIn6bSilP76YIO27FwJ8n1UzG6ow=";
-+    })
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/g/gnushogi/1.4.2-7/debian/patches/globals";
-+      hash = "sha256-wZJBPMYSz4n1kOyLmR9QOp70650R9xXQUWD5hvaMRok=";
-+    })
-+  ];
- 
--  # Makefile ignores errors, so the build may silently succeed erroneously
--  postBuild = ''
--    test -e gnushogi/gnushogi || { echo "ERROR: no binary produced"; exit 1; }
--  '';
-+  buildInputs = [ zlib ];
- 
-   meta = with lib; {
-     description = "GNU implementation of Shogi, also known as Japanese Chess";
-@@ -23,6 +33,5 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3;
-     maintainers = [ maintainers.ciil ];
-     platforms = platforms.unix;
--    broken = stdenv.isDarwin; # darwin does not support -z muldefs
-   };
- }
+   src = fetchFromGitHub {
+     owner = "fastly";
+     repo = "cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-khGg6TcbyJMn+hiBANhHA6IU6aODTA94AV7yCaELqrs=";
++    hash = "sha256-gMSKk5igNy8W7Qb1xtKgfpzftiPVZaAv/oKIdinTMGA=";
+     # The git commit is part of the `fastly version` original output;
+     # leave that output the same in nixpkgs. Use the `.git` directory
+     # to retrieve the commit SHA, and remove the directory afterwards,
+@@ -52,8 +52,8 @@ buildGoModule rec {
+   ];
+   preBuild = let
+     cliConfigToml = fetchurl {
+-      url = "https://web.archive.org/web/20230412222811/https://developer.fastly.com/api/internal/cli-config";
+-      hash = "sha256-NACjeBGOvBL6kUBZtSx4ChZgn7V69f4K2yyDCwTZsbU=";
++      url = "https://web.archive.org/web/20230523192914/https://developer.fastly.com/api/internal/cli-config";
++      hash = "sha256-zgZ3m69dRvuc1S7hHeLxzrM/Z/u0PKUn0XbyQOYO3es=";
+     };
+   in ''
+     cp ${cliConfigToml} ./pkg/config/config.toml
