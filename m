@@ -1,15 +1,20 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octopus: 11.2 -> 11.3
-Date: Sat, 27 Nov 2021 23:36:46 +0000
-Message-ID: <147631.merged.1638056206@nixpkgs.nixlore.dev>
-In-Reply-To: <147631@nixpkgs.nixlore.dev>
-References: <147631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] octopus: 11.2 -> 11.3
+Date: Sat, 27 Nov 2021 23:40:55 +0000
+Message-ID: <147634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147631
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147634
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 110b4c009ba44187ac70eba96985caa3d2454cd1.
+Bot-based backport to `release-21.11`, triggered by a label in #147631.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147634
+base-commit: ec75887fafc3a88fe6975d0642dd19801a30a436
