@@ -1,17 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2: switch to release tarball & fix cross shebang
-Date: Sat, 27 Nov 2021 03:51:35 +0000
-Message-ID: <147560.c980496343@nixpkgs.nixlore.dev>
-In-Reply-To: <147560@nixpkgs.nixlore.dev>
-References: <147560@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_krane:_2.3.2_=E2=86=92_2.3.4?=
+Date: Sat, 27 Nov 2021 03:59:56 +0000
+Message-ID: <147563.c980497132@nixpkgs.nixlore.dev>
+In-Reply-To: <147563@nixpkgs.nixlore.dev>
+References: <147563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147560#issuecomment-980496343
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147563#issuecomment-980497132
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diffoscope https://gist.github.com/Artturin/4edc5d6bc3f2f2afbf0d4edffa2d45e1
+Result of `nixpkgs-review pr 147563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-cross-compiles and boots in a `.#nixosConfigurations.vm.config.system.build.vmWithBootLoader`
+  1 package built:
+
+- krane
