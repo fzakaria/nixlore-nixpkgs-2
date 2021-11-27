@@ -1,43 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] delta: 0.10.1 -> 0.10.2
-Date: Sat, 27 Nov 2021 22:12:28 +0000
-Message-ID: <147628.patch.909df3fa25f0@nixpkgs.nixlore.dev>
-In-Reply-To: <147628@nixpkgs.nixlore.dev>
-References: <147628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libAfterImage: fix binutils-2.36 compatibility
+Date: Sat, 27 Nov 2021 22:13:28 +0000
+Message-ID: <147617.c980800203@nixpkgs.nixlore.dev>
+In-Reply-To: <147617@nixpkgs.nixlore.dev>
+References: <147617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147628/commits/909df3fa25f094fbf81b4780e018e7bf86f201e0
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147617#issuecomment-980800203
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dandavison/delta/releases/tag/0.10.2
----
- .../version-management/git-and-tools/delta/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/delta/default.nix b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-index ca02b6385844..980f0e519416 100644
---- a/pkgs/applications/version-management/git-and-tools/delta/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "delta";
--  version = "0.10.1";
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "dandavison";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-aiWVaqwJGjLyv/ZJU4g1KuBC9zbnBEc/vdNADGPKgxo=";
-+    sha256 = "sha256-rQsicAUKlQYxA/DH8691jp6Pk97rer2X2CXUfXKHLDE=";
-   };
- 
--  cargoSha256 = "sha256-lp9XzZQZJpjhsanZMky3RwkjM7ICq7dSb4PHdstwMxQ=";
-+  cargoSha256 = "sha256-NjyiGr7mwsHlggMQEKcCvOCfGabRJDBdrYW8ohU02mk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Thanks a bunch.
