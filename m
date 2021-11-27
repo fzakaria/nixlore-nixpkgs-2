@@ -1,35 +1,15 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.lightgbm: add runHook
-Date: Sat, 27 Nov 2021 02:37:47 +0000
-Message-ID: <147559.patch.8d3f727a7167@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] Merge pull request #233982 from NixOS/backport-233958-to-release-23.05
+Date: Sat, 27 Nov 2021 02:37:48 +0000
+Message-ID: <147559.patch.0087595dcf69@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/8d3f727a716720e0a805344719690fc3d06594e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/0087595dcf69e3ec15719b94f7de27b66271930d
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 936351d941ec5f4becc63e9cd16e4344133e9dd0)
----
- pkgs/development/python-modules/lightgbm/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
-index edd8a13b86da..a313aa2233ec 100644
---- a/pkgs/development/python-modules/lightgbm/default.nix
-+++ b/pkgs/development/python-modules/lightgbm/default.nix
-@@ -48,7 +48,11 @@ buildPythonPackage rec {
-   ];
- 
-   buildPhase = ''
-+    runHook preBuild
-+
-     ${python.pythonForBuild.interpreter} setup.py bdist_wheel ${lib.optionalString gpuSupport "--gpu"}
-+
-+    runHook postBuild
-   '';
- 
-   postConfigure = ''
+[nixlore: commit 0087595dcf69e3ec15719b94f7de27b66271930d is a merge and has no patch of its own.]
