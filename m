@@ -1,43 +1,119 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libretro.pcsx2: init at unstable-2021-11-27
-Date: Sat, 27 Nov 2021 19:06:24 +0000
-Message-ID: <147622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libretro.pcsx2: init at unstable-2021-11-27
+Date: Sat, 27 Nov 2021 19:06:25 +0000
+Message-ID: <147622.patch.6f05bc3791cd@nixpkgs.nixlore.dev>
+In-Reply-To: <147622@nixpkgs.nixlore.dev>
+References: <147622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147622/commits/6f05bc3791cd7d27cdc376548df4ce05d9a4ce6d
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was having difficult to package this core on #146958, however with the help of @jnetod I finally got it right.
-
-Tested and working.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Thanks for @jnetod help.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147622
-base-commit: f6053b7c826d4927e1d9460027b15281b8211d79
+ pkgs/misc/emulators/retroarch/cores.nix   | 36 +++++++++++++++++++++++
+ pkgs/misc/emulators/retroarch/hashes.json |  7 +++++
+ pkgs/misc/emulators/retroarch/update.py   |  1 +
+ 3 files changed, 44 insertions(+)
+
+diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
+index c8a1b8983f32..44c43f0f3284 100644
+--- a/pkgs/misc/emulators/retroarch/cores.nix
++++ b/pkgs/misc/emulators/retroarch/cores.nix
+@@ -14,6 +14,7 @@
+ , hexdump
+ , hidapi
+ , icu
++, libaio
+ , libGL
+ , libGLU
+ , libevdev
+@@ -21,6 +22,7 @@
+ , libpcap
+ , libpng
+ , libvorbis
++, libxml2
+ , libzip
+ , makeWrapper
+ , nasm
+@@ -36,6 +38,8 @@
+ , udev
+ , which
+ , xorg
++, xxd
++, xz
+ , zlib
+ }:
+ 
+@@ -669,6 +673,38 @@ in
+     '';
+   };
+ 
++  pcsx2 = mkLibRetroCore {
++    core = "pcsx2";
++    version = "unstable-2021-11-27";
++    description = "Port of PCSX2 to libretro";
++    license = lib.licenses.gpl3Plus;
++    extraNativeBuildInputs = [
++      cmake
++      gettext
++      pkg-config
++    ];
++    extraBuildInputs = [
++      libaio
++      libGL
++      libGLU
++      libpcap
++      libpng
++      libxml2
++      xz
++      xxd
++    ];
++    makefile = "Makefile";
++    cmakeFlags = [
++      "-DCMAKE_BUILD_TYPE=Release"
++      "-DLIBRETRO=ON"
++    ];
++    postPatch = ''
++      # remove ccache
++      substituteInPlace CMakeLists.txt --replace "ccache" ""
++    '';
++    postBuild = "cd /build/source/build/pcsx2";
++  };
++
+   pcsx_rearmed = mkLibRetroCore {
+     core = "pcsx_rearmed";
+     description = "Port of PCSX ReARMed with GNU lightning to libretro";
+diff --git a/pkgs/misc/emulators/retroarch/hashes.json b/pkgs/misc/emulators/retroarch/hashes.json
+index 9eab19b29ad1..3caf4ed9f7b8 100644
+--- a/pkgs/misc/emulators/retroarch/hashes.json
++++ b/pkgs/misc/emulators/retroarch/hashes.json
+@@ -377,6 +377,13 @@
+         "sha256": "rms+T8JOp/TJ/T5a5uLj8lu1LLz/GAsJZ7UbK42C9yU=",
+         "fetchSubmodules": false
+     },
++    "pcsx2": {
++        "owner": "libretro",
++        "repo": "pcsx2",
++        "rev": "18e0685ed4f191796c8e923caf4f5e96a930057e",
++        "sha256": "V2eS741us2p+JC+ghmHjAtFeptB0UcBlwZuisZ8Co7M=",
++        "fetchSubmodules": false
++    },
+     "pcsx_rearmed": {
+         "owner": "libretro",
+         "repo": "pcsx_rearmed",
+diff --git a/pkgs/misc/emulators/retroarch/update.py b/pkgs/misc/emulators/retroarch/update.py
+index 3c1ea2b755b1..831709d89e7c 100755
+--- a/pkgs/misc/emulators/retroarch/update.py
++++ b/pkgs/misc/emulators/retroarch/update.py
+@@ -64,6 +64,7 @@ CORES = {
+     "o2em": {"repo": "libretro-o2em"},
+     "opera": {"repo": "opera-libretro"},
+     "parallel-n64": {"repo": "parallel-n64"},
++    "pcsx2": {"repo": "pcsx2"},
+     "pcsx_rearmed": {"repo": "pcsx_rearmed"},
+     "picodrive": {"repo": "picodrive", "fetch_submodules": True},
+     "play": {"repo": "Play-", "owner": "jpd002", "fetch_submodules": True},
