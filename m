@@ -1,82 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.socid-extractor: init at 0.0.22
-Date: Sat, 27 Nov 2021 16:54:19 +0000
-Message-ID: <147610.patch.a75207e966c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.xmind: init at 1.2.0
+Date: Sat, 27 Nov 2021 16:54:20 +0000
+Message-ID: <147610.patch.1f2c16475455@nixpkgs.nixlore.dev>
 In-Reply-To: <147610@nixpkgs.nixlore.dev>
 References: <147610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147610/commits/a75207e966c24b2c5d9a57e9fbea4dcc70f1742e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147610/commits/1f2c16475455fb4a83465e152886d400cb211d30
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../socid-extractor/default.nix               | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/socid-extractor/default.nix
+ .../python-modules/xmind/default.nix          | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xmind/default.nix
 
-diff --git a/pkgs/development/python-modules/socid-extractor/default.nix b/pkgs/development/python-modules/socid-extractor/default.nix
+diff --git a/pkgs/development/python-modules/xmind/default.nix b/pkgs/development/python-modules/xmind/default.nix
 new file mode 100644
-index 000000000000..34c0c20e075a
+index 000000000000..ab12f26a72df
 --- /dev/null
-+++ b/pkgs/development/python-modules/socid-extractor/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/xmind/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
-+, beautifulsoup4
 +, buildPythonPackage
 +, fetchFromGitHub
-+, python-dateutil
 +, pythonOlder
-+, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "socid-extractor";
-+  version = "0.0.22";
++  pname = "xmind";
++  version = "1.2.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "soxoj";
++    owner = "zhuifengshen";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "kHF9CBlUKrD/DRVwJveenpFMr7pIrxEBNkFHHLa46KQ=";
++    sha256 = "xC1WpHz2eHb5+xShM/QUQAIYnJNyK1EKWbTXJKhDwbQ=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    beautifulsoup4
-+    python-dateutil
-+    requests
-+  ];
-+
-+  # Test require network access
++  # Projec thas no tests
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "socid_extractor"
++    "xmind"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python module to extract details from personal pages";
-+    homepage = "https://github.com/soxoj/socid-extractor";
-+    license = with licenses; [ gpl3Only ];
++    description = "Python module to create mindmaps";
++    homepage = "https://github.com/zhuifengshen/xmind";
++    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6002b1220813..0e434b6a9b1c 100644
+index 0e434b6a9b1c..7bf6e52459c7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8803,6 +8803,8 @@ in {
+@@ -10147,6 +10147,8 @@ in {
  
-   socialscan = callPackage ../development/python-modules/socialscan { };
+   xlwt = callPackage ../development/python-modules/xlwt { };
  
-+  socid-extractor =  callPackage ../development/python-modules/socid-extractor { };
++  xmind = callPackage ../development/python-modules/xmind { };
 +
-   sockjs = callPackage ../development/python-modules/sockjs { };
+   xml2rfc = callPackage ../development/python-modules/xml2rfc { };
  
-   sockjs-tornado = callPackage ../development/python-modules/sockjs-tornado { };
+   xmldiff = callPackage ../development/python-modules/xmldiff { };
