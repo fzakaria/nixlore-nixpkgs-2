@@ -1,51 +1,34 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "datafoo" <34766150+datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] cpio: add some key reverse dependencies to passthru.tests
-Date: Sat, 27 Nov 2021 02:38:28 +0000
-Message-ID: <147559.patch.d6abff1574e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] vscode-extensions.esbenp.prettier-vscode: 9.12.0 -> 9.13.0
+Date: Sat, 27 Nov 2021 02:38:29 +0000
+Message-ID: <147559.patch.0ab0470e38ff@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/d6abff1574e9ecf774aea35b539acb52c6998d22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/0ab0470e38ff5311eb6690936c1696802fc8a160
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3349cfc4dfd02fbb58d3219da0b41f1d6c70721c)
+(cherry picked from commit b7efded2852c305db4d147c7c80810c7518ae0ab)
 ---
- pkgs/tools/archivers/cpio/default.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/archivers/cpio/default.nix b/pkgs/tools/archivers/cpio/default.nix
-index da3a4a2114c9..0fe726f09977 100644
---- a/pkgs/tools/archivers/cpio/default.nix
-+++ b/pkgs/tools/archivers/cpio/default.nix
-@@ -1,4 +1,13 @@
--{ lib, stdenv, fetchurl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+
-+# for passthru.tests
-+, git
-+, libguestfs
-+, nixosTests
-+, rpm
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "cpio";
-@@ -17,6 +26,12 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  passthru.tests = {
-+    inherit libguestfs rpm;
-+    git = git.tests.withInstallCheck;
-+    initrd = nixosTests.systemd-initrd-simple;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://www.gnu.org/software/cpio/";
-     description = "A program to create or extract from cpio archives";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index f252e39a3ee9..9ccf44befa96 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1132,8 +1132,8 @@ let
+         mktplcRef = {
+           name = "prettier-vscode";
+           publisher = "esbenp";
+-          version = "9.12.0";
+-          sha256 = "sha256-b7EaYYJNZQBqhyKJ04tytmD9DDRcvA68HTo5JHTr9Fo=";
++          version = "9.13.0";
++          sha256 = "sha256-Iqz1O6odSzAfojCgGDwDA1YtnWU5Ei7vx9Qt25/1SLw=";
+         };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/esbenp.prettier-vscode/changelog";
