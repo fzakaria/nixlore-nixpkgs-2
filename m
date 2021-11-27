@@ -1,17 +1,18 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd (pid 1) segfault on nixos-rebuild switch on nixos-unstable, perhaps unmountable mountpoint related?
-Date: Sat, 27 Nov 2021 06:47:09 +0000
-Message-ID: <147103.c980512941@nixpkgs.nixlore.dev>
-In-Reply-To: <147103@nixpkgs.nixlore.dev>
-References: <147103@nixpkgs.nixlore.dev>
+Subject: Re: Printer is not recognized when SANE is enabled
+Date: Sat, 27 Nov 2021 12:26:02 +0000
+Message-ID: <147217.c980566832@nixpkgs.nixlore.dev>
+In-Reply-To: <147217@nixpkgs.nixlore.dev>
+References: <147217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147103#issuecomment-980512941
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147217#issuecomment-980566832
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The precise use-case I was in isn't very likely (dvd ejected but still mounted and busy, causing sr0.device to be inactive -> want to unmount the mount point -> can't because busy -> crash when logging it couldn't) but my understanding is there could be other such crashes if a service can't be stopped for some reason. I'd say that's fairly rare on server loads, but could happen for desktop/laptop cases with similar busy mountpoints on usb disks.
+>  After disabling it and running nixos-rebuild switch, the printer is again immediately recognized, but obviously the scanner doesn't work.
 
-The risk is just much bigger when switching configuration because it if happens when sshd isn't running like in my case remote access is lost; when I worked on reproducing it later a crash mid-usage leaves all the services running etc (pid1 basically just becomes non-responsives), so the system can be recovered in general... It can certainly wait for their tag at this point.
+
+that is extremely puzzling, as sane is enabled or disabled though an environment variable that cannot be changed by a mere nixos-rebuild switch. you need to reboot or to logout/login to effectively toggle it.
