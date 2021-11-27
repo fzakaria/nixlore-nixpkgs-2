@@ -1,29 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] new packages
-Date: Sat, 27 Nov 2021 18:44:48 +0000
-Message-ID: <147621.rc757809130@nixpkgs.nixlore.dev>
-In-Reply-To: <147621.patch.9440449acbf3@nixpkgs.nixlore.dev>
-References: <147621@nixpkgs.nixlore.dev> <147621.patch.9440449acbf3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.11]_Revert_"Merge_pull_req?= =?utf-8?q?uest_#141192_from_helsinki-systems/feat/improve=E2=80=A6?=
+Date: Sat, 27 Nov 2021 18:47:15 +0000
+Message-ID: <147620.r817152780@nixpkgs.nixlore.dev>
+In-Reply-To: <147620@nixpkgs.nixlore.dev>
+References: <147620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147621#discussion_r757809130
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147620#pullrequestreview-817152780
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/aaphoto/default.nix b/pkgs/tools/graphics/aaphoto/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    jasper
-> +    libpng
-> +    libjpeg
-> +    zlib
-> +  ];
-> +
-> +  postInstall = ''
-> +    install -Dm644 NEWS README REMARKS TODO -t ${placeholder "out"}/share/doc/${pname}
+Approved.
 
-```suggestion
-    install -Dm644 NEWS README REMARKS TODO -t $out/share/doc/${pname}
-```
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
