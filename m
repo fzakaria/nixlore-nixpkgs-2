@@ -1,15 +1,20 @@
-From: "aaronchall" <aaronchall@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Open3D
-Date: Sat, 13 Nov 2021 03:19:34 +0000
-Message-ID: <115218.c967770729@nixpkgs.nixlore.dev>
-In-Reply-To: <115218@nixpkgs.nixlore.dev>
-References: <115218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: bootstrap riscv64-linux (Step 1)
+Date: Sat, 27 Nov 2021 06:00:27 +0000
+Message-ID: <115406.c980508774@nixpkgs.nixlore.dev>
+In-Reply-To: <115406@nixpkgs.nixlore.dev>
+References: <115406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115218#issuecomment-967770729
-X-GitHub-Login: aaronchall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115406#issuecomment-980508774
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope this will get support in the future. it looks like a pretty exciting new project: http://www.open3d.org/
+Rebased and removed commits containing binary hashes.
+
+@r-burns
+I'd request a Hydra job to build cross compiled bootstrap tools on this PR, basically,
+`nix build -f pkgs/stdenv/linux/make-bootstrap-tools-cross.nix riscv64.build`
+And upload two result binaries as other bootstrap tools did.
