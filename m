@@ -1,33 +1,36 @@
-From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
+From: "kotatsuyaki" <kotatsuyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland: fix static build
-Date: Sat, 27 Nov 2021 14:27:19 +0000
-Message-ID: <147600.patch.eee1840f29a7@nixpkgs.nixlore.dev>
-In-Reply-To: <147600@nixpkgs.nixlore.dev>
-References: <147600@nixpkgs.nixlore.dev>
+Subject: Re: Trouble running waydroid
+Date: Sat, 27 Nov 2021 14:32:48 +0000
+Message-ID: <147596.c980636643@nixpkgs.nixlore.dev>
+In-Reply-To: <147596@nixpkgs.nixlore.dev>
+References: <147596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147600/commits/eee1840f29a70afa26dd147658221bf39d47e9fa
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147596#issuecomment-980636643
+X-GitHub-Login: kotatsuyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wayland/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+I'm observing the same issue. Attempting to start the waydroid session gives the following errors.
 
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 1d6bf0f7aa48..61e6bed9091d 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -51,6 +51,10 @@ stdenv.mkDerivation rec {
- 
-   postPatch = lib.optionalString withDocumentation ''
-     patchShebangs doc/doxygen/gen-doxygen.py
-+  '' + lib.optionalString stdenv.hostPlatform.isStatic ''
-+    # delete line containing os-wrappers-test, disables
-+    # the building of os-wrappers-test
-+    sed -i '/os-wrappers-test/d' tests/meson.build
-   '';
- 
-   outputs = [ "out" "bin" "dev" ] ++ lib.optionals withDocumentation [ "doc" "man" ];
+```
+$ waydroid session start
+[14:28:06] Failed to add service waydroidclipboard: -1
+[14:28:06] Failed to add service waydroidusermonitor: -1
+```
+
+The setup is a little bit unusual here though, as it's on a NixOS guest running in virt-manager with virtio for 3d acceleration. The nixpkgs is also at 73369f8:
+
+```
+$ nix flake metadata
+Resolved URL:  git+file:///etc/nixos
+Locked URL:    git+file:///etc/nixos?ref=master&rev=1743b14ded01c066c9386f1a614c95dfe14bc86f
+Description:   Experimental flakes NixOS config
+Path:          /nix/store/bdz0n2zj79wjgy2wk6y8645y1g28r209-source
+Revision:      1743b14ded01c066c9386f1a614c95dfe14bc86f
+Revisions:     4
+Last modified: 2021-11-27 14:18:38
+Inputs:
+└───nixpkgs: github:nixos/nixpkgs/73369f8d0864854d1acfa7f1e6217f7d6b6e3fa1
+```
