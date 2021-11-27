@@ -1,43 +1,51 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vowpalwabbit: fix build
-Date: Sat, 27 Nov 2021 23:41:21 +0000
-Message-ID: <147635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vowpalwabbit: fix build
+Date: Sat, 27 Nov 2021 23:41:22 +0000
+Message-ID: <147635.patch.9c431b8569e0@nixpkgs.nixlore.dev>
+In-Reply-To: <147635@nixpkgs.nixlore.dev>
+References: <147635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147635/commits/9c431b8569e0c046b1a1709dfae04dabbca2ef8e
 X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix build (https://hydra.nixos.org/build/159196848)
-
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147635
-base-commit: 110b4c009ba44187ac70eba96985caa3d2454cd1
+ .../python-modules/vowpalwabbit/default.nix         | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/vowpalwabbit/default.nix b/pkgs/development/python-modules/vowpalwabbit/default.nix
+index 4cd6fb1128cd..2f950ecd6c44 100644
+--- a/pkgs/development/python-modules/vowpalwabbit/default.nix
++++ b/pkgs/development/python-modules/vowpalwabbit/default.nix
+@@ -10,7 +10,11 @@
+ , pygments
+ , numpy
+ , scipy
+-, scikit-learn }:
++, scikit-learn
++, spdlog
++, fmt
++, rapidjson
++}:
+ 
+ buildPythonPackage rec {
+   pname = "vowpalwabbit";
+@@ -31,8 +35,15 @@ buildPythonPackage rec {
+     pygments
+     python.pkgs.boost
+     zlib.dev
++    spdlog
++    fmt
++    rapidjson
+   ];
+ 
++  # As we disable configure via cmake, pass explicit global options to enable
++  # spdlog and fmt packages
++  setupPyGlobalFlags = [ "--cmake-options=\"-DSPDLOG_SYS_DEP=ON;-DFMT_SYS_DEP=ON\"" ];
++
+   propagatedBuildInputs = [
+     numpy
+     scikit-learn
