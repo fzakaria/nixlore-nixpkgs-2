@@ -1,15 +1,22 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] update nextcloud.nix to change log type
-Date: Sat, 27 Nov 2021 12:45:33 +0000
-Message-ID: <141018.r817130528@nixpkgs.nixlore.dev>
-In-Reply-To: <141018@nixpkgs.nixlore.dev>
-References: <141018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: minor improvements to implement worker-support
+Date: Sat, 27 Nov 2021 18:11:48 +0000
+Message-ID: <140979.rc757806319@nixpkgs.nixlore.dev>
+In-Reply-To: <140979.patch.b44e0ef9ce7c@nixpkgs.nixlore.dev>
+References: <140979@nixpkgs.nixlore.dev> <140979.patch.b44e0ef9ce7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141018#pullrequestreview-817130528
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140979#discussion_r757806319
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/matrix-synapse/0002-Expose-generic-worker-as-binary-under-NixOS.patch b/pkgs/servers/matrix-synapse/0002-Expose-generic-worker-as-binary-under-NixOS.patch
+> @@ -0,0 +1,43 @@
+> +From 3089758015c64cc1e6788793c4fe40a0e1783457 Mon Sep 17 00:00:00 2001
+> +From: Maximilian Bosch <maximilian@mbosch.me>
+> +Date: Tue, 5 Oct 2021 22:33:12 +0200
+> +Subject: [PATCH 2/2] Expose generic worker as binary under NixOS
+
+Is there a reason we haven't upstreamed this? That looks like something that wouldn't hurt upstream at all.
