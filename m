@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exploitdb: 2021-11-25 -> 2021-11-27
-Date: Sat, 27 Nov 2021 17:40:10 +0000
-Message-ID: <147612.c980756309@nixpkgs.nixlore.dev>
+Date: Sat, 27 Nov 2021 17:41:00 +0000
+Message-ID: <147612.r817148942@nixpkgs.nixlore.dev>
 In-Reply-To: <147612@nixpkgs.nixlore.dev>
 References: <147612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147612#issuecomment-980756309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147612#pullrequestreview-817148942
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147612` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- exploitdb
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
