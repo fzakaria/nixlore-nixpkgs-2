@@ -1,108 +1,15 @@
-From: "Matthieu Coudron" <mcoudron@hotmail.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] memento: init at v1.1.0
-Date: Sat, 27 Nov 2021 02:38:11 +0000
-Message-ID: <147559.patch.83c738b00b0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] Merge pull request #234045 from NixOS/backport-232305-to-release-23.05
+Date: Sat, 27 Nov 2021 02:38:12 +0000
+Message-ID: <147559.patch.a1fa64108738@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/83c738b00b0c6e60b1eb28c10621d1762fc5ca10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/a1fa641087387c3bcbc8143956e027f641a49271
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a reader with kanji reading
-
-There is an optional manga-ocr dependency that I would like to support
-but in a second time see https://github.com/ripose-jp/Memento/issues/159
-
-(cherry picked from commit 1f008595bacd4310d06c82a2ddb180c465aa966d)
----
- pkgs/applications/video/memento/default.nix | 63 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/applications/video/memento/default.nix
-
-diff --git a/pkgs/applications/video/memento/default.nix b/pkgs/applications/video/memento/default.nix
-new file mode 100644
-index 000000000000..fabcc84fef3a
---- /dev/null
-+++ b/pkgs/applications/video/memento/default.nix
-@@ -0,0 +1,63 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, qtbase
-+, qtx11extras ? null # qt5 only
-+, wrapQtAppsHook
-+
-+# before that => zeal
-+, sqlite
-+, json_c
-+, mecab
-+, libzip
-+, mpv
-+, yt-dlp
-+# optional
-+, makeWrapper}:
-+
-+let
-+  isQt5 = lib.versions.major qtbase.version == "5";
-+
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "memento";
-+  version = "v1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ripose-jp";
-+    repo = "Memento";
-+    rev = finalAttrs.version;
-+    hash = "sha256-29AzQ+Z2PNs65Tvmt2Z5Ra2G3Yhm4LVBpAqvnSsnE0Y=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    makeWrapper
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    sqlite
-+    json_c
-+    libzip
-+    mecab
-+  ] ++ lib.optionals isQt5 [ qtx11extras ];
-+
-+  propagatedBuildInputs = [ mpv  ];
-+
-+  preFixup = ''
-+     wrapProgram "$out/bin/memento" \
-+       --prefix PATH : "${yt-dlp}/bin" \
-+  '';
-+
-+  meta = with lib; {
-+    description = "An mpv-based video player for studying Japanese";
-+    homepage = "https://ripose-jp.github.io/Memento/";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ teto ];
-+    platforms = platforms.linux;
-+  };
-+})
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed0d410cd696..7ad7abb1e537 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32637,6 +32637,8 @@ with pkgs;
- 
-   mailspring = callPackage ../applications/networking/mailreaders/mailspring { };
- 
-+  memento = libsForQt5.callPackage ../applications/video/memento { };
-+
-   mm = callPackage ../applications/networking/instant-messengers/mm { };
- 
-   mm-common = callPackage ../development/libraries/mm-common { };
+[nixlore: commit a1fa641087387c3bcbc8143956e027f641a49271 is a merge and has no patch of its own.]
