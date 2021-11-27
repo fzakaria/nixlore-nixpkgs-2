@@ -1,25 +1,22 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd confinement does not work well with UMask=0077 + non-root user
-Date: Sat, 27 Nov 2021 23:34:35 +0000
-Message-ID: <147599.c980806060@nixpkgs.nixlore.dev>
-In-Reply-To: <147599@nixpkgs.nixlore.dev>
-References: <147599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: Don't use GitHub API for PR diff.
+Date: Sat, 27 Nov 2021 23:35:49 +0000
+Message-ID: <147625.rc757821967@nixpkgs.nixlore.dev>
+In-Reply-To: <147625.rc757818718@nixpkgs.nixlore.dev>
+References: <147625@nixpkgs.nixlore.dev> <147625.rc757818718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147599#issuecomment-980806060
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147625#discussion_r757821967
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @aszlig this actually works!
+> diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
+> @@ -39,6 +41,7 @@ jobs:
+>      - name: Checking EditorConfig
+>        if: env.PR_DIFF
+>        run: |
+> +        git checkout refs/remotes/pull/${{ github.event.pull_request.number }}/merge
 
-Thanks for testing... now we just need to find a way that is less ugly than this X-D
-
-> @martinetd, that's the reason why I'm usually relaxing UMask to 066 in the services I maintain using bind mounting
-
-If that's working for that service in question, that's also an option.
-
-In this case however, we need to be as generic as possible and the less options we need to override, the better.
-
-For example if we `mkDefault` a certain umask and the services actually uses a different one, we'll get the same behaviour as described here, if we `mkForce` (or override with anything below 100) the author of the service would be equally confused since the umask setting had no effect.
+I added it in a separate step now and am too lazy to retest (this is really annoying to do). Also I think doing it in a separate step directly before has the advantage that changes later don't break this in suble way (like checking out the base)
