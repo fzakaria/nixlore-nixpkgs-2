@@ -1,20 +1,56 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-21.11] zydis: 3.2.0 -> 3.2.1
-Date: Sat, 27 Nov 2021 13:32:41 +0000
-Message-ID: <147593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zydis: 3.2.0 -> 3.2.1
+Date: Sat, 27 Nov 2021 13:32:42 +0000
+Message-ID: <147593.patch.334a4e3dfb86@nixpkgs.nixlore.dev>
+In-Reply-To: <147593@nixpkgs.nixlore.dev>
+References: <147593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147593/commits/334a4e3dfb86fd518adec983b144b484e89ab6de
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #147535.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 51ab665ad7d29ace29dd1b3702fa2a44d48e4e56)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147593
-base-commit: 415728e90587d3948f8ac333876d14603ae4de52
+ pkgs/development/libraries/zydis/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/zydis/default.nix b/pkgs/development/libraries/zydis/default.nix
+index 20f403eb8666..ee16acfc0ad2 100644
+--- a/pkgs/development/libraries/zydis/default.nix
++++ b/pkgs/development/libraries/zydis/default.nix
+@@ -1,23 +1,28 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "zydis";
+-  version = "3.2.0";
++  version = "3.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "zyantific";
+     repo = "zydis";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-1XGELwMuFlIt6Z3+kfD6VAgDZOwhhCSG42dkYh7WLf8=";
++    sha256 = "sha256-FB7hGQ9vI3ZE376iROEpdtZm91IiccBhtAFa94JgnUY=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+   meta = with lib; {
++    homepage = "https://zydis.re/";
+     description = "Fast and lightweight x86/x86-64 disassembler library";
+     license = licenses.mit;
+-    maintainers = [ maintainers.jbcrail ];
++    maintainers = with maintainers; [ jbcrail ];
+     platforms = platforms.all;
+   };
+ }
