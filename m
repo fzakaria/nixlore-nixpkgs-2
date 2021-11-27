@@ -1,34 +1,47 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] linux_latest-libre: 19204 -> 19299
-Date: Sat, 27 Nov 2021 02:38:45 +0000
-Message-ID: <147559.patch.6d511393be47@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] linux: drop merged patch
+Date: Sat, 27 Nov 2021 02:38:46 +0000
+Message-ID: <147559.patch.77df69d5d4bd@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/6d511393be47015d94623910ba1f8e4aaa99a226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/77df69d5d4bdcf68af322abd49c65eb23f0f09de
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cbc1ca03451abe37ad863c5ce8b0c4fd4d3faa61)
+(cherry picked from commit d64a44465772dfad7bce53cab03872609d4fb456)
 ---
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/linux-kernels.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 1e1382f86a42..ff40cf6bb795 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "19204";
--    sha256 = "1cxg2bslskjby11mxqv71w701217i1s9yj73ih3hjzxs6hkv9r0v";
-+    rev = "19299";
-+    sha256 = "1sqygvk81p0wfssjswz4hg2mqx9ak8a515rdzwf1a7n728sway7l";
-   }
- , ...
- }:
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index bbaf6f183f69..f12228b2933d 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -170,7 +170,6 @@ in {
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+-        kernelPatches.make-maple-state-reusable-after-mas_empty_area
+         kernelPatches.fix-em-ice-bonding
+       ];
+     };
+@@ -179,7 +178,6 @@ in {
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+-        kernelPatches.make-maple-state-reusable-after-mas_empty_area
+         kernelPatches.fix-em-ice-bonding
+         kernelPatches.export-rt-sched-migrate
+       ];
+@@ -198,7 +196,6 @@ in {
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+-        kernelPatches.make-maple-state-reusable-after-mas_empty_area
+         kernelPatches.fix-em-ice-bonding
+       ];
+     };
