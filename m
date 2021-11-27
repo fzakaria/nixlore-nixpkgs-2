@@ -1,19 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "xvello" <xvello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: z3: missing Z3Config.cmake
-Date: Sat, 27 Nov 2021 17:20:16 +0000
-Message-ID: <105358.c980727843@nixpkgs.nixlore.dev>
-In-Reply-To: <105358@nixpkgs.nixlore.dev>
-References: <105358@nixpkgs.nixlore.dev>
+Subject: Re: datadog-agent: Update to v7
+Date: Sat, 27 Nov 2021 18:51:36 +0000
+Message-ID: <105221.c980784455@nixpkgs.nixlore.dev>
+In-Reply-To: <105221@nixpkgs.nixlore.dev>
+References: <105221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105358#issuecomment-980727843
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105221#issuecomment-980784455
+X-GitHub-Login: xvello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Baltoli Hello, you performed the latest bump to the z3 package. would you be interested in converting it over to using cmake?
+Hello @john-consumable, I am currently testing an upgrade to release-21.11, and the datadog-agent package lost python support: the core golang features (core checks, log collection, process-agent) work OK, but python checks don't load.
+This is because the build tag for python support has changed from `cpython` to just `python`. Trying to build the package with that tag fails though, because they added a [`rt-loader` helper library](https://github.com/DataDog/datadog-agent/tree/main/rtloader) to interface with python. My guess is that we'll need to package it first, as a dependency of the agent.
 
-for reference you can use the arch pkgbuild https://github.com/archlinux/svntogit-community/blob/packages/z3/trunk/PKGBUILD
+Happy to help on this one, although I'm not that good at packaging.
 
-it should be simpler than the current recipe due to it using `ninja install`
+[Here is the derivation build log](https://github.com/NixOS/nixpkgs/files/7612269/datadog-agent-build.log)
