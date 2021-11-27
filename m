@@ -1,15 +1,39 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] Merge pull request #234158 from NixOS/backport-233730-to-release-23.05
-Date: Sat, 27 Nov 2021 02:38:37 +0000
-Message-ID: <147559.patch.7f17766e1f04@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] jackett: 0.21.17 -> 0.21.34
+Date: Sat, 27 Nov 2021 02:38:38 +0000
+Message-ID: <147559.patch.c9b70da3ade7@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/7f17766e1f0412f910b20fa45f57eebfbf7bd63e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/c9b70da3ade7b07fd3f6c9367cab407497bbf92a
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7f17766e1f0412f910b20fa45f57eebfbf7bd63e is a merge and has no patch of its own.]
+(cherry picked from commit df85fc53a33775735f87c32ea9204bfe792805b9)
+---
+ pkgs/servers/jackett/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index d0f80bcc9ec7..4b14b02bdf91 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -9,13 +9,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "jackett";
+-  version = "0.21.17";
++  version = "0.21.34";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha512-gluKr43vWSPrkescl0+PW+Iz83mJ5/sQQXL8Ga1DcXkDa8dUHNpvEyPYhok/4yZh5QPXFSB84EXj2DMr9GGMGg==";
++    hash = "sha512-h+40x/D0qWTa3pRnieE+UQr78iPntR/rn0+HivSv1ZZkSdOZbq4M3CAeDbBEh8xCuaNiR1DOQLONl2zOE1ZASQ==";
+   };
+ 
+   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
