@@ -1,70 +1,66 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] diffoscope: introduce `lib.meta.availableOn stdenv.hostPlatform` for "plugins"
-Date: Sat, 27 Nov 2021 02:39:11 +0000
-Message-ID: <147559.patch.f53631beb6b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] haskellPackages: ghcWithPackages needs buildHaskellPackages scope
+Date: Sat, 27 Nov 2021 02:39:12 +0000
+Message-ID: <147559.patch.119e81ec259b@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/f53631beb6b94851aaa635b5e059b5bddee10e7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/119e81ec259b81583da60a006428fe569d12f01d
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it easier to add new plugins without having to worry whether they are supported on Darwin, aarch64-*, etc.
+ghc and also ghcWithPackages (when taken from a haskell package set) are
+a bit weird—in the same way stdenv is: ghc is actually from
+buildPackages (pkgsBuildHost) wheras the main package set belongs to
+pkgsHostTarget. ghc (and stdenv) is included in the package set due to
+its special relation to the set: it is built by that ghc, so constituted
+by the compiler in a manner of speaking.
 
-As long as they are properly tagged through their `platforms` meta attribute (or `badPlatforms`).
+For ghc this works in a straightforward way: It is packaged
+independently from the haskell package sets and passed to
+make-package-set.nix to create the different sets we expose.
+With ghcWithPackages an error crept in, though: Since it needs to
+receive the haskellPackages fix point (and thus can't be instantiated
+before the package set), it is defined in make-package-set.nix. Here it
+was neglected to make sure that it also has the same scope as ghc, i.e.
+buildHaskellPackages/buildPackages: Otherwise the shell the wrapper
+scripts use to invoke ghc (originally from buildPackages) would be from
+pkgsHostTarget—in the cross case, the wrapper scripts would be
+executable by neither host nor build platform. We want them to work on
+the build platform, though.
 
-Broken packages needs to be separated to avoid silent breakages which we would not notice.
+Note that this creates a weird mismatch where it is hard to see which of
+the alternatives would be more natural: ghcWithPackages and
+ghcWithHoogle now use packages from the package set they are a member
+of, but have *-ghc and hoogle executables that are executable on the
+build platform. This works because ghc originates from buildPackages (as
+discussed) and hoogleWithPackages is taken from buildHaskellPackages.
+This does imply though that while set.ghcWithHoogle will be executable
+on the build platform, set.hoogleWithPackages will be executable on the
+host platform—both will use the fix point of set for the package
+selector function. This is maybe a confusing asymmetry, but it seems
+like a valid use case to cross-compile a hoogle instance. Most
+development tools use ghcWithHoogle (or equivalent), so that use case is
+covered as well in principle.
 
-(cherry picked from commit 43957dc1501d32df91a7a7180a7366c172e7b46d)
+(cherry picked from commit 391a9612d81f6ad76fae37c93a160471a947b9da)
 ---
- pkgs/tools/misc/diffoscope/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/development/haskell-modules/make-package-set.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 88c6af2bdc04..9f1b76badbba 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -44,31 +44,32 @@ python3Packages.buildPythonApplication rec {
-   # To help figuring out what's missing from the list, run: ./pkgs/tools/misc/diffoscope/list-missing-tools.sh
-   #
-   # Still missing these tools: docx2txt lipo otool r2pipe
--  pythonPath = [
-+  # We filter automatically all packages for the host platform (some dependencies are not supported on Darwin, aarch64, etc.).
-+  pythonPath = lib.filter (lib.meta.availableOn stdenv.hostPlatform) ([
-       binutils-unwrapped-all-targets bzip2 colordiff coreutils cpio db diffutils
-       e2fsprogs file findutils fontforge-fonttools gettext gnutar gzip
-       html2text libarchive lz4 openssl pgpdump sng sqlite squashfsTools unzip xxd
--      xz zip zstd
-+      xz zip zstd cdrkit dtc
-     ]
-     ++ (with python3Packages; [
-       argcomplete debian defusedxml jsondiff jsbeautifier libarchive-c
--      python-magic progressbar33 pypdf2 tlsh
-+      python-magic progressbar33 pypdf2 tlsh pyxattr rpm
-     ])
--    ++ lib.optionals stdenv.isLinux [ python3Packages.pyxattr python3Packages.rpm acl cdrkit dtc ]
-     ++ lib.optionals enableBloat (
-       [
-         apksigcopier apksigner enjarify ffmpeg fpc ghc ghostscriptX giflib gnupg pdftk
-         hdf5 imagemagick libcaca llvm jdk mono ocaml odt2txt openssh
-         poppler_utils procyon qemu R tcpdump wabt radare2 xmlbeans
-+        abootimg cbfstool colord ubootTools
-       ]
--      ++ (with python3Packages; [ androguard binwalk h5py pdfminer-six ])
-+      ++ (with python3Packages; [ androguard binwalk h5py pdfminer-six guestfs ])
-       # oggvideotools is broken on Darwin, please put it back when it will be fixed?
--      ++ lib.optionals stdenv.isLinux [ abootimg cbfstool colord ubootTools python3Packages.guestfs oggvideotools ]
-+      ++ lib.optionals stdenv.isLinux [ oggvideotools ]
-       # This doesn't work on aarch64-darwin
--      ++ lib.optionals (stdenv.isx86_64 || stdenv.isLinux) [ gnumeric ]
-+      ++ lib.optionals (stdenv.hostPlatform != "aarch64-darwin") [ gnumeric ]
-       # `apktool` depend on `build-tools` which requires Android SDK acceptance, therefore, the whole thing is unfree.
-       ++ lib.optionals enableUnfree [ apktool ]
--    );
-+    ));
- 
-   nativeCheckInputs = with python3Packages; [ pytestCheckHook ] ++ pythonPath;
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 7104a2164af3..e7a77e3474cc 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -281,7 +281,7 @@ in package-set { inherit pkgs lib callPackage; } self // {
+     # GHC is setup with a package database with all the specified Haskell packages.
+     #
+     # ghcWithPackages :: (HaskellPkgSet -> [ HaskellPkg ]) -> Derivation
+-    ghcWithPackages = self.callPackage ./with-packages-wrapper.nix {
++    ghcWithPackages = buildHaskellPackages.callPackage ./with-packages-wrapper.nix {
+       haskellPackages = self;
+     };
  
