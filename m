@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] czkawka: 3.3.0 -> 3.3.1
-Date: Sat, 27 Nov 2021 13:05:47 +0000
-Message-ID: <147169.merged.1638018347@nixpkgs.nixlore.dev>
-In-Reply-To: <147169@nixpkgs.nixlore.dev>
-References: <147169@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Teapot, a compact, type-safe, 3D spreadsheet
+Date: Sat, 27 Nov 2021 15:23:08 +0000
+Message-ID: <147213.closed.1638026588@nixpkgs.nixlore.dev>
+In-Reply-To: <147213@nixpkgs.nixlore.dev>
+References: <147213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147169
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147213
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4558a1b63104aee4be154afe765f266925dc9188.
+Closed.
