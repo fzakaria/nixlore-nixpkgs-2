@@ -1,47 +1,39 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grub2: fix buildPackage bash shebang
-Date: Sat, 27 Nov 2021 02:42:43 +0000
-Message-ID: <147560.patch.8191c8e226fc@nixpkgs.nixlore.dev>
-In-Reply-To: <147560@nixpkgs.nixlore.dev>
-References: <147560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update elisp packages
+Date: Sat, 27 Nov 2021 02:58:31 +0000
+Message-ID: <147561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147560/commits/8191c8e226fc158e73358d4951b5f09471753a5a
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147561
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/grub/2.0x.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
-index 661d6be21042..ea983d6f0437 100644
---- a/pkgs/tools/misc/grub/2.0x.nix
-+++ b/pkgs/tools/misc/grub/2.0x.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, flex, bison, python3, autoreconfHook, gnulib, libtool
-+{ lib, stdenv, fetchurl, flex, bison, python3, autoreconfHook, gnulib, libtool, bash
- , gettext, ncurses, libusb-compat-0_1, freetype, qemu, lvm2, unifont, pkg-config
- , buildPackages
- , fetchpatch
-@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ bison flex python3 pkg-config gettext freetype autoreconfHook ];
--  buildInputs = [ ncurses libusb-compat-0_1 freetype lvm2 fuse libtool ]
-+  buildInputs = [ ncurses libusb-compat-0_1 freetype lvm2 fuse libtool bash ]
-     ++ optional doCheck qemu
-     ++ optional zfsSupport zfs;
- 
-@@ -141,6 +141,9 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     # Avoid a runtime reference to gcc
-     sed -i $out/lib/grub/*/modinfo.sh -e "/grub_target_cppflags=/ s|'.*'|' '|"
-+    # just adding bash to buildInputs wasn't enough to fix the shebang
-+    substituteInPlace $out/lib/grub/*/modinfo.sh \
-+      --replace ${buildPackages.bash} "/usr/bin/bash"
-   '';
- 
-   passthru.tests = {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147561
+base-commit: 3c27d0b5e6490e43cdf6dcd02bfd69cd3bfd96e5
