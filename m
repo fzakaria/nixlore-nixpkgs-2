@@ -1,32 +1,70 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.pyxattr: platforms are the ones xattr supports
-Date: Sat, 27 Nov 2021 02:39:10 +0000
-Message-ID: <147559.patch.fbeebc72a56d@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] diffoscope: introduce `lib.meta.availableOn stdenv.hostPlatform` for "plugins"
+Date: Sat, 27 Nov 2021 02:39:11 +0000
+Message-ID: <147559.patch.f53631beb6b9@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/fbeebc72a56da76588beef3fd22d5e8f12904e84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/f53631beb6b94851aaa635b5e059b5bddee10e7e
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures the proper propagation for `lib.meta.availableOn` to work.
+This makes it easier to add new plugins without having to worry whether they are supported on Darwin, aarch64-*, etc.
 
-(cherry picked from commit d99434c90b51c3c1471af47cde35cce5ee6b165d)
+As long as they are properly tagged through their `platforms` meta attribute (or `badPlatforms`).
+
+Broken packages needs to be separated to avoid silent breakages which we would not notice.
+
+(cherry picked from commit 43957dc1501d32df91a7a7180a7366c172e7b46d)
 ---
- pkgs/development/python-modules/pyxattr/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/misc/diffoscope/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyxattr/default.nix b/pkgs/development/python-modules/pyxattr/default.nix
-index 7e1676dafa63..2bc4a9bf950e 100644
---- a/pkgs/development/python-modules/pyxattr/default.nix
-+++ b/pkgs/development/python-modules/pyxattr/default.nix
-@@ -21,5 +21,6 @@ buildPythonPackage rec {
-     meta = with lib; {
-       description = "A Python extension module which gives access to the extended attributes for filesystem objects available in some operating systems";
-       license = licenses.lgpl21Plus;
-+      inherit (pkgs.attr.meta) platforms;
-     };
- }
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 88c6af2bdc04..9f1b76badbba 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -44,31 +44,32 @@ python3Packages.buildPythonApplication rec {
+   # To help figuring out what's missing from the list, run: ./pkgs/tools/misc/diffoscope/list-missing-tools.sh
+   #
+   # Still missing these tools: docx2txt lipo otool r2pipe
+-  pythonPath = [
++  # We filter automatically all packages for the host platform (some dependencies are not supported on Darwin, aarch64, etc.).
++  pythonPath = lib.filter (lib.meta.availableOn stdenv.hostPlatform) ([
+       binutils-unwrapped-all-targets bzip2 colordiff coreutils cpio db diffutils
+       e2fsprogs file findutils fontforge-fonttools gettext gnutar gzip
+       html2text libarchive lz4 openssl pgpdump sng sqlite squashfsTools unzip xxd
+-      xz zip zstd
++      xz zip zstd cdrkit dtc
+     ]
+     ++ (with python3Packages; [
+       argcomplete debian defusedxml jsondiff jsbeautifier libarchive-c
+-      python-magic progressbar33 pypdf2 tlsh
++      python-magic progressbar33 pypdf2 tlsh pyxattr rpm
+     ])
+-    ++ lib.optionals stdenv.isLinux [ python3Packages.pyxattr python3Packages.rpm acl cdrkit dtc ]
+     ++ lib.optionals enableBloat (
+       [
+         apksigcopier apksigner enjarify ffmpeg fpc ghc ghostscriptX giflib gnupg pdftk
+         hdf5 imagemagick libcaca llvm jdk mono ocaml odt2txt openssh
+         poppler_utils procyon qemu R tcpdump wabt radare2 xmlbeans
++        abootimg cbfstool colord ubootTools
+       ]
+-      ++ (with python3Packages; [ androguard binwalk h5py pdfminer-six ])
++      ++ (with python3Packages; [ androguard binwalk h5py pdfminer-six guestfs ])
+       # oggvideotools is broken on Darwin, please put it back when it will be fixed?
+-      ++ lib.optionals stdenv.isLinux [ abootimg cbfstool colord ubootTools python3Packages.guestfs oggvideotools ]
++      ++ lib.optionals stdenv.isLinux [ oggvideotools ]
+       # This doesn't work on aarch64-darwin
+-      ++ lib.optionals (stdenv.isx86_64 || stdenv.isLinux) [ gnumeric ]
++      ++ lib.optionals (stdenv.hostPlatform != "aarch64-darwin") [ gnumeric ]
+       # `apktool` depend on `build-tools` which requires Android SDK acceptance, therefore, the whole thing is unfree.
+       ++ lib.optionals enableUnfree [ apktool ]
+-    );
++    ));
+ 
+   nativeCheckInputs = with python3Packages; [ pytestCheckHook ] ++ pythonPath;
+ 
