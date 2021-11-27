@@ -1,15 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 5.10.1 -> 5.11.0
-Date: Sat, 27 Nov 2021 09:50:59 +0000
-Message-ID: <147573.merged.1638006659@nixpkgs.nixlore.dev>
-In-Reply-To: <147573@nixpkgs.nixlore.dev>
-References: <147573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtest86-efi: 8.4 -> 9.3.1000
+Date: Sat, 27 Nov 2021 09:53:30 +0000
+Message-ID: <147574.rc757763724@nixpkgs.nixlore.dev>
+In-Reply-To: <147574.rc757760362@nixpkgs.nixlore.dev>
+References: <147574@nixpkgs.nixlore.dev> <147574.rc757760362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147573
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147574#discussion_r757763724
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29ba03036cce636cd456c0fe27a26d19ec06101d.
+> diff --git a/pkgs/tools/misc/memtest86-efi/default.nix b/pkgs/tools/misc/memtest86-efi/default.nix
+> @@ -8,23 +8,13 @@
+> [...]
+> -    # It does look like redistribution is okay, so if we had somewhere to host
+> -    # binaries that we make sure to version, then we could probably keep up
+> -    # with the latest versions released by the company.
+> -    url = "https://www.memtest86.com/downloads/memtest86-${version}-usb.zip";
+> -    sha256 = "sha256-jh4FKCYZbOQhRv6B7N8Hmw6RQCQvbBGaGFTMLwM1nk8=";
+> +    # We're using IPFS because the company developing MemTest86 has stopped providing a versioned download link for the latest version:
+> +    # https://forums.passmark.com/memtest86/44494-version-8-1-distribution-file-is-not-versioned
+> +    urls = map (gateway: "https://bafybeigiaclhbkxljm2xiob4cgc6utcwkf6pluyc3k4p5eubmqoy2yvg5i.ipfs.${gateway}/memtest86-usb.zip") [ "cf-ipfs.com" "dweb.link" "infura-ipfs.io" "astyanax.io" "storry.tv" ];
+
+See https://docs.ipfs.io/concepts/what-is-ipfs/
+Those are IPFS gateways, not servers: https://docs.ipfs.io/concepts/ipfs-gateway/
+I am pinning the file so it stays available: https://docs.ipfs.io/how-to/pin-files/
+It is more reliable than using the MemTest86 website because the file is hosted by anyone that has the file and we can use any public gateway. I picked all the modern gateways from https://ipfs.github.io/public-gateway-checker/ and ordered them by throughput.
