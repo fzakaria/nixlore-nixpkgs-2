@@ -1,15 +1,21 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matplotlib: 3.4.3 -> 3.5.0
-Date: Fri, 26 Nov 2021 23:37:43 +0000
-Message-ID: <146326.closed.1637969863@nixpkgs.nixlore.dev>
-In-Reply-To: <146326@nixpkgs.nixlore.dev>
-References: <146326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pam: Verify /etc/pam.d/* file contents
+Date: Sat, 27 Nov 2021 02:56:34 +0000
+Message-ID: <146467.rc757733753@nixpkgs.nixlore.dev>
+In-Reply-To: <146467.rc755537471@nixpkgs.nixlore.dev>
+References: <146467@nixpkgs.nixlore.dev> <146467.rc755537471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146326
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146467#discussion_r757733753
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/tests/pam/test_chfn.py b/nixos/tests/pam/test_chfn.py
+> @@ -0,0 +1,24 @@
+> +expected_lines = {
+> +    "account required pam_unix.so",
+> +    "account sufficient /nix/store/wba7p4ks843gb8178vwi17vq11ngilfb-pam-krb5-4.10/lib/security/pam_krb5.so",
+
+How's this?
