@@ -1,32 +1,32 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3Packages.guestfs: platforms are the ones libguestfs supports
-Date: Sat, 27 Nov 2021 02:39:09 +0000
-Message-ID: <147559.patch.43e777fc546f@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.pyxattr: platforms are the ones xattr supports
+Date: Sat, 27 Nov 2021 02:39:10 +0000
+Message-ID: <147559.patch.fbeebc72a56d@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/43e777fc546f79dbfdf8a863bdd378be49c7b7cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/fbeebc72a56da76588beef3fd22d5e8f12904e84
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures the proper propagation for `lib.meta.availableOn` to work fine.
+This ensures the proper propagation for `lib.meta.availableOn` to work.
 
-(cherry picked from commit 0cde352ef1e6442a825a8e7a0c1d266349bb3d5d)
+(cherry picked from commit d99434c90b51c3c1471af47cde35cce5ee6b165d)
 ---
- pkgs/development/python-modules/guestfs/default.nix | 1 +
+ pkgs/development/python-modules/pyxattr/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/guestfs/default.nix b/pkgs/development/python-modules/guestfs/default.nix
-index 0f1d2ddf05cc..68401e9ea4d9 100644
---- a/pkgs/development/python-modules/guestfs/default.nix
-+++ b/pkgs/development/python-modules/guestfs/default.nix
-@@ -20,5 +20,6 @@ buildPythonPackage rec {
-     description = "Use libguestfs from Python";
-     license = licenses.lgpl2Plus;
-     maintainers = with maintainers; [ grahamc ];
-+    inherit (libguestfs.meta) platforms;
-   };
+diff --git a/pkgs/development/python-modules/pyxattr/default.nix b/pkgs/development/python-modules/pyxattr/default.nix
+index 7e1676dafa63..2bc4a9bf950e 100644
+--- a/pkgs/development/python-modules/pyxattr/default.nix
++++ b/pkgs/development/python-modules/pyxattr/default.nix
+@@ -21,5 +21,6 @@ buildPythonPackage rec {
+     meta = with lib; {
+       description = "A Python extension module which gives access to the extended attributes for filesystem objects available in some operating systems";
+       license = licenses.lgpl21Plus;
++      inherit (pkgs.attr.meta) platforms;
+     };
  }
