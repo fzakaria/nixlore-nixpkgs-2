@@ -1,38 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btop: 1.1.0 -> 1.1.2
-Date: Sat, 27 Nov 2021 17:59:57 +0000
-Message-ID: <147618.patch.609ab2cdc478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: 1.1.0 -> 1.1.2
+Date: Sat, 27 Nov 2021 18:03:01 +0000
+Message-ID: <147618.c980776500@nixpkgs.nixlore.dev>
 In-Reply-To: <147618@nixpkgs.nixlore.dev>
 References: <147618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147618/commits/609ab2cdc478bf1147cf90ba49b2c20108342139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147618#issuecomment-980776500
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/btop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 147618` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
-index 131b5a8af106..4e093bdc2d85 100644
---- a/pkgs/tools/system/btop/default.nix
-+++ b/pkgs/tools/system/btop/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "btop";
--  version = "1.1.0";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "aristocratos";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-VA5n2gIFRUUsp4jBG1j5dqH5/tP5VAChm5kqexdD24k=";
-+    sha256 = "sha256-+z6bWX2mgvH6nW7SamDzAexeCn/i3+RaPF8RfoikR2k=";
-   };
- 
-   installFlags = [ "PREFIX=$(out)" ];
+  1 package built:
+
+- btop
