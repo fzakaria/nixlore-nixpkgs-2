@@ -1,38 +1,38 @@
 From: "Steven Pease" <peasteven@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] unxar: init at 0.1.0
-Date: Sat, 27 Nov 2021 05:05:35 +0000
-Message-ID: <147567.patch.59b9a1bf9511@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] unpkg: init at 0.1.0
+Date: Sat, 27 Nov 2021 05:05:36 +0000
+Message-ID: <147567.patch.f574e3e2a81c@nixpkgs.nixlore.dev>
 In-Reply-To: <147567@nixpkgs.nixlore.dev>
 References: <147567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147567/commits/59b9a1bf95119c1794a37d3c9d2a866fb717cc73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147567/commits/f574e3e2a81cf320d446ff298bb56508ca573f50
 X-GitHub-Login: spease
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/unxar/default.nix   | 23 +++++++++++++++++++++++
- pkgs/tools/archivers/unxar/setup-hook.sh |  6 ++++++
+ pkgs/tools/archivers/unpkg/default.nix   | 23 +++++++++++++++++++++++
+ pkgs/tools/archivers/unpkg/setup-hook.sh | 11 +++++++++++
  pkgs/top-level/all-packages.nix          |  2 ++
- 3 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/archivers/unxar/default.nix
- create mode 100644 pkgs/tools/archivers/unxar/setup-hook.sh
+ 3 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/archivers/unpkg/default.nix
+ create mode 100644 pkgs/tools/archivers/unpkg/setup-hook.sh
 
-diff --git a/pkgs/tools/archivers/unxar/default.nix b/pkgs/tools/archivers/unxar/default.nix
+diff --git a/pkgs/tools/archivers/unpkg/default.nix b/pkgs/tools/archivers/unpkg/default.nix
 new file mode 100644
-index 000000000000..47f3d65d52aa
+index 000000000000..acade0339c59
 --- /dev/null
-+++ b/pkgs/tools/archivers/unxar/default.nix
++++ b/pkgs/tools/archivers/unpkg/default.nix
 @@ -0,0 +1,23 @@
 +{ lib, stdenvNoCC, xar }:
 +
 +stdenvNoCC.mkDerivation rec {
++  pname = "unpkg";
 +  version = "0.1.0";
-+  pname = "unxar";
 +
-+  buildInputs = [ xar ];
++  nativeBuildInputs = [ xar ];
 +  setupHook = ./setup-hook.sh;
 +
 +  src = ./.;
@@ -43,34 +43,39 @@ index 000000000000..47f3d65d52aa
 +  '';
 +
 +  meta = with lib; {
-+    description = "Extract a xar file";
++    description = "Extract a pkg file";
 +    license = licenses.gpl3;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ spease ];
 +  };
 +}
-diff --git a/pkgs/tools/archivers/unxar/setup-hook.sh b/pkgs/tools/archivers/unxar/setup-hook.sh
+diff --git a/pkgs/tools/archivers/unpkg/setup-hook.sh b/pkgs/tools/archivers/unpkg/setup-hook.sh
 new file mode 100644
-index 000000000000..175aee005474
+index 000000000000..37acb9c45fc1
 --- /dev/null
-+++ b/pkgs/tools/archivers/unxar/setup-hook.sh
-@@ -0,0 +1,6 @@
-+unpackCmdHooks+=(_tryUnpackXar)
-+_tryUnpackXar() {
++++ b/pkgs/tools/archivers/unpkg/setup-hook.sh
+@@ -0,0 +1,11 @@
++unpackCmdHooks+=(_tryUnpackPkg)
++_tryUnpackPkg() {
++  if ! [[ "${curSrc}" =~ \.pkg$ ]]; then return 1; fi
 +  xar --dump-header -f "${curSrc}" | grep -q "^magic:\s\+[0-9a-z]\+\s\+(OK)$"
 +  [ $? -ne 0 ] && return 1
-+  xar -xf "$curSrc"
++  xar -tf "${curSrc}" | grep -q "/Payload$"
++  dir="$(mktemp -d)"
++  xar -xf "${curSrc}" -C "${dir}"
++  zcat ${dir}/*/Payload | cpio -idm --no-absolute-filenames
++  rm -rf --preserve-root "${dir}"
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0c186c5af42b..8f02e10d5f11 100644
+index 8f02e10d5f11..3b1a1d037119 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -10773,6 +10773,8 @@ with pkgs;
  
    undmg = callPackage ../tools/archivers/undmg { };
  
-+  unxar = callPackage ../tools/archivers/unxar { };
++  unpkg = callPackage ../tools/archivers/unpkg { };
 +
-   uptimed = callPackage ../tools/system/uptimed { };
+   unxar = callPackage ../tools/archivers/unxar { };
  
-   upwork = callPackage ../applications/misc/upwork { };
+   uptimed = callPackage ../tools/system/uptimed { };
