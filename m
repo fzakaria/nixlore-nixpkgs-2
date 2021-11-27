@@ -1,51 +1,15 @@
-From: "Vikram Narayanan" <vikram186@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vowpalwabbit: fix build
-Date: Sat, 27 Nov 2021 23:41:22 +0000
-Message-ID: <147635.patch.9c431b8569e0@nixpkgs.nixlore.dev>
-In-Reply-To: <147635@nixpkgs.nixlore.dev>
-References: <147635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: add wrapGAppsHook fixing open/save GUI
+Date: Sat, 27 Nov 2021 23:46:26 +0000
+Message-ID: <147592.c980807435@nixpkgs.nixlore.dev>
+In-Reply-To: <147592@nixpkgs.nixlore.dev>
+References: <147592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147635/commits/9c431b8569e0c046b1a1709dfae04dabbca2ef8e
-X-GitHub-Login: arkivm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147592#issuecomment-980807435
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vowpalwabbit/default.nix         | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/vowpalwabbit/default.nix b/pkgs/development/python-modules/vowpalwabbit/default.nix
-index 4cd6fb1128cd..2f950ecd6c44 100644
---- a/pkgs/development/python-modules/vowpalwabbit/default.nix
-+++ b/pkgs/development/python-modules/vowpalwabbit/default.nix
-@@ -10,7 +10,11 @@
- , pygments
- , numpy
- , scipy
--, scikit-learn }:
-+, scikit-learn
-+, spdlog
-+, fmt
-+, rapidjson
-+}:
- 
- buildPythonPackage rec {
-   pname = "vowpalwabbit";
-@@ -31,8 +35,15 @@ buildPythonPackage rec {
-     pygments
-     python.pkgs.boost
-     zlib.dev
-+    spdlog
-+    fmt
-+    rapidjson
-   ];
- 
-+  # As we disable configure via cmake, pass explicit global options to enable
-+  # spdlog and fmt packages
-+  setupPyGlobalFlags = [ "--cmake-options=\"-DSPDLOG_SYS_DEP=ON;-DFMT_SYS_DEP=ON\"" ];
-+
-   propagatedBuildInputs = [
-     numpy
-     scikit-learn
+What exactly happened when wireshark crashed? I may be wrong (since I'm not very much into QT and GTK internals), but adding `wrapGAppsHook` to a QT program seems odd to me (cc @jtojnar )
