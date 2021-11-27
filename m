@@ -1,80 +1,43 @@
-From: "Steven Pease" <peasteven@gmail.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] installApplication: init
-Date: Sat, 27 Nov 2021 05:05:37 +0000
-Message-ID: <147567.patch.0a8c91ef3b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <147567@nixpkgs.nixlore.dev>
-References: <147567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] janus-gateway: fix build
+Date: Sat, 27 Nov 2021 06:02:26 +0000
+Message-ID: <147568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147567/commits/0a8c91ef3b4d862466bd366bb9beb82761942b6e
-X-GitHub-Login: spease
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147568
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../darwin/installApplication/default.nix     | 43 +++++++++++++++++++
- pkgs/top-level/darwin-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/installApplication/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/darwin/installApplication/default.nix b/pkgs/os-specific/darwin/installApplication/default.nix
-new file mode 100644
-index 000000000000..788890c0440e
---- /dev/null
-+++ b/pkgs/os-specific/darwin/installApplication/default.nix
-@@ -0,0 +1,43 @@
-+{ cpio, fetchurl, fixDarwinDylibNames, lib, stdenvNoCC, undmg, unpkg, unzip }:
-+{ description, homepage, license, maintainers, pname, sha256, url, version }:
-+
-+stdenvNoCC.mkDerivation rec {
-+  inherit pname version;
-+
-+  nativeBuildInputs = [ cpio fixDarwinDylibNames undmg unpkg unzip ];
-+
-+  sourceRoot = ".";
-+  src = fetchurl {
-+    name = builtins.replaceStrings [ "%20" ] [ "-" ] (builtins.head (builtins.match ".*/([^/]+)" url));
-+    inherit url sha256;
-+  };
-+
-+  phases = [ "unpackPhase" "installPhase" ];
-+
-+  installPhase = ''
-+      # .dmg files or compressed Applications
-+      app=( ./*.app )
-+      if [ ! -z "$app" ]; then
-+        mkdir -p $out/Applications
-+        mv -n "$app" $out/Applications/
-+      fi
-+
-+      # .pkg files
-+      if [ -d "./usr/local" ]; then
-+        mv -n ./usr/local/* $out/
-+      fi
-+
-+      if [ ! -L "./Applications" ] && [ -d "./Applications" ]; then
-+        mkdir -p $out/Applications
-+        mv -n ./Applications/*.app $out/Applications/
-+      fi
-+    '';
-+
-+  meta = with lib; {
-+    description = description;
-+    homepage = homepage;
-+    license = licenses."${license}";
-+    maintainers = forEach maintainers (x: maintainers."${maintainer}");
-+    platforms = platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 2e031e27307a..af6a998d442d 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -199,4 +199,6 @@ impure-cmds // appleSourcePackages // chooseLibs // {
- 
-   discrete-scroll = callPackage ../os-specific/darwin/discrete-scroll { };
- 
-+  installApplication = callPackage ../os-specific/darwin/installApplication {};
-+
- })
+boringssl deps break after #143477
+
+ZHF: #144627
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147568
+base-commit: 821f42f182893e662f4e6d4cda606b09806cbeea
