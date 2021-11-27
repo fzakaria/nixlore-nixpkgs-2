@@ -1,41 +1,49 @@
-From: "mingmingrr" <mingmingrr@users.noreply.github.com>
+From: "mingmingrr" <12855406+mingmingrr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xonsh: 0.10.1 -> 0.11.0
-Date: Sat, 27 Nov 2021 19:48:47 +0000
-Message-ID: <147624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xonsh: 0.10.1 -> 0.11.0
+Date: Sat, 27 Nov 2021 19:48:48 +0000
+Message-ID: <147624.patch.f622890f9b8b@nixpkgs.nixlore.dev>
+In-Reply-To: <147624@nixpkgs.nixlore.dev>
+References: <147624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147624/commits/f622890f9b8b1fd0b00e7381171c39ee882cfa6d
 X-GitHub-Login: mingmingrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/xonsh/xonsh/releases/tag/0.11.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147624
-base-commit: 9c191ebcdfe917043195c54ab6ae8e934434fe7b
+ pkgs/shells/xonsh/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
+index 28f87685166d..4fa5d9b087be 100644
+--- a/pkgs/shells/xonsh/default.nix
++++ b/pkgs/shells/xonsh/default.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "xonsh";
+-  version = "0.10.1";
++  version = "0.11.0";
+ 
+   # fetch from github because the pypi package ships incomplete tests
+   src = fetchFromGitHub {
+     owner = "xonsh";
+     repo = "xonsh";
+     rev = version;
+-    sha256 = "03ahay2rl98a9k4pqkxksmj6mcg554jnbhw9jh8cyvjrygrpcpch";
++    sha256 = "sha256-jfxQMEVABTOhx679V0iGVX9RisuY42lSdztYXMLwdcw=";
+   };
+ 
+   LC_ALL = "en_US.UTF-8";
+@@ -68,7 +68,8 @@ python3Packages.buildPythonApplication rec {
+     HOME=$TMPDIR
+   '';
+ 
+-  checkInputs = [ glibcLocales git ] ++ (with python3Packages; [ pytestCheckHook pytest-subprocess ]);
++  checkInputs = [ glibcLocales git ] ++
++    (with python3Packages; [ pyte pytestCheckHook pytest-mock pytest-subprocess ]);
+ 
+   propagatedBuildInputs = with python3Packages; [ ply prompt-toolkit pygments ];
+ 
