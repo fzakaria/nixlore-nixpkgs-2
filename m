@@ -1,24 +1,44 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-pam: enable libxcrypt by default
-Date: Sat, 27 Nov 2021 08:21:48 +0000
-Message-ID: <147468.c980523744@nixpkgs.nixlore.dev>
-In-Reply-To: <147468@nixpkgs.nixlore.dev>
-References: <147468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] toShell*: turn nix data-structures into its shell equivalents
+Date: Sat, 27 Nov 2021 08:26:13 +0000
+Message-ID: <147551.c980524203@nixpkgs.nixlore.dev>
+In-Reply-To: <147551@nixpkgs.nixlore.dev>
+References: <147551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147468#issuecomment-980523744
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147551#issuecomment-980524203
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`su`, `doas`, and `sudo` work as expected. (In a VM)
-However, this breaks openssh password authentication badly. (even old hashes are refused) @amarshall can you confirm you can reproduce this error?
-As long as this is the case, this patch cannot be shipped.
+> one could just as easily write `myMapCode = toShellMap testData`
+> I don’t see the advantage of wrapping this in a file.
+
+env vars length, CLI arguments count, and others, have hard limits
+
+![image](https://user-images.githubusercontent.com/47480384/143673553-acdd7d40-8cff-4630-9ddd-15aaa0dcdd0d.png)
+
+example
+```nix
+let
+  testData = genAttrs (map toString (range 1 10000)) (name: "value");
+in
+nixpkgs.stdenv.mkDerivation {
+  name = "example";
+  builder = ./builder.sh;
+  someVarSetup = toShellMap testData;
+}
 ```
-Nov 27 08:14:45 nixos systemd[860]: PAM unable to dlopen(/nix/store/jjdm85j98ih9d28hkcs8px5k218mcrpr-linux-pam-1.5.1/lib/security/pam_unix.so): /nix/store/z56jcx3j1gfyk4sv7g8iaan0ssbdkhz1-glibc-2.33-56/lib/libcrypt.so.1: version `XCRYPT_2.0' not found (required by /nix/store/jjdm85j98ih9d28hkcs8px5k218mcrpr-linux-pam-1.5.1/lib/security/pam_unix.so)
-Nov 27 08:14:45 nixos systemd[860]: PAM adding faulty module: /nix/store/jjdm85j98ih9d28hkcs8px5k218mcrpr-linux-pam-1.5.1/lib/security/pam_unix.so
-Nov 27 08:14:45 nixos systemd[860]: PAM failed: Module is unknown
-Nov 27 08:14:45 nixos systemd[860]: user@0.service: Failed to set up PAM session: Operation not permitted
-Nov 27 08:14:45 nixos systemd[860]: user@0.service: Failed at step PAM spawning /nix/store/az8yvxswppdwn9zpm377rzfjk5gwak3b-systemd-249.5/lib/systemd/systemd: Operation not permitted
-```
+this is why files (example: [passAsFile](https://nixos.org/manual/nix/stable/expressions/advanced-attributes.html#advanced-attributes)) come into play, they allow people to overcome those limits by encapsulading lots of data into small identifiers
+
+now, this do happen in real life, for example:
+- https://github.com/fluidattacks/makes/issues/746
+
+`toShellMapFile` is not bound to these limits
+
+anyway, if people prefer and their maps are small, they can use `toShellMap` :)
+
+> I don’t see the advantage of wrapping this in a file.
+
+For big maps or people who do not like using `eval`, `toShellMapFile` is the way to go
