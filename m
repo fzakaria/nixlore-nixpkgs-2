@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] iSCSI HA storage cluster/SAN: drbd, pacemaker, corosync, iSCSI LIO
-Date: Wed, 24 Nov 2021 16:36:37 +0000
-Message-ID: <119904.c978042509@nixpkgs.nixlore.dev>
-In-Reply-To: <119904@nixpkgs.nixlore.dev>
-References: <119904@nixpkgs.nixlore.dev>
+Subject: Re: TLP defaults to `powersave` scheduler, which results in terrible performance on recent kernels
+Date: Sat, 27 Nov 2021 02:52:39 +0000
+Message-ID: <119746.c980490984@nixpkgs.nixlore.dev>
+In-Reply-To: <119746@nixpkgs.nixlore.dev>
+References: <119746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119904#issuecomment-978042509
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119746#issuecomment-980490984
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@astro Interesting, we should talk more! I messaged you on Matrix.
+No one is actively working on this. PRs are welcome. I will review and merge a fix if someone has the time to write one.
