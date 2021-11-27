@@ -1,45 +1,48 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] gnushogi: fix build
-Date: Sat, 27 Nov 2021 02:37:52 +0000
-Message-ID: <147559.patch.62df627f4c73@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] mirakurun: use node 18
+Date: Sat, 27 Nov 2021 02:37:53 +0000
+Message-ID: <147559.patch.1c34225a4ee3@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/62df627f4c7385232c694310110d3287e2350ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/1c34225a4ee3b8af6576425dd6a88bb59d21d148
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, mark as broken as darwin due to unsupported linker flags
+Relates to #229910.
 
-(cherry picked from commit 410aa6fbc28bbbd3d798595848d91e55eea1b13d)
+(cherry picked from commit c3346f87c46d8abb7a2037714c8d4f848a140c58)
 ---
- pkgs/games/gnushogi/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ nixos/modules/services/video/mirakurun.nix    |    6 +-
+ pkgs/applications/video/mirakurun/default.nix |   98 +-
+ .../video/mirakurun/fix-musl-detection.patch  |   29 +
+ pkgs/applications/video/mirakurun/mirakurun.1 |   44 +
+ .../applications/video/mirakurun/package.json |  129 -
+ pkgs/applications/video/mirakurun/update.nix  |   51 -
+ pkgs/applications/video/mirakurun/yarn.lock   | 3232 --------------
+ pkgs/applications/video/mirakurun/yarn.nix    | 3765 -----------------
+ pkgs/top-level/all-packages.nix               |    8 +-
+ 9 files changed, 117 insertions(+), 7245 deletions(-)
+ create mode 100644 pkgs/applications/video/mirakurun/fix-musl-detection.patch
+ create mode 100644 pkgs/applications/video/mirakurun/mirakurun.1
+ delete mode 100644 pkgs/applications/video/mirakurun/package.json
+ delete mode 100644 pkgs/applications/video/mirakurun/update.nix
+ delete mode 100644 pkgs/applications/video/mirakurun/yarn.lock
+ delete mode 100644 pkgs/applications/video/mirakurun/yarn.nix
 
-diff --git a/pkgs/games/gnushogi/default.nix b/pkgs/games/gnushogi/default.nix
-index ef1950aaf40f..ee23585cf645 100644
---- a/pkgs/games/gnushogi/default.nix
-+++ b/pkgs/games/gnushogi/default.nix
-@@ -10,11 +10,19 @@ stdenv.mkDerivation rec {
-     sha256 = "0a9bsl2nbnb138lq0h14jfc5xvz7hpb2bcsj4mjn6g1hcsl4ik0y";
-   };
- 
-+  env.LDFLAGS = lib.optionalString (!stdenv.isDarwin) "-Wl,-z,muldefs";
-+
-+  # Makefile ignores errors, so the build may silently succeed erroneously
-+  postBuild = ''
-+    test -e gnushogi/gnushogi || { echo "ERROR: no binary produced"; exit 1; }
-+  '';
-+
-   meta = with lib; {
-     description = "GNU implementation of Shogi, also known as Japanese Chess";
-     homepage = "https://www.gnu.org/software/gnushogi/";
-     license = licenses.gpl3;
-     maintainers = [ maintainers.ciil ];
-     platforms = platforms.unix;
-+    broken = stdenv.isDarwin; # darwin does not support -z muldefs
-   };
- }
+[nixlore: this patch is 304575 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/modules/services/video/mirakurun.nix b/nixos/modules/services/video/mirakurun.nix
+diff --git a/pkgs/applications/video/mirakurun/default.nix b/pkgs/applications/video/mirakurun/default.nix
+diff --git a/pkgs/applications/video/mirakurun/fix-musl-detection.patch b/pkgs/applications/video/mirakurun/fix-musl-detection.patch
+diff --git a/pkgs/applications/video/mirakurun/mirakurun.1 b/pkgs/applications/video/mirakurun/mirakurun.1
+diff --git a/pkgs/applications/video/mirakurun/package.json b/pkgs/applications/video/mirakurun/package.json
+diff --git a/pkgs/applications/video/mirakurun/update.nix b/pkgs/applications/video/mirakurun/update.nix
+diff --git a/pkgs/applications/video/mirakurun/yarn.lock b/pkgs/applications/video/mirakurun/yarn.lock
+diff --git a/pkgs/applications/video/mirakurun/yarn.nix b/pkgs/applications/video/mirakurun/yarn.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/1c34225a4ee3b8af6576425dd6a88bb59d21d148.patch
