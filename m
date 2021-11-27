@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automake: 1.16.3 -> 1.16.5
-Date: Fri, 26 Nov 2021 21:56:45 +0000
-Message-ID: <139808.merged.1637963805@nixpkgs.nixlore.dev>
-In-Reply-To: <139808@nixpkgs.nixlore.dev>
-References: <139808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] wolfssl: add patch for CVE-2021-38597
+Date: Sat, 27 Nov 2021 18:24:25 +0000
+Message-ID: <139965.c980780897@nixpkgs.nixlore.dev>
+In-Reply-To: <139965@nixpkgs.nixlore.dev>
+References: <139965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139808
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139965#issuecomment-980780897
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cb292462cfad8f2c8abfec898d590f542ead8309.
+Well, `nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64 (emulated) for me. I'm going to merge this.
