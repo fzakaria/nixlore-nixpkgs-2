@@ -1,18 +1,21 @@
-From: "duzun" <duzun@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 5.15 breaks bcache caches, causing data loss.
-Date: Sat, 27 Nov 2021 17:28:54 +0000
-Message-ID: <146384.c980739231@nixpkgs.nixlore.dev>
-In-Reply-To: <146384@nixpkgs.nixlore.dev>
-References: <146384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pam: Verify /etc/pam.d/* file contents
+Date: Sat, 27 Nov 2021 18:38:13 +0000
+Message-ID: <146467.c980782666@nixpkgs.nixlore.dev>
+In-Reply-To: <146467@nixpkgs.nixlore.dev>
+References: <146467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146384#issuecomment-980739231
-X-GitHub-Login: duzun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146467#issuecomment-980782666
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@msackman Here are my [bcache scripts](https://github.com/duzun/bcache-scripts).
+```
+nix build ".#nixosTests.pam-oath-login"
+error: getting status of '/nix/store/76yr5ig54sbjfp66xl0vpqhd9qldqjd4-source/nixos/tests/pam/make-test-python.nix': No such file or directory
+```
+i fixed it for you 
 
-I would use my [bcache-flush](https://github.com/duzun/bcache-scripts/blob/main/bcache-flush) script for suspend.
-Though, during my experience with bcache in writeback mode for the last about a year, my system was going to sleep and coming back with no issue. I'm not sure whether is was going to hibernation (two desktop PCs, one working 24/24).
+waiting for ofborg and then merging
