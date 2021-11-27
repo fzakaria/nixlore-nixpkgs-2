@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "arthurl" <arthurl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] gnuradio3_8packages.ais: fix build
-Date: Sat, 27 Nov 2021 09:43:04 +0000
-Message-ID: <147548.merged.1638006184@nixpkgs.nixlore.dev>
-In-Reply-To: <147548@nixpkgs.nixlore.dev>
-References: <147548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add "Lightweight Music Server" application + service
+Date: Sat, 27 Nov 2021 09:49:02 +0000
+Message-ID: <147408.c980532916@nixpkgs.nixlore.dev>
+In-Reply-To: <147408@nixpkgs.nixlore.dev>
+References: <147408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147548
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147408#issuecomment-980532916
+X-GitHub-Login: arthurl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 2805cb26400acaaec089d4e3ab2a34b8da977146.
+> The module looks great! 👍 Someone else will come along and review the package shortly, I'm sure. Ping me if you don't hear anything back in the next few days.
+
+Thanks!
