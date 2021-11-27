@@ -1,64 +1,40 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] nc4nix: add patch to fix unstable package updates
-Date: Sat, 27 Nov 2021 02:38:40 +0000
-Message-ID: <147559.patch.9b4265a561c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] linux: 5.15.112 -> 5.15.113
+Date: Sat, 27 Nov 2021 02:38:41 +0000
+Message-ID: <147559.patch.c2f8c299fa39@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/9b4265a561c73c420475de187b08d0021ca2e24f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/c2f8c299fa3928d605b692aaf207f8bd3f509a6c
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc1cd3eca7e77d0c39d083fe36b0e1ba1f14b6da)
+(cherry picked from commit b1d5878347cbf668fee798c41d53ba1480cf98dd)
 ---
- pkgs/development/tools/nc4nix/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/nc4nix/default.nix b/pkgs/development/tools/nc4nix/default.nix
-index dcec26ab5fc3..56bad1812938 100644
---- a/pkgs/development/tools/nc4nix/default.nix
-+++ b/pkgs/development/tools/nc4nix/default.nix
-@@ -8,28 +8,37 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+index aca785d7cb8c..f0cadba30a02 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
- buildGoModule rec {
-   pname = "nc4nix";
--  version = "unstable-2022-12-07";
-+  version = "unstable-2023-05-25";
+ buildLinux (args // rec {
+-  version = "5.15.112";
++  version = "5.15.113";
  
-   src = fetchFromGitHub {
-     owner = "helsinki-systems";
-     repo = "nc4nix";
--    rev = "c556a596b1d40ff69b71adab257ec5ae51ba4df1";
--    sha256 = "sha256-EIPCMiVTf0ryXRMRGhepORaOlimt3/funvUdORRbVa8=";
-+    rev = "14cab9b2f8628ae6668c1d01519f558069f7f675";
-+    sha256 = "sha256-iy9jJMRu0SkfrDufO6WAObqdiusvwhyv+GGHVrD3CV4=";
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = versions.pad 3 version;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "0lfnd8mpb3nzvd0gk0jbls3zx7y5kskc4kgccjgkc34flgdyps5h";
++    sha256 = "1jmrnd0ri75gl0k80g93zqyg00lbf1gqai3dga383ms92799hkja";
    };
- 
-   patches = [
-     # Switch hash calculation method
-+    # https://github.com/helsinki-systems/nc4nix/pull/3
-     (fetchpatch {
-       url = "https://github.com/helsinki-systems/nc4nix/commit/88c182fbdddef148e086fa86438dcd72208efd75.patch";
-       sha256 = "sha256-zAF0+t9wHrKhhyD0+/d58BiaavLHfxO8X5J6vNlEWx0=";
-       name = "switch_hash_calculation_method.patch";
-     })
-      # Add package selection command line argument
-+     # https://github.com/helsinki-systems/nc4nix/pull/2
-     (fetchpatch {
-       url = "https://github.com/helsinki-systems/nc4nix/pull/2/commits/449eec89538df4e92106d06046831202eb84a1db.patch";
-       sha256 = "sha256-qAAbR1G748+2vwwfAhpe8luVEIKNGifqXqTV9QqaUFc=";
-       name = "add_package_selection_command_line_arg.patch";
-     })
-+    # Only consider (new) stable releases of NC apps
-+    # https://github.com/helsinki-systems/nc4nix/issues/4
-+    (fetchpatch {
-+      url = "https://github.com/helsinki-systems/nc4nix/pull/5/commits/076a188bf30203ddea0217d83f2e3b16f3b9392b.patch";
-+      sha256 = "sha256-N7X9j0tWD8ZAWjXXCXGITl/EBbrIbKbHJHyskT1rVTs=";
-+      name = "only_consider_stable_releases.patch";
-+    })
-   ];
- 
-   vendorSha256 = "sha256-uhINWxFny/OY7M2vV3ehFzP90J6Z8cn5IZHWOuEg91M=";
+ } // (args.argsOverride or { }))
