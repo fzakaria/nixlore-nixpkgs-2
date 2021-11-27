@@ -1,36 +1,27 @@
-From: "kotatsuyaki" <kotatsuyaki@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trouble running waydroid
-Date: Sat, 27 Nov 2021 14:32:48 +0000
-Message-ID: <147596.c980636643@nixpkgs.nixlore.dev>
-In-Reply-To: <147596@nixpkgs.nixlore.dev>
-References: <147596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: fix static build
+Date: Sat, 27 Nov 2021 14:35:28 +0000
+Message-ID: <147600.rc757787505@nixpkgs.nixlore.dev>
+In-Reply-To: <147600.patch.eee1840f29a7@nixpkgs.nixlore.dev>
+References: <147600@nixpkgs.nixlore.dev> <147600.patch.eee1840f29a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147596#issuecomment-980636643
-X-GitHub-Login: kotatsuyaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147600#discussion_r757787505
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm observing the same issue. Attempting to start the waydroid session gives the following errors.
+> diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+> @@ -123,4 +123,9 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    passthru.version = version;
+> -}
+> +} // lib.optionalAttrs stdenv.hostPlatform.isStatic {
 
-```
-$ waydroid session start
-[14:28:06] Failed to add service waydroidclipboard: -1
-[14:28:06] Failed to add service waydroidusermonitor: -1
-```
+usually this would be done with:
+`prepatch = lib.optionalString stdenv.hostPlatform.isStatic ''shell code"` instead of using `//`.
+With `//` is someone adds a prePatch phase at line 34, it would be silently ignored.
 
-The setup is a little bit unusual here though, as it's on a NixOS guest running in virt-manager with virtio for 3d acceleration. The nixpkgs is also at 73369f8:
-
-```
-$ nix flake metadata
-Resolved URL:  git+file:///etc/nixos
-Locked URL:    git+file:///etc/nixos?ref=master&rev=1743b14ded01c066c9386f1a614c95dfe14bc86f
-Description:   Experimental flakes NixOS config
-Path:          /nix/store/bdz0n2zj79wjgy2wk6y8645y1g28r209-source
-Revision:      1743b14ded01c066c9386f1a614c95dfe14bc86f
-Revisions:     4
-Last modified: 2021-11-27 14:18:38
-Inputs:
-└───nixpkgs: github:nixos/nixpkgs/73369f8d0864854d1acfa7f1e6217f7d6b6e3fa1
-```
+Also is this way of disabling tests specific of static compilation or all cross ?
