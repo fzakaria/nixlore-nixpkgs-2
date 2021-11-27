@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] jackett: 0.20.4199 -> 0.21.17
-Date: Sat, 27 Nov 2021 02:38:34 +0000
-Message-ID: <147559.patch.efdc2d5bdcbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] rippled: mark as insecure
+Date: Sat, 27 Nov 2021 02:38:35 +0000
+Message-ID: <147559.patch.223ecb9e8fe0@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/efdc2d5bdcbef16397ef66687117d167003999b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/223ecb9e8fe0dfdb4787f7cdfe77de993c2da90b
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 153da9ab8c9a221b0ead8ee42bad196765c2a20c)
+(cherry picked from commit 1ebd98fe8c115f671826b5684a8ce456b522de72)
 ---
- pkgs/servers/jackett/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/rippled/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index 392c0323ae6a..d0f80bcc9ec7 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -9,13 +9,13 @@
- 
- buildDotnetModule rec {
-   pname = "jackett";
--  version = "0.20.4199";
-+  version = "0.21.17";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha512-ApVvobAbv2ifma0CA/FftUokFMBDZBbFpG/JlZlrro4a2NfJPzxigyJNZVlZ860Exb5HCh6FFsXjAOtyDkEECA==";
-+    hash = "sha512-gluKr43vWSPrkescl0+PW+Iz83mJ5/sQQXL8Ga1DcXkDa8dUHNpvEyPYhok/4yZh5QPXFSB84EXj2DMr9GGMGg==";
+diff --git a/pkgs/servers/rippled/default.nix b/pkgs/servers/rippled/default.nix
+index d781f92d45e9..9747e3475842 100644
+--- a/pkgs/servers/rippled/default.nix
++++ b/pkgs/servers/rippled/default.nix
+@@ -163,5 +163,6 @@ in stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ offline RaghavSood ];
+     license = licenses.isc;
+     platforms = [ "x86_64-linux" ];
++    knownVulnerabilities = [ "CVE-2022-29077" ];
    };
- 
-   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
+ }
