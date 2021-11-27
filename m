@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python unstable 2021-11-25
-Date: Sat, 27 Nov 2021 15:11:00 +0000
-Message-ID: <147426.c980641322@nixpkgs.nixlore.dev>
-In-Reply-To: <147426@nixpkgs.nixlore.dev>
-References: <147426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] toShell*: turn nix data-structures into its shell equivalents
+Date: Sat, 27 Nov 2021 15:13:27 +0000
+Message-ID: <147551.c980641611@nixpkgs.nixlore.dev>
+In-Reply-To: <147551@nixpkgs.nixlore.dev>
+References: <147551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426#issuecomment-980641322
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147551#issuecomment-980641611
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's also https://github.com/NixOS/nixpkgs/pull/145807 but I don't think we want that just yet?
+@andersk The PR was updated to be exactly as you propose
+
+Thanks for the feedback
