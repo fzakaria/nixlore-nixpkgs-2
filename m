@@ -1,16 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] toShell*: turn nix data-structures into its shell equivalents
-Date: Sat, 27 Nov 2021 17:31:13 +0000
-Message-ID: <147551.c980743763@nixpkgs.nixlore.dev>
-In-Reply-To: <147551@nixpkgs.nixlore.dev>
-References: <147551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-21.11] arrow-cpp: 6.0.0 -> 6.0.1
+Date: Sat, 27 Nov 2021 17:38:20 +0000
+Message-ID: <147530.r817148768@nixpkgs.nixlore.dev>
+In-Reply-To: <147530@nixpkgs.nixlore.dev>
+References: <147530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147551#issuecomment-980743763
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147530#pullrequestreview-817148768
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't structuredAttrs supposed this problem, well, structurally? (Excuse the bad pun)
-Perhaps that could be a simpler solution to your original problem?
+Approved.
+
+LGTM
+
+Reviewed-by: cpcloud <cpcloud@users.noreply.github.com>
