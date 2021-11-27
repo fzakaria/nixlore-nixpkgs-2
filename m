@@ -1,42 +1,19 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tut: 0.0.36 -> 0.0.41
-Date: Sat, 27 Nov 2021 10:04:10 +0000
-Message-ID: <147581.patch.4982ca6e67ee@nixpkgs.nixlore.dev>
-In-Reply-To: <147581@nixpkgs.nixlore.dev>
-References: <147581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.1.15 -> 6.1.16
+Date: Sat, 27 Nov 2021 10:29:24 +0000
+Message-ID: <147580.c980537284@nixpkgs.nixlore.dev>
+In-Reply-To: <147580@nixpkgs.nixlore.dev>
+References: <147580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147581/commits/4982ca6e67ee2083589e5cafb45cb0efa173d955
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147580#issuecomment-980537284
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tut/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 147580` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/tut/default.nix b/pkgs/applications/misc/tut/default.nix
-index 0d0d1c394e2c..0a9c2d38fa4b 100644
---- a/pkgs/applications/misc/tut/default.nix
-+++ b/pkgs/applications/misc/tut/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "tut";
--  version = "0.0.36";
-+  version = "0.0.41";
- 
-   src = fetchFromGitHub {
-     owner = "RasmusLindroth";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Ew/nrsJivq/3/vlZnR1gwhqzQQ9YmrW2LPD7qjmPH4A=";
-+    sha256 = "sha256-13d3EE/rswcHRALUfL46qpKYJUDwGiou5kUz+nCC8VQ=";
-   };
- 
--  vendorSha256 = "sha256-Q1H/Y2mDTr24JQMoTf8DL3cj5oF9lH0uaJD2g/0Yxko=";
-+  vendorSha256 = "sha256-RtvzQvZIFdLo24U9IWcoL9qnf4/q/+1UCrb7dcRKEIE=";
- 
-   meta = with lib; {
-     description = "A TUI for Mastodon with vim inspired keys";
+  1 package built:
+
+- msf (metasploit)
