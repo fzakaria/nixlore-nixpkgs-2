@@ -1,74 +1,88 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] flam3: 3.1.1 -> 3.1.1+date=2018-04-12
-Date: Sat, 27 Nov 2021 18:38:08 +0000
-Message-ID: <147621.patch.66236eeb4bb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] aaphoto: init at 0.43.1
+Date: Sat, 27 Nov 2021 18:38:09 +0000
+Message-ID: <147621.patch.fc66ea690a8e@nixpkgs.nixlore.dev>
 In-Reply-To: <147621@nixpkgs.nixlore.dev>
 References: <147621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147621/commits/66236eeb4bb0c8ef1b61e4ffe2d829acbbd2ffaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147621/commits/fc66ea690a8eb88734af58cd1c533935dc9ec4f4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/flam3/default.nix | 36 ++++++++++++++++++++-------
- 1 file changed, 27 insertions(+), 9 deletions(-)
+ pkgs/tools/graphics/aaphoto/default.nix | 49 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/tools/graphics/aaphoto/default.nix
 
-diff --git a/pkgs/tools/graphics/flam3/default.nix b/pkgs/tools/graphics/flam3/default.nix
-index bd959e3227e7..01e3693259a5 100644
---- a/pkgs/tools/graphics/flam3/default.nix
-+++ b/pkgs/tools/graphics/flam3/default.nix
-@@ -1,24 +1,42 @@
--{lib, stdenv, fetchFromGitHub, zlib, libpng, libxml2, libjpeg }:
+diff --git a/pkgs/tools/graphics/aaphoto/default.nix b/pkgs/tools/graphics/aaphoto/default.nix
+new file mode 100644
+index 000000000000..1d0900759320
+--- /dev/null
++++ b/pkgs/tools/graphics/aaphoto/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, libjpeg
++, jasper
 +, libpng
-+, libxml2
++, libjpeg
 +, zlib
 +}:
- 
- stdenv.mkDerivation rec {
-   pname = "flam3";
--  version = "3.1.1-${lib.strings.substring 0 7 rev}";
--  rev = "e0801543538451234d7a8a240ba3b417cbda5b21";
-+  version = "3.1.1+date=2018-04-12";
- 
-   src = fetchFromGitHub {
--    inherit rev;
-     owner = "scottdraves";
-     repo = pname;
--    sha256 = "18iyj16k0sn3fs52fj23lj31xi4avlddhbib6kk309576nlxp17w";
-+    rev = "7fb50c82e90e051f00efcc3123d0e06de26594b2";
-+    hash = "sha256-cKRfmTcyWY2LyxqojTzxD2wnxu5eh3emHi51bhS3gYg=";
-   };
- 
--  buildInputs = [ zlib libpng libxml2 libjpeg ];
++
++stdenv.mkDerivation rec {
++  pname = "aaphoto";
++  version = "0.43.1";
++
++  src = fetchFromGitHub {
++    owner = "log69";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-qngWWqV2vLm1gO0KJ0uHOCf2IoEAs1oiygpJtDvt3s8=";
++  };
++
 +  buildInputs = [
-+    libjpeg
++    jasper
 +    libpng
-+    libxml2
++    libjpeg
 +    zlib
 +  ];
- 
-   meta = with lib; {
--    description = "Cosmic recursive fractal flames";
-     homepage = "https://flam3.com/";
--    maintainers = with maintainers; [ ];
--    platforms = platforms.linux;
-+    description = "Cosmic recursive fractal flames";
++
++  postInstall = ''
++    install -Dm644 NEWS README REMARKS TODO -t $out/share/doc/${pname}
++  '';
++
++  meta = with lib; {
++    homepage = "http://log69.com/aaphoto_en.html";
++    description = "Free and open source automatic photo adjusting software";
 +    longDescription = ''
-+      Flames are algorithmically generated images and animations. The software
-+      was originally written in 1992 and released as open source, aka free
-+      software. Over the years it has been greatly expanded, and is now widely
-+      used to create art and special effects. The shape and color of each image
-+      is specified by a long string of numbers - a genetic code of sorts.
++      Auto Adjust Photo tries to give a solution for the automatic color
++      correction of photos. This means setting the contrast, color balance,
++      saturation and gamma levels of the image by analization.
++
++      This can be a solution for those kind of users who are not able to manage
++      and correct images with complicated graphical softwares, or just simply
++      don't intend to spend a lot of time with manually correcting the images
++      one-by-one.
 +    '';
-     license = licenses.gpl3Plus;
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.linux;
-   };
- }
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 404b07db8a81..dc5728ac01ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32227,6 +32227,8 @@ with pkgs;
+ 
+   electricsheep = callPackage ../misc/screensavers/electricsheep { };
+ 
++  aaphoto = callPackage ../tools/graphics/aaphoto {};
++
+   flam3 = callPackage ../tools/graphics/flam3 { };
+ 
+   glee = callPackage ../tools/graphics/glee { };
