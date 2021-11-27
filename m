@@ -1,15 +1,17 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/waydroid: Init module Waydroid
-Date: Fri, 26 Nov 2021 18:00:23 +0000
-Message-ID: <141076.c980233160@nixpkgs.nixlore.dev>
-In-Reply-To: <141076@nixpkgs.nixlore.dev>
-References: <141076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/switch-to-configuration: Improve socket and timer handling, clean up, minor fixes, add test
+Date: Sat, 27 Nov 2021 16:35:45 +0000
+Message-ID: <141192.c980686865@nixpkgs.nixlore.dev>
+In-Reply-To: <141192@nixpkgs.nixlore.dev>
+References: <141192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141076#issuecomment-980233160
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141192#issuecomment-980686865
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no need to change the ownership of `/var/lib/waydroid`, if you suspect that it has been corrupted, you can stop the `waydroid-container.service`, delete `/var/lib/waydroid` and re-run `waydroid init`. If it is still an issue, consider filling a bug on nixpkgs with the following details: the nixpkgs version you are using, your configuration.nix, your GPU configuration and check you are running a Wayland session.
+Unfortunately this causes the exact same issues as before and I urge to revert it ASAP because it is very annoying (no offense): https://github.com/NixOS/nixpkgs/pull/147609
+
+I'm a bit late to the party as I didn't update in a while as I lacked time to deal with such issues (and I was afraid when I saw this change).
