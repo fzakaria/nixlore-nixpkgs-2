@@ -1,38 +1,15 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octopus: 11.2 -> 11.3
-Date: Sat, 27 Nov 2021 23:11:50 +0000
-Message-ID: <147631.patch.8fb36866b8be@nixpkgs.nixlore.dev>
-In-Reply-To: <147631@nixpkgs.nixlore.dev>
-References: <147631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janus-gateway: fix build
+Date: Sat, 27 Nov 2021 23:12:33 +0000
+Message-ID: <147568.merged.1638054753@nixpkgs.nixlore.dev>
+In-Reply-To: <147568@nixpkgs.nixlore.dev>
+References: <147568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147631/commits/8fb36866b8be4ebad0c160845774008a1d3f851d
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147568
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/octopus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/chemistry/octopus/default.nix b/pkgs/applications/science/chemistry/octopus/default.nix
-index 0434bfe120c8..86addd5bd696 100644
---- a/pkgs/applications/science/chemistry/octopus/default.nix
-+++ b/pkgs/applications/science/chemistry/octopus/default.nix
-@@ -11,13 +11,13 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
- stdenv.mkDerivation rec {
-   pname = "octopus";
--  version = "11.2";
-+  version = "11.3";
- 
-   src = fetchFromGitLab {
-     owner = "octopus-code";
-     repo = "octopus";
-     rev = version;
--    sha256 = "sha256-leEcUSjpiP13l65K9WKN2GXTtTa8vvK/MFxR2zH6Xno=";
-+    sha256 = "0n04yvnc0rg3lvnkkdpbwkfl6zg544260p3s65vwkc5dflrhk34r";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 3c7408685bb887c1d3068bed25df1e7f0b7ad63f.
