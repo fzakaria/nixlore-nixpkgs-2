@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: Add option to build vboxwebsrv tool
-Date: Sun, 07 Nov 2021 09:16:47 +0000
-Message-ID: <103127.merged.1636276607@nixpkgs.nixlore.dev>
-In-Reply-To: <103127@nixpkgs.nixlore.dev>
-References: <103127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Kwallet pam fix
+Date: Sat, 27 Nov 2021 18:56:19 +0000
+Message-ID: <103080.c980785064@nixpkgs.nixlore.dev>
+In-Reply-To: <103080@nixpkgs.nixlore.dev>
+References: <103080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103127
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103080#issuecomment-980785064
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c69c6533c820c55c3f1d924b399d8f6925a1e41a.
+I haven't seen this issue for a long time now (but I did see this issue a year ago too). Please reopen if it's still an issue and if this fix is still valid.
+
+I'm running unstable, so it may be that I'm just lucky that I'm not experiencing this anymore.
