@@ -1,24 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fpyutils: 2.0.1 -> 2.1.0
-Date: Sat, 27 Nov 2021 12:06:12 +0000
-Message-ID: <147576.c980550476@nixpkgs.nixlore.dev>
-In-Reply-To: <147576@nixpkgs.nixlore.dev>
-References: <147576@nixpkgs.nixlore.dev>
+Subject: networking.hostFiles not working
+Date: Sat, 27 Nov 2021 12:10:28 +0000
+Message-ID: <147589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147576#issuecomment-980550476
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147589
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147576` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+In my config I have `networking.hostFiles=[ ./mvn.hosts ];` and when building it gives me the following error:
+```
+nix log /nix/store/xsg1gi465km5l6zv0z32m8q8m137q818-hosts.drv
+cat: /nix/store/1dmmrmi6yncn4j2ymmqziag8fflq8jiw-source/mvn.hosts: No such file or directory
+```
 
-  6 packages built:
+However if I replace it with `networking.extraHosts = builtins.readFile ./mvn.hosts;` it builds without errors.
 
-- python38Packages.fpyutils
-- python38Packages.md-toc
-- python38Packages.mypy-boto3-builder
-- python39Packages.fpyutils
-- python39Packages.md-toc
-- python39Packages.mypy-boto3-builder
+Even weirder, If I do `cat /nix/store/1dmmrmi6yncn4j2ymmqziag8fflq8jiw-source/mvn.hosts` it works without problems.
+
+### Expected behavior
+The configuration builds normally
+
+
+### Notify maintainers
+@Infinisil 
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.4, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20211006_53e4794`
+ - nixpkgs: `/nix/store/8gnhm8ws354wzqd1mkapra14qk7bnc40-source`
+
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+ - networking.hostFiles
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147589
