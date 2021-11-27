@@ -1,85 +1,47 @@
 From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] gitlab: Fix commit option in update.py
-Date: Sat, 27 Nov 2021 02:39:03 +0000
-Message-ID: <147559.patch.21bdb31acf09@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] cups-filters: Fix CVE-2023-24805
+Date: Sat, 27 Nov 2021 02:39:04 +0000
+Message-ID: <147559.patch.f5d2a562aa87@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/21bdb31acf0992ea4cb5b9764d777ed61e3cf409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/f5d2a562aa8783b754939963dd30752916fb3241
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9df3d57e433915aa12dfdc51fac81613bd29a07e)
+https://github.com/OpenPrinting/cups-filters/security/advisories/GHSA-gpxc-v2m8-fr3x
+(cherry picked from commit bb8168bf785e867d8fa0f6300703a182e0ccae88)
 ---
- .../version-management/gitlab/update.py       | 39 +++++++++++--------
- 1 file changed, 23 insertions(+), 16 deletions(-)
+ pkgs/misc/cups/filters.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
-index fa3d06b18ea4..b513b71b1bba 100755
---- a/pkgs/applications/version-management/gitlab/update.py
-+++ b/pkgs/applications/version-management/gitlab/update.py
-@@ -250,21 +250,19 @@ def update_gitlab_pages():
+diff --git a/pkgs/misc/cups/filters.nix b/pkgs/misc/cups/filters.nix
+index 6da2226fa651..208a422a7dec 100644
+--- a/pkgs/misc/cups/filters.nix
++++ b/pkgs/misc/cups/filters.nix
+@@ -6,6 +6,7 @@
+ , dbus
+ , dejavu_fonts
+ , fetchurl
++, fetchpatch
+ , fontconfig
+ , gawk
+ , ghostscript
+@@ -40,6 +41,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-qQfsdp+7cu+/v5tUCyUKCOM7bjc6inw0P5hA+6TQR4s=";
+   };
  
- def get_container_registry_version() -> str:
-     """Returns the version attribute of gitlab-container-registry"""
--    return str(
--        subprocess.check_output(
--            [
--                "nix",
--                "--experimental-features",
--                "nix-command",
--                "eval",
--                "-f",
--                ".",
--                "--raw",
--                "gitlab-container-registry.version",
--            ],
--            cwd=NIXPKGS_PATH,
--        )
--    )
-+    return subprocess.check_output(
-+        [
-+            "nix",
-+            "--experimental-features",
-+            "nix-command",
-+            "eval",
-+            "-f",
-+            ".",
-+            "--raw",
-+            "gitlab-container-registry.version",
-+        ],
-+        cwd=NIXPKGS_PATH,
-+    ).decode("utf-8")
++  patches = [
++    (fetchpatch {
++      name = "CVE-2023-24805.patch";
++      url = "https://github.com/OpenPrinting/cups-filters/commit/93e60d3df358c0ae6f3dba79e1c9684657683d89.patch";
++      hash = "sha256-KgWTYFr2uShL040azzE+KaNyBPy7Gs/hCnEgQmmPCys=";
++    })
++  ];
++
+   nativeBuildInputs = [ pkg-config makeWrapper ];
  
- 
- @cli.command("update-gitlab-shell")
-@@ -287,16 +285,25 @@ def update_gitlab_workhorse():
- 
- @cli.command("update-gitlab-container-registry")
- @click.option("--rev", default="latest", help="The rev to use (vX.Y.Z-ee), or 'latest'")
--def update_gitlab_container_registry(rev: str):
-+@click.option(
-+    "--commit", is_flag=True, default=False, help="Commit the changes for you"
-+)
-+def update_gitlab_container_registry(rev: str, commit: bool):
-     """Update gitlab-container-registry"""
-     logger.info("Updading gitlab-container-registry")
-     repo = GitLabRepo(repo="container-registry")
-+    old_container_registry_version = get_container_registry_version()
- 
-     if rev == "latest":
-         rev = next(filter(lambda x: not ("rc" in x or x.endswith("pre")), repo.tags))
- 
-     version = repo.rev2version(rev)
-     _call_nix_update("gitlab-container-registry", version)
-+    if commit:
-+        new_container_registry_version = get_container_registry_version()
-+        commit_container_registry(
-+            old_container_registry_version, new_container_registry_version
-+        )
- 
- 
- @cli.command("update-all")
+   buildInputs = [
