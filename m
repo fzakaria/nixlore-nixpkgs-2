@@ -1,50 +1,50 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nongnu-packages 2021-11-26
-Date: Sat, 27 Nov 2021 02:58:34 +0000
-Message-ID: <147561.patch.4f90e359fc99@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] org-packages 2021-11-26
+Date: Sat, 27 Nov 2021 02:58:35 +0000
+Message-ID: <147561.patch.a525c15d83ae@nixpkgs.nixlore.dev>
 In-Reply-To: <147561@nixpkgs.nixlore.dev>
 References: <147561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147561/commits/4f90e359fc99231cf9eddcc090e597e9cad49c82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147561/commits/a525c15d83ae6500c944f02220a7e6df9e5f4ace
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs/elisp-packages/nongnu-generated.nix        | 12 ++++++------
+ .../editors/emacs/elisp-packages/org-generated.nix   | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-index 90f13e870c73..b521c78bfe5f 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-@@ -447,10 +447,10 @@
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
+index 1e47b281736f..2c9b066d27c0 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
+@@ -4,10 +4,10 @@
        elpaBuild {
-         pname = "geiser-stklos";
-         ename = "geiser-stklos";
--        version = "1.3";
-+        version = "1.4";
+         pname = "org";
+         ename = "org";
+-        version = "20210920";
++        version = "20210929";
          src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/geiser-stklos-1.3.tar";
--          sha256 = "1wkhnkdhdrhrh0vipgnlmyimi859za6jhf2ldpwfmk8r2aj8ywan";
-+          url = "https://elpa.nongnu.org/nongnu/geiser-stklos-1.4.tar";
-+          sha256 = "18z34x4xmn58080r2ar6wd07kap7f367my2q5ph6cdf0gs6nz4sv";
+-          url = "https://orgmode.org/elpa/org-20210920.tar";
+-          sha256 = "01b44npf0rxq7c4ddygc3n3cv3h7afs41az0nfs67a5x7ag6c1jj";
++          url = "https://orgmode.org/elpa/org-20210929.tar";
++          sha256 = "1fxhxjy48jxvs16x7270c4qj6n4lm952sn7q369c88gbf2jqxis4";
          };
-         packageRequires = [ emacs geiser ];
+         packageRequires = [];
          meta = {
-@@ -975,10 +975,10 @@
+@@ -19,10 +19,10 @@
        elpaBuild {
-         pname = "rust-mode";
-         ename = "rust-mode";
--        version = "1.0.1";
-+        version = "1.0.2";
+         pname = "org-plus-contrib";
+         ename = "org-plus-contrib";
+-        version = "20210920";
++        version = "20210929";
          src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/rust-mode-1.0.1.tar";
--          sha256 = "1rybjnaycvjgqp8g8lkjzgvnwd4565cbx88qlnxfrlqd5161r1k3";
-+          url = "https://elpa.nongnu.org/nongnu/rust-mode-1.0.2.tar";
-+          sha256 = "08zkq5md20ppqlvd5xxsbzargs6ffzmjr1b1pq9i937l3n9d4swl";
+-          url = "https://orgmode.org/elpa/org-plus-contrib-20210920.tar";
+-          sha256 = "1m376fnm8hrm83hgx4b0y21lzdrbxjp83bv45plvrjky44qfdwfn";
++          url = "https://orgmode.org/elpa/org-plus-contrib-20210929.tar";
++          sha256 = "0bn80kji2h423d39c0am2r3p2hwvdxs9rm31xa4810dff27ihxb1";
          };
-         packageRequires = [ emacs ];
+         packageRequires = [];
          meta = {
