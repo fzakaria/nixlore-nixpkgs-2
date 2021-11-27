@@ -1,15 +1,34 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Travis Staton" <hello@travisstaton.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] Merge pull request #234040 from NixOS/backport-233887-to-release-23.05
-Date: Sat, 27 Nov 2021 02:37:59 +0000
-Message-ID: <147559.patch.e2132c5a8600@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] raspberrypi-wireless-firmware: fix broken firmware symlink
+Date: Sat, 27 Nov 2021 02:38:00 +0000
+Message-ID: <147559.patch.2dd05e940502@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/e2132c5a8600351d20777f96f436f346ec9dcc0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/2dd05e94050296797fd9a736c1cb8428b15a333b
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e2132c5a8600351d20777f96f436f346ec9dcc0c is a merge and has no patch of its own.]
+(cherry picked from commit f15d0ecc320439626ae7278ce7250d12efe08d4b)
+---
+ .../linux/firmware/raspberrypi-wireless/default.nix           | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
+index d7bfff7fc0ae..126fd3dfc23c 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
+@@ -37,6 +37,10 @@ stdenvNoCC.mkDerivation {
+     # Bluetooth firmware
+     cp -rv "$NIX_BUILD_TOP/bluez-firmware/broadcom/." "$out/lib/firmware/brcm"
+ 
++    # brcmfmac43455-stdio.bin is a symlink to the non-existent path: ../cypress/cyfmac43455-stdio.bin.
++    # See https://github.com/RPi-Distro/firmware-nonfree/issues/26
++    ln -s "./cyfmac43455-sdio-standard.bin" "$out/lib/firmware/cypress/cyfmac43455-sdio.bin"
++
+     runHook postInstall
+   '';
+ 
