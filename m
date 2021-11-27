@@ -1,81 +1,80 @@
 From: "Steven Pease" <peasteven@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] unpkg: init at 0.1.0
-Date: Sat, 27 Nov 2021 05:05:36 +0000
-Message-ID: <147567.patch.f574e3e2a81c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] installApplication: init
+Date: Sat, 27 Nov 2021 05:05:37 +0000
+Message-ID: <147567.patch.0a8c91ef3b4d@nixpkgs.nixlore.dev>
 In-Reply-To: <147567@nixpkgs.nixlore.dev>
 References: <147567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147567/commits/f574e3e2a81cf320d446ff298bb56508ca573f50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147567/commits/0a8c91ef3b4d862466bd366bb9beb82761942b6e
 X-GitHub-Login: spease
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/unpkg/default.nix   | 23 +++++++++++++++++++++++
- pkgs/tools/archivers/unpkg/setup-hook.sh | 11 +++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 3 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/archivers/unpkg/default.nix
- create mode 100644 pkgs/tools/archivers/unpkg/setup-hook.sh
+ .../darwin/installApplication/default.nix     | 43 +++++++++++++++++++
+ pkgs/top-level/darwin-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/installApplication/default.nix
 
-diff --git a/pkgs/tools/archivers/unpkg/default.nix b/pkgs/tools/archivers/unpkg/default.nix
+diff --git a/pkgs/os-specific/darwin/installApplication/default.nix b/pkgs/os-specific/darwin/installApplication/default.nix
 new file mode 100644
-index 000000000000..acade0339c59
+index 000000000000..788890c0440e
 --- /dev/null
-+++ b/pkgs/tools/archivers/unpkg/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, stdenvNoCC, xar }:
++++ b/pkgs/os-specific/darwin/installApplication/default.nix
+@@ -0,0 +1,43 @@
++{ cpio, fetchurl, fixDarwinDylibNames, lib, stdenvNoCC, undmg, unpkg, unzip }:
++{ description, homepage, license, maintainers, pname, sha256, url, version }:
 +
 +stdenvNoCC.mkDerivation rec {
-+  pname = "unpkg";
-+  version = "0.1.0";
++  inherit pname version;
 +
-+  nativeBuildInputs = [ xar ];
-+  setupHook = ./setup-hook.sh;
++  nativeBuildInputs = [ cpio fixDarwinDylibNames undmg unpkg unzip ];
 +
-+  src = ./.;
++  sourceRoot = ".";
++  src = fetchurl {
++    name = builtins.replaceStrings [ "%20" ] [ "-" ] (builtins.head (builtins.match ".*/([^/]+)" url));
++    inherit url sha256;
++  };
++
++  phases = [ "unpackPhase" "installPhase" ];
 +
 +  installPhase = ''
-+    mkdir -p $out/bin
-+    ln -s $(command -v xar) $out/bin/xar
-+  '';
++      # .dmg files or compressed Applications
++      app=( ./*.app )
++      if [ ! -z "$app" ]; then
++        mkdir -p $out/Applications
++        mv -n "$app" $out/Applications/
++      fi
++
++      # .pkg files
++      if [ -d "./usr/local" ]; then
++        mv -n ./usr/local/* $out/
++      fi
++
++      if [ ! -L "./Applications" ] && [ -d "./Applications" ]; then
++        mkdir -p $out/Applications
++        mv -n ./Applications/*.app $out/Applications/
++      fi
++    '';
 +
 +  meta = with lib; {
-+    description = "Extract a pkg file";
-+    license = licenses.gpl3;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ spease ];
++    description = description;
++    homepage = homepage;
++    license = licenses."${license}";
++    maintainers = forEach maintainers (x: maintainers."${maintainer}");
++    platforms = platforms.darwin;
 +  };
 +}
-diff --git a/pkgs/tools/archivers/unpkg/setup-hook.sh b/pkgs/tools/archivers/unpkg/setup-hook.sh
-new file mode 100644
-index 000000000000..37acb9c45fc1
---- /dev/null
-+++ b/pkgs/tools/archivers/unpkg/setup-hook.sh
-@@ -0,0 +1,11 @@
-+unpackCmdHooks+=(_tryUnpackPkg)
-+_tryUnpackPkg() {
-+  if ! [[ "${curSrc}" =~ \.pkg$ ]]; then return 1; fi
-+  xar --dump-header -f "${curSrc}" | grep -q "^magic:\s\+[0-9a-z]\+\s\+(OK)$"
-+  [ $? -ne 0 ] && return 1
-+  xar -tf "${curSrc}" | grep -q "/Payload$"
-+  dir="$(mktemp -d)"
-+  xar -xf "${curSrc}" -C "${dir}"
-+  zcat ${dir}/*/Payload | cpio -idm --no-absolute-filenames
-+  rm -rf --preserve-root "${dir}"
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8f02e10d5f11..3b1a1d037119 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10773,6 +10773,8 @@ with pkgs;
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index 2e031e27307a..af6a998d442d 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -199,4 +199,6 @@ impure-cmds // appleSourcePackages // chooseLibs // {
  
-   undmg = callPackage ../tools/archivers/undmg { };
+   discrete-scroll = callPackage ../os-specific/darwin/discrete-scroll { };
  
-+  unpkg = callPackage ../tools/archivers/unpkg { };
++  installApplication = callPackage ../os-specific/darwin/installApplication {};
 +
-   unxar = callPackage ../tools/archivers/unxar { };
- 
-   uptimed = callPackage ../tools/system/uptimed { };
+ })
