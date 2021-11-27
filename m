@@ -1,34 +1,46 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] vscode-extensions.esbenp.prettier-vscode: 9.12.0 -> 9.13.0
-Date: Sat, 27 Nov 2021 02:38:29 +0000
-Message-ID: <147559.patch.0ab0470e38ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] syncplay: fix `TypeError` on Linux
+Date: Sat, 27 Nov 2021 02:38:30 +0000
+Message-ID: <147559.patch.04db6fa39a4b@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/0ab0470e38ff5311eb6690936c1696802fc8a160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/04db6fa39a4bb6364898fbda96fcedbed0b4e840
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b7efded2852c305db4d147c7c80810c7518ae0ab)
+(cherry picked from commit 0aa72aa8c28f54c7933eab37887375c6ace33906)
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/syncplay/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f252e39a3ee9..9ccf44befa96 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1132,8 +1132,8 @@ let
-         mktplcRef = {
-           name = "prettier-vscode";
-           publisher = "esbenp";
--          version = "9.12.0";
--          sha256 = "sha256-b7EaYYJNZQBqhyKJ04tytmD9DDRcvA68HTo5JHTr9Fo=";
-+          version = "9.13.0";
-+          sha256 = "sha256-Iqz1O6odSzAfojCgGDwDA1YtnWU5Ei7vx9Qt25/1SLw=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/esbenp.prettier-vscode/changelog";
+diff --git a/pkgs/applications/networking/syncplay/default.nix b/pkgs/applications/networking/syncplay/default.nix
+index 367e9bb7089a..306822d74e7b 100644
+--- a/pkgs/applications/networking/syncplay/default.nix
++++ b/pkgs/applications/networking/syncplay/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchFromGitHub
+ , buildPythonApplication
++, fetchpatch
+ , pyside6
+ , twisted
+ , certifi
+@@ -23,6 +24,14 @@ buildPythonApplication rec {
+     sha256 = "sha256-Te81yOv3D6M6aMfC5XrM6/I6BlMdlY1yRk1RRJa9Mxg=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-typeerror.patch";
++      url = "https://github.com/Syncplay/syncplay/commit/b62b038cdf58c54205987dfc52ebf228505ad03b.patch";
++      hash = "sha256-pSP33Qn1I+nJBW8T1E1tSJKRh5OnZMRsbU+jr5z4u7c=";
++    })
++  ];
++
+   buildInputs = lib.optionals enableGUI [ (if stdenv.isLinux then qt6.qtwayland else qt6.qtbase) ];
+   propagatedBuildInputs = [ twisted certifi ]
+     ++ twisted.optional-dependencies.tls
