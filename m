@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildRustPackage` needs improving or replacing - abuse of fixed-output derivations, etc.
-Date: Sat, 28 Aug 2021 15:26:46 +0000
-Message-ID: <89563.c907641850@nixpkgs.nixlore.dev>
-In-Reply-To: <89563@nixpkgs.nixlore.dev>
-References: <89563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Lokalize: Init at 19.12.3
+Date: Sat, 27 Nov 2021 18:39:30 +0000
+Message-ID: <89743.c980782844@nixpkgs.nixlore.dev>
+In-Reply-To: <89743@nixpkgs.nixlore.dev>
+References: <89743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89563#issuecomment-907641850
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89743#issuecomment-980782844
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+It appears to me that lokalize 21.08.3 is now available in nixpkgs. Please reopen or resubmit if that's now what you're looking for.
