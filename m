@@ -1,38 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdu: 5.10.1 -> 5.11.0
-Date: Sat, 27 Nov 2021 08:25:59 +0000
-Message-ID: <147573.patch.7ae23b2ffc15@nixpkgs.nixlore.dev>
-In-Reply-To: <147573@nixpkgs.nixlore.dev>
-References: <147573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] memtest86-efi: 8.4 -> 9.3.1000
+Date: Sat, 27 Nov 2021 08:26:40 +0000
+Message-ID: <147574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147573/commits/7ae23b2ffc159bcc295c62ba89c89a1db94d39cc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147574
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/gdu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
-index d9c3bc3338f1..d5bcdb6f0806 100644
---- a/pkgs/tools/system/gdu/default.nix
-+++ b/pkgs/tools/system/gdu/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "gdu";
--  version = "5.10.1";
-+  version = "5.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "dundee";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-vBsjCSbgVo2kQJLB/ZyAG2F+80mVA3UF2RN+O0YQbhs=";
-+    sha256 = "sha256-GOZms7kYAWQ0VBr8p3RjsQvKXN+lkP9ytHta/Fgln0c=";
-   };
- 
-   vendorSha256 = "0ls0pw1m6hy203cdkmp9847h2fmvc4hjkv5x2v6r7516cqbs25ac";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147574
+base-commit: fe3e7ef66c3b774fd194ae275ce1ac9cb71b13e5
