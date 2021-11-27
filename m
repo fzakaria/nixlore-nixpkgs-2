@@ -1,67 +1,117 @@
 From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] openjfx17: fix building with webkit
-Date: Sat, 27 Nov 2021 02:37:41 +0000
-Message-ID: <147559.patch.2bc6602211df@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] bluej: 5.0.3 -> 5.1.0
+Date: Sat, 27 Nov 2021 02:37:42 +0000
+Message-ID: <147559.patch.cfb827885fde@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/2bc6602211df94b6daa9451b5323815806678951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/cfb827885fdeda16a4366c383fca7765682860a6
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cf69135539e3388badf036dc30952a1f82bac2d5)
+https://bluej.org/versions.html
+(cherry picked from commit ef8929e62cba1a7289161f23a8a1e4cd0651623b)
 ---
- .../compilers/openjdk/openjfx/17.nix            | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/bluej/default.nix | 37 ++++++++-------------
+ pkgs/top-level/all-packages.nix             |  5 ++-
+ 2 files changed, 18 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/17.nix b/pkgs/development/compilers/openjdk/openjfx/17.nix
-index febbff49537b..a6300c385812 100644
---- a/pkgs/development/compilers/openjdk/openjfx/17.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/17.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchFromGitHub, writeText, openjdk17_headless, gradle_7
- , pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib
--, ffmpeg_4-headless, python3, ruby, icu68
-+, ffmpeg_4-headless, python3, ruby, icu71, fetchurl, runCommand
- , withMedia ? true
- , withWebKit ? false
- }:
-@@ -14,6 +14,18 @@ let
-     java = openjdk17_headless;
-   });
+diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
+index a78cc65aa210..511928d14353 100644
+--- a/pkgs/applications/editors/bluej/default.nix
++++ b/pkgs/applications/editors/bluej/default.nix
+@@ -1,21 +1,22 @@
+-{ lib, stdenv, fetchurl, jdk, glib, wrapGAppsHook }:
++{ lib, stdenv, fetchurl, openjdk, glib, wrapGAppsHook }:
  
-+  dashed-icu-version = lib.concatStringsSep "-" (lib.splitString "." (lib.getVersion icu71));
-+  underscored-icu-version = lib.concatStringsSep "_" (lib.splitString "." (lib.getVersion icu71));
-+  icu-data = fetchurl {
-+    url = "https://github.com/unicode-org/icu/releases/download/release-${dashed-icu-version}/icu4c-${underscored-icu-version}-data-bin-l.zip";
-+    hash = "sha256-pVWIy0BkICsthA5mxhR9SJQHleMNnaEcGl/AaLi5qZM=";
-+  };
+ stdenv.mkDerivation rec {
+   pname = "bluej";
+-  version = "5.0.3";
++  version = "5.1.0";
+ 
+   src = fetchurl {
+     # We use the deb here. First instinct might be to go for the "generic" JAR
+     # download, but that is actually a graphical installer that is much harder
+     # to unpack than the deb.
+     url = "https://www.bluej.org/download/files/BlueJ-linux-${builtins.replaceStrings ["."] [""] version}.deb";
+-    sha256 = "sha256-OarqmptxZc7xEEYeoCVqHXkAvfzfSYx5nUp/iWPyoqw=";
++    sha256 = "sha256-tOb15wU9OjUt0D8l/JkaGYj84L7HV4FUnQQB5cRAxG0=";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook ];
+   buildInputs = [ glib ];
+ 
+   sourceRoot = ".";
 +
-+  fakeRepository = runCommand "icu-data-repository" {} ''
-+    mkdir -p $out/download/release-${dashed-icu-version}
-+    cp ${icu-data} $out/download/release-${dashed-icu-version}/icu4c-${underscored-icu-version}-data-bin-l.zip
-+  '';
-+
-   makePackage = args: stdenv.mkDerivation ({
-     version = "${major}${update}${build}";
- 
-@@ -24,7 +36,7 @@ let
-       sha256 = "sha256-9VfXk2EfMebMyVKPohPRP2QXRFf8XemUtfY0JtBCHyw=";
-     };
- 
--    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
-+    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu71 ];
-     nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python3 ruby ];
- 
-     dontUseCmakeConfigure = true;
-@@ -71,6 +83,7 @@ in makePackage {
-   gradleProperties = ''
-     COMPILE_MEDIA = ${lib.boolToString withMedia}
-     COMPILE_WEBKIT = ${lib.boolToString withWebKit}
-+    ${lib.optionalString withWebKit "icuRepositoryURL = file://${fakeRepository}"}
+   preUnpack = ''
+     unpackCmdHooks+=(_tryDebData)
+     _tryDebData() {
+@@ -26,39 +27,29 @@ stdenv.mkDerivation rec {
+     }
    '';
  
-   preBuild = ''
++  dontWrapGApps = true;
++
+   installPhase = ''
+     runHook preInstall
+ 
+-    if [ -n "$prefix" ]; then
+-        mkdir -p "$prefix"
+-    fi
++    mkdir -p $out
++    cp -r usr/* $out
+ 
+-    mkdir -p "$out"
+-
+-    if shopt -q dotglob; then dotglobOpt=$?; else dotglobOpt=$?; fi
+-    shopt -s dotglob
+-    for file in usr/*; do
+-      cp -R "$file" "$out"
+-    done
+-    if (( !dotglobOpt )); then shopt -u dotglob; fi
++    makeWrapper ${openjdk}/bin/java $out/bin/bluej \
++      "''${gappsWrapperArgs[@]}" \
++      --add-flags "-Dawt.useSystemAAFontSettings=on -Xmx512M \
++                   --add-opens javafx.graphics/com.sun.glass.ui=ALL-UNNAMED \
++                   -jar $out/share/bluej/bluej.jar"
+ 
+     runHook postInstall
+   '';
+ 
+-  dontWrapGApps = true;
+-
+-  preFixup = ''
+-    makeWrapper ${jdk}/bin/java $out/bin/bluej \
+-      "''${gappsWrapperArgs[@]}" \
+-      --add-flags "-Djavafx.embed.singleThread=true -Dawt.useSystemAAFontSettings=on -Xmx512M -cp $out/share/bluej/bluej.jar bluej.Boot"
+-  '';
+-
+   meta = with lib; {
+     description = "A simple integrated development environment for Java";
+     homepage = "https://www.bluej.org/";
+     sourceProvenance = with sourceTypes; [ binaryBytecode ];
+     license = licenses.gpl2ClasspathPlus;
+     maintainers = with maintainers; [ chvp ];
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 165ec4090863..451939f1c24e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29522,7 +29522,10 @@ with pkgs;
+   };
+ 
+   bluej = callPackage ../applications/editors/bluej {
+-    jdk = jetbrains.jdk;
++    openjdk = openjdk17.override {
++      enableJavaFX = true;
++      openjfx = openjfx17.override { withWebKit = true; };
++    };
+   };
+ 
+   bluejeans-gui = callPackage ../applications/networking/instant-messengers/bluejeans { };
