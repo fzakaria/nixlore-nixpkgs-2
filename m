@@ -1,26 +1,77 @@
 From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: move overriden stdenv in closure
-Date: Sat, 27 Nov 2021 11:27:22 +0000
-Message-ID: <147544.c980543782@nixpkgs.nixlore.dev>
+Date: Sat, 27 Nov 2021 11:31:12 +0000
+Message-ID: <147544.c980544199@nixpkgs.nixlore.dev>
 In-Reply-To: <147544@nixpkgs.nixlore.dev>
 References: <147544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147544#issuecomment-980543782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147544#issuecomment-980544199
 X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with this patch, `env NIX_PATH=nixpkgs=$HOME/Code/nix/nixpkgs nix-build -E 'with import<nixpkgs> {}; enableDebugging pkgs.emacs'` starts building for me.
-The other derivation that I used to build before the breakage does not however,
+actually, with the above setup firefox fails, but emacs does not:
 ```
-env NIX_PATH=nixpkgs=$HOME/Code/nix/nixpkgs nix-build -E 'with import<nixpkgs> {}; enableDebugging(firefox.overrideAttrs (old: rec {  name = "myfirefox"; }))'
+env NIX_PATH=nixpkgs=$HOME/Code/nix/nixpkgs nix-build --show-trace -E 'with import<nixpkgs> {}; enableDebugging pkgs.firefox'
 error: 'wrapper' at /home/rski/Code/nix/nixpkgs/pkgs/applications/networking/browsers/firefox/wrapper.nix:23:5 called with unexpected argument 'stdenv'
 
-       at /home/rski/Code/nix/nixpkgs/lib/customisation.nix:79:63:
+       at /home/rski/Code/nix/nixpkgs/lib/customisation.nix:69:16:
 
+           68|     let
+           69|       result = f origArgs;
+             |                ^
+           70|
+
+       … while evaluating 'makeOverridable'
+
+       at /home/rski/Code/nix/nixpkgs/lib/customisation.nix:67:24:
+
+           66|   */
+           67|   makeOverridable = f: origArgs:
+             |                        ^
+           68|     let
+
+       … from call site
+
+       at /home/rski/Code/nix/nixpkgs/lib/customisation.nix:77:41:
+
+           76|       # Re-call the function but with different arguments
+           77|       overrideArgs = copyArgs (newArgs: makeOverridable f (overrideWith newArgs));
+             |                                         ^
            78|       # Change the result of the function call by applying g to it
-           79|       overrideResult = g: makeOverridable (copyArgs (args: g (f args))) origArgs;
-```
-I used to use this kind of thing to set separateDebugInfo and meta.outputsToInstall. This is with nix2.4 and nixpkgs@d4839a7e572f5ada860ad3b7f0d2d76ebb860ffb + this PR
+
+       … while evaluating anonymous lambda
+
+       at /home/rski/Code/nix/nixpkgs/lib/customisation.nix:77:32:
+
+           76|       # Re-call the function but with different arguments
+           77|       overrideArgs = copyArgs (newArgs: makeOverridable f (overrideWith newArgs));
+             |                                ^
+           78|       # Change the result of the function call by applying g to it
+
+       … from call site
+
+       at /home/rski/Code/nix/nixpkgs/pkgs/top-level/all-packages.nix:762:26:
+
+          761|   # intended to be used like nix-build -E 'with import <nixpkgs> {}; enableDebugging fooPackage'
+          762|   enableDebugging = pkg: pkg.override { stdenv = stdenvAdapters.keepDebugInfo pkg.stdenv; };
+             |                          ^
+          763|
+
+       … while evaluating 'enableDebugging'
+
+       at /home/rski/Code/nix/nixpkgs/pkgs/top-level/all-packages.nix:762:21:
+
+          761|   # intended to be used like nix-build -E 'with import <nixpkgs> {}; enableDebugging fooPackage'
+          762|   enableDebugging = pkg: pkg.override { stdenv = stdenvAdapters.keepDebugInfo pkg.stdenv; };
+             |                     ^
+          763|
+
+       … from call site
+
+       at «string»:1:26:
+
+            1| with import<nixpkgs> {}; enableDebugging pkgs.firefox
+            ```
