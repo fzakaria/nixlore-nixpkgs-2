@@ -1,66 +1,124 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] haskellPackages: ghcWithPackages needs buildHaskellPackages scope
-Date: Sat, 27 Nov 2021 02:39:12 +0000
-Message-ID: <147559.patch.119e81ec259b@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] linux_6_2: drop
+Date: Sat, 27 Nov 2021 02:39:13 +0000
+Message-ID: <147559.patch.10d5a682701d@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/119e81ec259b81583da60a006428fe569d12f01d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/10d5a682701d1bfd16e62459026d0df54cc3d314
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ghc and also ghcWithPackages (when taken from a haskell package set) are
-a bit weird—in the same way stdenv is: ghc is actually from
-buildPackages (pkgsBuildHost) wheras the main package set belongs to
-pkgsHostTarget. ghc (and stdenv) is included in the package set due to
-its special relation to the set: it is built by that ghc, so constituted
-by the compiler in a manner of speaking.
+EOL
 
-For ghc this works in a straightforward way: It is packaged
-independently from the haskell package sets and passed to
-make-package-set.nix to create the different sets we expose.
-With ghcWithPackages an error crept in, though: Since it needs to
-receive the haskellPackages fix point (and thus can't be instantiated
-before the package set), it is defined in make-package-set.nix. Here it
-was neglected to make sure that it also has the same scope as ghc, i.e.
-buildHaskellPackages/buildPackages: Otherwise the shell the wrapper
-scripts use to invoke ghc (originally from buildPackages) would be from
-pkgsHostTarget—in the cross case, the wrapper scripts would be
-executable by neither host nor build platform. We want them to work on
-the build platform, though.
-
-Note that this creates a weird mismatch where it is hard to see which of
-the alternatives would be more natural: ghcWithPackages and
-ghcWithHoogle now use packages from the package set they are a member
-of, but have *-ghc and hoogle executables that are executable on the
-build platform. This works because ghc originates from buildPackages (as
-discussed) and hoogleWithPackages is taken from buildHaskellPackages.
-This does imply though that while set.ghcWithHoogle will be executable
-on the build platform, set.hoogleWithPackages will be executable on the
-host platform—both will use the fix point of set for the package
-selector function. This is maybe a confusing asymmetry, but it seems
-like a valid use case to cross-compile a hoogle instance. Most
-development tools use ghcWithHoogle (or equivalent), so that use case is
-covered as well in principle.
-
-(cherry picked from commit 391a9612d81f6ad76fae37c93a160471a947b9da)
+(cherry picked from commit 9fa0644d602e08cb377ad1672498ba2d88457d88)
 ---
- pkgs/development/haskell-modules/make-package-set.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/linux-6.2.nix | 18 ------------------
+ pkgs/os-specific/linux/zfs/stable.nix       |  5 +----
+ pkgs/os-specific/linux/zfs/unstable.nix     |  5 +----
+ pkgs/top-level/linux-kernels.nix            | 12 ++----------
+ 4 files changed, 4 insertions(+), 36 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/kernel/linux-6.2.nix
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index 7104a2164af3..e7a77e3474cc 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -281,7 +281,7 @@ in package-set { inherit pkgs lib callPackage; } self // {
-     # GHC is setup with a package database with all the specified Haskell packages.
-     #
-     # ghcWithPackages :: (HaskellPkgSet -> [ HaskellPkg ]) -> Derivation
--    ghcWithPackages = self.callPackage ./with-packages-wrapper.nix {
-+    ghcWithPackages = buildHaskellPackages.callPackage ./with-packages-wrapper.nix {
-       haskellPackages = self;
+diff --git a/pkgs/os-specific/linux/kernel/linux-6.2.nix b/pkgs/os-specific/linux/kernel/linux-6.2.nix
+deleted file mode 100644
+index c9429bfde1fb..000000000000
+--- a/pkgs/os-specific/linux/kernel/linux-6.2.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{ lib, buildPackages, fetchurl, perl, buildLinux, nixosTests, ... } @ args:
+-
+-with lib;
+-
+-buildLinux (args // rec {
+-  version = "6.2.16";
+-
+-  # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+-  modDirVersion = versions.pad 3 version;
+-
+-  # branchVersion needs to be x.y
+-  extraMeta.branch = versions.majorMinor version;
+-
+-  src = fetchurl {
+-    url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
+-    sha256 = "04w76lfkfiq7z4dl3cnq6yiqmiwjayhw3n7n81hv8d3919w0vzq6";
+-  };
+-} // (args.argsOverride or { }))
+diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
+index 25fa96b9b6e5..9a46e3d66b78 100644
+--- a/pkgs/os-specific/linux/zfs/stable.nix
++++ b/pkgs/os-specific/linux/zfs/stable.nix
+@@ -14,10 +14,7 @@ callPackage ./generic.nix args {
+     if stdenv'.isx86_64
+     then kernel.kernelOlder "6.3"
+     else kernel.kernelOlder "6.2";
+-  latestCompatibleLinuxPackages =
+-    if stdenv'.isx86_64
+-    then linuxKernel.packages.linux_6_2
+-    else linuxKernel.packages.linux_6_1;
++  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_1;
+ 
+   # this package should point to the latest release.
+   version = "2.1.11";
+diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+index 3953b5ed8d93..b8cf789e8ffa 100644
+--- a/pkgs/os-specific/linux/zfs/unstable.nix
++++ b/pkgs/os-specific/linux/zfs/unstable.nix
+@@ -16,10 +16,7 @@ callPackage ./generic.nix args {
+   kernelCompatible = if stdenv'.isx86_64
+     then kernel.kernelOlder "6.3"
+     else kernel.kernelOlder "6.2";
+-  latestCompatibleLinuxPackages =
+-    if stdenv'.isx86_64
+-    then linuxKernel.packages.linux_6_2
+-    else linuxKernel.packages.linux_6_1;
++  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_1;
+ 
+   # this package should point to a version / git revision compatible with the latest kernel release
+   # IMPORTANT: Always use a tagged release candidate or commits from the
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index f12228b2933d..a602c2447fb3 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -183,15 +183,6 @@ in {
+       ];
      };
  
+-    linux_6_2 = callPackage ../os-specific/linux/kernel/linux-6.2.nix {
+-      kernelPatches = [
+-        kernelPatches.bridge_stp_helper
+-        kernelPatches.request_key_helper
+-        kernelPatches.make-maple-state-reusable-after-mas_empty_area
+-        kernelPatches.fix-em-ice-bonding
+-      ];
+-    };
+-
+     linux_6_3 = callPackage ../os-specific/linux/kernel/linux-6.3.nix {
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+@@ -282,6 +273,7 @@ in {
+     linux_5_18 = throw "linux 5.18 was removed because it has reached its end of life upstream";
+     linux_5_19 = throw "linux 5.19 was removed because it has reached its end of life upstream";
+     linux_6_0 = throw "linux 6.0 was removed because it has reached its end of life upstream";
++    linux_6_2 = throw "linux 6.2 was removed because it has reached its end of life upstream";
+ 
+     linux_xanmod_tt = throw "linux_xanmod_tt was removed because upstream no longer offers this option";
+ 
+@@ -581,13 +573,13 @@ in {
+     linux_5_10 = recurseIntoAttrs (packagesFor kernels.linux_5_10);
+     linux_5_15 = recurseIntoAttrs (packagesFor kernels.linux_5_15);
+     linux_6_1 = recurseIntoAttrs (packagesFor kernels.linux_6_1);
+-    linux_6_2 = recurseIntoAttrs (packagesFor kernels.linux_6_2);
+     linux_6_3 = recurseIntoAttrs (packagesFor kernels.linux_6_3);
+   } // lib.optionalAttrs config.allowAliases {
+     linux_4_9 = throw "linux 4.9 was removed because it will reach its end of life within 22.11"; # Added 2022-11-08
+     linux_5_18 = throw "linux 5.18 was removed because it reached its end of life upstream"; # Added 2022-09-17
+     linux_5_19 = throw "linux 5.19 was removed because it reached its end of life upstream"; # Added 2022-11-01
+     linux_6_0 = throw "linux 6.0 was removed because it reached its end of life upstream"; # Added 2023-01-20
++    linux_6_2 = throw "linux 6.2 was removed because it reached its end of life upstream"; # Added 2023-05-26
+   };
+ 
+   rtPackages = {
