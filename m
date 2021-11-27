@@ -1,39 +1,67 @@
-From: "noisersup" <patryk@kwiatek.xyz>
+From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] ferretdb: 1.2.0 -> 1.2.1
-Date: Sat, 27 Nov 2021 02:37:40 +0000
-Message-ID: <147559.patch.be5b4ac9060a@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] openjfx17: fix building with webkit
+Date: Sat, 27 Nov 2021 02:37:41 +0000
+Message-ID: <147559.patch.2bc6602211df@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/be5b4ac9060ab4820f00b9dfd28f064988d29f43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/2bc6602211df94b6daa9451b5323815806678951
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22224846c42811fc67509e95acf47e4f5b51a76c)
+(cherry picked from commit cf69135539e3388badf036dc30952a1f82bac2d5)
 ---
- pkgs/servers/nosql/ferretdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../compilers/openjdk/openjfx/17.nix            | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
-index 27dfa3d2ae03..c7c0bdfe8704 100644
---- a/pkgs/servers/nosql/ferretdb/default.nix
-+++ b/pkgs/servers/nosql/ferretdb/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/compilers/openjdk/openjfx/17.nix b/pkgs/development/compilers/openjdk/openjfx/17.nix
+index febbff49537b..a6300c385812 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/17.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/17.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchFromGitHub, writeText, openjdk17_headless, gradle_7
+ , pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib
+-, ffmpeg_4-headless, python3, ruby, icu68
++, ffmpeg_4-headless, python3, ruby, icu71, fetchurl, runCommand
+ , withMedia ? true
+ , withWebKit ? false
+ }:
+@@ -14,6 +14,18 @@ let
+     java = openjdk17_headless;
+   });
  
- buildGoModule rec {
-   pname = "ferretdb";
--  version = "1.2.0";
-+  version = "1.2.1";
++  dashed-icu-version = lib.concatStringsSep "-" (lib.splitString "." (lib.getVersion icu71));
++  underscored-icu-version = lib.concatStringsSep "_" (lib.splitString "." (lib.getVersion icu71));
++  icu-data = fetchurl {
++    url = "https://github.com/unicode-org/icu/releases/download/release-${dashed-icu-version}/icu4c-${underscored-icu-version}-data-bin-l.zip";
++    hash = "sha256-pVWIy0BkICsthA5mxhR9SJQHleMNnaEcGl/AaLi5qZM=";
++  };
++
++  fakeRepository = runCommand "icu-data-repository" {} ''
++    mkdir -p $out/download/release-${dashed-icu-version}
++    cp ${icu-data} $out/download/release-${dashed-icu-version}/icu4c-${underscored-icu-version}-data-bin-l.zip
++  '';
++
+   makePackage = args: stdenv.mkDerivation ({
+     version = "${major}${update}${build}";
  
-   src = fetchFromGitHub {
-     owner = "FerretDB";
-     repo = "FerretDB";
-     rev = "v${version}";
--    sha256 = "sha256-m22NoeohM/rb43xOyWaGEc9P32FAhxZ5J2c706qJf4Y=";
-+    sha256 = "sha256-j3gEC4/i+C35P8wf/A9lA5rnUB669/J+GpN/iiyjSlU=";
-   };
+@@ -24,7 +36,7 @@ let
+       sha256 = "sha256-9VfXk2EfMebMyVKPohPRP2QXRFf8XemUtfY0JtBCHyw=";
+     };
  
-   postPatch = ''
+-    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
++    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu71 ];
+     nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python3 ruby ];
+ 
+     dontUseCmakeConfigure = true;
+@@ -71,6 +83,7 @@ in makePackage {
+   gradleProperties = ''
+     COMPILE_MEDIA = ${lib.boolToString withMedia}
+     COMPILE_WEBKIT = ${lib.boolToString withWebKit}
++    ${lib.optionalString withWebKit "icuRepositoryURL = file://${fakeRepository}"}
+   '';
+ 
+   preBuild = ''
