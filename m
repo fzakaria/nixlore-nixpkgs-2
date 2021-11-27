@@ -1,39 +1,108 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] pynitrokey: 0.4.36 -> 0.4.37
-Date: Sat, 27 Nov 2021 02:38:10 +0000
-Message-ID: <147559.patch.04a15cb807f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] memento: init at v1.1.0
+Date: Sat, 27 Nov 2021 02:38:11 +0000
+Message-ID: <147559.patch.83c738b00b0c@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/04a15cb807f492dc4d935ce3b115504391be0386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/83c738b00b0c6e60b1eb28c10621d1762fc5ca10
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Nitrokey/pynitrokey/releases/tag/v0.4.37
-(cherry picked from commit 266471ac2da94b6c7e34d2f2119c448c7195386c)
----
- pkgs/tools/security/pynitrokey/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+a reader with kanji reading
 
-diff --git a/pkgs/tools/security/pynitrokey/default.nix b/pkgs/tools/security/pynitrokey/default.nix
-index dfd9454400fc..6727101d3fe7 100644
---- a/pkgs/tools/security/pynitrokey/default.nix
-+++ b/pkgs/tools/security/pynitrokey/default.nix
-@@ -4,12 +4,12 @@ with python3Packages;
+There is an optional manga-ocr dependency that I would like to support
+but in a second time see https://github.com/ripose-jp/Memento/issues/159
+
+(cherry picked from commit 1f008595bacd4310d06c82a2ddb180c465aa966d)
+---
+ pkgs/applications/video/memento/default.nix | 63 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/applications/video/memento/default.nix
+
+diff --git a/pkgs/applications/video/memento/default.nix b/pkgs/applications/video/memento/default.nix
+new file mode 100644
+index 000000000000..fabcc84fef3a
+--- /dev/null
++++ b/pkgs/applications/video/memento/default.nix
+@@ -0,0 +1,63 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, qtbase
++, qtx11extras ? null # qt5 only
++, wrapQtAppsHook
++
++# before that => zeal
++, sqlite
++, json_c
++, mecab
++, libzip
++, mpv
++, yt-dlp
++# optional
++, makeWrapper}:
++
++let
++  isQt5 = lib.versions.major qtbase.version == "5";
++
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "memento";
++  version = "v1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "ripose-jp";
++    repo = "Memento";
++    rev = finalAttrs.version;
++    hash = "sha256-29AzQ+Z2PNs65Tvmt2Z5Ra2G3Yhm4LVBpAqvnSsnE0Y=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    makeWrapper
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qtbase
++    sqlite
++    json_c
++    libzip
++    mecab
++  ] ++ lib.optionals isQt5 [ qtx11extras ];
++
++  propagatedBuildInputs = [ mpv  ];
++
++  preFixup = ''
++     wrapProgram "$out/bin/memento" \
++       --prefix PATH : "${yt-dlp}/bin" \
++  '';
++
++  meta = with lib; {
++    description = "An mpv-based video player for studying Japanese";
++    homepage = "https://ripose-jp.github.io/Memento/";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ teto ];
++    platforms = platforms.linux;
++  };
++})
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed0d410cd696..7ad7abb1e537 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32637,6 +32637,8 @@ with pkgs;
  
- buildPythonApplication rec {
-   pname = "pynitrokey";
--  version = "0.4.36";
-+  version = "0.4.37";
-   format = "flit";
+   mailspring = callPackage ../applications/networking/mailreaders/mailspring { };
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Y+6T1iUp9TVYbAjpXVHozC6WT061r0VYv/ifu8lcN6E=";
-+    hash = "sha256-KoZym1b+E0P3kRt0PTm9wCX4nO31isDIwEq38xMgDDU=";
-   };
++  memento = libsForQt5.callPackage ../applications/video/memento { };
++
+   mm = callPackage ../applications/networking/instant-messengers/mm { };
  
-   propagatedBuildInputs = [
+   mm-common = callPackage ../development/libraries/mm-common { };
