@@ -1,19 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild switch` crashes/quits DE/WM
-Date: Sat, 27 Nov 2021 18:40:28 +0000
-Message-ID: <146727.c980782961@nixpkgs.nixlore.dev>
-In-Reply-To: <146727@nixpkgs.nixlore.dev>
-References: <146727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpplint: 1.5.1 -> 1.5.5
+Date: Sat, 27 Nov 2021 23:17:20 +0000
+Message-ID: <147004.merged.1638055040@nixpkgs.nixlore.dev>
+In-Reply-To: <147004@nixpkgs.nixlore.dev>
+References: <147004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146727#issuecomment-980782961
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147004
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > people just seemed to have lived with the issues on unstable
-> 
-> That's something I find really strange... No idea why there where so few reports :o (maybe it doesn't affect KDE/Gnome (as much), people didn't want to open a bug report without additional information, or most did indeed just live with it).
-
-I'm in that part of people.
+Merged into master as 509e54103a3e6505e2ebe94622d3ff191d70749d.
