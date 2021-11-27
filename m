@@ -1,50 +1,17 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] org-packages 2021-11-26
-Date: Sat, 27 Nov 2021 02:58:35 +0000
-Message-ID: <147561.patch.a525c15d83ae@nixpkgs.nixlore.dev>
-In-Reply-To: <147561@nixpkgs.nixlore.dev>
-References: <147561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grub2: switch to release tarball & fix cross shebang
+Date: Sat, 27 Nov 2021 03:05:46 +0000
+Message-ID: <147560.c980492357@nixpkgs.nixlore.dev>
+In-Reply-To: <147560@nixpkgs.nixlore.dev>
+References: <147560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147561/commits/a525c15d83ae6500c944f02220a7e6df9e5f4ace
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147560#issuecomment-980492357
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs/elisp-packages/org-generated.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+You could use archive.org URLs. The current version on archive.org is https://web.archive.org/web/20190925210108/http://translationproject.org/latest/grub/
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
-index 1e47b281736f..2c9b066d27c0 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
-@@ -4,10 +4,10 @@
-       elpaBuild {
-         pname = "org";
-         ename = "org";
--        version = "20210920";
-+        version = "20210929";
-         src = fetchurl {
--          url = "https://orgmode.org/elpa/org-20210920.tar";
--          sha256 = "01b44npf0rxq7c4ddygc3n3cv3h7afs41az0nfs67a5x7ag6c1jj";
-+          url = "https://orgmode.org/elpa/org-20210929.tar";
-+          sha256 = "1fxhxjy48jxvs16x7270c4qj6n4lm952sn7q369c88gbf2jqxis4";
-         };
-         packageRequires = [];
-         meta = {
-@@ -19,10 +19,10 @@
-       elpaBuild {
-         pname = "org-plus-contrib";
-         ename = "org-plus-contrib";
--        version = "20210920";
-+        version = "20210929";
-         src = fetchurl {
--          url = "https://orgmode.org/elpa/org-plus-contrib-20210920.tar";
--          sha256 = "1m376fnm8hrm83hgx4b0y21lzdrbxjp83bv45plvrjky44qfdwfn";
-+          url = "https://orgmode.org/elpa/org-plus-contrib-20210929.tar";
-+          sha256 = "0bn80kji2h423d39c0am2r3p2hwvdxs9rm31xa4810dff27ihxb1";
-         };
-         packageRequires = [];
-         meta = {
+It's the best stopgap I can think of, the alternative would be asking upstream whether a translation zip can be provided or checking where debian pulls it from and seeing if they already have something similar
