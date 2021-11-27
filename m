@@ -1,21 +1,21 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts-cjk: add missing serif font
-Date: Sat, 27 Nov 2021 04:13:15 +0000
-Message-ID: <145767.c980498590@nixpkgs.nixlore.dev>
-In-Reply-To: <145767@nixpkgs.nixlore.dev>
-References: <145767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httping: pull upstream fix for ncurses-6.3
+Date: Sat, 27 Nov 2021 19:02:39 +0000
+Message-ID: <145944.c980785846@nixpkgs.nixlore.dev>
+In-Reply-To: <145944@nixpkgs.nixlore.dev>
+References: <145944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145767#issuecomment-980498590
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145944#issuecomment-980785846
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Result of `nixpkgs-review pr 145944` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+  1 package built:
 
----
+- httping
 
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+I guess this works, but that github repo seems kinda strange. It's also strange that the 2.5 version is not advertised on the website...
