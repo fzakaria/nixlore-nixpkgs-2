@@ -1,46 +1,57 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] matrix-sdk-crypto-nodejs: reintroduce 0.1.0-beta.3
-Date: Sat, 27 Nov 2021 02:38:17 +0000
-Message-ID: <147559.patch.cc6e2950a71e@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] nixos/proxmox-image: fix qemu build failure
+Date: Sat, 27 Nov 2021 02:38:18 +0000
+Message-ID: <147559.patch.069de7d3deaf@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/cc6e2950a71e4cb0b037a4a27d2eb3b6d29013b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/069de7d3deafab651fd627c8f6d7e4c7b33087a2
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use in matrix-appservice-slack, matrix-appservice-discord & mjolnir
-
-(cherry picked from commit 83292811117d8079648988df23419fd01fbec729)
+(cherry picked from commit 6a20c1325880ff0f4d894fa4d008d901ceac4529)
 ---
- .../Cargo-beta.3.lock                         | 5564 +++++++++++++++
- .../Cargo-beta.6.lock                         | 6253 +++++++++++++++++
- .../matrix-sdk-crypto-nodejs/Cargo.lock       | 6253 -----------------
- .../matrix-sdk-crypto-nodejs/beta3.nix        |   13 +
- .../matrix-sdk-crypto-nodejs/default.nix      |   66 +-
- .../matrix-sdk-crypto-nodejs/generic.nix      |   60 +
- .../remove-duplicate-dependency.patch         |   55 +
- pkgs/top-level/all-packages.nix               |   13 +-
- 8 files changed, 11963 insertions(+), 6314 deletions(-)
- create mode 100644 pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo-beta.3.lock
- create mode 100644 pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo-beta.6.lock
- delete mode 100644 pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo.lock
- create mode 100644 pkgs/development/libraries/matrix-sdk-crypto-nodejs/beta3.nix
- create mode 100644 pkgs/development/libraries/matrix-sdk-crypto-nodejs/generic.nix
- create mode 100644 pkgs/development/libraries/matrix-sdk-crypto-nodejs/remove-duplicate-dependency.patch
+ nixos/modules/virtualisation/proxmox-image.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-[nixlore: this patch is 454166 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo-beta.3.lock b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo-beta.3.lock
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo-beta.6.lock b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo-beta.6.lock
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo.lock b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/Cargo.lock
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/beta3.nix b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/beta3.nix
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/default.nix b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/default.nix
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/generic.nix b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/generic.nix
-diff --git a/pkgs/development/libraries/matrix-sdk-crypto-nodejs/remove-duplicate-dependency.patch b/pkgs/development/libraries/matrix-sdk-crypto-nodejs/remove-duplicate-dependency.patch
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/cc6e2950a71e4cb0b037a4a27d2eb3b6d29013b7.patch
+diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
+index 82b33a341799..b5d4ecd02683 100644
+--- a/nixos/modules/virtualisation/proxmox-image.nix
++++ b/nixos/modules/virtualisation/proxmox-image.nix
+@@ -187,20 +187,20 @@ with lib;
+           guestAgentSupport = false;
+         }).overrideAttrs ( super: rec {
+ 
+-          version = "7.0.0";
++          version = "7.2.1";
+           src = pkgs.fetchurl {
+             url= "https://download.qemu.org/qemu-${version}.tar.xz";
+-            sha256 = "sha256-9rN1x5UfcoQCeYsLqrsthkeMpT1Eztvvq74cRr9G+Dk=";
++            sha256 = "sha256-jIVpms+dekOl/immTN1WNwsMLRrQdLr3CYqCTReq1zs=";
+           };
+           patches = [
+             # Proxmox' VMA tool is published as a particular patch upon QEMU
+             (pkgs.fetchpatch {
+               url =
+                 let
+-                  rev = "1976ca460796f28447b41e3618e5c1e234035dd5";
+-                  path = "debian/patches/pve/0026-PVE-Backup-add-vma-backup-format-code.patch";
++                  rev = "abb04bb6272c1202ca9face0827917552b9d06f6";
++                  path = "debian/patches/pve/0027-PVE-Backup-add-vma-backup-format-code.patch";
+                 in "https://git.proxmox.com/?p=pve-qemu.git;a=blob_plain;hb=${rev};f=${path}";
+-              hash = "sha256-2Dz+ceTwrcyYYxi76RtyY3v15/2pwGcDhFuoZWlgbjc=";
++              hash = "sha256-3d0HHdvaExCry6zcULnziYnWIAnn24vECkI4sjj2BMg=";
+             })
+ 
+             # Proxmox' VMA tool uses O_DIRECT which fails on tmpfs
+@@ -220,6 +220,7 @@ with lib;
+           ];
+ 
+           buildInputs = super.buildInputs ++ [ pkgs.libuuid ];
++          nativeBuildInputs = super.nativeBuildInputs ++ [ pkgs.perl ];
+ 
+         });
+       in
