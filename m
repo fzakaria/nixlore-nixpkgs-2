@@ -1,32 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixosTests.keymap.qwertz fails on aarch64-linux
-Date: Sat, 27 Nov 2021 18:12:03 +0000
-Message-ID: <147294.c980779295@nixpkgs.nixlore.dev>
-In-Reply-To: <147294@nixpkgs.nixlore.dev>
-References: <147294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [21.11] nixStable: 2.4 -> 2.3.16
+Date: Sat, 27 Nov 2021 18:15:08 +0000
+Message-ID: <147511.r817150968@nixpkgs.nixlore.dev>
+In-Reply-To: <147511@nixpkgs.nixlore.dev>
+References: <147511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147294#issuecomment-980779295
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147511#pullrequestreview-817150968
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it looks like its random which one symbol fails
+Approved.
 
-https://hydra.nixos.org/build/159750551/nixlog/8
-```
-machine # [   33.872518] root[1121]: testReader: FAIL: Expected '@|{[]}' but got 'q|{[]}'.
-```
+I don't see any good option besides moving forward with this. I can wait a bit before merging to let some others give their input, but having a Nix which requires experimental features in a stable OS release in order to function without buggy, surprising, or annoying behavior doesn't seem tenable.
 
-https://hydra.nixos.org/build/159733263/nixlog/17
-```
-machine # [   26.037142] root[1041]: testReader: FAIL: Expected '@|{[]}' but got '@|{[]0'.
-```
+I think, by the next release, we should have a few patch releases to help fix up the 2.4 line, and hopefully we can bump it by then. For now, I feel this is the best move.
 
-azerty fails sometimes too 
-https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.keymap.azerty.aarch64-linux
-https://hydra.nixos.org/build/159749753/nixlog/8
-```
-machine # [   30.188818] root[1143]: testReader: FAIL: Expected 'az' but got 'æ«'.
-```
+Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
