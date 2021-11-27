@@ -1,23 +1,19 @@
-From: "samm81" <samm81@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anki: 2.1.15 -> 2.1.40 (fixes #112849) [DRAFT for others to pick up]
-Date: Sat, 27 Nov 2021 04:08:13 +0000
-Message-ID: <112921.c980498079@nixpkgs.nixlore.dev>
+Date: Sat, 27 Nov 2021 04:37:31 +0000
+Message-ID: <112921.c980500855@nixpkgs.nixlore.dev>
 In-Reply-To: <112921@nixpkgs.nixlore.dev>
 References: <112921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112921#issuecomment-980498079
-X-GitHub-Login: samm81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112921#issuecomment-980500855
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nessdoor thank you for getting back to me so quickly - I downloaded and applied the patch, but am not sure where the entry point to the build is - `find . | grep \.nix' gives:
+@samm81 you can use one of the upstream entrypoints (shell scripts in the top directory and under `scripts`).
+Actually, this is a Bazel build, so you need to have Bazel available.
+You can see the build commands by reading the upstream entrypoints.
 
-```
-./nix/node/nixpkgs_node.nix
-./nix/rust/rustenv.nix
-./nixpkgs-tools.nix
-````
-
-none of which look like entry points
+There is no Nix-compliant entry point for the reason I mentioned. Bazel will perform the necessary Nix invocations on its own through the Tweag rules, therefore it needs to be run outside of a Nix builder (for now).
