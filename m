@@ -1,31 +1,15 @@
-From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] owncloud-client: mark darwin broken
-Date: Sat, 27 Nov 2021 02:37:49 +0000
-Message-ID: <147559.patch.8e46085919f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] Merge pull request #233985 from NixOS/backport-233823-to-release-23.05
+Date: Sat, 27 Nov 2021 02:37:50 +0000
+Message-ID: <147559.patch.4cecc10dce61@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/8e46085919f514f5fce2c1e634d78e15aadc54ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/4cecc10dce61732d82a44b915c25428a06f40004
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d4651a7cd100f73e3ff759dd4b29803812d196ec)
----
- pkgs/applications/networking/owncloud-client/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
-index 871853b8ca17..e3d7b28c3dcd 100644
---- a/pkgs/applications/networking/owncloud-client/default.nix
-+++ b/pkgs/applications/networking/owncloud-client/default.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://owncloud.org";
-     maintainers = with maintainers; [ qknight hellwolf ];
-     platforms = platforms.unix;
-+    broken = stdenv.isDarwin;
-     license = licenses.gpl2Plus;
-     changelog = "https://github.com/owncloud/client/releases/tag/v${version}";
-   };
+[nixlore: commit 4cecc10dce61732d82a44b915c25428a06f40004 is a merge and has no patch of its own.]
