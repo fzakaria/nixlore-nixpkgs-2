@@ -1,34 +1,34 @@
-From: "Travis Staton" <hello@travisstaton.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] raspberrypi-wireless-firmware: fix broken firmware symlink
-Date: Sat, 27 Nov 2021 02:38:00 +0000
-Message-ID: <147559.patch.2dd05e940502@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] libopenmpt: doCheck only if canExecute
+Date: Sat, 27 Nov 2021 02:38:01 +0000
+Message-ID: <147559.patch.38c09c61710e@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/2dd05e94050296797fd9a736c1cb8428b15a333b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/38c09c61710eb7b26243c25974ec531f35ccaf14
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f15d0ecc320439626ae7278ce7250d12efe08d4b)
----
- .../linux/firmware/raspberrypi-wireless/default.nix           | 4 ++++
- 1 file changed, 4 insertions(+)
+And optional -> optionals style for libpulseaudio
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-index d7bfff7fc0ae..126fd3dfc23c 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-@@ -37,6 +37,10 @@ stdenvNoCC.mkDerivation {
-     # Bluetooth firmware
-     cp -rv "$NIX_BUILD_TOP/bluez-firmware/broadcom/." "$out/lib/firmware/brcm"
+(cherry picked from commit 3e2f83136073490aa7ca188586cbe515604e919e)
+---
+ pkgs/development/libraries/audio/libopenmpt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/audio/libopenmpt/default.nix b/pkgs/development/libraries/audio/libopenmpt/default.nix
+index ec8c36c657fe..9b5839d1d122 100644
+--- a/pkgs/development/libraries/audio/libopenmpt/default.nix
++++ b/pkgs/development/libraries/audio/libopenmpt/default.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
  
-+    # brcmfmac43455-stdio.bin is a symlink to the non-existent path: ../cypress/cyfmac43455-stdio.bin.
-+    # See https://github.com/RPi-Distro/firmware-nonfree/issues/26
-+    ln -s "./cyfmac43455-sdio-standard.bin" "$out/lib/firmware/cypress/cyfmac43455-sdio.bin"
-+
-     runHook postInstall
-   '';
+   configureFlags = lib.optional (!usePulseAudio) "--without-pulseaudio";
  
+-  doCheck = true;
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 
+   postFixup = ''
+     moveToOutput share/doc $dev
