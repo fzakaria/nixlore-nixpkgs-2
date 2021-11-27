@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-node-exporter: 1.2.2 -> 1.3.0
-Date: Sat, 27 Nov 2021 23:36:11 +0000
-Message-ID: <147381.merged.1638056171@nixpkgs.nixlore.dev>
-In-Reply-To: <147381@nixpkgs.nixlore.dev>
-References: <147381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: relax dependencies
+Date: Sat, 27 Nov 2021 23:40:43 +0000
+Message-ID: <147483.rc757822315@nixpkgs.nixlore.dev>
+In-Reply-To: <147483.patch.670599a05aa7@nixpkgs.nixlore.dev>
+References: <147483@nixpkgs.nixlore.dev> <147483.patch.670599a05aa7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147381
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147483#discussion_r757822315
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e88d67cc86cc77d3dd113f56912fd42b3ea78cd7.
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -179,10 +179,13 @@ in with py.pkgs; buildPythonApplication rec {
+>  
+>    postPatch = ''
+>      substituteInPlace setup.py \
+> +      --replace "async_timeout==3.0.1" "async_timeout" \
+
+Looks very similar to my fix: https://github.com/Mic92/nixpkgs/commit/4bc1481d6d7bc9caa726f0c2bcc3978c95646f56
