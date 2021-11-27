@@ -1,38 +1,71 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] brave: 1.51.114 -> 1.51.118
-Date: Sat, 27 Nov 2021 02:38:02 +0000
-Message-ID: <147559.patch.1f69bc18e562@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] cyrus-sasl-xoauth2: init at 0.2
+Date: Sat, 27 Nov 2021 02:38:03 +0000
+Message-ID: <147559.patch.f432d56d3e3a@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/1f69bc18e5623a6a2188c92e1be18f2f13c515cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/f432d56d3e3a6bce5a0662f2be4d67f5742a1cee
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-51-118/487618/1
-(cherry picked from commit a20d08b87645313d19098c03b204dba5f0245835)
+(cherry picked from commit c8faadaf0b75e6af75b2f66705f3d6d8bbee03ca)
 ---
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/cyrus-sasl-xoauth2/default.nix  | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/libraries/cyrus-sasl-xoauth2/default.nix
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 3fc8d0eba422..e1fc1a4f456a 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -90,11 +90,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.51.114";
-+  version = "1.51.118";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-lykwmfGqH5VuWazEQuvTpD4ett4m+LCFmmxzjkULfmk=";
-+    sha256 = "sha256-/OrnB4M6oefZ2aG2rQst8H4UZ/7vAFzyqWsn9kerb9c=";
+diff --git a/pkgs/development/libraries/cyrus-sasl-xoauth2/default.nix b/pkgs/development/libraries/cyrus-sasl-xoauth2/default.nix
+new file mode 100644
+index 000000000000..bc81574a0cdf
+--- /dev/null
++++ b/pkgs/development/libraries/cyrus-sasl-xoauth2/default.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchFromGitHub, autoconf, libtool, automake, cyrus_sasl }:
++
++stdenv.mkDerivation rec {
++  pname = "cyrus-sasl-xoauth2";
++  version = "0.2";
++
++  src = fetchFromGitHub {
++    owner = "moriyoshi";
++    repo = "cyrus-sasl-xoauth2";
++    rev = "v${version}";
++    sha256 = "sha256-lI8uKtVxrziQ8q/Ss+QTgg1xTObZUTAzjL3MYmtwyd8=";
++  };
++
++  nativeBuildInputs = [ autoconf libtool automake ];
++
++  buildInputs = [ cyrus_sasl ];
++
++  preConfigure = "./autogen.sh";
++
++  configureFlags = [
++    "--with-cyrus-sasl=${placeholder "out"}"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/moriyoshi/cyrus-sasl-xoauth2";
++    description = "XOAUTH2 mechanism plugin for cyrus-sasl";
++    platforms = platforms.unix;
++    license = licenses.mit;
++    maintainers = with lib.maintainers; [ wentasah ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 451939f1c24e..fca6da4401e1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20068,6 +20068,8 @@ with pkgs;
+     libkrb5 = if stdenv.isFreeBSD then heimdal else libkrb5;
    };
  
-   dontConfigure = true;
++  cyrus-sasl-xoauth2 = callPackage ../development/libraries/cyrus-sasl-xoauth2 { };
++
+   # Make bdb5 the default as it is the last release under the custom
+   # bsd-like license
+   db = db5;
