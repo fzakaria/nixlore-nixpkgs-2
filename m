@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: add wrapGAppsHook fixing open/save GUI
-Date: Sat, 27 Nov 2021 23:46:26 +0000
-Message-ID: <147592.c980807435@nixpkgs.nixlore.dev>
-In-Reply-To: <147592@nixpkgs.nixlore.dev>
-References: <147592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] new packages
+Date: Sat, 27 Nov 2021 23:51:52 +0000
+Message-ID: <147621.merged.1638057112@nixpkgs.nixlore.dev>
+In-Reply-To: <147621@nixpkgs.nixlore.dev>
+References: <147621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147592#issuecomment-980807435
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147621
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What exactly happened when wireshark crashed? I may be wrong (since I'm not very much into QT and GTK internals), but adding `wrapGAppsHook` to a QT program seems odd to me (cc @jtojnar )
+Merged into master as cdc1f0f775f0023ae72b43f59f6429436aa2c5c8.
