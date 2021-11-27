@@ -1,41 +1,72 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/workflows/editorconfig.yml: Don't use GitHub API for PR diff.
-Date: Sat, 27 Nov 2021 20:07:22 +0000
-Message-ID: <147625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/workflows/editorconfig.yml: Don't use GitHub API for PR diff.
+Date: Sat, 27 Nov 2021 20:07:23 +0000
+Message-ID: <147625.patch.a6e493123cdb@nixpkgs.nixlore.dev>
+In-Reply-To: <147625@nixpkgs.nixlore.dev>
+References: <147625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147625/commits/a6e493123cdb85687b0d0ba7fd876a3eff734fc6
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This caused ratelimits for large PRs (reformatting PRs)
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147625
-base-commit: 33da2dcc496668974369e15667db2c47e2dde6b7
+ .github/workflows/editorconfig.yml | 33 ++++++++++++++----------------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
+
+diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
+index 4cd3a1dfa8e8..7433d03eea7d 100644
+--- a/.github/workflows/editorconfig.yml
++++ b/.github/workflows/editorconfig.yml
+@@ -13,33 +13,30 @@ jobs:
+     runs-on: ubuntu-latest
+     if: github.repository_owner == 'NixOS'
+     steps:
+-    - name: Get list of changed files from PR
+-      env:
+-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+-      run: |
+-        echo 'PR_DIFF<<EOF' >> $GITHUB_ENV
+-        gh api \
+-          repos/NixOS/nixpkgs/pulls/${{github.event.number}}/files --paginate \
+-          | jq '.[] | select(.status != "removed") | .filename' \
+-          >> $GITHUB_ENV
+-        echo 'EOF' >> $GITHUB_ENV
+     - uses: actions/checkout@v2
+-      with:
+-        # pull_request_target checks out the base branch by default
+-        ref: refs/pull/${{ github.event.pull_request.number }}/merge
+-      if: env.PR_DIFF
+     - uses: cachix/install-nix-action@v16
+-      if: env.PR_DIFF
+       with:
+         # nixpkgs commit is pinned so that it doesn't break
+         nix_path: nixpkgs=https://github.com/NixOS/nixpkgs/archive/f93ecc4f6bc60414d8b73dbdf615ceb6a2c604df.tar.gz
+     - name: install editorconfig-checker
+       run: nix-env -iA editorconfig-checker -f '<nixpkgs>'
+-      if: env.PR_DIFF
++    - name: Get list of changed files from PR
++      run: |
++        git fetch origin --depth 1 ${{ github.event.pull_request.head.sha }}
++        git checkout ${{ github.event.pull_request.head.sha }}
++
++        git fetch origin --depth 1 ${{ github.event.pull_request.base.sha }}
++        git checkout ${{ github.event.pull_request.base.sha }}
++
++        git fetch origin --depth 1 pull/${{ github.event.pull_request.number }}/merge
++        # check this out last as editorconfig should check this commit
++        git checkout FETCH_HEAD
++
++        # everything except --diff-filter=D (deleted)
++        git diff --diff-filter=ACMRTUXB --name-only ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }} > $HOME/changed_files
+     - name: Checking EditorConfig
+-      if: env.PR_DIFF
+       run: |
+-        echo "$PR_DIFF" | xargs editorconfig-checker -disable-indent-size
++        cat $HOME/changed_files | xargs -r editorconfig-checker -disable-indent-size
+     - if: ${{ failure() }}
+       run: |
+         echo "::error :: Hey! It looks like your changes don't follow our editorconfig settings. Read https://editorconfig.org/#download to configure your editor so you never see this error again."
