@@ -1,17 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild switch` crashes/quits DE/WM
-Date: Sat, 27 Nov 2021 16:37:11 +0000
-Message-ID: <146727.c980688040@nixpkgs.nixlore.dev>
-In-Reply-To: <146727@nixpkgs.nixlore.dev>
-References: <146727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus/systemd: Implement the extraFlags config option.
+Date: Sat, 27 Nov 2021 16:44:12 +0000
+Message-ID: <146653.c980694371@nixpkgs.nixlore.dev>
+In-Reply-To: <146653@nixpkgs.nixlore.dev>
+References: <146653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146727#issuecomment-980688040
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146653#issuecomment-980694371
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One is restarting too many graphical-related services (probably introduced by #141192)
-
-I finally had time to look at this and it is indeed caused by #141192 as I feared. I recommend to revert it ASAP: https://github.com/NixOS/nixpkgs/pull/147609
+@ofborg test prometheus-exporters
