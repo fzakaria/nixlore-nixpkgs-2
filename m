@@ -1,117 +1,15 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] bluej: 5.0.3 -> 5.1.0
-Date: Sat, 27 Nov 2021 02:37:42 +0000
-Message-ID: <147559.patch.cfb827885fde@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] Merge pull request #233971 from NixOS/backport-232391-to-release-23.05
+Date: Sat, 27 Nov 2021 02:37:43 +0000
+Message-ID: <147559.patch.bfc51647187e@nixpkgs.nixlore.dev>
 In-Reply-To: <147559@nixpkgs.nixlore.dev>
 References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/cfb827885fdeda16a4366c383fca7765682860a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559/commits/bfc51647187e1e9d15b54c3cb7fd610ad03b5f7d
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bluej.org/versions.html
-(cherry picked from commit ef8929e62cba1a7289161f23a8a1e4cd0651623b)
----
- pkgs/applications/editors/bluej/default.nix | 37 ++++++++-------------
- pkgs/top-level/all-packages.nix             |  5 ++-
- 2 files changed, 18 insertions(+), 24 deletions(-)
-
-diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
-index a78cc65aa210..511928d14353 100644
---- a/pkgs/applications/editors/bluej/default.nix
-+++ b/pkgs/applications/editors/bluej/default.nix
-@@ -1,21 +1,22 @@
--{ lib, stdenv, fetchurl, jdk, glib, wrapGAppsHook }:
-+{ lib, stdenv, fetchurl, openjdk, glib, wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "bluej";
--  version = "5.0.3";
-+  version = "5.1.0";
- 
-   src = fetchurl {
-     # We use the deb here. First instinct might be to go for the "generic" JAR
-     # download, but that is actually a graphical installer that is much harder
-     # to unpack than the deb.
-     url = "https://www.bluej.org/download/files/BlueJ-linux-${builtins.replaceStrings ["."] [""] version}.deb";
--    sha256 = "sha256-OarqmptxZc7xEEYeoCVqHXkAvfzfSYx5nUp/iWPyoqw=";
-+    sha256 = "sha256-tOb15wU9OjUt0D8l/JkaGYj84L7HV4FUnQQB5cRAxG0=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
-   buildInputs = [ glib ];
- 
-   sourceRoot = ".";
-+
-   preUnpack = ''
-     unpackCmdHooks+=(_tryDebData)
-     _tryDebData() {
-@@ -26,39 +27,29 @@ stdenv.mkDerivation rec {
-     }
-   '';
- 
-+  dontWrapGApps = true;
-+
-   installPhase = ''
-     runHook preInstall
- 
--    if [ -n "$prefix" ]; then
--        mkdir -p "$prefix"
--    fi
-+    mkdir -p $out
-+    cp -r usr/* $out
- 
--    mkdir -p "$out"
--
--    if shopt -q dotglob; then dotglobOpt=$?; else dotglobOpt=$?; fi
--    shopt -s dotglob
--    for file in usr/*; do
--      cp -R "$file" "$out"
--    done
--    if (( !dotglobOpt )); then shopt -u dotglob; fi
-+    makeWrapper ${openjdk}/bin/java $out/bin/bluej \
-+      "''${gappsWrapperArgs[@]}" \
-+      --add-flags "-Dawt.useSystemAAFontSettings=on -Xmx512M \
-+                   --add-opens javafx.graphics/com.sun.glass.ui=ALL-UNNAMED \
-+                   -jar $out/share/bluej/bluej.jar"
- 
-     runHook postInstall
-   '';
- 
--  dontWrapGApps = true;
--
--  preFixup = ''
--    makeWrapper ${jdk}/bin/java $out/bin/bluej \
--      "''${gappsWrapperArgs[@]}" \
--      --add-flags "-Djavafx.embed.singleThread=true -Dawt.useSystemAAFontSettings=on -Xmx512M -cp $out/share/bluej/bluej.jar bluej.Boot"
--  '';
--
-   meta = with lib; {
-     description = "A simple integrated development environment for Java";
-     homepage = "https://www.bluej.org/";
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-     license = licenses.gpl2ClasspathPlus;
-     maintainers = with maintainers; [ chvp ];
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 165ec4090863..451939f1c24e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29522,7 +29522,10 @@ with pkgs;
-   };
- 
-   bluej = callPackage ../applications/editors/bluej {
--    jdk = jetbrains.jdk;
-+    openjdk = openjdk17.override {
-+      enableJavaFX = true;
-+      openjfx = openjfx17.override { withWebKit = true; };
-+    };
-   };
- 
-   bluejeans-gui = callPackage ../applications/networking/instant-messengers/bluejeans { };
+[nixlore: commit bfc51647187e1e9d15b54c3cb7fd610ad03b5f7d is a merge and has no patch of its own.]
