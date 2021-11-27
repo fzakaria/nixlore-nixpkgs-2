@@ -1,72 +1,42 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_cudatext:_1.148.0_=E2=86=92_1.150.0?=
-Date: Sat, 27 Nov 2021 17:49:03 +0000
-Message-ID: <147615.patch.a697c03e8506@nixpkgs.nixlore.dev>
-In-Reply-To: <147615@nixpkgs.nixlore.dev>
-References: <147615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flux-led: 0.24.25 -> 0.25.0
+Date: Sat, 27 Nov 2021 17:55:25 +0000
+Message-ID: <147616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147615/commits/a697c03e850600b95ba4a2518a9c609069a82974
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147616
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/cudatext/default.nix |  4 ++--
- pkgs/applications/editors/cudatext/deps.json   | 12 ++++++------
- 2 files changed, 8 insertions(+), 8 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.25.0
 
-diff --git a/pkgs/applications/editors/cudatext/default.nix b/pkgs/applications/editors/cudatext/default.nix
-index f840218d850c..f30138c2fe0d 100644
---- a/pkgs/applications/editors/cudatext/default.nix
-+++ b/pkgs/applications/editors/cudatext/default.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cudatext";
--  version = "1.148.0";
-+  version = "1.150.0";
- 
-   src = fetchFromGitHub {
-     owner = "Alexey-T";
-     repo = "CudaText";
-     rev = version;
--    sha256 = "sha256-/wvtIPF/1HneW0zuT7+VCixemkw91MdU0S66bz2y48U=";
-+    sha256 = "sha256-6XG4v2S7InKA6OVrV+q1lT/CzNxmzVQfmAAo2cqbqBY=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/applications/editors/cudatext/deps.json b/pkgs/applications/editors/cudatext/deps.json
-index aaa63595ab1b..8e677458a476 100644
---- a/pkgs/applications/editors/cudatext/deps.json
-+++ b/pkgs/applications/editors/cudatext/deps.json
-@@ -11,13 +11,13 @@
-   },
-   "ATFlatControls": {
-     "owner": "Alexey-T",
--    "rev": "2021.10.19",
--    "sha256": "sha256-NO1q4qDXZ0x0G6AtcRP9xnFDWuBzOvxq8G7I76LgaBw="
-+    "rev": "2021.11.11",
-+    "sha256": "sha256-lbRRiA8CHWmosJefTHrP2cTgU8nlK1SmNcppG6Bl54I="
-   },
-   "ATSynEdit": {
-     "owner": "Alexey-T",
--    "rev": "2021.10.27",
--    "sha256": "sha256-7DlnO7IeCFLU1A+HJt4CFXoHWfhAr52tBvfPNHieXMM="
-+    "rev": "2021.11.25",
-+    "sha256": "sha256-CbH0C+UOJ9X2wKG5IEbgitda06lazujYM8l961k7C7g="
-   },
-   "ATSynEdit_Cmp": {
-     "owner": "Alexey-T",
-@@ -31,8 +31,8 @@
-   },
-   "ATSynEdit_Ex": {
-     "owner": "Alexey-T",
--    "rev": "2021.09.03",
--    "sha256": "sha256-XYFnTfRa0n9XF9l/hL6z5RFZgdpVP9o1If4qln905Yc="
-+    "rev": "2021.11.25",
-+    "sha256": "sha256-6hk9wNdoz1d3VpuW7yHyIQnnYseEAfgjCNGl6+o0Hjs="
-   },
-   "Python-for-Lazarus": {
-     "owner": "Alexey-T",
+Change log: https://github.com/Danielhiversen/flux_led/releases/tag/0.25.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147616
+base-commit: 092154c92f986204a4859aa2ade24a53f0259237
