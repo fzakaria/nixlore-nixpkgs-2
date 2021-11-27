@@ -1,17 +1,27 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow configuring root as the owner of acme certificate files
-Date: Sat, 27 Nov 2021 01:50:17 +0000
-Message-ID: <140709.c980484638@nixpkgs.nixlore.dev>
-In-Reply-To: <140709@nixpkgs.nixlore.dev>
-References: <140709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update nextcloud.nix to change log type
+Date: Sat, 27 Nov 2021 12:44:39 +0000
+Message-ID: <141018.rc757777917@nixpkgs.nixlore.dev>
+In-Reply-To: <141018.rc747382253@nixpkgs.nixlore.dev>
+References: <141018@nixpkgs.nixlore.dev> <141018.rc747382253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140709#issuecomment-980484638
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141018#discussion_r757777917
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the bus factor and the module complexity is a good way to put it. I'll take a look at the delta for this change tomorrow and then make a decision from that. My thought is that the group setting logic is robust enough to cover user too. Need to test it.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -84,6 +84,16 @@ in {
+> [...]
+>      };
+> +    logType = mkOption {
+> +      type = types.enum [ "syslog" "file" "systemd" "errorlog" ];
+> +      default = "syslog";
+> +      description = "Log driver used for nextcloud logging. Possible options: errorlog, file, syslog or systemd (see https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/logging_configuration.html).";
+> +    };
+> +    logFile = mkOption {
+> +      type = types.str;
 
-I'm preparing a bunch of updates this weekend and for once I did actually remove some complexity from the script which is nice.
+If we set this to `null` by default, we also have to amend the strings below `${optionalString ...}`.
