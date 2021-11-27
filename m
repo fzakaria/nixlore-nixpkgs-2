@@ -1,40 +1,79 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [skip treewide] treewide: treefmt with nixpkgs-fmt
-Date: Sat, 27 Nov 2021 19:37:08 +0000
-Message-ID: <147623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] [skip editorconfig] rfc101:
+Date: Sat, 27 Nov 2021 19:37:09 +0000
+Message-ID: <147623.patch.35bcb4d61830@nixpkgs.nixlore.dev>
+In-Reply-To: <147623@nixpkgs.nixlore.dev>
+References: <147623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147623/commits/35bcb4d618306c13b225e6e1b82475efe02cf293
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-do not merge [skip ci]
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- add treefmt and enable nixpkgs-fmt
+- add maintainers/scripts/nixpkgs-fmt.sh
+- add .git-blame-ignore-revs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147623
-base-commit: e09c5b306185ea9e5938979d82a61e2abbc50a2c
+ .git-blame-ignore-revs             | 11 +++++++++++
+ maintainers/scripts/nixpkgs-fmt.sh | 17 +++++++++++++++++
+ treefmt.toml                       |  7 +++++++
+ 3 files changed, 35 insertions(+)
+ create mode 100644 .git-blame-ignore-revs
+ create mode 100755 maintainers/scripts/nixpkgs-fmt.sh
+ create mode 100644 treefmt.toml
+
+diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
+new file mode 100644
+index 000000000000..4ca4206abeaf
+--- /dev/null
++++ b/.git-blame-ignore-revs
+@@ -0,0 +1,11 @@
++# List of revs that can be ignored for git blame with --ignore-revs-file
++#
++# Examples:
++# - command-line invocation:
++# git blame --ignore-revs-file .git-blame-ignore-revs example.nix
++# - through git config:
++# git config blame.ignoreRevsFile .git-blame-ignore-revs
++#
++# https://git-scm.com/docs/git-blame#Documentation/git-blame.txt---ignore-revs-fileltfilegt
++
++# List of treefmt runs revs:
+diff --git a/maintainers/scripts/nixpkgs-fmt.sh b/maintainers/scripts/nixpkgs-fmt.sh
+new file mode 100755
+index 000000000000..cec982006aeb
+--- /dev/null
++++ b/maintainers/scripts/nixpkgs-fmt.sh
+@@ -0,0 +1,17 @@
++#!/usr/bin/env nix-shell
++#! nix-shell -I nixpkgs=. -i bash -p treefmt nixpkgs-fmt nixfmt
++
++################################################################################
++# nixpkgs-fmt.sh                                                               #
++################################################################################
++# This script "formats" Nixpkgs.                                               #
++#                                                                              #
++################################################################################
++
++format_tree() {
++    treefmt
++}
++
++format_tree
++
++exit 0
+diff --git a/treefmt.toml b/treefmt.toml
+new file mode 100644
+index 000000000000..cfc0e0ba1298
+--- /dev/null
++++ b/treefmt.toml
+@@ -0,0 +1,7 @@
++[formatter.nix]
++command = "nixpkgs-fmt"
++includes = ["*.nix"]
++excludes = [
++  "pkgs/development/r-modules/*.nix",
++  "pkgs/development/haskell-modules/hackage-packages.nix",
++]
