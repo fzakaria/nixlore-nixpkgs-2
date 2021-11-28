@@ -1,41 +1,114 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pru: init at 0.2.1
-Date: Sun, 28 Nov 2021 04:55:25 +0000
-Message-ID: <147653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pru: init at 0.2.1
+Date: Sun, 28 Nov 2021 04:55:26 +0000
+Message-ID: <147653.patch.98fd8b692832@nixpkgs.nixlore.dev>
+In-Reply-To: <147653@nixpkgs.nixlore.dev>
+References: <147653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147653/commits/98fd8b692832d938fadcd8f50d7ec2e9bcab3d5e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes https://github.com/NixOS/nixpkgs/issues/146721
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147653
-base-commit: da1a40da75d5203ed158d0ec1dd4bb95ac32d132
+ pkgs/tools/text/pru/Gemfile      |  2 ++
+ pkgs/tools/text/pru/Gemfile.lock | 13 +++++++++++++
+ pkgs/tools/text/pru/default.nix  | 24 ++++++++++++++++++++++++
+ pkgs/tools/text/pru/gemset.nix   | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 5 files changed, 53 insertions(+)
+ create mode 100644 pkgs/tools/text/pru/Gemfile
+ create mode 100644 pkgs/tools/text/pru/Gemfile.lock
+ create mode 100644 pkgs/tools/text/pru/default.nix
+ create mode 100644 pkgs/tools/text/pru/gemset.nix
+
+diff --git a/pkgs/tools/text/pru/Gemfile b/pkgs/tools/text/pru/Gemfile
+new file mode 100644
+index 000000000000..84e6742401e7
+--- /dev/null
++++ b/pkgs/tools/text/pru/Gemfile
+@@ -0,0 +1,2 @@
++source 'https://rubygems.org'
++gem 'pru'
+diff --git a/pkgs/tools/text/pru/Gemfile.lock b/pkgs/tools/text/pru/Gemfile.lock
+new file mode 100644
+index 000000000000..98a00ad5368b
+--- /dev/null
++++ b/pkgs/tools/text/pru/Gemfile.lock
+@@ -0,0 +1,13 @@
++GEM
++  remote: https://rubygems.org/
++  specs:
++    pru (0.2.1)
++
++PLATFORMS
++  ruby
++
++DEPENDENCIES
++  pru
++
++BUNDLED WITH
++   2.1.4
+diff --git a/pkgs/tools/text/pru/default.nix b/pkgs/tools/text/pru/default.nix
+new file mode 100644
+index 000000000000..26e743442486
+--- /dev/null
++++ b/pkgs/tools/text/pru/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, bundlerApp
++, bundlerUpdateScript
++}:
++
++bundlerApp rec {
++  pname = "pru";
++  gemdir = ./.;
++  exes = [ "pru" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/grosser/pru";
++    description = "Pipeable Ruby";
++    longDescription = ''
++      pru allows to use Ruby scripts as filters, working as a convenient,
++      higher-level replacement of typical text processing tools (like sed, awk,
++      grep etc.).
++    '';
++    license = licenses.mit;
++    maintainers = with maintainers; [ AndersonTorres ];
++  };
++
++  passthru.updateScript = bundlerUpdateScript pname;
++}
+diff --git a/pkgs/tools/text/pru/gemset.nix b/pkgs/tools/text/pru/gemset.nix
+new file mode 100644
+index 000000000000..76d469ef1b72
+--- /dev/null
++++ b/pkgs/tools/text/pru/gemset.nix
+@@ -0,0 +1,12 @@
++{
++  pru = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1imavf7wlbdfxvkrf838pp3cyfib0r7nzv0chnhyxagy1kk969r2";
++      type = "gem";
++    };
++    version = "0.2.1";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 787ea39ae494..744fb87459f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19504,6 +19504,8 @@ with pkgs;
+     buildPythonApplication click future six;
+   };
+ 
++  pru = callPackage ../tools/text/pru { };
++
+   prospector = callPackage ../development/tools/prospector { };
+ 
+   protobuf = protobuf3_19;
