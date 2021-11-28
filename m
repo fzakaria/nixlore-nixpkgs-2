@@ -1,15 +1,20 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncgopher: 0.2.0 -> 0.3.0
-Date: Sun, 28 Nov 2021 21:53:10 +0000
-Message-ID: <147775.c981158720@nixpkgs.nixlore.dev>
-In-Reply-To: <147775@nixpkgs.nixlore.dev>
-References: <147775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statix: 0.4.0 -> 0.4.1
+Date: Sun, 28 Nov 2021 21:53:44 +0000
+Message-ID: <147762.c981158837@nixpkgs.nixlore.dev>
+In-Reply-To: <147762@nixpkgs.nixlore.dev>
+References: <147762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147775#issuecomment-981158720
-X-GitHub-Login: arkivm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147762#issuecomment-981158837
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-trigger backporting label
+Result of `nixpkgs-review pr 147762` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- statix
+- vimPlugins.statix
