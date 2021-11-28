@@ -1,47 +1,51 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] getdata: 0.10.0 -> 0.11.0
-Date: Sun, 28 Nov 2021 11:10:49 +0000
-Message-ID: <147695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] getdata: 0.10.0 -> 0.11.0
+Date: Sun, 28 Nov 2021 11:10:50 +0000
+Message-ID: <147695.patch.8b88a195712f@nixpkgs.nixlore.dev>
+In-Reply-To: <147695@nixpkgs.nixlore.dev>
+References: <147695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147695/commits/8b88a195712f2a861e58cc8ccd9119d231b60bbd
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/ketiltrout/getdata/releases/tag/v0.11.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- getdata
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147695
-base-commit: 78cb77b29d37a9663e05b61abb4fa09465da4b70
+ .../development/libraries/getdata/default.nix | 20 ++++++++-----------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/getdata/default.nix b/pkgs/development/libraries/getdata/default.nix
+index 25321c22434e..5978c3dc31c5 100644
+--- a/pkgs/development/libraries/getdata/default.nix
++++ b/pkgs/development/libraries/getdata/default.nix
+@@ -1,19 +1,15 @@
+-{ lib, stdenv, fetchurl, fetchpatch, libtool }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, libtool }:
+ stdenv.mkDerivation rec {
+   pname = "getdata";
+-  version = "0.10.0";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/getdata/${pname}-${version}.tar.xz";
+-    sha256 = "18xbb32vygav9x6yz0gdklif4chjskmkgp06rwnjdf9myhia0iym";
++  version = "0.11.0";
++  src = fetchFromGitHub {
++    owner = "ketiltrout";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-fuFakbkxDwDp6Z9VITPIB8NiYRSp98Ub1y5SC6W5S1E=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://sources.debian.org/data/main/libg/libgetdata/0.10.0-10/debian/patches/CVE-2021-20204.patch";
+-      sha256 = "1lvp1c2pkk9kxniwlvax6d8fsmjrkpxawf71c7j4rfjm6dgvivzm";
+-    })
+-  ];
+-
++  nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = [ libtool ];
+ 
+   meta = with lib; {
