@@ -1,22 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellcheck: add override for newer version
-Date: Sun, 28 Nov 2021 22:30:54 +0000
-Message-ID: <147780.rc757960511@nixpkgs.nixlore.dev>
-In-Reply-To: <147780@nixpkgs.nixlore.dev>
-References: <147780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] umap-learn: fix build
+Date: Sun, 28 Nov 2021 22:32:48 +0000
+Message-ID: <147770.c981164739@nixpkgs.nixlore.dev>
+In-Reply-To: <147770@nixpkgs.nixlore.dev>
+References: <147770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147780#discussion_r757960511
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147770#issuecomment-981164739
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -18383,7 +18383,6 @@ self: {
->         ];
->         description = "Shell script analysis tool";
->         license = lib.licenses.gpl3Only;
-> -       hydraPlatforms = lib.platforms.none;
-
-I did this manually, setting `doDistribute` and regenerating didn't seem to work.
+Hold on, `umap-learn` is already successfully building on 21.11: https://hydra.nixos.org/eval/1726172?filter=umap-learn&compare=1725962&full=
