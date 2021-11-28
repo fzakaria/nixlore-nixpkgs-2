@@ -1,24 +1,19 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: enable ozone via $NIXOS_OZONE_WL
-Date: Sun, 28 Nov 2021 10:47:29 +0000
-Message-ID: <147557.rc757877553@nixpkgs.nixlore.dev>
-In-Reply-To: <147557.rc757834890@nixpkgs.nixlore.dev>
-References: <147557@nixpkgs.nixlore.dev> <147557.rc757834890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpufetch: 1.00 -> 1.01
+Date: Sun, 28 Nov 2021 10:48:30 +0000
+Message-ID: <147689.c981062712@nixpkgs.nixlore.dev>
+In-Reply-To: <147689@nixpkgs.nixlore.dev>
+References: <147689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147557#discussion_r757877553
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147689#issuecomment-981062712
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2857,9 +2857,6 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
->      electron = electron_13;
->    };
-> -  element-desktop-wayland = element-desktop.override {
+Result of `nixpkgs-review pr 147689` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Well we probably can't avoid it getting released with 21.11 so that will be a stable release.
+  1 package built:
 
-The alias should just be a wrapper that sets the environment variable, no biggie.
+- cpufetch
