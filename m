@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matplotlib: 3.4.3 -> 3.5.0
-Date: Sun, 28 Nov 2021 21:57:26 +0000
-Message-ID: <147742.c981159401@nixpkgs.nixlore.dev>
-In-Reply-To: <147742@nixpkgs.nixlore.dev>
-References: <147742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-sort: 1.0.5 -> 1.0.6
+Date: Sun, 28 Nov 2021 21:58:13 +0000
+Message-ID: <147759.c981159485@nixpkgs.nixlore.dev>
+In-Reply-To: <147759@nixpkgs.nixlore.dev>
+References: <147759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147742#issuecomment-981159401
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147759#issuecomment-981159485
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python38Packages.matplotlib python39Packages.matplotlib
+Result of `nixpkgs-review pr 147759` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-sort
