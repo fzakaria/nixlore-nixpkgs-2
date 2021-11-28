@@ -1,39 +1,23 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] systemd: enable elfutils support for stack traces in coredump
-Date: Sun, 28 Nov 2021 22:07:51 +0000
-Message-ID: <147777.patch.fc57c00f5e4b@nixpkgs.nixlore.dev>
-In-Reply-To: <147777@nixpkgs.nixlore.dev>
-References: <147777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gptfdisk: fix build against upcoming ncurses-6.3
+Date: Sun, 28 Nov 2021 22:11:03 +0000
+Message-ID: <147778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147777/commits/fc57c00f5e4b1fa3c3ee3605beac126b99fdc1f3
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147778
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9c9dffbf7a549b15fd7d006b0764af1bd5c5e7c9)
----
- pkgs/os-specific/linux/systemd/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+On ncurses-6.3 with extra printf() annotations gcc now detects
+use of user input in place of format strings:
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index a741883fffae..28ce620cceef 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -48,6 +48,7 @@
- , bzip2
- , pcre2
- , e2fsprogs
-+, elfutils
- , linuxHeaders ? stdenv.cc.libc.linuxHeaders
- , gnu-efi
- , iptables
-@@ -374,6 +375,7 @@ stdenv.mkDerivation {
-     ++ lib.optional withApparmor libapparmor
-     ++ lib.optional wantCurl (lib.getDev curl)
-     ++ lib.optionals withCompression [ bzip2 lz4 xz zstd ]
-+    ++ lib.optional withCoredump elfutils
-     ++ lib.optional withCryptsetup (lib.getDev cryptsetup.dev)
-     ++ lib.optional withEfi gnu-efi
-     ++ lib.optional withKexectools kexec-tools
+    gptcurses.cc:274:10: error:
+        format not a string literal and no format arguments [-Werror=format-security]
+      274 |    printw(theLine.c_str());
+          |    ~~~~~~^~~~~~~~~~~~~~~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147778
+base-commit: e273831f84b23d09d0e77023856f6620d2bb7925
