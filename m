@@ -1,45 +1,23 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vwm: fix build against ncurses-6.3
-Date: Sun, 28 Nov 2021 16:23:34 +0000
-Message-ID: <147729.patch.3f3dd1d0c907@nixpkgs.nixlore.dev>
-In-Reply-To: <147729@nixpkgs.nixlore.dev>
-References: <147729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: fix cross compilation
+Date: Sun, 28 Nov 2021 16:25:46 +0000
+Message-ID: <147692.rc757919982@nixpkgs.nixlore.dev>
+In-Reply-To: <147692.rc757904164@nixpkgs.nixlore.dev>
+References: <147692@nixpkgs.nixlore.dev> <147692.rc757904164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147729/commits/3f3dd1d0c9072f3a32a4c4ff1fafdf4e3724b4ff
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147692#discussion_r757919982
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build on upcoming `ncurses-6.3` fails as:
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -51,7 +51,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "15iw7982g6vc4jy1l9kk1z9sl5bm1bdbwr74y7nvwjs1nffhig7f";
+>    };
+>  
+> -  nativeBuildInputs = [ makeWrapper python python.pkgs.sphinx python.pkgs.sphinx_rtd_theme pkg-config flex bison meson ninja ]
+> +  nativeBuildInputs = with buildPackages.buildPackages; [ perl python3 python3.pkgs.sphinx python3.pkgs.sphinx_rtd_theme binutils ]
 
-    vwm_bkgd.c:71:63: error: format not a string literal and no format arguments [-Werror=format-security]
-       71 |         mvwprintw(window,height-1,width-(strlen(version_str)),version_str);
-          |                                                               ^~~~~~~~~~~
----
- pkgs/applications/window-managers/vwm/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/window-managers/vwm/default.nix b/pkgs/applications/window-managers/vwm/default.nix
-index 7c47eb9c4d99..e1a8c8f3dd24 100644
---- a/pkgs/applications/window-managers/vwm/default.nix
-+++ b/pkgs/applications/window-managers/vwm/default.nix
-@@ -19,11 +19,16 @@ stdenv.mkDerivation rec {
-     sha256 = "1r5wiqyfqwnyx7dfihixlnavbvg8rni36i4gq169aisjcg7laxaf";
-   };
- 
--  prePatch = ''
-+  postPatch = ''
-     sed -i -e s@/usr/local@$out@ \
-       -e s@/usr/lib@$out/lib@ \
-       -e 's@tic vwmterm@tic -o '$out/lib/terminfo' vwmterm@' \
-       -e /ldconfig/d Makefile modules/*/Makefile vwm.h
-+
-+    # Fix ncurses-6.3 support:
-+    substituteInPlace vwm_bkgd.c --replace \
-+      'mvwprintw(window,height-1,width-(strlen(version_str)),version_str);' \
-+      'mvwprintw(window,height-1,width-(strlen(version_str)),"%s", version_str);'
-   '';
- 
-   preInstall = ''
+depsBuildBuild seems to be broken: https://hydra.nichi.co/build/26/nixlog/1
