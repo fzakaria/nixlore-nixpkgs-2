@@ -1,123 +1,254 @@
-From: "Lucas Savva" <lucas@m1cr0man.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] nixos/acme: Add useRoot option
-Date: Sun, 28 Nov 2021 23:16:35 +0000
-Message-ID: <147784.patch.41fb8d71ab5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] nixos/acme: Clean up default handling
+Date: Sun, 28 Nov 2021 23:16:36 +0000
+Message-ID: <147784.patch.2dcc3daadf37@nixpkgs.nixlore.dev>
 In-Reply-To: <147784@nixpkgs.nixlore.dev>
 References: <147784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147784/commits/41fb8d71ab5d92118eec5f056d3ce7e8f370a652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147784/commits/2dcc3daadf3718b3b0216d4cfbaab9040a9beffd
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/acme.nix | 23 ++++++++++++++++++-----
- nixos/tests/acme.nix            | 13 +++++++++++++
- 2 files changed, 31 insertions(+), 5 deletions(-)
+ nixos/modules/security/acme.nix | 89 ++++++++++++++-------------------
+ 1 file changed, 37 insertions(+), 52 deletions(-)
 
 diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index 1b116482caeb..57e83a4a27b7 100644
+index 57e83a4a27b7..2b3a86f96fc7 100644
 --- a/nixos/modules/security/acme.nix
 +++ b/nixos/modules/security/acme.nix
-@@ -3,6 +3,7 @@ with lib;
- let
-   cfg = config.security.acme;
-   opt = options.security.acme;
-+  user = if cfg.useRoot then "root" else "acme";
+@@ -426,23 +426,31 @@ let
  
-   # Used to calculate timer accuracy for coalescing
-   numCerts = length (builtins.attrNames cfg.certs);
-@@ -23,7 +24,7 @@ let
-   # security.acme.certs.<cert>.group on some of the services.
-   commonServiceConfig = {
-     Type = "oneshot";
--    User = "acme";
-+    User = user;
-     Group = mkDefault "acme";
-     UMask = 0022;
-     StateDirectoryMode = 750;
-@@ -101,12 +102,12 @@ let
-   # is configurable on a per-cert basis.
-   userMigrationService = let
-     script = with builtins; ''
--      chown -R acme .lego/accounts
-+      chown -R ${user} .lego/accounts
-     '' + (concatStringsSep "\n" (mapAttrsToList (cert: data: ''
-       for fixpath in ${escapeShellArg cert} .lego/${escapeShellArg cert}; do
-         if [ -d "$fixpath" ]; then
-           chmod -R u=rwX,g=rX,o= "$fixpath"
--          chown -R acme:${data.group} "$fixpath"
-+          chown -R ${user}:${data.group} "$fixpath"
-         fi
-       done
-     '') certConfigs));
-@@ -268,7 +269,7 @@ let
-         cat key.pem fullchain.pem > full.pem
+   certConfigs = mapAttrs certToConfig cfg.certs;
  
-         # Group might change between runs, re-apply it
--        chown 'acme:${data.group}' *
-+        chown '${user}:${data.group}' *
- 
-         # Default permissions make the files unreadable by group + anon
-         # Need to be readable by group
-@@ -403,7 +404,7 @@ let
-         mv domainhash.txt certificates/
- 
-         # Group might change between runs, re-apply it
--        chown 'acme:${data.group}' certificates/*
-+        chown '${user}:${data.group}' certificates/*
- 
-         # Copy all certs to the "real" certs directory
-         if ! cmp -s 'certificates/${keyName}.crt' out/fullchain.pem; then
-@@ -723,6 +724,18 @@ in {
-         '';
+-  mkDefaultText = val: "Inherit from security.acme.defaults, otherwise ${val}" ;
+-
+   # These options can be specified within
+-  # security.acme or security.acme.certs.<name>
+-  inheritableOpts =
+-    { inheritDefaults ? false, defaults ? null }: {
++  # security.acme.defaults or security.acme.certs.<name>
++  inheritableModule = isDefaults: { config, ... }: let
++    defaultAndText = name: default: {
++      # When ! isDefaults then this is the option declaration for the
++      # security.acme.certs.<name> path, which has the extra inheritDefaults
++      # option, which if disabled means that we can't inherit it
++      default = if isDefaults || ! config.inheritDefaults then default else cfg.defaults.${name};
++      # The docs however don't need to depend on inheritDefaults, they should
++      # stay constant. Though notably it wouldn't matter much, because to get
++      # the option information, a submodule with name `<name>` is evaluated
++      # without any definitions.
++      defaultText = if isDefaults then default else literalExpression "config.security.acme.defaults.${name}";
++    };
++  in {
++    options = {
+       validMinDays = mkOption {
+         type = types.int;
+-        default = if inheritDefaults then defaults.validMinDays else 30;
+-        defaultText = mkDefaultText "30";
++        inherit (defaultAndText "validMinDays" 30) default defaultText;
+         description = "Minimum remaining validity before renewal in days.";
        };
  
-+      useRoot = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to use the root user when generating certs. This is not recommended
-+          for security + compatiblity reasons. If a service requires root owned certificates
-+          consider following the guide on "Using ACME with services demanding root
-+          owned certificates" in the NixOS manual, and only using this as a fallback
-+          or for testing.
-+        '';
-+      };
-+
-       defaults = mkOption {
-         type = types.submodule { options = inheritableOpts {}; };
+       renewInterval = mkOption {
+         type = types.str;
+-        default = if inheritDefaults then defaults.renewInterval else "daily";
+-        defaultText = mkDefaultText "'daily'";
++        inherit (defaultAndText "renewInterval" "daily") default defaultText;
          description = ''
-diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
-index 549fa9e64eea..a4ed8fa67bfe 100644
---- a/nixos/tests/acme.nix
-+++ b/nixos/tests/acme.nix
-@@ -232,6 +232,13 @@ in {
-           }
-         ];
+           Systemd calendar expression when to check for renewal. See
+           <citerefentry><refentrytitle>systemd.time</refentrytitle>
+@@ -451,13 +459,12 @@ let
+       };
  
-+        use-root.configuration = { ... }: lib.mkMerge [
-+          webserverBasicConfig
-+          {
-+            security.acme.useRoot = true;
-+          }
-+        ];
-+
-       # Test compatibility with Nginx
-       } // (mkServerConfigs {
-           server = "nginx";
-@@ -450,6 +457,12 @@ in {
-           webserver.wait_for_unit("nginx.service")
-           check_connection(client, "slow.example.com")
+       enableDebugLogs = mkEnableOption "debug logging for this certificate" // {
+-        default = if inheritDefaults then defaults.enableDebugLogs else true;
++        inherit (defaultAndText "enableDebugLogs" true) default defaultText;
+       };
  
-+      with subtest("Can set useRoot to true and still use certs normally"):
-+          switch_to(webserver, "use-root")
-+          webserver.wait_for_unit("nginx.service")
-+          webserver.succeed("test \"$(stat -c '%U' /var/lib/acme/* | uniq)\" = \"root\"")
-+          check_connection(client, "a.example.com")
-+
-       domains = ["http", "dns", "wildcard"]
-       for server, logsrc in [
-           ("nginx", "journalctl -n 30 -u nginx.service"),
+       webroot = mkOption {
+         type = types.nullOr types.str;
+-        default = if inheritDefaults then defaults.webroot else null;
+-        defaultText = mkDefaultText "null";
++        inherit (defaultAndText "webroot" null) default defaultText;
+         example = "/var/lib/acme/acme-challenge";
+         description = ''
+           Where the webroot of the HTTP vhost is located.
+@@ -470,8 +477,7 @@ let
+ 
+       server = mkOption {
+         type = types.nullOr types.str;
+-        default = if inheritDefaults then defaults.server else null;
+-        defaultText = mkDefaultText "null";
++        inherit (defaultAndText "server" null) default defaultText;
+         description = ''
+           ACME Directory Resource URI. Defaults to Let's Encrypt's
+           production endpoint,
+@@ -481,8 +487,7 @@ let
+ 
+       email = mkOption {
+         type = types.str;
+-        default = if inheritDefaults then defaults.email else null;
+-        defaultText = mkDefaultText "null";
++        inherit (defaultAndText "email" null) default defaultText;
+         description = ''
+           Email address for account creation and correspondence from the CA.
+           It is recommended to use the same email for all certs to avoid account
+@@ -492,15 +497,13 @@ let
+ 
+       group = mkOption {
+         type = types.str;
+-        default = if inheritDefaults then defaults.group else "acme";
+-        defaultText = mkDefaultText "'acme'";
++        inherit (defaultAndText "group" "acme") default defaultText;
+         description = "Group running the ACME client.";
+       };
+ 
+       reloadServices = mkOption {
+         type = types.listOf types.str;
+-        default = if inheritDefaults then defaults.reloadServices else [];
+-        defaultText = mkDefaultText "[]";
++        inherit (defaultAndText "reloadServices" []) default defaultText;
+         description = ''
+           The list of systemd services to call <code>systemctl try-reload-or-restart</code>
+           on.
+@@ -509,8 +512,7 @@ let
+ 
+       postRun = mkOption {
+         type = types.lines;
+-        default = if inheritDefaults then defaults.postRun else "";
+-        defaultText = mkDefaultText "''";
++        inherit (defaultAndText "postRun" "") default defaultText;
+         example = "cp full.pem backup.pem";
+         description = ''
+           Commands to run after new certificates go live. Note that
+@@ -522,8 +524,7 @@ let
+ 
+       keyType = mkOption {
+         type = types.str;
+-        default = if inheritDefaults then defaults.keyType else "ec256";
+-        defaultText = mkDefaultText "'ec256'";
++        inherit (defaultAndText "keyType" "ec256") default defaultText;
+         description = ''
+           Key type to use for private keys.
+           For an up to date list of supported values check the --key-type option
+@@ -533,8 +534,7 @@ let
+ 
+       dnsProvider = mkOption {
+         type = types.nullOr types.str;
+-        default = if inheritDefaults then defaults.dnsProvider else null;
+-        defaultText = mkDefaultText "null";
++        inherit (defaultAndText "dnsProvider" null) default defaultText;
+         example = "route53";
+         description = ''
+           DNS Challenge provider. For a list of supported providers, see the "code"
+@@ -544,8 +544,7 @@ let
+ 
+       dnsResolver = mkOption {
+         type = types.nullOr types.str;
+-        default = if inheritDefaults then defaults.dnsResolver else null;
+-        defaultText = mkDefaultText "null";
++        inherit (defaultAndText "dnsResolver" null) default defaultText;
+         example = "1.1.1.1:53";
+         description = ''
+           Set the resolver to use for performing recursive DNS queries. Supported:
+@@ -556,8 +555,7 @@ let
+ 
+       credentialsFile = mkOption {
+         type = types.path;
+-        default = if inheritDefaults then defaults.credentialsFile else null;
+-        defaultText = mkDefaultText "null";
++        inherit (defaultAndText "credentialsFile" null) default defaultText;
+         description = ''
+           Path to an EnvironmentFile for the cert's service containing any required and
+           optional environment variables for your selected dnsProvider.
+@@ -569,8 +567,7 @@ let
+ 
+       dnsPropagationCheck = mkOption {
+         type = types.bool;
+-        default = if inheritDefaults then defaults.dnsPropagationCheck else true;
+-        defaultText = mkDefaultText "true";
++        inherit (defaultAndText "dnsPropagationCheck" true) default defaultText;
+         description = ''
+           Toggles lego DNS propagation check, which is used alongside DNS-01
+           challenge to ensure the DNS entries required are available.
+@@ -579,8 +576,7 @@ let
+ 
+       ocspMustStaple = mkOption {
+         type = types.bool;
+-        default = if inheritDefaults then defaults.ocspMustStaple else false;
+-        defaultText = mkDefaultText "false";
++        inherit (defaultAndText "ocspMustStaple" false) default defaultText;
+         description = ''
+           Turns on the OCSP Must-Staple TLS extension.
+           Make sure you know what you're doing! See:
+@@ -593,8 +589,7 @@ let
+ 
+       extraLegoFlags = mkOption {
+         type = types.listOf types.str;
+-        default = if inheritDefaults then defaults.extraLegoFlags else [];
+-        defaultText = mkDefaultText "[]";
++        inherit (defaultAndText "extraLegoFlags" []) default defaultText;
+         description = ''
+           Additional global flags to pass to all lego commands.
+         '';
+@@ -602,8 +597,7 @@ let
+ 
+       extraLegoRenewFlags = mkOption {
+         type = types.listOf types.str;
+-        default = if inheritDefaults then defaults.extraLegoRenewFlags else [];
+-        defaultText = mkDefaultText "[]";
++        inherit (defaultAndText "extraLegoRenewFlags" []) default defaultText;
+         description = ''
+           Additional flags to pass to lego renew.
+         '';
+@@ -611,25 +605,16 @@ let
+ 
+       extraLegoRunFlags = mkOption {
+         type = types.listOf types.str;
+-        default = if inheritDefaults then defaults.extraLegoRunFlags else [];
+-        defaultText = mkDefaultText "[]";
++        inherit (defaultAndText "extraLegoRunFlags" []) default defaultText;
+         description = ''
+           Additional flags to pass to lego run.
+         '';
+       };
+     };
++  };
+ 
+   certOpts = { name, config, ... }: {
+-    options = (inheritableOpts {
+-      inherit (cfg) defaults;
+-      # During doc generation, name = "<name>" and doesn't really
+-      # exist as a cert. As such, handle undfined certs.
+-      inheritDefaults = (lib.attrByPath
+-        [name]
+-        { inheritDefaults = false; }
+-        cfg.certs
+-      ).inheritDefaults;
+-    }) // {
++    options = {
+       # user option has been removed
+       user = mkOption {
+         visible = false;
+@@ -737,7 +722,7 @@ in {
+       };
+ 
+       defaults = mkOption {
+-        type = types.submodule { options = inheritableOpts {}; };
++        type = types.submodule (inheritableModule true);
+         description = ''
+           Default values inheritable by all configured certs. You can
+           use this to define options shared by all your certs. These defaults
+@@ -748,7 +733,7 @@ in {
+ 
+       certs = mkOption {
+         default = { };
+-        type = with types; attrsOf (submodule certOpts);
++        type = with types; attrsOf (submodule [ (inheritableModule false) certOpts ]);
+         description = ''
+           Attribute set of certificates to get signed and renewed. Creates
+           <literal>acme-''${cert}.{service,timer}</literal> systemd units for
