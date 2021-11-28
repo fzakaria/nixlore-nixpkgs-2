@@ -1,15 +1,20 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] slicer: fix build
-Date: Sun, 28 Nov 2021 14:34:04 +0000
-Message-ID: <147716.c981095901@nixpkgs.nixlore.dev>
-In-Reply-To: <147716@nixpkgs.nixlore.dev>
-References: <147716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashcat: 6.2.4 -> 6.2.5
+Date: Sun, 28 Nov 2021 14:34:26 +0000
+Message-ID: <147701.c981095944@nixpkgs.nixlore.dev>
+In-Reply-To: <147701@nixpkgs.nixlore.dev>
+References: <147701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147716#issuecomment-981095901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147701#issuecomment-981095944
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Modules.slicer
+Result of `nixpkgs-review pr 147701` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- hashcat
+- wifite2
