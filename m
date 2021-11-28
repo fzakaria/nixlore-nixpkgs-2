@@ -1,24 +1,27 @@
-From: "harryaskham" <harryaskham@users.noreply.github.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pulseaudio-module-xrdp package request
-Date: Sun, 28 Nov 2021 16:29:11 +0000
-Message-ID: <147730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoist: 0.15.0 -> 0.16.0
+Date: Sun, 28 Nov 2021 16:33:49 +0000
+Message-ID: <147686.rc757921009@nixpkgs.nixlore.dev>
+In-Reply-To: <147686.rc757906336@nixpkgs.nixlore.dev>
+References: <147686@nixpkgs.nixlore.dev> <147686.rc757906336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147730
-X-GitHub-Login: harryaskham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147686#discussion_r757921009
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-An xrdp module enabling PulseAudio source and sink, such that audio playback and input should work over RDP with the existing NixOS xrdp service.
+> diff --git a/pkgs/applications/misc/todoist/default.nix b/pkgs/applications/misc/todoist/default.nix
+> @@ -2,19 +2,23 @@
+> [...]
+>    };
+>  
+> -  vendorSha256 = "0cznb8glh36dwyyn1gx1ggkwa9zffrrxg52k78brnaczsl0rsmky";
+> +  vendorSha256 = "sha256-ly+OcRo8tGeNX4FnqNVaqjPx/A1FALOnScxs04lIOiU=";
+>  
+>    doCheck = false;
+>  
+> +  prePatch = ''
 
-**Metadata**
-
-* homepage URL: https://github.com/neutrinolabs/pulseaudio-module-xrdp
-* source URL: https://github.com/neutrinolabs/pulseaudio-module-xrdp
-* license: LGPLv2.1
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/147730
+Thanks, done!
