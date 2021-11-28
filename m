@@ -1,17 +1,21 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polylith: 0.2.12-alpha -> 0.2.13-alpha
-Date: Sun, 28 Nov 2021 15:14:24 +0000
-Message-ID: <147597.r817228279@nixpkgs.nixlore.dev>
-In-Reply-To: <147597@nixpkgs.nixlore.dev>
-References: <147597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flex: use fetchurl instead of fetchpatch to avoid extra depends
+Date: Sun, 28 Nov 2021 15:18:11 +0000
+Message-ID: <147678.c981102886@nixpkgs.nixlore.dev>
+In-Reply-To: <147678@nixpkgs.nixlore.dev>
+References: <147678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147597#pullrequestreview-817228279
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147678#issuecomment-981102886
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sounds reasonable. Added the following comment to file header:
 
-Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
+```
+# Avoid 'fetchpatch' to allow 'flex' to be used as a possible 'gcc'
+# dependency during bootstrap. Useful when gcc is built from snapshot
+# or from a git tree (flex lexers are not pre-generated there).
+```
