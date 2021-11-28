@@ -1,40 +1,95 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] concatTextFile: init
-Date: Sun, 28 Nov 2021 10:51:08 +0000
-Message-ID: <147690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] concatTextFile: init
+Date: Sun, 28 Nov 2021 10:51:09 +0000
+Message-ID: <147690.patch.0f316ecef226@nixpkgs.nixlore.dev>
+In-Reply-To: <147690@nixpkgs.nixlore.dev>
+References: <147690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147690/commits/0f316ecef2269f084545f137dd880147b5bd492b
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/147589
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nixos/networking: using concatTextFile
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147690
-base-commit: ac573f39750afc397cde0a8a8dd75d391eb05590
+ pkgs/build-support/trivial-builders.nix | 65 +++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index 3c9f3189d2cf..ee5a492cdc18 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -322,6 +322,71 @@ rec {
+     $CC -x c code.c -o "$n"
+     '';
+ 
++
++  /* concat a list of files to the nix store.
++   * The contents of files are added to the file in the store.
++   *
++   * Examples:
++   * # Writes my-file to /nix/store/<store path>
++   * concatTextFile {
++   *   name = "my-file";
++   *   files = [ drv1 "${drv2}/path/to/file" ];
++   * }
++   * # See also the `concatdText` helper function below.
++   *
++   * # Writes executable my-file to /nix/store/<store path>/bin/my-file
++   * concatTextFile {
++   *   name = "my-file";
++   *   files = ''
++   *     Contents of File
++   *   '';
++   *   executable = true;
++   *   destination = "/bin/my-file";
++   * }
++   */
++  concatTextFile =
++    { name # the name of the derivation
++    , files
++    , executable ? false # run chmod +x ?
++    , destination ? ""   # relative path appended to $out eg "/bin/foo"
++    , checkPhase ? ""    # syntax checks, e.g. for scripts
++    , meta ? { }
++    }:
++    runCommandLocal name
++      { inherit files executable checkPhase meta destination; }
++      ''
++        n=$out$destination
++        mkdir -p "$(dirname "$n")"
++        cat $files > "$n"
++        touch "$n"
++
++        eval "$checkPhase"
++
++        (test -n "$executable" && chmod +x "$n") || true
++      '';
++
++
++  /*
++   * Writes a text file to nix store with no optional parameters available.
++   *
++   * Example:
++   * # Writes contents of files to /nix/store/<store path>
++   * concatText "my-file" [ file1 file2 ]
++   *
++  */
++  concatText = name: files: concatTextFile { inherit name files; };
++
++    /*
++   * Writes a text file to nix store with and mark it as executable.
++   *
++   * Example:
++   * # Writes contents of files to /nix/store/<store path>
++   * concatdScript "my-file" [ file1 file2 ]
++   *
++  */
++  concatScript = name: files: concatTextFile { inherit name files; executable=true; };
++
++
+   /*
+    * Create a forest of symlinks to the files in `paths'.
+    *
