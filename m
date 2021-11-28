@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: relax dependencies
-Date: Sat, 27 Nov 2021 23:52:17 +0000
-Message-ID: <147483.merged.1638057137@nixpkgs.nixlore.dev>
-In-Reply-To: <147483@nixpkgs.nixlore.dev>
-References: <147483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jing-trang: 20151127 -> 20181222
+Date: Sun, 28 Nov 2021 00:16:05 +0000
+Message-ID: <147487.merged.1638058565@nixpkgs.nixlore.dev>
+In-Reply-To: <147487@nixpkgs.nixlore.dev>
+References: <147487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147483
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147487
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2730a74232fb6e003282f413e573c23bed83a1e.
+Merged into master as f07f124d3a1bf6e441a899410b65aa1b09902905.
