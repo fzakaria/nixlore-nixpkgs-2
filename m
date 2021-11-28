@@ -1,28 +1,17 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsos: init at 0.7.19
-Date: Sun, 28 Nov 2021 21:48:09 +0000
-Message-ID: <147771.rc757955766@nixpkgs.nixlore.dev>
-In-Reply-To: <147771.patch.18bab16610d7@nixpkgs.nixlore.dev>
-References: <147771@nixpkgs.nixlore.dev> <147771.patch.18bab16610d7@nixpkgs.nixlore.dev>
+Subject: Re: Only first Python subtest failure is reported by nix-build
+Date: Sun, 28 Nov 2021 21:49:37 +0000
+Message-ID: <147558.c981158234@nixpkgs.nixlore.dev>
+In-Reply-To: <147558@nixpkgs.nixlore.dev>
+References: <147558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147771#discussion_r757955766
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147558#issuecomment-981158234
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/xsos/default.nix b/pkgs/os-specific/linux/xsos/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Summarize system info from sosreports";
-> +    homepage = "https://github.com/ryran/xsos";
-> +    license = licenses.gpl3;
-> +    maintainers = [ maintainers.nixinator ];
-> +  };
-> +}
-> +
+That means `subtest` behaves differently from the [`unittest` call of the same name](https://docs.python.org/3/library/unittest.html#distinguishing-test-iterations-using-subtests) and from [pytest-subtests](https://pypi.org/project/pytest-subtests/), both of which report all test failures rather than just one. If I understand correctly that's the whole point of subtests.
 
-```suggestion
-```
+Does that also mean the only use is to log things, which we can already do in `assert`? Should it be removed in that case?
