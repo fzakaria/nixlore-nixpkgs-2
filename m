@@ -1,152 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update
-Date: Sun, 28 Nov 2021 23:25:51 +0000
-Message-ID: <147738.c981173183@nixpkgs.nixlore.dev>
-In-Reply-To: <147738@nixpkgs.nixlore.dev>
-References: <147738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncgopher: 0.2.0 -> 0.3.0
+Date: Sun, 28 Nov 2021 23:39:20 +0000
+Message-ID: <147775.r817273741@nixpkgs.nixlore.dev>
+In-Reply-To: <147775@nixpkgs.nixlore.dev>
+References: <147775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147738#issuecomment-981173183
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147775#pullrequestreview-817273741
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147738` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+`nixpkgs-review` happy, nixos x86_64 & aarch64 (emulated)
 
-- vimPlugins.vim-clap
-
-  130 packages built:
-
-- spacevim
-- tests.vim.test_vim_with_vim_nix
-- vimPlugins.Coqtail
-- vimPlugins.LeaderF
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.YouCompleteMe
-- vimPlugins.aerial-nvim
-- vimPlugins.ale
-- vimPlugins.aurora
-- vimPlugins.auto-session
-- vimPlugins.blueballs-neovim
-- vimPlugins.chadtree
-- vimPlugins.cheatsheet-nvim
-- vimPlugins.cmp-buffer
-- vimPlugins.cmp-cmdline
-- vimPlugins.cmp-path
-- vimPlugins.cmp-tabnine
-- vimPlugins.coc-lua
-- vimPlugins.comment-nvim
-- vimPlugins.committia-vim
-- vimPlugins.compe-tmux
-- vimPlugins.crates-nvim
-- vimPlugins.ctrlp-vim
-- vimPlugins.defx-nvim
-- vimPlugins.diffview-nvim
-- vimPlugins.echodoc-vim
-- vimPlugins.editorconfig-nvim
-- vimPlugins.embark-vim
-- vimPlugins.falcon
-- vimPlugins.friendly-snippets
-- vimPlugins.git-worktree-nvim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.gotests-vim
-- vimPlugins.goyo-vim
-- vimPlugins.gruvbox-nvim
-- vimPlugins.harpoon
-- vimPlugins.hop-nvim
-- vimPlugins.indent-blankline-nvim
-- vimPlugins.jedi-vim
-- vimPlugins.lazygit-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.lexima-vim
-- vimPlugins.lf-vim
-- vimPlugins.lightline-vim
-- vimPlugins.lightspeed-nvim
-- vimPlugins.limelight-vim
-- vimPlugins.lir-nvim
-- vimPlugins.lsp_signature-nvim
-- vimPlugins.lualine-nvim
-- vimPlugins.luasnip
-- vimPlugins.marks-nvim
-- vimPlugins.minimap-vim
-- vimPlugins.ncm2-ultisnips
-- vimPlugins.neogit
-- vimPlugins.neorg
-- vimPlugins.neovim-ayu
-- vimPlugins.nerdcommenter
-- vimPlugins.nui-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-cmp
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-dap-virtual-text
-- vimPlugins.nvim-gdb
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-hlslens
-- vimPlugins.nvim-jdtls
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lsp-ts-utils
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-solarized-lua
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ts-context-commentstring
-- vimPlugins.nvim-ts-rainbow
-- vimPlugins.nvim-web-devicons
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.orgmode
-- vimPlugins.package-info-nvim
-- vimPlugins.popup-nvim
-- vimPlugins.refactoring-nvim
-- vimPlugins.seoul256-vim
-- vimPlugins.stabilize-nvim
-- vimPlugins.symbols-outline-nvim
-- vimPlugins.tagalong-vim
-- vimPlugins.tagbar
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-project-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.toggleterm-nvim
-- vimPlugins.trouble-nvim
-- vimPlugins.ultisnips
-- vimPlugins.vim-airline
-- vimPlugins.vim-clang-format
-- vimPlugins.vim-dadbod-completion
-- vimPlugins.vim-dadbod-ui
-- vimPlugins.vim-dispatch
-- vimPlugins.vim-erlang-runtime
-- vimPlugins.vim-fireplace
-- vimPlugins.vim-floaterm
-- vimPlugins.vim-flutter
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-gh-line
-- vimPlugins.vim-git
-- vimPlugins.vim-go
-- vimPlugins.vim-helm
-- vimPlugins.vim-jsdoc
-- vimPlugins.vim-kitty-navigator
-- vimPlugins.vim-matchup
-- vimPlugins.vim-merginal
-- vimPlugins.vim-polyglot
-- vimPlugins.vim-prettier
-- vimPlugins.vim-rails
-- vimPlugins.vim-ruby
-- vimPlugins.vim-sandwich
-- vimPlugins.vim-twiggy
-- vimPlugins.vim-ultest
-- vimPlugins.vim-vsnip
-- vimPlugins.vim-which-key
-- vimPlugins.vimspector
-- vimPlugins.vimtex
+Reviewed-by: risicle <risicle@users.noreply.github.com>
