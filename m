@@ -1,36 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 4.5.6 -> 4.5.7
-Date: Sun, 28 Nov 2021 00:13:51 +0000
-Message-ID: <147637.patch.ade2d34d4f96@nixpkgs.nixlore.dev>
-In-Reply-To: <147637@nixpkgs.nixlore.dev>
-References: <147637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: Don't use GitHub API for PR diff.
+Date: Sun, 28 Nov 2021 00:28:41 +0000
+Message-ID: <147625.c980812564@nixpkgs.nixlore.dev>
+In-Reply-To: <147625@nixpkgs.nixlore.dev>
+References: <147625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147637/commits/ade2d34d4f965abd6acfa54dc10ee00a057a703b
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147625#issuecomment-980812564
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index 881fef7f32f1..a26d6a6131cf 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pdns-recursor";
--  version = "4.5.6";
-+  version = "4.5.7";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
--    sha256 = "004jwyg64ww6sfwlfpyfvh6vymildygwkjhkin2fsrq4h79wv2dv";
-+    sha256 = "1avvs1wpck0rahx80xnnaw94hdrfbhi1jdvgg1zpac26mzab4kdd";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+What about PRs with only deleted file(s)? The `if: env.PR_DIFF` conditions that have been removed were a guard to cover that case.
