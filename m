@@ -1,23 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: fix cross compilation
-Date: Sun, 28 Nov 2021 16:25:46 +0000
-Message-ID: <147692.rc757919982@nixpkgs.nixlore.dev>
-In-Reply-To: <147692.rc757904164@nixpkgs.nixlore.dev>
-References: <147692@nixpkgs.nixlore.dev> <147692.rc757904164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable X86_SGX and X86_SGX_KVM on x86
+Date: Sun, 28 Nov 2021 16:27:52 +0000
+Message-ID: <147693.rc757920247@nixpkgs.nixlore.dev>
+In-Reply-To: <147693.patch.1f65b4c41697@nixpkgs.nixlore.dev>
+References: <147693@nixpkgs.nixlore.dev> <147693.patch.1f65b4c41697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147692#discussion_r757919982
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147693#discussion_r757920247
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -51,7 +51,8 @@ stdenv.mkDerivation rec {
->      sha256 = "15iw7982g6vc4jy1l9kk1z9sl5bm1bdbwr74y7nvwjs1nffhig7f";
->    };
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -473,6 +473,11 @@ let
 >  
-> -  nativeBuildInputs = [ makeWrapper python python.pkgs.sphinx python.pkgs.sphinx_rtd_theme pkg-config flex bison meson ninja ]
-> +  nativeBuildInputs = with buildPackages.buildPackages; [ perl python3 python3.pkgs.sphinx python3.pkgs.sphinx_rtd_theme binutils ]
+>        # Detect buffer overflows on the stack
+>        CC_STACKPROTECTOR_REGULAR = {optional = true; tristate = whenOlder "4.18" "y";};
+> +    } // optionalAttrs (with stdenv.hostPlatform; system == "i686-linux" || system == "x86_64-linux") {
 
-depsBuildBuild seems to be broken: https://hydra.nichi.co/build/26/nixlog/1
+```suggestion
+    } // optionalAttrs stdenv.hostPlatform.isx86 {
+```
