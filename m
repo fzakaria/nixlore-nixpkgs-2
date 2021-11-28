@@ -1,15 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] storm: 2.2.0 -> 2.3.0
-Date: Sun, 28 Nov 2021 14:23:10 +0000
-Message-ID: <147696.merged.1638109390@nixpkgs.nixlore.dev>
-In-Reply-To: <147696@nixpkgs.nixlore.dev>
-References: <147696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: fix cross compilation
+Date: Sun, 28 Nov 2021 14:23:47 +0000
+Message-ID: <147692.rc757904164@nixpkgs.nixlore.dev>
+In-Reply-To: <147692.patch.f90a24f944a1@nixpkgs.nixlore.dev>
+References: <147692@nixpkgs.nixlore.dev> <147692.patch.f90a24f944a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147696
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147692#discussion_r757904164
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ce74dc4dbbec514ca615bc96e3597bb19bf5bbb.
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -51,7 +51,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "15iw7982g6vc4jy1l9kk1z9sl5bm1bdbwr74y7nvwjs1nffhig7f";
+>    };
+>  
+> -  nativeBuildInputs = [ makeWrapper python python.pkgs.sphinx python.pkgs.sphinx_rtd_theme pkg-config flex bison meson ninja ]
+> +  nativeBuildInputs = with buildPackages.buildPackages; [ perl python3 python3.pkgs.sphinx python3.pkgs.sphinx_rtd_theme binutils ]
+
+`buildPackages.buildPackages` looks fishy.
