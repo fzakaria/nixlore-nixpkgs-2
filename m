@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spyder-kernels: 2.1.3 -> 2.2.0
-Date: Sun, 28 Nov 2021 16:12:01 +0000
-Message-ID: <147663.c981110924@nixpkgs.nixlore.dev>
-In-Reply-To: <147663@nixpkgs.nixlore.dev>
-References: <147663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libviper: fix build against ncurses-6.3
+Date: Sun, 28 Nov 2021 16:17:08 +0000
+Message-ID: <147728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147663#issuecomment-981110924
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147728
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+Without the change the build on upcoming `ncurses-6.3` fails as:
+
+    w_decorate.c:45:17: error: format not a string literal and no format arguments [-Werror=format-security]
+       45 |                 mvwprintw(window,0,x,title);
+          |                 ^~~~~~~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147728
+base-commit: af63e81ad9cc8326d235ee9bd555b1357d8b761d
