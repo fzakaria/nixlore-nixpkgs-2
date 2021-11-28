@@ -1,32 +1,20 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gromacs: fix double precission build on aarch64
-Date: Sun, 28 Nov 2021 12:47:28 +0000
-Message-ID: <147703.patch.0da1c32e6faf@nixpkgs.nixlore.dev>
-In-Reply-To: <147703@nixpkgs.nixlore.dev>
-References: <147703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] dero: remove package
+Date: Sun, 28 Nov 2021 12:48:31 +0000
+Message-ID: <147704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147703/commits/0da1c32e6fafab7abb88bba52ad5739bf2ae446b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147704
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5cfe3c4e82118dd732ffb23c469b128ed8ee3283)
----
- .../applications/science/molecular-dynamics/gromacs/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #147656.
 
-diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-index bbe8f6f9f536..f30e94f03d88 100644
---- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-+++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-@@ -14,7 +14,7 @@ let
-     if stdenv.hostPlatform.system == "i686-linux" then "SSE2" else
-     if stdenv.hostPlatform.system == "x86_64-linux" then "SSE4.1" else
-     if stdenv.hostPlatform.system == "x86_64-darwin" then "SSE4.1" else
--    if stdenv.hostPlatform.system == "aarch64-linux" then "ARM_NEON" else
-+    if stdenv.hostPlatform.system == "aarch64-linux" then "ARM_NEON_ASIMD" else
-     "None";
- 
- in stdenv.mkDerivation rec {
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147704
+base-commit: 6e4d89f0584cedebd84a7231bb84dc3a1be510fa
