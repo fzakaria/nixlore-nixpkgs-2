@@ -1,48 +1,45 @@
-From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frogatto: 2021-05-24 -> 2021-11-23
-Date: Sun, 28 Nov 2021 17:03:57 +0000
-Message-ID: <147735.patch.873042271ad5@nixpkgs.nixlore.dev>
-In-Reply-To: <147735@nixpkgs.nixlore.dev>
-References: <147735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] concatTextFile: init
+Date: Sun, 28 Nov 2021 17:08:50 +0000
+Message-ID: <147690.rc757925141@nixpkgs.nixlore.dev>
+In-Reply-To: <147690.patch.767d56e8347c@nixpkgs.nixlore.dev>
+References: <147690@nixpkgs.nixlore.dev> <147690.patch.767d56e8347c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147735/commits/873042271ad597dd77c95d380f75f05f6185249e
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147690#discussion_r757925141
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And fix build
----
- pkgs/games/frogatto/engine.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -322,6 +322,71 @@ rec {
+> [...]
+> +   *   files = [ drv1 "${drv2}/path/to/file" ];
+> +   * }
+> +   * # See also the `concatdText` helper function below.
+> +   *
+> +   * # Writes executable my-file to /nix/store/<store path>/bin/my-file
+> +   * concatTextFile {
+> +   *   name = "my-file";
+> +   *   files = ''
 
-diff --git a/pkgs/games/frogatto/engine.nix b/pkgs/games/frogatto/engine.nix
-index 22aab537c217..9e8ee6fe8dd8 100644
---- a/pkgs/games/frogatto/engine.nix
-+++ b/pkgs/games/frogatto/engine.nix
-@@ -4,21 +4,16 @@
- 
- stdenv.mkDerivation {
-   pname = "anura-engine";
--  version = "unstable-2021-05-24";
-+  version = "unstable-2021-11-23";
- 
-   src = fetchFromGitHub {
-     owner = "anura-engine";
-     repo = "anura";
--    rev = "ed50bbfa68a4aa09438d95d39103ec39156d438f";
--    sha256 = "0bk0qklk9wwx3jr2kbrmansccn1nj962v5n2vlb5hxsrcv96s3dg";
-+    rev = "816425df31624066e2815e26a25b1c5d3d355cb4";
-+    sha256 = "1k7fnfgz003gcbyygv4aakhkkz3w3z9nyz7dlwz01xa6122zqyir";
-     fetchSubmodules = true;
-   };
- 
--  postPatch = ''
--    substituteInPlace src/sys.cpp \
--      --replace mallinfo2 mallinfo
--  '';
--
-   nativeBuildInputs = [
-     which pkg-config
-   ];
+this example does not work:
+```
+nix-repl> :b concatTextFile {                                         
+                      name = "my-file";
+                      files = ''
+                        Contents of File
+                      '';
+                      executable = true;
+                      destination = "/bin/my-file";
+                    }   
+my-file> cat: Contents: No such file or directory
+my-file> cat: of: No such file or directory
+my-file> cat: File: No such file or directory
+error: builder for '/nix/store/8gz8nnn2qs4w89jn4w7795mm4rpfjwnp-my-file.drv' failed with exit code 1;
+       last 3 log lines:
+       > cat: Contents: No such file or directory
+       > cat: of: No such file or directory
+       > cat: File: No such file or directory
+```
