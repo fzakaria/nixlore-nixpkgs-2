@@ -1,46 +1,41 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sof-firmware: 1.9 -> 1.9.2
-Date: Sun, 28 Nov 2021 10:55:27 +0000
-Message-ID: <147691.patch.5baed79906b5@nixpkgs.nixlore.dev>
-In-Reply-To: <147691@nixpkgs.nixlore.dev>
-References: <147691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: fix cross compilation
+Date: Sun, 28 Nov 2021 10:57:35 +0000
+Message-ID: <147692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147691/commits/5baed79906b556d80290b4df07ab53e56e5f01bc
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147692
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firmware/sof-firmware/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+tested by crossing from x86_64 to riscv64 and x86_64 to x86_64
 
-diff --git a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
-index 98cfa68e0313..d24089fa9322 100644
---- a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
-@@ -5,20 +5,20 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "sof-firmware";
--  version = "1.9";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "thesofproject";
-     repo = "sof-bin";
-     rev = "v${version}";
--    sha256 = "sha256-yife3gO8lXOGwRye213II9rCQqDic7B7w1xW1o7ajF8=";
-+    sha256 = "sha256-aEoLlP34rorllCdTneATlCHnmhJD/VABV9Uv4dDmShA=";
-   };
- 
-   dontFixup = true; # binaries must not be stripped or patchelfed
- 
-   installPhase = ''
-     runHook preInstall
--    cd "v${version}.x"
-+    cd "v${lib.versions.majorMinor version}.x"
-     mkdir -p $out/lib/firmware/intel/
-     cp -a sof-v${version} $out/lib/firmware/intel/sof
-     cp -a sof-tplg-v${version} $out/lib/firmware/intel/sof-tplg
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147692
+base-commit: 22758bb8cb060514702a8272ad040c316ea0abe2
