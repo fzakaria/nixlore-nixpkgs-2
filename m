@@ -1,44 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.pymelcloud: init at 2.5.5
-Date: Sun, 28 Nov 2021 13:17:25 +0000
-Message-ID: <147710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pymelcloud: init at 2.5.5
+Date: Sun, 28 Nov 2021 13:17:26 +0000
+Message-ID: <147710.patch.e534535ef3ae@nixpkgs.nixlore.dev>
+In-Reply-To: <147710@nixpkgs.nixlore.dev>
+References: <147710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147710/commits/e534535ef3aebb052f48802aab912aa7669b5e93
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for interacting with MELCloud
-
-https://github.com/vilppuvuorinen/pymelcloud
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147710
-base-commit: cc94513576b75ea04bebb6cbe1b5271a01f19cdf
+ .../python-modules/pymelcloud/default.nix     | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymelcloud/default.nix
+
+diff --git a/pkgs/development/python-modules/pymelcloud/default.nix b/pkgs/development/python-modules/pymelcloud/default.nix
+new file mode 100644
+index 000000000000..2e28209081b5
+--- /dev/null
++++ b/pkgs/development/python-modules/pymelcloud/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, aiohttp
++, asynctest
++, buildPythonPackage
++, fetchFromGitHub
++, pytest-asyncio
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "pymelcloud";
++  version = "2.5.5";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "vilppuvuorinen";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "2bq/kCSCKUnm8QvEEbnWU85/xwgyLN0eG0v788EKzKk=";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  checkInputs = [
++    asynctest
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "pymelcloud"
++  ];
++
++  meta = with lib; {
++    description = "Python module for interacting with MELCloud";
++    homepage = "https://github.com/vilppuvuorinen/pymelcloud";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fbcb8f33be74..62bc5cd47b93 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6960,6 +6960,8 @@ in {
+ 
+   pymeeus = callPackage ../development/python-modules/pymeeus { };
+ 
++  pymelcloud = callPackage ../development/python-modules/pymelcloud { };
++
+   pymemcache = callPackage ../development/python-modules/pymemcache { };
+ 
+   pymemoize = callPackage ../development/python-modules/pymemoize { };
