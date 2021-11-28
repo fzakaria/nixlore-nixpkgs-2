@@ -1,67 +1,70 @@
-From: "Phillip Seeber" <phillip.seeber@googlemail.com>
+From: "sheepforce" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libxc: force 3rd and 4th derivatives compilation
-Date: Sun, 28 Nov 2021 17:36:38 +0000
-Message-ID: <147740.patch.7c94fd01e0ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3.pkgs.fields: init at 5.0.0
+Date: Sun, 28 Nov 2021 17:36:39 +0000
+Message-ID: <147740.patch.3d739203c832@nixpkgs.nixlore.dev>
 In-Reply-To: <147740@nixpkgs.nixlore.dev>
 References: <147740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147740/commits/7c94fd01e0ce0e8f904714db67afc8a6eef284a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147740/commits/3d739203c832475a3ad3bf33700edac5568e0fba
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libxc: formatting
+fields: expose package
 
-libxc: platforms
+fields: formatting
 
-(cherry picked from commit 2a9baed9062f60d06849aabd41bae916f714f508)
+fields: platforms
+
+fields: platforms
+
+fields: remove redundant platform
+
+(cherry picked from commit dbd7ba5f5f0865f2b2e9ec5c303ee4979a4679a5)
 ---
- pkgs/development/libraries/libxc/default.nix         | 12 ++++++++++--
- .../libraries/science/chemistry/xcfun/default.nix    |  2 +-
- 2 files changed, 11 insertions(+), 3 deletions(-)
+ .../python-modules/fields/default.nix         | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fields/default.nix
 
-diff --git a/pkgs/development/libraries/libxc/default.nix b/pkgs/development/libraries/libxc/default.nix
-index 653f43764682..046d630888c4 100644
---- a/pkgs/development/libraries/libxc/default.nix
-+++ b/pkgs/development/libraries/libxc/default.nix
-@@ -17,7 +17,15 @@ stdenv.mkDerivation rec {
-     patchShebangs ./
-   '';
+diff --git a/pkgs/development/python-modules/fields/default.nix b/pkgs/development/python-modules/fields/default.nix
+new file mode 100644
+index 000000000000..35bf686b4353
+--- /dev/null
++++ b/pkgs/development/python-modules/fields/default.nix
+@@ -0,0 +1,20 @@
++{ buildPythonPackage, lib, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "fields";
++  version = "5.0.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-MdSqA9jUTjXfE8Qx3jUTaZfwR6kkpZfYT3vCCeG+Vyc=";
++  };
++
++  pythonImportsCheck = [ "fields" ];
++
++  meta = with lib; {
++    description = "Container class boilerplate killer";
++    homepage = "https://github.com/ionelmc/python-fields";
++    license = licenses.bsd2;
++    maintainers = [ maintainers.sheepforce ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2d4a2a1ded01..e3e9d2215b32 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2697,6 +2697,8 @@ in {
  
--  cmakeFlags = [ "-DENABLE_FORTRAN=ON" "-DBUILD_SHARED_LIBS=ON" ];
-+  cmakeFlags = [
-+    "-DENABLE_FORTRAN=ON"
-+    "-DBUILD_SHARED_LIBS=ON"
-+    # Force compilation of higher derivatives
-+    "-DDISABLE_VXC=0"
-+    "-DDISABLE_FXC=0"
-+    "-DDISABLE_KXC=0"
-+    "-DDISABLE_LXC=0"
-+  ];
+   fido2 = callPackage ../development/python-modules/fido2 { };
  
-   preCheck = ''
-     export LD_LIBRARY_PATH=$(pwd)
-@@ -29,7 +37,7 @@ stdenv.mkDerivation rec {
-     description = "Library of exchange-correlation functionals for density-functional theory";
-     homepage = "https://www.tddft.org/programs/Libxc/";
-     license = licenses.mpl20;
--    platforms = [ "x86_64-linux" ];
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ markuskowa ];
-   };
- }
-diff --git a/pkgs/development/libraries/science/chemistry/xcfun/default.nix b/pkgs/development/libraries/science/chemistry/xcfun/default.nix
-index 7f8ef3dc47d7..0856168092cb 100644
---- a/pkgs/development/libraries/science/chemistry/xcfun/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/xcfun/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     owner = "dftlibs";
-     repo = pname;
-     rev = "v${version}";
--    sha256= "1bj70cnhbh6ziy02x988wwl7cbwaq17ld7qwhswqkgnnx8rpgxid";
-+    sha256 = "1bj70cnhbh6ziy02x988wwl7cbwaq17ld7qwhswqkgnnx8rpgxid";
-   };
++  fields = callPackage ../development/python-modules/fields { };
++
+   filebrowser_safe = callPackage ../development/python-modules/filebrowser_safe { };
  
-   nativeBuildInputs = [
+   filebytes = callPackage ../development/python-modules/filebytes { };
