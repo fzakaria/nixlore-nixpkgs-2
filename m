@@ -1,27 +1,40 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos-rebuild: log output to systemd journal
-Date: Sun, 28 Nov 2021 21:44:50 +0000
-Message-ID: <147272.rc757955365@nixpkgs.nixlore.dev>
-In-Reply-To: <147272.rc757955126@nixpkgs.nixlore.dev>
-References: <147272@nixpkgs.nixlore.dev> <147272.rc757955126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-21.11] arrow-cpp: 6.0.0 -> 6.0.1
+Date: Sun, 28 Nov 2021 21:50:56 +0000
+Message-ID: <147530.c981158417@nixpkgs.nixlore.dev>
+In-Reply-To: <147530@nixpkgs.nixlore.dev>
+References: <147530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147272#discussion_r757955365
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147530#issuecomment-981158417
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -519,16 +537,15 @@ fi
-> [...]
->      fi
->  fi
-> 
->  if [ "$action" = build-vm -o "$action" = build-vm-with-bootloader ]; then
-> -    cat >&2 <<EOF
-> -
-> -Done.  The virtual machine can be started by running $(echo $pathToConfig/bin/run-*-vm)
-> +    msgPipe <<EOF
+Result of `nixpkgs-review pr 147530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It didn't work
+  22 packages built:
+
+- arrow-cpp
+- parquet-tools
+- python38Packages.datasets
+- python38Packages.google-cloud-bigquery
+- python38Packages.intake
+- python38Packages.intake-parquet
+- python38Packages.pyarrow
+- python38Packages.snowflake-connector-python
+- python38Packages.snowflake-sqlalchemy
+- python38Packages.spacy-transformers
+- python38Packages.tokenizers
+- python38Packages.transformers
+- python39Packages.datasets
+- python39Packages.google-cloud-bigquery
+- python39Packages.intake
+- python39Packages.intake-parquet
+- python39Packages.pyarrow
+- python39Packages.snowflake-connector-python
+- python39Packages.snowflake-sqlalchemy
+- python39Packages.spacy-transformers
+- python39Packages.tokenizers
+- python39Packages.transformers
