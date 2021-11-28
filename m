@@ -1,19 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iterm2: 3.4.13 -> 3.4.14
-Date: Sun, 28 Nov 2021 23:09:11 +0000
-Message-ID: <147782.c981170401@nixpkgs.nixlore.dev>
-In-Reply-To: <147782@nixpkgs.nixlore.dev>
-References: <147782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pru: init at 0.2.1
+Date: Sun, 28 Nov 2021 23:13:22 +0000
+Message-ID: <147653.c981171039@nixpkgs.nixlore.dev>
+In-Reply-To: <147653@nixpkgs.nixlore.dev>
+References: <147653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147782#issuecomment-981170401
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147653#issuecomment-981171039
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147782` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- iterm2
+https://discourse.nixos.org/t/i-need-help-packaging-pru-a-ruby-app/16311/1
