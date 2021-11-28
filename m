@@ -1,238 +1,40 @@
-From: "Vikram Narayanan" <vikram186@gmail.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docbookrx: fix build
-Date: Sun, 28 Nov 2021 01:42:52 +0000
-Message-ID: <147643.patch.b35726542e8c@nixpkgs.nixlore.dev>
-In-Reply-To: <147643@nixpkgs.nixlore.dev>
-References: <147643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamlink: 3.0.1 -> 3.0.3
+Date: Sun, 28 Nov 2021 01:43:23 +0000
+Message-ID: <147644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147643/commits/b35726542e8cf68512e87fbd23eb22778f977f22
-X-GitHub-Login: arkivm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147644
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/docbookrx/Gemfile      |  2 +-
- pkgs/tools/typesetting/docbookrx/Gemfile.lock | 33 ++++++-
- pkgs/tools/typesetting/docbookrx/default.nix  | 11 +--
- pkgs/tools/typesetting/docbookrx/gemset.nix   | 98 +++++++++++++++++--
- 4 files changed, 123 insertions(+), 21 deletions(-)
+###### Motivation for this change
+* https://github.com/streamlink/streamlink/releases/tag/3.0.3
+* https://github.com/streamlink/streamlink/releases/tag/3.0.2
 
-diff --git a/pkgs/tools/typesetting/docbookrx/Gemfile b/pkgs/tools/typesetting/docbookrx/Gemfile
-index 73fee2920d5e..d5290dcb0093 100644
---- a/pkgs/tools/typesetting/docbookrx/Gemfile
-+++ b/pkgs/tools/typesetting/docbookrx/Gemfile
-@@ -1,2 +1,2 @@
- source 'https://rubygems.org'
--gem 'nokogiri', '~> 1.8.0'
-+gem 'nokogiri', '~> 1.11.7'
-diff --git a/pkgs/tools/typesetting/docbookrx/Gemfile.lock b/pkgs/tools/typesetting/docbookrx/Gemfile.lock
-index 423fac6c30a9..07b58b649f4c 100644
---- a/pkgs/tools/typesetting/docbookrx/Gemfile.lock
-+++ b/pkgs/tools/typesetting/docbookrx/Gemfile.lock
-@@ -1,15 +1,38 @@
-+PATH
-+  remote: .
-+  specs:
-+    docbookrx (1.0.0.dev)
-+      nokogiri (~> 1.11.7)
-+
- GEM
-   remote: https://rubygems.org/
-   specs:
--    mini_portile2 (2.3.0)
--    nokogiri (1.8.5)
--      mini_portile2 (~> 2.3.0)
-+    diff-lcs (1.4.4)
-+    nokogiri (1.11.7-x86_64-linux)
-+      racc (~> 1.4)
-+    racc (1.6.0)
-+    rake (13.0.6)
-+    rspec (3.9.0)
-+      rspec-core (~> 3.9.0)
-+      rspec-expectations (~> 3.9.0)
-+      rspec-mocks (~> 3.9.0)
-+    rspec-core (3.9.3)
-+      rspec-support (~> 3.9.3)
-+    rspec-expectations (3.9.4)
-+      diff-lcs (>= 1.2.0, < 2.0)
-+      rspec-support (~> 3.9.0)
-+    rspec-mocks (3.9.1)
-+      diff-lcs (>= 1.2.0, < 2.0)
-+      rspec-support (~> 3.9.0)
-+    rspec-support (3.9.4)
- 
- PLATFORMS
-   ruby
- 
- DEPENDENCIES
--  nokogiri (~> 1.8.0)
-+  docbookrx!
-+  rake (~> 13.0.0)
-+  rspec (~> 3.9.0)
- 
- BUNDLED WITH
--   2.1.4
-+   2.2.24
-diff --git a/pkgs/tools/typesetting/docbookrx/default.nix b/pkgs/tools/typesetting/docbookrx/default.nix
-index a41276ea4328..059233d09b08 100644
---- a/pkgs/tools/typesetting/docbookrx/default.nix
-+++ b/pkgs/tools/typesetting/docbookrx/default.nix
-@@ -3,7 +3,6 @@
- , stdenv
- , ruby
- , bundlerEnv
--# , libxml2
- }:
- 
- let
-@@ -13,10 +12,6 @@ let
- 
-     inherit ruby;
- 
--    # buildInputs = [
--    #   libxml2
--    # ];
--
-     gemfile = ./Gemfile;
-     lockfile = ./Gemfile.lock;
-     gemset = ./gemset.nix;
-@@ -25,15 +20,15 @@ let
- in stdenv.mkDerivation {
- 
-   pname = "docbookrx";
--  version = "unstable-2018-05-02";
-+  version = "unstable-2018-05-18";
- 
-   buildInputs = [ env.wrappedRuby ];
- 
-   src = fetchFromGitHub {
-     owner = "asciidoctor";
-     repo = "docbookrx";
--    rev = "682d8c2f7a9e1e6f546c5f7d0067353621c68a7a";
--    sha256 = "07jilh17gj8xx4ps4ln787izmhv8xwwwv6fkqqg3pwjni5qikx7w";
-+    rev = "83d1d1235e3bb44506123eda337780a912581cd0";
-+    sha256 = "sha256-OdPRh7ZIhgM7hs5qPiuxLEUuMEtaXcgZ83M6i6CV6AY=";
-   };
- 
-   # TODO: I don't know ruby packaging but this does the trick for now
-diff --git a/pkgs/tools/typesetting/docbookrx/gemset.nix b/pkgs/tools/typesetting/docbookrx/gemset.nix
-index bd756b996bbc..fde67f2d4ee9 100644
---- a/pkgs/tools/typesetting/docbookrx/gemset.nix
-+++ b/pkgs/tools/typesetting/docbookrx/gemset.nix
-@@ -1,23 +1,107 @@
- {
--  mini_portile2 = {
--    groups = ["default"];
-+  diff-lcs = {
-+    groups = ["default" "development"];
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "13d32jjadpjj6d2wdhkfpsmy68zjx90p49bgf8f7nkpz86r1fr11";
-+      sha256 = "0m925b8xc6kbpnif9dldna24q1szg4mk0fvszrki837pfn46afmz";
-       type = "gem";
-     };
--    version = "2.3.0";
-+    version = "1.4.4";
-+  };
-+  docbookrx = {
-+    dependencies = ["nokogiri"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      path = ./.;
-+      type = "path";
-+    };
-+    version = "1.0.0.dev";
-   };
-   nokogiri = {
--    dependencies = ["mini_portile2"];
-+    dependencies = ["racc"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "4976a9c9e796527d51dc6c311b9bd93a0233f6a7962a0f569aa5c782461836ef";
-+      type = "gem";
-+    };
-+    version = "1.11.7";
-+  };
-+  racc = {
-     groups = ["default"];
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0byyxrazkfm29ypcx5q4syrv126nvjnf7z6bqi01sqkv4llsi4qz";
-+      sha256 = "0la56m0z26j3mfn1a9lf2l03qx1xifanndf9p3vx1azf6sqy7v9d";
-+      type = "gem";
-+    };
-+    version = "1.6.0";
-+  };
-+  rake = {
-+    groups = ["development"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "15whn7p9nrkxangbs9hh75q585yfn66lv0v2mhj6q6dl6x8bzr2w";
-+      type = "gem";
-+    };
-+    version = "13.0.6";
-+  };
-+  rspec = {
-+    dependencies = ["rspec-core" "rspec-expectations" "rspec-mocks"];
-+    groups = ["development"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "1hzsig4pi9ybr0xl5540m1swiyxa74c8h09225y5sdh2rjkkg84h";
-+      type = "gem";
-+    };
-+    version = "3.9.0";
-+  };
-+  rspec-core = {
-+    dependencies = ["rspec-support"];
-+    groups = ["default" "development"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "0b8891149l4rdlaz58k1dprc09rhpvq98bblk4qpd3dvcvqklkvh";
-+      type = "gem";
-+    };
-+    version = "3.9.3";
-+  };
-+  rspec-expectations = {
-+    dependencies = ["diff-lcs" "rspec-support"];
-+    groups = ["default" "development"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "0gjqa3h4r8jna8dh22al4f6ks4x6l4knshx2b8jygkd1gk68n92q";
-+      type = "gem";
-+    };
-+    version = "3.9.4";
-+  };
-+  rspec-mocks = {
-+    dependencies = ["diff-lcs" "rspec-support"];
-+    groups = ["default" "development"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "19vmdqym1v2g1zbdnq37zwmyj87y9yc9ijwc8js55igvbb9hx0mr";
-+      type = "gem";
-+    };
-+    version = "3.9.1";
-+  };
-+  rspec-support = {
-+    groups = ["default" "development"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "0ig6wk1ln6wy0d6fjlbfwxibps1nidc6111fcnm0jfa1z5nkqczl";
-       type = "gem";
-     };
--    version = "1.8.5";
-+    version = "3.9.4";
-   };
- }
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147644
+base-commit: ea469c7eb16e93a1abba3312c873048221c863aa
