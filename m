@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pulseaudio-dlna: build failure: needs python >=3.6
-Date: Sun, 28 Nov 2021 17:00:41 +0000
-Message-ID: <108394.closed.1638118841@nixpkgs.nixlore.dev>
+Date: Sun, 28 Nov 2021 17:20:57 +0000
+Message-ID: <108394.c981120973@nixpkgs.nixlore.dev>
 In-Reply-To: <108394@nixpkgs.nixlore.dev>
 References: <108394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108394
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108394#issuecomment-981120973
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for marking this closed, totally forgot about that issue ;-)
