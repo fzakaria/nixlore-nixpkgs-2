@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Systemd coredump zstd, enable elfutils support for stack traces in coredump
-Date: Sun, 28 Nov 2021 13:21:45 +0000
-Message-ID: <146573.c981084659@nixpkgs.nixlore.dev>
-In-Reply-To: <146573@nixpkgs.nixlore.dev>
-References: <146573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pulseaudio-dlna: unstable-2017-11-01 -> unstable-2021-11-09
+Date: Sun, 28 Nov 2021 13:28:20 +0000
+Message-ID: <146915.c981085696@nixpkgs.nixlore.dev>
+In-Reply-To: <146915@nixpkgs.nixlore.dev>
+References: <146915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146573#issuecomment-981084659
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146915#issuecomment-981085696
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi I didn't build this yet, as it's quite a large rebuild. Is there a chance you could cherry-pick this into a local checkout and give it a spin?
+Result of `nixpkgs-review pr 146915` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pulseaudio-dlna
