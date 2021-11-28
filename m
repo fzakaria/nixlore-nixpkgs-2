@@ -1,20 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: automatically generate completion for haskell packages with optparse-applicative
-Date: Sun, 28 Nov 2021 15:02:30 +0000
-Message-ID: <147722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppcheck: 2.5 -> 2.6
+Date: Sun, 28 Nov 2021 15:03:59 +0000
+Message-ID: <147713.c981100655@nixpkgs.nixlore.dev>
+In-Reply-To: <147713@nixpkgs.nixlore.dev>
+References: <147713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147722
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147713#issuecomment-981100655
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Result of `nixpkgs-review pr 147713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I wonder if it would be possible to autogenerate zsh/bash/fish completions for haskell packages when detecting that optparse-applicative is a direct dependency ?
-One could iterate over $out/bin and try to run these commands:
-https://github.com/pcapriotti/optparse-applicative#bash-zsh-and-fish-completions
+  4 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/147722
+- cppcheck
+- freeorion
+- rsstail
+- sqlitecpp
