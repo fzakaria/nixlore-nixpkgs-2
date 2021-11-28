@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httplib2: 0.20.1 -> 0.20.3
-Date: Sun, 28 Nov 2021 17:40:53 +0000
-Message-ID: <147368.merged.1638121253@nixpkgs.nixlore.dev>
-In-Reply-To: <147368@nixpkgs.nixlore.dev>
-References: <147368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: fix static build
+Date: Sun, 28 Nov 2021 17:42:50 +0000
+Message-ID: <147429.merged.1638121370@nixpkgs.nixlore.dev>
+In-Reply-To: <147429@nixpkgs.nixlore.dev>
+References: <147429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147368
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147429
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d957d3ed9cfdb83ef6e6b7e4d4d9017d0dbfb44d.
+Merged into staging as 508d769fd6e30089d6bff72cf3aaffdb11be276c.
