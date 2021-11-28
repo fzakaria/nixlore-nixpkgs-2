@@ -1,17 +1,55 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: Don't use GitHub API for PR diff.
-Date: Sun, 28 Nov 2021 20:46:32 +0000
-Message-ID: <147625.c981149190@nixpkgs.nixlore.dev>
-In-Reply-To: <147625@nixpkgs.nixlore.dev>
-References: <147625@nixpkgs.nixlore.dev>
+Subject: basename of writeFile does not equal passed name
+Date: Sun, 28 Nov 2021 20:53:32 +0000
+Message-ID: <147769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147625#issuecomment-981149190
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147769
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New tests at https://github.com/mohe2015/nixpkgs/pull/16 and https://github.com/mohe2015/nixpkgs/pull/17 and https://github.com/mohe2015/nixpkgs/pull/18
+### Describe the bug
+```
+runCommand "test" {} ''
+  cp ${writeText "foo.bar" ""} .
+  mkdir -p $out
+  mv foo.bar $out/
+''
+```
+The above doesn't work because the basename of `outPath` includes the hash.
 
-Diff between base is just the if deleted https://github.com/mohe2015/nixpkgs/compare/editorconfig-prevent-ratelimits...mohe2015:editorconfig-prevent-ratelimits-base
+### Steps To Reproduce
+
+Build the snippet above.
+
+### Expected behavior
+
+- `writeText` creates a directory in the store with the file inside
+- `writeText` returns an `outPath` attr that is set to `"${old.outPath}/${name}"`
+  This can be done with #119942
+
+### Additional context
+
+This function has siblings that behave the same.
+
+Also mentioned in ##147690
+
+### Notify maintainers
+
+### Metadata
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+ - writeText
+ - writeScript
+ - concatText 
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147769
