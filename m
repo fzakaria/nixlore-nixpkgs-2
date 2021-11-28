@@ -1,71 +1,27 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] `symfony-cli`: bump and support more platforms.
-Date: Sun, 28 Nov 2021 16:55:13 +0000
-Message-ID: <147732.patch.693bc570717c@nixpkgs.nixlore.dev>
-In-Reply-To: <147732@nixpkgs.nixlore.dev>
-References: <147732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] concatTextFile: init
+Date: Sun, 28 Nov 2021 16:56:54 +0000
+Message-ID: <147690.rc757923722@nixpkgs.nixlore.dev>
+In-Reply-To: <147690.patch.767d56e8347c@nixpkgs.nixlore.dev>
+References: <147690@nixpkgs.nixlore.dev> <147690.patch.767d56e8347c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147732/commits/693bc570717c3145b674289a67e6a21f63c834ef
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147690#discussion_r757923722
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/symfony-cli/default.nix | 35 +++++++++++++++----
- 1 file changed, 28 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -322,6 +322,71 @@ rec {
+> [...]
+> +      { inherit files executable checkPhase meta destination; }
+> +      ''
+> +        n=$out$destination
+> +        mkdir -p "$(dirname "$n")"
+> +        cat $files > "$n"
+> +        touch "$n"
+> +
+> +        eval "$checkPhase"
 
-diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-index b2e8d5ba279b..2eed473bb25a 100644
---- a/pkgs/development/tools/symfony-cli/default.nix
-+++ b/pkgs/development/tools/symfony-cli/default.nix
-@@ -1,13 +1,34 @@
- { stdenvNoCC, fetchurl, lib }:
- 
--stdenvNoCC.mkDerivation rec {
--  pname = "symfony-cli";
--  version = "4.26.8";
-+let
-+  version = "4.26.9";
-+
-+  srcs = {
-+    x86_64-linux = fetchurl {
-+      url = "https://github.com/symfony/cli/releases/download/v${version}/symfony_linux_amd64.gz";
-+      sha256 = "0ivqqrpzbpyzp60bv25scarmvisj401rp7h2s3cxa7d17prja91v";
-+    };
-+
-+    i686-linux = fetchurl {
-+      url = "https://github.com/symfony/cli/releases/download/v${version}/symfony_linux_386.gz";
-+      sha256 = "0ag5w70bkvj9wgp4yzzy824shj907sa5l20sqcgivi3r5gy0p277";
-+    };
- 
--  src = fetchurl {
--    url = "https://github.com/symfony/cli/releases/download/v${version}/symfony_linux_amd64.gz";
--    sha256 = "sha256-/9jsdl39TOkuNCB4G7orJH4qR4Spdt7VTsC1jelyLs0=";
-+    aarch64-linux = fetchurl {
-+      url = "https://github.com/symfony/cli/releases/download/v${version}/symfony_linux_arm64.gz";
-+      sha256 = "00325xz7xl3bprj5zbg5yhn36jf4n37zlyag10m8zcmq8asa6k51";
-+    };
-+
-+    x86_64-darwin = fetchurl {
-+        url = "https://github.com/symfony/cli/releases/download/v${version}/symfony_darwin_amd64.gz";
-+        sha256 = "00325xz7xl3bprj5zbg5yhn36jf4n37zlyag10m8zcmq8asa6k51";
-+      };
-   };
-+in stdenvNoCC.mkDerivation rec {
-+  inherit version;
-+  pname = "symfony-cli";
-+
-+  src = srcs.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
- 
-   dontBuild = true;
- 
-@@ -24,6 +45,6 @@ stdenvNoCC.mkDerivation rec {
-     homepage = "https://symfony.com/download";
-     license = licenses.unfree;
-     maintainers = with maintainers; [ drupol ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" "i686-linux" "x86_64-darwin" ];
-   };
- }
+better to move this after the chmod, for tests that run the executable that's being produced here
