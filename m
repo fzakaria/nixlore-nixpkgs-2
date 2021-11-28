@@ -1,15 +1,20 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gromacs: fix double precission build on aarch64
-Date: Sun, 28 Nov 2021 12:42:38 +0000
-Message-ID: <147699.merged.1638103358@nixpkgs.nixlore.dev>
-In-Reply-To: <147699@nixpkgs.nixlore.dev>
-References: <147699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashcat: 6.2.4 -> 6.2.5
+Date: Sun, 28 Nov 2021 12:43:44 +0000
+Message-ID: <147701.c981079346@nixpkgs.nixlore.dev>
+In-Reply-To: <147701@nixpkgs.nixlore.dev>
+References: <147701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147699
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147701#issuecomment-981079346
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfa5fdbd711a49101cdf303bfa0ee3323234439d.
+Result of `nixpkgs-review pr 147701` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- hashcat
+- wifite2
