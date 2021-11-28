@@ -1,27 +1,22 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] concatTextFile: init
-Date: Sun, 28 Nov 2021 16:56:54 +0000
-Message-ID: <147690.rc757923722@nixpkgs.nixlore.dev>
-In-Reply-To: <147690.patch.767d56e8347c@nixpkgs.nixlore.dev>
-References: <147690@nixpkgs.nixlore.dev> <147690.patch.767d56e8347c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: fix cross compilation
+Date: Sun, 28 Nov 2021 16:57:06 +0000
+Message-ID: <147692.rc757923759@nixpkgs.nixlore.dev>
+In-Reply-To: <147692.rc757923186@nixpkgs.nixlore.dev>
+References: <147692@nixpkgs.nixlore.dev> <147692.rc757923186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147690#discussion_r757923722
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147692#discussion_r757923759
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -322,6 +322,71 @@ rec {
-> [...]
-> +      { inherit files executable checkPhase meta destination; }
-> +      ''
-> +        n=$out$destination
-> +        mkdir -p "$(dirname "$n")"
-> +        cat $files > "$n"
-> +        touch "$n"
-> +
-> +        eval "$checkPhase"
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27784,7 +27784,6 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) CoreServices Cocoa Hypervisor;
+>      inherit (darwin.stubs) rez setfile;
+>      inherit (darwin) sigtool;
+> -    python = python3;
 
-better to move this after the chmod, for tests that run the executable that's being produced here
+If true, this seems to be a huge problem for cross-compilation in nixpkgs...
