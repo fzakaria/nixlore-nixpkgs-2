@@ -1,20 +1,53 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] Fix eval with `nix-env -qas`
-Date: Sun, 28 Nov 2021 17:47:35 +0000
-Message-ID: <147741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix eval with `nix-env -qas`
+Date: Sun, 28 Nov 2021 17:47:36 +0000
+Message-ID: <147741.patch.86cfb75f1f97@nixpkgs.nixlore.dev>
+In-Reply-To: <147741@nixpkgs.nixlore.dev>
+References: <147741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147741/commits/86cfb75f1f97afb950ec4b229e22f0a9b6a92f61
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #146403.
+At least on NixOS, it fails to evaluate as follows:
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+	$ nix-env -qaPs -f .
+	error: attribute '__propagatedImpureHostDeps' missing
 
+(cherry picked from commit b8c07facaa578c05af95fb4b2479bdfd9a433e31)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147741
-base-commit: 0ccf2f5c94f25ecec1be3b213dd42e9489abe95a
+ pkgs/os-specific/darwin/apple-sdk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+index 56b77fbf2148..0cf95cbe9c56 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
+@@ -271,7 +271,7 @@ in rec {
+ 
+   overrides = super: {
+     AppKit = lib.overrideDerivation super.AppKit (drv: {
+-      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps ++ [
++      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps or [] ++ [
+         "/System/Library/PrivateFrameworks/"
+       ];
+     });
+@@ -285,13 +285,13 @@ in rec {
+     });
+ 
+     CoreMedia = lib.overrideDerivation super.CoreMedia (drv: {
+-      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps ++ [
++      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps or [] ++ [
+         "/System/Library/Frameworks/CoreImage.framework"
+       ];
+     });
+ 
+     CoreMIDI = lib.overrideDerivation super.CoreMIDI (drv: {
+-      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps ++ [
++      __propagatedImpureHostDeps = drv.__propagatedImpureHostDeps or [] ++ [
+         "/System/Library/PrivateFrameworks/"
+       ];
+       setupHook = ./private-frameworks-setup-hook.sh;
