@@ -1,42 +1,28 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "GTrunSec" <GTrunSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rnix-lsp: Use nix 2.4
-Date: Sun, 28 Nov 2021 19:15:43 +0000
-Message-ID: <147754.patch.bb22eb6d8bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <147754@nixpkgs.nixlore.dev>
-References: <147754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nomad: fix multi-plugin-dir path
+Date: Sun, 28 Nov 2021 19:16:01 +0000
+Message-ID: <147670.rc757938822@nixpkgs.nixlore.dev>
+In-Reply-To: <147670.rc757890248@nixpkgs.nixlore.dev>
+References: <147670@nixpkgs.nixlore.dev> <147670.rc757890248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147754/commits/bb22eb6d8bbfb92504534b6555b4c9fa947b8480
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147670#discussion_r757938822
+X-GitHub-Login: GTrunSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In e6548105b7ffbcb20d0a091be358165a21b510e2 rnix-lsp switched back to
-using the default nix because it was moved to 2.4. However, in
-e3b7448f2301459365d3e6833b9321a6dbf1ae73 the default nix moved back to 2.3.16.
-As rnix-lsp requires at least nix 2.4 for tests to succeed, the tests
-started failing
----
- pkgs/development/tools/rnix-lsp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
+> @@ -139,9 +139,18 @@ in
+> [...]
+> -          ExecStart = "${cfg.package}/bin/nomad agent -config=/etc/nomad.json" +
+> +          ExecStart =
+> +            let
+> +              pluginDir = pkgs.runCommandNoCC "plugin"
+> +                { preferLocalBuild = true; }
+> +                ''
+> +                  mkdir -p $out/bin/
+> +                  ${lib.concatStringsSep "\n" (map (p: "ln -s ${p}/bin/* $out/bin") cfg.extraPlugins)}
 
-diff --git a/pkgs/development/tools/rnix-lsp/default.nix b/pkgs/development/tools/rnix-lsp/default.nix
-index 327a93637fc2..d9a8c4bdd592 100644
---- a/pkgs/development/tools/rnix-lsp/default.nix
-+++ b/pkgs/development/tools/rnix-lsp/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, rustPlatform, nix }:
-+{ lib, fetchFromGitHub, rustPlatform, nix_2_4 }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rnix-lsp";
-@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "sha256-Tw05eOIMJj+zX0fqtn6wJwolKNkYqfVuo/WO/WvYu2k=";
- 
--  checkInputs = [ nix ];
-+  checkInputs = [ nix_2_4 ];
- 
-   meta = with lib; {
-     description = "A work-in-progress language server for Nix, with syntax checking and basic completion";
+![image](https://user-images.githubusercontent.com/21156405/143782526-7c3085b7-c641-4652-9f88-fab6ae3c3c26.png)
+Yeh. I did, it works well for me, and tested with both podman and nix.
