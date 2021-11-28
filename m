@@ -1,52 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.bellows: 0.28.0 -> 0.29.0
-Date: Sun, 28 Nov 2021 13:29:04 +0000
-Message-ID: <147711.patch.6f12741ec631@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.zigpy-deconz: 0.13.0 -> 0.14.0
+Date: Sun, 28 Nov 2021 13:29:05 +0000
+Message-ID: <147711.patch.bf2b9f5e872a@nixpkgs.nixlore.dev>
 In-Reply-To: <147711@nixpkgs.nixlore.dev>
 References: <147711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147711/commits/6f12741ec6312ee2e11042d63aff068efbe3c4fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147711/commits/bf2b9f5e872a342e5d46e8c33649b07c90488b36
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bellows/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ .../python-modules/zigpy-deconz/default.nix   | 28 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 8dc13ea50a2a..33539e371c2a 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -17,13 +17,14 @@
+diff --git a/pkgs/development/python-modules/zigpy-deconz/default.nix b/pkgs/development/python-modules/zigpy-deconz/default.nix
+index 466026556e0a..e1c08f069e8c 100644
+--- a/pkgs/development/python-modules/zigpy-deconz/default.nix
++++ b/pkgs/development/python-modules/zigpy-deconz/default.nix
+@@ -1,27 +1,41 @@
+ { lib
++, asynctest
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pyserial
+ , pyserial-asyncio
+-, zigpy
+-, pytestCheckHook
+ , pytest-asyncio
+-, asynctest
++, pytestCheckHook
++, zigpy
+ }:
  
  buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.28.0";
-+  version = "0.29.0";
+   pname = "zigpy-deconz";
+-  version = "0.13.0";
++  version = "0.14.0";
 +  format = "setuptools";
  
    src = fetchFromGitHub {
      owner = "zigpy";
-     repo = "bellows";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-j1vS6PDvvuJapECn0lKGuBkYwWsyzJaTZDRQPjMsuLk=";
-+    sha256 = "sha256-coIrI3C6Wnn8Of/IHAlvZgkcBBf9OBQt5Ir6YOXCf0c=";
+-    sha256 = "sha256-9rxdnY5tMtPJLE/lRaphNR1L1vdhAxnIDoh8xCHmzjc=";
++    sha256 = "sha256-PctS09twk8SRK3pTJvQU8drsqhmrPnMge2WO+VY84U8=";
    };
  
-   propagatedBuildInputs = [
-@@ -45,12 +46,6 @@ buildPythonPackage rec {
-     asynctest
-   ];
+-  propagatedBuildInputs = [ pyserial pyserial-asyncio zigpy ];
+-  checkInputs = [ pytestCheckHook pytest-asyncio asynctest ];
++  propagatedBuildInputs = [
++    pyserial
++    pyserial-asyncio
++    zigpy
++  ];
++
++  checkInputs = [
++    asynctest
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "zigpy_deconz"
++  ];
  
--  disabledTests = [
--    # AssertionError: assert 65534 is None
--    # https://github.com/zigpy/bellows/issues/436
--    "test_startup_nwk_params"
--  ];
--
-   pythonImportsCheck = [
-     "bellows"
-   ];
+   meta = with lib; {
+     description = "Library which communicates with Deconz radios for zigpy";
