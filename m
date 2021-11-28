@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashcat: 6.2.4 -> 6.2.5
-Date: Sun, 28 Nov 2021 12:43:44 +0000
-Message-ID: <147701.c981079346@nixpkgs.nixlore.dev>
-In-Reply-To: <147701@nixpkgs.nixlore.dev>
-References: <147701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable X86_SGX and X86_SGX_KVM on x86
+Date: Sun, 28 Nov 2021 12:45:51 +0000
+Message-ID: <147693.c981079625@nixpkgs.nixlore.dev>
+In-Reply-To: <147693@nixpkgs.nixlore.dev>
+References: <147693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147701#issuecomment-981079346
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147693#issuecomment-981079625
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147701` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- hashcat
-- wifite2
+Rebased to target `staging`.
