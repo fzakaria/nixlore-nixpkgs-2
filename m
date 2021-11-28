@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Pam
-Date: Sun, 28 Nov 2021 12:54:26 +0000
-Message-ID: <147565.c981080765@nixpkgs.nixlore.dev>
-In-Reply-To: <147565@nixpkgs.nixlore.dev>
-References: <147565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] dero: remove package
+Date: Sun, 28 Nov 2021 12:54:42 +0000
+Message-ID: <147704.c981080805@nixpkgs.nixlore.dev>
+In-Reply-To: <147704@nixpkgs.nixlore.dev>
+References: <147704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147565#issuecomment-981080765
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147704#issuecomment-981080805
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this discussion. Looking forward to your findings and suggestions. Pam really requires a bit of love in nixos
+ZHF: #144627
