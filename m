@@ -1,27 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Kuma: init at 1.4.0 (missing components)
-Date: Sun, 28 Nov 2021 14:26:22 +0000
-Message-ID: <145166.rc757904548@nixpkgs.nixlore.dev>
-In-Reply-To: <145166.patch.c60adb947e36@nixpkgs.nixlore.dev>
-References: <145166@nixpkgs.nixlore.dev> <145166.patch.c60adb947e36@nixpkgs.nixlore.dev>
+Subject: Re: Screen sharing does not work on kde wayland + pipewire
+Date: Sun, 28 Nov 2021 14:48:11 +0000
+Message-ID: <145174.c981098174@nixpkgs.nixlore.dev>
+In-Reply-To: <145174@nixpkgs.nixlore.dev>
+References: <145174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145166#discussion_r757904548
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145174#issuecomment-981098174
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26275,7 +26275,28 @@ with pkgs;
-> [...]
->  
-> -  kumactl = callPackage ../applications/networking/cluster/kumactl { };
-> +  kuma = callPackage ../applications/networking/cluster/kuma { isFull = true; };
-> +  kuma_experimental = callPackage ../applications/networking/cluster/kuma {
-> +    isFull = true;
-> +    enableGateway = true;
-> +    pname = "kuma_experimental";
-> +  };
+<del>
+```
+nix build nixpkgs#xdg-desktop-portal-kde
+ls result/share/xdg-desktop-portal-kde/qml/                   
+AppChooserDialog.qml  UserInfoDialog.qml
+```
+Semms like whatever qml is needed for screencast is not included
 
-Nit: why use underscores in this case?  Elsewhere you put dashes and those [are preferred also generally](https://nixos.org/manual/nixpkgs/stable/#sec-package-naming).
+</del>
+
+Nope that is normal
