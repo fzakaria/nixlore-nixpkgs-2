@@ -1,51 +1,29 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] getdata: 0.10.0 -> 0.11.0
-Date: Sun, 28 Nov 2021 11:10:50 +0000
-Message-ID: <147695.patch.8b88a195712f@nixpkgs.nixlore.dev>
-In-Reply-To: <147695@nixpkgs.nixlore.dev>
-References: <147695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: remove bash array compatibility hack
+Date: Sun, 28 Nov 2021 11:17:44 +0000
+Message-ID: <147629.rc757881058@nixpkgs.nixlore.dev>
+In-Reply-To: <147629.patch.d961770c2f3e@nixpkgs.nixlore.dev>
+References: <147629@nixpkgs.nixlore.dev> <147629.patch.d961770c2f3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147695/commits/8b88a195712f2a861e58cc8ccd9119d231b60bbd
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147629#discussion_r757881058
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ketiltrout/getdata/releases/tag/v0.11.0
----
- .../development/libraries/getdata/default.nix | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -31,7 +31,7 @@ runHook() {
+>      local hook
+>      # Hack around old bash being bad and thinking empty arrays are
+>      # undefined.
+> -    for hook in "_callImplicitHook 0 $hookName" ${!hooksSlice+"${!hooksSlice}"}; do
+> +    for hook in "_callImplicitHook 0 $hookName" ${!hooksSlice}; do
 
-diff --git a/pkgs/development/libraries/getdata/default.nix b/pkgs/development/libraries/getdata/default.nix
-index 25321c22434e..5978c3dc31c5 100644
---- a/pkgs/development/libraries/getdata/default.nix
-+++ b/pkgs/development/libraries/getdata/default.nix
-@@ -1,19 +1,15 @@
--{ lib, stdenv, fetchurl, fetchpatch, libtool }:
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, libtool }:
- stdenv.mkDerivation rec {
-   pname = "getdata";
--  version = "0.10.0";
--  src = fetchurl {
--    url = "mirror://sourceforge/getdata/${pname}-${version}.tar.xz";
--    sha256 = "18xbb32vygav9x6yz0gdklif4chjskmkgp06rwnjdf9myhia0iym";
-+  version = "0.11.0";
-+  src = fetchFromGitHub {
-+    owner = "ketiltrout";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-fuFakbkxDwDp6Z9VITPIB8NiYRSp98Ub1y5SC6W5S1E=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/libg/libgetdata/0.10.0-10/debian/patches/CVE-2021-20204.patch";
--      sha256 = "1lvp1c2pkk9kxniwlvax6d8fsmjrkpxawf71c7j4rfjm6dgvivzm";
--    })
--  ];
--
-+  nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ libtool ];
- 
-   meta = with lib; {
+If you were removing a hack for old bash, you’d also want to remove the comment saying there’s a hack for old bash.
+
+However, that’s not what’s actually happening. The comment is wrong.
+
+There is no array here. `${!hooksSlice}` is a (scalar) [indirect expansion](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html)—it expands to the value of the variable whose name is the value of `$hooksSlice`.
+
+`${!hooksSlice+"${!hooksSlice}"}` is the correct way to quote this construction so that the `for` loop sees it exactly once if it does exist (we don’t want to split on whitespace), and skips it if it doesn’t exist (we don’t want to iterate over the empty string).
