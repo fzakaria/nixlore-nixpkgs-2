@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mame: 0.237 -> 0.238
-Date: Sun, 28 Nov 2021 13:23:40 +0000
-Message-ID: <147645.merged.1638105820@nixpkgs.nixlore.dev>
-In-Reply-To: <147645@nixpkgs.nixlore.dev>
-References: <147645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crownstone-sse: 2.0.2 -> 2.0.3
+Date: Sun, 28 Nov 2021 13:27:39 +0000
+Message-ID: <147708.c981085584@nixpkgs.nixlore.dev>
+In-Reply-To: <147708@nixpkgs.nixlore.dev>
+References: <147708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147645
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147708#issuecomment-981085584
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d5ac38148e61c7e6a882f7b3fd8ca9ac5846089.
+Result of `nixpkgs-review pr 147708` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.crownstone-sse
+- python39Packages.crownstone-sse
