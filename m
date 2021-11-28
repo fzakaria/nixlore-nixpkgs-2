@@ -1,15 +1,19 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.21.1 -> 0.21.9
-Date: Sun, 28 Nov 2021 02:50:12 +0000
-Message-ID: <147630.c980826396@nixpkgs.nixlore.dev>
-In-Reply-To: <147630@nixpkgs.nixlore.dev>
-References: <147630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: 0.237 -> 0.238
+Date: Sun, 28 Nov 2021 02:58:59 +0000
+Message-ID: <147645.c980827164@nixpkgs.nixlore.dev>
+In-Reply-To: <147645@nixpkgs.nixlore.dev>
+References: <147645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147630#issuecomment-980826396
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147645#issuecomment-980827164
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Result of `nixpkgs-review pr 147645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mame
