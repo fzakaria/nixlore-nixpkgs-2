@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] btop: 1.1.0 -> 1.1.2
-Date: Sun, 28 Nov 2021 00:31:56 +0000
-Message-ID: <147633.merged.1638059516@nixpkgs.nixlore.dev>
-In-Reply-To: <147633@nixpkgs.nixlore.dev>
-References: <147633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libAfterImage: fix binutils-2.36 compatibility
+Date: Sun, 28 Nov 2021 00:35:27 +0000
+Message-ID: <147617.merged.1638059727@nixpkgs.nixlore.dev>
+In-Reply-To: <147617@nixpkgs.nixlore.dev>
+References: <147617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147633
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147617
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as dbc6935d0b6e34a6afe5d351a82ec0f24436b30a.
+Merged into master as 1561c366ab92246fc7f4e2e6b48b394e944c8703.
