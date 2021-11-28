@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "wireshark: add wrapGAppsHook fixing open/save GUI"
-Date: Sun, 28 Nov 2021 10:05:43 +0000
-Message-ID: <147680.merged.1638093943@nixpkgs.nixlore.dev>
-In-Reply-To: <147680@nixpkgs.nixlore.dev>
-References: <147680@nixpkgs.nixlore.dev>
+Subject: Re: heisenbridge fails to build: aiohttp at 3.8.0
+Date: Sun, 28 Nov 2021 10:07:26 +0000
+Message-ID: <147681.c981057300@nixpkgs.nixlore.dev>
+In-Reply-To: <147681@nixpkgs.nixlore.dev>
+References: <147681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147680
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147681#issuecomment-981057300
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dd8cb8ce2e8f03c494648b1a9f370e90299b645.
+Oops, didn't notice that this was already fixed on `master`. Closing...
