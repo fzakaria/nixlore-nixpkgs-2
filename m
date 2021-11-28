@@ -1,13 +1,13 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos-rebuild: log output to systemd journal
-Date: Sun, 28 Nov 2021 21:42:20 +0000
-Message-ID: <147272.rc757955126@nixpkgs.nixlore.dev>
-In-Reply-To: <147272.patch.f01fe92ef7a5@nixpkgs.nixlore.dev>
-References: <147272@nixpkgs.nixlore.dev> <147272.patch.f01fe92ef7a5@nixpkgs.nixlore.dev>
+Date: Sun, 28 Nov 2021 21:44:50 +0000
+Message-ID: <147272.rc757955365@nixpkgs.nixlore.dev>
+In-Reply-To: <147272.rc757955126@nixpkgs.nixlore.dev>
+References: <147272@nixpkgs.nixlore.dev> <147272.rc757955126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147272#discussion_r757955126
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147272#discussion_r757955365
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -Done.  The virtual machine can be started by running $(echo $pathToConfig/bin/run-*-vm)
 > +    msgPipe <<EOF
 
-Why not use `msg` here as well? Then we won't need `msgPipe`.
+It didn't work
