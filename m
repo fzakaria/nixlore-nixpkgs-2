@@ -1,44 +1,19 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betaflight-configurator: 10.7.0 -> 10.7.1
-Date: Sun, 28 Nov 2021 15:26:05 +0000
-Message-ID: <143545.c981104035@nixpkgs.nixlore.dev>
-In-Reply-To: <143545@nixpkgs.nixlore.dev>
-References: <143545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanidm: init at 1.1.0-alpha.8, add module
+Date: Sun, 28 Nov 2021 15:28:12 +0000
+Message-ID: <143134.c981104345@nixpkgs.nixlore.dev>
+In-Reply-To: <143134@nixpkgs.nixlore.dev>
+References: <143134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143545#issuecomment-981104035
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#issuecomment-981104345
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-__A clue__
+@Flakebi awesome to see that you came up with an alternative module. Also nice that you got the PAM integration set up. My main use case for kanidm currently is to use it for OIDC, so I didn't really care about PAM, but having it in the NixOS module would be great.
 
-I started the configurator using `nwjs-sdk` and opened the dev console using `F12`.
+We could work on this together? You could rebase your branch ontop of my on in order to add PAM integration? Then I could pull your commits in. From a first glance you PAM integration looks pretty fine. Only it would probably make sense to also test it in the NixOS integration test.
 
-`serial_backend.js:7` emits the following error:
-```js
-Uncaught ReferenceError: MspHelper is not defined
-    at initializeSerialBackend (serial_backend.js:7)
-    at main.js:35
-    at localization.js:46
-    at i18next.min.js:1
-    at i18next.min.js:1
-    at Object.callback (i18next.min.js:1)
-    at i18next.min.js:1
-    at Array.forEach (<anonymous>)
-    at t.value (i18next.min.js:1)
-    at i18next.min.js:1
-    at i18next.min.js:1
-    at i18nextXHRBackend.min.js:1
-    at XMLHttpRequest.r.onreadystatechange (i18nextXHRBackend.min.js:1)
-```
-Edit 1:
-
-which might be caused by `Uncaught SyntaxError: Unexpected token .` in `MSPHelper.js:1606`, where there is the following line:
-```js
-        if (dataHandler.callbacks[i]?.code === code) {
-```
-Edit 2:
-
-This is indeed the error. According to [Mozilla](https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Operators/Optional_chaining) the `?` operator is experimental. Removing the `?` from the line  1606 in `js/msp/MSPHelper.js` fixes the issue.
+Edit: Also I like that you put the module into `services/databases`. I think I'll change that for my module as well. Also a good idea to create a module for the client config, even though I'd put them into a separate option `programs.kanidm.settings`. This way we don't have to distinguish between `clientSettings` and `serverSettings`.
