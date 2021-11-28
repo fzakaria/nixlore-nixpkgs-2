@@ -1,15 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] umap-learn: fix build
-Date: Sun, 28 Nov 2021 22:32:48 +0000
-Message-ID: <147770.c981164739@nixpkgs.nixlore.dev>
-In-Reply-To: <147770@nixpkgs.nixlore.dev>
-References: <147770@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pijul:_1.0.0-alpha.55_=E2=86=92_1.0.0-alpha.56?=
+Date: Sun, 28 Nov 2021 22:33:25 +0000
+Message-ID: <147736.c981164846@nixpkgs.nixlore.dev>
+In-Reply-To: <147736@nixpkgs.nixlore.dev>
+References: <147736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147770#issuecomment-981164739
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147736#issuecomment-981164846
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hold on, `umap-learn` is already successfully building on 21.11: https://hydra.nixos.org/eval/1726172?filter=umap-learn&compare=1725962&full=
+/marvin opt-in
+/status needs_reviewer
