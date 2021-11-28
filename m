@@ -1,38 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pantheon.switchboard: remove clutter-gtk from buildInputs
-Date: Sun, 28 Nov 2021 11:35:31 +0000
-Message-ID: <147697.patch.b1005e8b3d0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pantheon.elementary-code: remove zeitgeist from buildInputs
+Date: Sun, 28 Nov 2021 11:35:32 +0000
+Message-ID: <147697.patch.c0966f8571c1@nixpkgs.nixlore.dev>
 In-Reply-To: <147697@nixpkgs.nixlore.dev>
 References: <147697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147697/commits/b1005e8b3d0fa1b95fc624b078b5db65b22ff0c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147697/commits/c0966f8571c17fceb93aef059ddbf321e5b0fefd
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/pantheon/apps/switchboard/default.nix | 2 --
+ pkgs/desktops/pantheon/apps/elementary-code/default.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard/default.nix b/pkgs/desktops/pantheon/apps/switchboard/default.nix
-index e78f4472a7bb..c8e6f11f111c 100644
---- a/pkgs/desktops/pantheon/apps/switchboard/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard/default.nix
-@@ -13,7 +13,6 @@
- , libhandy
- , granite
- , gettext
--, clutter-gtk
- , elementary-icon-theme
+diff --git a/pkgs/desktops/pantheon/apps/elementary-code/default.nix b/pkgs/desktops/pantheon/apps/elementary-code/default.nix
+index 97f6e1d5e80b..078dc5d5f047 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-code/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-code/default.nix
+@@ -21,7 +21,6 @@
+ , libsoup
+ , vte
+ , webkitgtk
+-, zeitgeist
+ , ctags
+ , libgit2-glib
  , wrapGAppsHook
- }:
-@@ -46,7 +45,6 @@ stdenv.mkDerivation rec {
+@@ -74,7 +73,6 @@ stdenv.mkDerivation rec {
+     libsoup
+     vte
+     webkitgtk
+-    zeitgeist
    ];
  
-   buildInputs = [
--    clutter-gtk
-     elementary-icon-theme
-     granite
-     gtk3
+   # install script fails with UnicodeDecodeError because of printing a fancy elipsis character
