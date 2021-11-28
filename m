@@ -1,53 +1,25 @@
-From: "David Anderson" <dave@natulte.net>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] infuxdb2: add package split to 22.05 release notes.
-Date: Sun, 28 Nov 2021 09:44:09 +0000
-Message-ID: <147679.patch.7708b9db267f@nixpkgs.nixlore.dev>
-In-Reply-To: <147679@nixpkgs.nixlore.dev>
-References: <147679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: add wrapGAppsHook fixing open/save GUI
+Date: Sun, 28 Nov 2021 09:45:36 +0000
+Message-ID: <147592.c981054565@nixpkgs.nixlore.dev>
+In-Reply-To: <147592@nixpkgs.nixlore.dev>
+References: <147592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147679/commits/7708b9db267fd95c68b0fee6ff07354a28efe1b1
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147592#issuecomment-981054565
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/from_md/release-notes/rl-2205.section.xml   | 10 ++++++++++
- nixos/doc/manual/release-notes/rl-2205.section.md      |  5 +++++
- 2 files changed, 15 insertions(+)
+> While I can't reproduce it, given @jtojnar's explanation and the error you get @ckiee, I'd say it's reasonable to merge.
+>
+> @ckiee would you mind checking whether it's also an issue on 21.11? If that's the case, we should also backport.
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 2dd27649c52c..8897febc2023 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -142,6 +142,16 @@
-           using the PyPy interpreter were added.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The <literal>influxdb2</literal> package was split into
-+          <literal>influxdb2-server</literal> and
-+          <literal>influxdb2-cli</literal>, matching the split that took
-+          place upstream. A combined <literal>influxdb2</literal>
-+          package is still provided in this release for backwards
-+          compatibilty, but will be removed at a later date.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
- </section>
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 595785e732a4..211c64c02899 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -58,3 +58,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-   through the Unix socket `/run/redis-${serverName}/redis.sock`.
- 
- - The `writers.writePyPy2`/`writers.writePyPy3` and corresponding `writers.writePyPy2Bin`/`writers.writePyPy3Bin` convenience functions to create executable Python 2/3 scripts using the PyPy interpreter were added.
-+
-+- The `influxdb2` package was split into `influxdb2-server` and
-+  `influxdb2-cli`, matching the split that took place upstream. A
-+  combined `influxdb2` package is still provided in this release for
-+  backwards compatibilty, but will be removed at a later date.
+I made this PR on top of a 1-month old nixpkgs on a system running the same revision + a few private patches so there's definitely room for things that could cause that.
+
+- Rev `f3e7e37dfb30f3380832c653867368180deaae93` (before this merge on master) uses QT style file dialog.
+- `nixos-21.05` (`6c0c30146347188ce908838fd2b50c1b7db47c0c`) uses QT style file dialog.
+- Rev `759bd01aea19b1e0bd9a2d847c2637e16469fc04` (what I pin nixpkgs to, about a month ago on master) crashes.
+
+It seems something else already fixed this but a typo while using magit prevented me from noticing. (I intended to base this branch off of master, not my private branch)
