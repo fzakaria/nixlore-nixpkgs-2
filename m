@@ -1,41 +1,68 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bakelite: init at unstable-2021-10-19
-Date: Sun, 28 Nov 2021 15:00:57 +0000
-Message-ID: <147721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bakelite: init at unstable-2021-10-19
+Date: Sun, 28 Nov 2021 15:00:58 +0000
+Message-ID: <147721.patch.730fc9cae014@nixpkgs.nixlore.dev>
+In-Reply-To: <147721@nixpkgs.nixlore.dev>
+References: <147721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147721/commits/730fc9cae014027254c3ff78bcf8b03dd28296bc
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Packaging of bakelite, a backup tool relying on asymmetric (public key) cryptography to ensure data confidentiality.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] ~x86_64-darwin~
-  - [ ] ~aarch64-darwin~
-- [ ] ~For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))~
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- ~[21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)~
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147721
-base-commit: ef65ac981aac0faf9f532398897c6c0b9c1b08e4
+ pkgs/tools/backup/bakelite/default.nix | 29 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/backup/bakelite/default.nix
+
+diff --git a/pkgs/tools/backup/bakelite/default.nix b/pkgs/tools/backup/bakelite/default.nix
+new file mode 100644
+index 000000000000..15ddd3e2ea63
+--- /dev/null
++++ b/pkgs/tools/backup/bakelite/default.nix
+@@ -0,0 +1,29 @@
++{ lib, stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "bakelite";
++  version = "unstable-2021-10-19";
++
++  src = fetchFromGitHub {
++    owner = "richfelker";
++    repo = pname;
++    rev = "5fc3cf9704dbaa191b95f97d2a700588ea878a36";
++    sha256 = "xoGor8KMG1vU6hP6v6gHcADKjVpaClvkivxkcPUJtss=";
++  };
++
++  hardeningEnable = [ "pie" ];
++  buildFlags = [ "CFLAGS=-D_GNU_SOURCE" ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp bakelite $out/bin
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/richfelker/bakelite";
++    description = "Incremental backup with strong cryptographic confidentality";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ mvs ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5a817bc8aa6..0d14ec586170 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -204,6 +204,8 @@ with pkgs;
+ 
+   bacnet-stack = callPackage ../tools/networking/bacnet-stack {};
+ 
++  bakelite = callPackage ../tools/backup/bakelite { };
++
+   breakpad = callPackage ../development/misc/breakpad { };
+ 
+   buf = callPackage ../development/tools/buf { };
