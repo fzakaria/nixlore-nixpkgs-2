@@ -1,52 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "auscyber" <auscyber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wtf: 0.39.2 -> 0.40.0
-Date: Sun, 28 Nov 2021 05:40:30 +0000
-Message-ID: <147657.patch.14e055c45468@nixpkgs.nixlore.dev>
-In-Reply-To: <147657@nixpkgs.nixlore.dev>
-References: <147657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim: add libstdc++.so.6 dep for tree-sitter
+Date: Sun, 28 Nov 2021 05:41:42 +0000
+Message-ID: <147658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147657/commits/14e055c454689084a352f9a5b07f2e41f23541e7
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147658
+X-GitHub-Login: auscyber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wtfutil/wtf/releases/tag/v0.40.0
----
- pkgs/applications/misc/wtf/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
+neovim cannot find libstdc++.so.6 which is needed for tree-sitter
 
-diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-index ea7986595f49..6fdfe92da253 100644
---- a/pkgs/applications/misc/wtf/default.nix
-+++ b/pkgs/applications/misc/wtf/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "wtf";
--  version = "0.39.2";
-+  version = "0.40.0";
- 
-   src = fetchFromGitHub {
-     owner = "wtfutil";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-nP56HzjtIg9EIOBda9TQl8soUqlGfRmixidWrmQ7+vs=";
--   };
-+    sha256 = "0hd5gnydxfncsmm7c58lvhkpnyxknvicc8f58xfh74azf363wcvm";
-+  };
- 
--  vendorSha256 = "sha256-yD4BUauYvyGk/D0Gr5Z15xWPtI/ZR9xTbmeS6RAxw1o=";
-+  vendorSha256 = "1pkdfg042kg3b6m5rf044gz5yg6vp3bbsay1mrrbaysnb3gs51dq";
- 
-   doCheck = false;
- 
-@@ -35,6 +35,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "The personal information dashboard for your terminal";
-     homepage = "https://wtfutil.com/";
-+    changelog = "https://github.com/wtfutil/wtf/raw/v${version}/CHANGELOG.md";
-     license = licenses.mpl20;
-     maintainers = with maintainers; [ kalbasit ];
-     platforms = platforms.linux ++ platforms.darwin;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147658
+base-commit: c52ea537b37afe1e2a4fcd33f4a8a5259a2da0ce
