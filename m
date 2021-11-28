@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netatalk: fix build
-Date: Sun, 28 Nov 2021 22:38:45 +0000
-Message-ID: <147761.c981165624@nixpkgs.nixlore.dev>
-In-Reply-To: <147761@nixpkgs.nixlore.dev>
-References: <147761@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pijul:_1.0.0-alpha.55_=E2=86=92_1.0.0-alpha.56?=
+Date: Sun, 28 Nov 2021 22:43:22 +0000
+Message-ID: <147736.c981166326@nixpkgs.nixlore.dev>
+In-Reply-To: <147736@nixpkgs.nixlore.dev>
+References: <147736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147761#issuecomment-981165624
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147736#issuecomment-981166326
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #147781 for `release-21.11`.
+Result of `nixpkgs-review pr 147736` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pijul
