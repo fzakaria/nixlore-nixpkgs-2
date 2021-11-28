@@ -1,39 +1,91 @@
-From: "nixinator" <nixinator@users.noreply.github.com>
+From: "nixinator" <33lockdown33@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsos: init at 0.7.19
-Date: Sun, 28 Nov 2021 21:21:43 +0000
-Message-ID: <147771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsos:init at 0.7.19
+Date: Sun, 28 Nov 2021 21:21:44 +0000
+Message-ID: <147771.patch.18bab16610d7@nixpkgs.nixlore.dev>
+In-Reply-To: <147771@nixpkgs.nixlore.dev>
+References: <147771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147771/commits/18bab16610d79366aa635e763e480a0de1a458c0
 X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147771
-base-commit: 80c7745b4e8fae6e533475208fe947b0bcae3cdf
+ pkgs/os-specific/linux/xsos/default.nix | 52 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/xsos/default.nix
+
+diff --git a/pkgs/os-specific/linux/xsos/default.nix b/pkgs/os-specific/linux/xsos/default.nix
+new file mode 100644
+index 000000000000..56516aee8b7b
+--- /dev/null
++++ b/pkgs/os-specific/linux/xsos/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, makeWrapper
++, installShellFiles
++, dmidecode
++, ethtool
++, pciutils
++, multipath-tools
++, iproute2
++, sysvinit
++}:
++let
++  binPath = [
++    iproute2
++    dmidecode
++    ethtool
++    pciutils
++    multipath-tools
++    iproute2
++    sysvinit
++  ];
++in
++
++stdenv.mkDerivation rec {
++  pname = "xsos";
++  version = "0.7.19";
++
++  src = fetchFromGitHub {
++    owner = "ryran";
++    repo = "xsos";
++    rev = "v${version}";
++    sha256 = "11cc8z3pz4gl0mwl2fc701mn4cgx50fybygx0rvs9bhvb0jnphay";
++  };
++
++  nativeBuildInputs = [ makeWrapper installShellFiles ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp -a xsos $out/bin
++    wrapProgram "$out/bin/xsos" --prefix PATH : ${lib.makeBinPath binPath}
++    installShellCompletion --bash --name xsos.bash xsos-bash-completion.bash
++  '';
++
++  meta = with lib; {
++    description = "Summarize system info from sosreports";
++    homepage = "https://github.com/ryran/xsos";
++    license = licenses.gpl3;
++    platforms = [ "i686-linux" "x86_64-linux" ];
++    maintainers = [ maintainers.nixinator ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index be01f212939d..5ab6704bd797 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33815,6 +33815,8 @@ with pkgs;
+ 
+   xcfun = callPackage ../development/libraries/science/chemistry/xcfun { };
+ 
++  xsos = callPackage ../os-specific/linux/xsos { };
++
+   zesarux = callPackage ../misc/emulators/zesarux { };
+ 
+   zk = callPackage ../applications/office/zk {};
