@@ -1,38 +1,46 @@
 From: "Lucas Savva" <lucas@m1cr0man.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] nixos/acme: Remove selfsignedDeps from finished targets
-Date: Sun, 28 Nov 2021 23:16:29 +0000
-Message-ID: <147784.patch.a88d846b91dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] nixos/acme: Add a human readable error on run failure
+Date: Sun, 28 Nov 2021 23:16:30 +0000
+Message-ID: <147784.patch.87403a0b078d@nixpkgs.nixlore.dev>
 In-Reply-To: <147784@nixpkgs.nixlore.dev>
 References: <147784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147784/commits/a88d846b91dc3c75b825187998debd8e08c7794b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147784/commits/87403a0b078d62245de7d619f2b71d2a0c78675a
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-selfsignedDeps is already appended to the after and wants
-of a cert's renewal service, making these redundant.
+Closes NixOS/nixpkgs#108237
 
-You can see this if you run the following command:
-systemctl list-dependencies --all --reverse acme-selfsigned-mydomain.com.service
+When a user first adds an ACME cert to their configuration,
+it's likely to fail to renew due to DNS misconfig. This is
+non-fatal for other services since selfsigned certs are
+(usually) put in place to let dependant services start.
+Tell the user about this in the logs, and exit 2 for
+differentiation purposes.
 ---
- nixos/modules/security/acme.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/security/acme.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index dcadbce68aa4..dcea137b52e9 100644
+index dcea137b52e9..be4762da8d13 100644
 --- a/nixos/modules/security/acme.nix
 +++ b/nixos/modules/security/acme.nix
-@@ -842,8 +842,8 @@ in {
-         # Create some targets which can be depended on to be "active" after cert renewals
-         finishedTargets = mapAttrs' (cert: conf: nameValuePair "acme-finished-${cert}" {
-           wantedBy = [ "default.target" ];
--          requires = [ "acme-${cert}.service" ] ++ conf.selfsignedDeps;
--          after = [ "acme-${cert}.service" ] ++ conf.selfsignedDeps;
-+          requires = [ "acme-${cert}.service" ];
-+          after = [ "acme-${cert}.service" ];
-         }) certConfigs;
+@@ -391,8 +391,13 @@ let
+           fi
  
-         # Create targets to limit the number of simultaneous account creations
+         # Otherwise do a full run
+-        else
+-          lego ${runOpts}
++        elif ! lego ${runOpts}; then
++          # Produce a nice error for those doing their first nixos-rebuild with these certs
++          echo Failed to fetch certificates. \
++            This may mean your DNS records are set up incorrectly. \
++            ${optionalString (cfg.preliminarySelfsigned) "Selfsigned certs are in place and dependant services will still start."}
++          # Exit 2 so that users can potentially amend SuccessExitStatus to ignore this error.
++          exit 2
+         fi
+ 
+         mv domainhash.txt certificates/
