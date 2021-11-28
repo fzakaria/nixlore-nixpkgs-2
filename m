@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matplotlib: 3.4.3 -> 3.5.0
-Date: Sun, 28 Nov 2021 18:50:05 +0000
-Message-ID: <147742.c981132992@nixpkgs.nixlore.dev>
-In-Reply-To: <147742@nixpkgs.nixlore.dev>
-References: <147742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.11] libretro.pcsx2: init at unstable-2021-11-27
+Date: Sun, 28 Nov 2021 18:50:16 +0000
+Message-ID: <147750.c981133016@nixpkgs.nixlore.dev>
+In-Reply-To: <147750@nixpkgs.nixlore.dev>
+References: <147750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147742#issuecomment-981132992
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147750#issuecomment-981133016
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-tested, builds on top of staging with the change from https://github.com/NixOS/nixpkgs/issues/147547.
+@ofborg eval
