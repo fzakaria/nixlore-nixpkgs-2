@@ -1,41 +1,56 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netatalk: fix build
-Date: Sun, 28 Nov 2021 19:50:21 +0000
-Message-ID: <147761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netatalk: fix build
+Date: Sun, 28 Nov 2021 19:50:22 +0000
+Message-ID: <147761.patch.0a9dd29c98c6@nixpkgs.nixlore.dev>
+In-Reply-To: <147761@nixpkgs.nixlore.dev>
+References: <147761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147761/commits/0a9dd29c98c6dd720bfb9e5e6d8a3b551fc71d94
 X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://hydra.nixos.org/build/159209379
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147761
-base-commit: fb41277df396a390a08a3b3afa57f122df618d4b
+ pkgs/tools/filesystems/netatalk/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/netatalk/default.nix b/pkgs/tools/filesystems/netatalk/default.nix
+index 258b25c3693c..e5e873b9ac56 100644
+--- a/pkgs/tools/filesystems/netatalk/default.nix
++++ b/pkgs/tools/filesystems/netatalk/default.nix
+@@ -1,6 +1,6 @@
+-{ fetchurl, lib, stdenv, autoreconfHook, pkg-config, perl, python
++{ fetchurl, lib, stdenv, autoreconfHook, pkg-config, perl, python3
+ , db, libgcrypt, avahi, libiconv, pam, openssl, acl
+-, ed, libtirpc, libevent
++, ed, libtirpc, libevent, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -15,9 +15,14 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./no-suid.patch
+     ./omitLocalstatedirCreation.patch
++    (fetchpatch {
++      name = "make-afpstats-python3-compatible.patch";
++      url = "https://github.com/Netatalk/Netatalk/commit/916b515705cf7ba28dc53d13202811c6e1fe6a9e.patch";
++      sha256 = "sha256-DAABpYjQPJLsQBhmtP30gA357w0Qn+AsnFgAeyDC/Rg=";
++    })
+   ];
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config perl python python.pkgs.wrapPython ];
++  nativeBuildInputs = [ autoreconfHook pkg-config perl python3 python3.pkgs.wrapPython ];
+ 
+   buildInputs = [ db libgcrypt avahi libiconv pam openssl acl libevent ];
+ 
+@@ -46,7 +51,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = ''
+-    buildPythonPath ${python.pkgs.dbus-python}
++    buildPythonPath ${python3.pkgs.dbus-python}
+     patchPythonScript $out/bin/afpstats
+   '';
+ 
