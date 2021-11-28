@@ -1,40 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [Backport release-21.11] arrow-cpp: 6.0.0 -> 6.0.1
-Date: Sun, 28 Nov 2021 21:50:56 +0000
-Message-ID: <147530.c981158417@nixpkgs.nixlore.dev>
+Date: Sun, 28 Nov 2021 21:51:23 +0000
+Message-ID: <147530.merged.1638136283@nixpkgs.nixlore.dev>
 In-Reply-To: <147530@nixpkgs.nixlore.dev>
 References: <147530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147530#issuecomment-981158417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147530
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  22 packages built:
-
-- arrow-cpp
-- parquet-tools
-- python38Packages.datasets
-- python38Packages.google-cloud-bigquery
-- python38Packages.intake
-- python38Packages.intake-parquet
-- python38Packages.pyarrow
-- python38Packages.snowflake-connector-python
-- python38Packages.snowflake-sqlalchemy
-- python38Packages.spacy-transformers
-- python38Packages.tokenizers
-- python38Packages.transformers
-- python39Packages.datasets
-- python39Packages.google-cloud-bigquery
-- python39Packages.intake
-- python39Packages.intake-parquet
-- python39Packages.pyarrow
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
-- python39Packages.spacy-transformers
-- python39Packages.tokenizers
-- python39Packages.transformers
+Merged into release-21.11 as 67f8d1befb8fee18aca4f0ed0de301208c845e9e.
