@@ -1,23 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] haskellPackages: improve LLVM handling for GHC
-Date: Sun, 28 Nov 2021 22:27:20 +0000
-Message-ID: <147260.c981163921@nixpkgs.nixlore.dev>
-In-Reply-To: <147260@nixpkgs.nixlore.dev>
-References: <147260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: relax dependencies
+Date: Sun, 28 Nov 2021 22:28:41 +0000
+Message-ID: <147483.rc757960292@nixpkgs.nixlore.dev>
+In-Reply-To: <147483.rc757501809@nixpkgs.nixlore.dev>
+References: <147483@nixpkgs.nixlore.dev> <147483.rc757501809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147260#issuecomment-981163921
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147483#discussion_r757960292
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems like we [used to delete the version constraint on `ShellCheck`](https://github.com/NixOS/nixpkgs/commit/f3f84855e8fa9b190a14f49c5c6db9e816e72c10#diff-761c52eee41fac26653a0540d5ce647485105ab241ecdd5aeda45bfb5c6311c1R38) coming from stackage.
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -179,10 +179,13 @@ in with py.pkgs; buildPythonApplication rec {
+> [...]
+> +      --replace "async_timeout==3.0.1" "async_timeout" \
+> +      --replace "awesomeversion==21.10.1" "awesomeversion" \
+> +      --replace "aiohttp==3.7.4.post0" "aiohttp" \
+>        --replace "bcrypt==3.1.7" "bcrypt" \
+>        --replace "pip>=8.0.3,<20.3" "pip" \
+>        --replace "pyyaml==6.0" "pyyaml" \
+> -      --replace "yarl==1.6.3" "yarl==1.7.0"
+> +      --replace "yarl==1.6.3" "yarl"
 
-Knew it used to be around somewhere, thanks for finding it.
-
-> Since we do have the latest version of every package available, there should be nothing stopping us from using them for the top level packages (except for XMonad which is a bit tricky) with a bit of manual effort.
-
-`ShellCheck` does have a top level package that installs `justStaticExecutables haskellPackages.ShellCheck` and docs/manpage.
-
-PR: https://github.com/NixOS/nixpkgs/pull/147780
+Sometimes they're in setup.py, sometimes in setup.cfg, sometimes sourced from requirements.txt or worse from python code somewhere in the repository, in newer projects in pyproject.toml and other files. It's a good idea, but gets hairy fast.
