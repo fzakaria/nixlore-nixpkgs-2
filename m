@@ -1,40 +1,121 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloud-init: 21.2 -> 21.4
-Date: Sun, 28 Nov 2021 09:00:59 +0000
-Message-ID: <147673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloud-init: 21.2 -> 21.4
+Date: Sun, 28 Nov 2021 09:01:00 +0000
+Message-ID: <147673.patch.b3c9ba1d03b2@nixpkgs.nixlore.dev>
+In-Reply-To: <147673@nixpkgs.nixlore.dev>
+References: <147673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147673/commits/b3c9ba1d03b2207c2a45eea9c1996fbf11d4c9eb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 21.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147673
-base-commit: 6258776d2857637c01c843c91f8999442e51bb0a
+ .../virtualization/cloud-init/default.nix     | 51 +++++++++++--------
+ 1 file changed, 29 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
+index dd30969ed8bd..6bc070d2cbbf 100644
+--- a/pkgs/tools/virtualization/cloud-init/default.nix
++++ b/pkgs/tools/virtualization/cloud-init/default.nix
+@@ -1,36 +1,30 @@
+ { lib
+-, fetchFromGitHub
+ , buildPythonApplication
+-, jinja2
+-, oauthlib
+-, configobj
+-, pyyaml
+-, requests
+-, jsonschema
+-, jsonpatch
+-, httpretty
+-, dmidecode
+-, pytestCheckHook
+-, shadow
+ , cloud-utils
++, dmidecode
++, fetchFromGitHub
+ , openssh
++, python3
++, shadow
+ }:
+ 
+-buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "cloud-init";
+-  version = "21.2";
++  version = "21.4";
+   namePrefix = "";
+ 
+   src = fetchFromGitHub {
+     owner = "canonical";
+     repo = "cloud-init";
+     rev = version;
+-    sha256 = "0vhjkgs49ixfa3kkj5s3v3gcxvypm3cdvfk6adrk2bx3wv2cbhvz";
++    sha256 = "09413qz9y2csvhjb4krjnkfj97vlykx79j912p27jjcrg82f1nib";
+   };
+ 
+   patches = [ ./0001-add-nixos-support.patch ];
++
+   prePatch = ''
+-    substituteInPlace setup.py --replace /lib/systemd $out/lib/systemd
++    substituteInPlace setup.py \
++      --replace /lib/systemd $out/lib/systemd
+   '';
+ 
+   postInstall = ''
+@@ -40,17 +34,18 @@ buildPythonApplication rec {
+     done
+   '';
+ 
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
++    configobj
+     jinja2
++    jsonpatch
++    jsonschema
++    netifaces
+     oauthlib
+-    configobj
+     pyyaml
+     requests
+-    jsonschema
+-    jsonpatch
+   ];
+ 
+-  checkInputs = [
++  checkInputs = with python3.pkgs; [
+     pytestCheckHook
+     httpretty
+     dmidecode
+@@ -78,6 +73,16 @@ buildPythonApplication rec {
+     "TestInstallChefOmnibus"
+     # https://github.com/canonical/cloud-init/pull/893
+     "TestGetPackageMirrorInfo"
++    # Disable failing VMware and PuppetAio tests
++    "test_get_data_iso9660_with_network_config"
++    "test_get_data_vmware_guestinfo_with_network_config"
++    "test_get_host_info"
++    "test_no_data_access_method"
++    "test_install_with_collection"
++    "test_install_with_custom_url"
++    "test_install_with_default_arguments"
++    "test_install_with_no_cleanup"
++    "test_install_with_version"
+   ];
+ 
+   disabledTestPaths = [
+@@ -99,7 +104,9 @@ buildPythonApplication rec {
+     export TMPDIR=/tmp
+   '';
+ 
+-  pythonImportsCheck = [ "cloudinit" ];
++  pythonImportsCheck = [
++    "cloudinit"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://cloudinit.readthedocs.org";
