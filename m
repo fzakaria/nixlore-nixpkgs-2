@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
-Date: Thu, 18 Nov 2021 20:15:06 +0000
-Message-ID: <104712.c973225961@nixpkgs.nixlore.dev>
-In-Reply-To: <104712@nixpkgs.nixlore.dev>
-References: <104712@nixpkgs.nixlore.dev>
+Subject: Re: launch gcompris on ubuntu
+Date: Sun, 28 Nov 2021 02:08:52 +0000
+Message-ID: <105024.c980823089@nixpkgs.nixlore.dev>
+In-Reply-To: <105024@nixpkgs.nixlore.dev>
+References: <105024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#issuecomment-973225961
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105024#issuecomment-980823089
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pamplemousse sorry, I think it would be beneficial to have them available in nixpkgs. But I agree, it can be painful to upstream these, especially if you're treading new water.
-
-I would recommend creating a personal repo (or NUR repo) where this can be available.
-
-For me personally, I don't really know how to "ensure this is the correct way forward"... not to mention it would take me to ~14 hours a day to tackle all of my github notifications a day :(
+https://github.com/guibou/nixGL Probably the opengl issue
