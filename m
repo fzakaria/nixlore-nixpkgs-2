@@ -1,41 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.bellows: 0.28.0 -> 0.29.0, python3Packages.zigpy-deconz: 0.13.0 -> 0.14.0
-Date: Sun, 28 Nov 2021 13:29:03 +0000
-Message-ID: <147711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.bellows: 0.28.0 -> 0.29.0
+Date: Sun, 28 Nov 2021 13:29:04 +0000
+Message-ID: <147711.patch.6f12741ec631@nixpkgs.nixlore.dev>
+In-Reply-To: <147711@nixpkgs.nixlore.dev>
+References: <147711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147711/commits/6f12741ec6312ee2e11042d63aff068efbe3c4fd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/zigpy/zigpy-deconz/releases/tag/0.14.0
-https://github.com/zigpy/bellows/releases/tag/0.29.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147711
-base-commit: 4d5ac38148e61c7e6a882f7b3fd8ca9ac5846089
+ pkgs/development/python-modules/bellows/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
+index 8dc13ea50a2a..33539e371c2a 100644
+--- a/pkgs/development/python-modules/bellows/default.nix
++++ b/pkgs/development/python-modules/bellows/default.nix
+@@ -17,13 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "bellows";
+-  version = "0.28.0";
++  version = "0.29.0";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "zigpy";
+     repo = "bellows";
+     rev = version;
+-    sha256 = "sha256-j1vS6PDvvuJapECn0lKGuBkYwWsyzJaTZDRQPjMsuLk=";
++    sha256 = "sha256-coIrI3C6Wnn8Of/IHAlvZgkcBBf9OBQt5Ir6YOXCf0c=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -45,12 +46,6 @@ buildPythonPackage rec {
+     asynctest
+   ];
+ 
+-  disabledTests = [
+-    # AssertionError: assert 65534 is None
+-    # https://github.com/zigpy/bellows/issues/436
+-    "test_startup_nwk_params"
+-  ];
+-
+   pythonImportsCheck = [
+     "bellows"
+   ];
