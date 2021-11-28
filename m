@@ -1,43 +1,42 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.11] rnix-lsp: Use nix 2.4
-Date: Sun, 28 Nov 2021 19:15:42 +0000
-Message-ID: <147754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rnix-lsp: Use nix 2.4
+Date: Sun, 28 Nov 2021 19:15:43 +0000
+Message-ID: <147754.patch.bb22eb6d8bbf@nixpkgs.nixlore.dev>
+In-Reply-To: <147754@nixpkgs.nixlore.dev>
+References: <147754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147754/commits/bb22eb6d8bbfb92504534b6555b4c9fa947b8480
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-In e3b7448f2301459365d3e6833b9321a6dbf1ae73 the default nix for 21.11 moved back to 2.3.16, which breaks rnix-lsp tests.
-
-###### Things done
-This reverts commit e6548105b7ffbcb20d0a091be358165a21b510e2, forcing rnix-lsp to use nixUnstable, or nix 2.5.
-
-@GrahamcOfBorg build rnix-lsp
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In e6548105b7ffbcb20d0a091be358165a21b510e2 rnix-lsp switched back to
+using the default nix because it was moved to 2.4. However, in
+e3b7448f2301459365d3e6833b9321a6dbf1ae73 the default nix moved back to 2.3.16.
+As rnix-lsp requires at least nix 2.4 for tests to succeed, the tests
+started failing
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147754
-base-commit: b60abb76f12f81a061b065fa4f2c908ed74db22a
+ pkgs/development/tools/rnix-lsp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/rnix-lsp/default.nix b/pkgs/development/tools/rnix-lsp/default.nix
+index 327a93637fc2..d9a8c4bdd592 100644
+--- a/pkgs/development/tools/rnix-lsp/default.nix
++++ b/pkgs/development/tools/rnix-lsp/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, rustPlatform, nix }:
++{ lib, fetchFromGitHub, rustPlatform, nix_2_4 }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rnix-lsp";
+@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "sha256-Tw05eOIMJj+zX0fqtn6wJwolKNkYqfVuo/WO/WvYu2k=";
+ 
+-  checkInputs = [ nix ];
++  checkInputs = [ nix_2_4 ];
+ 
+   meta = with lib; {
+     description = "A work-in-progress language server for Nix, with syntax checking and basic completion";
