@@ -1,46 +1,66 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dero: remove package
-Date: Sun, 28 Nov 2021 05:28:37 +0000
-Message-ID: <147656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dero: remove package
+Date: Sun, 28 Nov 2021 05:28:38 +0000
+Message-ID: <147656.patch.ef646cac0031@nixpkgs.nixlore.dev>
+In-Reply-To: <147656@nixpkgs.nixlore.dev>
+References: <147656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147656/commits/ef646cac0031e379b384d1e3ad734366e9bc7392
 X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-dero: deprecate as it is no longer maintained
+Package is not maintained since 2018 and officially retired
 https://github.com/deroproject/dero/blob/master/README.md
-
-Fails on Hydra for a while (https://hydra.nixos.org/build/158557363)
-
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147656
-base-commit: f3e7e37dfb30f3380832c653867368180deaae93
+ .../applications/blockchains/dero/default.nix | 25 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 27 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/dero/default.nix
+
+diff --git a/pkgs/applications/blockchains/dero/default.nix b/pkgs/applications/blockchains/dero/default.nix
+deleted file mode 100644
+index 6b15cbd0a168..000000000000
+--- a/pkgs/applications/blockchains/dero/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, unbound, openssl, boost
+-, lmdb, miniupnpc, readline }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "dero";
+-  version = "0.11.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "deroproject";
+-    repo = "dero";
+-    rev = "v${version}";
+-    sha256 = "1v8b9wbmqbpyf4jpc0v276qzk3hc5fpddcmwvv5k5yfi30nmbh5c";
+-  };
+-
+-  nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ boost miniupnpc openssl lmdb unbound readline ];
+-
+-  meta = with lib; {
+-    description = "Secure, private blockchain with smart contracts based on Monero";
+-    homepage = "https://dero.io/";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ fpletz ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 404b07db8a81..45d75e0d0676 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29689,8 +29689,6 @@ with pkgs;
+   dcrd = callPackage ../applications/blockchains/dcrd { };
+   dcrwallet = callPackage ../applications/blockchains/dcrwallet { };
+ 
+-  dero = callPackage ../applications/blockchains/dero { boost = boost165; };
+-
+   digibyte = libsForQt514.callPackage ../applications/blockchains/digibyte { withGui = true; };
+   digibyted = callPackage ../applications/blockchains/digibyte { withGui = false; };
+ 
