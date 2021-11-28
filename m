@@ -1,42 +1,15 @@
-From: "Vikram Narayanan" <vikram186@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncgopher: 0.2.0 -> 0.3.0
-Date: Sun, 28 Nov 2021 21:40:32 +0000
-Message-ID: <147775.patch.8a69eb87010b@nixpkgs.nixlore.dev>
-In-Reply-To: <147775@nixpkgs.nixlore.dev>
-References: <147775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] umap-learn: fix build
+Date: Sun, 28 Nov 2021 21:41:00 +0000
+Message-ID: <147770.c981157050@nixpkgs.nixlore.dev>
+In-Reply-To: <147770@nixpkgs.nixlore.dev>
+References: <147770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147775/commits/8a69eb87010bfcde3cd23e75472ccb7b7d33f6b0
-X-GitHub-Login: arkivm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147770#issuecomment-981157050
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ncgopher/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/ncgopher/default.nix b/pkgs/applications/networking/ncgopher/default.nix
-index d96caf372efa..50ad2d312f94 100644
---- a/pkgs/applications/networking/ncgopher/default.nix
-+++ b/pkgs/applications/networking/ncgopher/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ncgopher";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "jansc";
-     repo = "ncgopher";
-     rev = "v${version}";
--    sha256 = "sha256-Yny5zZe5x7/pWda839HcFkHFuL/jl1Q7ykTZzKy871I=";
-+    sha256 = "sha256-1tiijW3q/8zS9437G9gJDzBtxqVE3QUxgw74P7rcv98=";
-   };
- 
--  cargoSha256 = "sha256-C4V1WsAUFtr+N64zyBk1V0E8gTM/U54q03J6Nj8ReLk=";
-+  cargoSha256 = "sha256-LA8LjY8oZslGFQhKR8fJ2heYxSBqUnmeejXKRvZXjIs=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
+ZHF #144627
