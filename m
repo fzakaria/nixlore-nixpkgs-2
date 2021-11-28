@@ -1,15 +1,22 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyarrow: enable dataset and flight modules
-Date: Sun, 28 Nov 2021 22:30:12 +0000
-Message-ID: <147718.c981164353@nixpkgs.nixlore.dev>
-In-Reply-To: <147718@nixpkgs.nixlore.dev>
-References: <147718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellcheck: add override for newer version
+Date: Sun, 28 Nov 2021 22:30:54 +0000
+Message-ID: <147780.rc757960511@nixpkgs.nixlore.dev>
+In-Reply-To: <147780@nixpkgs.nixlore.dev>
+References: <147780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147718#issuecomment-981164353
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147780#discussion_r757960511
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python38Packages.pyarrow python39Packages.pyarrow
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -18383,7 +18383,6 @@ self: {
+>         ];
+>         description = "Shell script analysis tool";
+>         license = lib.licenses.gpl3Only;
+> -       hydraPlatforms = lib.platforms.none;
+
+I did this manually, setting `doDistribute` and regenerating didn't seem to work.
