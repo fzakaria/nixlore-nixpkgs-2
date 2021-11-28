@@ -1,16 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma5 does not use extraLayouts
-Date: Sun, 28 Nov 2021 08:58:52 +0000
-Message-ID: <147652.c981048625@nixpkgs.nixlore.dev>
-In-Reply-To: <147652@nixpkgs.nixlore.dev>
-References: <147652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: add wrapGAppsHook fixing open/save GUI
+Date: Sun, 28 Nov 2021 08:59:15 +0000
+Message-ID: <147592.c981048656@nixpkgs.nixlore.dev>
+In-Reply-To: <147592@nixpkgs.nixlore.dev>
+References: <147592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147652#issuecomment-981048625
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147592#issuecomment-981048656
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this before or after https://github.com/NixOS/nixpkgs/pull/138207?
-What NixOS version are you running?
+While I can't reproduce it, given @jtojnar's explanation and the error you get @ckiee, I'd say it's reasonable to merge.
+
+@ckiee would you mind checking whether it's also an issue on 21.11? If that's the case, we should also backport.
