@@ -1,19 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netatalk: fix build
-Date: Sun, 28 Nov 2021 22:13:00 +0000
-Message-ID: <147761.r817264153@nixpkgs.nixlore.dev>
-In-Reply-To: <147761@nixpkgs.nixlore.dev>
-References: <147761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: Don't use GitHub API for PR diff.
+Date: Sun, 28 Nov 2021 22:24:40 +0000
+Message-ID: <147625.c981163520@nixpkgs.nixlore.dev>
+In-Reply-To: <147625@nixpkgs.nixlore.dev>
+References: <147625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147761#pullrequestreview-817264153
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147625#issuecomment-981163520
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry, this is now obscuring the actual `editorconfig-checker` command.
 
-LGTM, `nixpkgs-review` happy, nixos x86_64 & aarch64 (emulated)
+I intentionally made it so it was visible and easily understood without needing to click to expand anything.
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+https://user-images.githubusercontent.com/59103226/143788467-cfe019e2-dbd4-40d2-b978-0c68ae7683cf.png
+
+https://user-images.githubusercontent.com/59103226/143788472-4fe613cf-7193-4fed-be2f-fc05927574f6.png
