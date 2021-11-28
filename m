@@ -1,19 +1,17 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "chapa" <chapa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 2.1.15 -> 2.1.40 (fixes #112849) [DRAFT for others to pick up]
-Date: Sat, 27 Nov 2021 04:37:31 +0000
-Message-ID: <112921.c980500855@nixpkgs.nixlore.dev>
-In-Reply-To: <112921@nixpkgs.nixlore.dev>
-References: <112921@nixpkgs.nixlore.dev>
+Subject: Re: Rofi-calc is broken (edit: how to install rofi-calc)
+Date: Sun, 28 Nov 2021 23:41:04 +0000
+Message-ID: <112938.c981175654@nixpkgs.nixlore.dev>
+In-Reply-To: <112938@nixpkgs.nixlore.dev>
+References: <112938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112921#issuecomment-980500855
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112938#issuecomment-981175654
+X-GitHub-Login: chapa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samm81 you can use one of the upstream entrypoints (shell scripts in the top directory and under `scripts`).
-Actually, this is a Bazel build, so you need to have Bazel available.
-You can see the build commands by reading the upstream entrypoints.
+@luc65r @albakham I aggree with @jdupak, it's really non trivial to have to install a package this way.
 
-There is no Nix-compliant entry point for the reason I mentioned. Bazel will perform the necessary Nix invocations on its own through the Tweag rules, therefore it needs to be run outside of a Nix builder (for now).
+Especially since when you go to the sources of `rofi` you will not find any mention of this `plugin` attribute (because it stands in [wrapper.nix](https://github.com/NixOS/nixpkgs/blob/f4a5fb66058a6b5a1efa57f78b039b7bd9c44215/pkgs/applications/misc/rofi/wrapper.nix))
