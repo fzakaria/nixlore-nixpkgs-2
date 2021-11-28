@@ -1,135 +1,31 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] aws-c-*: bump to latest
-Date: Sun, 28 Nov 2021 06:50:19 +0000
-Message-ID: <146824.c980849960@nixpkgs.nixlore.dev>
-In-Reply-To: <146824@nixpkgs.nixlore.dev>
-References: <146824@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild switch` crashes/quits DE/WM
+Date: Sun, 28 Nov 2021 09:27:13 +0000
+Message-ID: <146727.c981052391@nixpkgs.nixlore.dev>
+In-Reply-To: <146727@nixpkgs.nixlore.dev>
+References: <146727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146824#issuecomment-980849960
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146727#issuecomment-981052391
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+FWIW
+i experienced this issue on 2021-11-03 (on sway) and didn't report it
 
-  1 package marked as broken and skipped:
+i assumed it was a one-off (something i think may not be worth avoiding on nixos-unstable)
+an incorrect conclusion that was re-enforced by me only getting a third occurrence on sway yesterday
 
-- ovftool
+even though the issue did occur on every new `switch` on my laptop running i3 (which i only use occasionally (probably spanning changes that trigger this issue)),
+i assumed that was an adequately different system that the issue wasn't related
+and X based stuff is common enough that i thought someone would be on it
 
-  3 packages blacklisted:
+i'm definitely going to be more likely to report this kind of stuff in the future
+especially when we're approaching a release branch-off
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-- tests.nixos-functions.nixosTest-test
+though lack of know-how on collecting data about such a crash definitely held me back from filling in the bug report issue template as well
+("it crashed" doesn't feel like an actionable report to me, especially in this case as running `switch` immediately after, doesn't cause the issue again)
 
-  107 packages built:
-
-- arrow-cpp
-- aws-c-auth
-- aws-c-cal
-- aws-c-common
-- aws-c-compression
-- aws-c-event-stream
-- aws-c-http
-- aws-c-io
-- aws-c-mqtt
-- aws-c-s3
-- aws-c-sdkutils
-- aws-checksums
-- aws-crt-cpp
-- aws-sdk-cpp
-- bundix
-- cabal2nix
-- cached-nix-shell
-- cachix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- go2nix
-- haskellPackages.cabal2nix-unstable
-- haskellPackages.cachix
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-cli
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.nix-paths
-- haskellPackages.nvfetcher
-- haskellPackages.update-nix-fetchgit
-- hci
-- hercules-ci-agent
-- hubstaff
-- hydra-unstable
-- libnixxml
-- lispPackages.quicklisp-to-nix
-- lispPackages.quicklisp-to-nix-system-info
-- nix (nixStable ,nix_2_4)
-- nix-bundle
-- nix-direnv
-- nix-doc
-- nix-du
-- nix-eval-jobs
-- nix-index
-- nix-pin
-- nix-plugins
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-serve
-- nix-simple-deploy
-- nix-template
-- nix-update
-- nix-update-source
-- nixUnstable
-- nix_2_3
-- nixos-generators
-- nixos-option
-- nixos-rebuild
-- nixos-shell
-- nixpkgs-review
-- nixui
-- nvfetcher
-- prefetch-yarn-deps
-- python38Packages.datasets
-- python38Packages.google-cloud-bigquery
-- python38Packages.intake
-- python38Packages.intake-parquet
-- python38Packages.nix-kernel
-- python38Packages.nixpkgs
-- python38Packages.pyarrow
-- python38Packages.pythonix
-- python38Packages.snowflake-connector-python
-- python38Packages.snowflake-sqlalchemy
-- python38Packages.spacy-transformers
-- python38Packages.tokenizers
-- python38Packages.transformers
-- python39Packages.datasets
-- python39Packages.google-cloud-bigquery
-- python39Packages.intake
-- python39Packages.intake-parquet
-- python39Packages.nix-kernel
-- python39Packages.nixpkgs
-- python39Packages.pyarrow
-- python39Packages.pythonix
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
-- python39Packages.spacy-transformers
-- python39Packages.tokenizers
-- python39Packages.transformers
-- rnix-lsp
-- s2n-tls
-- terranix
-- tests.trivial-builders.references
-- update-nix-fetchgit
-- vgo2nix
-- vulnix
-- yarn2nix
+i felt obliged to investigate before reporting, but since i had no idea what could have caused it, didn't want to spend a lot of time on this, and assumed someone more familiar with the matter would catch it
