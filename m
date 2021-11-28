@@ -1,23 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: fix cross compilation
-Date: Sun, 28 Nov 2021 14:23:47 +0000
-Message-ID: <147692.rc757904164@nixpkgs.nixlore.dev>
-In-Reply-To: <147692.patch.f90a24f944a1@nixpkgs.nixlore.dev>
-References: <147692@nixpkgs.nixlore.dev> <147692.patch.f90a24f944a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flux-led: 0.25.0 -> 0.25.1
+Date: Sun, 28 Nov 2021 14:24:32 +0000
+Message-ID: <147707.c981094366@nixpkgs.nixlore.dev>
+In-Reply-To: <147707@nixpkgs.nixlore.dev>
+References: <147707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147692#discussion_r757904164
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147707#issuecomment-981094366
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -51,7 +51,8 @@ stdenv.mkDerivation rec {
->      sha256 = "15iw7982g6vc4jy1l9kk1z9sl5bm1bdbwr74y7nvwjs1nffhig7f";
->    };
->  
-> -  nativeBuildInputs = [ makeWrapper python python.pkgs.sphinx python.pkgs.sphinx_rtd_theme pkg-config flex bison meson ninja ]
-> +  nativeBuildInputs = with buildPackages.buildPackages; [ perl python3 python3.pkgs.sphinx python3.pkgs.sphinx_rtd_theme binutils ]
+Result of `nixpkgs-review pr 147707` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`buildPackages.buildPackages` looks fishy.
+  2 packages built:
+
+- python38Packages.flux-led
+- python39Packages.flux-led
