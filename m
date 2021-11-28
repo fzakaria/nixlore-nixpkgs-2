@@ -1,90 +1,154 @@
-From: "sheepforce" <phillip.seeber@googlemail.com>
+From: "Phillip Seeber" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3.pkgs.polarizationsolver: init at 00424ac4
-Date: Sun, 28 Nov 2021 17:36:40 +0000
-Message-ID: <147740.patch.a6c31fc2f929@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] cppe: init at 0.3.1
+Date: Sun, 28 Nov 2021 17:36:41 +0000
+Message-ID: <147740.patch.17f6ccd914ec@nixpkgs.nixlore.dev>
 In-Reply-To: <147740@nixpkgs.nixlore.dev>
 References: <147740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147740/commits/a6c31fc2f929ac4fa1ea7b7a8485c28ac22ae185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147740/commits/17f6ccd914ecbbbbf642d23ad79a9bb1c30ef524
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-polarizationsolver: expose
+cppe: move pytestCheckHook to checkInputs
 
-polyrizationsolver: formatting
+cppe: hash
 
-polarizationsolver: platforms
+cppe: license and hash
 
-polarizationsolver: platforms
+cppe: formatting
 
-polarizationsolver: license
+python3.pkgs.cppe: more tests
 
-polarizationsolver: remove redundant platform
+cppe: formatting
 
-(cherry picked from commit a6a5114653c90cf8a4bc779b219a0bb03a647061)
+cppe: formatting
+
+cppe: platforms
+
+cppe: platforms
+
+(cherry picked from commit 938a9e00c5b253bfb4e3d51c0b63cfc7a8253d24)
 ---
- .../polarizationsolver/default.nix            | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/polarizationsolver/default.nix
+ .../science/chemistry/cppe/default.nix        | 25 ++++++++++
+ .../python-modules/cppe/default.nix           | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 4 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/chemistry/cppe/default.nix
+ create mode 100644 pkgs/development/python-modules/cppe/default.nix
 
-diff --git a/pkgs/development/python-modules/polarizationsolver/default.nix b/pkgs/development/python-modules/polarizationsolver/default.nix
+diff --git a/pkgs/development/libraries/science/chemistry/cppe/default.nix b/pkgs/development/libraries/science/chemistry/cppe/default.nix
 new file mode 100644
-index 000000000000..c4710f6901ed
+index 000000000000..51083e5a2ae9
 --- /dev/null
-+++ b/pkgs/development/python-modules/polarizationsolver/default.nix
-@@ -0,0 +1,38 @@
-+{ buildPythonPackage
-+, lib
-+, fetchFromGitLab
-+, python
-+, numpy
-+, scipy
-+, periodictable
-+, fields
-+}:
++++ b/pkgs/development/libraries/science/chemistry/cppe/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, lib, fetchFromGitHub, cmake }:
 +
-+buildPythonPackage rec {
-+  pname = "polarizationsolver";
-+  version = "unstable-2021-11-02";
++stdenv.mkDerivation rec {
++  pname = "cppe";
++  version = "0.3.1";
 +
-+  src = fetchFromGitLab {
-+    owner = "reinholdt";
++  src = fetchFromGitHub {
++    owner = "maxscheurer";
 +    repo = pname;
-+    rev = "00424ac4d1862257a55e4b16543f63ace3fe8c22";
-+    sha256 = "sha256-LACf8Xw+o/uJ3+PD/DE/o7nwKY7fv3NyYbpjCrTTnBU=";
++    rev = "v${version}";
++    sha256 = "sha256-guM7+ZWDJLcAUJtPkKLvC4LYSA2eBvER7cgwPZ7FxHw=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    numpy
-+    periodictable
-+    scipy
-+  ];
++  nativeBuildInputs = [ cmake ];
 +
-+  checkInputs = [ fields ];
-+
-+  pythonImportsCheck = [ "polarizationsolver" ];
++  cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
 +
 +  meta = with lib; {
-+    description = "Multipole moment solver for quantum chemistry and polarisable embedding";
-+    homepage = "https://gitlab.com/reinholdt/polarizationsolver";
-+    license = licenses.gpl3Plus;
++    description = "C++ and Python library for Polarizable Embedding";
++    homepage = "https://github.com/maxscheurer/cppe";
++    license = licenses.lgpl3Only;
++    platforms = platforms.unix;
 +    maintainers = [ maintainers.sheepforce ];
 +  };
 +}
+diff --git a/pkgs/development/python-modules/cppe/default.nix b/pkgs/development/python-modules/cppe/default.nix
+new file mode 100644
+index 000000000000..df00bd8dd120
+--- /dev/null
++++ b/pkgs/development/python-modules/cppe/default.nix
+@@ -0,0 +1,47 @@
++{ buildPythonPackage
++, lib
++, cmake
++, cppe
++, eigen
++, python
++, pybind11
++, numpy
++, h5py
++, numba
++, scipy
++, pandas
++, polarizationsolver
++, pytest
++}:
++
++buildPythonPackage rec {
++  inherit (cppe) pname version src meta;
++
++  # The python interface requires eigen3, but builds from a checkout in tree.
++  # Using the nixpkgs version instead.
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "external/eigen3" "${eigen}/include/eigen3"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    eigen
++  ];
++
++  dontUseCmakeConfigure = true;
++
++  buildInputs = [ pybind11 ];
++
++  checkInputs = [
++    pytest
++    h5py
++    numba
++    numpy
++    pandas
++    polarizationsolver
++    scipy
++  ];
++
++  pythonImportsCheck = [ "cppe" ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0502670eea3..628d18f70595 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15926,6 +15926,8 @@ with pkgs;
+ 
+   ctpl = callPackage ../development/libraries/ctpl { };
+ 
++  cppe = callPackage ../development/libraries/science/chemistry/cppe { };
++
+   cppdb = callPackage ../development/libraries/cppdb { };
+ 
+   cpp-utilities = callPackage ../development/libraries/cpp-utilities { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e3e9d2215b32..0053f3a1879d 100644
+index 0053f3a1879d..304a31e77c88 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5931,6 +5931,8 @@ in {
+@@ -1765,6 +1765,10 @@ in {
  
-   poezio = callPackage ../applications/networking/instant-messengers/poezio { };
+   cozy = callPackage ../development/python-modules/cozy { };
  
-+  polarizationsolver = callPackage ../development/python-modules/polarizationsolver { };
++  cppe = callPackage ../development/python-modules/cppe {
++    cppe = pkgs.cppe;
++  };
 +
-   polib = callPackage ../development/python-modules/polib { };
+   cppheaderparser = callPackage ../development/python-modules/cppheaderparser { };
  
-   policy-sentry = callPackage ../development/python-modules/policy-sentry { };
+   cppy = callPackage ../development/python-modules/cppy { };
