@@ -1,57 +1,42 @@
-From: "MikiVanousek" <MikiVanousek@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ocenaudio fails due to bad hash
-Date: Sun, 28 Nov 2021 09:07:56 +0000
-Message-ID: <147676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkvtoolnix: 62.0.0 -> 63.0.0
+Date: Sun, 28 Nov 2021 09:08:45 +0000
+Message-ID: <147677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147676
-X-GitHub-Login: MikiVanousek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147677
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to install Ocenaudio, the installation fails due to a sha256 hash mismatch.
-```
-hash mismatch in fixed-output derivation '/nix/store/jp2dv1x05fxd1w8hgjhq0p43zjcswpwf-ocenaudio_debian9_64.deb?version=3.10.6':
-  wanted: sha256:0fgvm1xw2kgrqj3w6slpfxbb3pw9k8i0dz16q9d5d8gyyvr2mh8g
-  got:    sha256:1yflpyl0d1mi0zxdyrlbg0px95s2c945ahy0agc8rha01ccf7jwy
-cannot build derivation '/nix/store/4jy1ckxhq4axayamhim56hw8x0c0wxbj-ocenaudio-3.10.6.drv': 1 dependencies couldn't be built
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add ocenaudio to my NixOS config
-2. `sudo nixos-rebuild switch`
+###### Motivation for this change
 
-### Expected behavior
-I expected the program to be installed.
+Version bump
 
-### Notify maintainers
 
-@onny
+###### Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 5.10.79, NixOS, 21.05.4381.3bea86e918d (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(miki): `"nixpkgs-21.11pre330734.5cb226a06c4"`
- - channels(root): `"nixos-21.05.4381.3bea86e918d"`
- - nixpkgs: `/home/miki/.nix-defexpr/channels/nixpkgs`
-
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-ocenaudio
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147676
+GitHub: https://github.com/NixOS/nixpkgs/pull/147677
+base-commit: 3e610e1d39a0b06ebb0eab6265bc4317a1eae38c
