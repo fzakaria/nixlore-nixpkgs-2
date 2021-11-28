@@ -1,50 +1,152 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gir-rs: unstable-2021-05-05 -> unstable-2021-11-21
-Date: Sun, 28 Nov 2021 23:16:57 +0000
-Message-ID: <147785.patch.43f2174d8d71@nixpkgs.nixlore.dev>
-In-Reply-To: <147785@nixpkgs.nixlore.dev>
-References: <147785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: update
+Date: Sun, 28 Nov 2021 23:25:51 +0000
+Message-ID: <147738.c981173183@nixpkgs.nixlore.dev>
+In-Reply-To: <147738@nixpkgs.nixlore.dev>
+References: <147738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147785/commits/43f2174d8d716774363e451f73795974b711e0d5
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147738#issuecomment-981173183
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gir/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 147738` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/gir/default.nix b/pkgs/development/tools/gir/default.nix
-index 2d1cdfc546b2..d72befbaa15c 100644
---- a/pkgs/development/tools/gir/default.nix
-+++ b/pkgs/development/tools/gir/default.nix
-@@ -2,17 +2,22 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gir";
--  version = "unstable-2021-05-05";
-+  version = "unstable-2021-11-21";
- 
-   src = fetchFromGitHub {
-     owner = "gtk-rs";
-     repo = "gir";
--    rev = "c148542ce89b0bf7cbb9f5ef4179c96a45d022df";
--    sha256 = "0vy366ipwnn0cpp14l1v5g3dpnsr3hd8mjp3333lp0946igfqsy5";
--    leaveDotGit = true; # required for build.rs
-+    rev = "a69abbe5ee1a745e554cac9433c65d2ac26a7688";
-+    sha256 = "16ygy1bcbcj69x6ss72g9n62qlsd1bacr5hz91f8whw6qm9am46m";
-   };
- 
--  cargoSha256 = "11as1v88zf0f7l2ngllg5zqycvd05nb4vrsyl1dlarjvbq7fhvv8";
-+  cargoSha256 = "14srs2369yryqpkklmfp64fyqxrhf91b2bjy0068nx2myr25m624";
-+
-+  postPatch = ''
-+    rm build.rs
-+    sed -i '/build = "build\.rs"/d' Cargo.toml
-+    echo "pub const VERSION: &str = \"$version\";" > src/gir_version.rs
-+  '';
- 
-   meta = with lib; {
-     description = "Tool to generate rust bindings and user API for glib-based libraries";
+  1 package failed to build:
+
+- vimPlugins.vim-clap
+
+  130 packages built:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.Coqtail
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.YouCompleteMe
+- vimPlugins.aerial-nvim
+- vimPlugins.ale
+- vimPlugins.aurora
+- vimPlugins.auto-session
+- vimPlugins.blueballs-neovim
+- vimPlugins.chadtree
+- vimPlugins.cheatsheet-nvim
+- vimPlugins.cmp-buffer
+- vimPlugins.cmp-cmdline
+- vimPlugins.cmp-path
+- vimPlugins.cmp-tabnine
+- vimPlugins.coc-lua
+- vimPlugins.comment-nvim
+- vimPlugins.committia-vim
+- vimPlugins.compe-tmux
+- vimPlugins.crates-nvim
+- vimPlugins.ctrlp-vim
+- vimPlugins.defx-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.echodoc-vim
+- vimPlugins.editorconfig-nvim
+- vimPlugins.embark-vim
+- vimPlugins.falcon
+- vimPlugins.friendly-snippets
+- vimPlugins.git-worktree-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.gotests-vim
+- vimPlugins.goyo-vim
+- vimPlugins.gruvbox-nvim
+- vimPlugins.harpoon
+- vimPlugins.hop-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.jedi-vim
+- vimPlugins.lazygit-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.lexima-vim
+- vimPlugins.lf-vim
+- vimPlugins.lightline-vim
+- vimPlugins.lightspeed-nvim
+- vimPlugins.limelight-vim
+- vimPlugins.lir-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.luasnip
+- vimPlugins.marks-nvim
+- vimPlugins.minimap-vim
+- vimPlugins.ncm2-ultisnips
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neovim-ayu
+- vimPlugins.nerdcommenter
+- vimPlugins.nui-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-gdb
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-hlslens
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lsp-ts-utils
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-solarized-lua
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ts-context-commentstring
+- vimPlugins.nvim-ts-rainbow
+- vimPlugins.nvim-web-devicons
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.package-info-nvim
+- vimPlugins.popup-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.seoul256-vim
+- vimPlugins.stabilize-nvim
+- vimPlugins.symbols-outline-nvim
+- vimPlugins.tagalong-vim
+- vimPlugins.tagbar
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-project-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.toggleterm-nvim
+- vimPlugins.trouble-nvim
+- vimPlugins.ultisnips
+- vimPlugins.vim-airline
+- vimPlugins.vim-clang-format
+- vimPlugins.vim-dadbod-completion
+- vimPlugins.vim-dadbod-ui
+- vimPlugins.vim-dispatch
+- vimPlugins.vim-erlang-runtime
+- vimPlugins.vim-fireplace
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-flutter
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-gh-line
+- vimPlugins.vim-git
+- vimPlugins.vim-go
+- vimPlugins.vim-helm
+- vimPlugins.vim-jsdoc
+- vimPlugins.vim-kitty-navigator
+- vimPlugins.vim-matchup
+- vimPlugins.vim-merginal
+- vimPlugins.vim-polyglot
+- vimPlugins.vim-prettier
+- vimPlugins.vim-rails
+- vimPlugins.vim-ruby
+- vimPlugins.vim-sandwich
+- vimPlugins.vim-twiggy
+- vimPlugins.vim-ultest
+- vimPlugins.vim-vsnip
+- vimPlugins.vim-which-key
+- vimPlugins.vimspector
+- vimPlugins.vimtex
