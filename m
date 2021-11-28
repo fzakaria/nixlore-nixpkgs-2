@@ -1,17 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ueforth: init
-Date: Sun, 28 Nov 2021 20:22:08 +0000
-Message-ID: <146235.c981145836@nixpkgs.nixlore.dev>
-In-Reply-To: <146235@nixpkgs.nixlore.dev>
-References: <146235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crd2pulumi: init at 1.0.10
+Date: Sun, 28 Nov 2021 22:03:31 +0000
+Message-ID: <146431.merged.1638137011@nixpkgs.nixlore.dev>
+In-Reply-To: <146431@nixpkgs.nixlore.dev>
+References: <146431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146235#issuecomment-981145836
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146431
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> PR feedback should be combined with the initial commit.
-
-I recommend using github's `Squash and merge` feature if you care about this. During the review process I tend to care a lot more about being able to reconstruct what got addressed when; and I'm actually mildly irritated by premature force-pushes ..
+Merged into master as 4b6b6371c940934bfbd9cdca27954875651514b9.
