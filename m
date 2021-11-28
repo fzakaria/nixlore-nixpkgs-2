@@ -1,50 +1,64 @@
-From: "Mark Sagi-Kazar" <mark.sagikazar@gmail.com>
+From: "baronleonardo" <baronleonardo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] todoist: 0.15.0 -> 0.16.0
-Date: Sun, 28 Nov 2021 10:21:17 +0000
-Message-ID: <147686.patch.079827e8c3cc@nixpkgs.nixlore.dev>
-In-Reply-To: <147686@nixpkgs.nixlore.dev>
-References: <147686@nixpkgs.nixlore.dev>
+Subject: Issue with discord on firefox
+Date: Sun, 28 Nov 2021 10:25:21 +0000
+Message-ID: <147687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147686/commits/079827e8c3cc5f0c1624edc105d17da258ae5f0d
-X-GitHub-Login: sagikazarmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147687
+X-GitHub-Login: baronleonardo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Mark Sagi-Kazar <mark.sagikazar@gmail.com>
----
- pkgs/applications/misc/todoist/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+### Describe the bug
+I tried discord web version on `firefox`, `firefox-wayland` and `firefox-bin`
+- firefox-waylan:
+    - no voice, no camera, no audio and no screen sharing
+    - it stuck with `RTC connecting`
+- firefox:
+    - voice only works in `test voice`
+    - camera only works in `test camera`
+    - no audio and no screen sharing
+    - it stuck with `RTC connecting`
+-firefox-bin:
+    - everything works fine
 
-diff --git a/pkgs/applications/misc/todoist/default.nix b/pkgs/applications/misc/todoist/default.nix
-index 68388376f8f0..640cfc6e12cd 100644
---- a/pkgs/applications/misc/todoist/default.nix
-+++ b/pkgs/applications/misc/todoist/default.nix
-@@ -2,19 +2,23 @@
- 
- buildGoModule rec {
-   pname = "todoist";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "sachaos";
-     repo = "todoist";
-     rev = "v${version}";
--    sha256 = "0d3c621jaqxd6i58xm6nvi0avrh5mk23r169i95bn73igzw62w33";
-+    sha256 = "sha256-cfhwbL7RaeD5LWxlfqnHfPPPkC5AA3Z034p+hlFBWtg=";
-   };
- 
--  vendorSha256 = "0cznb8glh36dwyyn1gx1ggkwa9zffrrxg52k78brnaczsl0rsmky";
-+  vendorSha256 = "sha256-ly+OcRo8tGeNX4FnqNVaqjPx/A1FALOnScxs04lIOiU=";
- 
-   doCheck = false;
- 
-+  postPatch = ''
-+    substituteInPlace main.go --replace '0.15.0' '${version}'
-+  '';
-+
-   meta = {
-     homepage = "https://github.com/sachaos/todoist";
-     description = "Todoist CLI Client";
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. open firefox
+2. login to you discord account
+3. start voice/video calls with/without screensharing
+
+### Expected behavior
+I expect that both firefox, and firefox-wayland to work the same like firefox-bin
+
+### Additional context
+- I disabled firewall but that didn't solve anything
+
+### Notify maintainers
+@hexa @taku0 
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.3, NixOS, 21.05.4349.09650059d7f (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+firefox
+firefox-wayland
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147687
