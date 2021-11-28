@@ -1,17 +1,19 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] llvmPackages_git: fix darwin build
-Date: Sun, 28 Nov 2021 12:19:29 +0000
-Message-ID: <147669.c981075722@nixpkgs.nixlore.dev>
-In-Reply-To: <147669@nixpkgs.nixlore.dev>
-References: <147669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 21.76 -> 21.78
+Date: Sun, 28 Nov 2021 12:22:21 +0000
+Message-ID: <147694.c981076190@nixpkgs.nixlore.dev>
+In-Reply-To: <147694@nixpkgs.nixlore.dev>
+References: <147694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147669#issuecomment-981075722
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147694#issuecomment-981076190
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as draft so that I can update this PR when #147668 gets updated.
+Result of `nixpkgs-review pr 147694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I believe the backport label can't be used here because of the additional changes [here](https://github.com/NixOS/nixpkgs/pull/147669#discussion_r757860749).
+  1 package built:
+
+- hwinfo
