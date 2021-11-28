@@ -1,76 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enum4linux: 0.8.9 -> 0.9.1
-Date: Sun, 28 Nov 2021 10:12:15 +0000
-Message-ID: <147684.patch.490652c67e1d@nixpkgs.nixlore.dev>
-In-Reply-To: <147684@nixpkgs.nixlore.dev>
-References: <147684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] julia_16-bin: 1.6.3 -> 1.6.4
+Date: Sun, 28 Nov 2021 10:15:44 +0000
+Message-ID: <147685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147684/commits/490652c67e1dcba73d293b04e7301437dc72bc24
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147685
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/enum4linux/default.nix | 36 ++++++++++++++++------
- 1 file changed, 27 insertions(+), 9 deletions(-)
+Patches: https://github.com/JuliaLang/julia/compare/v1.6.3...v1.6.4
 
-diff --git a/pkgs/tools/security/enum4linux/default.nix b/pkgs/tools/security/enum4linux/default.nix
-index 9a9f2039ac20..b6da742dc6fa 100644
---- a/pkgs/tools/security/enum4linux/default.nix
-+++ b/pkgs/tools/security/enum4linux/default.nix
-@@ -1,16 +1,34 @@
--{ lib, stdenv, fetchurl, makeWrapper, samba, perl, openldap }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, makeWrapper
-+, samba
-+, perl
-+, openldap
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "enum4linux";
--  version = "0.8.9";
--  src = fetchurl {
--    url = "https://labs.portcullis.co.uk/download/enum4linux-${version}.tar.gz";
--    sha256 = "41334df0cb1ba82db9e3212981340372bb355a8160073331d2a1610908a62d85";
-+  version = "0.9.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "CiscoCXSecurity";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-/R0P4Ft9Y0LZwKwhDGAe36UKviih6CNbJbj1lcNKEkM=";
-   };
- 
-   dontBuild = true;
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ samba perl openldap ];
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    openldap
-+    perl
-+    samba
-+  ];
- 
-   installPhase = ''
-     mkdir -p $out/bin
-@@ -23,9 +41,9 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A tool for enumerating information from Windows and Samba systems";
-     homepage = "https://labs.portcullis.co.uk/tools/enum4linux/";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ fishi0x01 ];
-     platforms = platforms.unix;
--    maintainers = [ maintainers.fishi0x01 ];
-   };
- }
- 
+Broken `tempname` tests disabled upstream, dropping workaround patch:
+
+    https://github.com/JuliaLang/julia/pull/43012
+
+The issue itself however, persists:
+
+    https://github.com/JuliaLang/julia/issues/35785
+
+###### Motivation for this change
+
+New upstream release, support dropped for previous release.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147685
+base-commit: 9dd8cb8ce2e8f03c494648b1a9f370e90299b645
