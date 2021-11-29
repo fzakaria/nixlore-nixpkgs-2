@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Cogitri" <Cogitri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebp: 1.1.0 -> 1.2.1
-Date: Mon, 29 Nov 2021 01:36:45 +0000
-Message-ID: <147760.c981218016@nixpkgs.nixlore.dev>
-In-Reply-To: <147760@nixpkgs.nixlore.dev>
-References: <147760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
+Date: Mon, 29 Nov 2021 01:39:05 +0000
+Message-ID: <147786.c981218744@nixpkgs.nixlore.dev>
+In-Reply-To: <147786@nixpkgs.nixlore.dev>
+References: <147786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147760#issuecomment-981218016
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#issuecomment-981218744
+X-GitHub-Login: Cogitri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to go to staging instead of master.
+Hm, for some reason the systemd system unit service isn't copied to share/systemd while the user services are
