@@ -1,15 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [staging] perlPackages: bulk update
-Date: Mon, 29 Nov 2021 00:53:13 +0000
-Message-ID: <112386.c981200041@nixpkgs.nixlore.dev>
-In-Reply-To: <112386@nixpkgs.nixlore.dev>
-References: <112386@nixpkgs.nixlore.dev>
+Subject: Re: libcrypt.so.1: support newer hash types via libxcrypt
+Date: Mon, 29 Nov 2021 12:48:05 +0000
+Message-ID: <112371.c981602929@nixpkgs.nixlore.dev>
+In-Reply-To: <112371@nixpkgs.nixlore.dev>
+References: <112371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386#issuecomment-981200041
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112371#issuecomment-981602929
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm removing this as a blocker for 21.11.  Doesn't feel like there's enough forward momentum on it.
+openssh appears to currently be incompatible with `pamWithLibxcrypt`. Unclear to me exactly why.
+
+[source](https://github.com/NixOS/nixpkgs/pull/147468#issuecomment-980523744)
+```
+Nov 27 08:14:45 nixos systemd[860]: PAM unable to dlopen(/nix/store/jjdm85j98ih9d28hkcs8px5k218mcrpr-linux-pam-1.5.1/lib/security/pam_unix.so): /nix/store/z56jcx3j1gfyk4sv7g8iaan0ssbdkhz1-glibc-2.33-56/lib/libcrypt.so.1: version `XCRYPT_2.0' not found (required by /nix/store/jjdm85j98ih9d28hkcs8px5k218mcrpr-linux-pam-1.5.1/lib/security/pam_unix.so)
+Nov 27 08:14:45 nixos systemd[860]: PAM adding faulty module: /nix/store/jjdm85j98ih9d28hkcs8px5k218mcrpr-linux-pam-1.5.1/lib/security/pam_unix.so
+Nov 27 08:14:45 nixos systemd[860]: PAM failed: Module is unknown
+Nov 27 08:14:45 nixos systemd[860]: user@0.service: Failed to set up PAM session: Operation not permitted
+Nov 27 08:14:45 nixos systemd[860]: user@0.service: Failed at step PAM spawning /nix/store/az8yvxswppdwn9zpm377rzfjk5gwak3b-systemd-249.5/lib/systemd/systemd: Operation not permitted
+```
