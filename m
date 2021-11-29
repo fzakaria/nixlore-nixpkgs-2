@@ -1,26 +1,23 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 14.4.2 -> 14.5.0
-Date: Mon, 29 Nov 2021 21:11:04 +0000
-Message-ID: <147848.rc758738216@nixpkgs.nixlore.dev>
-In-Reply-To: <147848.rc758711466@nixpkgs.nixlore.dev>
-References: <147848@nixpkgs.nixlore.dev> <147848.rc758711466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] tribler: 7.4.4 -> 7.10.0
+Date: Mon, 29 Nov 2021 21:12:00 +0000
+Message-ID: <147918.rc758738809@nixpkgs.nixlore.dev>
+In-Reply-To: <147918.rc758689942@nixpkgs.nixlore.dev>
+References: <147918@nixpkgs.nixlore.dev> <147918.rc758689942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147848#discussion_r758738216
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147918#discussion_r758738809
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-> @@ -4,6 +4,18 @@
->  , libgit2, openssl, zlib, pcre, http-parser }:
+> diff --git a/pkgs/development/python-modules/jinja2/2.nix b/pkgs/development/python-modules/jinja2/2.nix
+> @@ -24,7 +24,7 @@ buildPythonPackage rec {
+>    doCheck = !stdenv.is32bit || isPy3k;
 >  
->  let
-> +  # git2go 32.0.5 does not support libgit2 1.2.0 or 1.3.0.
+>    checkPhase = ''
+> -    pytest -v tests
+> +    pytest -v tests -W ignore::ResourceWarning -W ignore::DeprecationWarning
 
-Well, 1.3.0 resulted in a runtime error, see https://github.com/NixOS/nixpkgs/pull/147848#issuecomment-981628530, 1.2.0 resulted in a link error because `git_remote_name_is_valid` is not exported in libgit2 1.2.0, but git2go needs it.
-The specific commit hash was taken from the vendor/libgit2 submodule in the git2go git repo.
-The whole thing is a bit too complicated to put in a comment, but it should be fixed once gitaly updates to git2go 33.x, which fully supports libgit2 1.3.0.
-
-Generally git2go depends on a specific version of libgit2, and I think the GitLab maintainers are well aware of this.
+I agree. The original PR was complicated and took months. These contributions came from another contributor; @mkg20001 do you remember what was it about?
