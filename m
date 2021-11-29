@@ -1,20 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] python3Packages.qiskit-aqua: disable slow tests
-Date: Mon, 29 Nov 2021 14:32:23 +0000
-Message-ID: <147855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [21.05] php74: 7.4.25 -> 7.4.26, php80: 8.0.12 -> 8.0.13
+Date: Mon, 29 Nov 2021 14:32:24 +0000
+Message-ID: <147723.merged.1638196344@nixpkgs.nixlore.dev>
+In-Reply-To: <147723@nixpkgs.nixlore.dev>
+References: <147723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147855
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147723
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #147766.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/147855
-base-commit: 0d6679d40cbae43e386f5b96afdef9dba9d63e36
+Merged into release-21.05 as 2553aee74fed8c2205a4aeb3ffd206ca14ede60f.
