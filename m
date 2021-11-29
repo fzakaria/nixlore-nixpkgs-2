@@ -1,15 +1,15 @@
-From: "Patagonicus" <Patagonicus@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux_hardkernel_4_14: 4.14.165-172 -> 4.14.180-176
-Date: Sun, 28 Nov 2021 09:07:23 +0000
-Message-ID: <93017.c981049690@nixpkgs.nixlore.dev>
+Date: Mon, 29 Nov 2021 03:51:44 +0000
+Message-ID: <93017.merged.1638157904@nixpkgs.nixlore.dev>
 In-Reply-To: <93017@nixpkgs.nixlore.dev>
 References: <93017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93017#issuecomment-981049690
-X-GitHub-Login: Patagonicus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93017
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: I'm still running that version on my machine - latest nixpkgs I've compiled it on is 26fd4a9a484f401c3daf8bebc1360fab62248b3a, however, I've since added some kernel config options to my NixOS config to disable a bunch of features not needed on the Odroid HC1/2.
+Merged into master as 20bb15cfa0ab663a8aa4682da7e0f4d0f032380e.
