@@ -1,15 +1,32 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 108: pomerium-0.14.7: 1 advisory [8.8]
-Date: Mon, 29 Nov 2021 17:39:22 +0000
-Message-ID: <147901.c981862091@nixpkgs.nixlore.dev>
-In-Reply-To: <147901@nixpkgs.nixlore.dev>
-References: <147901@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: qutebrowser-2.3.1: 1 advisory [8.8]
+Date: Mon, 29 Nov 2021 17:39:23 +0000
+Message-ID: <147902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147901#issuecomment-981862091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147902
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #143002
+[search](https://search.nix.gsc.io/?q=qutebrowser&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qutebrowser+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-41146](https://nvd.nist.gov/vuln/detail/CVE-2021-41146) CVSSv3=8.8 (nixos-21.05)
+
+## CVE details
+
+### CVE-2021-41146
+
+qutebrowser is an open source keyboard-focused browser with a minimal GUI. Starting with qutebrowser v1.7.0, the Windows installer for qutebrowser registers a `qutebrowserurl:` URL handler. With certain applications, opening a specially crafted `qutebrowserurl:...` URL can lead to execution of qutebrowser commands, which in turn allows arbitrary code execution via commands such as `:spawn` or `:debug-pyeval`. Only Windows installs where qutebrowser is registered as URL handler are affected. The issue has been fixed in qutebrowser v2.4.0. The fix also adds additional hardening for potential similar issues on Linux (by adding the new --untrusted-args flag to the .desktop file), though no such vulnerabilities are known.
+
+-----
+Scanned versions: nixos-21.05: 4f37689c8a2.
+
+Cc @dotlambda
+Cc @ebzzry
+Cc @jagajaga
+Cc @rnhmjoj
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147902
