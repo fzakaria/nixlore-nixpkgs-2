@@ -1,38 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfsec: 0.61.0 -> 0.61.2
-Date: Mon, 29 Nov 2021 07:56:23 +0000
-Message-ID: <147813.patch.2d445881d4a8@nixpkgs.nixlore.dev>
-In-Reply-To: <147813@nixpkgs.nixlore.dev>
-References: <147813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frogatto: 2021-05-24 -> 2021-11-23
+Date: Mon, 29 Nov 2021 07:56:30 +0000
+Message-ID: <147735.c981373614@nixpkgs.nixlore.dev>
+In-Reply-To: <147735@nixpkgs.nixlore.dev>
+References: <147735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147813/commits/2d445881d4a8270118e044a4dc6102cbf4caac53
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147735#issuecomment-981373614
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/tfsec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It'd be great!
 
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index 7cb170c6362d..d708f92a0bfe 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoPackage rec {
-   pname = "tfsec";
--  version = "0.61.0";
-+  version = "0.61.2";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-O0p7RMZ+JjLMpOQFLNA1LPR56DKcOa/q2vClx16iQNI=";
-+    sha256 = "sha256-8wC3IX6BhpCEsj9SiWPpxgboIJsKjMlrIHKqiJbMp+8=";
-   };
- 
-   goPackagePath = "github.com/aquasecurity/tfsec";
+On Sun, Nov 28, 2021 at 08:12:57PM -0800, Bobby Rong wrote:
+> Shall we backport this to release-21.11?
+> 
+> -- 
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/147735#issuecomment-981276529
+
+-- 
+(Escriu-me xifrat si saps PGP / Write ciphered if you know PGP)
+PGP key 7CBD1DA5 - https://emailselfdefense.fsf.org/
