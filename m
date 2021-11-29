@@ -1,38 +1,29 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "Baltoli" <Baltoli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sumneko-lua-language-server: 2.4.7 -> 2.5.1
-Date: Mon, 29 Nov 2021 13:57:27 +0000
-Message-ID: <147852.patch.03e4ad1709e4@nixpkgs.nixlore.dev>
-In-Reply-To: <147852@nixpkgs.nixlore.dev>
-References: <147852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] z3: use cmake build system
+Date: Mon, 29 Nov 2021 13:58:05 +0000
+Message-ID: <147853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147852/commits/03e4ad1709e48118498155c7f1ecc8473bd40b2c
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147853
+X-GitHub-Login: Baltoli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/sumneko-lua-language-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Artturin This is a stab at converting the build script for Z3 over to the CMake system. There were some problems with the API bindings that I encountered and wasn't sure what the best fix would be:
+* The OCaml bindings for Z3 aren't supported by its CMake build system, but the current Z3 recipe offers options to configure those bindings. The [documentation](https://github.com/Z3Prover/z3/blob/master/README-CMake.md) doesn't seem to suggest that there's any way to get the OCaml bindings generated using CMake.
+* The Python bindings want to install files to a location outside the Z3 package's install tree. I get a message like:
+    ```
+    CMake Error at src/api/python/cmake_install.cmake:54 (file):
+      file cannot create directory:
+      /nix/store/5nxpvrfl0p14l90rx5cjy9190ndlbbzb-python-2.7.18/lib/python2.7/site-packages/z3.
+      Maybe need administrative privileges.
+    Call Stack (most recent call first):
+      src/cmake_install.cmake:204 (include)
+      cmake_install.cmake:118 (include)
+    ```
+    what's the usual approach to dealing with this?
 
-diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-index 80071b1d0606..d8916ce3e9a8 100644
---- a/pkgs/development/tools/sumneko-lua-language-server/default.nix
-+++ b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sumneko-lua-language-server";
--  version = "2.4.7";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "sumneko";
-     repo = "lua-language-server";
-     rev = version;
--    sha256 = "sha256-lO+FUuU7uihbRLI1X9qhOvgukRGfhDeSM/JdIqr96Fk=";
-+    sha256 = "sha256-3iWD0kXbF8Rad7fQ36ppD5q8V8COacLrT+vasCkygDc=";
-     fetchSubmodules = true;
-   };
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147853
+base-commit: 7c4caf61dbb6b6d418d967c0430b22e521fa508a
