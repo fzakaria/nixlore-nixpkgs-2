@@ -1,48 +1,53 @@
 From: "jupblb" <jupblb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Vim plugins: added new and updated
-Date: Mon, 29 Nov 2021 21:08:35 +0000
-Message-ID: <147938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] vimPlugins.nvim-neoclip-lua: init at 2021-11-06
+Date: Mon, 29 Nov 2021 21:08:36 +0000
+Message-ID: <147938.patch.4a8c8370662b@nixpkgs.nixlore.dev>
+In-Reply-To: <147938@nixpkgs.nixlore.dev>
+References: <147938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147938/commits/4a8c8370662ba771291bfe26833f5bf998b7e84b
 X-GitHub-Login: jupblb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added the following plugins:
-- [nvim-neoclip.lua](https://github.com/AckslD/nvim-neoclip.lua)
-- [nvim-jqx](https://github.com/gennaro-tedesco/nvim-jqx)
-- [nvim-metals](https://github.com/scalameta/nvim-metals)
-- [telescope-lsp-handlers.nvim](https://github.com/gbrlsnchs/telescope-lsp-handlers.nvim)
-- [telescope-vim-bookmarks.nvim](https://github.com/tom-anders/telescope-vim-bookmarks.nvim)
-- [venn.nvim](https://github.com/jbyuki/venn.nvim)
-
-Also performed an overall update. Since some of the added plugins have an irrelevant Makefile, some overrides with `dontBuild = true` were implemented.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147938
-base-commit: 6bad84a25da85dd16a2c9badd2ed893ad231210f
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index a3cc3136dbf3..b5762dd670a5 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -4414,6 +4414,18 @@ final: prev:
+     meta.homepage = "https://github.com/RishabhRD/nvim-lsputils/";
+   };
+ 
++  nvim-neoclip-lua = buildVimPluginFrom2Nix {
++    pname = "nvim-neoclip.lua";
++    version = "2021-11-06";
++    src = fetchFromGitHub {
++      owner = "AckslD";
++      repo = "nvim-neoclip.lua";
++      rev = "cb4eff8bb7bb4bbb3d1629178a7dc62322773e05";
++      sha256 = "1szwg804gajq84icl39gsmbqkaxh3yffdb50wh0pcgj86b4w5hda";
++    };
++    meta.homepage = "https://github.com/AckslD/nvim-neoclip.lua/";
++  };
++
+   nvim-nonicons = buildVimPluginFrom2Nix {
+     pname = "nvim-nonicons";
+     version = "2021-10-25";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index e964a19cf41d..05c7a3233419 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -1,5 +1,6 @@
+ 907th/vim-auto-save
+ aca/completion-tabnine
++AckslD/nvim-neoclip.lua@main
+ AckslD/nvim-whichkey-setup.lua@main
+ ackyshake/Spacegray.vim@main
+ ahmedkhalf/lsp-rooter.nvim@main
