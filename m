@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] modules/zabbix-agent: Improve examples
-Date: Mon, 29 Nov 2021 12:40:55 +0000
-Message-ID: <146661.c981598106@nixpkgs.nixlore.dev>
-In-Reply-To: <146661@nixpkgs.nixlore.dev>
-References: <146661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtmidi: 4.0.0 -> 5.0.0
+Date: Mon, 29 Nov 2021 13:01:08 +0000
+Message-ID: <146864.c981612163@nixpkgs.nixlore.dev>
+In-Reply-To: <146864@nixpkgs.nixlore.dev>
+References: <146864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146661#issuecomment-981598106
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146864#issuecomment-981612163
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Jauchi don't worry about it :smile: You are correct that you should `git rebase` instead of `git pull`. If you're not having any luck, I value contribution over being an ace at `git`, so feel free to make a new PR if needed.
+~Marking for 21.11 backport because the accompanying rtaudio update has already been merged before the branch-off, and after 2 years of no new releases for either project having one of them stuck on an older version now doesn't make much sense to me.~
+
+Edit: Due to lack of reviewers & passage of time, it's prolly not worth to try & push for a backport anymore.
