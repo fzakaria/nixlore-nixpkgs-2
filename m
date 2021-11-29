@@ -1,64 +1,28 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/orphans: add utility functions to find orphan packages
-Date: Mon, 29 Nov 2021 18:55:00 +0000
-Message-ID: <145296.r818188792@nixpkgs.nixlore.dev>
-In-Reply-To: <145296@nixpkgs.nixlore.dev>
-References: <145296@nixpkgs.nixlore.dev>
+Subject: Re: package/module request: tandoor recipes
+Date: Mon, 29 Nov 2021 19:28:55 +0000
+Message-ID: <145244.c981946878@nixpkgs.nixlore.dev>
+In-Reply-To: <145244@nixpkgs.nixlore.dev>
+References: <145244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145296#pullrequestreview-818188792
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145244#issuecomment-981946878
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+For reference, my in-progress packaging branch is here https://github.com/ambroisie/nixpkgs/tree/add-tandoor-recipes, where I am in the process of:
 
-The implementation of the `listOrphans` function was rather non-optimal, so here's a better version:
-```nix
-{
-  /* Returns a list of addresses from the node attrset/package of orphan packages.
+* making the project's (comprehensive) test-suite pass
+		* about ~30 tests are not passing at the moment, mostly due to problems that look to be related to my second point
+* compile the front-end
+		* this is a Vue front-end, which does not have a `yarn.lock` in the repo (see https://github.com/TandoorRecipes/recipes/issues/1091 about that)
+		* after generating a `yarn.lock` and adding it to nixpkgs, the following error appears when trying to use `mkYarnModule`:
 
-     It works recursively, so theorically you can find unmaintained packages in the whole nixpkgs.
-     However, evaluation errors halt the execution, and these type of errors can't be caught by builtins.tryEval.
-     So prefer to use it in smaller package sets you might be interested.
-
-     Example:
-       listOrphans { node = pkgs; }
-       => [ "bar" ]
-       listOrphans { node = pkgs; minMaintainers = 2; }
-       => [ "foo" "bar" ]
-       listOrphans { node = pkgs; minMaintainers = 2; recur = [ "pkgs" ]; }
-       => [ [ "pkgs" "foo" ] [ "pkgs" "bar" ] ]
-  */
-  listOrphans =
-    {
-    # The packages
-    packages,
-    # Maximum recursion depth.
-    maxDepth ? 20,
-    # The minimum maintainer amount necessary to not put the package on the return list.
-    minMaintainers ? 1
-  }:
-    let
-      go = path: maxDepth: packages:
-        let
-          fun = name: value:
-            let
-              result = tryEval value;
-              path' = path ++ [ name ];
-            in
-            if ! result.success then []
-            else if ! isAttrs result.value then []
-            else if isDerivation result.value then
-              optional (length (listMaintainers result.value) < minMaintainers) path'
-            else if ! (result.value.recurseForDerivations or false) then []
-            else go path' (maxDepth - 1) result.value;
-        in if maxDepth <= 0 then []
-        else concatLists (mapAttrsToList fun packages);
-    in go [] maxDepth packages;
-}
+If any passer-by has more experience with `yarn`, `vue`, and `django`, I'd be glad to hear your input.
 ```
-Notably the function of this PR has inverted results: It only includes packages that have enough maintainers.
-
-Other than the implementation, I think `orphans` is the wrong place for this. Notably the other two functions introduced aren't about orphans directly. Instead we should have a more generic derivation-utils.nix like suggested in https://github.com/NixOS/nixpkgs/issues/98422, where this function would fit well.
+warning Lockfile has incorrect entry for "workbox-webpack-plugin@^4.3.1". Ignoring it.
+error Couldn't find any versions for "workbox-webpack-plugin" that matches "^4.3.1" in our cache (possible versions are ""). This is usually caused by a missing entry in the lockfile, running Yarn without the --offline flag may help fix this issue.
+info Visit https://yarnpkg.com/en/docs/cli/install for documentation about this command.
+```
