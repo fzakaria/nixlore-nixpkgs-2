@@ -1,17 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunwind: 1.4.0 -> 1.6.2
-Date: Mon, 29 Nov 2021 22:21:36 +0000
-Message-ID: <147665.c982077528@nixpkgs.nixlore.dev>
-In-Reply-To: <147665@nixpkgs.nixlore.dev>
-References: <147665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] vengi-tools: init at 0.0.14
+Date: Mon, 29 Nov 2021 22:21:53 +0000
+Message-ID: <147946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147665#issuecomment-982077528
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147946
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libunwind's API almost did not change. I would be very surprised if this update breaks anything. My suspiction is that most build failures are not directly related to this PR.
+Bot-based backport to `release-21.11`, triggered by a label in #146902.
 
-Core libraries of different versions are a bit hard to mix and match if they can end up in a final binary of both versions.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147946
+base-commit: b1cd9a32c2d877d3ae8f17203cc7895272eec688
