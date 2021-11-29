@@ -1,19 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree: Fix phases consistency
-Date: Mon, 29 Nov 2021 03:41:18 +0000
-Message-ID: <147731.r817334926@nixpkgs.nixlore.dev>
-In-Reply-To: <147731@nixpkgs.nixlore.dev>
-References: <147731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtest86-efi: 8.4 -> 9.3.1000
+Date: Mon, 29 Nov 2021 04:01:46 +0000
+Message-ID: <147574.c981271453@nixpkgs.nixlore.dev>
+In-Reply-To: <147574@nixpkgs.nixlore.dev>
+References: <147574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147731#pullrequestreview-817334926
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147574#issuecomment-981271453
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-wmsm-app and all idris packages build on x86_64-linux
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+https://discourse.nixos.org/t/should-ipfs-be-used-as-a-source-for-fetchurl-in-nixpkgs/16312/3
