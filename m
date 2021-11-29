@@ -1,15 +1,32 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 108: go-1.16.8: 2 advisories [7.5]
-Date: Mon, 29 Nov 2021 14:59:26 +0000
-Message-ID: <147879.c981713925@nixpkgs.nixlore.dev>
-In-Reply-To: <147879@nixpkgs.nixlore.dev>
-References: <147879@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: go-ethereum-1.10.8: 1 advisory [5.7]
+Date: Mon, 29 Nov 2021 14:59:28 +0000
+Message-ID: <147880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147879#issuecomment-981713925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147880
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #142973
+[search](https://search.nix.gsc.io/?q=go-ethereum&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go-ethereum+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-41173](https://nvd.nist.gov/vuln/detail/CVE-2021-41173) CVSSv3=5.7 (nixos-21.05, nixos-unstable)
+
+## CVE details
+
+### CVE-2021-41173
+
+Go Ethereum is the official Golang implementation of the Ethereum protocol. Prior to version 1.10.9, a vulnerable node is susceptible to crash when processing a maliciously crafted message from a peer. Version v1.10.9 contains patches to the vulnerability. There are no known workarounds aside from upgrading.
+
+-----
+Scanned versions: nixos-21.05: 4f37689c8a2; nixos-unstable: 942eb9a335b.
+
+Cc @RaghavSood
+Cc @adisbladis
+Cc @kalbasit
+Cc @lionello
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147880
