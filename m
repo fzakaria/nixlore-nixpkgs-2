@@ -1,15 +1,42 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 108: go-1.15.15: 2 advisories [7.5]
-Date: Mon, 29 Nov 2021 14:59:24 +0000
-Message-ID: <147878.c981713896@nixpkgs.nixlore.dev>
-In-Reply-To: <147878@nixpkgs.nixlore.dev>
-References: <147878@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: go-1.16.8: 2 advisories [7.5]
+Date: Mon, 29 Nov 2021 14:59:25 +0000
+Message-ID: <147879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147878#issuecomment-981713896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147879
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #142972
+[search](https://search.nix.gsc.io/?q=go&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-41771](https://nvd.nist.gov/vuln/detail/CVE-2021-41771) CVSSv3=7.5 (nixos-21.05)
+* [ ] [CVE-2021-41772](https://nvd.nist.gov/vuln/detail/CVE-2021-41772) CVSSv3=7.5 (nixos-21.05)
+
+## CVE details
+
+### CVE-2021-41771
+
+ImportedSymbols in debug/macho (for Open or OpenFat) in Go before 1.16.10 and 1.17.x before 1.17.3 Accesses a Memory Location After the End of a Buffer, aka an out-of-bounds slice situation.
+
+### CVE-2021-41772
+
+Go before 1.16.10 and 1.17.x before 1.17.3 allows an archive/zip Reader.Open panic via a crafted ZIP archive containing an invalid name or an empty filename field.
+
+-----
+Scanned versions: nixos-21.05: 4f37689c8a2.
+
+Cc @Frostman
+Cc @c00w
+Cc @cstrahan
+Cc @kalbasit
+Cc @mdlayher
+Cc @mic92
+Cc @orivej
+Cc @rvolosatovs
+Cc @zowoq
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147879
