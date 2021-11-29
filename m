@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: safe: 1.5.1 -> 1.6.1
+Subject: Re: [PATCH 0/1] safe: 1.5.1 -> 1.6.1
 Date: Mon, 29 Nov 2021 19:58:01 +0000
-Message-ID: <147338.closed.1638215881@nixpkgs.nixlore.dev>
-In-Reply-To: <147338@nixpkgs.nixlore.dev>
-References: <147338@nixpkgs.nixlore.dev>
+Message-ID: <147340.merged.1638215881@nixpkgs.nixlore.dev>
+In-Reply-To: <147340@nixpkgs.nixlore.dev>
+References: <147340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147340
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 078f5813f234bd4ee5f540fe025f89a932f7e454.
