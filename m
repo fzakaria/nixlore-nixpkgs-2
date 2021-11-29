@@ -1,19 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi6: 6.4.54 -> 6.5.53
-Date: Mon, 29 Nov 2021 11:56:06 +0000
-Message-ID: <147837.r817703436@nixpkgs.nixlore.dev>
-In-Reply-To: <147837@nixpkgs.nixlore.dev>
-References: <147837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mediawiki: 1.36.1 -> 1.37.0
+Date: Mon, 29 Nov 2021 11:58:35 +0000
+Message-ID: <147790.merged.1638187115@nixpkgs.nixlore.dev>
+In-Reply-To: <147790@nixpkgs.nixlore.dev>
+References: <147790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147837#pullrequestreview-817703436
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147790
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-🚀
-
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+Merged into master as bcf06e7339f2881fa39345c7c79331ef12d78982.
