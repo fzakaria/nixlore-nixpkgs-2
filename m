@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wackbyte" <wackbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-better-npm-completion: init at unstable-2019-11-19
-Date: Mon, 29 Nov 2021 20:04:09 +0000
-Message-ID: <144611.merged.1638216249@nixpkgs.nixlore.dev>
-In-Reply-To: <144611@nixpkgs.nixlore.dev>
-References: <144611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] bespokesynth: 1.0 -> 1.1.0. Fixing issues with file loading
+Date: Mon, 29 Nov 2021 21:43:26 +0000
+Message-ID: <144708.c982051092@nixpkgs.nixlore.dev>
+In-Reply-To: <144708@nixpkgs.nixlore.dev>
+References: <144708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144611
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144708#issuecomment-982051092
+X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 850faa3f5111ecb64b37db9f6467b8dbc67af14c.
+1.1 has released.
