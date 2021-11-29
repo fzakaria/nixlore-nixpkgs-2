@@ -1,19 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Kernels 2021-12-01
-Date: Sun, 28 Nov 2021 23:17:23 +0000
-Message-ID: <147446.r817271019@nixpkgs.nixlore.dev>
-In-Reply-To: <147446@nixpkgs.nixlore.dev>
-References: <147446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [21.11] nixStable: 2.4 -> 2.3.16
+Date: Mon, 29 Nov 2021 00:59:22 +0000
+Message-ID: <147511.c981202329@nixpkgs.nixlore.dev>
+In-Reply-To: <147511@nixpkgs.nixlore.dev>
+References: <147511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147446#pullrequestreview-817271019
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147511#issuecomment-981202329
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Shall we also revert #145437 (for `nixos/test/boot`)?
 
-Been on 5.15.5 for a day.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+I opened #147789 for this.
