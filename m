@@ -1,19 +1,234 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "mainrs" <mainrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix Shell returns arm64 processor architecture on M1 Mac
-Date: Mon, 29 Nov 2021 18:42:05 +0000
-Message-ID: <147914.c981910718@nixpkgs.nixlore.dev>
-In-Reply-To: <147914@nixpkgs.nixlore.dev>
-References: <147914@nixpkgs.nixlore.dev>
+Subject: Re: JetBrains products hang on launch
+Date: Mon, 29 Nov 2021 18:43:27 +0000
+Message-ID: <147788.c981911751@nixpkgs.nixlore.dev>
+In-Reply-To: <147788@nixpkgs.nixlore.dev>
+References: <147788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147914#issuecomment-981910718
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147788#issuecomment-981911751
+X-GitHub-Login: mainrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently current version of `config.guess` from [GNU Config repo](https://git.savannah.gnu.org/gitweb/?p=config.git) because it includes [the following fix](https://git.savannah.gnu.org/gitweb/?p=config.git;a=commit;h=2593751ef).
+Using the above mentioned env-var results in another error.
 
-Thanks to that the architecture reported is `aarch64-apple-darwin20.6.0` instead of `arm64-apple-darwin20.6.0`.
+```console
+$ _JAVA_AWT_WM_NONREPARENTING=1 idea-community
 
-This might be able to fix my issue if such updated `config.guess` is used, but the return value from `uname -p` might still be an issue for other software and build setups.
+2021-11-29 19:42:15,018 [   3888]  ERROR -        #com.intellij.idea.Main - UI initialization failed 
+com.intellij.ide.plugins.StartupAbortedException: UI initialization failed
+        at com.intellij.idea.StartupUtil.lambda$start$15(StartupUtil.java:265)
+        at java.base/java.util.concurrent.CompletableFuture.uniExceptionally(CompletableFuture.java:986)
+        at java.base/java.util.concurrent.CompletableFuture$UniExceptionally.tryFire(CompletableFuture.java:970)
+        at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+        at java.base/java.util.concurrent.CompletableFuture.postFire(CompletableFuture.java:610)
+        at java.base/java.util.concurrent.CompletableFuture$UniRun.tryFire(CompletableFuture.java:791)
+        at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:478)
+        at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:313)
+        at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:776)
+        at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:727)
+        at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:721)
+        at java.base/java.security.AccessController.doPrivileged(Native Method)
+        at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:85)
+        at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:746)
+        at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+        at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+        at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+        at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+        at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+        at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+Caused by: java.util.concurrent.CompletionException: sun.awt.X11.XException: Cannot write XdndAware property
+        at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:314)
+        at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:319)
+        at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:645)
+        at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:478)
+        at com.intellij.idea.StartupUtil.lambda$start$6(StartupUtil.java:179)
+        at java.base/java.util.concurrent.CompletableFuture.uniApplyNow(CompletableFuture.java:677)
+        at java.base/java.util.concurrent.CompletableFuture.uniApplyStage(CompletableFuture.java:658)
+        at java.base/java.util.concurrent.CompletableFuture.thenApplyAsync(CompletableFuture.java:2104)
+        at com.intellij.idea.StartupUtil.lambda$start$7(StartupUtil.java:170)
+        at java.base/java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1072)
+        ... 17 more
+Caused by: sun.awt.X11.XException: Cannot write XdndAware property
+        at java.desktop/sun.awt.X11.XDnDDropTargetProtocol.registerDropTarget(XDnDDropTargetProtocol.java:97)
+        at java.desktop/sun.awt.X11.XDropTargetRegistry.registerDropSite(XDropTargetRegistry.java:562)
+        at java.desktop/sun.awt.X11.XWindowPeer.addDropTarget(XWindowPeer.java:2110)
+        at java.desktop/sun.awt.X11.XComponentPeer.addDropTarget(XComponentPeer.java:1300)
+        at java.desktop/java.awt.dnd.DropTarget.addNotify(DropTarget.java:512)
+        at java.desktop/java.awt.Component.addNotify(Component.java:7095)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2789)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/javax.swing.JRootPane.addNotify(JRootPane.java:733)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/java.awt.Window.addNotify(Window.java:787)
+        at java.desktop/java.awt.Dialog.addNotify(Dialog.java:752)
+        at com.intellij.openapi.ui.impl.DialogWrapperPeerImpl$MyDialog.addNotify(DialogWrapperPeerImpl.java:628)
+        at java.desktop/java.awt.Window.pack(Window.java:825)
+        at com.intellij.openapi.ui.impl.DialogWrapperPeerImpl.pack(DialogWrapperPeerImpl.java:305)
+        at com.intellij.openapi.ui.DialogWrapper.pack(DialogWrapper.java:1474)
+        at com.intellij.ide.gdpr.AgreementUi.pack(AgreementUi.kt:253)
+        at com.intellij.ide.gdpr.Agreements.showEndUserAndDataSharingAgreements(Agreements.kt:17)
+        at com.intellij.idea.StartupUtil.showEuaAndScheduleSplashIfNeeded(StartupUtil.java:568)
+        at com.intellij.idea.StartupUtil.lambda$start$5(StartupUtil.java:171)
+        at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:642)
+        ... 24 more
+2021-11-29 19:42:15,026 [   3896]  ERROR -        #com.intellij.idea.Main - IntelliJ IDEA 2021.2.3  Build #IC-212.5457.46 
+2021-11-29 19:42:15,032 [   3902]  ERROR -        #com.intellij.idea.Main - JDK: 11.0.11; VM: OpenJDK 64-Bit Server VM; Vendor: Oracle Corporation 
+2021-11-29 19:42:15,032 [   3902]  ERROR -        #com.intellij.idea.Main - OS: Linux 
+
+Start Failed
+Internal error. Please refer to https://jb.gg/ide/critical-startup-errors
+
+com.intellij.ide.plugins.StartupAbortedException: UI initialization failed
+        at com.intellij.idea.StartupUtil.lambda$start$15(StartupUtil.java:265)
+        at java.base/java.util.concurrent.CompletableFuture.uniExceptionally(CompletableFuture.java:986)
+        at java.base/java.util.concurrent.CompletableFuture$UniExceptionally.tryFire(CompletableFuture.java:970)
+        at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+        at java.base/java.util.concurrent.CompletableFuture.postFire(CompletableFuture.java:610)
+        at java.base/java.util.concurrent.CompletableFuture$UniRun.tryFire(CompletableFuture.java:791)
+        at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:478)
+        at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:313)
+        at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:776)
+        at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:727)
+        at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:721)
+        at java.base/java.security.AccessController.doPrivileged(Native Method)
+        at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:85)
+        at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:746)
+        at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+        at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+        at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+        at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+        at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+        at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+Caused by: java.util.concurrent.CompletionException: sun.awt.X11.XException: Cannot write XdndAware property
+        at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:314)
+        at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:319)
+        at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:645)
+        at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:478)
+        at com.intellij.idea.StartupUtil.lambda$start$6(StartupUtil.java:179)
+        at java.base/java.util.concurrent.CompletableFuture.uniApplyNow(CompletableFuture.java:677)
+        at java.base/java.util.concurrent.CompletableFuture.uniApplyStage(CompletableFuture.java:658)
+        at java.base/java.util.concurrent.CompletableFuture.thenApplyAsync(CompletableFuture.java:2104)
+        at com.intellij.idea.StartupUtil.lambda$start$7(StartupUtil.java:170)
+        at java.base/java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1072)
+        ... 17 more
+Caused by: sun.awt.X11.XException: Cannot write XdndAware property
+        at java.desktop/sun.awt.X11.XDnDDropTargetProtocol.registerDropTarget(XDnDDropTargetProtocol.java:97)
+        at java.desktop/sun.awt.X11.XDropTargetRegistry.registerDropSite(XDropTargetRegistry.java:562)
+        at java.desktop/sun.awt.X11.XWindowPeer.addDropTarget(XWindowPeer.java:2110)
+        at java.desktop/sun.awt.X11.XComponentPeer.addDropTarget(XComponentPeer.java:1300)
+        at java.desktop/java.awt.dnd.DropTarget.addNotify(DropTarget.java:512)
+        at java.desktop/java.awt.Component.addNotify(Component.java:7095)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2789)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/javax.swing.JRootPane.addNotify(JRootPane.java:733)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/java.awt.Window.addNotify(Window.java:787)
+        at java.desktop/java.awt.Dialog.addNotify(Dialog.java:752)
+        at com.intellij.openapi.ui.impl.DialogWrapperPeerImpl$MyDialog.addNotify(DialogWrapperPeerImpl.java:628)
+        at java.desktop/java.awt.Window.pack(Window.java:825)
+        at com.intellij.openapi.ui.impl.DialogWrapperPeerImpl.pack(DialogWrapperPeerImpl.java:305)
+        at com.intellij.openapi.ui.DialogWrapper.pack(DialogWrapper.java:1474)
+        at com.intellij.ide.gdpr.AgreementUi.pack(AgreementUi.kt:253)
+        at com.intellij.ide.gdpr.Agreements.showEndUserAndDataSharingAgreements(Agreements.kt:17)
+        at com.intellij.idea.StartupUtil.showEuaAndScheduleSplashIfNeeded(StartupUtil.java:568)
+        at com.intellij.idea.StartupUtil.lambda$start$5(StartupUtil.java:171)
+        at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:642)
+        ... 24 more
+
+-----
+Your JRE: 11.0.11+0-adhoc..source amd64 (Oracle Corporation)
+/nix/store/qp2dykk9s202w52n7ypr1rdnzvb75lp4-jetbrains-jdk-11_0_11-b1504.13/lib/openjdk
+
+Also, a UI exception occurred on an attempt to show the above message
+sun.awt.X11.XException: Cannot write XdndAware property
+        at java.desktop/sun.awt.X11.XDnDDropTargetProtocol.registerDropTarget(XDnDDropTargetProtocol.java:97)
+        at java.desktop/sun.awt.X11.XDropTargetRegistry.registerDropSite(XDropTargetRegistry.java:562)
+        at java.desktop/sun.awt.X11.XWindowPeer.addDropTarget(XWindowPeer.java:2110)
+        at java.desktop/sun.awt.X11.XComponentPeer.addDropTarget(XComponentPeer.java:1300)
+        at java.desktop/java.awt.dnd.DropTarget.addNotify(DropTarget.java:512)
+        at java.desktop/java.awt.Component.addNotify(Component.java:7095)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2789)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/javax.swing.JComponent.addNotify(JComponent.java:4791)
+        at java.desktop/javax.swing.JRootPane.addNotify(JRootPane.java:733)
+        at java.desktop/java.awt.Container.addNotify(Container.java:2800)
+        at java.desktop/java.awt.Window.addNotify(Window.java:787)
+        at java.desktop/java.awt.Dialog.addNotify(Dialog.java:752)
+        at java.desktop/java.awt.Window.pack(Window.java:825)
+        at java.desktop/javax.swing.JOptionPane.initDialog(JOptionPane.java:991)
+        at java.desktop/javax.swing.JOptionPane.createDialog(JOptionPane.java:972)
+        at java.desktop/javax.swing.JOptionPane.showOptionDialog(JOptionPane.java:871)
+        at java.desktop/javax.swing.JOptionPane.showMessageDialog(JOptionPane.java:670)
+        at java.desktop/javax.swing.JOptionPane.showMessageDialog(JOptionPane.java:641)
+        at com.intellij.idea.Main.showMessage(Main.java:281)
+        at com.intellij.idea.Main.showMessage(Main.java:219)
+        at com.intellij.ide.plugins.StartupAbortedException.logAndExit(StartupAbortedException.java:88)
+        at com.intellij.idea.StartupUtil.lambda$start$15(StartupUtil.java:265)
+        at java.base/java.util.concurrent.CompletableFuture.uniExceptionally(CompletableFuture.java:986)
+        at java.base/java.util.concurrent.CompletableFuture$UniExceptionally.tryFire(CompletableFuture.java:970)
+        at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:506)
+        at java.base/java.util.concurrent.CompletableFuture.postFire(CompletableFuture.java:610)
+        at java.base/java.util.concurrent.CompletableFuture$UniRun.tryFire(CompletableFuture.java:791)
+        at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:478)
+        at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:313)
+        at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:776)
+        at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:727)
+        at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:721)
+        at java.base/java.security.AccessController.doPrivileged(Native Method)
+        at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:85)
+        at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:746)
+        at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203)
+        at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124)
+        at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113)
+        at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109)
+        at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101)
+        at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90)
+```
