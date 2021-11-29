@@ -1,34 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: libjxl-0.5: 2 advisories [5.5]
-Date: Mon, 29 Nov 2021 14:59:43 +0000
-Message-ID: <147887@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: libressl-3.2.7: 1 advisory [5.5]
+Date: Mon, 29 Nov 2021 14:59:45 +0000
+Message-ID: <147888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147888
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libjxl&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libjxl+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libressl&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libressl+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-22564](https://nvd.nist.gov/vuln/detail/CVE-2021-22564) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-22563](https://nvd.nist.gov/vuln/detail/CVE-2021-22563) CVSSv3=4.4 (nixos-unstable)
+* [ ] [CVE-2021-41581](https://nvd.nist.gov/vuln/detail/CVE-2021-41581) CVSSv3=5.5 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-22564
+### CVE-2021-41581
 
-For certain valid JPEG XL images with a size slightly larger than an integer number of groups (256x256 pixels) when processing the groups out of order the decoder can perform an out of bounds copy of image pixels from an image buffer in the heap to another. This copy can occur when processing the right or bottom edges of the image, but only when groups are processed in certain order. Groups can be processed out of order in multi-threaded decoding environments with heavy thread load but also with images that contain the groups in an arbitrary order in the file. It is recommended to upgrade past 0.6.0 or patch with https://github.com/libjxl/libjxl/pull/775
-
-### CVE-2021-22563
-
-Invalid JPEG XL images using libjxl can cause an out of bounds access on a std::vector<std::vector<T>> when rendering splines. The OOB read access can either lead to a segfault, or rendering splines based on other process memory. It is recommended to upgrade past 0.6.0 or patch with https://github.com/libjxl/libjxl/pull/757
+x509_constraints_parse_mailbox in lib/libcrypto/x509/x509_constraints.c in LibreSSL through 3.4.0 has a stack-based buffer over-read. When the input exceeds DOMAIN_PART_MAX_LEN, the buffer lacks '\0' termination.
 
 -----
 Scanned versions: nixos-unstable: 942eb9a335b.
 
-Cc @nh2
+Cc @fpletz
+Cc @thoughtpolice
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147887
+GitHub: https://github.com/NixOS/nixpkgs/issues/147888
