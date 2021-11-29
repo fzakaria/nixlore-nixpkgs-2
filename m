@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schismtracker: 20210525 -> 20211116
-Date: Mon, 29 Nov 2021 18:43:40 +0000
-Message-ID: <147554.c981911908@nixpkgs.nixlore.dev>
-In-Reply-To: <147554@nixpkgs.nixlore.dev>
-References: <147554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python unstable 2021-11-25
+Date: Mon, 29 Nov 2021 19:20:48 +0000
+Message-ID: <147426.rc758665831@nixpkgs.nixlore.dev>
+In-Reply-To: <147426.rc757154888@nixpkgs.nixlore.dev>
+References: <147426@nixpkgs.nixlore.dev> <147426.rc757154888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147554#issuecomment-981911908
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426#discussion_r758665831
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+> @@ -13,11 +13,11 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "boto3";
+> -  version = "1.18.54"; # N.B: if you change this, change botocore and awscli to a matching version
+> +  version = "1.20.13"; # N.B: if you change this, change botocore and awscli to a matching version
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/647
+fixed
