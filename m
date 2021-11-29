@@ -1,30 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: pomerium-0.14.7: 1 advisory [8.8]
-Date: Mon, 29 Nov 2021 17:39:20 +0000
-Message-ID: <147901@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 108: pomerium-0.14.7: 1 advisory [8.8]
+Date: Mon, 29 Nov 2021 17:39:22 +0000
+Message-ID: <147901.c981862091@nixpkgs.nixlore.dev>
+In-Reply-To: <147901@nixpkgs.nixlore.dev>
+References: <147901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147901#issuecomment-981862091
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=pomerium&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pomerium+in%3Apath&type=Code)
-
-* [ ] [CVE-2021-41230](https://nvd.nist.gov/vuln/detail/CVE-2021-41230) CVSSv3=8.8 (nixos-unstable)
-
-## CVE details
-
-### CVE-2021-41230
-
-Pomerium is an open source identity-aware access proxy. In affected versions changes to the OIDC claims of a user after initial login are not reflected in policy evaluation when using `allowed_idp_claims` as part of policy. If using `allowed_idp_claims` and a user's claims are changed, Pomerium can make incorrect authorization decisions. This issue has been resolved in v0.15.6. For users unable to upgrade clear data on `databroker` service by clearing redis or restarting the in-memory databroker to force claims to be updated.
-
------
-Scanned versions: nixos-unstable: 942eb9a335b.
-
-Cc @kalbasit
-Cc @lukegb
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/147901
+See also: #143002
