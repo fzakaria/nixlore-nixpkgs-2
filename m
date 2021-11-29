@@ -1,22 +1,23 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.standard-library: 1.7 -> 1.7.1
-Date: Mon, 29 Nov 2021 08:22:06 +0000
-Message-ID: <147061.rc758123517@nixpkgs.nixlore.dev>
-In-Reply-To: <147061.rc754901478@nixpkgs.nixlore.dev>
-References: <147061@nixpkgs.nixlore.dev> <147061.rc754901478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Zen tweaks
+Date: Mon, 29 Nov 2021 10:27:50 +0000
+Message-ID: <147232.rc758226595@nixpkgs.nixlore.dev>
+In-Reply-To: <147232.rc756827323@nixpkgs.nixlore.dev>
+References: <147232@nixpkgs.nixlore.dev> <147232.rc756827323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147061#discussion_r758123517
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147232#discussion_r758226595
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/agda-categories/default.nix b/pkgs/development/libraries/agda/agda-categories/default.nix
-> @@ -11,6 +11,10 @@ mkDerivation rec {
->      sha256 = "1acb693ad2nrmnn6jxsyrlkc0di3kk2ksj2w9wnyfxrgvfsil7rn";
->    };
->  
-> +  postPatch = ''
+> diff --git a/nixos/modules/programs/cfs-zen-tweaks.nix b/nixos/modules/programs/cfs-zen-tweaks.nix
+> @@ -0,0 +1,28 @@
+> +# CFS Zen Tweaks
+> +
+> +{ config, pkgs, lib, ... }:
+> +
+> +with lib;
 
-Good idea, did so! (And tested again.) So this seems good to merge to me. Will remove the WIP label.
+Why? Does it make a difference in evaluation time?
