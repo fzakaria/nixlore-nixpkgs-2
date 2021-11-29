@@ -1,29 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: binutils-2.35.2: 1 advisory [6.5]
-Date: Mon, 29 Nov 2021 14:35:30 +0000
-Message-ID: <147859@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: bluez-5.58: 1 advisory [6.5]
+Date: Mon, 29 Nov 2021 14:35:31 +0000
+Message-ID: <147860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147860
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=binutils&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=binutils+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=bluez&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=bluez+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-3487](https://nvd.nist.gov/vuln/detail/CVE-2021-3487) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2021-41229](https://nvd.nist.gov/vuln/detail/CVE-2021-41229) CVSSv3=6.5 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-3487
+### CVE-2021-41229
 
-There's a flaw in the BFD library of binutils in versions before 2.36. An attacker who supplies a crafted file to an application linked with BFD, and using the DWARF functionality, could cause an impact to system availability by way of excessive memory consumption.
+BlueZ is a Bluetooth protocol stack for Linux. In affected versions a vulnerability exists in sdp_cstate_alloc_buf which allocates memory which will always be hung in the singly linked list of cstates and will not be freed. This will cause a memory leak over time. The data can be a very large object, which can be caused by an attacker continuously sending sdp packets and this may cause the service of the target device to crash.
 
 -----
-Scanned versions: nixos-unstable: 942eb9a335b.
-
-Cc @ericson2314
+Scanned versions: nixos-21.05: 4f37689c8a2.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147859
+GitHub: https://github.com/NixOS/nixpkgs/issues/147860
