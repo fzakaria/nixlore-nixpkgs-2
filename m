@@ -1,37 +1,41 @@
-From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
+From: "TilCreator" <TilCreator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frogatto-data: 2020-12-17 -> 2021-11-29
-Date: Mon, 29 Nov 2021 22:04:32 +0000
-Message-ID: <147944.patch.f30f9c8aa8b4@nixpkgs.nixlore.dev>
-In-Reply-To: <147944@nixpkgs.nixlore.dev>
-References: <147944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Vscode/vscodium add use wayland
+Date: Mon, 29 Nov 2021 22:12:25 +0000
+Message-ID: <147945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147944/commits/f30f9c8aa8b4f1a128d08692fe9edbf81079b884
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147945
+X-GitHub-Login: TilCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating the engine required updating the data. Otherwise a crash would
-happen at the 2nd level (out of the main house).
----
- pkgs/games/frogatto/data.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Wanting to use Vscode/Vscodium in Sway without Xwayland.
 
-diff --git a/pkgs/games/frogatto/data.nix b/pkgs/games/frogatto/data.nix
-index d31826ad2959..3ca955a09c39 100644
---- a/pkgs/games/frogatto/data.nix
-+++ b/pkgs/games/frogatto/data.nix
-@@ -7,9 +7,9 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "frogatto";
-     repo = "frogatto";
--    # master branch as of 2020-12-17
--    rev = "8b0f2bc8f9f172f6225b8e0d806552cb94f35e2a";
--    sha256 = "09nrna9l1zj2ma2bazdhdvphwy570kfz4br4xgpwq21rsjrvrqiy";
-+    # master branch as of 2021-11-29
-+    rev = "82d3dafa0cfeaad016a427bdbc729eb9509748f1";
-+    sha256 = "0fmwn584xl0vafcsh72b4xnryfqyjxk5zhmymg5i8rzp6h03n8xq";
-   };
- 
-   installPhase = ''
+###### Things done
+Add a `useWayland` option inspired by https://github.com/NixOS/nixpkgs/commit/bcad474c4ad57db4b21885973dc67b493f5730b1
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147945
+base-commit: b14dde0fd9b906dbab9f770a44d4a3c2a6d76c0f
