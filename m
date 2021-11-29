@@ -1,66 +1,41 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] routinator: 0.10.1 -> 0.10.2
-Date: Mon, 29 Nov 2021 18:47:52 +0000
-Message-ID: <147919.patch.bc3e4c972b5e@nixpkgs.nixlore.dev>
-In-Reply-To: <147919@nixpkgs.nixlore.dev>
-References: <147919@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_telescope:_0.5.2_=E2=86=92_0.6.1?=
+Date: Mon, 29 Nov 2021 18:49:27 +0000
+Message-ID: <147920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147919/commits/bc3e4c972b5ebdf4ea9fcc325f178fd8d2c57cd4
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147920
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5f1139b5423c818b8fd5fe58c6cff43ae29a134)
----
- pkgs/servers/routinator/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+###### Motivation for this change
+* [changelog](https://github.com/omar-polo/telescope/releases)
+* fix cross-compilation (https://github.com/omar-polo/telescope/issues/5)
+* fix crash on darwin (https://github.com/omar-polo/telescope/pull/4)
 
-diff --git a/pkgs/servers/routinator/default.nix b/pkgs/servers/routinator/default.nix
-index 4f85650b87f9..a4c7bc299b43 100644
---- a/pkgs/servers/routinator/default.nix
-+++ b/pkgs/servers/routinator/default.nix
-@@ -1,33 +1,36 @@
- { lib
--, stdenv
--, fetchFromGitHub
- , rustPlatform
-+, fetchFromGitHub
-+, stdenv
- , Security
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "routinator";
--  version = "0.10.1";
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ThgTGtTZ0LGm9nHJoy0KhnBFWNvKRjk7hoNTVVTeL/Y=";
-+    sha256 = "0a2iwpmljkha6qlbw0373wph7pxz05qym5712vzbszw0z42f82l2";
-   };
- 
-   cargoPatches = [
-     ./Cargo.toml.patch
-   ];
--  cargoSha256 = "sha256-mcx+qUtTUxeYP0PeJp1eOQwsdS6PPUx/m7TfAyqFiIM=";
-+  cargoSha256 = "0l3fhwgrdvjrlmiqdy90sfd8kb2s7y0lbfswlrr560ly0bi1lfbx";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [ "socks" ];
-+
-   meta = with lib; {
-     description = "An RPKI Validator written in Rust";
-     homepage = "https://github.com/NLnetLabs/routinator";
-+    changelog = "https://github.com/NLnetLabs/routinator/blob/v${version}/Changelog.md";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ _0x4A6F ];
--    platforms = platforms.all;
-   };
- }
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross)
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin (cross)
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147920
+base-commit: 9623ba66d698b24b4a3a03ee2d02273781ce2ae9
