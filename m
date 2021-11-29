@@ -1,34 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: wordpress-5.7.4: 2 advisories [5.4]
-Date: Mon, 29 Nov 2021 17:39:43 +0000
-Message-ID: <147912@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: zydis-3.1.0: 1 advisory [8.1]
+Date: Mon, 29 Nov 2021 17:39:45 +0000
+Message-ID: <147913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147913
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=wordpress&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=wordpress+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=zydis&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=zydis+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-39201](https://nvd.nist.gov/vuln/detail/CVE-2021-39201) CVSSv3=5.4 (nixos-21.05)
-* [ ] [CVE-2021-39200](https://nvd.nist.gov/vuln/detail/CVE-2021-39200) CVSSv3=5.3 (nixos-21.05)
+* [ ] [CVE-2021-41253](https://nvd.nist.gov/vuln/detail/CVE-2021-41253) CVSSv3=8.1 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-39201
+### CVE-2021-41253
 
-WordPress is a free and open-source content management system written in PHP and paired with a MySQL or MariaDB database. ### Impact The issue allows an authenticated but low-privileged user (like contributor/author) to execute XSS in the editor. This bypasses the restrictions imposed on users who do not have the permission to post `unfiltered_html`. ### Patches This has been patched in WordPress 5.8, and will be pushed to older versions via minor releases (automatic updates). It's strongly recommended that you keep auto-updates enabled to receive the fix. ### References https://wordpress.org/news/category/releases/ https://hackerone.com/reports/1142140 ### For more information If you have any questions or comments about this advisory: * Open an issue in [HackerOne](https://hackerone.com/wordpress)
-
-### CVE-2021-39200
-
-WordPress is a free and open-source content management system written in PHP and paired with a MySQL or MariaDB database. In affected versions output data of the function wp_die() can be leaked under certain conditions, which can include data like nonces. It can then be used to perform actions on your behalf. This has been patched in WordPress 5.8.1, along with any older affected versions via minor releases. It's strongly recommended that you keep auto-updates enabled to receive the fix.
+Zydis is an x86/x86-64 disassembler library. Users of Zydis versions v3.2.0 and older that use the string functions provided in `zycore` in order to append untrusted user data to the formatter buffer within their custom formatter hooks can run into heap buffer overflows. Older versions of Zydis failed to properly initialize the string object within the formatter buffer, forgetting to initialize a few fields, leaving their value to chance. This could then in turn cause zycore functions like `ZyanStringAppend` to make incorrect calculations for the new target size, resulting in heap memory corruption. This does not affect the regular uncustomized Zydis formatter, because Zydis internally doesn't use the string functions in zycore that act upon these fields. However, because the zycore string functions are the intended way to work with the formatter buffer for users of the library that wish to extend the formatter, we still consider this to be a vulnerability in Zydis. This bug is patched starting in version 3.2.1. As a workaround, users may refrain from using zycore string functions in their formatter hooks until updating to a patched version.
 
 -----
 Scanned versions: nixos-21.05: 4f37689c8a2.
 
-Cc @basvandijk
+Cc @jbcrail
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147912
+GitHub: https://github.com/NixOS/nixpkgs/issues/147913
