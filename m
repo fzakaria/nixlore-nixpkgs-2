@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kanidm: init at 1.1.0-alpha.8, add module
-Date: Sun, 28 Nov 2021 22:16:03 +0000
-Message-ID: <143134.rc757958825@nixpkgs.nixlore.dev>
+Date: Mon, 29 Nov 2021 09:31:52 +0000
+Message-ID: <143134.rc758176048@nixpkgs.nixlore.dev>
 In-Reply-To: <143134.rc757941345@nixpkgs.nixlore.dev>
 References: <143134@nixpkgs.nixlore.dev> <143134.rc757941345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#discussion_r757958825
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#discussion_r758176048
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              -n ${cfg.ensureDomainName}
 > +          '';
 
-I assumed naively, that it doesn't have a cost at all if the name isn't changed? At least thats what I'd expect from the implementation. I didn't find a way to fetch the current domain_name from the db. If there is one we could introduce a check.
+I briefly looked at the implementation but I didn’t see a check to do nothing if there is no change. We could store the domain in a text file near the db file and only run this if it changed.
