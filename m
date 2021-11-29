@@ -1,27 +1,74 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: bolt-3.19.0: 1 advisory [7.5]
-Date: Mon, 29 Nov 2021 14:35:32 +0000
-Message-ID: <147861@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: busybox-1.32.1: 10 advisories [7.2]
+Date: Mon, 29 Nov 2021 14:35:33 +0000
+Message-ID: <147862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147862
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=bolt&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=bolt+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=busybox&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=busybox+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-27367](https://nvd.nist.gov/vuln/detail/CVE-2021-27367) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2021-42378](https://nvd.nist.gov/vuln/detail/CVE-2021-42378) CVSSv3=7.2 (nixos-21.05)
+* [ ] [CVE-2021-42379](https://nvd.nist.gov/vuln/detail/CVE-2021-42379) CVSSv3=7.2 (nixos-21.05)
+* [ ] [CVE-2021-42380](https://nvd.nist.gov/vuln/detail/CVE-2021-42380) CVSSv3=7.2 (nixos-21.05)
+* [ ] [CVE-2021-42381](https://nvd.nist.gov/vuln/detail/CVE-2021-42381) CVSSv3=7.2 (nixos-21.05)
+* [ ] [CVE-2021-42382](https://nvd.nist.gov/vuln/detail/CVE-2021-42382) CVSSv3=7.2 (nixos-21.05)
+* [ ] [CVE-2021-42384](https://nvd.nist.gov/vuln/detail/CVE-2021-42384) CVSSv3=7.2 (nixos-21.05)
+* [ ] [CVE-2021-42385](https://nvd.nist.gov/vuln/detail/CVE-2021-42385) CVSSv3=7.2 (nixos-21.05)
+* [ ] [CVE-2021-42386](https://nvd.nist.gov/vuln/detail/CVE-2021-42386) CVSSv3=7.2 (nixos-21.05)
+* [ ] [CVE-2021-42376](https://nvd.nist.gov/vuln/detail/CVE-2021-42376) CVSSv3=5.5 (nixos-21.05)
+* [ ] [CVE-2021-42374](https://nvd.nist.gov/vuln/detail/CVE-2021-42374) CVSSv3=5.3 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-27367
+### CVE-2021-42378
 
-Controller/Backend/FileEditController.php and Controller/Backend/FilemanagerController.php in Bolt before 4.1.13 allow Directory Traversal.
+A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the getvar_i function
+
+### CVE-2021-42379
+
+A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the next_input_file function
+
+### CVE-2021-42380
+
+A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the clrvar function
+
+### CVE-2021-42381
+
+A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the hash_init function
+
+### CVE-2021-42382
+
+A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the getvar_s function
+
+### CVE-2021-42384
+
+A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the handle_special function
+
+### CVE-2021-42385
+
+A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the evaluate function
+
+### CVE-2021-42386
+
+A use-after-free in Busybox's awk applet leads to denial of service and possibly code execution when processing a crafted awk pattern in the nvalloc function
+
+### CVE-2021-42376
+
+A NULL pointer dereference in Busybox's hush applet leads to denial of service when processing a crafted shell command, due to missing validation after a \x03 delimiter character. This may be used for DoS under very rare conditions of filtered command input.
+
+### CVE-2021-42374
+
+An out-of-bounds heap read in Busybox's unlzma applet leads to information leak and denial of service when crafted LZMA-compressed input is decompressed. This can be triggered by any applet/format that
 
 -----
-Scanned versions: nixos-unstable: 942eb9a335b.
+Scanned versions: nixos-21.05: 4f37689c8a2.
+
+Cc @TethysSvensson
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147861
+GitHub: https://github.com/NixOS/nixpkgs/issues/147862
