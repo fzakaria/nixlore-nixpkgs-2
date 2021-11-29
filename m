@@ -1,65 +1,31 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: vim-8.2.3451: 8 advisories [8.0]
-Date: Mon, 29 Nov 2021 17:39:40 +0000
-Message-ID: <147910@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: webkitgtk-2.32.4: 1 advisory [5.3]
+Date: Mon, 29 Nov 2021 17:39:42 +0000
+Message-ID: <147911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147911
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=vim&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vim+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=webkitgtk&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=webkitgtk+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-3968](https://nvd.nist.gov/vuln/detail/CVE-2021-3968) CVSSv3=8.0 (nixos-21.05, nixos-unstable)
-* [ ] [CVE-2021-3872](https://nvd.nist.gov/vuln/detail/CVE-2021-3872) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
-* [ ] [CVE-2021-3903](https://nvd.nist.gov/vuln/detail/CVE-2021-3903) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
-* [ ] [CVE-2021-3927](https://nvd.nist.gov/vuln/detail/CVE-2021-3927) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
-* [ ] [CVE-2021-3928](https://nvd.nist.gov/vuln/detail/CVE-2021-3928) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
-* [ ] [CVE-2021-3973](https://nvd.nist.gov/vuln/detail/CVE-2021-3973) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
-* [ ] [CVE-2021-3974](https://nvd.nist.gov/vuln/detail/CVE-2021-3974) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
-* [ ] [CVE-2021-3875](https://nvd.nist.gov/vuln/detail/CVE-2021-3875) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-42762](https://nvd.nist.gov/vuln/detail/CVE-2021-42762) CVSSv3=5.3 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-3968
+### CVE-2021-42762
 
-vim is vulnerable to Heap-based Buffer Overflow
-
-### CVE-2021-3872
-
-vim is vulnerable to Heap-based Buffer Overflow
-
-### CVE-2021-3903
-
-vim is vulnerable to Heap-based Buffer Overflow
-
-### CVE-2021-3927
-
-vim is vulnerable to Heap-based Buffer Overflow
-
-### CVE-2021-3928
-
-vim is vulnerable to Stack-based Buffer Overflow
-
-### CVE-2021-3973
-
-vim is vulnerable to Heap-based Buffer Overflow
-
-### CVE-2021-3974
-
-vim is vulnerable to Use After Free
-
-### CVE-2021-3875
-
-vim is vulnerable to Heap-based Buffer Overflow
+BubblewrapLauncher.cpp in WebKitGTK and WPE WebKit before 2.34.1 allows a limited sandbox bypass that allows a sandboxed process to trick host processes into thinking the sandboxed process is not confined by the sandbox, by abusing VFS syscalls that manipulate its filesystem namespace. The impact is limited to host services that create UNIX sockets that WebKit mounts inside its sandbox, and the sandboxed process remains otherwise confined. NOTE: this is similar to CVE-2021-41133.
 
 -----
-Scanned versions: nixos-21.05: 4f37689c8a2; nixos-unstable: 942eb9a335b.
+Scanned versions: nixos-21.05: 4f37689c8a2.
 
-Cc @equirosa
-Cc @lovek323
+Cc @dasj19
+Cc @hedning
+Cc @maxeaubrey
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147910
+GitHub: https://github.com/NixOS/nixpkgs/issues/147911
