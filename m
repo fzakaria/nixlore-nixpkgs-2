@@ -1,23 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: fix cross compilation
-Date: Mon, 29 Nov 2021 23:24:07 +0000
-Message-ID: <147692.rc758812417@nixpkgs.nixlore.dev>
-In-Reply-To: <147692.rc757926354@nixpkgs.nixlore.dev>
-References: <147692@nixpkgs.nixlore.dev> <147692.rc757926354@nixpkgs.nixlore.dev>
+Date: Mon, 29 Nov 2021 23:26:38 +0000
+Message-ID: <147692.r818410286@nixpkgs.nixlore.dev>
+In-Reply-To: <147692@nixpkgs.nixlore.dev>
+References: <147692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147692#discussion_r758812417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147692#pullrequestreview-818410286
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -51,7 +51,9 @@ stdenv.mkDerivation rec {
->      sha256 = "15iw7982g6vc4jy1l9kk1z9sl5bm1bdbwr74y7nvwjs1nffhig7f";
->    };
->  
-> -  nativeBuildInputs = [ makeWrapper python python.pkgs.sphinx python.pkgs.sphinx_rtd_theme pkg-config flex bison meson ninja ]
-> +  depsBuildBuild = [ buildPackages.stdenv.cc binutils perl python3 python3Packages.sphinx python3Packages.sphinx_rtd_theme ];
-
-And what do we need binutils for?  That should be covered by stdenv.cc.
+Sorry for hijacking the existing thread — GitHub won't let me start a new one on the same line.  I'm sure it used to?
