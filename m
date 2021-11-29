@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: gmp-4.3.2: 1 advisory [7.5]
-Date: Mon, 29 Nov 2021 14:35:46 +0000
-Message-ID: <147873@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: gmp-5.1.3: 1 advisory [7.5]
+Date: Mon, 29 Nov 2021 14:35:47 +0000
+Message-ID: <147874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147874
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,5 +23,7 @@ GNU Multiple Precision Arithmetic Library (GMP) through 6.2.1 has an mpz/inp_raw
 -----
 Scanned versions: nixos-21.05: 4f37689c8a2; nixos-unstable: 942eb9a335b.
 
+Cc @peti
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147873
+GitHub: https://github.com/NixOS/nixpkgs/issues/147874
