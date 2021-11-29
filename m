@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `enableDebugging` does not work anymore: `error: attribute 'override' missing`
-Date: Sat, 27 Nov 2021 00:43:31 +0000
-Message-ID: <136756.c980477085@nixpkgs.nixlore.dev>
-In-Reply-To: <136756@nixpkgs.nixlore.dev>
-References: <136756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/logrotate: allow hourly frequency
+Date: Mon, 29 Nov 2021 01:54:02 +0000
+Message-ID: <136630.r817300402@nixpkgs.nixlore.dev>
+In-Reply-To: <136630@nixpkgs.nixlore.dev>
+References: <136630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136756#issuecomment-980477085
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136630#pullrequestreview-817300402
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-atleast you now know more about stdenv :slightly_smiling_face:
+Approved.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
