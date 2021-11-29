@@ -1,54 +1,43 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_telescope:_0.5.2_=E2=86=92_0.6.1?=
-Date: Mon, 29 Nov 2021 18:49:28 +0000
-Message-ID: <147920.patch.b1308f90793e@nixpkgs.nixlore.dev>
-In-Reply-To: <147920@nixpkgs.nixlore.dev>
-References: <147920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nwjs: 0.33.4 -> 0.54.1
+Date: Mon, 29 Nov 2021 18:49:29 +0000
+Message-ID: <147921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147920/commits/b1308f90793ed57f35c43b880948b6a59f5d38f7
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147921
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/telescope/default.nix            | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+The later versions depend on GLIBC_2.33, which is not yet available in
+the nixpkgs. Hence only the update to a newer but not the newest
+release.
 
-diff --git a/pkgs/applications/networking/browsers/telescope/default.nix b/pkgs/applications/networking/browsers/telescope/default.nix
-index dafcc0e63a88..ae4a649724b3 100644
---- a/pkgs/applications/networking/browsers/telescope/default.nix
-+++ b/pkgs/applications/networking/browsers/telescope/default.nix
-@@ -7,17 +7,18 @@
- , libressl
- , ncurses
- , autoreconfHook
-+, buildPackages
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "telescope";
--  version = "0.5.2";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "omar-polo";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-AdbFJfoicQUgJ9kesIWZ9ygttyjjDeC0UHRI98GwoZ8=";
-+    sha256 = "sha256-r2+jvmnW9EeQf/2X2cOxnOa+HGuGHV6YMftT2MxbSYQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,6 +33,10 @@ stdenv.mkDerivation rec {
-     ncurses
-   ];
- 
-+  configureFlags = [
-+    "HOSTCC=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc"
-+  ];
-+
-   meta = with lib; {
-     description = "Telescope is a w3m-like browser for Gemini";
-     homepage = "https://telescope.omarpolo.com/";
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147921
+base-commit: ebdd276b68505a011502546fd9510167bd2d2bdc
