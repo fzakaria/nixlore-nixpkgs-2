@@ -1,42 +1,44 @@
-From: "Kozova1" <Kozova1@users.noreply.github.com>
+From: "Kozova1" <mug66kk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_passerine:_0.9.2_=E2=86=92_0.9.3?=
-Date: Mon, 29 Nov 2021 08:16:11 +0000
-Message-ID: <147821@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_passerine:_0.9.2_=E2=86=92_0.9.3?=
+Date: Mon, 29 Nov 2021 08:16:12 +0000
+Message-ID: <147821.patch.5010bd99d5f6@nixpkgs.nixlore.dev>
+In-Reply-To: <147821@nixpkgs.nixlore.dev>
+References: <147821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147821/commits/5010bd99d5f6feb953f05e8ef5ec674aa417eebf
 X-GitHub-Login: Kozova1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Kozova1 <mug66kk@gmail.com>
-
-###### Motivation for this change
-Passerine has released a new version and hasn't been updated yet for a while.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [X] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147821
-base-commit: d57f82e306a86458b06534f6e2f5f9948c30afd7
+ pkgs/development/compilers/passerine/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/passerine/default.nix b/pkgs/development/compilers/passerine/default.nix
+index e9427f892e64..007bd50ec9e1 100644
+--- a/pkgs/development/compilers/passerine/default.nix
++++ b/pkgs/development/compilers/passerine/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "passerine";
+-  version = "0.9.2";
++  version = "0.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "vrtbl";
+     repo = "passerine";
+-    rev = "dd8a6f5efc5dcb03d45b102f61cc8a50d46e8e98";
+-    sha256 = "sha256-/QzqKLkxAVqvTY4Uft1qk7nJat6nozykB/4X1YGqu/I=";
++    rev = "30757a528c1656c15ed3403d355d2b9dee028991";
++    sha256 = "1vffnl5472gsskq9065cifh4fk52z602sb448ghf1xq9n98drdjf";
+   };
+ 
+-  cargoSha256 = "sha256-8WiiDLIJ/abXELF8S+4s+BPA/Lr/rpKmC1NWPCLzQWA=";
++  cargoSha256 = "0bd8d5k6d6vwmlsbfkvxx1xbkb9wqihpnmym1lnhk875997hxsq3";
+ 
+   meta = with lib; {
+     description = "A small extensible programming language designed for concise expression with little code";
