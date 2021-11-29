@@ -1,19 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydicom: add missing setuptools runtime dependency
-Date: Mon, 29 Nov 2021 20:14:11 +0000
-Message-ID: <147930.r818263844@nixpkgs.nixlore.dev>
-In-Reply-To: <147930@nixpkgs.nixlore.dev>
-References: <147930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add xfce team
+Date: Mon, 29 Nov 2021 20:17:02 +0000
+Message-ID: <147797.rc758703840@nixpkgs.nixlore.dev>
+In-Reply-To: <147797.rc758664157@nixpkgs.nixlore.dev>
+References: <147797@nixpkgs.nixlore.dev> <147797.rc758664157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147930#pullrequestreview-818263844
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147797#discussion_r758703840
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-datetime-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-datetime-plugin/default.nix
+> @@ -26,6 +26,5 @@ mkXfceDerivation {
+>  
+>    meta = with lib; {
+>      description = "Shows the date and time in the panel, and a calendar appears when you left-click on it";
 
-Looks good to me. `nilearn` failure is not new.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+The maintainer is already set in `mkXfceDerivation`.
