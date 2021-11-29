@@ -1,29 +1,22 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: zydis-3.1.0: 1 advisory [8.1]
-Date: Mon, 29 Nov 2021 17:39:45 +0000
-Message-ID: <147913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunwind: 1.4.0 -> 1.6.2
+Date: Mon, 29 Nov 2021 17:39:52 +0000
+Message-ID: <147665.c981862489@nixpkgs.nixlore.dev>
+In-Reply-To: <147665@nixpkgs.nixlore.dev>
+References: <147665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147913
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147665#issuecomment-981862489
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=zydis&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=zydis+in%3Apath&type=Code)
+> Result of `nixpkgs-review pr 147665` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 
+> 286 packages marked as broken and skipped:
+> 3 packages blacklisted:
+> 1937 packages failed to build:
+> 4 packages built:
 
-* [ ] [CVE-2021-41253](https://nvd.nist.gov/vuln/detail/CVE-2021-41253) CVSSv3=8.1 (nixos-21.05)
-
-## CVE details
-
-### CVE-2021-41253
-
-Zydis is an x86/x86-64 disassembler library. Users of Zydis versions v3.2.0 and older that use the string functions provided in `zycore` in order to append untrusted user data to the formatter buffer within their custom formatter hooks can run into heap buffer overflows. Older versions of Zydis failed to properly initialize the string object within the formatter buffer, forgetting to initialize a few fields, leaving their value to chance. This could then in turn cause zycore functions like `ZyanStringAppend` to make incorrect calculations for the new target size, resulting in heap memory corruption. This does not affect the regular uncustomized Zydis formatter, because Zydis internally doesn't use the string functions in zycore that act upon these fields. However, because the zycore string functions are the intended way to work with the formatter buffer for users of the library that wish to extend the formatter, we still consider this to be a vulnerability in Zydis. This bug is patched starting in version 3.2.1. As a workaround, users may refrain from using zycore string functions in their formatter hooks until updating to a patched version.
-
------
-Scanned versions: nixos-21.05: 4f37689c8a2.
-
-Cc @jbcrail
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/147913
+Well.... let's hold this for a while.
