@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "pyre: remove"
-Date: Tue, 09 Nov 2021 19:20:15 +0000
-Message-ID: <118014.c964460212@nixpkgs.nixlore.dev>
-In-Reply-To: <118014@nixpkgs.nixlore.dev>
-References: <118014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/buildkite-agents: Allow agent concurrency
+Date: Mon, 29 Nov 2021 16:16:43 +0000
+Message-ID: <117714.closed.1638202603@nixpkgs.nixlore.dev>
+In-Reply-To: <117714@nixpkgs.nixlore.dev>
+References: <117714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118014#issuecomment-964460212
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117714
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
