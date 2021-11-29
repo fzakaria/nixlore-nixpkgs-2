@@ -1,15 +1,17 @@
-From: "Marco-Sulla" <Marco-Sulla@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.frozendict` is failing its tests on darwin
-Date: Mon, 29 Nov 2021 17:48:07 +0000
-Message-ID: <146765.c981868747@nixpkgs.nixlore.dev>
-In-Reply-To: <146765@nixpkgs.nixlore.dev>
-References: <146765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtmidi: 4.0.0 -> 5.0.0
+Date: Mon, 29 Nov 2021 18:43:38 +0000
+Message-ID: <146864.c981911884@nixpkgs.nixlore.dev>
+In-Reply-To: <146864@nixpkgs.nixlore.dev>
+References: <146864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146765#issuecomment-981868747
-X-GitHub-Login: Marco-Sulla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146864#issuecomment-981911884
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you run `./test/debug.py 100`?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/647
