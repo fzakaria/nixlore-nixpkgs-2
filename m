@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 2.4.7 -> 2.5.1
-Date: Mon, 29 Nov 2021 18:07:53 +0000
-Message-ID: <147852.merged.1638209273@nixpkgs.nixlore.dev>
-In-Reply-To: <147852@nixpkgs.nixlore.dev>
-References: <147852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.8.4.210 -> 5.8.6.739
+Date: Mon, 29 Nov 2021 18:11:43 +0000
+Message-ID: <147851.merged.1638209503@nixpkgs.nixlore.dev>
+In-Reply-To: <147851@nixpkgs.nixlore.dev>
+References: <147851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147852
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147851
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1b133e5800698b83ab4cde0ed872395c47bbdb1.
+Merged into master as fd7d76bfb61dfa4c5b40bf805b4c1209df807d25.
