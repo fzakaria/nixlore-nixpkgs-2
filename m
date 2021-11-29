@@ -1,27 +1,26 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init http3 libraries
-Date: Mon, 29 Nov 2021 10:11:25 +0000
-Message-ID: <147359.rc758213310@nixpkgs.nixlore.dev>
-In-Reply-To: <147359.rc758207358@nixpkgs.nixlore.dev>
-References: <147359@nixpkgs.nixlore.dev> <147359.rc758207358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: Fix some qt issues
+Date: Mon, 29 Nov 2021 10:24:16 +0000
+Message-ID: <147464.rc758223562@nixpkgs.nixlore.dev>
+In-Reply-To: <147464.patch.b7199d242e64@nixpkgs.nixlore.dev>
+References: <147464@nixpkgs.nixlore.dev> <147464.patch.b7199d242e64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147359#discussion_r758213310
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147464#discussion_r758223562
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/quictls/default.nix b/pkgs/development/libraries/quictls/default.nix
-> @@ -0,0 +1,169 @@
-> [...]
-> +
-> +assert (
-> +  lib.assertMsg (!withPerl -> stdenv.hostPlatform != stdenv.buildPlatform)
-> +  "withPerl should not be disabled unless cross compiling"
-> +);
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "quictls";
+> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+> @@ -29,9 +29,8 @@ mkDerivation rec {
+>    qtWrapperArgs = [
+>      # MuseScore JACK backend loads libjack at runtime.
+>      "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libjack2 ]}"
+> -    # Work around crash on update from 3.4.2 to 3.5.0
+> -    # https://bugreports.qt.io/browse/QTBUG-85967
+> -    "--set QML_DISABLE_DISK_CACHE 1"
+> +    # There are some issues with using the wayland backend
+> +    "--set QT_QPA_PLATFORM xcb"
 
-Not anytime soon - https://daniel.haxx.se/blog/2021/10/25/the-quic-api-openssl-will-not-provide/
+So it's not possible to use it with Wayland?
