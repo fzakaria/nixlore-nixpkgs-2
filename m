@@ -1,29 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: connect-1.105: 1 advisory [9.8]
-Date: Mon, 29 Nov 2021 14:35:38 +0000
-Message-ID: <147865@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: cups-2.3.3op2: 1 advisory [3.3]
+Date: Mon, 29 Nov 2021 14:35:39 +0000
+Message-ID: <147866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147866
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=connect&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=connect+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=cups&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=cups+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-40719](https://nvd.nist.gov/vuln/detail/CVE-2021-40719) CVSSv3=9.8 (nixos-unstable)
+* [ ] [CVE-2021-25317](https://nvd.nist.gov/vuln/detail/CVE-2021-25317) CVSSv3=3.3 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-40719
+### CVE-2021-25317
 
-Adobe Connect version 11.2.3 (and earlier) is affected by a Deserialization of Untrusted Data vulnerability to achieve arbitrary method invocation when AMF messages are deserialized on an Adobe Connect server. An attacker can leverage this to execute remote code execution on the server.
+A Incorrect Default Permissions vulnerability in the packaging of cups of SUSE Linux Enterprise Server 11-SP4-LTSS, SUSE Manager Server 4.0, SUSE OpenStack Cloud Crowbar 9; openSUSE Leap 15.2, Factory allows local attackers with control of the lp users to create files as root with 0644 permissions without the ability to set the content. This issue affects: SUSE Linux Enterprise Server 11-SP4-LTSS cups versions prior to 1.3.9. SUSE Manager Server 4.0 cups versions prior to 2.2.7. SUSE OpenStack Cloud Crowbar 9 cups versions prior to 1.7.5. openSUSE Leap 15.2 cups versions prior to 2.2.7. openSUSE Factory cups version 2.3.3op2-2.1 and prior versions.
 
 -----
 Scanned versions: nixos-unstable: 942eb9a335b.
 
-Cc @jcumming
+Cc @matthewbauer
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147865
+GitHub: https://github.com/NixOS/nixpkgs/issues/147866
