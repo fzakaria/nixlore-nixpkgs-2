@@ -1,13 +1,13 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 107: mitmproxy-6.0.2: 1 advisory [9.8]
-Date: Mon, 29 Nov 2021 10:10:25 +0000
-Message-ID: <142997.closed.1638180625@nixpkgs.nixlore.dev>
-In-Reply-To: <142997@nixpkgs.nixlore.dev>
-References: <142997@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 107: freeswitch-1.10.5: 1 advisory [7.5]
+Date: Mon, 29 Nov 2021 19:39:30 +0000
+Message-ID: <142968.closed.1638214770@nixpkgs.nixlore.dev>
+In-Reply-To: <142968@nixpkgs.nixlore.dev>
+References: <142968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142997
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142968
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
