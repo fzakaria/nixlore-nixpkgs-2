@@ -1,15 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.15.5 -> 1.15.10
-Date: Mon, 29 Nov 2021 20:01:59 +0000
-Message-ID: <147838.merged.1638216119@nixpkgs.nixlore.dev>
-In-Reply-To: <147838@nixpkgs.nixlore.dev>
-References: <147838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] jpsxdec: init at 1.05
+Date: Mon, 29 Nov 2021 20:04:35 +0000
+Message-ID: <147932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147838
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147932
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 740bccb9bf7e66226abe72114d216a6a6c442961.
+Bot-based backport to `release-21.11`, triggered by a label in #144454.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147932
+base-commit: 23cb0aca1f36e5c0b1fcf498a088d0c5b1467265
