@@ -1,41 +1,65 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: add release notes for a wafHook change
-Date: Mon, 29 Nov 2021 07:11:42 +0000
-Message-ID: <147809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: add release notes for a wafHook change
+Date: Mon, 29 Nov 2021 07:11:43 +0000
+Message-ID: <147809.patch.7065725f689d@nixpkgs.nixlore.dev>
+In-Reply-To: <147809@nixpkgs.nixlore.dev>
+References: <147809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147809/commits/7065725f689dd64de1c79df8e59b06b6dd72b9d5
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add documentation for the wafHook change #136641
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147809
-base-commit: 66c19d856bb4eece4dce7f35787126dd67274acd
+ .../doc/manual/from_md/release-notes/rl-2205.section.xml | 9 +++++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md        | 6 ++++--
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 4752cad6c7b0..bb8c24ec4d1f 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -57,6 +57,15 @@
+           new versions will release.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The <literal>wafHook</literal> hook now honors
++          <literal>NIX_BUILD_CORES</literal> when
++          <literal>enableParallelBuilding</literal> is not set
++          explicitly. Packages can restore the old behaviour by setting
++          <literal>enableParallelBuilding=false</literal>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-22.05-notable-changes">
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index b0526a1fb3b4..579bcda9ec4f 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -10,7 +10,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ ## Backward Incompatibilities {#sec-release-22.05-incompatibilities}
+ 
+-* `pkgs.ghc` now refers to `pkgs.targetPackages.haskellPackages.ghc`.
++- `pkgs.ghc` now refers to `pkgs.targetPackages.haskellPackages.ghc`.
+   This *only* makes a difference if you are cross-compiling and will
+   ensure that `pkgs.ghc` always runs on the host platform and compiles
+   for the target platform (similar to `pkgs.gcc` for example).
+@@ -22,9 +22,11 @@ In addition to numerous new and upgraded packages, this release has the followin
+   instead to ensure cross compilation keeps working (or switch to
+   `haskellPackages.callPackage`).
+ 
+-* `pkgs.emacsPackages.orgPackages` is removed because org elpa is deprecated.
++- `pkgs.emacsPackages.orgPackages` is removed because org elpa is deprecated.
+   The packages in the top level of `pkgs.emacsPackages`, such as org and
+   org-contrib, refer to the ones in `pkgs.emacsPackages.elpaPackages` and
+   `pkgs.emacsPackages.nongnuPackages` where the new versions will release.
+ 
++- The `wafHook` hook now honors `NIX_BUILD_CORES` when `enableParallelBuilding` is not set explicitly. Packages can restore the old behaviour by setting `enableParallelBuilding=false`.
++
+ ## Other Notable Changes {#sec-release-22.05-notable-changes}
