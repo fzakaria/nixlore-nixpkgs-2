@@ -1,15 +1,20 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 14.4.2 -> 14.5.0
-Date: Mon, 29 Nov 2021 19:33:52 +0000
-Message-ID: <147848.c981950418@nixpkgs.nixlore.dev>
-In-Reply-To: <147848@nixpkgs.nixlore.dev>
-References: <147848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] steamPackages.steam-runtime: 0.20210906.1 -> 0.20211102.0
+Date: Mon, 29 Nov 2021 19:34:45 +0000
+Message-ID: <147927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147848#issuecomment-981950418
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147927
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yayayayaka How long took the "building `offline` (buildPhase)" which downloads lots of yarn packages and then is just silent?
+Bot-based backport to `release-21.05`, triggered by a label in #147556.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147927
+base-commit: 2553aee74fed8c2205a4aeb3ffd206ca14ede60f
