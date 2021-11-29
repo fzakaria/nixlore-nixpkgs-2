@@ -1,15 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.frozendict` is failing its tests on darwin
-Date: Sun, 28 Nov 2021 23:31:36 +0000
-Message-ID: <146765.c981174172@nixpkgs.nixlore.dev>
-In-Reply-To: <146765@nixpkgs.nixlore.dev>
-References: <146765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/periodic-merge: configure 21.11 release
+Date: Mon, 29 Nov 2021 01:00:45 +0000
+Message-ID: <146944.r817286933@nixpkgs.nixlore.dev>
+In-Reply-To: <146944@nixpkgs.nixlore.dev>
+References: <146944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146765#issuecomment-981174172
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146944#pullrequestreview-817286933
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The stack trace is in pytest, so I wonder if the problem is now on the Nix side of things.
+Approved.
+
+Yes, all branches of been made. let's do this
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
