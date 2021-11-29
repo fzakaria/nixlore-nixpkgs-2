@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morgen: init at 2.3.2
-Date: Sat, 27 Nov 2021 22:13:46 +0000
-Message-ID: <142697.c980800217@nixpkgs.nixlore.dev>
-In-Reply-To: <142697@nixpkgs.nixlore.dev>
-References: <142697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.absl-py: 0.13.0 -> 0.15.0
+Date: Mon, 29 Nov 2021 07:48:28 +0000
+Message-ID: <142665.c981369283@nixpkgs.nixlore.dev>
+In-Reply-To: <142665@nixpkgs.nixlore.dev>
+References: <142665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142697#issuecomment-980800217
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142665#issuecomment-981369283
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Will be part of #147426
