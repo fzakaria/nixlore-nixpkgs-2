@@ -1,15 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 3.9.0 -> 3.9.1
-Date: Mon, 29 Nov 2021 14:16:46 +0000
-Message-ID: <147803.merged.1638195406@nixpkgs.nixlore.dev>
-In-Reply-To: <147803@nixpkgs.nixlore.dev>
-References: <147803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi: 1.7.0 -> 1.7.1, init rofi-wayland at 1.7.1-wayland1
+Date: Mon, 29 Nov 2021 14:18:20 +0000
+Message-ID: <147758.rc758404300@nixpkgs.nixlore.dev>
+In-Reply-To: <147758.rc758221201@nixpkgs.nixlore.dev>
+References: <147758@nixpkgs.nixlore.dev> <147758.rc758221201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147803
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147758#discussion_r758404300
+X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c73c88c627e66fb59e8cea4548831fad5267e3a.
+> diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
+> @@ -18,18 +19,22 @@
+>  , flex
+>  , librsvg
+>  , check
+> +, waylandSupport ? false, wayland-protocols, wayland
+
+I see, done!
