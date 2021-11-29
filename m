@@ -1,79 +1,42 @@
-From: "ashkan-leo" <ashkan-leo@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NVIDIA Graphics Cards are not correctly drived
-Date: Mon, 29 Nov 2021 05:46:57 +0000
-Message-ID: <147805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stig: fix build
+Date: Mon, 29 Nov 2021 06:03:53 +0000
+Message-ID: <147806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147805
-X-GitHub-Login: ashkan-leo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147806
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+###### Motivation for this change
+Fix build.
 
-I am trying to setup my nvidia graphics cards. I have a headless system that I connect to using ssh. The systems has two nvidia graphics cards (RTX 3060).
+###### Things done
+- [X] Disabling failing test.
+- [X] Upstream issue: https://github.com/rndusr/stig/issues/214
 
-So far, I have added the following to my configurations:
-```nix
-services.xserver = {
-  videoDrivers = [ "nvidia" ];
-  enable = true;
-  exportConfiguration = true;
-  displayManager.startx.enable = true;
-  deviceSection = ''
-    Option      "AllowEmptyInitialConfiguration"
-  '';
-};
-hardware.nvidia.nvidiaPersistenced = true;
-hardware.nvidia.powerManagement.enable = true;
-```
-I can verify see that `nvidia-smi` is returning the information for the graphics cards.
-
-The main issues is that as soon as I install the drivers as described above, the fans are turned off. Before executing the configs, the fans are functional.
-
-I can also verify that I can "control" the fan speeds-- very unreliably -- using the nvidia-setting command. It is unreliable because nvidia-setting command is unable to talk to the X server after approximately 20 minutes of boot time.
-
-I am wondering why the automatic fan speed it disabled and how I can re-enable it.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Have a system with nvidia graphics cards.
-2. Enable the driver as above.
-3. run nvidia-smi
-4. observe the fan speed is 0%.
-
-### Expected behavior
-The fans must remain on
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-I am using two Geforce RTX 3060 with the latest propitiatory drivers. The system is not connected to a monitor.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.81, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20211006_53e4794`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: services.xserver
-# a list of nixos modules affected by the problem
-module: hardware.nvidia
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147805
+GitHub: https://github.com/NixOS/nixpkgs/pull/147806
+base-commit: 7dcd2f54b82826b05cfd91730a1d77b5d80f008c
