@@ -1,27 +1,25 @@
-From: "TilCreator" <TilCreator@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inav-configurator: init at 3.0.2
-Date: Mon, 29 Nov 2021 19:55:27 +0000
-Message-ID: <147367.rc758689647@nixpkgs.nixlore.dev>
-In-Reply-To: <147367.rc756965973@nixpkgs.nixlore.dev>
-References: <147367@nixpkgs.nixlore.dev> <147367.rc756965973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.jinja2: fix tests
+Date: Mon, 29 Nov 2021 19:56:50 +0000
+Message-ID: <147537.rc758690561@nixpkgs.nixlore.dev>
+In-Reply-To: <147537.patch.23188a5f00df@nixpkgs.nixlore.dev>
+References: <147537@nixpkgs.nixlore.dev> <147537.patch.23188a5f00df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147367#discussion_r758689647
-X-GitHub-Login: TilCreator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147537#discussion_r758690561
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/robotics/inav-configurator/default.nix b/pkgs/applications/science/robotics/inav-configurator/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin \
-> +             $out/opt/${pname}
-> +
-> +    cp -r ${pname} inav-configurator $out/opt/${pname}/
-> +    install -m 444 -D $icon $out/share/icons/hicolor/128x128/apps/${pname}.png
-> +    cp -r ${desktopItem}/share/applications $out/share/
+> diff --git a/pkgs/development/python-modules/jinja2/2.nix b/pkgs/development/python-modules/jinja2/2.nix
+> @@ -23,8 +23,14 @@ buildPythonPackage rec {
+>    # See https://github.com/pallets/jinja/issues/1158
+>    doCheck = !stdenv.is32bit || isPy3k;
+>  
+> -  checkPhase = ''
+> -    pytest -v tests -W ignore::ResourceWarning -W ignore::DeprecationWarning
+> +  checkPhase = let
+> +    pytestArgs = lib.optionals isPy3k [
 
-I replaced the `cp` as described, but now I can't find a desktop file in the build result, is that expected?
+Let's not add python3 logic into a python2 only package.
