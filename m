@@ -1,15 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.7.3_=E2=86=92_1.9.0?=
-Date: Mon, 29 Nov 2021 15:02:22 +0000
-Message-ID: <144434.merged.1638198142@nixpkgs.nixlore.dev>
-In-Reply-To: <144434@nixpkgs.nixlore.dev>
-References: <144434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kde-rounded-corners: init at unstable-2021-11-06
+Date: Mon, 29 Nov 2021 15:50:42 +0000
+Message-ID: <144196.c981763950@nixpkgs.nixlore.dev>
+In-Reply-To: <144196@nixpkgs.nixlore.dev>
+References: <144196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144434
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144196#issuecomment-981763950
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a308775674e178495767df90c419425474582a1.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
