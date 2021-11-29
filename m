@@ -1,15 +1,17 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frogatto: 2021-05-24 -> 2021-11-23
-Date: Mon, 29 Nov 2021 21:30:10 +0000
-Message-ID: <147735.c982040774@nixpkgs.nixlore.dev>
-In-Reply-To: <147735@nixpkgs.nixlore.dev>
-References: <147735@nixpkgs.nixlore.dev>
+Subject: Re: Only first Python subtest failure is reported by nix-build
+Date: Mon, 29 Nov 2021 21:32:39 +0000
+Message-ID: <147558.c982042809@nixpkgs.nixlore.dev>
+In-Reply-To: <147558@nixpkgs.nixlore.dev>
+References: <147558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147735#issuecomment-982040774
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147558#issuecomment-982042809
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch. it crashed after entering the 2nd level @bobby285271
+I thought you meant using `assert` exclusively, without using any subtest structure.
+
+I think the reason you don't see a lot of `assert` is because we use specific methods that already do the throwing. That's about throwing though and the original question was about subtests, whether they should _catch_ and delay the test result.
