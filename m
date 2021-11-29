@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] uclibc: 1.0.37 -> 1.0.38
-Date: Mon, 29 Nov 2021 22:22:23 +0000
-Message-ID: <147940.merged.1638224543@nixpkgs.nixlore.dev>
-In-Reply-To: <147940@nixpkgs.nixlore.dev>
-References: <147940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxmaxima: 21.05.2 -> 21.11.0, and more
+Date: Mon, 29 Nov 2021 22:23:51 +0000
+Message-ID: <147828.c982079049@nixpkgs.nixlore.dev>
+In-Reply-To: <147828@nixpkgs.nixlore.dev>
+References: <147828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147940
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147828#issuecomment-982079049
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as fa6e4728629076a331bf01f32470696938f70a66.
+I do have an impression that @collares currently does the most of the work on Sage, by the way, which doesn't mean an extra glance at the changes is useless of course.
