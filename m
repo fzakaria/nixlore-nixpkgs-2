@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/periodic-merge: configure 21.11 release
-Date: Mon, 29 Nov 2021 01:00:45 +0000
-Message-ID: <146944.r817286933@nixpkgs.nixlore.dev>
-In-Reply-To: <146944@nixpkgs.nixlore.dev>
-References: <146944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_2: init at 1.2.2
+Date: Mon, 29 Nov 2021 01:31:35 +0000
+Message-ID: <146565.c981216216@nixpkgs.nixlore.dev>
+In-Reply-To: <146565@nixpkgs.nixlore.dev>
+References: <146565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146944#pullrequestreview-817286933
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146565#issuecomment-981216216
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yes, all branches of been made. let's do this
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/416
