@@ -1,67 +1,65 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stdenv: add bootstrap files for riscv64
-Date: Mon, 29 Nov 2021 21:56:03 +0000
-Message-ID: <147942.patch.a5851f18c5c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gcc{10,11}: add no-sys-dir patch for RiscV
+Date: Mon, 29 Nov 2021 21:56:04 +0000
+Message-ID: <147942.patch.0d1750e9c041@nixpkgs.nixlore.dev>
 In-Reply-To: <147942@nixpkgs.nixlore.dev>
 References: <147942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147942/commits/a5851f18c5c87348d86b36741290201eb43258ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147942/commits/0d1750e9c041fa24752adb128625fee0952a6086
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bootstrap files are from
-https://hydra.nixos.org/build/159891432
-and
-https://hydra.nixos.org/build/159891436
+RiscV has an individual STARTFILE_PREFIX_SPEC macro which also need to
+be patched.
 ---
- pkgs/stdenv/default.nix                       |  1 +
- pkgs/stdenv/linux/bootstrap-files/riscv64.nix | 12 ++++++++++++
- pkgs/stdenv/linux/default.nix                 |  1 +
+ pkgs/development/compilers/gcc/10/default.nix        |  1 +
+ pkgs/development/compilers/gcc/11/default.nix        |  1 +
+ .../compilers/gcc/no-sys-dirs-riscv.patch            | 12 ++++++++++++
  3 files changed, 14 insertions(+)
- create mode 100644 pkgs/stdenv/linux/bootstrap-files/riscv64.nix
+ create mode 100644 pkgs/development/compilers/gcc/no-sys-dirs-riscv.patch
 
-diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
-index d6c59573f2a5..0d328d98ba11 100644
---- a/pkgs/stdenv/default.nix
-+++ b/pkgs/stdenv/default.nix
-@@ -56,6 +56,7 @@ in
-     powerpc-linux = /* stagesLinux */ stagesNative;
-     powerpc64-linux = stagesLinux;
-     powerpc64le-linux = stagesLinux;
-+    riscv64-linux = stagesLinux;
-     x86_64-darwin = stagesDarwin;
-     aarch64-darwin = stagesDarwin;
-     x86_64-solaris = stagesNix;
-diff --git a/pkgs/stdenv/linux/bootstrap-files/riscv64.nix b/pkgs/stdenv/linux/bootstrap-files/riscv64.nix
+diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+index f9dd0465b925..4493fd936ec3 100644
+--- a/pkgs/development/compilers/gcc/10/default.nix
++++ b/pkgs/development/compilers/gcc/10/default.nix
+@@ -64,6 +64,7 @@ let majorVersion = "10";
+     patches =
+          optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+       ++ optional noSysDirs ../no-sys-dirs.patch
++      ++ optional (noSysDirs && hostPlatform.isRiscV) ../no-sys-dirs-riscv.patch
+       /* ++ optional (hostPlatform != buildPlatform) (fetchpatch { # XXX: Refine when this should be applied
+         url = "https://git.busybox.net/buildroot/plain/package/gcc/${version}/0900-remove-selftests.patch?id=11271540bfe6adafbc133caf6b5b902a816f5f02";
+         sha256 = ""; # TODO: uncomment and check hash when available.
+diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
+index f71f941540c4..a9498b1060db 100644
+--- a/pkgs/development/compilers/gcc/11/default.nix
++++ b/pkgs/development/compilers/gcc/11/default.nix
+@@ -64,6 +64,7 @@ let majorVersion = "11";
+     patches =
+          optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+       ++ optional noSysDirs ../no-sys-dirs.patch
++      ++ optional (noSysDirs && hostPlatform.isRiscV) ../no-sys-dirs-riscv.patch
+       /* ++ optional (hostPlatform != buildPlatform) (fetchpatch { # XXX: Refine when this should be applied
+         url = "https://git.busybox.net/buildroot/plain/package/gcc/${version}/0900-remove-selftests.patch?id=11271540bfe6adafbc133caf6b5b902a816f5f02";
+         sha256 = ""; # TODO: uncomment and check hash when available.
+diff --git a/pkgs/development/compilers/gcc/no-sys-dirs-riscv.patch b/pkgs/development/compilers/gcc/no-sys-dirs-riscv.patch
 new file mode 100644
-index 000000000000..aaf1f153c787
+index 000000000000..00e2838af6fd
 --- /dev/null
-+++ b/pkgs/stdenv/linux/bootstrap-files/riscv64.nix
++++ b/pkgs/development/compilers/gcc/no-sys-dirs-riscv.patch
 @@ -0,0 +1,12 @@
-+{
-+  busybox = import <nix/fetchurl.nix> {
-+    url = "http://tarballs.nixos.org/stdenv-linux/riscv64/9bd3cf0063b80428bd85a286205adab4b6ffcbd6/busybox";
-+    sha256 = "6f61912f94bc4ef287d1ff48a9521ed16bd07d8d8ec775e471f32c64d346583d";
-+    executable = true;
-+  };
-+
-+  bootstrapTools = import <nix/fetchurl.nix> {
-+    url = "http://tarballs.nixos.org/stdenv-linux/riscv64/9bd3cf0063b80428bd85a286205adab4b6ffcbd6/bootstrap-tools.tar.xz";
-+    sha256 = "5466b19288e980125fc62ebb864d09908ffe0bc50cebe52cfee89acff14d5b9f";
-+  };
-+}
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index b2b0dad82d82..d2c28b97ff93 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -16,6 +16,7 @@
-       armv7l-linux = import ./bootstrap-files/armv7l.nix;
-       aarch64-linux = import ./bootstrap-files/aarch64.nix;
-       mipsel-linux = import ./bootstrap-files/loongson2f.nix;
-+      riscv64-linux = import ./bootstrap-files/riscv64.nix;
-     };
-     musl = {
-       aarch64-linux = import ./bootstrap-files/aarch64-musl.nix;
++--- a/gcc/config/riscv/linux.h
+++++ b/gcc/config/riscv/linux.h
++@@ -69,8 +69,4 @@
++ 
++ #define TARGET_ASM_FILE_END file_end_indicate_exec_stack
++ 
++-#define STARTFILE_PREFIX_SPEC 			\
++-   "/lib" XLEN_SPEC "/" ABI_SPEC "/ "		\
++-   "/usr/lib" XLEN_SPEC "/" ABI_SPEC "/ "	\
++-   "/lib/ "					\
++-   "/usr/lib/ "
+++#define STARTFILE_PREFIX_SPEC ""
