@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: remove bash array compatibility hack
-Date: Mon, 29 Nov 2021 21:28:21 +0000
-Message-ID: <147629.closed.1638221301@nixpkgs.nixlore.dev>
-In-Reply-To: <147629@nixpkgs.nixlore.dev>
-References: <147629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frogatto: 2021-05-24 -> 2021-11-23
+Date: Mon, 29 Nov 2021 21:30:10 +0000
+Message-ID: <147735.c982040774@nixpkgs.nixlore.dev>
+In-Reply-To: <147735@nixpkgs.nixlore.dev>
+References: <147735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147629
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147735#issuecomment-982040774
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ouch. it crashed after entering the 2nd level @bobby285271
