@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/matrix-synapse: minor improvements to implement worker-support
-Date: Sat, 27 Nov 2021 18:11:48 +0000
-Message-ID: <140979.rc757806319@nixpkgs.nixlore.dev>
-In-Reply-To: <140979.patch.b44e0ef9ce7c@nixpkgs.nixlore.dev>
-References: <140979@nixpkgs.nixlore.dev> <140979.patch.b44e0ef9ce7c@nixpkgs.nixlore.dev>
+Date: Mon, 29 Nov 2021 17:39:27 +0000
+Message-ID: <140979.rc758592434@nixpkgs.nixlore.dev>
+In-Reply-To: <140979.rc757806319@nixpkgs.nixlore.dev>
+References: <140979@nixpkgs.nixlore.dev> <140979.rc757806319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140979#discussion_r757806319
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140979#discussion_r758592434
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +Date: Tue, 5 Oct 2021 22:33:12 +0200
 > +Subject: [PATCH 2/2] Expose generic worker as binary under NixOS
 
-Is there a reason we haven't upstreamed this? That looks like something that wouldn't hurt upstream at all.
+Let's see: https://github.com/matrix-org/synapse/pull/11449
