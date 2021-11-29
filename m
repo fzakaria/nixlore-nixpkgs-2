@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RickyGrassmuck" <RickyGrassmuck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nomad_1_2: init at 1.2.2
-Date: Mon, 29 Nov 2021 01:31:35 +0000
-Message-ID: <146565.c981216216@nixpkgs.nixlore.dev>
+Date: Mon, 29 Nov 2021 01:37:27 +0000
+Message-ID: <146565.c981218255@nixpkgs.nixlore.dev>
 In-Reply-To: <146565@nixpkgs.nixlore.dev>
 References: <146565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146565#issuecomment-981216216
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146565#issuecomment-981218255
+X-GitHub-Login: RickyGrassmuck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/416
+I can update the PR to make 1.12 the default tomorrow if that's the way we want to go
