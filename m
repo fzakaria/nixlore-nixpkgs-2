@@ -1,19 +1,15 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mod_itk: init at 2.4.7-04
-Date: Sun, 28 Nov 2021 20:49:59 +0000
-Message-ID: <147015.c981149675@nixpkgs.nixlore.dev>
-In-Reply-To: <147015@nixpkgs.nixlore.dev>
-References: <147015@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coqhammer:_1.3.1_=E2=86=92_1.3.2?=
+Date: Mon, 29 Nov 2021 09:33:36 +0000
+Message-ID: <147033.merged.1638178416@nixpkgs.nixlore.dev>
+In-Reply-To: <147033@nixpkgs.nixlore.dev>
+References: <147033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147015#issuecomment-981149675
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147033
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NorfairKing did you want to go ahead and modify the httpd module to add mod_itk support in the mpm option?
-
-I just had a look at it but I'm afraid that my knowledge of this ecosystem isn't good enough to do this correctly.
-`mod_itk` isn't named `mpm_something` so we can't just fit it into the `cfg.mpm` type as-is.
-I would appreciate if you could fit it in the way you had in mind.
+Merged into master as 041de05c3d2630193c520b62de8e63d8d295f72b.
