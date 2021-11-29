@@ -1,17 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mediawiki: 1.36.1 -> 1.37.0
-Date: Mon, 29 Nov 2021 08:06:25 +0000
-Message-ID: <147790.r817458006@nixpkgs.nixlore.dev>
-In-Reply-To: <147790@nixpkgs.nixlore.dev>
-References: <147790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: 3.21.2 -> 3.22.1
+Date: Mon, 29 Nov 2021 08:06:37 +0000
+Message-ID: <147818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147790#pullrequestreview-817458006
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147818
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://cmake.org/cmake/help/latest/release/3.22.html
 
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147818
+base-commit: 80f100d29e265c35636d7047e7ebb5890d312b5c
