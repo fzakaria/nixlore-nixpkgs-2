@@ -1,30 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: sympa-6.2.66: 1 advisory [6.1]
-Date: Mon, 29 Nov 2021 17:39:34 +0000
-Message-ID: <147907@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: uclibc-ng-1.0.37: 1 advisory [9.6]
+Date: Mon, 29 Nov 2021 17:39:36 +0000
+Message-ID: <147908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147908
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=sympa&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=sympa+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=uclibc-ng&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=uclibc-ng+in%3Apath&type=Code)
 
-* [ ] [CVE-2018-1000671](https://nvd.nist.gov/vuln/detail/CVE-2018-1000671) CVSSv3=6.1 (nixos-unstable)
+* [ ] [CVE-2021-43523](https://nvd.nist.gov/vuln/detail/CVE-2021-43523) CVSSv3=9.6 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2018-1000671
+### CVE-2021-43523
 
-sympa version 6.2.16 and later contains a CWE-601: URL Redirection to Untrusted Site ('Open Redirect') vulnerability in The "referer" parameter of the wwsympa.fcgi login action. that can result in Open redirection and reflected XSS via data URIs. This attack appear to be exploitable via Victim's browser must follow a URL supplied by the attacker. This vulnerability appears to have been fixed in none available.
+In uClibc and uClibc-ng before 1.0.39, incorrect handling of special characters in domain names returned by DNS servers via gethostbyname, getaddrinfo, gethostbyaddr, and getnameinfo can lead to output of wrong hostnames (leading to domain hijacking) or injection into applications (leading to remote code execution, XSS, applications crashes, etc.). In other words, a validation step, which is expected in any stub resolver, does not occur.
 
 -----
-Scanned versions: nixos-unstable: 942eb9a335b.
+Scanned versions: nixos-21.05: 4f37689c8a2.
 
-Cc @mmilata
-Cc @sorki
+Cc @rasendubi
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147907
+GitHub: https://github.com/NixOS/nixpkgs/issues/147908
