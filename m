@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logrotate: allow hourly frequency
-Date: Mon, 29 Nov 2021 01:54:02 +0000
-Message-ID: <136630.r817300402@nixpkgs.nixlore.dev>
-In-Reply-To: <136630@nixpkgs.nixlore.dev>
-References: <136630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] linux_zen: 5.13.13-zen1 -> 5.14.1-zen1
+Date: Mon, 29 Nov 2021 12:41:52 +0000
+Message-ID: <136807.c981598734@nixpkgs.nixlore.dev>
+In-Reply-To: <136807@nixpkgs.nixlore.dev>
+References: <136807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136630#pullrequestreview-817300402
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136807#issuecomment-981598734
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+I think this is out-of-date now.
