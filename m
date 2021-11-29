@@ -1,15 +1,17 @@
-From: "bbqsrc" <bbqsrc@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS on Raspberry Pi 4 Model B | bluetoothctl issue: No default controller available
-Date: Sat, 27 Nov 2021 22:13:19 +0000
-Message-ID: <123725.c980800195@nixpkgs.nixlore.dev>
-In-Reply-To: <123725@nixpkgs.nixlore.dev>
-References: <123725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-watcom-v2: init at unstable 2021-11-30
+Date: Mon, 29 Nov 2021 18:39:26 +0000
+Message-ID: <124000.c981908815@nixpkgs.nixlore.dev>
+In-Reply-To: <124000@nixpkgs.nixlore.dev>
+References: <124000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123725#issuecomment-980800195
-X-GitHub-Login: bbqsrc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124000#issuecomment-981908815
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This remains to be an issue. Have hit this today using the `pkgs.linuxPackages_rpi4` kernel.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tests-for-a-derivation-that-needs-wrapping/16322/1
