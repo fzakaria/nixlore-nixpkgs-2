@@ -1,15 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "izzues" <izzues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xedit: init at 1.2.2
-Date: Mon, 22 Nov 2021 20:00:40 +0000
-Message-ID: <116778.c975871202@nixpkgs.nixlore.dev>
-In-Reply-To: <116778@nixpkgs.nixlore.dev>
-References: <116778@nixpkgs.nixlore.dev>
+Subject: Re: Julia 1.6.0
+Date: Mon, 29 Nov 2021 22:51:21 +0000
+Message-ID: <116697.c982094681@nixpkgs.nixlore.dev>
+In-Reply-To: <116697@nixpkgs.nixlore.dev>
+References: <116697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116778#issuecomment-975871202
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116697#issuecomment-982094681
+X-GitHub-Login: izzues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why would a new package go against staging?
+Sorry if this is not the right place to ask, but how was I supposed to know that the package `julia_16-bin` exists? I searched for it on https://search.nixos.org/packages but no results were returned.
+
+Thanks for your great work!
