@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 108: sympa-6.2.66: 1 advisory [6.1]
-Date: Mon, 29 Nov 2021 19:31:16 +0000
-Message-ID: <147907.c981948552@nixpkgs.nixlore.dev>
-In-Reply-To: <147907@nixpkgs.nixlore.dev>
-References: <147907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: support more platforms
+Date: Mon, 29 Nov 2021 19:31:34 +0000
+Message-ID: <147732.merged.1638214294@nixpkgs.nixlore.dev>
+In-Reply-To: <147732@nixpkgs.nixlore.dev>
+References: <147732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147907#issuecomment-981948552
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147732
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed in `6.2.36`, see https://github.com/sympa-community/sympa/issues/268
-
-@ckauhaus will this be re-reported, since it doesn't have an upper version bound? ("This vulnerability appears to have been fixed in none available.")
+Merged into master as 8ecf2d613aa3cf56821604df894dc2b90f4b128b.
