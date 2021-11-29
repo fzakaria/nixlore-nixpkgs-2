@@ -1,32 +1,15 @@
-From: "Matt Votava" <mvnetbiz@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: pin PyChromecast to 9.4.0
-Date: Mon, 29 Nov 2021 09:49:20 +0000
-Message-ID: <147832.patch.f832949b5ffe@nixpkgs.nixlore.dev>
-In-Reply-To: <147832@nixpkgs.nixlore.dev>
-References: <147832@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.11]_obelisk:_0.5.2_?= =?utf-8?q?=E2=86=92_0.6.0?=
+Date: Mon, 29 Nov 2021 09:50:43 +0000
+Message-ID: <147831.merged.1638179443@nixpkgs.nixlore.dev>
+In-Reply-To: <147831@nixpkgs.nixlore.dev>
+References: <147831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147832/commits/f832949b5ffea27299243fda74e7b59f933dbd38
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147831
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 9ac6843b4007..4b4cb222e964 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -21,6 +21,9 @@
- 
- let
-   defaultOverrides = [
-+    # Remove with Home Assistant 2021.12
-+    (mkOverride "PyChromecast" "9.4.0" "sha256-Y8PLrjxZHml7BmklEJ/VXGqkRyneAy+QVA5rusPeBHQ=")
-+
-     # aiounify 29 breaks integration tests
-     (self: super: {
-       aiounifi = super.aiounifi.overridePythonAttrs (oldAttrs: rec {
+Merged into release-21.11 as 877bc00322c7202fe96621cdb1a83b32f09b2f1a.
