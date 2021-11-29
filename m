@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma5 does not use extraLayouts
-Date: Mon, 29 Nov 2021 11:40:20 +0000
-Message-ID: <147652.c981555584@nixpkgs.nixlore.dev>
-In-Reply-To: <147652@nixpkgs.nixlore.dev>
-References: <147652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stig: reenable test not failing on Linux
+Date: Mon, 29 Nov 2021 11:47:08 +0000
+Message-ID: <147833.merged.1638186428@nixpkgs.nixlore.dev>
+In-Reply-To: <147833@nixpkgs.nixlore.dev>
+References: <147833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147652#issuecomment-981555584
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147833
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On NixOS 21.11, all `extraLayouts` does is exporting this environment variable: `XKB_CONFIG_ROOT`.
-Can you check if it's defined and pointing to to a directory that contains your layout? Maybe KDE is changing it.
+Merged into master as 43a211293497e1c2596836f8c711f3319dd667d3.
