@@ -1,33 +1,41 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glfw: 3.3.4 -> 3.3.5 and fix linkage with X11
-Date: Mon, 29 Nov 2021 09:27:25 +0000
-Message-ID: <147601.rc758172309@nixpkgs.nixlore.dev>
-In-Reply-To: <147601.rc757944237@nixpkgs.nixlore.dev>
-References: <147601@nixpkgs.nixlore.dev> <147601.rc757944237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chezmoi: 2.7.4 -> 2.9.0
+Date: Mon, 29 Nov 2021 09:29:23 +0000
+Message-ID: <147829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147601#discussion_r758172309
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147829
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
-> @@ -6,17 +6,17 @@
-> [...]
->      repo = "GLFW";
->      rev = version;
-> -    sha256 = "sha256-BP4wxjgm0x0E68tNz5eudkVUyBnXkQlP7LY3ppZunhw=";
-> +    sha256 = "sha256-1KkzYclOLGqiV1/8BsJ3e+pXMQ6a+sjLwZ7mjSuxxbA=";
->    };
->  
-> -  patches = lib.optional waylandSupport ./wayland.patch;
-> +  patches = if waylandSupport then ./wayland.patch else ./x11.patch;
+###### Motivation for this change
 
-> please add a comment about the necessity of the patch.
+New release: https://github.com/twpayne/chezmoi/releases/tag/v2.9.0
 
-Done!
+###### Things done
 
-> Can a user need both patches at the same time? (for example when targetting XWayland?)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-IIUC the Wayland patch is apply for a file that's only compiled when Wayland support is specified and the X11 patch only affects linking instructions for building for X11, and XWayland is for running the X11 build on Wayland, so the two patches should be mutually exclusive.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147829
+base-commit: af21d41260846fb9c9840a75e310e56dfe97d6a3
