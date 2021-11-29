@@ -1,27 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: bluez-5.58: 1 advisory [6.5]
-Date: Mon, 29 Nov 2021 14:35:31 +0000
-Message-ID: <147860@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: bolt-3.19.0: 1 advisory [7.5]
+Date: Mon, 29 Nov 2021 14:35:32 +0000
+Message-ID: <147861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147861
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=bluez&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=bluez+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=bolt&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=bolt+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-41229](https://nvd.nist.gov/vuln/detail/CVE-2021-41229) CVSSv3=6.5 (nixos-21.05)
+* [ ] [CVE-2021-27367](https://nvd.nist.gov/vuln/detail/CVE-2021-27367) CVSSv3=7.5 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-41229
+### CVE-2021-27367
 
-BlueZ is a Bluetooth protocol stack for Linux. In affected versions a vulnerability exists in sdp_cstate_alloc_buf which allocates memory which will always be hung in the singly linked list of cstates and will not be freed. This will cause a memory leak over time. The data can be a very large object, which can be caused by an attacker continuously sending sdp packets and this may cause the service of the target device to crash.
+Controller/Backend/FileEditController.php and Controller/Backend/FilemanagerController.php in Bolt before 4.1.13 allow Directory Traversal.
 
 -----
-Scanned versions: nixos-21.05: 4f37689c8a2.
+Scanned versions: nixos-unstable: 942eb9a335b.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147860
+GitHub: https://github.com/NixOS/nixpkgs/issues/147861
