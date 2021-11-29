@@ -1,29 +1,65 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: uclibc-ng-1.0.38: 1 advisory [9.6]
-Date: Mon, 29 Nov 2021 17:39:38 +0000
-Message-ID: <147909@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: vim-8.2.3451: 8 advisories [8.0]
+Date: Mon, 29 Nov 2021 17:39:40 +0000
+Message-ID: <147910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147910
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=uclibc-ng&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=uclibc-ng+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=vim&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vim+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-43523](https://nvd.nist.gov/vuln/detail/CVE-2021-43523) CVSSv3=9.6 (nixos-unstable)
+* [ ] [CVE-2021-3968](https://nvd.nist.gov/vuln/detail/CVE-2021-3968) CVSSv3=8.0 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-3872](https://nvd.nist.gov/vuln/detail/CVE-2021-3872) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-3903](https://nvd.nist.gov/vuln/detail/CVE-2021-3903) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-3927](https://nvd.nist.gov/vuln/detail/CVE-2021-3927) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-3928](https://nvd.nist.gov/vuln/detail/CVE-2021-3928) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-3973](https://nvd.nist.gov/vuln/detail/CVE-2021-3973) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-3974](https://nvd.nist.gov/vuln/detail/CVE-2021-3974) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-3875](https://nvd.nist.gov/vuln/detail/CVE-2021-3875) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-43523
+### CVE-2021-3968
 
-In uClibc and uClibc-ng before 1.0.39, incorrect handling of special characters in domain names returned by DNS servers via gethostbyname, getaddrinfo, gethostbyaddr, and getnameinfo can lead to output of wrong hostnames (leading to domain hijacking) or injection into applications (leading to remote code execution, XSS, applications crashes, etc.). In other words, a validation step, which is expected in any stub resolver, does not occur.
+vim is vulnerable to Heap-based Buffer Overflow
+
+### CVE-2021-3872
+
+vim is vulnerable to Heap-based Buffer Overflow
+
+### CVE-2021-3903
+
+vim is vulnerable to Heap-based Buffer Overflow
+
+### CVE-2021-3927
+
+vim is vulnerable to Heap-based Buffer Overflow
+
+### CVE-2021-3928
+
+vim is vulnerable to Stack-based Buffer Overflow
+
+### CVE-2021-3973
+
+vim is vulnerable to Heap-based Buffer Overflow
+
+### CVE-2021-3974
+
+vim is vulnerable to Use After Free
+
+### CVE-2021-3875
+
+vim is vulnerable to Heap-based Buffer Overflow
 
 -----
-Scanned versions: nixos-unstable: 942eb9a335b.
+Scanned versions: nixos-21.05: 4f37689c8a2; nixos-unstable: 942eb9a335b.
 
-Cc @rasendubi
+Cc @equirosa
+Cc @lovek323
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147909
+GitHub: https://github.com/NixOS/nixpkgs/issues/147910
