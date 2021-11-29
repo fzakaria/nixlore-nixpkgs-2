@@ -1,40 +1,25 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.natsort: 7.1.1 -> 8.0.0
-Date: Mon, 29 Nov 2021 11:53:53 +0000
-Message-ID: <145148.c981564079@nixpkgs.nixlore.dev>
-In-Reply-To: <145148@nixpkgs.nixlore.dev>
-References: <145148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] routinator: 0.10.1 -> 0.10.2
+Date: Mon, 29 Nov 2021 18:15:48 +0000
+Message-ID: <145348.c981891001@nixpkgs.nixlore.dev>
+In-Reply-To: <145348@nixpkgs.nixlore.dev>
+References: <145348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145148#issuecomment-981564079
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145348#issuecomment-981891001
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff, contrary to what's the commit message says, neither the `version` nor the `sha256` of `natsort` have been updated.
-Unfortunately, fixing this does not fix https://github.com/rndusr/stig/issues/214
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-```diff
-diff --git a/pkgs/development/python-modules/natsort/default.nix b/pkgs/development/python-modules/natsort/default.nix
-index 0aad9299f5b..a6c91323695 100644
---- a/pkgs/development/python-modules/natsort/default.nix
-+++ b/pkgs/development/python-modules/natsort/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "natsort";
--  version = "7.1.1";
-+  version = "8.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "00c603a42365830c4722a2eb7663a25919551217ec09a243d3399fa8dd4ac403";
-+    sha256 = "sha256-oKT9ca7iCm1kjaYeARgKY/cmjmmYPQRAvTrYDvG6aYE=";
-   };
- 
-   propagatedBuildInputs = [
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-145348-to-release-21.05 origin/release-21.05
+cd .worktree/backport-145348-to-release-21.05
+git checkout -b backport-145348-to-release-21.05
+ancref=$(git merge-base d8f5d7f06b677023cea3f7f1d6fd932a5669d089 a5f1139b5423c818b8fd5fe58c6cff43ae29a134)
+git cherry-pick -x $ancref..a5f1139b5423c818b8fd5fe58c6cff43ae29a134
 ```
