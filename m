@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kde-rounded-corners: init at unstable-2021-11-06
-Date: Mon, 29 Nov 2021 15:50:42 +0000
-Message-ID: <144196.c981763950@nixpkgs.nixlore.dev>
-In-Reply-To: <144196@nixpkgs.nixlore.dev>
-References: <144196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.18.925 -> 0.19.124
+Date: Mon, 29 Nov 2021 16:16:45 +0000
+Message-ID: <144351.c981788904@nixpkgs.nixlore.dev>
+In-Reply-To: <144351@nixpkgs.nixlore.dev>
+References: <144351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144196#issuecomment-981763950
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144351#issuecomment-981788904
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Has been superseded by #144563 I believe.
