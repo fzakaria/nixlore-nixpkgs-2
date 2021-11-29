@@ -1,15 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freeswitch: 1.10.6 -> 1.10.7
-Date: Mon, 29 Nov 2021 14:58:38 +0000
-Message-ID: <143974.c981713235@nixpkgs.nixlore.dev>
-In-Reply-To: <143974@nixpkgs.nixlore.dev>
-References: <143974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nifi: init at 1.16.0
+Date: Mon, 29 Nov 2021 19:52:55 +0000
+Message-ID: <143878.rc758687849@nixpkgs.nixlore.dev>
+In-Reply-To: <143878@nixpkgs.nixlore.dev>
+References: <143878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143974#issuecomment-981713235
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878#discussion_r758687849
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #147876 for `release-21.05`.
+> diff --git a/pkgs/servers/nifi/default.nix b/pkgs/servers/nifi/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    substituteInPlace $out/bin/nifi-env.sh \
+> +      --replace "#export JAVA_HOME=/usr/java/jdk1.8.0/" "export JAVA_HOME=${jre8}"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = ''
+> +      An easy to use, powerful, and reliable system to process and distribute data.
+> +    '';
+
+```suggestion
+    description = "Easy to use, powerful, and reliable system to process and distribute data";
+```
