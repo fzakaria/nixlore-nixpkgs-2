@@ -1,78 +1,208 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Suggested Ceph package improvements
-Date: Mon, 29 Nov 2021 04:34:42 +0000
-Message-ID: <147801@nixpkgs.nixlore.dev>
+Subject: Re: Suggested Ceph package improvements
+Date: Mon, 29 Nov 2021 04:39:38 +0000
+Message-ID: <147801.c981286686@nixpkgs.nixlore.dev>
+In-Reply-To: <147801@nixpkgs.nixlore.dev>
+References: <147801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147801#issuecomment-981286686
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As known from https://github.com/NixOS/nixpkgs/issues/42830#issuecomment-406710370, my company is using our own Ceph derivation instead of the nixpkgs one. After some of my contributions from that link were kindly incorporated by @krav, I'd like to spend some time to further improve the current nixpkgs Ceph package, so that I can switch to using that.
+For reference, this is my current derivation I'm comparing to, building `13.2.2` on `nixos-21.11` (a newer version of https://github.com/NixOS/nixpkgs/issues/42830#issuecomment-406710370):
+```nix
+{ stdenv, lib, fetchurl, fetchpatch, cmake, pkgconfig, makeWrapper
+, python3
+, python3Packages
+, cunit
+, lz4
+, oathToolkit
+, libuuid
+, udev, libaio, utillinux, keyutils, fuse, libxfs
+, leveldb, snappy, curl
+, nss
+, ncurses
+, expat, boost, gperftools, gperf, yasm, rdma-core, kmod, cryptsetup, lvm2, coreutils, bzip2
+}:
 
-Before I start putting time into it, I'd like to share with other `ceph` package maintainers/contributors the current list of items I'd like to address.
+let
+  version = "13.2.2";
+  ceph-unwrapped = stdenv.mkDerivation {
+    name = "ceph-unwrapped-${version}";
 
-Please let me know if you find anything problematic, or if you can answer some of these easily:
+    src = fetchurl {
+      url = "https://download.ceph.com/tarballs/ceph_${version}.orig.tar.gz";
+      sha256 = "0h483n9iy0fkbqrhf7k0dzspwdpcaswkjwmc5n5c600fr6s1v9pk";
+    };
 
-* Maintainers: @adev @ak @johanot @krav @srhb
-* Other recent contributors: @poelzi @mweinelt @dotlambda @lukegb @nagy 
+    buildInputs = [
+      udev
+      libaio
+      utillinux
+      keyutils
 
-List:
+      libuuid
+      lz4
+      leveldb
+      snappy
+      curl
+      nss
+      ncurses
+      expat
+      boost
+      gperftools
+      gperf
+      fuse
+      libxfs
+      rdma-core
+      oathToolkit
+      bzip2
+    ];
 
-* [ ] `mount -t ceph` (kernel mounter) has a problem where it loses its `pkgs.kmod` (it needs `modprobe` on `PATH`)
-  * The nix `ceph` package overrides the hardcode of `/sbin/modprobe` to just `mount` [here](https://github.com/NixOS/nixpkgs/blob/47e6b33a616764cfea2ad56c372b50a0d37bcdbc/pkgs/tools/filesystems/ceph/default.nix#L178).
-  * But when `mount -t ceph` is invoked with proper `PATH`, it invokes `mount.ceph` without any environment variables, thus losing `PATH` (that happens [here](https://github.com/ceph/ceph/blob/a2f5a3c1dbfa4dce41e25da4f029a8fdb8c8d864/src/common/module.c#L76), calling `system()` [here](https://github.com/ceph/ceph/blob/a2f5a3c1dbfa4dce41e25da4f029a8fdb8c8d864/src/common/module.c#L41)). I suspect this is because `mount` is a SUID program and clears its `PATH` for security, but I couldn't find a reference for that fact. We may need to explain that somewhere, and perhaps make `modprobe` available in general if we want `mount -t ceph` to work, or undo the overriding to call `modprobe` from PATH and put in a full path to `"${pkgs.kmod}/bin/modprobe"` (which will imply more frequent `ceph` package rebuilds).
-* [ ] `ceph-fuse` needs to be wrapped with `pkgs.utillinux` because it needs `mount` on `PATH`
-* [ ] `ceph-fuse` needs to be wrapped with `pkgs.fuse` because it needs `fusermount` on `PATH`
-* [ ] Split dependencies to multiline, so that patches are less likely to merge-conflict
-* [ ] `sphinx` should not be a runtime dependency (it currently is due to being bunched up in `ceph-python-env`)
-* [ ] Add `ncurses` to `buildInputs`,
-  see e.g. https://github.com/ceph/ceph/blob/785edd08a00c359397e69e808350874886c3908c/doc/cephfs/cephfs-top.rst#L8
-* [ ] Add more justification comments to `cmakeFlags`
-* [ ] Why is `cunit` not in `nativeBuildInputs`? I suspect it should.
-* [ ] What's the comment `# ceph 14` for?
-* [ ] `(ensureNewerSourcesHook { year = "1980"; })` needs comment
-* [ ] `substituteInPlace src/common/module.c` should semantically better be in `postPatch` instead of `preConfigure`
-* [ ] `substituteInPlace src/common/module.c` should link to https://github.com/ceph/ceph/pull/20938
-* [ ] `"-DWITH_SYSTEMD=OFF"` needs comment
-* [ ] `"-DWITH_TESTS=OFF"` needs comment
-* [ ] check if these need to be added to Python env, compared to my current derivation (maybe they are no longer necessary in the current ceph version):
-  * [ ] requests
-  * [ ] jinja2
-  * [ ] werkzeug
-* [ ] Comment why `export PYTHONPATH` is needed technically in addition to `pythonPath =`.
-  Seee https://github.com/NixOS/nixpkgs/pull/78243#discussion_r758027205
-* [ ] Add @srhb back to `maintainers`, I think she was accidentally removed in https://github.com/NixOS/nixpkgs/commit/0dea5dff3639a4729fce9ec453c4f69cb59d31a1 because she was in only 1 of the 2 lists that were refactored into a variable.
-* [ ] Split up the build into 2 parts: The C++ part (e.g. `ceph-unwrapped`), and a symlinked derivation on top of it that has all the Python wrapping.
-  This is so that one can very quickly iterate on Python wrapping, e.g. changing Python dependencies, without a multi-hour-rebuild.
-  Check what @krav meant in https://github.com/NixOS/nixpkgs/issues/42830#issuecomment-412799668:
-  > couldn't figure out how do debug yours with `nix-shell` on account of the python wrapping
-  E.g. what exactly does "debug" refer to here?
-* [ ] Fix ceph health functionality not working due to problem with `sudo: exit status: 1`:
-    https://github.com/NixOS/nixpkgs/issues/147801#issuecomment-1003227886
-    ```
-    # ceph device scrape-health-metrics
-    # ceph device get-health-metrics TOSHIBA_MG08ACA16TEY_71B0A033FVNG
-    {
-        "20211231-005226": {
-            "dev": "/dev/sdg",
-            "error": "smartctl failed",
-            "nvme_smart_health_information_add_log_error": "nvme returned an error: sudo: exit status: 1",
-            "nvme_smart_health_information_add_log_error_code": -22,
-            "nvme_vendor": "toshiba_mg08aca16tey",
-            "smartctl_error_code": -22,
-            "smartctl_output": "smartctl returned an error (1): stderr:\nsudo: exit status: 1\nstdout:\n"
-        }
-    }
-    ```
-* Also linking here the custom NixOS service modules we wrote: https://gist.github.com/nh2/13425a1f18b4c1ce82edb63c10b163c9
+    nativeBuildInputs = [
+      cmake
+      cunit
+      python3Packages.sphinx
+      python3Packages.cython
+      python3Packages.virtualenv
+      python3Packages.pip
+      yasm
+      pkgconfig
+      makeWrapper
+    ];
 
-Further issuess I found while testing Ceph 16 from `nixos-21.11`:
+    patches = [
+      # TODO: remove when https://github.com/ceph/ceph/pull/21289 is merged
+      ./ceph-volume-allow-loop.patch
+      # TODO: remove when https://github.com/ceph/ceph/pull/20938 is merged
+      ./dont-hardcode-bin-paths.patch
+      (fetchpatch {
+        name = "ceph-remove-subinterpreter-check.patch";
+        url = "https://github.com/ceph/ceph/compare/v13.2.2...feb258244bacca0ffdcc7b6f562b2929d2e432b6.patch";
+        sha256 = "0d9v3sqxr3zwlvqv1n3nllq3sdsq1xqrwlr9aai4f80zvllh3p6k";
+      })
+      # TODO: remove when over > 15.1.0
+      ./fix-missing-include.patch
+      (fetchpatch {
+        name = "ceph-fix-python-const-char.patch";
+        url = "https://github.com/ceph/ceph/commit/b29c65623f508082ded87af6f8d068ce8882f936.patch";
+        sha256 = "sha256:0qggdqjivy9kbs7my38bjxifc2i8n34gh1hxi2nya18294si7cqk";
+      })
+      ./fix-include-assert.patch
+      # Backport of fix for log spam every time `ceph` is invoked, with this warning:
+      #     DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+      (fetchpatch {
+        name = "ceph-Fix-python-import-deprecation-warnings.patch";
+        # Commit-pinned equivalent of: https://github.com/nh2/ceph/compare/ceph:v13.2.2...13.2.2-python-warnings.patch
+        url = "https://github.com/nh2/ceph/compare/ceph:v13.2.2...9be54a0bc3c340d87e51540b4f6d38df9e2c1f13.patch";
+        sha256 = "1pfby711nhla64crhrpa0ayq795hi4y1qghswb20l7w12z3nxsrr";
+      })
+    ];
 
-* [ ] `ceph-volume lvm zap` errors due to lack of `lsblk` (from `util-linux`). It needs to be added to the wrapping.
-* [ ] Same for `lvs` (from `lvm2`)
+    preConfigure = ''
+      pushd systemd
+      # Checking systemd units are unchanged:
+      echo "Actual systemd file hashes:"
+      sha256sum *.target *.service *.service.in | tee actual-systemd-hashes
+      echo "Diff of actual systemd file hashes with expected ones:"
+      diff -u ${./expected-systemd-hashes} actual-systemd-hashes
+      if [ $? != 0 ]; then
+        echo "Ceph's systemd files have changed. Please ensure that the corresponding units in ceph.nix of the ceph NixOS service are up to date, and bump ./expected-systemd-hashes."
+        exit 1
+      fi
+      popd
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/147801
+      patchShebangs .
+    '';
+
+    # Flags from https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=ceph-git#n142
+    cmakeFlags = [
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+      "-DWITH_SYSTEM_BOOST=ON"
+      "-DWITH_PYTHON3=ON"
+      "-DWITH_SYSTEMD=OFF" # We need to make custom Nix units anyway
+      "-DWITH_EMBEDDED=OFF"
+      "-DWITH_OPENLDAP=OFF"
+      "-DWITH_LTTNG=OFF"
+      "-DWITH_BABELTRACE=OFF"
+      "-DWITH_TESTS=OFF"
+
+      # Can't build this for now because we get a build error from it:
+      #     Traceback (most recent call last):
+      #      File "/tmp/nix-build-ceph-unwrapped-13.2.0.drv-7/ceph-13.2.0/build/src/pybind/mgr/dashboard/node-env/bin/pip", line 7, in <module>
+      #        from pip._internal import main
+      #     ModuleNotFoundError: No module named 'pip._internal'
+      "-DWITH_MGR_DASHBOARD_FRONTEND=OFF"
+      # Can't build this for now because the vendored `spdk` build complains:
+      #     /tmp/nix-build-ceph-unwrapped-13.2.0.drv-1/ceph-13.2.0/src/spdk/include/spdk_internal/lvolstore.h:41:10: fatal error: uuid/uuid.h: No such file or directory
+      # We haven't figured out yet what's the problem here.
+      "-DWITH_SPDK=OFF"
+      "-DXFS_INCLUDE_DIR=${libxfs}/include"
+
+      # This is needed otherwise Ceph will try to use sys_siglist which is now deprecated.
+      "-DWITH_REENTRANT_STRSIGNAL=ON"
+    ];
+
+    # Set the LD_LIBRARY_PATH, otherwise Cython can't find the ceph libraries during compilation
+    # We also need to include our install dir in PYTHONPATH otherwise pip will refuse to install ceph-disk.
+    preBuild = ''
+      export LD_LIBRARY_PATH=$PWD/lib:$LD_LIBRARY_PATH
+      export PYTHONPATH=$(toPythonPath $out):$PYTHONPATH
+    '';
+
+    enableParallelBuilding = true;
+  };
+
+# do the binary wrapping in a separate derivation so that we don't need to rebuild ceph if only this changes
+in
+let
+  # See https://github.com/ceph/ceph/blob/v13.2.2/src/pybind/mgr/dashboard/requirements.txt and perhaps others.
+  # Update the URL to newer versions on upgrades.
+  pythonEnv = python3.withPackages (pkgs: with pkgs; [
+      python
+      flask
+      prettytable
+      requests
+      (cherrypy.overrideDerivation (old: { doInstallCheck = false; }))
+      jinja2
+      pecan
+      pyopenssl
+      setuptools
+      werkzeug
+      Mako
+      bcrypt
+    ]);
+in
+stdenv.mkDerivation {
+  name = "ceph-${version}";
+
+  buildInputs = [ ceph-unwrapped ];
+  nativeBuildInputs = [ makeWrapper python3Packages.python ];
+
+  buildCommand = let
+    extraPythonPaths = with python3Packages;
+      map
+        (path: "$(toPythonPath ${path})")
+        [ "$out"
+          # Python dependencies from: https://git.archlinux.org/svntogit/community.git/tree/trunk/PKGBUILD?h=packages/ceph#n142
+       ];
+    in ''
+      set -eo pipefail
+      cp -rvs ${ceph-unwrapped} --no-preserve=mode $out
+
+      # Some executables in `bin` call out to Python; wrap them all with PYTHONPATH so that this works.
+      for script in $out/bin/*; do
+        echo "Adding Python paths to $script"
+        wrapProgram $script --suffix-each PYTHONPATH : "$(toPythonPath $out):$(toPythonPath ${pythonEnv})" \
+          --suffix PATH : "$out/bin"
+      done
+
+      wrapProgram $out/bin/mount.ceph --suffix PATH : ${kmod}/bin
+      wrapProgram $out/bin/ceph-volume --suffix PATH : "${lvm2}/bin:${utillinux}/bin:${coreutils}/bin:${cryptsetup}/bin"
+  '';
+}
+```
+/
