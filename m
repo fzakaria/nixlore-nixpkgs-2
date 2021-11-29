@@ -1,19 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxmaxima: 21.05.2 -> 21.11.0, and more
-Date: Mon, 29 Nov 2021 21:40:54 +0000
-Message-ID: <147828.c982049083@nixpkgs.nixlore.dev>
-In-Reply-To: <147828@nixpkgs.nixlore.dev>
-References: <147828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] uclibc: 1.0.37 -> 1.0.38
+Date: Mon, 29 Nov 2021 21:42:09 +0000
+Message-ID: <147940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147828#issuecomment-982049083
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147940
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @timokau @collares @omasanori
-> 
-> (I think this should have happened automatically…)
+Bot-based backport to `release-21.05`, triggered by a label in #134485.
 
-I think ofborg didn't requested their review because nothing has changed in the expressions really (besides the update to maxima of course), only the names of the attributes passed from one to another. You @7c6f434c were requested for a review due to the change in `ecl`.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147940
+base-commit: 724f012f9b6f7a08b4d26f0f8a9f4d8a167b4580
