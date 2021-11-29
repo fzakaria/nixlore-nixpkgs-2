@@ -1,19 +1,19 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix Shell returns arm64 processor architecture on M1 Mac
-Date: Mon, 29 Nov 2021 17:48:21 +0000
-Message-ID: <147914.c981868913@nixpkgs.nixlore.dev>
-In-Reply-To: <147914@nixpkgs.nixlore.dev>
-References: <147914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postman: 9.1.4 -> 9.2.0
+Date: Mon, 29 Nov 2021 17:50:09 +0000
+Message-ID: <147845.r818125588@nixpkgs.nixlore.dev>
+In-Reply-To: <147845@nixpkgs.nixlore.dev>
+References: <147845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147914#issuecomment-981868913
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147845#pullrequestreview-818125588
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to this issue this is normal on M1 machines:
+Changes requested.
 
->I can reproduce what you are seeing on our Macs on `11.2.3` and `11.3.1` - we get `arm64` / `arm` / `arm64` reliably back despite different shells and homebrew (or lack thereof) setups on each.
-
-https://apple.stackexchange.com/questions/420452/running-uname-m-gives-x86-64-on-m1-mac-mini
+1. Please run the file through `nixpkgs-fmt`.
+2. Change `meta.homepage` to `https://www.postman.com/`, as the current is only a referrer.
+3. Add the pre- and post-hooks to `installPhase`.
