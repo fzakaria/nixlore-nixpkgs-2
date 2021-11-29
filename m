@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs: 0.33.4 -> 0.54.1
-Date: Mon, 29 Nov 2021 20:47:19 +0000
-Message-ID: <147921.merged.1638218839@nixpkgs.nixlore.dev>
-In-Reply-To: <147921@nixpkgs.nixlore.dev>
-References: <147921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glfw: 3.3.4 -> 3.3.5 and fix linkage with X11
+Date: Mon, 29 Nov 2021 20:49:16 +0000
+Message-ID: <147601.r818297028@nixpkgs.nixlore.dev>
+In-Reply-To: <147601@nixpkgs.nixlore.dev>
+References: <147601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147921
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147601#pullrequestreview-818297028
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 548a9c42c9fda9127b4edc9edafa91bc577e13c5.
+Approved.
+
+let's wait for maintainer feedback a bit longer.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
