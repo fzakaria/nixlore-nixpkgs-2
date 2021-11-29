@@ -1,39 +1,38 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: "MoritzBoehme" <mr.x@moritzboeh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] legendary-gl: 0.20.10 -> 0.20.18
-Date: Mon, 29 Nov 2021 15:05:59 +0000
-Message-ID: <147893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] legendary-gl: 0.20.10 -> 0.20.18
+Date: Mon, 29 Nov 2021 15:06:00 +0000
+Message-ID: <147893.patch.26f82bcea782@nixpkgs.nixlore.dev>
+In-Reply-To: <147893@nixpkgs.nixlore.dev>
+References: <147893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147893/commits/26f82bcea78203ed32a185f388c54637221b905c
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147893
-base-commit: 8a308775674e178495767df90c419425474582a1
+ pkgs/games/legendary-gl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/legendary-gl/default.nix b/pkgs/games/legendary-gl/default.nix
+index f09503ea8b9d..cbdfbc22891b 100644
+--- a/pkgs/games/legendary-gl/default.nix
++++ b/pkgs/games/legendary-gl/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "legendary-gl"; # Name in pypi
+-  version = "0.20.10";
++  version = "0.20.18";
+ 
+   src = fetchFromGitHub {
+     owner = "derrod";
+     repo = "legendary";
+     rev = version;
+-    sha256 = "sha256-/OttNHwS08gHx/ZpOuB6yxfK2cX3BbMeQLZC7iXKKrk=";
++    sha256 = "0d31c8grvcw7y3sh2x90cxhj612k6f491w2r12j1q33d2v9sqm4j";
+   };
+ 
+   propagatedBuildInputs = [ requests ];
