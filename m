@@ -1,137 +1,93 @@
 From: "Rasmus Thomsen" <oss@cogitri.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] supergfxctl: init at 2.0.5
-Date: Mon, 29 Nov 2021 00:26:51 +0000
-Message-ID: <147786.patch.373110e226a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/supergfxd: init
+Date: Mon, 29 Nov 2021 00:26:52 +0000
+Message-ID: <147786.patch.e18e06c8677c@nixpkgs.nixlore.dev>
 In-Reply-To: <147786@nixpkgs.nixlore.dev>
 References: <147786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786/commits/373110e226a14058bb8014583653735340062eb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786/commits/e18e06c8677c605b7f0421602409cfcce0299a05
 X-GitHub-Login: Cogitri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/supergfxctl/default.nix       | 43 +++++++++++++++++
- .../misc/supergfxctl/no-config-write.patch    | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 92 insertions(+)
- create mode 100644 pkgs/tools/misc/supergfxctl/default.nix
- create mode 100644 pkgs/tools/misc/supergfxctl/no-config-write.patch
+ nixos/modules/module-list.nix             |  1 +
+ nixos/modules/services/misc/supergfxd.nix | 55 +++++++++++++++++++++++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 nixos/modules/services/misc/supergfxd.nix
 
-diff --git a/pkgs/tools/misc/supergfxctl/default.nix b/pkgs/tools/misc/supergfxctl/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 759c31ef28b0..3b54c4c9eb53 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -637,6 +637,7 @@
+   ./services/misc/sssd.nix
+   ./services/misc/subsonic.nix
+   ./services/misc/sundtek.nix
++  ./services/misc/supergfxd.nix
+   ./services/misc/svnserve.nix
+   ./services/misc/synergy.nix
+   ./services/misc/sysprof.nix
+diff --git a/nixos/modules/services/misc/supergfxd.nix b/nixos/modules/services/misc/supergfxd.nix
 new file mode 100644
-index 000000000000..cd10d9f8900a
+index 000000000000..bb8d0fdf8ab4
 --- /dev/null
-+++ b/pkgs/tools/misc/supergfxctl/default.nix
-@@ -0,0 +1,43 @@
-+{ lib, rustPlatform, fetchFromGitLab, pkg-config, udev, kmod }:
++++ b/nixos/modules/services/misc/supergfxd.nix
+@@ -0,0 +1,55 @@
++{ config, lib, pkgs, ... }:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "supergfxctl";
-+  version = "2.0.5";
++with lib;
 +
-+  src = fetchFromGitLab {
-+    owner = "asus-linux";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0qb7ysvbdk0jl26z5z887wf6zq0bsz3991hk2jbp4cxbifd2j8ph";
++let
++  cfg = config.services.supergfxd;
++  configFile = pkgs.writeText "supergfxd.conf" (builtins.toJSON ({
++    gfx_mode = cfg.gfx-mode;
++    gfx_managed = cfg.gfx-managed;
++    gfx_vfio_enable = cfg.gfx-vfio-enable;
++  }));
++in
++{
++  ###### interface
++
++  options = {
++    services.supergfxd = {
++      enable = mkOption {
++        description = ''
++          Enable this option to enable control of GPU modes with supergfxd.
++
++          This permits you to switch between integrated, hybrid and dedicated
++          graphics modes on supported laptops.
++        '';
++        type = types.bool;
++        default = false;
++      };
++      gfx-mode = mkOption {
++        description = "Sets the default GPU mode that is applied on boot.";
++        type = types.enum [ "Nvidia" "Integrated" "Compute" "Vfio" "Egpu" "Hybrid" ];
++        default = "Hybrid";
++      };
++      gfx-managed = mkOption {
++        description = "Sets if the graphics management is enabled";
++        type = types.bool;
++        default = true;
++      };
++      gfx-vfio-enable = mkOption {
++        description = "Sets if VFIO-Passthrough of the dedicated GPU is enabled.";
++        type = types.bool;
++        default = false;
++      };
++    };
 +  };
 +
-+  patches = [
-+    ./no-config-write.patch
-+  ];
++  ###### implementation
 +
-+  postPatch = ''
-+    substituteInPlace data/supergfxd.service \
-+      --replace /usr/bin $out/bin
-+
-+    substituteInPlace src/controller.rs \
-+      --replace \"modprobe\" \"${kmod}/bin/modprobe\" \
-+      --replace \"rmmod\" \"${kmod}/bin/rmmod\"
-+  '';
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ udev ];
-+
-+  cargoHash = "sha256-qT6XRcfx9Zu0PnBxeTeqKv+PiX6tXJpJBdhSr7TjtXk=";
-+
-+  makeFlags = [ "prefix=${placeholder "out"}" ];
-+  # Use default phases since the build scripts install systemd services and udev rules too
-+  buildPhase = "buildPhase";
-+  installPhase = "installPhase";
-+
-+  meta = with lib; {
-+    description = "Graphics switching tool";
-+    homepage = "https://gitlab.com/asus-linux/supergfxctl";
-+    license = licenses.mpl20;
-+    maintainers = [ maintainers.Cogitri ];
++  config = mkIf config.services.supergfxd.enable {
++    environment.systemPackages = with pkgs; [ supergfxctl ];
++    services.dbus.packages = with pkgs; [ supergfxctl ];
++    services.udev.packages = with pkgs; [ supergfxctl ];
++    systemd.packages = with pkgs; [ supergfxctl ];
++    environment.etc."supergfxd.conf".source = configFile;
 +  };
 +}
-diff --git a/pkgs/tools/misc/supergfxctl/no-config-write.patch b/pkgs/tools/misc/supergfxctl/no-config-write.patch
-new file mode 100644
-index 000000000000..3a986cef085f
---- /dev/null
-+++ b/pkgs/tools/misc/supergfxctl/no-config-write.patch
-@@ -0,0 +1,47 @@
-+diff --git a/src/config.rs b/src/config.rs
-+index 1967d2d..e385158 100644
-+--- a/src/config.rs
-++++ b/src/config.rs
-+@@ -35,8 +35,6 @@ impl GfxConfig {
-+     pub fn load(config_path: String) -> Self {
-+         let mut file = OpenOptions::new()
-+             .read(true)
-+-            .write(true)
-+-            .create(true)
-+             .open(&config_path)
-+             .unwrap_or_else(|_| panic!("The directory {} is missing", config_path)); // okay to cause panic here
-+         let mut buf = String::new();
-+@@ -44,12 +42,17 @@ impl GfxConfig {
-+         if let Ok(read_len) = file.read_to_string(&mut buf) {
-+             if read_len == 0 {
-+                 config = Self::new(config_path);
-+-            } else if let Ok(data) = serde_json::from_str(&buf) {
-+-                config = data;
-+-                config.config_path = config_path;
-+             } else {
-+-                warn!("Could not deserialise {}", config_path);
-+-                panic!("Please remove {} then restart service", config_path);
-++                match serde_json::from_str(&buf) {
-++                    Ok(data) => {
-++                        config = data;
-++                        config.config_path = config_path;
-++                    },
-++                    Err(e) => {
-++                        warn!("Could not deserialise {} due to error {}", config_path, e);
-++                        panic!("Please remove {} then restart service", config_path);
-++                    }
-++                }
-+             }
-+         } else {
-+             config = Self::new(config_path)
-+@@ -78,9 +81,6 @@ impl GfxConfig {
-+     }
-+ 
-+     pub fn write(&self) {
-+-        let mut file = File::create(&self.config_path).expect("Couldn't overwrite config");
-+-        let json = serde_json::to_string_pretty(self).expect("Parse config to JSON failed");
-+-        file.write_all(json.as_bytes())
-+-            .unwrap_or_else(|err| error!("Could not write config: {}", err));
-++        println!("Won't write config since it's managed by nix.")
-+     }
-+ }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c79af200a9c5..d46b6dcc3ee2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35543,6 +35543,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-   };
- 
-+  supergfxctl = callPackage ../tools/misc/supergfxctl { };
-+
-   dnstake = callPackage ../tools/networking/dnstake {};
- 
-   dnstracer = callPackage ../tools/networking/dnstracer {
