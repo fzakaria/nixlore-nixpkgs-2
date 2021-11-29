@@ -1,31 +1,17 @@
-From: "figsoda" <figsoda@pm.me>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-clap: fix cargoSha256
-Date: Mon, 29 Nov 2021 21:04:24 +0000
-Message-ID: <147937.patch.9c7406a10fbd@nixpkgs.nixlore.dev>
-In-Reply-To: <147937@nixpkgs.nixlore.dev>
-References: <147937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxmaxima: 21.05.2 -> 21.11.0, and more
+Date: Mon, 29 Nov 2021 21:04:25 +0000
+Message-ID: <147828.c982021365@nixpkgs.nixlore.dev>
+In-Reply-To: <147828@nixpkgs.nixlore.dev>
+References: <147828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147937/commits/9c7406a10fbd5da521ceb357a53a2d9e169abb72
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147828#issuecomment-982021365
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@timokau @collares @omasanori 
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 497c64c7c2c8..768b58e850e7 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -744,7 +744,7 @@ self: super: {
-             libiconv
-           ];
- 
--          cargoSha256 = "sha256-DiCQpgyz0iNEm6gjaJU5IGdsQISHhPqlDQBzZafngjY=";
-+          cargoSha256 = "sha256-XFo3FLaeLnXVQAEZol9PipqYYZ9C1z23S/qijxf0uIE=";
-         };
-       in
-       ''
+(I think this should have happened automatically…)
