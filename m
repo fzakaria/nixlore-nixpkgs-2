@@ -1,41 +1,43 @@
 From: "Elie" <elie.charra@snyk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] driftctl: Remove dirty sed in flavor of ldflags
-Date: Mon, 29 Nov 2021 16:05:50 +0000
-Message-ID: <147896.patch.afe8488804c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] driftctl: Better way to disable telemetry
+Date: Mon, 29 Nov 2021 16:05:51 +0000
+Message-ID: <147896.patch.71ea22496bc6@nixpkgs.nixlore.dev>
 In-Reply-To: <147896@nixpkgs.nixlore.dev>
 References: <147896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147896/commits/afe8488804c8468dd1c36c61f095487827cb021f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147896/commits/71ea22496bc61923b04d3aefe89f9df80a6ea8b0
 X-GitHub-Login: eliecharra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/driftctl/default.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../networking/cluster/driftctl/default.nix         | 13 +------------
+ 1 file changed, 1 insertion(+), 12 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/driftctl/default.nix b/pkgs/applications/networking/cluster/driftctl/default.nix
-index db96fd0ea9b7..7ad9f21be421 100644
+index 7ad9f21be421..979d6ba72477 100644
 --- a/pkgs/applications/networking/cluster/driftctl/default.nix
 +++ b/pkgs/applications/networking/cluster/driftctl/default.nix
-@@ -23,13 +23,13 @@ buildGoModule rec {
-     # and remove corresponding flags from --help, so things look tidy.
-     find -name driftctl.go | \
-       xargs sed -i -e '/("no-version-check"/ d'  -e '/("disable-telemetry"/ d'
--
--    # Presumably it can be done with ldflags, but I failed to find incantation
--    # that would work, we here we go old-school.
--    find -name version.go | xargs sed -i -e 's/"dev"/"${version}"/'
--    find -name build.go | xargs sed -i -e 's/"dev"/"release"/'
-   '';
+@@ -13,19 +13,8 @@ buildGoModule rec {
  
-+  ldflags = [
-+    "-X github.com/cloudskiff/driftctl/build.env=release"
-+    "-X github.com/cloudskiff/driftctl/pkg/version.version=v${version}"
-+  ];
-+
-   meta = with lib; {
-     description = "Tool to track infrastructure drift";
-     homepage = "https://github.com/cloudskiff/driftctl";
+   vendorSha256 = "sha256:0dajz1xbf607l9y5kby4kh7h28v4b3jjmnjsf6cys46pcgxa0zw3";
+ 
+-  postUnpack = ''
+-
+-    # Disable check for latest version and telemetry, which are opt-out.
+-    # Making it out-in is quite a job, and why bother?
+-    find -name '*.go' \
+-      | xargs sed -i 's,https://2lvzgmrf2e.execute-api.eu-west-3.amazonaws.com/,https://0.0.0.0/,g'
+-
+-    # and remove corresponding flags from --help, so things look tidy.
+-    find -name driftctl.go | \
+-      xargs sed -i -e '/("no-version-check"/ d'  -e '/("disable-telemetry"/ d'
+-  '';
+-
+   ldflags = [
++    "-X github.com/cloudskiff/driftctl/build.enableUsageReporting=false"
+     "-X github.com/cloudskiff/driftctl/build.env=release"
+     "-X github.com/cloudskiff/driftctl/pkg/version.version=v${version}"
+   ];
