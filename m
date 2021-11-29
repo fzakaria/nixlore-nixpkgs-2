@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: support more platforms
-Date: Mon, 29 Nov 2021 19:32:03 +0000
-Message-ID: <147732.c981949093@nixpkgs.nixlore.dev>
-In-Reply-To: <147732@nixpkgs.nixlore.dev>
-References: <147732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] xorg.xf86videomach64: drop the ancient driver
+Date: Mon, 29 Nov 2021 19:32:50 +0000
+Message-ID: <147926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147732#issuecomment-981949093
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147926
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000 !
+Bot-based backport to `release-21.11`, triggered by a label in #147276.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147926
+base-commit: 23cb0aca1f36e5c0b1fcf498a088d0c5b1467265
