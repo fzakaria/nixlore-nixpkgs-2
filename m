@@ -1,29 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: pgbouncer-1.16.0: 1 advisory [8.1]
-Date: Mon, 29 Nov 2021 17:39:18 +0000
-Message-ID: <147900@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: pomerium-0.14.7: 1 advisory [8.8]
+Date: Mon, 29 Nov 2021 17:39:20 +0000
+Message-ID: <147901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147901
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=pgbouncer&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pgbouncer+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=pomerium&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pomerium+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-3935](https://nvd.nist.gov/vuln/detail/CVE-2021-3935) CVSSv3=8.1 (nixos-unstable)
+* [ ] [CVE-2021-41230](https://nvd.nist.gov/vuln/detail/CVE-2021-41230) CVSSv3=8.8 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-3935
+### CVE-2021-41230
 
-When PgBouncer is configured to use "cert" authentication, a man-in-the-middle attacker can inject arbitrary SQL queries when a connection is first established, despite the use of TLS certificate verification and encryption. This flaw affects PgBouncer versions prior to 1.16.1.
+Pomerium is an open source identity-aware access proxy. In affected versions changes to the OIDC claims of a user after initial login are not reflected in policy evaluation when using `allowed_idp_claims` as part of policy. If using `allowed_idp_claims` and a user's claims are changed, Pomerium can make incorrect authorization decisions. This issue has been resolved in v0.15.6. For users unable to upgrade clear data on `databroker` service by clearing redis or restarting the in-memory databroker to force claims to be updated.
 
 -----
 Scanned versions: nixos-unstable: 942eb9a335b.
 
-Cc @1000101
+Cc @kalbasit
+Cc @lukegb
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147900
+GitHub: https://github.com/NixOS/nixpkgs/issues/147901
