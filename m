@@ -1,124 +1,19 @@
-From: "Chuang Zhu" <chuang@melty.land>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnuradioPackages.grnet: init at unstable
-Date: Mon, 29 Nov 2021 13:00:44 +0000
-Message-ID: <147847.patch.5bd4d4ac45c1@nixpkgs.nixlore.dev>
-In-Reply-To: <147847@nixpkgs.nixlore.dev>
-References: <147847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ookla-speedtest: 1.1.0 -> 1.1.1
+Date: Mon, 29 Nov 2021 13:02:20 +0000
+Message-ID: <147846.c981613070@nixpkgs.nixlore.dev>
+In-Reply-To: <147846@nixpkgs.nixlore.dev>
+References: <147846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147847/commits/5bd4d4ac45c1fdd90804d2fb945f3388955bde82
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147846#issuecomment-981613070
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add versions at different commit hashes for different GR versions.
----
- .../gnuradio-modules/grnet/default.nix        | 84 +++++++++++++++++++
- pkgs/top-level/gnuradio-packages.nix          |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/gnuradio-modules/grnet/default.nix
+Result of `nixpkgs-review pr 147846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/gnuradio-modules/grnet/default.nix b/pkgs/development/gnuradio-modules/grnet/default.nix
-new file mode 100644
-index 000000000000..568e63a77b8b
---- /dev/null
-+++ b/pkgs/development/gnuradio-modules/grnet/default.nix
-@@ -0,0 +1,84 @@
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, gnuradio
-+, cmake
-+, pkg-config
-+, boost
-+, log4cpp
-+, python
-+, swig
-+, mpir
-+, gmp
-+, doxygen
-+, libpcap
-+, icu
-+, thrift
-+}:
-+
-+let
-+  # Each GR major version requires us to pull a specific git revision of the repository
-+  version = {
-+    "3.7" = {
-+      # Last git revision from the `maint-3.7` branch:
-+      # https://github.com/ghostop14/gr-grnet/tree/maint-3.7
-+      name = "unstable-2019-08-06";
-+      gitHash = "beb1cd75d006a982c0a9536e923800c5a0575451";
-+    };
-+    "3.8" = {
-+      # Last git revision from the `maint-3.8` branch:
-+      # https://github.com/ghostop14/gr-grnet/tree/maint-3.8
-+      name = "unstable-2020-11-20";
-+      gitHash = "b02016043b67a15f27134a4f0b0d43f5d1b9ed6d";
-+    };
-+    "3.9" = {
-+      # This revision is taken from the `master` branch.
-+      name = "unstable-2020-12-30";
-+      gitHash = "e6dfd140cfda715de9bcef4c1116fcacfeb0c606";
-+    };
-+  }.${gnuradio.versionAttr.major};
-+  src = fetchFromGitHub {
-+    owner = "ghostop14";
-+    repo = "gr-grnet";
-+    rev = "${version.gitHash}";
-+    sha256 = {
-+      "3.7" = "LLQ0Jf0Oapecu9gj4IgxOdK7O/OSbHnwNk000GlODxk=";
-+      "3.8" = "vO8l8nV1/yEQf7pKqBbzIg4KkyCyWu+OkKgISyI3PaQ=";
-+      "3.9" = "NsL7HCOQmGyexzpH2qbzv8Bq4bsfiDTNEUi96QDOA/g=";
-+    }.${gnuradio.versionAttr.major};
-+  };
-+in
-+mkDerivation {
-+  pname = "gr-grnet";
-+  version = version.name;
-+  inherit src;
-+
-+  buildInputs = [
-+    boost
-+    log4cpp
-+    doxygen
-+    mpir
-+    gmp
-+    libpcap
-+    icu
-+  ] ++ (if lib.versionAtLeast gnuradio.versionAttr.major "3.9" then with python.pkgs; [
-+    pybind11
-+    numpy
-+  ] else [
-+    swig
-+    thrift
-+    python.pkgs.thrift
-+  ]);
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  meta = with lib; {
-+    description = "GNURadio TCP/UDP source and sink blocks rewritten in C++/Boost";
-+    homepage = "https://github.com/ghostop14/gr-grnet";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ chuangzhu ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/gnuradio-packages.nix b/pkgs/top-level/gnuradio-packages.nix
-index eaffce4c6e2c..d291c1e830cd 100644
---- a/pkgs/top-level/gnuradio-packages.nix
-+++ b/pkgs/top-level/gnuradio-packages.nix
-@@ -37,6 +37,8 @@ in {
- 
-   ais = callPackage ../development/gnuradio-modules/ais/default.nix { };
- 
-+  grnet = callPackage ../development/gnuradio-modules/grnet/default.nix { };
-+
-   gsm = callPackage ../development/gnuradio-modules/gsm/default.nix { };
- 
-   nacl = callPackage ../development/gnuradio-modules/nacl/default.nix { };
+  1 package built:
+
+- ookla-speedtest
