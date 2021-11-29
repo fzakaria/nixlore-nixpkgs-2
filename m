@@ -1,27 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: lua-5.4.3: 1 advisory [5.5]
-Date: Mon, 29 Nov 2021 14:59:50 +0000
-Message-ID: <147890@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: mysql-5.7.27: 1 advisory [4.9]
+Date: Mon, 29 Nov 2021 14:59:52 +0000
+Message-ID: <147891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147891
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=lua&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=lua+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=mysql&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mysql+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-43519](https://nvd.nist.gov/vuln/detail/CVE-2021-43519) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-35624](https://nvd.nist.gov/vuln/detail/CVE-2021-35624) CVSSv3=4.9 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-43519
+### CVE-2021-35624
 
-Stack overflow in lua_resume of ldo.c in Lua Interpreter 5.1.0~5.4.4 allows attackers to perform a Denial of Service via a crafted script file.
+Vulnerability in the MySQL Server product of Oracle MySQL (component: Server: Security: Privileges). Supported versions that are affected are 5.7.35 and prior and 8.0.26 and prior. Easily exploitable vulnerability allows high privileged attacker with network access via multiple protocols to compromise MySQL Server. Successful attacks of this vulnerability can result in unauthorized creation, deletion or modification access to critical data or all MySQL Server accessible data. CVSS 3.1 Base Score 4.9 (Integrity impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N).
 
 -----
 Scanned versions: nixos-21.05: 4f37689c8a2; nixos-unstable: 942eb9a335b.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147890
+GitHub: https://github.com/NixOS/nixpkgs/issues/147891
