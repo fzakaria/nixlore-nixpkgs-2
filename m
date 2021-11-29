@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.605 -> 2.0.606
-Date: Mon, 29 Nov 2021 21:18:08 +0000
-Message-ID: <147815.merged.1638220688@nixpkgs.nixlore.dev>
-In-Reply-To: <147815@nixpkgs.nixlore.dev>
-References: <147815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fakeredis: 1.6.1 -> 1.7.0
+Date: Mon, 29 Nov 2021 21:18:26 +0000
+Message-ID: <147822.merged.1638220706@nixpkgs.nixlore.dev>
+In-Reply-To: <147822@nixpkgs.nixlore.dev>
+References: <147822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147822
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 195a583d278a29be7a8accb393aae532e319f102.
+Merged into master as 33ef578c3d4931c73db0f546d9e84fa2ec1fa65d.
