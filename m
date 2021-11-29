@@ -1,15 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dantefromhell" <dantefromhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2: switch to release tarball & fix cross shebang
-Date: Mon, 29 Nov 2021 22:41:41 +0000
-Message-ID: <147560.merged.1638225701@nixpkgs.nixlore.dev>
-In-Reply-To: <147560@nixpkgs.nixlore.dev>
-References: <147560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] quickemu: 2.2.7 -> 3.11 (WfW)
+Date: Mon, 29 Nov 2021 22:42:25 +0000
+Message-ID: <147948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147560
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147948
+X-GitHub-Login: dantefromhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72fd7975128779ab86c73c7f0f9a9d88d577bf76.
+[Updated 2021-12-09]
+- Bump version to quickemu 3.11 WfW to include newer upstream work
+- Support for NixOS 21.11
+- Fixed link to edk2 commit below
+
+Additional changes
+- Added edk2 dependency introduced in [commit b6db417](https://github.com/quickemu-project/quickemu/commit/b6db417b814a277f0e039ca010e29a703881dff3)
+- Github repo owner was renamed from "wimpysworld" to "quickemu-project"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147948
+base-commit: f88c8b7bfb06d4563ffa638f30467a91721183e3
