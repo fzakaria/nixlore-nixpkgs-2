@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] musescore: Fix some qt issues
-Date: Mon, 29 Nov 2021 11:40:08 +0000
-Message-ID: <147464.rc758281055@nixpkgs.nixlore.dev>
+Date: Mon, 29 Nov 2021 11:40:43 +0000
+Message-ID: <147464.rc758281522@nixpkgs.nixlore.dev>
 In-Reply-To: <147464.rc758223562@nixpkgs.nixlore.dev>
 References: <147464@nixpkgs.nixlore.dev> <147464.rc758223562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147464#discussion_r758281055
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147464#discussion_r758281522
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    # There are some issues with using the wayland backend
 > +    "--set QT_QPA_PLATFORM xcb"
 
-Sure, found an upstream report of the issue:
-
-https://musescore.org/en/node/321936
+Awesome!
