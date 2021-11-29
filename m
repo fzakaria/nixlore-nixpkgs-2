@@ -1,28 +1,40 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellcheck: add override for newer version
-Date: Mon, 29 Nov 2021 13:10:16 +0000
-Message-ID: <147780.rc758345900@nixpkgs.nixlore.dev>
-In-Reply-To: <147780.rc757960511@nixpkgs.nixlore.dev>
-References: <147780@nixpkgs.nixlore.dev> <147780.rc757960511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitlab: 14.4.2 -> 14.5.0
+Date: Mon, 29 Nov 2021 13:12:57 +0000
+Message-ID: <147848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147780#discussion_r758345900
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147848
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -18383,7 +18383,6 @@ self: {
->         ];
->         description = "Shell script analysis tool";
->         license = lib.licenses.gpl3Only;
-> -       hydraPlatforms = lib.platforms.none;
+###### Motivation for this change
+https://about.gitlab.com/releases/2021/11/22/gitlab-14-5-released/
 
-> `doDistribute` doesn't affect the source, just the evaluation result, what exactly did not work?
+###### Things done
 
-I thought `doDistribute` would remove `hydraPlatforms = lib.platforms.none;` but setting it and regenerating didn't produce any changes.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> Changes in `hackage-packages.nix` will be rolled back.
-
-Yes, I know. What is the correct way to remove this line?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147848
+base-commit: 3de283a93d66803c43da460933c71f5476b77355
