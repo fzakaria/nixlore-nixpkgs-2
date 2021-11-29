@@ -1,15 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding a ZFS ZPool to a system can drop you to an emergency shell unexpectedly
-Date: Mon, 29 Nov 2021 01:45:56 +0000
-Message-ID: <147783.c981221040@nixpkgs.nixlore.dev>
-In-Reply-To: <147783@nixpkgs.nixlore.dev>
-References: <147783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtest86-efi: 8.4 -> 9.3.1000
+Date: Mon, 29 Nov 2021 01:46:05 +0000
+Message-ID: <147574.rc757990518@nixpkgs.nixlore.dev>
+In-Reply-To: <147574.rc757760362@nixpkgs.nixlore.dev>
+References: <147574@nixpkgs.nixlore.dev> <147574.rc757760362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147783#issuecomment-981221040
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147574#discussion_r757990518
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was the mount set as a legacy mount?
+> diff --git a/pkgs/tools/misc/memtest86-efi/default.nix b/pkgs/tools/misc/memtest86-efi/default.nix
+> @@ -8,23 +8,13 @@
+> [...]
+> -    # It does look like redistribution is okay, so if we had somewhere to host
+> -    # binaries that we make sure to version, then we could probably keep up
+> -    # with the latest versions released by the company.
+> -    url = "https://www.memtest86.com/downloads/memtest86-${version}-usb.zip";
+> -    sha256 = "sha256-jh4FKCYZbOQhRv6B7N8Hmw6RQCQvbBGaGFTMLwM1nk8=";
+> +    # We're using IPFS because the company developing MemTest86 has stopped providing a versioned download link for the latest version:
+> +    # https://forums.passmark.com/memtest86/44494-version-8-1-distribution-file-is-not-versioned
+> +    urls = map (gateway: "https://bafybeigiaclhbkxljm2xiob4cgc6utcwkf6pluyc3k4p5eubmqoy2yvg5i.ipfs.${gateway}/memtest86-usb.zip") [ "cf-ipfs.com" "dweb.link" "infura-ipfs.io" "astyanax.io" "storry.tv" ];
+
+Just as a note, nixpkgs often just uses web.archive.org for these kinds of files, if they're on there.
+
+I don't really have an opinion on if that's better or worse than fetching from ipfs, just saying that that's what I've seen in nixpkgs before.
