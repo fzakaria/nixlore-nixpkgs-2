@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request for the addition of gazebosim to nixpkgs
-Date: Tue, 09 Nov 2021 19:21:30 +0000
-Message-ID: <112404.c964461274@nixpkgs.nixlore.dev>
-In-Reply-To: <112404@nixpkgs.nixlore.dev>
-References: <112404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [staging] perlPackages: bulk update
+Date: Mon, 29 Nov 2021 00:53:13 +0000
+Message-ID: <112386.c981200041@nixpkgs.nixlore.dev>
+In-Reply-To: <112386@nixpkgs.nixlore.dev>
+References: <112386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112404#issuecomment-964461274
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112386#issuecomment-981200041
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I'm removing this as a blocker for 21.11.  Doesn't feel like there's enough forward momentum on it.
