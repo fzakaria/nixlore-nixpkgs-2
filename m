@@ -1,15 +1,15 @@
-From: "Jauchi" <Jauchi@users.noreply.github.com>
+From: "Marco-Sulla" <Marco-Sulla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] modules/zabbix-agent: Improve examples
-Date: Mon, 29 Nov 2021 16:34:37 +0000
-Message-ID: <146661.closed.1638203677@nixpkgs.nixlore.dev>
-In-Reply-To: <146661@nixpkgs.nixlore.dev>
-References: <146661@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.frozendict` is failing its tests on darwin
+Date: Mon, 29 Nov 2021 17:48:07 +0000
+Message-ID: <146765.c981868747@nixpkgs.nixlore.dev>
+In-Reply-To: <146765@nixpkgs.nixlore.dev>
+References: <146765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146661
-X-GitHub-Login: Jauchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146765#issuecomment-981868747
+X-GitHub-Login: Marco-Sulla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Could you run `./test/debug.py 100`?
