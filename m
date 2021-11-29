@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memtest86-efi: 8.4 -> 9.3.1000
-Date: Mon, 29 Nov 2021 04:01:46 +0000
-Message-ID: <147574.c981271453@nixpkgs.nixlore.dev>
-In-Reply-To: <147574@nixpkgs.nixlore.dev>
-References: <147574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frogatto: 2021-05-24 -> 2021-11-23
+Date: Mon, 29 Nov 2021 04:12:33 +0000
+Message-ID: <147735.merged.1638159153@nixpkgs.nixlore.dev>
+In-Reply-To: <147735@nixpkgs.nixlore.dev>
+References: <147735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147574#issuecomment-981271453
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147735
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/should-ipfs-be-used-as-a-source-for-fetchurl-in-nixpkgs/16312/3
+Merged into master as 7dcd2f54b82826b05cfd91730a1d77b5d80f008c.
