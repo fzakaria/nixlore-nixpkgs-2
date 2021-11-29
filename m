@@ -1,29 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: gmp-5.1.3: 1 advisory [7.5]
-Date: Mon, 29 Nov 2021 14:35:47 +0000
-Message-ID: <147874@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 108: eclair-0.6.2: 1 advisory [9.4]
+Date: Mon, 29 Nov 2021 14:45:56 +0000
+Message-ID: <147868.c981701677@nixpkgs.nixlore.dev>
+In-Reply-To: <147868@nixpkgs.nixlore.dev>
+References: <147868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147874
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147868#issuecomment-981701677
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=gmp&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gmp+in%3Apath&type=Code)
-
-* [ ] [CVE-2021-43618](https://nvd.nist.gov/vuln/detail/CVE-2021-43618) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
-
-## CVE details
-
-### CVE-2021-43618
-
-GNU Multiple Precision Arithmetic Library (GMP) through 6.2.1 has an mpz/inp_raw.c integer overflow and resultant buffer overflow via crafted input, leading to a segmentation fault on 32-bit platforms.
-
------
-Scanned versions: nixos-21.05: 4f37689c8a2; nixos-unstable: 942eb9a335b.
-
-Cc @peti
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/147874
+0.6.3 has not been tagged yet - will update the package after it is: https://github.com/ACINQ/eclair/releases
