@@ -1,29 +1,34 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 108: cups-2.3.3op2: 1 advisory [3.3]
-Date: Mon, 29 Nov 2021 14:35:39 +0000
-Message-ID: <147866@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 108: discourse-2.7.9: 2 advisories [7.5]
+Date: Mon, 29 Nov 2021 14:35:40 +0000
+Message-ID: <147867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147867
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=cups&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=cups+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=discourse&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=discourse+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-25317](https://nvd.nist.gov/vuln/detail/CVE-2021-25317) CVSSv3=3.3 (nixos-unstable)
+* [x] [CVE-2021-41082](https://nvd.nist.gov/vuln/detail/CVE-2021-41082) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
+* [x] [CVE-2021-41271](https://nvd.nist.gov/vuln/detail/CVE-2021-41271) CVSSv3=5.3 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-25317
+### CVE-2021-41082
 
-A Incorrect Default Permissions vulnerability in the packaging of cups of SUSE Linux Enterprise Server 11-SP4-LTSS, SUSE Manager Server 4.0, SUSE OpenStack Cloud Crowbar 9; openSUSE Leap 15.2, Factory allows local attackers with control of the lp users to create files as root with 0644 permissions without the ability to set the content. This issue affects: SUSE Linux Enterprise Server 11-SP4-LTSS cups versions prior to 1.3.9. SUSE Manager Server 4.0 cups versions prior to 2.2.7. SUSE OpenStack Cloud Crowbar 9 cups versions prior to 1.7.5. openSUSE Leap 15.2 cups versions prior to 2.2.7. openSUSE Factory cups version 2.3.3op2-2.1 and prior versions.
+Discourse is a platform for community discussion. In affected versions any private message that includes a group had its title and participating user exposed to users that do not have access to the private messages. However, access control for the private messages was not compromised as users were not able to view the posts in the leaked private message despite seeing it in their inbox. The problematic commit was reverted around 32 minutes after it was made. Users are encouraged to upgrade to the latest commit if they are running Discourse against the `tests-passed` branch.
+
+### CVE-2021-41271
+
+Discourse is a platform for community discussion. In affected versions a maliciously crafted request could cause an error response to be cached by intermediate proxies. This could cause a loss of confidentiality for some content. This issue is patched in the latest stable, beta and tests-passed versions of Discourse.
 
 -----
-Scanned versions: nixos-unstable: 942eb9a335b.
+Scanned versions: nixos-21.05: 4f37689c8a2; nixos-unstable: 942eb9a335b.
 
-Cc @matthewbauer
+Cc @talyz
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/147866
+GitHub: https://github.com/NixOS/nixpkgs/issues/147867
