@@ -1,15 +1,22 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: Don't use GitHub API for PR diff.
-Date: Tue, 30 Nov 2021 00:30:23 +0000
-Message-ID: <147625.c982162843@nixpkgs.nixlore.dev>
-In-Reply-To: <147625@nixpkgs.nixlore.dev>
-References: <147625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellcheck: add override for newer version
+Date: Tue, 30 Nov 2021 00:34:49 +0000
+Message-ID: <147780.rc758840963@nixpkgs.nixlore.dev>
+In-Reply-To: <147780.rc757960511@nixpkgs.nixlore.dev>
+References: <147780@nixpkgs.nixlore.dev> <147780.rc757960511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147625#issuecomment-982162843
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147780#discussion_r758840963
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, now crunching on #147623 with [succes](https://github.com/NixOS/nixpkgs/runs/4361051106?check_suite_focus=true). :heart:
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -18383,7 +18383,6 @@ self: {
+>         ];
+>         description = "Shell script analysis tool";
+>         license = lib.licenses.gpl3Only;
+> -       hydraPlatforms = lib.platforms.none;
+
+Pushed `doDistribute` for `ShellCheck_0_8_0`.
