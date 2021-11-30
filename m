@@ -1,42 +1,39 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] freerdp: 2.3.2 -> 2.4.1
-Date: Tue, 30 Nov 2021 10:37:34 +0000
-Message-ID: <148001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freerdp: 2.3.2 -> 2.4.0
+Date: Tue, 30 Nov 2021 10:37:35 +0000
+Message-ID: <148001.patch.a2463667bf5a@nixpkgs.nixlore.dev>
+In-Reply-To: <148001@nixpkgs.nixlore.dev>
+References: <148001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148001/commits/a2463667bf5ac5b87ca52fc20fdfe7bc499f5b3e
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Closes  #147870
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 9730596ace05443a9f271b8188e978c5c8ac8d68)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148001
-base-commit: 64d80805268aaa5964e801a8feb49055078e1cdd
+ pkgs/applications/networking/remote/freerdp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
+index 8e0f4dde8168..4a4cdf3c2c1c 100644
+--- a/pkgs/applications/networking/remote/freerdp/default.nix
++++ b/pkgs/applications/networking/remote/freerdp/default.nix
+@@ -18,13 +18,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "freerdp";
+-  version = "2.3.2";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeRDP";
+     repo = "FreeRDP";
+     rev = version;
+-    sha256 = "sha256-qqpdMBDcVfXm/KB54zv23O8raGqBhAKqXo6Kj2VaI8w=";
++    sha256 = "sha256-o+9twuyH9keWJriCSNkR63+xZuuOmPjoWg+Jp616CsQ=";
+   };
+ 
+   postPatch = ''
