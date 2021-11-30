@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.requests-toolbelt fails tests: expired certificate
-Date: Tue, 30 Nov 2021 16:34:50 +0000
-Message-ID: <147776.closed.1638290090@nixpkgs.nixlore.dev>
-In-Reply-To: <147776@nixpkgs.nixlore.dev>
-References: <147776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-twirp: 8.1.0 -> 8.1.1
+Date: Tue, 30 Nov 2021 16:35:04 +0000
+Message-ID: <147987.merged.1638290104@nixpkgs.nixlore.dev>
+In-Reply-To: <147987@nixpkgs.nixlore.dev>
+References: <147987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147987
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 27230edaf981429177455b927d072d87fb009fe6.
