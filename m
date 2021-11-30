@@ -1,40 +1,75 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "telotortium" <telotortium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyvex: fix build for aarch64-linux
-Date: Tue, 30 Nov 2021 08:15:41 +0000
-Message-ID: <147988.patch.0ca07bbe85c3@nixpkgs.nixlore.dev>
-In-Reply-To: <147988@nixpkgs.nixlore.dev>
-References: <147988@nixpkgs.nixlore.dev>
+Subject: anki-bin: input methods do not work
+Date: Tue, 30 Nov 2021 08:18:38 +0000
+Message-ID: <147989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147988/commits/0ca07bbe85c3770eee8b9bc57f44d49d3abddb29
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147989
+X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eefac98f1a0e3363a57288703fa1961ea554d13e)
----
- pkgs/development/python-modules/pyvex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index ba024bf5c6a1..00a11e89198c 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -22,6 +22,8 @@ buildPythonPackage rec {
-     substituteInPlace vex/Makefile-gcc --replace '/usr/bin/ar' 'ar'
-   '';
- 
-+  setupPyBuildFlags = lib.optionals stdenv.isLinux [ "--plat-name" "linux" ];
-+
-   propagatedBuildInputs = [
-     archinfo
-     bitstring
-@@ -45,7 +47,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/angr/pyvex";
-     license = with licenses; [ bsd2 gpl3Plus lgpl3Plus ];
-     maintainers = with maintainers; [ fab ];
--    # ERROR: pyvex-X-py3-none-manylinux1_aarch64.whl is not a supported wheel on this platform.
--    broken = stdenv.isAarch64;
-   };
- }
+Neither fcitx, fcitx5, nor ibus work with Anki (at least on xfce), despite working with other applications.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add the following to `/etc/nixos/configuration.nix`:
+
+```
+  services.xserver.displayManager = {
+    sddm.enable = true;
+    defaultSession = "xfce";
+  };
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+    inputMethod = {
+      enabled = "fcitx5";
+      fcitx5.addons = with pkgs; [ fcitx5-with-addons fcitx5-chinese-addons ];
+    };
+  };
+```
+2. Install anki-bin package in user profile.
+3. Start xfce. Confirm fcitx5 is running.
+4. Start Anki
+5. Start typing in a typed-answer field.
+
+### Expected behavior
+fcitx5 input method is used, allowing me to type Chinese characters.
+
+
+### Additional context
+`buildFHSUserEnv` may be responsible - perhaps a Qt5 library from the system needs to be present? Not really sure how FHS services interact with IMEs.
+
+I've tried setting both `QT_IM_MODULE=fcitx` and `QT_IM_MODULE=ibus` (since fcitx5 should have an ibus compatibility layer) without any effect.
+
+### Notify maintainers
+@Atemu 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.81, NixOS, 21.05.4394.2553aee74fe (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(rmi1): `"nixos-22.05pre333986.73369f8d086, nixpkgs-22.05pre333986.73369f8d086"`
+ - channels(root): `"nixos-21.05.4394.2553aee74fe, nixos-unstable-21.11pre327669.b67e752c29f"`
+ - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/147989
