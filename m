@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: netatalk is broken on staging-next
-Date: Mon, 29 Nov 2021 21:19:09 +0000
-Message-ID: <147022.closed.1638220749@nixpkgs.nixlore.dev>
-In-Reply-To: <147022@nixpkgs.nixlore.dev>
-References: <147022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nginxMainline: enable ktls support
+Date: Tue, 30 Nov 2021 07:20:54 +0000
+Message-ID: <147027.c982352899@nixpkgs.nixlore.dev>
+In-Reply-To: <147027@nixpkgs.nixlore.dev>
+References: <147027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147022
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147027#issuecomment-982352899
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg eval
