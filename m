@@ -1,24 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: fix cross compilation
-Date: Tue, 30 Nov 2021 16:37:23 +0000
-Message-ID: <147986.rc759461342@nixpkgs.nixlore.dev>
-In-Reply-To: <147986.patch.f6c57619358d@nixpkgs.nixlore.dev>
-References: <147986@nixpkgs.nixlore.dev> <147986.patch.f6c57619358d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.20.1 -> 0.21.0
+Date: Tue, 30 Nov 2021 16:37:41 +0000
+Message-ID: <147957.merged.1638290261@nixpkgs.nixlore.dev>
+In-Reply-To: <147957@nixpkgs.nixlore.dev>
+References: <147957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147986#discussion_r759461342
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147957
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -130,7 +140,10 @@ buildStdenv.mkDerivation ({
->    inherit src unpackPhase meta;
->  
->    patches = [
-> -  ] ++
-> +  ] ++ lib.optional ((lib.versionAtLeast version "94") && buildStdenv.hostPlatform.isRiscV) (fetchpatch {
-
-This patch is rather big, but I guess that's ok. Could it be applied unconditionally? Is it (being) upstreamed and do you have a link?
-(Just some questions, but always applying is generally preferred if possible.)
+Merged into master as ac9b9f8e4d0c87971eb4925b6e18733460b17eb4.
