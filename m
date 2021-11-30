@@ -1,17 +1,20 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "lboklin" <lboklin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/netdata: add configDir option
-Date: Tue, 30 Nov 2021 12:39:01 +0000
-Message-ID: <147248.r818970543@nixpkgs.nixlore.dev>
-In-Reply-To: <147248@nixpkgs.nixlore.dev>
-References: <147248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: enable nvidiaWayland by default
+Date: Tue, 30 Nov 2021 14:36:28 +0000
+Message-ID: <147153.c982695772@nixpkgs.nixlore.dev>
+In-Reply-To: <147153@nixpkgs.nixlore.dev>
+References: <147153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147248#pullrequestreview-818970543
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147153#issuecomment-982695772
+X-GitHub-Login: lboklin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+This appears to be set even if `gdm.enabled = false`. I use Plasma but was still hit with this assertion:
+```
+error:
+       Failed assertions:
+       - You cannot use wayland with GDM without modesetting enabled for NVIDIA drivers, set `hardware.nvidia.modesetting.enable = true`
+```
