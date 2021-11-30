@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add option to load wireless regulatory database as firmware
-Date: Mon, 29 Nov 2021 11:23:54 +0000
-Message-ID: <121530.c981544406@nixpkgs.nixlore.dev>
-In-Reply-To: <121530@nixpkgs.nixlore.dev>
-References: <121530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xen: add 4.15 version
+Date: Tue, 30 Nov 2021 00:14:53 +0000
+Message-ID: <121513.c982152259@nixpkgs.nixlore.dev>
+In-Reply-To: <121513@nixpkgs.nixlore.dev>
+References: <121513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121530#issuecomment-981544406
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121513#issuecomment-982152259
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Let's leave Xen 4.10 for now — that way, there's less to worry about with this PR.  Removing 4.10 could be discussed in a follow-up.
 
-https://discourse.nixos.org/t/direct-firmware-load-for-regulatory-db-failed/16317/1
+> I think that @alyssais should be able to help with the merge? AFAIK they're quite the virtualization specialist ;)
+
+@eyJhb Unfortunately I don't really know much about Xen — my area of specialization is KVM. :)
+
+So the best I can suggest here, given the lack of reviewers with Xen knowledge, is that if it looks like all review comments are okay, and every difference from how Xen 4.10 is packaged is explained, somebody go ahead and merge.
