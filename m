@@ -1,27 +1,17 @@
-From: "Cogitri" <Cogitri@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
-Date: Tue, 30 Nov 2021 15:09:56 +0000
-Message-ID: <147786.rc759374336@nixpkgs.nixlore.dev>
-In-Reply-To: <147786.rc759364459@nixpkgs.nixlore.dev>
-References: <147786@nixpkgs.nixlore.dev> <147786.rc759364459@nixpkgs.nixlore.dev>
+Subject: Re: Package: lifeograph
+Date: Tue, 30 Nov 2021 15:14:58 +0000
+Message-ID: <147943.c982731481@nixpkgs.nixlore.dev>
+In-Reply-To: <147943@nixpkgs.nixlore.dev>
+References: <147943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#discussion_r759374336
-X-GitHub-Login: Cogitri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147943#issuecomment-982731481
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/asusctl/statedir.patch b/pkgs/tools/misc/asusctl/statedir.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index 9f0ee84..6c9b4e5 100644
-> +--- a/data/asusd.service
-> ++++ b/data/asusd.service
-> +@@ -7,6 +7,7 @@ Before=multi-user.target
-> + [Service]
-> + Environment=IS_SERVICE=1
-> + ExecStartPre=/bin/sleep 2
-> ++ExecStartPre=/bin/mkdir -p /var/lib/asusd
+> Well... I was recommended to just open an issue instead of a PR... my main concern is the maintainer part... I don't want to maintain this... I just wanted to make it available to others in case someone looks for it.
 
-Yup that worked, not sure what I did different previously :D
+I can take this, then
