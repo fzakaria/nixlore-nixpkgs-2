@@ -1,69 +1,44 @@
-From: "kciredor" <kciredor@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: User management: passwordFile does not work as advertised on current stable NixOS
-Date: Tue, 30 Nov 2021 18:49:07 +0000
-Message-ID: <148044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mxu11x0: 1.4 -> 4.1
+Date: Tue, 30 Nov 2021 18:49:47 +0000
+Message-ID: <148045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148044
-X-GitHub-Login: kciredor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148045
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Using users.users.<user>.passwordFile = "path/to/textfile/containing/hashed/password"; does not work as advertised, I'm unable to login.
+###### Motivation for this change
 
-Using a workaround with hashedPassword sourced from the same file does work and results in a system I can login to.
+Multiple hydra failures on mxu driver
+kernel versions: v4.9 to v5.13
 
-### Steps To Reproduce
-Bootstrapping a new system with NixOS and having a configuration.nix containing:
-```
-users = {
-  mutableUsers = false;
+ZHF: #144627
 
-  users.kciredor = {
-    isNormalUser = true;
-    passwordFile = "/path/to/password.txt";
-  };
-};
-```
-Followed by running `nixos-install`, results in a system I cannot log in to.
+###### Things done
 
-Working around the issue by replacing passwordFile with hashedPassword like this does work:
-```
-users = {
-  mutableUsers = false;
-
-  users.kciredor = {
-    isNormalUser = true;
-    hashedPassword = lib.strings.fileContents path/to/password.txt;
-  };
-};
-```
-Please note that both approaches use the exact same password input file.
-
-Looking into https://github.com/NixOS/nixpkgs/blob/nixos-21.05/nixos/modules/config/users-groups.nix#L247 I'm confident that passwordFile should contain a hash and not a plaintext password.
-
-I've created the hashed password using `mkpasswd -m sha-512 | tr -d '\n' > password.txt` (which also strips the trailing linebreak unfortunately produced by mkpasswd, as can be verified by a hex dump).
-
-### Notify maintainers
-Could not find any maintainers listed so I'm tagging the most recent committers to users-groups.nix:
-@alyssais @symphorien, @dnr, @ncfavier, @infinisil
-
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/1bpw671p7r93sp3sbdxq9ly6h4npx5ff-bash-interactive-4.4-p23-dev
-copying path '/nix/store/1bpw671p7r93sp3sbdxq9ly6h4npx5ff-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.81, NixOS, 21.05.4394.2553aee74fe (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"home-manager-21.05, nixos-21.05.4394.2553aee74fe, nixos-unstable-22.05pre334685.8a308775674"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/148044
+GitHub: https://github.com/NixOS/nixpkgs/pull/148045
+base-commit: dc79916412754bde3108317e490a9e92a8618b7f
