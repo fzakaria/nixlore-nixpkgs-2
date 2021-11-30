@@ -1,27 +1,27 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nifi: init at 1.16.0
-Date: Tue, 30 Nov 2021 15:24:07 +0000
-Message-ID: <143878.rc759388741@nixpkgs.nixlore.dev>
-In-Reply-To: <143878.rc745362451@nixpkgs.nixlore.dev>
-References: <143878@nixpkgs.nixlore.dev> <143878.rc745362451@nixpkgs.nixlore.dev>
+Date: Tue, 30 Nov 2021 15:24:20 +0000
+Message-ID: <143878.rc759388978@nixpkgs.nixlore.dev>
+In-Reply-To: <143878.rc758687849@nixpkgs.nixlore.dev>
+References: <143878@nixpkgs.nixlore.dev> <143878.rc758687849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878#discussion_r759388741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878#discussion_r759388978
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nifi.nix b/nixos/modules/services/web-apps/nifi.nix
-> @@ -0,0 +1,252 @@
+> diff --git a/pkgs/servers/nifi/default.nix b/pkgs/servers/nifi/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +          test -f '/var/lib/nifi/conf/stateless.properties'                 || (cp '${cfg.package}/share/nifi/conf/stateless.properties' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/stateless.properties')
-> +          test -f '/var/lib/nifi/conf/state-management.xml'                 || (cp '${cfg.package}/share/nifi/conf/state-management.xml' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/state-management.xml')
-> +          test -f '/var/lib/nifi/conf/zookeeper.properties'                 || (cp '${cfg.package}/share/nifi/conf/zookeeper.properties' '/var/lib/nifi/conf' && chmod 0640 '/var/lib/nifi/conf/zookeeper.properties')
-> +          ${optionalString ((cfg.initUser!=null) && (cfg.initPasswordFile!=null)) ''
-> +            awk -F'[<|>]' '/property name="Username"/ {if ($3!="") f=1} END{exit !f}' /var/lib/nifi/conf/login-identity-providers.xml || ${cfg.package}/bin/nifi.sh set-single-user-credentials ${cfg.initUser} $(cat ${cfg.initPasswordFile})
-> +          ''}
-> +          ${optionalString (cfg.enableHTTPS == false) ''
-> +            awk -F'=' '/^nifi.remote.input.secure=/ {if ($2=="false") f=1} END{exit !f}' /var/lib/nifi/conf/nifi.properties                   || sed -i -e 's|nifi.remote.input.secure=.*|nifi.remote.input.secure=false|g' /var/lib/nifi/conf/nifi.properties
+> +    substituteInPlace $out/bin/nifi-env.sh \
+> +      --replace "#export JAVA_HOME=/usr/java/jdk1.8.0/" "export JAVA_HOME=${jre8}"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = ''
+> +      An easy to use, powerful, and reliable system to process and distribute data.
+> +    '';
 
-Updated `preStart` script.
+Fixed
