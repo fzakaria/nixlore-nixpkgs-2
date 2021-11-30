@@ -1,15 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.11]_fira-code:_5.2_?= =?utf-8?q?=E2=86=92_6?=
-Date: Tue, 30 Nov 2021 00:17:08 +0000
-Message-ID: <147952.merged.1638231428@nixpkgs.nixlore.dev>
-In-Reply-To: <147952@nixpkgs.nixlore.dev>
-References: <147952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellcheck: add override for newer version
+Date: Tue, 30 Nov 2021 00:19:25 +0000
+Message-ID: <147780.rc758835087@nixpkgs.nixlore.dev>
+In-Reply-To: <147780.rc757960511@nixpkgs.nixlore.dev>
+References: <147780@nixpkgs.nixlore.dev> <147780.rc757960511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147952
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147780#discussion_r758835087
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 393c5357a0071d51668bcdc69dfc25ddacbd5840.
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -18383,7 +18383,6 @@ self: {
+>         ];
+>         description = "Shell script analysis tool";
+>         license = lib.licenses.gpl3Only;
+> -       hydraPlatforms = lib.platforms.none;
+
+`shellcheck` inherits `meta` from `ShellCheck_0_8_0` which will include the disabled `hydraPlatforms`.
