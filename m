@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qemu, runInLinuxVM: fix KVM availability check
-Date: Tue, 30 Nov 2021 13:11:03 +0000
-Message-ID: <125948.c982622362@nixpkgs.nixlore.dev>
+Date: Tue, 30 Nov 2021 13:56:07 +0000
+Message-ID: <125948.c982659056@nixpkgs.nixlore.dev>
 In-Reply-To: <125948@nixpkgs.nixlore.dev>
 References: <125948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125948#issuecomment-982622362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125948#issuecomment-982659056
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
