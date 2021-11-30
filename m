@@ -1,19 +1,30 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ionide.ionide-fsharp: 5.5.5 -> 5.10.1
-Date: Tue, 30 Nov 2021 03:58:26 +0000
-Message-ID: <147970.c982260859@nixpkgs.nixlore.dev>
-In-Reply-To: <147970@nixpkgs.nixlore.dev>
-References: <147970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: introduce several new options
+Date: Tue, 30 Nov 2021 04:08:33 +0000
+Message-ID: <147973.rc758916009@nixpkgs.nixlore.dev>
+In-Reply-To: <147973.patch.81a67a3353b0@nixpkgs.nixlore.dev>
+References: <147973@nixpkgs.nixlore.dev> <147973.patch.81a67a3353b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147970#issuecomment-982260859
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147973#discussion_r758916009
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147970` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-servers/caddy/vhost-options.nix b/nixos/modules/services/web-servers/caddy/vhost-options.nix
+> @@ -1,28 +1,77 @@
+> [...]
+> +
+> +    logFormat = mkOption {
+> +      type = types.lines;
+> +      default = ''
+> +        output file ${cfg.logDir}/access-${config.hostName}.log
+> +      '';
+> +      defaultText = ''
+> +        output file /var/log/caddy/access-''${hostName}.log
 
-  1 package built:
-
-- vscode-extensions.ionide.ionide-fsharp
+```suggestion
+        output file ''${config.services.caddy.logDir}/access-''${hostName}.log
+```
+or similar
