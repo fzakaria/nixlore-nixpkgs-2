@@ -1,39 +1,24 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] aws-c-io: 0.10.12 -> 0.10.13
-Date: Tue, 30 Nov 2021 04:53:00 +0000
-Message-ID: <147978.patch.ea9b10b45172@nixpkgs.nixlore.dev>
-In-Reply-To: <147978@nixpkgs.nixlore.dev>
-References: <147978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .github/PULL_REQUEST_TEMPLATE.md, CONTRIBUTING.md: 21.11 -> 22.05
+Date: Tue, 30 Nov 2021 04:57:01 +0000
+Message-ID: <147977.rc758931005@nixpkgs.nixlore.dev>
+In-Reply-To: <147977.patch.10d9e5ccedb8@nixpkgs.nixlore.dev>
+References: <147977@nixpkgs.nixlore.dev> <147977.patch.10d9e5ccedb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147978/commits/ea9b10b45172bc1a76d34955dca477d5ad28a6d5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147977#discussion_r758931005
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 184f85323948abbcfa5e079bb3684a7ab7bf315d)
----
- pkgs/development/libraries/aws-c-io/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -53,10 +53,10 @@ For package version upgrades and such a one-line commit message is usually suffi
+>  Follow these steps to backport a change into a release branch in compliance with the [commit policy](https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches).
+>  
+>  1. Take note of the commits in which the change was introduced into `master` branch.
+> -2. Check out the target _release branch_, e.g. `release-20.09`. Do not use a _channel branch_ like `nixos-20.09` or `nixpkgs-20.09`.
 
-diff --git a/pkgs/development/libraries/aws-c-io/default.nix b/pkgs/development/libraries/aws-c-io/default.nix
-index 1ff28dccc9ef..2cfba1bd2046 100644
---- a/pkgs/development/libraries/aws-c-io/default.nix
-+++ b/pkgs/development/libraries/aws-c-io/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-io";
--  version = "0.10.12";
-+  version = "0.10.13";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8v38NN9qrgdrshMx3l2wLrl7l77HjsW2GPu8IwkclJQ=";
-+    sha256 = "sha256-wdsSxEY9FwJoqdi0S8TNoyq8oxoZORKWeorsSpn+1IY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Wait, do we have nixpkgs-20.09 branch or nixpkgs-21.11 branch?
+
+Maybe I should change this to nixpkgs-21.11-darwin?
