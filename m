@@ -1,17 +1,22 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: enable ozone via $NIXOS_OZONE_WL
-Date: Tue, 30 Nov 2021 15:22:23 +0000
-Message-ID: <147557.c982738723@nixpkgs.nixlore.dev>
-In-Reply-To: <147557@nixpkgs.nixlore.dev>
-References: <147557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: 0.6.5 -> 0.6.7
+Date: Tue, 30 Nov 2021 15:25:49 +0000
+Message-ID: <148022.c982742180@nixpkgs.nixlore.dev>
+In-Reply-To: <148022@nixpkgs.nixlore.dev>
+References: <148022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147557#issuecomment-982738723
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148022#issuecomment-982742180
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (Coming from #147945) Does anyone know if there is a way to make Chrom* compatible with Wayland and Xorg at the same time without needing different variants of packages? For me that would be the preferred solution. 🤔
+Result of `nixpkgs-review pr 148022` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Isn't this PR exactly that?
+  4 packages built:
+
+- babashka
+- clojure-lsp
+- neil
+- vscode-extensions.betterthantomorrow.calva
