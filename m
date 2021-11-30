@@ -1,31 +1,59 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] .github/PULL_REQUEST_TEMPLATE.md: 21.11 -> 22.05
-Date: Tue, 30 Nov 2021 04:48:23 +0000
-Message-ID: <147977.patch.7103bfbeb94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] CONTRIBUTING.md: 21.11 -> 22.05
+Date: Tue, 30 Nov 2021 04:48:24 +0000
+Message-ID: <147977.patch.10d9e5ccedb8@nixpkgs.nixlore.dev>
 In-Reply-To: <147977@nixpkgs.nixlore.dev>
 References: <147977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147977/commits/7103bfbeb94fb741a562d7e157afb9ae9b891603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147977/commits/10d9e5ccedb84b6e0bd8f85bb021381143115322
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/PULL_REQUEST_TEMPLATE.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ CONTRIBUTING.md | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-index 35c70da769f1..268b1594de71 100644
---- a/.github/PULL_REQUEST_TEMPLATE.md
-+++ b/.github/PULL_REQUEST_TEMPLATE.md
-@@ -28,7 +28,7 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
-   - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
- - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
- - [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
--- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-   - [ ] (Module updates) Added a release notes entry if the change is significant
-   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 0219aec7f528..e3a18c6e7eb4 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -53,10 +53,10 @@ For package version upgrades and such a one-line commit message is usually suffi
+ Follow these steps to backport a change into a release branch in compliance with the [commit policy](https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches).
+ 
+ 1. Take note of the commits in which the change was introduced into `master` branch.
+-2. Check out the target _release branch_, e.g. `release-20.09`. Do not use a _channel branch_ like `nixos-20.09` or `nixpkgs-20.09`.
++2. Check out the target _release branch_, e.g. `release-21.11`. Do not use a _channel branch_ like `nixos-21.11` or `nixpkgs-21.11-darwin`.
+ 3. Create a branch for your change, e.g. `git checkout -b backport`.
+ 4. When the reason to backport is not obvious from the original commit message, use `git cherry-pick -xe <original commit>` and add a reason. Otherwise use `git cherry-pick -x <original commit>`. That's fine for minor version updates that only include security and bug fixes, commits that fixes an otherwise broken package or similar. Please also ensure the commits exists on the master branch; in the case of squashed or rebased merges, the commit hash will change and the new commits can be found in the merge message at the bottom of the master pull request.
+-5. Push to GitHub and open a backport pull request. Make sure to select the release branch (e.g. `release-20.09`) as the target branch of the pull request, and link to the pull request in which the original change was comitted to `master`. The pull request title should be the commit title with the release version as prefix, e.g. `[20.09]`.
++5. Push to GitHub and open a backport pull request. Make sure to select the release branch (e.g. `release-21.11`) as the target branch of the pull request, and link to the pull request in which the original change was comitted to `master`. The pull request title should be the commit title with the release version as prefix, e.g. `[21.11]`.
+ 6. When the backport pull request is merged and you have the necessary privileges you can also replace the label `9.needs: port to stable` with `8.has: port to stable` on the original pull request. This way maintainers can keep track of missing backports easier.
+ 
+ ## Criteria for Backporting changes
+@@ -68,17 +68,17 @@ Anything that does not cause user or downstream dependency regressions can be ba
+ - Services which require a client to be up-to-date regardless. (E.g. `spotify`, `steam`, or `discord`)
+ - Security critical applications (E.g. `firefox`)
+ 
+-## Generating 21.11 Release Notes
++## Generating 22.05 Release Notes
+ 
+-(This section also applies to backporting 21.05 release notes: substitute "rl-2111" for "rl-2105".)
++(This section also applies to backporting 21.11 release notes: substitute "rl-2205" for "rl-2111".)
+ 
+ Documentation in nixpkgs is transitioning to a markdown-centric workflow. Release notes now require a translation step to convert from markdown to a compatible docbook document.
+ 
+-Steps for updating 21.11 Release notes:
++Steps for updating 22.05 Release notes:
+ 
+-1. Edit `nixos/doc/manual/release-notes/rl-2111.section.md` with the desired changes
+-2. Run `./nixos/doc/manual/md-to-db.sh` to render `nixos/doc/manual/from_md/release-notes/rl-2111.section.xml`
+-3. Include changes to `rl-2111.section.md` and `rl-2111.section.xml` in the same commit.
++1. Edit `nixos/doc/manual/release-notes/rl-2205.section.md` with the desired changes
++2. Run `./nixos/doc/manual/md-to-db.sh` to render `nixos/doc/manual/from_md/release-notes/rl-2205.section.xml`
++3. Include changes to `rl-2205.section.md` and `rl-2205.section.xml` in the same commit.
+ 
+ ## Reviewing contributions
+ 
