@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Kuma: init at 1.4.0 (missing components)
-Date: Tue, 30 Nov 2021 08:13:39 +0000
-Message-ID: <145166.merged.1638260019@nixpkgs.nixlore.dev>
-In-Reply-To: <145166@nixpkgs.nixlore.dev>
-References: <145166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: add `dhcpServerStaticLeaseConfig` option
+Date: Tue, 30 Nov 2021 09:03:19 +0000
+Message-ID: <145183.c982424241@nixpkgs.nixlore.dev>
+In-Reply-To: <145183@nixpkgs.nixlore.dev>
+References: <145183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145166
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145183#issuecomment-982424241
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e154b5c8030956682c3b41335edb4ff4a5e4a24.
+@ofborg test systemd-networkd-dhcpserver-static-leases
