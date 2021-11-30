@@ -1,33 +1,18 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ionide.ionide-fsharp: 5.5.5 -> 5.10.1
-Date: Tue, 30 Nov 2021 03:06:18 +0000
-Message-ID: <147970.patch.640050fcb94d@nixpkgs.nixlore.dev>
-In-Reply-To: <147970@nixpkgs.nixlore.dev>
-References: <147970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd-confinement: Fix with services using restrictive UMasks
+Date: Tue, 30 Nov 2021 03:08:55 +0000
+Message-ID: <147639.c982240832@nixpkgs.nixlore.dev>
+In-Reply-To: <147639@nixpkgs.nixlore.dev>
+References: <147639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147970/commits/640050fcb94dd4735098ca87ae432198a1db04cf
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147639#issuecomment-982240832
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks!
+I personally think just a warning and letting the user deal with it would probably be enough (this isn't a regression, so the main takeaway would be avoiding people wasting time figuring out why service doesn't start and let them deal with either workaround (lower umask to xxx6 or tmpfs mounts)), but if upstream would be willing to backport it I agree it's simpler.
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 25a8495c5a9f..c71d373e1e16 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -921,8 +921,8 @@ let
-         mktplcRef = {
-           name = "Ionide-fsharp";
-           publisher = "Ionide";
--          version = "5.5.5";
--          sha256 = "xrBNiIbZVJ0sGUk/4PudD8kSyX94QkrFtf7Ho/sB0Vs=";
-+          version = "5.10.1";
-+          sha256 = "sha256-LkWWgyh4khPyUgekVeO8ZzPK+1gTrS8d9Yz6/kHomr8=";
-         };
-         meta = with lib; {
-           changelog = "https://marketplace.visualstudio.com/items/Ionide.Ionide-fsharp/changelog";
+I've glanced at the PR and most of it is just adding a new macro and using it, but the actual code change only added a umask()+cleanup call in two places so it's actually much a smaller change than I thought it was. Let's see how it goes.
