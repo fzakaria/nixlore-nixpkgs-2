@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.yamlfix: init at 0.7.2
-Date: Tue, 30 Nov 2021 18:47:55 +0000
-Message-ID: <146994.rc759566814@nixpkgs.nixlore.dev>
-In-Reply-To: <146994.rc754286062@nixpkgs.nixlore.dev>
-References: <146994@nixpkgs.nixlore.dev> <146994.rc754286062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qflipper: init at 0.5.3
+Date: Tue, 30 Nov 2021 19:09:41 +0000
+Message-ID: <146569.merged.1638299381@nixpkgs.nixlore.dev>
+In-Reply-To: <146569@nixpkgs.nixlore.dev>
+References: <146569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146994#discussion_r759566814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146569
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10169,6 +10169,8 @@ in {
->  
->    yamale = callPackage ../development/python-modules/yamale { };
->  
-> +  yamlfix = callPackage ../development/python-modules/yamlfix { };
-
-then it is fine to be here.
+Merged into master as 3df4d6608fc732c50816a581be7313b35e6f236f.
