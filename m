@@ -1,35 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: fix http3 configuration
-Date: Tue, 30 Nov 2021 19:19:32 +0000
-Message-ID: <146917.rc759588678@nixpkgs.nixlore.dev>
-In-Reply-To: <146917.patch.2aebe58b02a2@nixpkgs.nixlore.dev>
-References: <146917@nixpkgs.nixlore.dev> <146917.patch.2aebe58b02a2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_sublime-merge:_update_2033_=E2=86=92_2063_and_a?= =?utf-8?q?dd_libcurl_to_application_library_path?=
+Date: Tue, 30 Nov 2021 19:20:22 +0000
+Message-ID: <146934.rc759589289@nixpkgs.nixlore.dev>
+In-Reply-To: <146934.patch.f54a5ac168da@nixpkgs.nixlore.dev>
+References: <146934@nixpkgs.nixlore.dev> <146934.patch.f54a5ac168da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146917#discussion_r759588678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146934#discussion_r759589289
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -254,20 +254,20 @@ let
-> [...]
-> -          "listen ${addr}:${toString port} "
-> -          + optionalString ssl "ssl "
-> +          (if ssl && vhost.http3 then "
-> +          # UDP listener for **QUIC+HTTP/3
-> +          listen ${addr}:${toString port} http3 "
-> +          + optionalString vhost.default "default_server "
-> +          + optionalString vhost.http3Reuseport "reuseport"
-> +          + ";" else "")
+> diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
+> @@ -17,7 +17,7 @@ let
+>    archSha256 = sha256;
+>    arch = "x64";
+>  
+> -  libPath = lib.makeLibraryPath [ xorg.libX11 glib gtk3 cairo pango ];
+> +  libPath = lib.makeLibraryPath [ xorg.libX11 glib gtk3 cairo pango curl.out ];
 
 ```suggestion
-          (lib.optional (ssl && vhost.http3) "
-          # UDP listener for **QUIC+HTTP/3
-          listen ${addr}:${toString port} http3 "
-          + optionalString vhost.default "default_server "
-          + optionalString vhost.http3Reuseport "reuseport"
-          + ";");
+  libPath = lib.makeLibraryPath [ xorg.libX11 glib gtk3 cairo pango curl ];
 ```
-Could be shortened to this.
+This isn't working?
