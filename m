@@ -1,24 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] .github/PULL_REQUEST_TEMPLATE.md, CONTRIBUTING.md: 21.11 -> 22.05
-Date: Tue, 30 Nov 2021 04:57:01 +0000
-Message-ID: <147977.rc758931005@nixpkgs.nixlore.dev>
-In-Reply-To: <147977.patch.10d9e5ccedb8@nixpkgs.nixlore.dev>
-References: <147977@nixpkgs.nixlore.dev> <147977.patch.10d9e5ccedb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozillavpn: init at 2.7.1
+Date: Tue, 30 Nov 2021 04:59:14 +0000
+Message-ID: <147975.rc758931740@nixpkgs.nixlore.dev>
+In-Reply-To: <147975.rc758928820@nixpkgs.nixlore.dev>
+References: <147975@nixpkgs.nixlore.dev> <147975.rc758928820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147977#discussion_r758931005
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147975#discussion_r758931740
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -53,10 +53,10 @@ For package version upgrades and such a one-line commit message is usually suffi
->  Follow these steps to backport a change into a release branch in compliance with the [commit policy](https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches).
+> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+> @@ -70,6 +70,8 @@ In addition to numerous new and upgraded packages, this release has the followin
 >  
->  1. Take note of the commits in which the change was introduced into `master` branch.
-> -2. Check out the target _release branch_, e.g. `release-20.09`. Do not use a _channel branch_ like `nixos-20.09` or `nixpkgs-20.09`.
+>  - [Kea](https://www.isc.org/kea/), ISCs 2nd generation DHCP and DDNS server suite. Available at [services.kea](options.html#opt-services.kea).
+>  
+> +- [mozillavpn](https://github.com/mozilla-mobile/mozilla-vpn-client), the client for the [Mozilla VPN](https://vpn.mozilla.org/) service. Available as [services.mozillavpn](options.html#opt-services.mozillavpn).
+> +
 
-Wait, do we have nixpkgs-20.09 branch or nixpkgs-21.11 branch?
-
-Maybe I should change this to nixpkgs-21.11-darwin?
+Fixed, thanks.
