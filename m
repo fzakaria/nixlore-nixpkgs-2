@@ -1,23 +1,22 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy3: 7.3.5 -> 7.3.7
-Date: Tue, 30 Nov 2021 20:56:22 +0000
-Message-ID: <147875.c983013266@nixpkgs.nixlore.dev>
-In-Reply-To: <147875@nixpkgs.nixlore.dev>
-References: <147875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shairport-sync: add firewall rules
+Date: Tue, 30 Nov 2021 21:03:19 +0000
+Message-ID: <148049.rc759657716@nixpkgs.nixlore.dev>
+In-Reply-To: <148049.patch.ea90c516e79a@nixpkgs.nixlore.dev>
+References: <148049@nixpkgs.nixlore.dev> <148049.patch.ea90c516e79a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147875#issuecomment-983013266
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148049#discussion_r759657716
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pypy versions do not match python versions. See https://www.pypy.org/download_advanced.html
+> diff --git a/nixos/modules/services/networking/shairport-sync.nix b/nixos/modules/services/networking/shairport-sync.nix
+> @@ -66,6 +74,9 @@ in
+>          extraGroups = [ "audio" ] ++ optional config.hardware.pulseaudio.enable "pulse";
+>        };
+>  
+> +    networking.firewall.allowedTCPPorts = if cfg.openFirewall then [ 5000 ] else [];
 
-> We provide pre-compiled binaries for many platforms and OSes:
->
-> * the Python2.7 compatible release — PyPy2.7 v7.3.6
-> * the Python3.7 compatible release — PyPy3.7 v7.3.7
-> * the Python3.8 compatible release — PyPy3.8 v7.3.7
-
-it seems like 7.3.6 is the last one to support Python 2 which makes sense why the tests would be failing. What is the best way forward here? Maintain both 7.3.6 and 7.3.7?
+See `mkIf`, `optional`, or `optionals` from `lib`.
