@@ -1,15 +1,16 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 107: freeswitch-1.10.5: 1 advisory [7.5]
-Date: Mon, 29 Nov 2021 19:39:30 +0000
-Message-ID: <142968.closed.1638214770@nixpkgs.nixlore.dev>
-In-Reply-To: <142968@nixpkgs.nixlore.dev>
-References: <142968@nixpkgs.nixlore.dev>
+Subject: Re: LLVM stdenvs with LLD outside of pkgsLLVM
+Date: Tue, 30 Nov 2021 07:42:58 +0000
+Message-ID: <142901.c982365488@nixpkgs.nixlore.dev>
+In-Reply-To: <142901@nixpkgs.nixlore.dev>
+References: <142901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142968
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142901#issuecomment-982365488
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I kinda dislike #122778 and want to make `llvmPackages.stdenv` use LLVM `bintools` by default.
+Using `ld.bfd` in LLVM stdenv is so surprising and troublesome since we'd expect LLVM `stdenv` uses LLVM toolchains. And currently in `chromium` and `firefox` we actually need to explicitly introduce back `ld.lld`. I don't think there such a "linker of platform". Linkers are independent from platform. They are details of building process.
