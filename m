@@ -1,41 +1,82 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains: 2021.2.3 -> 2021.3
-Date: Tue, 30 Nov 2021 19:30:56 +0000
-Message-ID: <148052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains: 2021.2.3 -> 2021.3
+Date: Tue, 30 Nov 2021 19:30:57 +0000
+Message-ID: <148052.patch.3bc5c9a8ace4@nixpkgs.nixlore.dev>
+In-Reply-To: <148052@nixpkgs.nixlore.dev>
+References: <148052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148052/commits/3bc5c9a8ace4582894399eaa19d90204998b0b7b
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating to newest version. Tested IntelliJ Idea Community, couldn't reproduce #138310 (albeit to be fair, I cannot reproduce that with 2021.2.3 either, I'm using Plasma myself), but could reproduce #143122.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148052
-base-commit: 4f6849f7c416bcaf48b349a33890d67713838ec1
+ pkgs/applications/editors/jetbrains/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index db5f8275386a..fae273be6674 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -281,12 +281,12 @@ in
+ 
+   idea-community = buildIdea rec {
+     name = "idea-community-${version}";
+-    version = "2021.2.3"; /* updated by script */
++    version = "2021.3"; /* updated by script */
+     description = "Integrated Development Environment (IDE) by Jetbrains, community edition";
+     license = lib.licenses.asl20;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/idea/ideaIC-${version}.tar.gz";
+-      sha256 = "166rhssyizn40rlar7ym7gkwz2aawp58qqvrs60w3cwwvjvb0bjq"; /* updated by script */
++      sha256 = "0xrhgqbsyd2plzkkmy00bwsa8dk4ijszmhmbyn6c9ygl01zhji6y"; /* updated by script */
+     };
+     wmClass = "jetbrains-idea-ce";
+     update-channel = "IntelliJ IDEA RELEASE";
+@@ -294,12 +294,12 @@ in
+ 
+   idea-ultimate = buildIdea rec {
+     name = "idea-ultimate-${version}";
+-    version = "2021.2.3"; /* updated by script */
++    version = "2021.3"; /* updated by script */
+     description = "Integrated Development Environment (IDE) by Jetbrains, requires paid license";
+     license = lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/idea/ideaIU-${version}-no-jbr.tar.gz";
+-      sha256 = "1d0kk2yydrbzvdy6dy9jqr182panidmbf2hy80gvi5ph2r5rv1qd"; /* updated by script */
++      sha256 = "0riwww75aizprb01c1sccprbr00ky5wgy5cxxjxqgm8v72rfnihb"; /* updated by script */
+     };
+     wmClass = "jetbrains-idea";
+     update-channel = "IntelliJ IDEA RELEASE";
+@@ -373,12 +373,12 @@ in
+ 
+   ruby-mine = buildRubyMine rec {
+     name = "ruby-mine-${version}";
+-    version = "2021.2.3"; /* updated by script */
++    version = "2021.3"; /* updated by script */
+     description = "The Most Intelligent Ruby and Rails IDE";
+     license = lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/ruby/RubyMine-${version}.tar.gz";
+-      sha256 = "0bbq5ya1dxrgaqqqsc4in4rgv7v292hww3bb0vpzwz6dmc2jly1i"; /* updated by script */
++      sha256 = "1vmybxnwyv7wiv3clm857yvzlws0bcza01wx8jm0dbnrzq38dz4d"; /* updated by script */
+     };
+     wmClass = "jetbrains-rubymine";
+     update-channel = "RubyMine RELEASE";
+@@ -386,12 +386,12 @@ in
+ 
+   webstorm = buildWebStorm rec {
+     name = "webstorm-${version}";
+-    version = "2021.2.3"; /* updated by script */
++    version = "2021.3"; /* updated by script */
+     description = "Professional IDE for Web and JavaScript development";
+     license = lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/webstorm/WebStorm-${version}.tar.gz";
+-      sha256 = "0d79x1jz4ymd6cc1n4s3y3n8lb6gw4g0yj6d4qzjlr5c9snx3zdf"; /* updated by script */
++      sha256 = "1llz97r95xrf7yixgbfipg153qikkxziwwhv9dvvi29v7pi1k4ys"; /* updated by script */
+     };
+     wmClass = "jetbrains-webstorm";
+     update-channel = "WebStorm RELEASE";
