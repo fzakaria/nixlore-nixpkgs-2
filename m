@@ -1,15 +1,29 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "arthurl" <arthurl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2021-10-25 -> 2021-11-29
-Date: Tue, 30 Nov 2021 20:57:28 +0000
-Message-ID: <147373.c983014025@nixpkgs.nixlore.dev>
-In-Reply-To: <147373@nixpkgs.nixlore.dev>
-References: <147373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add "Lightweight Music Server" application + service
+Date: Tue, 30 Nov 2021 20:58:02 +0000
+Message-ID: <147408.rc759654399@nixpkgs.nixlore.dev>
+In-Reply-To: <147408.rc759611610@nixpkgs.nixlore.dev>
+References: <147408@nixpkgs.nixlore.dev> <147408.rc759611610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147373#issuecomment-983014025
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147408#discussion_r759654399
+X-GitHub-Login: arthurl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxalica sorry for the delay! I now directly updated to the latest version.
+> diff --git a/pkgs/servers/misc/lms/default.nix b/pkgs/servers/misc/lms/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +       }
+> +      diff --git a/src/lms/main.cpp b/src/lms/main.cpp
+> +      index 98c0cec..b60e26a 100644
+> +      --- a/src/lms/main.cpp
+> +      +++ b/src/lms/main.cpp
+> +      @@ -53,7 +53,7 @@ generateWtConfig(std::string execPath)
+> +       	const std::filesystem::path wtConfigPath {Service<IConfig>::get()->getPath("working-dir") / "wt_config.xml"};
+> +       	const std::filesystem::path wtLogFilePath {Service<IConfig>::get()->getPath("log-file", "/var/log/lms.log")};
+
+Not possible, because I need a reference to the `ffmpeg` and `wt` paths (which is the whole point of the patch).
+
+Or am I missing something..?
