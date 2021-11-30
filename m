@@ -1,23 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: fix cross compilation
-Date: Tue, 30 Nov 2021 18:32:34 +0000
-Message-ID: <147692.rc759555604@nixpkgs.nixlore.dev>
-In-Reply-To: <147692.rc757926354@nixpkgs.nixlore.dev>
-References: <147692@nixpkgs.nixlore.dev> <147692.rc757926354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgphoto2: fix build of all camlibs
+Date: Tue, 30 Nov 2021 18:47:30 +0000
+Message-ID: <147827.c982917849@nixpkgs.nixlore.dev>
+In-Reply-To: <147827@nixpkgs.nixlore.dev>
+References: <147827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147692#discussion_r759555604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147827#issuecomment-982917849
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -51,7 +51,9 @@ stdenv.mkDerivation rec {
->      sha256 = "15iw7982g6vc4jy1l9kk1z9sl5bm1bdbwr74y7nvwjs1nffhig7f";
->    };
->  
-> -  nativeBuildInputs = [ makeWrapper python python.pkgs.sphinx python.pkgs.sphinx_rtd_theme pkg-config flex bison meson ninja ]
-> +  depsBuildBuild = [ buildPackages.stdenv.cc binutils perl python3 python3Packages.sphinx python3Packages.sphinx_rtd_theme ];
-
-`strings` seems to be available in the build even without binutils for me?
+@OfBorg build libgphoto2 pkgsCross.aarch64-multiplatform.libgphoto2
