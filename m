@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell error for minimal haskell project, even though nix-build is fine in aarch64-darwin
-Date: Tue, 30 Nov 2021 01:02:37 +0000
-Message-ID: <147739.c982182359@nixpkgs.nixlore.dev>
-In-Reply-To: <147739@nixpkgs.nixlore.dev>
-References: <147739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grub2: switch to release tarball & fix cross shebang
+Date: Tue, 30 Nov 2021 01:03:53 +0000
+Message-ID: <147560.c982182960@nixpkgs.nixlore.dev>
+In-Reply-To: <147560@nixpkgs.nixlore.dev>
+References: <147560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147739#issuecomment-982182359
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147560#issuecomment-982182960
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should at least be broken in a different way on current `master`, can you retry?
+This probably broke `nixos.tests.installer.separateBoot.x86_64-linux`, therefore blocking unstable-small.
+
+Did you run the installer tests before merging this?
