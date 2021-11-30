@@ -1,12 +1,12 @@
 From: "klDen" <klDen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] beyond-identity: init at 2.45.0-0
-Date: Tue, 30 Nov 2021 21:30:05 +0000
-Message-ID: <146068.rc759674730@nixpkgs.nixlore.dev>
+Date: Tue, 30 Nov 2021 21:36:48 +0000
+Message-ID: <146068.rc759678716@nixpkgs.nixlore.dev>
 In-Reply-To: <146068.rc759575707@nixpkgs.nixlore.dev>
 References: <146068@nixpkgs.nixlore.dev> <146068.rc759575707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146068#discussion_r759674730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146068#discussion_r759678716
 X-GitHub-Login: klDen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ]);
 > +in let beyond-identity = stdenv.mkDerivation {
 
-Do you mean I should inline `libPath = lib.makeLibraryPath(...` ?
+Or to move all the content in the first `let` into the 2nd `let`?
