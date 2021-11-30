@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.5.1 -> 0.6.0
-Date: Tue, 30 Nov 2021 20:25:37 +0000
-Message-ID: <148040.r819520219@nixpkgs.nixlore.dev>
-In-Reply-To: <148040@nixpkgs.nixlore.dev>
-References: <148040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] babashka: 0.6.5 -> 0.6.7
+Date: Tue, 30 Nov 2021 20:26:15 +0000
+Message-ID: <148030.merged.1638303975@nixpkgs.nixlore.dev>
+In-Reply-To: <148030@nixpkgs.nixlore.dev>
+References: <148030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148040#pullrequestreview-819520219
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148030
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+Merged into release-21.11 as 2e0e4c1bd9ea400c8a044c10a1c134bb62b85bc0.
