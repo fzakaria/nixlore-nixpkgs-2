@@ -1,15 +1,28 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems.supported.tier3: add aarch64-darwin
-Date: Tue, 30 Nov 2021 01:24:30 +0000
-Message-ID: <140768.c982193070@nixpkgs.nixlore.dev>
-In-Reply-To: <140768@nixpkgs.nixlore.dev>
-References: <140768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Networkd containers
+Date: Tue, 30 Nov 2021 10:22:20 +0000
+Message-ID: <140669.rc759133139@nixpkgs.nixlore.dev>
+In-Reply-To: <140669.patch.a76c41e55f02@nixpkgs.nixlore.dev>
+References: <140669@nixpkgs.nixlore.dev> <140669.patch.a76c41e55f02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140768#issuecomment-982193070
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669#discussion_r759133139
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think “built by Hydra” is enough to warrant Tier 3. This effectively makes something an expectation we don't currently deliver on: “Most of the popular packages work.”
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+> @@ -161,6 +180,86 @@ sub fingerprintUnit {
+> [...]
+> +    my ($name) = @_;
+> +    if (index($activeContainersOut, $name) != -1) {
+> +        return 1;
+> +    }
+> +    return 0;
+> +}
+> +
+> +my @currentNspawnUnits = glob("/etc/systemd/nspawn/*.nspawn");
+
+Can you try to move new stuff to functions rather than introducing more global variables?
+I think it was a bad idea to not have everything scoped in functions in the first place.
