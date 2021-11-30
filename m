@@ -1,15 +1,25 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: Don't use GitHub API for PR diff.
-Date: Tue, 30 Nov 2021 00:55:49 +0000
-Message-ID: <147625.c982179373@nixpkgs.nixlore.dev>
-In-Reply-To: <147625@nixpkgs.nixlore.dev>
-References: <147625@nixpkgs.nixlore.dev>
+Subject: Re: Package: lifeograph
+Date: Tue, 30 Nov 2021 00:56:12 +0000
+Message-ID: <147943.c982179564@nixpkgs.nixlore.dev>
+In-Reply-To: <147943@nixpkgs.nixlore.dev>
+References: <147943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147625#issuecomment-982179373
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147943#issuecomment-982179564
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was wondering how long it would take until something breaks ...
+Just to be sure, is this working or are there any errors with it?
+
+**EDIT**: Nevermind, just saw it. It builds fine, just need some fixes before going into a PR:
+
+- Avoid using `stdenv.lib`. Import `lib` instead and use it on the meta.
+- The `patches` line is not needed.
+- The license must be `gpl3Only` or `gpl3Plus`.
+- Are you definitely sure it builds for all platforms?
+- You might need to edit the generated `$out/share/applications/net.sourceforge.Lifeograph.desktop` file, specially on the `Exec` parts where you need to point to the application path (`$out/bin`)
+
+When you get that done, then follow the contributing instructions on the Nixpkgs manual, throw the PR and someone will check it for you.
