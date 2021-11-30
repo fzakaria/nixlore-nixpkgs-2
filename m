@@ -1,52 +1,74 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell.compiler.*: assert that host->target == build->target tools
-Date: Tue, 30 Nov 2021 01:56:34 +0000
-Message-ID: <147966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell.compiler.*: use targetCC for hasGold check
+Date: Tue, 30 Nov 2021 01:56:35 +0000
+Message-ID: <147966.patch.19fc2292942c@nixpkgs.nixlore.dev>
+In-Reply-To: <147966@nixpkgs.nixlore.dev>
+References: <147966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147966/commits/19fc2292942cfcb7c07dade739989a64545d812f
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`targetCC` is used to populate the environment variables telling GHC's
-configure script where to find the tools the resulting GHC will use to
-compile and link compilation units. For this the tools passed via
-misleadingly named (i. e. like what would usually be the build/native
-tools) end up in GHC's settings file to be looked up at runtime.
-
-Consequently, these tools need to run on the host platform and not the
-build platform as before with targetCC coming from toolsForTarget. Since
-it is currently impossible to cross-compile GHC in nixpkgs (i. e. the
-build and host platform are always the same), this change doesn't make a
-difference in practice for the moment (and also hasn't caused any build
-failures in the past).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is a bit shorter and more consistent with the rest of the file.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147966
-base-commit: b2e47081059a37d6edbd7f1d89066cb7f640297e
+ pkgs/development/compilers/ghc/8.10.7.nix | 2 +-
+ pkgs/development/compilers/ghc/8.8.4.nix  | 2 +-
+ pkgs/development/compilers/ghc/9.0.1.nix  | 2 +-
+ pkgs/development/compilers/ghc/head.nix   | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index 5be64bebcd4d..49fe3417a442 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -134,7 +134,7 @@ let
+   # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+   useLdGold = targetPlatform.linker == "gold" ||
+-    (targetPlatform.linker == "bfd" && (targetPackages.stdenv.cc.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
++    (targetPlatform.linker == "bfd" && (targetCC.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
+ 
+   # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
+   variantSuffix = lib.concatStrings [
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index ffa2c473eec6..9232eac0ce18 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -142,7 +142,7 @@ let
+   # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+   useLdGold = targetPlatform.linker == "gold" ||
+-    (targetPlatform.linker == "bfd" && (targetPackages.stdenv.cc.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
++    (targetPlatform.linker == "bfd" && (targetCC.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
+ 
+   # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
+   variantSuffix = lib.concatStrings [
+diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
+index d377328692cb..fda5de7c2531 100644
+--- a/pkgs/development/compilers/ghc/9.0.1.nix
++++ b/pkgs/development/compilers/ghc/9.0.1.nix
+@@ -129,7 +129,7 @@ let
+   # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+   useLdGold = targetPlatform.linker == "gold" ||
+-    (targetPlatform.linker == "bfd" && (targetPackages.stdenv.cc.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
++    (targetPlatform.linker == "bfd" && (targetCC.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
+ 
+   # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
+   variantSuffix = lib.concatStrings [
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 537b735b4a21..35e52befe200 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -143,7 +143,7 @@ let
+   # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+   useLdGold = targetPlatform.linker == "gold" ||
+-    (targetPlatform.linker == "bfd" && (targetPackages.stdenv.cc.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
++    (targetPlatform.linker == "bfd" && (targetCC.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
+ 
+   # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
+   variantSuffix = lib.concatStrings [
