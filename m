@@ -1,21 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] haskell.compiler.*: mark as unsupported on aarch64-darwin
-Date: Tue, 30 Nov 2021 02:04:05 +0000
-Message-ID: <147964.r818486294@nixpkgs.nixlore.dev>
-In-Reply-To: <147964@nixpkgs.nixlore.dev>
-References: <147964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ms-dotnettools-csharp: 1.23.15 -> 1.23.16 and add Darwin support
+Date: Tue, 30 Nov 2021 02:10:27 +0000
+Message-ID: <147965.c982213417@nixpkgs.nixlore.dev>
+In-Reply-To: <147965@nixpkgs.nixlore.dev>
+References: <147965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147964#pullrequestreview-818486294
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147965#issuecomment-982213417
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 147965` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This sounds good to me.
+  1 package built:
 
-Also cc @domenkozar since I think he has contributed some of the fixes for aarch64-darwin.
-
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+- vscode-extensions.ms-dotnettools.csharp
