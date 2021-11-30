@@ -1,33 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nfstrace: pull pending upstream inclusion fix for ncurses-6.3
-Date: Tue, 30 Nov 2021 19:08:49 +0000
-Message-ID: <146469.rc759581523@nixpkgs.nixlore.dev>
-In-Reply-To: <146469.patch.568e4f57cee2@nixpkgs.nixlore.dev>
-References: <146469@nixpkgs.nixlore.dev> <146469.patch.568e4f57cee2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ares: init at 126
+Date: Tue, 30 Nov 2021 19:20:00 +0000
+Message-ID: <146443.rc759589010@nixpkgs.nixlore.dev>
+In-Reply-To: <146443.rc758689728@nixpkgs.nixlore.dev>
+References: <146443@nixpkgs.nixlore.dev> <146443.rc758689728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146469#discussion_r759581523
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146443#discussion_r759589010
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/nfstrace/default.nix b/pkgs/tools/networking/nfstrace/default.nix
-> @@ -22,11 +22,22 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/misc/emulators/ares/default.nix b/pkgs/misc/emulators/ares/default.nix
+> @@ -0,0 +1,84 @@
 > [...]
->    ];
->  
->    postPatch = ''
->      substituteInPlace CMakeLists.txt \
->        --replace "-Wno-braced-scalar-init" ""
-> +    # -Wall -Wextra -Werror fails on clang and newer gcc
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace "-Werror" ""
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://ares.dev";
+> +    description = "Open-source multi-system emulator with a focus on accuracy and preservation";
+> +    license = licenses.isc;
+> +    maintainers = with maintainers; [ Madouura ];
 
-```suggestion
-   # -Wall -Wextra -Werror fails on clang and newer gcc
-    substituteInPlace CMakeLists.txt \
-      --replace "-Wno-braced-scalar-init" "" \
-      --replace "-Werror" ""
-```
-We could also do it like this.
+This PR depends on #145199 for that.
