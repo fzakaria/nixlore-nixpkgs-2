@@ -1,27 +1,22 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman: 9.1.4 -> 9.2.0
-Date: Tue, 30 Nov 2021 11:16:06 +0000
-Message-ID: <147845.rc759177297@nixpkgs.nixlore.dev>
-In-Reply-To: <147845.rc759082541@nixpkgs.nixlore.dev>
-References: <147845@nixpkgs.nixlore.dev> <147845.rc759082541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses: Refactor eclipse plugin support to leverage p2
+Date: Tue, 30 Nov 2021 11:18:21 +0000
+Message-ID: <148006.rc759178956@nixpkgs.nixlore.dev>
+In-Reply-To: <148006.patch.c086874451e9@nixpkgs.nixlore.dev>
+References: <148006@nixpkgs.nixlore.dev> <148006.patch.c086874451e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147845#discussion_r759177297
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148006#discussion_r759178956
+X-GitHub-Login: eliasvasylenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
-> @@ -96,10 +127,11 @@ stdenv.mkDerivation rec {
-> [...]
+> diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+> @@ -15,80 +34,123 @@ rec {
 >  
-> +
->    meta = with lib; {
-> -    homepage = "https://www.getpostman.com";
-> +    homepage = "https://www.postman.com/";
->      description = "API Development Environment";
-> -    license = licenses.postman;
-> +    #license = licenses.postman;
+>        passthru = {
+>          isEclipsePlugin = true;
+> +        dependencies = [];
 
-Uncommented in 7eb8b7f484d48e3f3559e1d8a218de073fd98a44 .
+Dependencies are just a list of other plugins (which are of course local p2 repos). When we install our plugins these repos are just added to the set known to the resolver. Not sure if this is an appropriate use of passthru, or if there is a better way to express any of this.
