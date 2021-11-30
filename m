@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gocyclo: Update gocyclo to upstream v0.3.1
-Date: Tue, 30 Nov 2021 21:08:26 +0000
-Message-ID: <145102.r819555519@nixpkgs.nixlore.dev>
-In-Reply-To: <145102@nixpkgs.nixlore.dev>
-References: <145102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolphin-emu-primehack: init at 1.0.5
+Date: Tue, 30 Nov 2021 21:11:40 +0000
+Message-ID: <145199.c983024135@nixpkgs.nixlore.dev>
+In-Reply-To: <145199@nixpkgs.nixlore.dev>
+References: <145199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145102#pullrequestreview-819555519
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145199#issuecomment-983024135
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Just a few easy things to address please.
+Did some general cleanup.
