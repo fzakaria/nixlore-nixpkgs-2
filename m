@@ -1,30 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test octoprint component
-Date: Tue, 30 Nov 2021 19:21:31 +0000
-Message-ID: <148050.patch.1445fca5d67e@nixpkgs.nixlore.dev>
-In-Reply-To: <148050@nixpkgs.nixlore.dev>
-References: <148050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] warzone2100: 4.2.2 -> 4.2.3
+Date: Tue, 30 Nov 2021 19:25:22 +0000
+Message-ID: <148032.r819463833@nixpkgs.nixlore.dev>
+In-Reply-To: <148032@nixpkgs.nixlore.dev>
+References: <148032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148050/commits/1445fca5d67e63c4a1ba116de42d1693e04e7ccb
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148032#pullrequestreview-819463833
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 9d6618452e6a..bad96cf62570 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -556,6 +556,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "number"
-     "nws"
-     "nx584"
-+    "octoprint"
-     "omnilogic"
-     "onboarding"
-     "ondilo_ico"
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
