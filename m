@@ -1,24 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udisks2 - 2.8.4 -> 2.9.4
-Date: Tue, 30 Nov 2021 19:58:54 +0000
-Message-ID: <147606.rc759615765@nixpkgs.nixlore.dev>
-In-Reply-To: <147606.patch.5750281892f2@nixpkgs.nixlore.dev>
-References: <147606@nixpkgs.nixlore.dev> <147606.patch.5750281892f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsMacport: fix aarch64-darwin
+Date: Tue, 30 Nov 2021 20:00:01 +0000
+Message-ID: <147603.rc759616569@nixpkgs.nixlore.dev>
+In-Reply-To: <147603.patch.f2ced99ef8c3@nixpkgs.nixlore.dev>
+References: <147603@nixpkgs.nixlore.dev> <147603.patch.f2ced99ef8c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147606#discussion_r759615765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147603#discussion_r759616569
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
-> @@ -37,17 +37,11 @@ stdenv.mkDerivation rec {
->          xfsprogs ntfs3g parted util-linux
->        ];
->      })
-> -
-> -    # Fix tests: https://github.com/storaged-project/udisks/issues/724
-> -    (fetchpatch {
+> diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
+> @@ -33,17 +33,19 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ ncurses libxml2 gnutls texinfo gettext jansson
+>      AppKit Carbon Cocoa IOKit OSAKit Quartz QuartzCore WebKit
+>      ImageCaptureCore GSS ImageIO   # may be optional
+> -  ];
+> +  ] ++ lib.optionals stdenv.isAarch64 [ UniformTypeIdentifiers sigtool ];
 
-Please remove the unused fetchpatch from inputs.
+sigtool is executed on the build machine, right? Then it needs to go to nativeBuildInputs.
