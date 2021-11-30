@@ -1,17 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python unstable 2021-11-25
-Date: Tue, 30 Nov 2021 01:03:31 +0000
-Message-ID: <147426.c982182763@nixpkgs.nixlore.dev>
-In-Reply-To: <147426@nixpkgs.nixlore.dev>
-References: <147426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] [21.11] Pantheon 6.0.4
+Date: Tue, 30 Nov 2021 01:36:09 +0000
+Message-ID: <147369.c982198065@nixpkgs.nixlore.dev>
+In-Reply-To: <147369@nixpkgs.nixlore.dev>
+References: <147369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147426#issuecomment-982182763
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147369#issuecomment-982198065
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/runs/4360946550?check_suite_focus=true
+Upstream release announcement
+https://blog.elementary.io/elementary-os-6-odin-updates-november-2021/
 
-Sorry about the spurious output in addition to the correct whitespace error in the editorconfig check , it's since been reverted.
+ppa:elementary-os/stable
+https://launchpad.net/%7Eelementary-os/+archive/ubuntu/stable/+index?field.series_filter=focal
+
+Status of the last PR that targets master
+https://nixpk.gs/pr-tracker.html?pr=147963
