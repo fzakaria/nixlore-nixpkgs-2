@@ -1,8 +1,8 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_vala:_0.54.2_=E2=86=92_0.54.3?=
-Date: Tue, 30 Nov 2021 08:02:35 +0000
-Message-ID: <146766.reopened.1638259355@nixpkgs.nixlore.dev>
+Date: Tue, 30 Nov 2021 09:06:33 +0000
+Message-ID: <146766.merged.1638263193@nixpkgs.nixlore.dev>
 In-Reply-To: <146766@nixpkgs.nixlore.dev>
 References: <146766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging as a067bc37752aba909d70c21dee9635233366eda4.
