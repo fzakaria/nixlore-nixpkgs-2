@@ -1,27 +1,22 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikit-misc: init at 0.1.4
-Date: Mon, 29 Nov 2021 03:19:21 +0000
-Message-ID: <137464.rc758014144@nixpkgs.nixlore.dev>
-In-Reply-To: <137464.rc750523247@nixpkgs.nixlore.dev>
-References: <137464@nixpkgs.nixlore.dev> <137464.rc750523247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: Fix compilation on aarch64-darwin
+Date: Tue, 30 Nov 2021 14:04:52 +0000
+Message-ID: <137512.rc759309686@nixpkgs.nixlore.dev>
+In-Reply-To: <137512.patch.981685745887@nixpkgs.nixlore.dev>
+References: <137512@nixpkgs.nixlore.dev> <137512.patch.981685745887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137464#discussion_r758014144
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137512#discussion_r759309686
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-misc/default.nix b/pkgs/development/python-modules/scikit-misc/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    sha256 = "1h8lxyazvq3b2c8blj131zn8wkbzjb8ynpr2a7yaanblfsbzdv92";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace pytest.ini --replace "--cov --cov-report=xml" ""
-> +  '';
-> +
-> +  nativeBuildInputs = [ cython gfortran numpy ];
+> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+> @@ -5,6 +5,7 @@
+>    lcms2,
+>    installShellFiles,
+>    dbus,
+> +  darwin,
 
-Just to clarify: would you prefer to see numpy removed from `nativeBuildInputs` and put in `propagatedBuildInputs` instead?
+Most packages have UserNotifications as input, which defaults to null, and in the all-packages.nix the test if available is done. Any reason to not do that here?
