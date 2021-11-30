@@ -1,15 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pmeiyu" <pmeiyu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vengi-tools: init at 0.0.14
-Date: Mon, 29 Nov 2021 22:21:55 +0000
-Message-ID: <146902.c982077735@nixpkgs.nixlore.dev>
-In-Reply-To: <146902@nixpkgs.nixlore.dev>
-References: <146902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add webdav-server-rs
+Date: Tue, 30 Nov 2021 01:07:09 +0000
+Message-ID: <146965.c982184636@nixpkgs.nixlore.dev>
+In-Reply-To: <146965@nixpkgs.nixlore.dev>
+References: <146965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146902#issuecomment-982077735
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146965#issuecomment-982184636
+X-GitHub-Login: pmeiyu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #147946 for `release-21.11`.
+> Why are we no longer using dynamic users?
+
+1. Because this program actively detects if it is running in root account when it starts and uses that privilege to switch to respective unix user when a user logs in.
+Even if it's granted the CAP_SETUID and CAP_SETGID capability, its self detection still fails on start.  This should be fixed by upstream developer. 
+
+2. WebDAV files should be easily accessible by system user. It's easier to grant read/write permissions to system users if we use a special webdav user rather than dynamic user.
