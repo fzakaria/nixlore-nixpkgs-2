@@ -1,86 +1,82 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.schemtics: init at 2.1.1
-Date: Tue, 30 Nov 2021 22:53:44 +0000
-Message-ID: <148084.patch.25d6ed18233e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.terraformpy: init at 1.3.1
+Date: Tue, 30 Nov 2021 22:53:45 +0000
+Message-ID: <148084.patch.53300d164357@nixpkgs.nixlore.dev>
 In-Reply-To: <148084@nixpkgs.nixlore.dev>
 References: <148084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148084/commits/25d6ed18233ec25585ad5e4126eab01c3dd0c933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148084/commits/53300d1643572b207ca4aece8ceacfe1c3f0ddfd
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/schematics/default.nix     | 47 +++++++++++++++++++
+ .../python-modules/terraformpy/default.nix    | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/schematics/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/terraformpy/default.nix
 
-diff --git a/pkgs/development/python-modules/schematics/default.nix b/pkgs/development/python-modules/schematics/default.nix
+diff --git a/pkgs/development/python-modules/terraformpy/default.nix b/pkgs/development/python-modules/terraformpy/default.nix
 new file mode 100644
-index 000000000000..2ca8511a96ea
+index 000000000000..1a11ac75893a
 --- /dev/null
-+++ b/pkgs/development/python-modules/schematics/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/terraformpy/default.nix
+@@ -0,0 +1,43 @@
 +{ lib,
 +  fetchFromGitHub,
 +  buildPythonPackage,
-+  pytest-runner,
-+  pytestCheckHook,
-+  python-dateutil,
-+  pymongo,
-+  mock,
-+  coverage
++  schematics,
++  six,
++  pytest,
++  pytest-mock,
++  pytest-cov,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "schematics";
-+  version = "2.1.1";
++  pname = "terraformpy";
++  version = "1.3.1";
 +
 +  src = fetchFromGitHub {
-+    owner = pname;
++    owner = "NerdWalletOSS";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "sha256-jclKcX/4QbRCuWKdKq97Wo3q10Rbkt7/R8AJQTwnwVk=";
++    sha256 = "sha256-cm7t2H7g01cptNspgTr3NI8Fk1ryWEUwdGnLZC1cN6A=";
 +  };
 +
-+  nativeBuildInputs = [
-+    pytest-runner
++  propagatedBuildInputs = [
++    six
++    schematics
 +  ];
 +
 +  checkInputs = [
-+    pytestCheckHook
-+    python-dateutil
-+    pymongo
-+    mock
-+    coverage
++    pytest
++    pytest-cov
++    pytest-mock
 +  ];
 +
-+  # mo_installer is not maintained and not required for running this
-+  # package
-+  postPatch = ''
-+    substituteInPlace setup.py --replace "'mo_installer'," ""
++  checkPhase = ''
++    pytest
 +  '';
 +
 +  meta = with lib; {
-+    description = "Python Data Structures for Humans";
-+    homepage = "https://github.com/schematics/schematics";
-+    license = licenses.bsd3;
++    description = "Terraformpy is a library and command line tool to supercharge your Terraform configs using a full fledged Python environment";
++    homepage = "https://github.com/NerdWalletOSS/terraformpy";
++    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 40e0c5b44ff8..7fbfaf900c21 100644
+index 7fbfaf900c21..d1f4818f6649 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8534,6 +8534,8 @@ in {
+@@ -9365,6 +9365,8 @@ in {
  
-   schema-salad = callPackage ../development/python-modules/schema-salad { };
+   tern = callPackage ../development/python-modules/tern { };
  
-+  schematics = callPackage ../development/python-modules/schematics { };
++  terraformpy = callPackage ../development/python-modules/terraformpy { };
 +
-   schiene = callPackage ../development/python-modules/schiene { };
+   tesla-wall-connector = callPackage ../development/python-modules/tesla-wall-connector { };
  
-   scikit-bio = callPackage ../development/python-modules/scikit-bio { };
+   teslajsonpy = callPackage ../development/python-modules/teslajsonpy { };
