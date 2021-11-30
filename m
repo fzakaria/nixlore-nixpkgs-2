@@ -1,53 +1,22 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.lablgtk-extras:_disable_for_OCaml_?= =?utf-8?q?=E2=89=A5_4.13?=
-Date: Tue, 30 Nov 2021 19:50:20 +0000
-Message-ID: <148053.patch.bf826b2f981b@nixpkgs.nixlore.dev>
-In-Reply-To: <148053@nixpkgs.nixlore.dev>
-References: <148053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns-admin: fix and add module
+Date: Tue, 30 Nov 2021 19:51:13 +0000
+Message-ID: <147714.rc759610376@nixpkgs.nixlore.dev>
+In-Reply-To: <147714.rc759569487@nixpkgs.nixlore.dev>
+References: <147714@nixpkgs.nixlore.dev> <147714.rc759569487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148053/commits/bf826b2f981b7bd64fa4c0d26206a3f66aafe869
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147714#discussion_r759610376
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/lablgtk-extras/default.nix       | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/networking/powerdns-admin/default.nix b/pkgs/applications/networking/powerdns-admin/default.nix
+> @@ -91,6 +91,7 @@ in stdenv.mkDerivation rec {
+>  
+>    postPatch = ''
+>      rm -r powerdnsadmin/static powerdnsadmin/assets.py
+> +    sed -i "s/id:/'id':/" migrations/versions/787bdba9e147_init_db.py
 
-diff --git a/pkgs/development/ocaml-modules/lablgtk-extras/default.nix b/pkgs/development/ocaml-modules/lablgtk-extras/default.nix
-index 3cd13b2c4d6c..373e5ded952a 100644
---- a/pkgs/development/ocaml-modules/lablgtk-extras/default.nix
-+++ b/pkgs/development/ocaml-modules/lablgtk-extras/default.nix
-@@ -1,11 +1,15 @@
--{ stdenv, lib, fetchFromGitHub, ocaml, findlib, camlp4, config-file, lablgtk, xmlm }:
-+{ stdenv, lib, fetchFromGitLab, ocaml, findlib, camlp4, config-file, lablgtk, xmlm }:
- 
--assert lib.versionAtLeast (lib.getVersion ocaml) "4.02";
-+if !lib.versionAtLeast ocaml.version "4.02"
-+|| lib.versionAtLeast ocaml.version "4.13"
-+then throw "lablgtk-extras is not available for OCaml ${ocaml.version}"
-+else
- 
- stdenv.mkDerivation rec {
-   version = "1.6";
-   name = "ocaml${ocaml.version}-lablgtk-extras-${version}";
--  src = fetchFromGitHub {
-+  src = fetchFromGitLab {
-+    domain = "framagit.org";
-     owner = "zoggy";
-     repo = "lablgtk-extras";
-     rev = "release-${version}";
-@@ -18,9 +22,9 @@ stdenv.mkDerivation rec {
-   createFindlibDestdir = true;
- 
-   meta = {
--    platforms = ocaml.meta.platforms or [];
-+    inherit (ocaml.meta) platforms;
-     maintainers = with lib.maintainers; [ vbgl ];
--    homepage = "http://gtk-extras.forge.ocamlcore.org/";
-+    homepage = "https://framagit.org/zoggy/lablgtk-extras/";
-     description = "A collection of libraries and modules useful when developing OCaml/LablGtk2 applications";
-     license = lib.licenses.lgpl2Plus;
-   };
+Without this patch, running the migration fails with a `TypeError: '<' not supported between instances of 'str' and 'builtin_function_or_method'` because `id` is a function instead of a string.
