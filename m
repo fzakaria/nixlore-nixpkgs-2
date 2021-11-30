@@ -1,27 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beyond-identity: init at 2.45.0-0
-Date: Tue, 30 Nov 2021 19:02:49 +0000
-Message-ID: <146068.rc759577503@nixpkgs.nixlore.dev>
-In-Reply-To: <146068.patch.fa93595ccb7c@nixpkgs.nixlore.dev>
-References: <146068@nixpkgs.nixlore.dev> <146068.patch.fa93595ccb7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nfstrace: pull pending upstream inclusion fix for ncurses-6.3
+Date: Tue, 30 Nov 2021 19:08:49 +0000
+Message-ID: <146469.rc759581523@nixpkgs.nixlore.dev>
+In-Reply-To: <146469.patch.568e4f57cee2@nixpkgs.nixlore.dev>
+References: <146469@nixpkgs.nixlore.dev> <146469.patch.568e4f57cee2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146068#discussion_r759577503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146469#discussion_r759581523
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/beyond-identity/default.nix b/pkgs/tools/security/beyond-identity/default.nix
-> @@ -0,0 +1,99 @@
+> diff --git a/pkgs/tools/networking/nfstrace/default.nix b/pkgs/tools/networking/nfstrace/default.nix
+> @@ -22,11 +22,22 @@ stdenv.mkDerivation rec {
 > [...]
-> +     ${polkit_gnome}/libexec/polkit-gnome-authentication-agent-1 2>/dev/null || true
-> +   '';
-> +
-> +   extraInstallCommands = ''
-> +     ln -s ${beyond-identity}/share $out
-> +   '';
-> +
-> +   runScript = "beyond-identity";
+>    ];
+>  
+>    postPatch = ''
+>      substituteInPlace CMakeLists.txt \
+>        --replace "-Wno-braced-scalar-init" ""
+> +    # -Wall -Wextra -Werror fails on clang and newer gcc
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace "-Werror" ""
 
-I think we want to inherit meta, too.
+```suggestion
+   # -Wall -Wextra -Werror fails on clang and newer gcc
+    substituteInPlace CMakeLists.txt \
+      --replace "-Wno-braced-scalar-init" "" \
+      --replace "-Werror" ""
+```
+We could also do it like this.
