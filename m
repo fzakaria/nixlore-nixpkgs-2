@@ -1,15 +1,26 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: update user and group descriptions
-Date: Tue, 30 Nov 2021 18:31:36 +0000
-Message-ID: <148043.c982906668@nixpkgs.nixlore.dev>
-In-Reply-To: <148043@nixpkgs.nixlore.dev>
-References: <148043@nixpkgs.nixlore.dev>
+Subject: Re: using magic-wormhole gives "ZIP does not support timestamps before 1980"
+Date: Tue, 30 Nov 2021 18:32:04 +0000
+Message-ID: <147840.c982906992@nixpkgs.nixlore.dev>
+In-Reply-To: <147840@nixpkgs.nixlore.dev>
+References: <147840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148043#issuecomment-982906668
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147840#issuecomment-982906992
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sounds like a good idea, but if this text shows up in many places we'd prefer it be encapsulated similar to `mkEnableOption`. text looks fine, having it as an explicit note that grabs attention when skimming the description seems appropriate too
+@teto which version of nixpkgs are you running the program from?
+
+Running this from master, I can't repro:
+
+```
+❯ nix run github:nixos/nixpkgs#magic-wormhole -- send ~/foo.json 
+Sending 892 Bytes file named 'foo.json'
+Wormhole code is: 95-fascinate-apple
+On the other computer, please run:
+
+wormhole receive 95-fascinate-apple
+```
