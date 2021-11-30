@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-kwin-decoration: init at 20211028
-Date: Tue, 30 Nov 2021 17:28:23 +0000
-Message-ID: <147002.rc759506471@nixpkgs.nixlore.dev>
-In-Reply-To: <147002.patch.6b885cf4008e@nixpkgs.nixlore.dev>
-References: <147002@nixpkgs.nixlore.dev> <147002.patch.6b885cf4008e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_neard:_0.16_=E2=86=92_0.18?=
+Date: Tue, 30 Nov 2021 17:28:49 +0000
+Message-ID: <147005.rc759506824@nixpkgs.nixlore.dev>
+In-Reply-To: <147005.patch.32c2b49a404b@nixpkgs.nixlore.dev>
+References: <147005@nixpkgs.nixlore.dev> <147005.patch.32c2b49a404b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147002#discussion_r759506471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147005#discussion_r759506824
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/material-kwin-decoration/default.nix b/pkgs/data/themes/material-kwin-decoration/default.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/servers/neard/default.nix b/pkgs/servers/neard/default.nix
+> @@ -1,26 +1,63 @@
 > [...]
-> +, kwindowsystem
-> +, kiconthemes
-> +, kwayland
-> +}:
+> +    glib
+> +    dbus
+> +    libnl
+> +  ] ++ (with python2Packages; [
+> +    python
+> +  ]);
 > +
-> +mkDerivation rec {
-> +  pname = "material-kwin-decoration";
-> +  version = "20211028";
+> +  pythonPath = with python2Packages; [
 
-```suggestion
-  version = "unstable-2021-10-28";
-```
+Can we use python3 here?
