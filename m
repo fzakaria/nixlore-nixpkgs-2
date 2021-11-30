@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.11]: fix useFlake in nix-direnv
-Date: Tue, 30 Nov 2021 12:02:56 +0000
-Message-ID: <147998.r818934046@nixpkgs.nixlore.dev>
-In-Reply-To: <147998@nixpkgs.nixlore.dev>
-References: <147998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi: 1.7.0 -> 1.7.1, init rofi-wayland at 1.7.1-wayland1
+Date: Tue, 30 Nov 2021 12:08:38 +0000
+Message-ID: <147758.c982575526@nixpkgs.nixlore.dev>
+In-Reply-To: <147758@nixpkgs.nixlore.dev>
+References: <147758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147998#pullrequestreview-818934046
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147758#issuecomment-982575526
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+I tend to agree with you..
+Would prefer a 3rd-party opinion, for next times if I have doubts like this.
+Maybe @SuperSandro2000 ?
