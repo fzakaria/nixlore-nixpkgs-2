@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suricata: 6.0.3 -> 6.0.4
-Date: Tue, 30 Nov 2021 22:30:16 +0000
-Message-ID: <147598.c983077835@nixpkgs.nixlore.dev>
-In-Reply-To: <147598@nixpkgs.nixlore.dev>
-References: <147598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/github-runner: `!` for `ExecStartPre=`, always clean up token
+Date: Tue, 30 Nov 2021 22:34:54 +0000
+Message-ID: <148047.c983081012@nixpkgs.nixlore.dev>
+In-Reply-To: <148047@nixpkgs.nixlore.dev>
+References: <148047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147598#issuecomment-983077835
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148047#issuecomment-983081012
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #148081 for `release-21.11`.
+Yes, same issue, thanks for checking the PR so quickly!
+
+I guess I got excited about the `!` prefix too earlier; it doesn't do what I thought it would. Closing. I'm going to implement another approach.
