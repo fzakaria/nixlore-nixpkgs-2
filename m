@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/caddy: introduce several new options
-Date: Tue, 30 Nov 2021 04:27:10 +0000
-Message-ID: <147973.rc758921756@nixpkgs.nixlore.dev>
+Date: Tue, 30 Nov 2021 04:28:47 +0000
+Message-ID: <147973.rc758922224@nixpkgs.nixlore.dev>
 In-Reply-To: <147973.rc758917610@nixpkgs.nixlore.dev>
 References: <147973@nixpkgs.nixlore.dev> <147973.rc758917610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147973#discussion_r758921756
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147973#discussion_r758922224
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > 
 > +        ExecStartPre = "${cfg.package}/bin/caddy validate --config ${cfg.configFile} --adapter ${cfg.adapter}";
 
-No, I believe we cannot. Too many potential references to artifacts outside the nix store, and what if you're building this on a different architecture?
+how about checking at build time when building for the same arch, at runtime when building for a different one?
