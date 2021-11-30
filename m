@@ -1,27 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkg-config: always pass --static in static builds
-Date: Tue, 30 Nov 2021 00:08:54 +0000
-Message-ID: <147958.rc758830864@nixpkgs.nixlore.dev>
-In-Reply-To: <147958.patch.b0b727901cfb@nixpkgs.nixlore.dev>
-References: <147958@nixpkgs.nixlore.dev> <147958.patch.b0b727901cfb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgphoto2: fix build of all camlibs
+Date: Tue, 30 Nov 2021 00:08:59 +0000
+Message-ID: <147827.c982147801@nixpkgs.nixlore.dev>
+In-Reply-To: <147827@nixpkgs.nixlore.dev>
+References: <147827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147958#discussion_r758830864
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147827#issuecomment-982147801
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh b/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh
-> @@ -12,10 +12,12 @@ if [ -z "${NIX_PKG_CONFIG_WRAPPER_FLAGS_SET_@suffixSalt@:-}" ]; then
-> [...]
-> +set -- "$@" @addFlags@
-> +
->  if (( ${#role_suffixes[@]} > 0 )); then
->      # replace env var with nix-modified one
->      PKG_CONFIG_PATH=$PKG_CONFIG_PATH_@suffixSalt@ exec @prog@ "$@"
->  else
-> -    # pkg-config isn't a bonafied dependency so ignore setup hook entirely
-> +    # pkg-config isn't a bona fide dependency so ignore setup hook entirely
-
-:blush: thanks
+Looks good!  Could you please add `pkg-config` to `nativeBuildInputs`, so that these new dependencies will be picked up when cross compiling?  Thanks!
