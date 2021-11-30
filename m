@@ -1,38 +1,106 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: 2.3.1 -> 2.4.0
-Date: Tue, 30 Nov 2021 10:08:06 +0000
-Message-ID: <147999.patch.244d4c31c472@nixpkgs.nixlore.dev>
-In-Reply-To: <147999@nixpkgs.nixlore.dev>
-References: <147999@nixpkgs.nixlore.dev>
+Subject: Alacritty does not start when using nvidia Wayland
+Date: Tue, 30 Nov 2021 10:09:05 +0000
+Message-ID: <148000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147999/commits/244d4c31c4724381564bacc549e289ec28f17354
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148000
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ba4c80bcec1bdff0a517aed5bca206684208b167)
----
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index d245e7035a46..e92815476676 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -31,12 +31,12 @@ let
- 
- in mkDerivationWith python3Packages.buildPythonApplication rec {
-   pname = "qutebrowser";
--  version = "2.3.1";
-+  version = "2.4.0";
- 
-   # the release tarballs are different from the git checkout!
-   src = fetchurl {
-     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "05n64mw9lzzxpxr7lhakbkm9ir3x8p0rwk6vbbg01aqg5iaanyj0";
-+    sha256 = "8s2auxTrq/ljBXOy+4RHvhkod3h9xOOWThtV9yqFkuw=";
-   };
- 
-   # Needs tox
+```shell
+❯ $ alacritty
+  Created log file at "/tmp/Alacritty-8555.log"
+  [2021-11-30 11:02:23.470712958] [ERROR] [alacritty] Alacritty encountered an unrecoverable error:
+
+  Error creating GL context; eglCreateWindowSurface failed
+```
+
+### Steps To Reproduce
+
+Here's my configuration:
+
+```nix
+{
+  programs.xwayland.enable = true;     
+  services.xserver = {                 
+    enable = true;                     
+    videoDrivers = [ "nvidia" ];                                               
+                                                                               
+    displayManager = {                                                         
+      gdm = {                                                                  
+        enable = true;                 
+        nvidiaWayland = true;          
+      };                                                                       
+    };                
+                                                                               
+    desktopManager = {                                                         
+      gnome = {                                                                
+        enable = true;                                                         
+      };                                                                       
+    };                                                                         
+  };
+} 
+```
+
+
+### Additional context
+
+For what it's worth, some related files:
+
+```shell
+$ tree /etc/egl/
+/etc/egl/
+└── egl_external_platform.d -> /etc/static/egl/egl_external_platform.d
+
+1 directory, 0 files
+$ tree /etc/egl/egl_external_platform.d/
+/etc/egl/egl_external_platform.d/
+├── 10_nvidia_wayland.json
+└── 15_nvidia_gbm.json
+
+0 directories, 2 files
+$ cat /etc/egl/egl_external_platform.d/1*
+{
+    "file_format_version" : "1.0.0",
+    "ICD" : {
+        "library_path" : "/nix/store/7y1q853c1dm0fhiqa3hqr7w050s4n6zw-nvidia-x11-495.44-5.15.4/lib/libnvidia-egl-wayland.so.1"
+    }
+}
+{
+        "file_format_version" : "1.0.0",
+        "ICD" : {
+                "library_path" : "/nix/store/7y1q853c1dm0fhiqa3hqr7w050s4n6zw-nvidia-x11-495.44-5.15.4/lib/libnvidia-egl-gbm.so.1"
+        }
+}
+```
+
+### Notify maintainers
+@colemickens I'm pinging you since you worked on https://github.com/NixOS/nixpkgs/pull/139354 which seems quite relevant
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.4, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5pre20211126_55275fc`
+ - channels(tifa): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+**I'm using Flakes** to configure my system and my system is using `nixpkgs-unstable` at `f366af7a1b3891d9370091ab03150d3a6ee138fa` which includes the most recent EGL related fixes.
+
+Alacritty is at version `0.9.0`.
+
+There are open issues about this in the Alacritty repository https://github.com/alacritty/alacritty/issues/1269 which leads to https://github.com/rust-windowing/glutin/issues/1188 and it seems that https://github.com/NVIDIA/egl-wayland/commit/2eb4628d64a8297fb4c08aa796fdf33ff54a670f is a fix for this (?) but I'm lost as to whether how many projects need to be updated to incorporate this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148000
