@@ -1,26 +1,17 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package: ilua, nice interactive Lua (as a Jupyter kernel)
-Date: Tue, 30 Nov 2021 12:32:24 +0000
-Message-ID: <148008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Vscode/vscodium add use wayland
+Date: Tue, 30 Nov 2021 12:32:47 +0000
+Message-ID: <147945.c982593688@nixpkgs.nixlore.dev>
+In-Reply-To: <147945@nixpkgs.nixlore.dev>
+References: <147945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148008
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147945#issuecomment-982593688
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Portable Lua kernel for Jupyter
-![image](https://raw.githubusercontent.com/guysv/ilua/955d8fafa2dfbf0e076e3b38dc9f5327aa9960c9/demo.gif)
+> Doesn't this conflict with #147557?
 
-
-**Metadata**
-
-* homepage URL: https://github.com/guysv/ilua
-* source URL: https://github.com/guysv/ilua
-* license: gplv2
-* platforms: same & python & lua I think
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/148008
+They both solve the same goal, and we probably only need one of the two. Which one it should be is probably a matter of discussion between Wayland users, @TilCreator @wmertens ?
