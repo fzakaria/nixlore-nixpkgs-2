@@ -1,27 +1,26 @@
-From: "merspieler" <merspieler@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package: lifeograph
-Date: Tue, 30 Nov 2021 12:18:02 +0000
-Message-ID: <147943.c982582313@nixpkgs.nixlore.dev>
-In-Reply-To: <147943@nixpkgs.nixlore.dev>
-References: <147943@nixpkgs.nixlore.dev>
+Subject: Package: ilua, nice interactive Lua (as a Jupyter kernel)
+Date: Tue, 30 Nov 2021 12:32:24 +0000
+Message-ID: <148008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147943#issuecomment-982582313
-X-GitHub-Login: merspieler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148008
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Points 1 through 3 I've changed above.
+**Project description**
+Portable Lua kernel for Jupyter
+![image](https://raw.githubusercontent.com/guysv/ilua/955d8fafa2dfbf0e076e3b38dc9f5327aa9960c9/demo.gif)
 
-> Are you definitely sure it builds for all platforms?
 
-idk... I've just copy pasted another package and made it working... I'm a newbie so I've got no clue about some of that stuff...
+**Metadata**
 
-> You might need to edit the generated $out/share/applications/net.sourceforge.Lifeograph.desktop file, specially on the Exec parts where you need to point to the application path ($out/bin)
+* homepage URL: https://github.com/guysv/ilua
+* source URL: https://github.com/guysv/ilua
+* license: gplv2
+* platforms: same & python & lua I think
 
-How would I do that?
-
-> When you get that done, then follow the contributing instructions on the Nixpkgs manual, throw the PR and someone will check it for you.
-
-Well... I was recommended to just open an issue instead of a PR... my main concern is the maintainer part... I don't want to maintain this... I just wanted to make it available to others in case someone looks for it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148008
