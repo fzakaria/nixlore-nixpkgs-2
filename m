@@ -1,20 +1,52 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] vowpalwabbit: fix build
-Date: Tue, 30 Nov 2021 20:19:27 +0000
-Message-ID: <148056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vowpalwabbit: fix build
+Date: Tue, 30 Nov 2021 20:19:28 +0000
+Message-ID: <148056.patch.531dae6532c9@nixpkgs.nixlore.dev>
+In-Reply-To: <148056@nixpkgs.nixlore.dev>
+References: <148056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148056/commits/531dae6532c9f98d6ee4165b8695b4c120aabf60
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #147635.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 9c431b8569e0c046b1a1709dfae04dabbca2ef8e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148056
-base-commit: f1d1b6b55abe7ea46c6a559f4c6a6c6b0c5a1471
+ .../python-modules/vowpalwabbit/default.nix         | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/vowpalwabbit/default.nix b/pkgs/development/python-modules/vowpalwabbit/default.nix
+index 4cd6fb1128cd..2f950ecd6c44 100644
+--- a/pkgs/development/python-modules/vowpalwabbit/default.nix
++++ b/pkgs/development/python-modules/vowpalwabbit/default.nix
+@@ -10,7 +10,11 @@
+ , pygments
+ , numpy
+ , scipy
+-, scikit-learn }:
++, scikit-learn
++, spdlog
++, fmt
++, rapidjson
++}:
+ 
+ buildPythonPackage rec {
+   pname = "vowpalwabbit";
+@@ -31,8 +35,15 @@ buildPythonPackage rec {
+     pygments
+     python.pkgs.boost
+     zlib.dev
++    spdlog
++    fmt
++    rapidjson
+   ];
+ 
++  # As we disable configure via cmake, pass explicit global options to enable
++  # spdlog and fmt packages
++  setupPyGlobalFlags = [ "--cmake-options=\"-DSPDLOG_SYS_DEP=ON;-DFMT_SYS_DEP=ON\"" ];
++
+   propagatedBuildInputs = [
+     numpy
+     scikit-learn
