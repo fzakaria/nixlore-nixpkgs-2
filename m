@@ -1,27 +1,15 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetrio-desktop: init at 8.0.0
-Date: Tue, 30 Nov 2021 19:59:00 +0000
-Message-ID: <146940.rc759615830@nixpkgs.nixlore.dev>
-In-Reply-To: <146940.rc759589640@nixpkgs.nixlore.dev>
-References: <146940@nixpkgs.nixlore.dev> <146940.rc759589640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ell: 0.45 -> 0.46; iwd: 1.19 -> 1.20
+Date: Tue, 30 Nov 2021 20:14:20 +0000
+Message-ID: <146993.c982983853@nixpkgs.nixlore.dev>
+In-Reply-To: <146993@nixpkgs.nixlore.dev>
+References: <146993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146940#discussion_r759615830
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146993#issuecomment-982983853
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/tetrio-desktop/default.nix b/pkgs/games/tetrio-desktop/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    autoPatchelfHook
-> +    cups
-> +    libX11
-> +    libXScrnSaver
-> +    libXtst
-> +    mesa
-> +    nss
-> +    wrapGAppsHook
-
-I'll check
+Please target staging.
