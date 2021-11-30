@@ -1,21 +1,26 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-runner fails to restart after reboot
-Date: Tue, 30 Nov 2021 17:46:04 +0000
-Message-ID: <148024.c982871320@nixpkgs.nixlore.dev>
-In-Reply-To: <148024@nixpkgs.nixlore.dev>
-References: <148024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cppe, python3Packages.cppe: fix build with clang
+Date: Tue, 30 Nov 2021 17:47:03 +0000
+Message-ID: <147935.rc759521248@nixpkgs.nixlore.dev>
+In-Reply-To: <147935.rc759437379@nixpkgs.nixlore.dev>
+References: <147935@nixpkgs.nixlore.dev> <147935.rc759437379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148024#issuecomment-982871320
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147935#discussion_r759521248
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for raising this. I guess I ran into this as well already but didn't give it too much thought. Now, after reading systemd.service(5) again, I believe we should prefix `ExecStartPre` with `!` instead of `+`:
+> diff --git a/pkgs/development/python-modules/cppe/default.nix b/pkgs/development/python-modules/cppe/default.nix
+> @@ -31,7 +33,12 @@ buildPythonPackage rec {
+>  
+>    dontUseCmakeConfigure = true;
+>  
+> -  buildInputs = [ pybind11 ];
+> +  buildInputs = [ pybind11 ]
+> +    ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
+> +
+> +  NIX_CFLAGS_LINK = lib.optional stdenv.cc.isClang "-lomp";
 
-> Similar to the "+" character discussed above this permits invoking command lines with elevated privileges. However, unlike "+" the "!" character exclusively alters the effect of User=, Group= and SupplementaryGroups=, i.e. only the stanzas that affect user and group credentials. Note that this setting may be combined with DynamicUser=, in which case a dynamic user/group pair is allocated before the command is invoked, but credential changing is left to the executed process itself.
-
-I'm not sure that's really the issue but it seems like the user/group (`DynamicUser=`) is not always set up when systemd runs `ExecStartPre=`. It appears `!` would make sure they exist. 
-
-I'm going to open a PR. Regardless of fixing this issue (which I hope it does), it makes sense to use `!` instead of `+`.
+That is such a good question.
