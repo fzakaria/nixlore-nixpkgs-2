@@ -1,44 +1,80 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mxu11x0: 1.4 -> 4.1
-Date: Tue, 30 Nov 2021 18:49:47 +0000
-Message-ID: <148045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mxu11x0: 1.4 -> 4.1
+Date: Tue, 30 Nov 2021 18:49:48 +0000
+Message-ID: <148045.patch.154c9d52dcc8@nixpkgs.nixlore.dev>
+In-Reply-To: <148045@nixpkgs.nixlore.dev>
+References: <148045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148045/commits/154c9d52dcc89fed10d7ccc52aba63ec907734f8
 X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Multiple hydra failures on mxu driver
-kernel versions: v4.9 to v5.13
-
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148045
-base-commit: dc79916412754bde3108317e490a9e92a8618b7f
+ pkgs/os-specific/linux/mxu11x0/default.nix | 18 +++++++++++-------
+ pkgs/os-specific/linux/mxu11x0/srcs.nix    | 18 ++++++++++++++++++
+ 2 files changed, 29 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/mxu11x0/srcs.nix
+
+diff --git a/pkgs/os-specific/linux/mxu11x0/default.nix b/pkgs/os-specific/linux/mxu11x0/default.nix
+index d5129ca7f73a..ee29180a8d9d 100644
+--- a/pkgs/os-specific/linux/mxu11x0/default.nix
++++ b/pkgs/os-specific/linux/mxu11x0/default.nix
+@@ -1,13 +1,15 @@
+ { lib, stdenv, fetchurl, kernel }:
+ 
+-stdenv.mkDerivation {
++let
++  srcs = import (./srcs.nix) { inherit fetchurl; };
++in
++stdenv.mkDerivation rec {
+   pname = "mxu11x0";
+-  version = "1.4-${kernel.version}";
+ 
+-  src = fetchurl {
+-    url = "https://www.moxa.com/Moxa/media/PDIM/S100000385/moxa-uport-1000-series-linux-3.x-and-4.x-for-uport-11x0-series-driver-v1.4.tgz";
+-    sha256 = "1hz9ygabbp8pv49k1j4qcsr0v3zw9xy0bh1akqgxp5v29gbdgxjl";
+-  };
++  src = if lib.versionAtLeast kernel.version "5.0" then srcs.mxu11x0_5.src else srcs.mxu11x0_4.src;
++  mxu_version = if lib.versionAtLeast kernel.version "5.0" then srcs.mxu11x0_5.version else srcs.mxu11x0_4.version;
++
++  version = mxu_version + "-${kernel.version}";
+ 
+   preBuild = ''
+     sed -i -e "s/\$(uname -r).*/${kernel.modDirVersion}/g" driver/mxconf
+@@ -33,6 +35,8 @@ stdenv.mkDerivation {
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ uralbash ];
+     platforms = platforms.linux;
+-    broken = kernel.kernelAtLeast "5.4";
++    # broken due to API change in write_room() > v5.14-rc1
++    # https://github.com/torvalds/linux/commit/94cc7aeaf6c0cff0b8aeb7cb3579cee46b923560
++    broken = kernel.kernelAtLeast "5.14";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/mxu11x0/srcs.nix b/pkgs/os-specific/linux/mxu11x0/srcs.nix
+new file mode 100644
+index 000000000000..5c4e9137c6a6
+--- /dev/null
++++ b/pkgs/os-specific/linux/mxu11x0/srcs.nix
+@@ -0,0 +1,18 @@
++{ fetchurl }:
++
++{
++  mxu11x0_4 = {
++    version = "4.1";
++    src = fetchurl {
++      url = "https://www.moxa.com/getmedia/b152d8c2-b9d6-4bc7-b0f4-420633b4bc2d/moxa-uport-1100-series-linux-kernel-4.x-driver-v4.1.tgz";
++      sha256 = "sha256-sbq5M5FQjrrORtSS07PQHf+MAZArxFcUDN5wszBwbnc=";
++    };
++  };
++  mxu11x0_5 = {
++    version = "5.1";
++    src = fetchurl {
++      url = "https://www.moxa.com/getmedia/57dfa4c1-8a2a-4da6-84c1-a36944ead74d/moxa-uport-1100-series-linux-kernel-5.x-driver-v5.1.tgz";
++      sha256 = "sha256-pdFIiD5naSDdYwRz8ww8Mg8z1gDOfZ/OeO6Q5n+kjDQ=";
++    };
++  };
++}
