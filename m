@@ -1,23 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: fix cross compilation
-Date: Tue, 30 Nov 2021 16:44:54 +0000
-Message-ID: <147986.rc759468462@nixpkgs.nixlore.dev>
-In-Reply-To: <147986.rc759461342@nixpkgs.nixlore.dev>
-References: <147986@nixpkgs.nixlore.dev> <147986.rc759461342@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_viking:_1.9_=E2=86=92_1.10?=
+Date: Tue, 30 Nov 2021 16:45:38 +0000
+Message-ID: <147947.merged.1638290738@nixpkgs.nixlore.dev>
+In-Reply-To: <147947@nixpkgs.nixlore.dev>
+References: <147947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147986#discussion_r759468462
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147947
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -130,7 +140,10 @@ buildStdenv.mkDerivation ({
->    inherit src unpackPhase meta;
->  
->    patches = [
-> -  ] ++
-> +  ] ++ lib.optional ((lib.versionAtLeast version "94") && buildStdenv.hostPlatform.isRiscV) (fetchpatch {
-
-It could be applied unconditionally, but I think it's not worth the trouble for dealing with possible regressions. The upstream issue is here: https://bugzilla.mozilla.org/show_bug.cgi?id=1717203
+Merged into master as e0302f45d4d109541b47f11e6d45f84688b8252d.
