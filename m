@@ -1,32 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yamlpath: init at 3.6.3
-Date: Tue, 30 Nov 2021 18:42:30 +0000
-Message-ID: <147378.rc759562944@nixpkgs.nixlore.dev>
-In-Reply-To: <147378@nixpkgs.nixlore.dev>
-References: <147378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] indicator-sound-switcher: init at 2.3.6
+Date: Tue, 30 Nov 2021 18:43:18 +0000
+Message-ID: <147413.rc759563551@nixpkgs.nixlore.dev>
+In-Reply-To: <147413.patch.6b4687595a71@nixpkgs.nixlore.dev>
+References: <147413@nixpkgs.nixlore.dev> <147413.patch.6b4687595a71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147378#discussion_r759562944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147413#discussion_r759563551
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yamlpath/default.nix b/pkgs/development/python-modules/yamlpath/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/applications/audio/indicator-sound-switcher/default.nix b/pkgs/applications/audio/indicator-sound-switcher/default.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> +  # Tests need more dependencies that are not in nixpkgs
-> +  doCheck = false;
+> +    librsvg
+> +    libayatana-appindicator-gtk3
+> +    libpulseaudio
+> +    keybinder3
+> +  ];
 > +
-> +  pythonImportCheck = [ "yamlpath" ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/wwkimball/yamlpath";
-> +    description = "Command-line get/set/merge/validate/scan/convert/diff processors for YAML/JSON/Compatible data using powerful, intuitive, command-line friendly syntax";
+> +  makeWrapperArgs = [
+> +    "--prefix LD_LIBRARY_PATH : ${libpulseaudio}/lib"
 
-```suggestion
-   description = "Command-line processors for YAML/JSON/Compatible data";
-    longDescription = ''
-      Command-line get/set/merge/validate/scan/convert/diff processors for YAML/JSON/Compatible data using powerful, intuitive, command-line friendly syntax
-     '';
-```
+Is this really required? Could we patch the path instead?
