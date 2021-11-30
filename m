@@ -1,40 +1,42 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxc: fix darwin build
-Date: Tue, 30 Nov 2021 21:22:12 +0000
-Message-ID: <148073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxc: fix darwin build
+Date: Tue, 30 Nov 2021 21:22:13 +0000
+Message-ID: <148073.patch.f0a01556c72c@nixpkgs.nixlore.dev>
+In-Reply-To: <148073@nixpkgs.nixlore.dev>
+References: <148073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148073/commits/f0a01556c72c279fd16f3c52665b1453eef5b334
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #144627 @NixOS/nixos-release-managers
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148073
-base-commit: d4577bc68d87bb1a8703b87870065b73018837f5
+ pkgs/development/libraries/libxc/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxc/default.nix b/pkgs/development/libraries/libxc/default.nix
+index 046d630888c4..5ed5ef1fc373 100644
+--- a/pkgs/development/libraries/libxc/default.nix
++++ b/pkgs/development/libraries/libxc/default.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DENABLE_FORTRAN=ON"
+     "-DBUILD_SHARED_LIBS=ON"
++    # needed for tests to link
++    "-DCMAKE_SKIP_BUILD_RPATH=OFF"
+     # Force compilation of higher derivatives
+     "-DDISABLE_VXC=0"
+     "-DDISABLE_FXC=0"
+@@ -27,10 +29,6 @@ stdenv.mkDerivation rec {
+     "-DDISABLE_LXC=0"
+   ];
+ 
+-  preCheck = ''
+-    export LD_LIBRARY_PATH=$(pwd)
+-  '';
+-
+   doCheck = true;
+ 
+   meta = with lib; {
