@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logrotate: allow hourly frequency
-Date: Mon, 29 Nov 2021 12:42:14 +0000
-Message-ID: <136630.merged.1638189734@nixpkgs.nixlore.dev>
-In-Reply-To: <136630@nixpkgs.nixlore.dev>
-References: <136630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/sane: cleanup & new option
+Date: Tue, 30 Nov 2021 08:57:56 +0000
+Message-ID: <137028.c982419717@nixpkgs.nixlore.dev>
+In-Reply-To: <137028@nixpkgs.nixlore.dev>
+References: <137028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136630
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137028#issuecomment-982419717
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f366af7a1b3891d9370091ab03150d3a6ee138fa.
+I think our use of the word “overlay” is different.
+
+To be specific, in the nixpkgs world, an `overlay` is a very specific term meaning a function `self: super: {…}` that can adjust packages of a package set.
