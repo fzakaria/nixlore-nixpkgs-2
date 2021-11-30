@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] cppe, python3Packages.cppe: fix build with clang
-Date: Tue, 30 Nov 2021 20:17:43 +0000
-Message-ID: <148018.c982986424@nixpkgs.nixlore.dev>
-In-Reply-To: <148018@nixpkgs.nixlore.dev>
-References: <148018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vowpalwabbit: fix build
+Date: Tue, 30 Nov 2021 20:19:28 +0000
+Message-ID: <147635.c982987655@nixpkgs.nixlore.dev>
+In-Reply-To: <147635@nixpkgs.nixlore.dev>
+References: <147635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148018#issuecomment-982986424
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147635#issuecomment-982987655
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python38Packages.cppe
+Successfully created backport PR #148056 for `release-21.11`.
