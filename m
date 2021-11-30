@@ -1,21 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbimager: init at 1.0.8
-Date: Tue, 30 Nov 2021 18:34:16 +0000
-Message-ID: <147197.rc759556829@nixpkgs.nixlore.dev>
-In-Reply-To: <147197.patch.f2bb2d0c3bc6@nixpkgs.nixlore.dev>
-References: <147197@nixpkgs.nixlore.dev> <147197.patch.f2bb2d0c3bc6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squirrel-sql: Add jtds as a driver.
+Date: Tue, 30 Nov 2021 18:39:24 +0000
+Message-ID: <147191.rc759560632@nixpkgs.nixlore.dev>
+In-Reply-To: <147191.patch.b0404e6696d0@nixpkgs.nixlore.dev>
+References: <147191@nixpkgs.nixlore.dev> <147191.patch.b0404e6696d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147197#discussion_r759556829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147191#discussion_r759560632
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/usbimager/default.nix b/pkgs/tools/misc/usbimager/default.nix
-> @@ -0,0 +1,45 @@
-> +{ lib, stdenv, fetchFromGitLab, pkg-config
-> +, withLibui ? true, gtk3
-> +, withUdisks ? false, udisks, glib
+> diff --git a/pkgs/servers/sql/mssql/jdbc/jtds.nix b/pkgs/servers/sql/mssql/jdbc/jtds.nix
+> @@ -0,0 +1,27 @@
+> +{lib, stdenv, fetchurl, unzip}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "jtds";
+> +  version = "1.3.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://sourceforge.net/projects/jtds/files/jtds/${version}/${pname}-${version}-dist.zip";
 
-Is any of this conditional on Linux?
+Please use a mirror:// style URL.
