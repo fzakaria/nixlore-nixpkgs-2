@@ -1,41 +1,66 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.11]: fix useFlake in nix-direnv
-Date: Tue, 30 Nov 2021 10:04:27 +0000
-Message-ID: <147998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "nix-direnv: use nix (2.4) and remove enableFlakes"
+Date: Tue, 30 Nov 2021 10:04:28 +0000
+Message-ID: <147998.patch.09ec5e68dc8b@nixpkgs.nixlore.dev>
+In-Reply-To: <147998@nixpkgs.nixlore.dev>
+References: <147998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147998/commits/09ec5e68dc8b33721acc0b2eb46a44d0990b0905
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/147974
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit c03040cfd5fef7dc99a7663c30e33df5ebec6984.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147998
-base-commit: a69248d0670f727f6824fcd823d32b173b9d479c
+ pkgs/tools/misc/nix-direnv/default.nix | 9 +++++++--
+ pkgs/top-level/aliases.nix             | 1 -
+ pkgs/top-level/all-packages.nix        | 1 +
+ 3 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
+index 0de14426f213..1873cc60557d 100644
+--- a/pkgs/tools/misc/nix-direnv/default.nix
++++ b/pkgs/tools/misc/nix-direnv/default.nix
+@@ -2,9 +2,14 @@
+ , stdenv
+ , fetchFromGitHub
+ , gnugrep
+-, nix
+-, enableFlakes ? null # deprecated
++, nixStable
++, nixUnstable
++, enableFlakes ? false
+ }:
++
++let
++  nix = if enableFlakes then nixUnstable else nixStable;
++in
+ stdenv.mkDerivation rec {
+   pname = "nix-direnv";
+   version = "1.5.0";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1df00dbf2fa5..b69d06466e6b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -598,7 +598,6 @@ mapAliases ({
+   nfsUtils = nfs-utils;  # added 2014-12-06
+   nginxUnstable = nginxMainline; # added 2018-04-25
+   nilfs_utils = nilfs-utils; # added 2018-04-25
+-  nix-direnv-flakes = nix-direnv;
+   nix-review = nixpkgs-review; # added 2019-12-22
+   nixFlakes = nix_2_4; # added 2021-05-21
+   nmap_graphical = nmap-graphical;  # added 2017-01-19
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bcfacdda181e..e0b4411749d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3369,6 +3369,7 @@ with pkgs;
+   nfstrace = callPackage ../tools/networking/nfstrace { };
+ 
+   nix-direnv = callPackage ../tools/misc/nix-direnv { };
++  nix-direnv-flakes = callPackage ../tools/misc/nix-direnv { enableFlakes = true; };
+ 
+   nix-output-monitor = haskell.lib.compose.justStaticExecutables (haskellPackages.nix-output-monitor);
+ 
