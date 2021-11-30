@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tlsprofiler: init at 1.0
-Date: Fri, 12 Nov 2021 16:37:25 +0000
-Message-ID: <91380.closed.1636735045@nixpkgs.nixlore.dev>
-In-Reply-To: <91380@nixpkgs.nixlore.dev>
-References: <91380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coc-nvim hardcode nodejs path
+Date: Tue, 30 Nov 2021 12:05:13 +0000
+Message-ID: <91447.c982573073@nixpkgs.nixlore.dev>
+In-Reply-To: <91447@nixpkgs.nixlore.dev>
+References: <91447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91380
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91447#issuecomment-982573073
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ping
