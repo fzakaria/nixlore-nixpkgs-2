@@ -1,139 +1,40 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-21.11] aws-c-*: bump to latest
-Date: Tue, 30 Nov 2021 07:23:34 +0000
-Message-ID: <147978.c982354451@nixpkgs.nixlore.dev>
-In-Reply-To: <147978@nixpkgs.nixlore.dev>
-References: <147978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protoc-gen-twirp: 8.1.0 -> 8.1.1
+Date: Tue, 30 Nov 2021 07:33:55 +0000
+Message-ID: <147987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147978#issuecomment-982354451
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147987
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 147978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest release https://github.com/twitchtv/twirp/releases/tag/v8.1.1
 
-  1 package marked as broken and skipped:
+###### Things done
 
-- ovftool
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  3 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-- tests.nixos-functions.nixosTest-test
-
-  2 packages failed to build:
-
-- nix-eval-jobs
-- nix-plugins
-
-  106 packages built:
-
-- arrow-cpp
-- aws-c-auth
-- aws-c-cal
-- aws-c-common
-- aws-c-compression
-- aws-c-event-stream
-- aws-c-http
-- aws-c-io
-- aws-c-mqtt
-- aws-c-s3
-- aws-c-sdkutils
-- aws-checksums
-- aws-crt-cpp
-- aws-sdk-cpp
-- bundix
-- cabal2nix
-- cached-nix-shell
-- cachix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- go2nix
-- haskellPackages.cabal2nix-unstable
-- haskellPackages.cachix
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-cli
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.nix-paths
-- haskellPackages.nvfetcher
-- haskellPackages.update-nix-fetchgit
-- hci
-- hercules-ci-agent
-- hubstaff
-- hydra-unstable
-- libnixxml
-- lispPackages.quicklisp-to-nix
-- lispPackages.quicklisp-to-nix-system-info
-- nix (nixStable ,nix_2_3)
-- nix-bundle
-- nix-direnv
-- nix-doc
-- nix-du
-- nix-index
-- nix-pin
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-serve
-- nix-simple-deploy
-- nix-template
-- nix-update
-- nix-update-source
-- nixUnstable
-- nix_2_4
-- nixos-generators
-- nixos-option
-- nixos-rebuild
-- nixos-shell
-- nixpkgs-review
-- nixui
-- nvfetcher
-- parquet-tools
-- prefetch-yarn-deps
-- python38Packages.datasets
-- python38Packages.google-cloud-bigquery
-- python38Packages.intake
-- python38Packages.intake-parquet
-- python38Packages.nix-kernel
-- python38Packages.nixpkgs
-- python38Packages.pyarrow
-- python38Packages.pythonix
-- python38Packages.snowflake-connector-python
-- python38Packages.snowflake-sqlalchemy
-- python38Packages.spacy-transformers
-- python38Packages.tokenizers
-- python38Packages.transformers
-- python39Packages.datasets
-- python39Packages.google-cloud-bigquery
-- python39Packages.intake
-- python39Packages.intake-parquet
-- python39Packages.nix-kernel
-- python39Packages.nixpkgs
-- python39Packages.pyarrow
-- python39Packages.pythonix
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
-- python39Packages.spacy-transformers
-- python39Packages.tokenizers
-- python39Packages.transformers
-- rnix-lsp
-- s2n-tls
-- terranix
-- tests.trivial-builders.references
-- update-nix-fetchgit
-- vgo2nix
-- vulnix
-- yarn2nix
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147987
+base-commit: af21d41260846fb9c9840a75e310e56dfe97d6a3
