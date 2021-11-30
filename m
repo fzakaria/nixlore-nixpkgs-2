@@ -1,30 +1,15 @@
-From: "Artturi" <Artturin@artturin.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos/hidpi: add xserver dpi"
-Date: Tue, 30 Nov 2021 00:54:51 +0000
-Message-ID: <147961.patch.98ce47dd6eee@nixpkgs.nixlore.dev>
-In-Reply-To: <147961@nixpkgs.nixlore.dev>
-References: <147961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: Don't use GitHub API for PR diff.
+Date: Tue, 30 Nov 2021 00:55:49 +0000
+Message-ID: <147625.c982179373@nixpkgs.nixlore.dev>
+In-Reply-To: <147625@nixpkgs.nixlore.dev>
+References: <147625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147961/commits/98ce47dd6eee9136fea75ac4fe6e534ca509d02b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147625#issuecomment-982179373
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04a499cdde91c75ccaac3724827b2636c5e4460e)
----
- nixos/modules/hardware/video/hidpi.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/nixos/modules/hardware/video/hidpi.nix b/nixos/modules/hardware/video/hidpi.nix
-index c480cc481dfc..ac72b652504e 100644
---- a/nixos/modules/hardware/video/hidpi.nix
-+++ b/nixos/modules/hardware/video/hidpi.nix
-@@ -12,6 +12,5 @@ with lib;
-     boot.loader.systemd-boot.consoleMode = mkDefault "1";
- 
-     # TODO Find reasonable defaults X11 & wayland
--    services.xserver.dpi = lib.mkDefault 192;
-   };
- }
+I was wondering how long it would take until something breaks ...
