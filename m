@@ -1,38 +1,28 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dunst: 1.7.1 -> 1.7.2
-Date: Tue, 30 Nov 2021 16:24:46 +0000
-Message-ID: <148031.patch.b58f54b6fe0f@nixpkgs.nixlore.dev>
-In-Reply-To: <148031@nixpkgs.nixlore.dev>
-References: <148031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] athens: init at 2.0.0-beta.3
+Date: Tue, 30 Nov 2021 16:26:20 +0000
+Message-ID: <148026.rc759450658@nixpkgs.nixlore.dev>
+In-Reply-To: <148026.rc759440494@nixpkgs.nixlore.dev>
+References: <148026@nixpkgs.nixlore.dev> <148026.rc759440494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148031/commits/b58f54b6fe0fc94570d18964f7beb6bd6abed8b9
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148026#discussion_r759450658
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dunst/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24072,6 +24072,8 @@ with pkgs;
+>  
+>    artha = callPackage ../applications/misc/artha { };
+>  
+> +  athens-beta-bin = callPackage ../applications/misc/athens/beta.nix { };
 
-diff --git a/pkgs/applications/misc/dunst/default.nix b/pkgs/applications/misc/dunst/default.nix
-index 698a9b7c3b5f..4f0f98ba3afc 100644
---- a/pkgs/applications/misc/dunst/default.nix
-+++ b/pkgs/applications/misc/dunst/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dunst";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "dunst-project";
-     repo = "dunst";
-     rev = "v${version}";
--    sha256 = "0v15fhwzcg7zfn092sry0f4qb6dccz9bb312y9dadg745wf3n9qw";
-+    sha256 = "LGLo+K0FxQQ3hrPYwvjApcOnNliZ5j0T6yEtcxZAFOU=";
-   };
- 
-   nativeBuildInputs = [ perl pkg-config which systemd makeWrapper ];
+No, but the sources are available.
+
+I guess that it could be named athens or athens-beta and if someone would manage to build it from source we would just drop the appimage code and use the same name.
+
+For the beta part, 1.0.0 was released 15 days ago, but I'm guessing a good part of the user base would want to use the beta, which has "collaboration support" with a server.
+
+What do you think?
