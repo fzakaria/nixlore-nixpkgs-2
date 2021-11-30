@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qflipper: init at 0.5.3
-Date: Tue, 30 Nov 2021 19:09:41 +0000
-Message-ID: <146569.merged.1638299381@nixpkgs.nixlore.dev>
-In-Reply-To: <146569@nixpkgs.nixlore.dev>
-References: <146569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdesktopenv: fix build on upcoming binutils-2.36
+Date: Tue, 30 Nov 2021 19:10:07 +0000
+Message-ID: <146750.merged.1638299407@nixpkgs.nixlore.dev>
+In-Reply-To: <146750@nixpkgs.nixlore.dev>
+References: <146750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146750
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3df4d6608fc732c50816a581be7313b35e6f236f.
+Merged into master as 1923c51c0ae99671ba5af07c25c77996fd46a49a.
