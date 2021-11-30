@@ -1,23 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mozillavpn: init at 2.7.1
-Date: Tue, 30 Nov 2021 04:50:17 +0000
-Message-ID: <147975.rc758928820@nixpkgs.nixlore.dev>
-In-Reply-To: <147975@nixpkgs.nixlore.dev>
-References: <147975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-21.11] aws-c-*: bump to latest
+Date: Tue, 30 Nov 2021 04:52:52 +0000
+Message-ID: <147978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147975#discussion_r758928820
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147978
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-> @@ -70,6 +70,8 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - [Kea](https://www.isc.org/kea/), ISCs 2nd generation DHCP and DDNS server suite. Available at [services.kea](options.html#opt-services.kea).
->  
-> +- [mozillavpn](https://github.com/mozilla-mobile/mozilla-vpn-client), the client for the [Mozilla VPN](https://vpn.mozilla.org/) service. Available as [services.mozillavpn](options.html#opt-services.mozillavpn).
-> +
+Bot-based backport to `release-21.11`, triggered by a label in #146824.
 
-Maybe you want to put this in `nixos/doc/manual/release-notes/rl-2205.section.md`?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/147978
+base-commit: a7ecde854aee5c4c7cd6177f54a99d2c1ff28a31
