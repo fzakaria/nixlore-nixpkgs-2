@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.11] haskell.compiler.*: mark as unsupported on aarch64-darwin
-Date: Tue, 30 Nov 2021 01:34:53 +0000
-Message-ID: <147964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.*: mark as unsupported on aarch64-darwin
+Date: Tue, 30 Nov 2021 01:34:54 +0000
+Message-ID: <147964.patch.e3beb7cbd9cd@nixpkgs.nixlore.dev>
+In-Reply-To: <147964@nixpkgs.nixlore.dev>
+References: <147964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147964/commits/e3beb7cbd9cd66345a0797bc45c8870836d58322
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,34 +35,95 @@ also prepared to drop aarch64-darwin support completely. While it has
 been proclaimed a Tier 3 platform, I would argue that the “popular”
 package GHC has never been working, at least not properly.
 
-1. https://github.com/NixOS/nixpkgs/issues/140774
-2. https://matrix.to/#/!RbXGJhHMsnQcNIDFWN:nixos.org/$C6FK74EajqSTk58JzriYpQJ9f6x3UH3tIREcn04Y-rM?via=nixos.org&via=matrix.org&via=tchncs.de
-3. https://github.com/srid/haskell-template/issues/1#issuecomment-982134929
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1]: https://github.com/NixOS/nixpkgs/issues/140774
+     https://github.com/NixOS/nixpkgs/issues/140180
+[2]: https://matrix.to/#/!RbXGJhHMsnQcNIDFWN:nixos.org/$C6FK74EajqSTk58JzriYpQJ9f6x3UH3tIREcn04Y-rM?via=nixos.org&via=matrix.org&via=tchncs.de
+[3]: https://github.com/srid/haskell-template/issues/1#issuecomment-982134929
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147964
-base-commit: 393c5357a0071d51668bcdc69dfc25ddacbd5840
+ pkgs/development/compilers/ghc/8.10.7-binary.nix | 5 +++++
+ pkgs/development/compilers/ghc/8.10.7.nix        | 5 +++++
+ pkgs/development/compilers/ghc/9.0.1.nix         | 5 +++++
+ pkgs/development/compilers/ghc/9.2.1.nix         | 5 +++++
+ pkgs/development/compilers/ghc/head.nix          | 5 +++++
+ 5 files changed, 25 insertions(+)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+index 58be16dc5693..ad51e296230c 100644
+--- a/pkgs/development/compilers/ghc/8.10.7-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+@@ -397,6 +397,11 @@ stdenv.mkDerivation rec {
+     # `pkgsMusl`.
+     platforms = builtins.attrNames ghcBinDists.${distSetName};
+     hydraPlatforms = builtins.filter (p: minimal || p != "aarch64-linux") platforms;
++    # While GHC >= 8.10.7 builds and works to an extent on aarch64-darwin,
++    # there are multiple unresolved issues degrading the quality of the
++    # `haskellPackages` set. As such, we can't call it a supported platform.
++    # Use `config.allowUnsupportedSystem` if you are feeling adventurous.
++    badPlatforms = [ "aarch64-darwin" ];
+     maintainers = with lib.maintainers; [
+       prusnak
+       domenkozar
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index 7e59bd974a25..7bccebcc741d 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -347,6 +347,11 @@ stdenv.mkDerivation (rec {
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
++    # While GHC >= 8.10.7 builds and works to an extent on aarch64-darwin,
++    # there are multiple unresolved issues degrading the quality of the
++    # `haskellPackages` set. As such, we can't call it a supported platform.
++    # Use `config.allowUnsupportedSystem` if you are feeling adventurous.
++    badPlatforms = [ "aarch64-darwin" ];
+   };
+ 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
+diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
+index c0f42680bb87..665dd958cd0b 100644
+--- a/pkgs/development/compilers/ghc/9.0.1.nix
++++ b/pkgs/development/compilers/ghc/9.0.1.nix
+@@ -312,6 +312,11 @@ stdenv.mkDerivation (rec {
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
++    # While GHC >= 8.10.7 builds and works to an extent on aarch64-darwin,
++    # there are multiple unresolved issues degrading the quality of the
++    # `haskellPackages` set. As such, we can't call it a supported platform.
++    # Use `config.allowUnsupportedSystem` if you are feeling adventurous.
++    badPlatforms = [ "aarch64-darwin" ];
+   };
+ 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
+diff --git a/pkgs/development/compilers/ghc/9.2.1.nix b/pkgs/development/compilers/ghc/9.2.1.nix
+index e43dea9cffb7..08240d9eb6cc 100644
+--- a/pkgs/development/compilers/ghc/9.2.1.nix
++++ b/pkgs/development/compilers/ghc/9.2.1.nix
+@@ -315,6 +315,11 @@ stdenv.mkDerivation (rec {
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+     inherit (ghc.meta) license platforms;
++    # While GHC >= 8.10.7 builds and works to an extent on aarch64-darwin,
++    # there are multiple unresolved issues degrading the quality of the
++    # `haskellPackages` set. As such, we can't call it a supported platform.
++    # Use `config.allowUnsupportedSystem` if you are feeling adventurous.
++    badPlatforms = [ "aarch64-darwin" ];
+   };
+ 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index cb56087fe1b2..a10b3465619e 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -334,6 +334,11 @@ stdenv.mkDerivation (rec {
+     inherit (ghc.meta) license platforms;
+     # ghcHEAD times out on aarch64-linux on Hydra.
+     hydraPlatforms = builtins.filter (p: p != "aarch64-linux") ghc.meta.platforms;
++    # While GHC >= 8.10.7 builds and works to an extent on aarch64-darwin,
++    # there are multiple unresolved issues degrading the quality of the
++    # `haskellPackages` set. As such, we can't call it a supported platform.
++    # Use `config.allowUnsupportedSystem` if you are feeling adventurous.
++    badPlatforms = [ "aarch64-darwin" ];
+   };
+ 
+   dontStrip = (targetPlatform.useAndroidPrebuilt || targetPlatform.isWasm);
