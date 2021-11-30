@@ -1,24 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellcheck: add override for newer version
-Date: Tue, 30 Nov 2021 00:19:28 +0000
-Message-ID: <147780.rc758835109@nixpkgs.nixlore.dev>
-In-Reply-To: <147780.rc758832183@nixpkgs.nixlore.dev>
-References: <147780@nixpkgs.nixlore.dev> <147780.rc758832183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tokenizers: fix darwin build
+Date: Tue, 30 Nov 2021 00:27:31 +0000
+Message-ID: <147807.rc758838272@nixpkgs.nixlore.dev>
+In-Reply-To: <147807.rc758663088@nixpkgs.nixlore.dev>
+References: <147807@nixpkgs.nixlore.dev> <147807.rc758663088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147780#discussion_r758835109
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147807#discussion_r758838272
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15259,7 +15259,9 @@ with pkgs;
->      shards_0_16
->      shards;
+> diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
+> @@ -72,6 +74,10 @@ in buildPythonPackage rec {
+>      rust.rustc
+>    ]);
 >  
-> -  shellcheck = callPackage ../development/tools/shellcheck {};
-> +  shellcheck = callPackage ../development/tools/shellcheck {
-> +    haskellPackages.ShellCheck = haskellPackages.ShellCheck_0_8_0;
+> +  buildInputs = lib.optionals stdenv.isDarwin [
 
-Can you suggest an alternative?
+There are pros and cons to both options. I went with what I saw when grep'ing "libiconv". We can refactor things once there is a clear guidance (e.g. from discussions such as #122416)
