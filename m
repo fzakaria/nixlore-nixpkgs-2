@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] indicator-sound-switcher: init at 2.3.6
-Date: Tue, 30 Nov 2021 18:44:11 +0000
-Message-ID: <147413.r819424009@nixpkgs.nixlore.dev>
-In-Reply-To: <147413@nixpkgs.nixlore.dev>
-References: <147413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.monai: init at 0.8.0
+Date: Tue, 30 Nov 2021 18:44:54 +0000
+Message-ID: <147538.rc759564691@nixpkgs.nixlore.dev>
+In-Reply-To: <147538.patch.c991427e19a9@nixpkgs.nixlore.dev>
+References: <147538@nixpkgs.nixlore.dev> <147538.patch.c991427e19a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147413#pullrequestreview-819424009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147538#discussion_r759564691
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/monai/default.nix b/pkgs/development/python-modules/monai/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  disabled = pythonOlder "3.6";
+> +
+> +  format = "wheel";
+> +
+> +  # building from source with Ninja attempts to access network, so use PyPI wheel instead
+> +  src = fetchPypi {
+> +    inherit pname format;
+> +    version = "${version}-202111251823";
+
+This needs to be moved to version or automatic updates will do weird things.
