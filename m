@@ -1,49 +1,125 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/drbd: fix
-Date: Tue, 30 Nov 2021 20:47:49 +0000
-Message-ID: <148061.patch.aa37441c3ee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/drbd: init
+Date: Tue, 30 Nov 2021 20:47:50 +0000
+Message-ID: <148061.patch.7f4e07127442@nixpkgs.nixlore.dev>
 In-Reply-To: <148061@nixpkgs.nixlore.dev>
 References: <148061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148061/commits/aa37441c3ee910ae071156cb8914f767c8403baf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148061/commits/7f4e071274424c3e37847fc26bd7e4343ce9522c
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fix environment.etc."drbd.conf"
-- don't generate an ExecStart script for just one command
 ---
- nixos/modules/services/network-filesystems/drbd.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/drbd.nix      | 87 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 88 insertions(+)
+ create mode 100644 nixos/tests/drbd.nix
 
-diff --git a/nixos/modules/services/network-filesystems/drbd.nix b/nixos/modules/services/network-filesystems/drbd.nix
-index 916e7eaaaa94..c730e0b34e90 100644
---- a/nixos/modules/services/network-filesystems/drbd.nix
-+++ b/nixos/modules/services/network-filesystems/drbd.nix
-@@ -47,19 +47,17 @@ let cfg = config.services.drbd; in
-         options drbd usermode_helper=/run/current-system/sw/bin/drbdadm
-       '';
- 
--    environment.etc.drbd.conf =
-+    environment.etc."drbd.conf" =
-       { source = pkgs.writeText "drbd.conf" cfg.config; };
- 
-     systemd.services.drbd = {
-       after = [ "systemd-udev.settle.service" "network.target" ];
-       wants = [ "systemd-udev.settle.service" ];
-       wantedBy = [ "multi-user.target" ];
--      script = ''
--        ${pkgs.drbd}/sbin/drbdadm up all
--      '';
--      serviceConfig.ExecStop = ''
--        ${pkgs.drbd}/sbin/drbdadm down all
--      '';
-+      serviceConfig = {
-+        ExecStart = "${pkgs.drbd}/sbin/drbdadm up all";
-+        ExecStop = "${pkgs.drbd}/sbin/drbdadm down all";
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e2b9c868bc85..9dda33ac925e 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -111,6 +111,7 @@ in
+   dokuwiki = handleTest ./dokuwiki.nix {};
+   domination = handleTest ./domination.nix {};
+   dovecot = handleTest ./dovecot.nix {};
++  drbd = handleTest ./drbd.nix {};
+   ec2-config = (handleTestOn ["x86_64-linux"] ./ec2.nix {}).boot-ec2-config or {};
+   ec2-nixops = (handleTestOn ["x86_64-linux"] ./ec2.nix {}).boot-ec2-nixops or {};
+   ecryptfs = handleTest ./ecryptfs.nix {};
+diff --git a/nixos/tests/drbd.nix b/nixos/tests/drbd.nix
+new file mode 100644
+index 000000000000..bede7206d706
+--- /dev/null
++++ b/nixos/tests/drbd.nix
+@@ -0,0 +1,87 @@
++import ./make-test-python.nix (
++  { pkgs, lib, ... }:
++  let
++    drbdPort = 7789;
++
++    drbdConfig =
++      { nodes, ... }:
++      {
++        virtualisation.emptyDiskImages = [ 1 ];
++        networking.firewall.allowedTCPPorts = [ drbdPort ];
++
++        services.drbd = {
++          enable = true;
++          config = ''
++            global {
++              usage-count yes;
++            }
++
++            common {
++              net {
++                protocol C;
++                ping-int 1;
++              }
++            }
++
++            resource r0 {
++              volume 0 {
++                device    /dev/drbd0;
++                disk      /dev/vdb;
++                meta-disk internal;
++              }
++
++              on drbd1 {
++                address ${nodes.drbd1.config.networking.primaryIPAddress}:${toString drbdPort};
++              }
++
++              on drbd2 {
++                address ${nodes.drbd2.config.networking.primaryIPAddress}:${toString drbdPort};
++              }
++            }
++          '';
++        };
 +      };
-     };
-   };
- }
++  in
++  {
++    name = "drbd";
++    meta = with pkgs.lib.maintainers; {
++      maintainers = [ ryantm astro ];
++    };
++
++    nodes.drbd1 = drbdConfig;
++    nodes.drbd2 = drbdConfig;
++
++    testScript = { nodes }: ''
++      drbd1.start()
++      drbd2.start()
++
++      drbd1.wait_for_unit("network.target")
++      drbd2.wait_for_unit("network.target")
++
++      drbd1.succeed(
++          "drbdadm create-md r0",
++          "drbdadm up r0",
++          "drbdadm primary r0 --force",
++      )
++
++      drbd2.succeed("drbdadm create-md r0", "drbdadm up r0")
++
++      drbd1.succeed(
++          "mkfs.ext4 /dev/drbd0",
++          "mkdir -p /mnt/drbd",
++          "mount /dev/drbd0 /mnt/drbd",
++          "touch /mnt/drbd/hello",
++          "umount /mnt/drbd",
++          "drbdadm secondary r0",
++      )
++      drbd1.sleep(1)
++
++      drbd2.succeed(
++          "drbdadm primary r0",
++          "mkdir -p /mnt/drbd",
++          "mount /dev/drbd0 /mnt/drbd",
++          "ls /mnt/drbd/hello",
++      )
++    '';
++  }
++)
