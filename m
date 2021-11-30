@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "merspieler" <merspieler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] haskell.compiler.*: mark as unsupported on aarch64-darwin
-Date: Tue, 30 Nov 2021 12:12:47 +0000
-Message-ID: <147964.c982578640@nixpkgs.nixlore.dev>
-In-Reply-To: <147964@nixpkgs.nixlore.dev>
-References: <147964@nixpkgs.nixlore.dev>
+Subject: Re: Package: lifeograph
+Date: Tue, 30 Nov 2021 12:18:02 +0000
+Message-ID: <147943.c982582313@nixpkgs.nixlore.dev>
+In-Reply-To: <147943@nixpkgs.nixlore.dev>
+References: <147943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147964#issuecomment-982578640
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147943#issuecomment-982582313
+X-GitHub-Login: merspieler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to maintain it so that cachix builds (seems like that was recently broken with llvm). Can we just revert that for aarch64-darwin?
+Points 1 through 3 I've changed above.
+
+> Are you definitely sure it builds for all platforms?
+
+idk... I've just copy pasted another package and made it working... I'm a newbie so I've got no clue about some of that stuff...
+
+> You might need to edit the generated $out/share/applications/net.sourceforge.Lifeograph.desktop file, specially on the Exec parts where you need to point to the application path ($out/bin)
+
+How would I do that?
+
+> When you get that done, then follow the contributing instructions on the Nixpkgs manual, throw the PR and someone will check it for you.
+
+Well... I was recommended to just open an issue instead of a PR... my main concern is the maintainer part... I don't want to maintain this... I just wanted to make it available to others in case someone looks for it.
