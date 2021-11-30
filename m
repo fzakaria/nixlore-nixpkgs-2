@@ -1,35 +1,20 @@
-From: "Bruno Bzeznik" <Bruno.Bzeznik@univ-grenoble-alpes.fr>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/applications/science/biology/repseek/default.nix
-Date: Tue, 30 Nov 2021 14:01:53 +0000
-Message-ID: <148017.patch.4e4743cba672@nixpkgs.nixlore.dev>
-In-Reply-To: <148017@nixpkgs.nixlore.dev>
-References: <148017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] cppe, python3Packages.cppe: fix build with clang
+Date: Tue, 30 Nov 2021 14:04:27 +0000
+Message-ID: <148018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148017/commits/4e4743cba672db8e0fee1826f2b206335d2a19b4
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148018
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/science/biology/repseek/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #147935.
 
-diff --git a/pkgs/applications/science/biology/repseek/default.nix b/pkgs/applications/science/biology/repseek/default.nix
-index 4588a8eb9742..5966c83b7a5f 100644
---- a/pkgs/applications/science/biology/repseek/default.nix
-+++ b/pkgs/applications/science/biology/repseek/default.nix
-@@ -10,8 +10,9 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = ''
-     mkdir -p $out/bin
--    substituteInPlace Makefile --replace "INSTALLDIR = \$\$HOME/bin" "INSTALLDIR = $out/bin/"
--    substituteInPlace Makefile --replace "CC= gcc" "CC = $CC"
-+    substituteInPlace Makefile \
-+      --replace "INSTALLDIR = \$\$HOME/bin" "INSTALLDIR = $out/bin/" \
-+      --replace "CC= gcc" "CC = $CC"
-   '' + lib.optionalString stdenv.isLinux ''
-     substituteInPlace Makefile --replace "MACHINE = MACOSX" "MACHINE = LINUX"
-   '';
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148018
+base-commit: 96b4157790fc96e70d6e6c115e3f34bba7be490f
