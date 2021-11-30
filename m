@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_viking:_1.9_=E2=86=92_1.10?=
-Date: Tue, 30 Nov 2021 16:45:38 +0000
-Message-ID: <147947.merged.1638290738@nixpkgs.nixlore.dev>
-In-Reply-To: <147947@nixpkgs.nixlore.dev>
-References: <147947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: fix cross compilation
+Date: Tue, 30 Nov 2021 16:45:50 +0000
+Message-ID: <147986.rc759469311@nixpkgs.nixlore.dev>
+In-Reply-To: <147986.rc759462777@nixpkgs.nixlore.dev>
+References: <147986@nixpkgs.nixlore.dev> <147986.rc759462777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147947
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147986#discussion_r759469311
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0302f45d4d109541b47f11e6d45f84688b8252d.
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -116,8 +126,8 @@ let
+>    # doesn't work on it. For now it is fine since ltoSupport implies no Darwin.
+>    buildStdenv = if ltoSupport
+>                  # LTO requires LLVM bintools including ld.lld and llvm-ar.
+> -                then overrideCC llvmPackages.stdenv (llvmPackages.stdenv.cc.override {
+> -                  inherit (llvmPackages) bintools;
+> +                then overrideCC llvmPackagesStdenv.stdenv (llvmPackagesStdenv.stdenv.cc.override {
+
+llvmPackagesStdenv is actually a name for llvmPackages *for* Stdenv, not a stdenv
