@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] aws-c-*: bump to latest
-Date: Tue, 30 Nov 2021 04:52:53 +0000
-Message-ID: <146824.c982283965@nixpkgs.nixlore.dev>
-In-Reply-To: <146824@nixpkgs.nixlore.dev>
-References: <146824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: move llvmPackages to depsHostHost
+Date: Tue, 30 Nov 2021 05:30:08 +0000
+Message-ID: <146583.c982299812@nixpkgs.nixlore.dev>
+In-Reply-To: <146583@nixpkgs.nixlore.dev>
+References: <146583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146824#issuecomment-982283965
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146583#issuecomment-982299812
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #147978 for `release-21.11`.
+Oops, forgot to merge this before branchoff. Anyway, the current incarnation looks good to me - and we can backport it direclty without going through staging.
