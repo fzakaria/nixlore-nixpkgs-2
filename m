@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitMinimal: Fix wrong shell for cross compiled package
-Date: Tue, 30 Nov 2021 17:16:58 +0000
-Message-ID: <141959.c982846828@nixpkgs.nixlore.dev>
+Date: Tue, 30 Nov 2021 17:19:15 +0000
+Message-ID: <141959.c982848922@nixpkgs.nixlore.dev>
 In-Reply-To: <141959@nixpkgs.nixlore.dev>
 References: <141959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141959#issuecomment-982846828
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141959#issuecomment-982848922
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I _think_ this broke the NixOS option `hardware.pulseaudio.support32Bit`. At least, that's what my bisect shows.
+in what way did it break?
