@@ -1,29 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bertof" <bertof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nifi: init at 1.16.0
-Date: Mon, 29 Nov 2021 19:52:55 +0000
-Message-ID: <143878.rc758687849@nixpkgs.nixlore.dev>
-In-Reply-To: <143878@nixpkgs.nixlore.dev>
-References: <143878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nfd: init at 0.7.1
+Date: Tue, 30 Nov 2021 09:48:20 +0000
+Message-ID: <144010.c982464328@nixpkgs.nixlore.dev>
+In-Reply-To: <144010@nixpkgs.nixlore.dev>
+References: <144010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878#discussion_r758687849
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010#issuecomment-982464328
+X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nifi/default.nix b/pkgs/servers/nifi/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    substituteInPlace $out/bin/nifi-env.sh \
-> +      --replace "#export JAVA_HOME=/usr/java/jdk1.8.0/" "export JAVA_HOME=${jre8}"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = ''
-> +      An easy to use, powerful, and reliable system to process and distribute data.
-> +    '';
-
-```suggestion
-    description = "Easy to use, powerful, and reliable system to process and distribute data";
-```
+Hi! Seems like no other change or review have been proposed.
+@r-burns or @SuperSandro2000 , would you like to merge?
