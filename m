@@ -1,52 +1,39 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cppe: fix build with clang
-Date: Tue, 30 Nov 2021 14:04:29 +0000
-Message-ID: <148018.patch.d7839267cb24@nixpkgs.nixlore.dev>
-In-Reply-To: <148018@nixpkgs.nixlore.dev>
-References: <148018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kstars: 3.5.5 -> 3.5.6
+Date: Tue, 30 Nov 2021 14:13:55 +0000
+Message-ID: <148019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148018/commits/d7839267cb24340953b23fcf33bfcbbb4a5f35ec
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148019
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f2ce374855a063a17c7940011b28f20ae5079081)
----
- pkgs/development/python-modules/cppe/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/cppe/default.nix b/pkgs/development/python-modules/cppe/default.nix
-index df00bd8dd120..52031bab74f7 100644
---- a/pkgs/development/python-modules/cppe/default.nix
-+++ b/pkgs/development/python-modules/cppe/default.nix
-@@ -1,5 +1,6 @@
- { buildPythonPackage
- , lib
-+, stdenv
- , cmake
- , cppe
- , eigen
-@@ -12,6 +13,7 @@
- , pandas
- , polarizationsolver
- , pytest
-+, llvmPackages
- }:
- 
- buildPythonPackage rec {
-@@ -31,7 +33,12 @@ buildPythonPackage rec {
- 
-   dontUseCmakeConfigure = true;
- 
--  buildInputs = [ pybind11 ];
-+  buildInputs = [ pybind11 ]
-+    ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
-+
-+  NIX_CFLAGS_LINK = lib.optional stdenv.cc.isClang "-lomp";
-+
-+  hardeningDisable = lib.optional stdenv.cc.isClang "strictoverflow";
- 
-   checkInputs = [
-     pytest
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148019
+base-commit: 7f8ebc6d42e0ed6a0c548fb7f88358270f7e46db
