@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfaview: init at 8.32.0
-Date: Tue, 30 Nov 2021 16:39:34 +0000
-Message-ID: <147968.merged.1638290374@nixpkgs.nixlore.dev>
-In-Reply-To: <147968@nixpkgs.nixlore.dev>
-References: <147968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quickemu: 2.2.7 -> 3.11 (WfW)
+Date: Tue, 30 Nov 2021 16:40:06 +0000
+Message-ID: <147948.rc759463986@nixpkgs.nixlore.dev>
+In-Reply-To: <147948.patch.19045a3febde@nixpkgs.nixlore.dev>
+References: <147948@nixpkgs.nixlore.dev> <147948.patch.19045a3febde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147948#discussion_r759463986
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6407553e77c3d30c6a7d513fbd7bc0a009412e33.
+> diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
+> @@ -2,6 +2,7 @@
+>  , fetchFromGitHub
+>  , stdenv
+>  , makeWrapper
+> +, edk2
+
+Did you forgot to use this somewhere?
