@@ -1,10 +1,12 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] top-level: add depsHostHost splicing
-Date: Tue, 30 Nov 2021 05:51:42 +0000
-Message-ID: <147983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] top-level: add depsHostHost splicing
+Date: Tue, 30 Nov 2021 05:51:43 +0000
+Message-ID: <147983.patch.c47f9914356d@nixpkgs.nixlore.dev>
+In-Reply-To: <147983@nixpkgs.nixlore.dev>
+References: <147983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147983/commits/c47f9914356d15e7d3ee6e9f57d7140502bc43bf
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 This was originally made to throw because pkgsHostHost was unimplemented.
 Now that we have the full range of pkgs*, we can add this normally.
-
-Explained in https://github.com/NixOS/nixpkgs/pull/146583#issuecomment-974757379
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/147983
-base-commit: f54c8a95f0b5b8052d71a709909bcbfbb766ffb4
+ pkgs/top-level/splice.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index a093442d3698..459baaca2e63 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -42,7 +42,7 @@ let
+         valueBuildBuild = pkgsBuildBuild.${name} or {};
+         valueBuildHost = pkgsBuildHost.${name} or {};
+         valueBuildTarget = pkgsBuildTarget.${name} or {};
+-        valueHostHost = throw "`valueHostHost` unimplemented: pass manually rather than relying on splice.";
++        valueHostHost = pkgsHostHost.${name} or {};
+         valueHostTarget = pkgsHostTarget.${name} or {};
+         valueTargetTarget = pkgsTargetTarget.${name} or {};
+         augmentedValue = defaultValue
+@@ -53,7 +53,7 @@ let
+             __spliced =
+                  (lib.optionalAttrs (pkgsBuildBuild ? ${name}) { buildBuild = valueBuildBuild; })
+               // (lib.optionalAttrs (pkgsBuildTarget ? ${name}) { buildTarget = valueBuildTarget; })
+-              // { hostHost = valueHostHost; }
++              // (lib.optionalAttrs (pkgsHostHost ? ${name}) { hostHost = valueHostHost; })
+               // (lib.optionalAttrs (pkgsTargetTarget ? ${name}) { targetTarget = valueTargetTarget;
+           });
+         };
+@@ -81,7 +81,7 @@ let
+           pkgsBuildBuild = valueBuildBuild;
+           pkgsBuildHost = valueBuildHost;
+           pkgsBuildTarget = valueBuildTarget;
+-          pkgsHostHost = {};
++          pkgsHostHost = valueHostHost;
+           pkgsHostTarget = valueHostTarget;
+           pkgsTargetTarget = valueTargetTarget;
+         # Don't be fancy about non-derivations. But we could have used used
