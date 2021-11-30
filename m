@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.*: assert that host->target == build->target tools
-Date: Tue, 30 Nov 2021 22:13:34 +0000
-Message-ID: <147966.c983067520@nixpkgs.nixlore.dev>
-In-Reply-To: <147966@nixpkgs.nixlore.dev>
-References: <147966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] cppe, python3Packages.cppe: fix build with clang
+Date: Tue, 30 Nov 2021 22:21:01 +0000
+Message-ID: <148018.r819617570@nixpkgs.nixlore.dev>
+In-Reply-To: <148018@nixpkgs.nixlore.dev>
+References: <148018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147966#issuecomment-983067520
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148018#pullrequestreview-819617570
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 okay, changed this to add a few asserts which make the current assumptions clearer (NB: these assumptions didn't get introduced in #147260, but were already there before since e. g. the build->target `CC`, `LD` etc. would leak into settings and thus into the resulting GHC's run time).
+Approved.
 
-Can you take another look?
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
