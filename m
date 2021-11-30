@@ -1,19 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: helvum build fails with multiple pkg-config's errors
-Date: Tue, 30 Nov 2021 15:07:44 +0000
-Message-ID: <148012.c982724517@nixpkgs.nixlore.dev>
-In-Reply-To: <148012@nixpkgs.nixlore.dev>
-References: <148012@nixpkgs.nixlore.dev>
+Subject: Re: nginx: Invalid `SystemCallFilter`
+Date: Tue, 30 Nov 2021 15:08:36 +0000
+Message-ID: <148009.c982725392@nixpkgs.nixlore.dev>
+In-Reply-To: <148009@nixpkgs.nixlore.dev>
+References: <148009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148012#issuecomment-982724517
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148009#issuecomment-982725392
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-extracted the `PKG_CONFIG_PATH`:
-```
-helvum> PKG_CONFIG_PATH: /nix/store/kvrjf555a1jlkmsblrnfvlm64s23kyx7-glib-2.70.1-dev/lib/pkgconfig:/nix/store/y8lcgc3jid5bzdny7sik64xli8nvz3ib-zlib-1.2.11-dev/lib/pkgconfig:/nix/store/ppcwqk94q07k51ygwlwzxci6pzl1hi07-libffi-3.4.2-dev/lib/pkgconfig:/nix/store/x4dsfngcz03v9zp9xi7cmv12ipf70q20-graphene-1.10.6/lib/pkgconfig:/nix/store/lszwb3f8gj7xk005hirn5nnhjg8np1fx-gtk+3-3.24.30-dev/lib/pkgconfig:/nix/store/6h3xrlanb1cymwq3f8y5w79l16rijani-at-spi2-atk-2.38.0/lib/pkgconfig:/nix/store/ang6d76bbszl3g9825afq7bdav52pbhx-atk-2.36.0-dev/lib/pkgconfig:/nix/store/f7sxw6jz9xqxzj0gqcwl8gayzf97h6ri-cairo-1.16.0-dev/lib/pkgconfig:/nix/store/4zz34xpl2rsrhcl3krlcbcfzana6mr81-fontconfig-2.13.94-dev/lib/pkgconfig:/nix/store/lj5h1f2w9630z590vzykvq701yi4l9h7-freetype-2.11.0-dev/lib/pkgconfig:/nix/store/2jhhbpcyf6c7a0195313na3sd0m1lhvc-bzip2-1.0.6.0.2-dev/lib/pkgconfig:/nix/store/x1lqdafjkmxzdbg2g6ir78cr0ni565av-libpng-apng-1.6.37-dev/lib/pkgconfig:/nix/store/43vsrkj9rp75p7dwsm0diwm7j8lsvlzw-expat-2.4.1-dev/lib/pkgconfig:/nix/store/0490v7fm90hkiby1prs9khmn0cr4wd9d-pixman-0.38.4/lib/pkgconfig:/nix/store/rm6cyrp5k2srhvi9m1k6h284wf7qbxj0-libXext-1.3.4-dev/lib/pkgconfig:/nix/store/n4lkr36d9fdbk4mkz211lkb4bbr8rzds-xorgproto-2021.5/share/pkgconfig:/nix/store/amkgfbnqwcsnqq8fg84kfm6jb1b1h5w6-libXau-1.0.9-dev/lib/pkgconfig:/nix/store/41k2g4chn7l3gwmbry059qk6jsh91nsr-libXrender-0.9.10-dev/lib/pkgconfig:/nix/store/bbshmazn3gzf0v7k9da2vnr2m7704jsy-libX11-1.7.2-dev/lib/pkgconfig:/nix/store/zdi1rrp9y77vf6d90dhw0iv0s3jdglfi-libxcb-1.14-dev/lib/pkgconfig:/nix/store/ng21wwp1lcndpbvfshczcgkg7llxjmd3-xcb-util-0.4.0-dev/lib/pkgconfig:/nix/store/wj2ll1c0rcmmqqksvi25584jdcl26rdl-libGL-1.3.4-dev/lib/pkgconfig:/nix/store/n8gy465c5a32d9ghq3pivbxd1816n6ll-libglvnd-1.3.4-dev/lib/pkgconfig:/nix/store/8lp5sjmr8cm8zvg4sxdsiicr535x1l99-fribidi-1.0.10/lib/pkgconfig:/nix/store/0b78vzhw035c8pncriisyjwx9xywsz32-gdk-pixbuf-2.42.6-dev/lib/pkgconfig:/nix/store/qgqnmdck4nls3qam6n4bwa3va3r1fsi1-libtiff-4.3.0-dev/lib/pkgconfig:/nix/store/ky9ybjlybiaczhcpvdazcz5vyndr5q3m-libjpeg-turbo-2.1.0-dev/lib/pkgconfig:/nix/store/qjdbyg2bxzc6whg35bi7np32gglckgxc-xz-5.2.5-dev/lib/pkgconfig:/nix/store/x22h4xv1l0c3xwssq7chycafpir45wip-gsettings-desktop-schemas-41.0/share/pkgconfig:/nix/store/i4alcpsklq7g22ampbpl34kb2r0rmj96-libICE-1.0.10-dev/lib/pkgconfig:/nix/store/h521w7i1pf7j8rhj79x2gf49myn11kal-libSM-1.2.3-dev/lib/pkgconfig:/nix/store/i5v2sfnfg44fzjddfpksnpsgvp3rvlv5-libXcomposite-0.4.5-dev/lib/pkgconfig:/nix/store/g64bhz6qgbi485m6ziynwz7gyy9ygj7q-libXfixes-6.0.0-dev/lib/pkgconfig:/nix/store/5livvrl4xnysbl746w6jg2chkppknyxr-libXcursor-1.2.0-dev/lib/pkgconfig:/nix/store/zi9czzzj2ca90d659lly589g1gj6dayx-libXi-1.8-dev/lib/pkgconfig:/nix/store/nwcrq156hwxdkyhkjpcdchvljr4wlwyv-libXrandr-1.5.2-dev/lib/pkgconfig:/nix/store/3yhsl8ixcnvlc1i8b0cqdj3h037908y5-pango-1.48.10-dev/lib/pkgconfig:/nix/store/s1c45y61zmysm34ivpjbc5d55v0y7985-harfbuzz-3.0.0-dev/lib/pkgconfig:/nix/store/zxrk47q89ry75lzlx1kgxbfc1wwzzajd-graphite2-1.3.14/lib/pkgconfig:/nix/store/nbhmy79rfb3b4k727jmj28x3lpnykqbj-libXft-2.3.4-dev/lib/pkgconfig:/nix/store/l4wdw97i0w8g6z4z0wbwj72v5p8aznhn-wayland-1.19.0-dev/lib/pkgconfig:/nix/store/qa3cxdgcy49siarap4ac6ffk9pm3lq94-wayland-1.19.0-bin/lib/pkgconfig:/nix/store/lpm28a0b1f80a3vcgmnjl70rql2hhaj9-wayland-protocols-1.23/share/pkgconfig:/nix/store/ldgjlhlw5mff3hgsm1i6p4yg7wkysyxm-libXinerama-1.1.4-dev/lib/pkgconfig:/nix/store/v5gmpml4nqz7cb2vsflxg94hs6ab9p77-gmp-6.2.1-dev/lib/pkgconfig:/nix/store/2pjnp0sc0f905bbgikqbmcagal8nm6kb-pipewire-0.3.40-dev/lib/pkgconfig
-```
-GTK 4 is missing completely, but somehow, GTK+3 is present...
+@ajs124 `nixosTests.nginx-variants.tengine` fixed with this commit - https://github.com/NixOS/nixpkgs/pull/147027/commits/7376f4e34f85cd2ad9bb0c0c1caf75c1afb78fd0
