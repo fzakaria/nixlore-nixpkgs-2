@@ -1,15 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Cogitri" <Cogitri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx: Invalid `SystemCallFilter`
-Date: Tue, 30 Nov 2021 15:08:36 +0000
-Message-ID: <148009.c982725392@nixpkgs.nixlore.dev>
-In-Reply-To: <148009@nixpkgs.nixlore.dev>
-References: <148009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
+Date: Tue, 30 Nov 2021 15:09:56 +0000
+Message-ID: <147786.rc759374336@nixpkgs.nixlore.dev>
+In-Reply-To: <147786.rc759364459@nixpkgs.nixlore.dev>
+References: <147786@nixpkgs.nixlore.dev> <147786.rc759364459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148009#issuecomment-982725392
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#discussion_r759374336
+X-GitHub-Login: Cogitri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ajs124 `nixosTests.nginx-variants.tengine` fixed with this commit - https://github.com/NixOS/nixpkgs/pull/147027/commits/7376f4e34f85cd2ad9bb0c0c1caf75c1afb78fd0
+> diff --git a/pkgs/tools/misc/asusctl/statedir.patch b/pkgs/tools/misc/asusctl/statedir.patch
+> @@ -0,0 +1,12 @@
+> [...]
+> +index 9f0ee84..6c9b4e5 100644
+> +--- a/data/asusd.service
+> ++++ b/data/asusd.service
+> +@@ -7,6 +7,7 @@ Before=multi-user.target
+> + [Service]
+> + Environment=IS_SERVICE=1
+> + ExecStartPre=/bin/sleep 2
+> ++ExecStartPre=/bin/mkdir -p /var/lib/asusd
+
+Yup that worked, not sure what I did different previously :D
