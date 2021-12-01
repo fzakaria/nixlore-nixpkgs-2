@@ -1,15 +1,15 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Wed, 01 Dec 2021 22:32:06 +0000
-Message-ID: <124556.c984112813@nixpkgs.nixlore.dev>
-In-Reply-To: <124556@nixpkgs.nixlore.dev>
-References: <124556@nixpkgs.nixlore.dev>
+Subject: Re: nixos: Booting form LVM/LUKS fails with "failed to alloc_cipher" and "crypt: unknown target type" after upgrade
+Date: Wed, 01 Dec 2021 22:33:55 +0000
+Message-ID: <124902.c984114387@nixpkgs.nixlore.dev>
+In-Reply-To: <124902@nixpkgs.nixlore.dev>
+References: <124902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#issuecomment-984112813
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124902#issuecomment-984114387
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @pennae! And for the helpful comments @samueldr and @andrew-d. I think I've addressed all of the latest comments now, so feel free to take another look if you want.
+@Artturin i haven't inspected any further tbh. However If you really want to know i can perform some tests this weekend
