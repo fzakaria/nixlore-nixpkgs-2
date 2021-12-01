@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound-full: fix the build again
-Date: Wed, 01 Dec 2021 21:20:28 +0000
-Message-ID: <147719.c984064802@nixpkgs.nixlore.dev>
-In-Reply-To: <147719@nixpkgs.nixlore.dev>
-References: <147719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunwind: 1.4.0 -> 1.6.2
+Date: Wed, 01 Dec 2021 21:33:28 +0000
+Message-ID: <147665.c984074035@nixpkgs.nixlore.dev>
+In-Reply-To: <147665@nixpkgs.nixlore.dev>
+References: <147665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147719#issuecomment-984064802
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147665#issuecomment-984074035
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #148200 for `release-21.11`.
+Looks like we got two more releases today: https://github.com/libunwind/libunwind/releases
