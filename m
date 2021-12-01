@@ -1,98 +1,42 @@
-From: "Alessandro Barenghi" <alessandro.barenghi@tuta.io>
+From: "LeUlukai" <LeUlukai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] passky-desktop: init at 5.0.0
-Date: Wed, 01 Dec 2021 15:13:14 +0000
-Message-ID: <148161.patch.6106be44f8f9@nixpkgs.nixlore.dev>
-In-Reply-To: <148161@nixpkgs.nixlore.dev>
-References: <148161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] super-productivity: 7.6.0 -> 7.9.1
+Date: Wed, 01 Dec 2021 15:13:17 +0000
+Message-ID: <148162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148161/commits/6106be44f8f99c8220f41d08ea659b7cae6dcbab
-X-GitHub-Login: akkesm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148162
+X-GitHub-Login: LeUlukai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/passky-desktop/default.nix           | 59 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/applications/misc/passky-desktop/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/passky-desktop/default.nix b/pkgs/applications/misc/passky-desktop/default.nix
-new file mode 100644
-index 000000000000..f247329158ac
---- /dev/null
-+++ b/pkgs/applications/misc/passky-desktop/default.nix
-@@ -0,0 +1,59 @@
-+{ lib, stdenv, fetchurl, appimageTools, undmg }:
-+
-+let
-+  pname = "passky-desktop";
-+  version = "5.0.0";
-+
-+  srcs = {
-+    x86_64-linux = fetchurl {
-+      url = "https://github.com/Rabbit-Company/Passky-Desktop/releases/download/v${version}/Passky-${version}.AppImage";
-+      sha256 = "19sy9y2bcxrf10ifszinh4yn32q3032h3d1qxm046zffzl069807";
-+    };
-+    x86_64-darwin = fetchurl {
-+      url = "https://github.com/Rabbit-Company/Passky-Desktop/releases/download/v${version}/Passky-${version}.dmg";
-+      sha256 = "sha256-lclJOaYe+2XeKhJb2WcOAzjBMzK3YEmlS4rXuRUJYU0=";
-+    };
-+  };
-+  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+
-+  appimageContents = appimageTools.extract { inherit pname version src; };
-+  meta = with lib; {
-+    homepage = "https://passky.org";
-+    downloadPage = "https://github.com/Rabbit-Company/Passky-Desktop/releases";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ akkesm ];
-+    platforms = builtins.attrNames srcs;
-+  };
-+
-+  linux = appimageTools.wrapType2 {
-+    inherit pname version src meta;
-+
-+    extraInstallCommands = ''
-+      mv $out/bin/${pname}-${version} $out/bin/${pname}
-+
-+      install -D ${appimageContents}/passky.desktop \
-+        $out/share/applications/${pname}.desktop
-+
-+      substituteInPlace $out/share/applications/${pname}.desktop \
-+        --replace 'Exec=AppRun' 'Exec=${pname}'
-+
-+      cp -r ${appimageContents}/usr/share/icons $out/share
-+    '';
-+  };
-+
-+  darwin = stdenv.mkDerivation {
-+    inherit pname version src meta;
-+
-+    nativeBuildInputs = [ undmg ];
-+
-+    sourceRoot = ".";
-+
-+    installPhase = ''
-+      mkdir -p $out/Applications
-+      cp -r *.app $out/Applications
-+    '';
-+  };
-+in
-+if stdenv.isDarwin
-+  then darwin
-+  else linux
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d7838db410f1..96cbe97caf36 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25862,6 +25862,8 @@ with pkgs;
- 
-   pass-secret-service = callPackage ../applications/misc/pass-secret-service { };
- 
-+  passky-desktop = callPackage ../applications/misc/passky-desktop { };
-+
-   pinboard = with python3Packages; toPythonApplication pinboard;
- 
-   pinboard-notes-backup = haskell.lib.compose.justStaticExecutables haskellPackages.pinboard-notes-backup;
+There is a new version of super productivity.
+Electron 11 is marked as insecure; therefore, I have updated the used version to electron 12.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148162
+base-commit: 3b1c4a732f9d8f4961153a087d86e66ca704ac55
