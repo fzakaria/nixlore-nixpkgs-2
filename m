@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] esphome: 2021.10.1 -> 2021.11.4
-Date: Wed, 01 Dec 2021 22:15:38 +0000
-Message-ID: <148202.merged.1638396938@nixpkgs.nixlore.dev>
-In-Reply-To: <148202@nixpkgs.nixlore.dev>
-References: <148202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumDev: 98.0.4710.4 -> 98.0.4736.0
+Date: Wed, 01 Dec 2021 22:21:16 +0000
+Message-ID: <148072.merged.1638397276@nixpkgs.nixlore.dev>
+In-Reply-To: <148072@nixpkgs.nixlore.dev>
+References: <148072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148202
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148072
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as fbba9e7af50a56edf1f9994463d77f99374b97c3.
+Merged into master as 391f93a83c3a486475d60eb4a569bb6afbf306ad.
