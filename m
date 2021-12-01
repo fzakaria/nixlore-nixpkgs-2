@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "senntore" <senntore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] lush2: remove package
-Date: Wed, 01 Dec 2021 10:55:46 +0000
-Message-ID: <148120.merged.1638356146@nixpkgs.nixlore.dev>
-In-Reply-To: <148120@nixpkgs.nixlore.dev>
-References: <148120@nixpkgs.nixlore.dev>
+Subject: BeeRef
+Date: Wed, 01 Dec 2021 10:57:14 +0000
+Message-ID: <148122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148120
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148122
+X-GitHub-Login: senntore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as ca074856ea22d39b3814d308ae249bbeeb54e04d.
+**Project description**(taken from it's repo)
+
+BeeRef lets you quickly arrange your reference images and view them while you create. Its minimal interface is designed not to get in the way of your creative process.
+
+**Metadata**
+
+* homepage URL: Same as source
+* source URL: https://github.com/rbreu/beeref
+* license:  GPL-3.0 License 
+* platforms: linux
+
+Notes: Could not find any tool or package like Pure Ref(proprietary) or this one, which could easily show & organize reference images when making art, etc.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148122
