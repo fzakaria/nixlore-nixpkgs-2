@@ -1,58 +1,46 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] restream: Change wrapping method so that --help page is readable
-Date: Wed, 01 Dec 2021 04:12:40 +0000
-Message-ID: <148091.patch.8cf461868555@nixpkgs.nixlore.dev>
-In-Reply-To: <148091@nixpkgs.nixlore.dev>
-References: <148091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lush2: remove package
+Date: Wed, 01 Dec 2021 04:25:52 +0000
+Message-ID: <148092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148091/commits/8cf461868555e7ffb11ed190a963fc4f48398aac
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148092
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/remarkable/restream/default.nix      | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/remarkable/restream/default.nix b/pkgs/applications/misc/remarkable/restream/default.nix
-index e39734382c13..c383baaaa9e2 100644
---- a/pkgs/applications/misc/remarkable/restream/default.nix
-+++ b/pkgs/applications/misc/remarkable/restream/default.nix
-@@ -20,8 +20,6 @@ stdenv.mkDerivation rec {
-     sha256 = "0vyj0kng8c9inv2rbw1qdr43ic15s5x8fvk9mbw0vpc6g723x99g";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
--
-   dontConfigure = true;
-   dontBuild = true;
- 
-@@ -34,10 +32,22 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  postInstall = ''
--    # `ffmpeg-full` is used here to bring in `ffplay`, which is used to display
--    # the reMarkable framebuffer
--    wrapProgram "$out/bin/restream" --suffix PATH ":" "${lib.makeBinPath [ ffmpeg-full lz4 openssh netcat ]}"
-+  postInstall = let
-+    deps = [
-+      # `ffmpeg-full` is used here to bring in `ffplay`, which is used
-+      # to display the reMarkable framebuffer
-+      ffmpeg-full
-+      lz4
-+      openssh
-+      # Libressl netcat brings in `nc` which used for --uncompressed mode.
-+      netcat
-+    ];
-+  in ''
-+    # This `sed` command has the same effect as `wrapProgram`, except
-+    # without .restream-wrapped store paths appearing everywhere.
-+    sed -i \
-+      '2i export PATH=$PATH''${PATH:+':'}${lib.makeBinPath deps}' \
-+      "$out/bin/restream"
-   '';
- 
-   meta = with lib; {
+No releases or activity after v2.0.1 (since 2011).
+Broken on hydra for almost a year: https://hydra.nixos.org/build/158721804
+
+ZHF: #144627
+
+ping maintainer @7c6f434c
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148092
+base-commit: 7e513adf850dc6c319bc27f31a4b8a43a9809219
