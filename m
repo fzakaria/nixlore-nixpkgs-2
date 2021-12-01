@@ -1,19 +1,15 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.shtab: init at 1.4.2
-Date: Wed, 01 Dec 2021 07:39:48 +0000
-Message-ID: <145481.c983371147@nixpkgs.nixlore.dev>
-In-Reply-To: <145481@nixpkgs.nixlore.dev>
-References: <145481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.graphviz: hardcode references to graphviz tools
+Date: Wed, 01 Dec 2021 08:54:35 +0000
+Message-ID: <145124.merged.1638348875@nixpkgs.nixlore.dev>
+In-Reply-To: <145124@nixpkgs.nixlore.dev>
+References: <145124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145481#issuecomment-983371147
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145124
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > the tests invoke bash and this version of bash does not come with completion features (compgen not found).
-> 
-> Please try bashInteractive.
-
-Thanks, that was great advice and fixed the tests! I have updated the MR now.
+Merged into haskell-updates as e4d170bc8f4279c6281c5137cd88364662896545.
