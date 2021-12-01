@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] esphome: 2021.10.1 -> 2021.11.4
-Date: Wed, 01 Dec 2021 21:29:21 +0000
-Message-ID: <148180.c984070892@nixpkgs.nixlore.dev>
-In-Reply-To: <148180@nixpkgs.nixlore.dev>
-References: <148180@nixpkgs.nixlore.dev>
+Subject: Re: dbus-python build missing python3 during build
+Date: Wed, 01 Dec 2021 21:30:08 +0000
+Message-ID: <148195.c984071453@nixpkgs.nixlore.dev>
+In-Reply-To: <148195@nixpkgs.nixlore.dev>
+References: <148195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148180#issuecomment-984070892
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148195#issuecomment-984071453
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+https://github.com/NixOS/nixpkgs/pull/144095
