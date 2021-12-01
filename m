@@ -1,17 +1,20 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware is really big
-Date: Wed, 01 Dec 2021 21:19:14 +0000
-Message-ID: <148197.c984063924@nixpkgs.nixlore.dev>
-In-Reply-To: <148197@nixpkgs.nixlore.dev>
-References: <148197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] unbound-full: fix the build again
+Date: Wed, 01 Dec 2021 21:20:26 +0000
+Message-ID: <148200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148197#issuecomment-984063924
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148200
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With a proper symlink "forest", we could already improve the situation in an opt-in fashion, with a "compatibility" package. The defaults stay the same, but if you need a reduced set, you can disable whatever adds this package to the firmware list, and add the reduced sets.
+Bot-based backport to `release-21.11`, triggered by a label in #147719.
 
-With *additional out of scope work*, it could even be possible to match patterns at build time and hand-pick firmwares out of the package for even more space savings.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148200
+base-commit: 301179fade87b796e57ef091bd105bf4893bdee0
