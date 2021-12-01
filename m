@@ -1,53 +1,38 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] uwsgi: fix compiling against php 8, bump to 2.0.20
-Date: Wed, 01 Dec 2021 15:23:27 +0000
-Message-ID: <148163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] uwsgi bump version to 2.0.20, compatible with php8
+Date: Wed, 01 Dec 2021 15:23:28 +0000
+Message-ID: <148163.patch.e8ee4144556e@nixpkgs.nixlore.dev>
+In-Reply-To: <148163@nixpkgs.nixlore.dev>
+References: <148163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148163/commits/e8ee4144556efe3656f9b13f6f375c4a2fc92cd7
 X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Current uwsgi 2.0.19.1 is not compatible with PHP 8.x, that support was added in 2.0.20
+uwsgi 2.0.19.1 fails to compile with php8
 https://uwsgi-docs.readthedocs.io/en/latest/Changelog-2.0.20.html
-
-Tested building with both php 7.4:
-```
-nix-build -E 'with import <nixpkgs> {}; uwsgi.override { php=pkgs.php74; plugins=[ "php" ]; }'
-```
-and php 8:
-```
-nix-build -E 'with import <nixpkgs> {}; uwsgi.override { plugins=[ "php" ]; }'
-```
-also patched this issue on top of 2.0.20:
-https://github.com/unbit/uwsgi/issues/2356
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148163
-base-commit: ff4e7665c2bb4824f99212a0255ae1e94d0a86d0
+ pkgs/servers/uwsgi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
+index c6c65d58e356..42a2671b1ab7 100644
+--- a/pkgs/servers/uwsgi/default.nix
++++ b/pkgs/servers/uwsgi/default.nix
+@@ -59,11 +59,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "uwsgi";
+-  version = "2.0.19.1";
++  version = "2.0.20";
+ 
+   src = fetchurl {
+     url = "https://projects.unbit.it/downloads/${pname}-${version}.tar.gz";
+-    sha256 = "0256v72b7zr6ds4srpaawk1px3bp0djdwm239w3wrxpw7dzk1gjn";
++    sha256 = "1yfz5h07rxzrqf1rdj5fzhk47idgglxj7kqr8zl8lgcpv1kriaw8";
+   };
+ 
+   patches = [
