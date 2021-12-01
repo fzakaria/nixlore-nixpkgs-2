@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-appservice-irc: 0.30.0 -> 0.32.1
-Date: Wed, 01 Dec 2021 00:14:24 +0000
-Message-ID: <148004.r819685030@nixpkgs.nixlore.dev>
-In-Reply-To: <148004@nixpkgs.nixlore.dev>
-References: <148004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: Don't use GitHub API for PR diff.
+Date: Wed, 01 Dec 2021 00:21:56 +0000
+Message-ID: <147625.c983149573@nixpkgs.nixlore.dev>
+In-Reply-To: <147625@nixpkgs.nixlore.dev>
+References: <147625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148004#pullrequestreview-819685030
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147625#issuecomment-983149573
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Deployed on the hackint matrix bridge and looks good to me.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+I appreciate that you're taking the time to try and fix this but giving how rarely the actual problem that you want to resolve occurs (API issues caused by massive PRs) another attempt is going to need to be tested very thoroughly before I would be willing to merge it.
