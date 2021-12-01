@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildOcamlJane: use fetchFromGitHub
-Date: Wed, 01 Dec 2021 18:01:09 +0000
-Message-ID: <148171.c983911117@nixpkgs.nixlore.dev>
-In-Reply-To: <148171@nixpkgs.nixlore.dev>
-References: <148171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2-amis: add release 21.11
+Date: Wed, 01 Dec 2021 18:04:08 +0000
+Message-ID: <148167.c983916942@nixpkgs.nixlore.dev>
+In-Reply-To: <148167@nixpkgs.nixlore.dev>
+References: <148167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148171#issuecomment-983911117
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148167#issuecomment-983916942
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sure. i will update the hashes
+Backport can be taken care of with #148173
