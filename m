@@ -1,25 +1,31 @@
-From: "kciredor" <kciredor@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: User management: passwordFile does not work as advertised on current stable NixOS
-Date: Wed, 01 Dec 2021 09:43:46 +0000
-Message-ID: <148044.c983464447@nixpkgs.nixlore.dev>
-In-Reply-To: <148044@nixpkgs.nixlore.dev>
-References: <148044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: update user and group descriptions
+Date: Wed, 01 Dec 2021 09:49:26 +0000
+Message-ID: <148043.rc760017786@nixpkgs.nixlore.dev>
+In-Reply-To: <148043.patch.7670614edad8@nixpkgs.nixlore.dev>
+References: <148043@nixpkgs.nixlore.dev> <148043.patch.7670614edad8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148044#issuecomment-983464447
-X-GitHub-Login: kciredor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148043#discussion_r760017786
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Think I've got it now. As the documentation states, passwordFile must contain the full path to the file containing the password hash.
+> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
+> @@ -120,13 +120,29 @@ in {
+> [...]
+>          default = name;
+> -        description = "User account under which MPD runs.";
+> +        description = ''
+> +          User account under which MPD runs.
+> +
+> +          <note><para>
+> +          If left as the default value this user will automatically be created
+> +          on system activation, otherwise the sysadmin is responsible for
 
-When bootstrapping a new system, everything is mounted into /mnt so I have to deal with the /mnt prefix. Using full path it means something like /mnt/path/to/password.txt.
+```suggestion
+          on system activation, otherwise you are responsible for
+```
 
-When rebuilding a running system there is no /mnt prefix so the path would suddenly have to become /path/to/password.txt.
-
-_For that reason I've been using a relative path in configuration.nix which works fine with other stuff like importing files, lib.strings.fileContents and so on. But not with passwordFile._
-
-I'll stick with my workaround for this reason, sourcing the hashedPassword with lib.strings.fileContents allows a relative path input and works with bootstrapping a new system _and_ rebuilding a running system.
-
-Would be a nice improvement if passwordFile could both accept a full path and relative path I think!
+Sysadmin seems a bit too specific, as a configuration can be written by an engineer who is not directly involved in operations.
