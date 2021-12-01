@@ -1,23 +1,17 @@
-From: "rprospero" <rprospero@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Qt 6
-Date: Tue, 23 Nov 2021 12:54:41 +0000
-Message-ID: <108008.c976489861@nixpkgs.nixlore.dev>
-In-Reply-To: <108008@nixpkgs.nixlore.dev>
-References: <108008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/borgbackup: Document wrapper script and show excludes file path
+Date: Wed, 01 Dec 2021 04:49:29 +0000
+Message-ID: <107938.c983285969@nixpkgs.nixlore.dev>
+In-Reply-To: <107938@nixpkgs.nixlore.dev>
+References: <107938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108008#issuecomment-976489861
-X-GitHub-Login: rprospero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107938#issuecomment-983285969
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@asdfasdf You're right that including aqtinstall is a vestigal remains
-of an old attempt.  Thank goodness nix is lazy and doesn't compile what
-we don't use :-)
+Hello @dotlambda or @SuperSandro2000, I just rebased this on the latest `nixos-unstable`. Could we please merge it? :pray:
 
-What I wound up doing is running aqtinstall on my local machine, seeing
-what files it downloaded, and hard coded those URLS into lines 40 and
-45.  I probably could have used a variable to hold the specific qt
-version so that it would be easier to update, but I was lazy and figured
-that I'd have to manually update the hashes anyway.
+Also in related borgbackup news, I have recently been using the `borgbackup create --patterns-from=patterns.lst` option, which seems like a much more sane way of specifying files to backup. I could add an option to the nixos module for this - if someone is willing to merge it.
