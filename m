@@ -1,55 +1,43 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: abricotine
-Date: Wed, 01 Dec 2021 16:40:51 +0000
-Message-ID: <148152.c983823154@nixpkgs.nixlore.dev>
-In-Reply-To: <148152@nixpkgs.nixlore.dev>
-References: <148152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ec2-amis: add release 21.11
+Date: Wed, 01 Dec 2021 16:42:43 +0000
+Message-ID: <148167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148152#issuecomment-983823154
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148167
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What would be the hacky workaround to at least try it out on NixOS (within an overlay or nix-shell or whatever)?
+cc @tomberek
 
-Right now, I've created this script that verifies if the config directory is not created:
-- If it's not created, it creates it, copy the necessary files and set them as writable by the user.
-- If it's already created, then it just verifies if the content is writable, and if not, then sets it.
-- It receives as a parameter the path of the built Abricotine on `/nix/store`
-```
-#!/usr/bin/env bash
+I will backport to 21.11 branch later, would need to cherry pick a couple of commits https://github.com/NixOS/nixpkgs/pull/140992 to use the new structure which supports aarch64. The commits should be backward compatible so don't see a problem with doing that.
 
-set -euo pipefail
+###### Motivation for this change
 
-CONFIG_PATH="$HOME/.config/Abricotine"
+###### Things done
 
-if [ ! -d "$CONFIG_PATH" ]; then
-        SOURCE_SUBPATH="/opt/abricotine/resources/app.asar.unpacked/default"
-        mkdir -p "$CONFIG_PATH/app"
-        cp -R "$1$SOURCE_SUBPATH/dict" "$CONFIG_PATH/app/dict"
-        cp -R "$1$SOURCE_SUBPATH/lang" "$CONFIG_PATH/app/lang"
-        cp -R "$1$SOURCE_SUBPATH/templates" "$CONFIG_PATH/app/templates"
-        cp -R "$1$SOURCE_SUBPATH/themes" "$CONFIG_PATH/app/themes"
-        chmod -R u+w "$CONFIG_PATH/app/"
-        echo "Executed"
-else
-        if [ ! -w "$CONFIG_PATH/app/dict" ]; then
-                chmod -R u+w "$CONFIG_PATH/app/dict"
-        fi
-        if [ ! -w "$CONFIG_PATH/app/lang" ]; then
-                chmod -R u+w "$CONFIG_PATH/app/lang"
-        fi
-        if [ ! -w "$CONFIG_PATH/app/templates" ]; then
-                chmod -R u+w "$CONFIG_PATH/app/templates"
-        fi
-        if [ ! -w "$CONFIG_PATH/app/themes" ]; then
-                chmod -R u+w "$CONFIG_PATH/app/themes"
-        fi
-fi
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The main idea is that when you create a wrapper around the original binary (`makeWrapper`), you can set an option to run a certain command before the application, like [here](https://github.com/NixOS/nixpkgs/blob/b25f4f082dfecfd79cefbec489c7fe585d136f78/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix#L48). As we definitely need to use Electron, `makeWrapper` is a must step for packaging this.
-
-Now, the idea is connecting this script and run it before running Abricotine. That would solve the issue. Now it is checking the best way to do that.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148167
+base-commit: 6daa4a5c045d40e6eae60a3b6e427e8700f1c07f
