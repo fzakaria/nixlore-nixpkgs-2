@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "kciredor" <kciredor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.5.1 -> 0.6.0
-Date: Wed, 01 Dec 2021 09:11:17 +0000
-Message-ID: <148040.merged.1638349877@nixpkgs.nixlore.dev>
-In-Reply-To: <148040@nixpkgs.nixlore.dev>
-References: <148040@nixpkgs.nixlore.dev>
+Subject: Re: User management: passwordFile does not work as advertised on current stable NixOS
+Date: Wed, 01 Dec 2021 09:14:54 +0000
+Message-ID: <148044.c983440624@nixpkgs.nixlore.dev>
+In-Reply-To: <148044@nixpkgs.nixlore.dev>
+References: <148044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148040
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148044#issuecomment-983440624
+X-GitHub-Login: kciredor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc48d182bc6e58e8c4c210a7e142c3b1c67c8d1c.
+As soon as I run nixos-switch rebuild from a running system, replacing hashedPassword with passwordFile, my /etc/shadow file user hash is removed and replaced by '!' again. So nixos-install and nixos-rebuild act the same way: '!' instead of the hash.
