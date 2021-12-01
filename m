@@ -1,42 +1,39 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ddccontrol: 0.5.2 -> 0.6.0
-Date: Wed, 01 Dec 2021 04:35:16 +0000
-Message-ID: <148095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ddccontrol: 0.5.2 -> 0.6.0
+Date: Wed, 01 Dec 2021 04:35:17 +0000
+Message-ID: <148095.patch.dc211d3c4c7f@nixpkgs.nixlore.dev>
+In-Reply-To: <148095@nixpkgs.nixlore.dev>
+References: <148095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148095/commits/dc211d3c4c7fdb344c7cb49171e807c5c5531970
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Fix configuration issues which prevented ddccontrol from working for me.
-- Updates ddccontrol to [0.6.0](https://github.com/ddccontrol/ddccontrol/releases/tag/0.6.0).
- 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested, as applicable:
-  - N/A [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - N/A [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - N/A (Package updates) Added a release notes entry if the change is major or breaking
-  - N/A (Module updates) Added a release notes entry if the change is significant
-  - N/A (Module addition) Added a release notes entry if adding a new NixOS module
-  - N/A (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I tested the ddccontrol nixos service via `gddccontrol`.
-
-This PR is suitable for backporting to 22.11.
-
-cc: @pakhfn
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148095
-base-commit: f557203a0468aad924fcfd6ef3216d6497125df5
+ pkgs/tools/misc/ddccontrol/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/ddccontrol/default.nix b/pkgs/tools/misc/ddccontrol/default.nix
+index 2a85c0dc2b8f..6a64b4a933f9 100644
+--- a/pkgs/tools/misc/ddccontrol/default.nix
++++ b/pkgs/tools/misc/ddccontrol/default.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddccontrol";
+-  version = "0.5.2";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ddccontrol";
+     repo = "ddccontrol";
+-    rev = "0.5.2";
+-    sha256 = "sha256-kul0sjbwbCwadvrccG3KwL/fKWACFUg74QGvgfWE4FQ=";
++    rev = version;
++    sha256 = "00pmnzvd4l3w6chzw41mrf1pd7lrcwi1n7320bnq20rn8hsnbnxk";
+   };
+ 
+   nativeBuildInputs = [
