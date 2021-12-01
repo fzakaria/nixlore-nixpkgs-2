@@ -1,15 +1,15 @@
-From: "jceb" <jceb@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] datree: init at 0.13.4
-Date: Wed, 01 Dec 2021 08:55:30 +0000
-Message-ID: <140473.c983423996@nixpkgs.nixlore.dev>
-In-Reply-To: <140473@nixpkgs.nixlore.dev>
-References: <140473@nixpkgs.nixlore.dev>
+Subject: Re: `yarn2nix` and `peerDependencies`
+Date: Wed, 01 Dec 2021 12:58:11 +0000
+Message-ID: <140088.c983614914@nixpkgs.nixlore.dev>
+In-Reply-To: <140088@nixpkgs.nixlore.dev>
+References: <140088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140473#issuecomment-983423996
-X-GitHub-Login: jceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140088#issuecomment-983614914
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks, I update the PR according to your requests.
+I'm surprised nobody else has jumped on this or indicated that it's a problem for them, as well. Perhaps I'm doing something wrong? How are people who're using `yarn2nix` dealing with this issue? It's particularly relevant to React projects that use separate component packages, as far as I can tell.
