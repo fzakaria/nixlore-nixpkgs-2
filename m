@@ -1,54 +1,41 @@
-From: "Yochai Meir" <yochai@titat.info>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mfcj470dw-cupswrapper: fixed issue #147793
-Date: Wed, 01 Dec 2021 13:04:38 +0000
-Message-ID: <148146.patch.52e1479febf3@nixpkgs.nixlore.dev>
-In-Reply-To: <148146@nixpkgs.nixlore.dev>
-References: <148146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.tensorflow: don't depend on tensorboard
+Date: Wed, 01 Dec 2021 13:05:37 +0000
+Message-ID: <148147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148146/commits/52e1479febf3d3264660005215ea5c15306a4a30
-X-GitHub-Login: yochai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148147
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../drivers/mfcj470dwcupswrapper/default.nix     | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/cups/drivers/mfcj470dwcupswrapper/default.nix b/pkgs/misc/cups/drivers/mfcj470dwcupswrapper/default.nix
-index 2ff073591d05..dc54611d335a 100644
---- a/pkgs/misc/cups/drivers/mfcj470dwcupswrapper/default.nix
-+++ b/pkgs/misc/cups/drivers/mfcj470dwcupswrapper/default.nix
-@@ -21,8 +21,7 @@ stdenv.mkDerivation rec {
-     --replace /etc "$out/etc"
- 
-     substituteInPlace $WRAPPER \
--    --replace "\`cp " "\`cp -p " \
--    --replace "\`mv " "\`cp -p "
-+    --replace "cp " "cp -p "
-     '';
- 
-   buildPhase = ''
-@@ -33,11 +32,18 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     TARGETFOLDER=$out/opt/brother/Printers/mfcj470dw/cupswrapper/
--    mkdir -p $out/opt/brother/Printers/mfcj470dw/cupswrapper/
-+    PPDFOLDER=$out/share/cups/model/
-+    FILTERFOLDER=$out/lib/cups/filter/
-+
-+    mkdir -p $TARGETFOLDER
-+    mkdir -p $PPDFOLDER
-+    mkdir -p $FILTERFOLDER
- 
-     cp brcupsconfpt1/brcupsconfpt1 $TARGETFOLDER
--    cp cupswrapper/cupswrappermfcj470dw $TARGETFOLDER/
--    cp PPD/brother_mfcj470dw_printer_en.ppd $TARGETFOLDER/
-+    cp cupswrapper/cupswrappermfcj470dw $TARGETFOLDER
-+    cp PPD/brother_mfcj470dw_printer_en.ppd $PPDFOLDER
-+
-+    ln -s ${mfcj470dwlpr}/lib/cups/filter/brother_lpdwrapper_mfcj470dw $FILTERFOLDER/
-     '';
- 
-   cleanPhase = ''
+Fix #61173
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148147
+base-commit: e09a539ccbb089769644ca3449e6e3dec946fbca
