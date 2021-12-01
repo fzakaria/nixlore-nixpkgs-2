@@ -1,28 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/meta: add getLicenseFromSpdxId function (resumed)
-Date: Wed, 01 Dec 2021 09:45:19 +0000
-Message-ID: <141856.rc760014403@nixpkgs.nixlore.dev>
-In-Reply-To: <141856.rc758543226@nixpkgs.nixlore.dev>
-References: <141856@nixpkgs.nixlore.dev> <141856.rc758543226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetch-kde-qt.sh: use mirrorlist files to get sha256 sums
+Date: Wed, 01 Dec 2021 10:50:36 +0000
+Message-ID: <141876.c983517808@nixpkgs.nixlore.dev>
+In-Reply-To: <141876@nixpkgs.nixlore.dev>
+References: <141876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141856#discussion_r760014403
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141876#issuecomment-983517808
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/meta.nix b/lib/meta.nix
-> @@ -99,4 +99,27 @@ rec {
-> [...]
-> +
-> +     Example:
-> +       lib.getLicenseFromSpdxId "MIT" == lib.licenses.mit
-> +       => true
-> +       lib.getLicenseFromSpdxId "mIt" == lib.licenses.mit
-> +       => true
-> +       lib.getLicenseFromSpdxId "MY LICENSE"
-> +       => { shortName = "MY LICENSE"; }
-
-Updated to make it warn for no matching SPDX ID.
-Considering that the main use case of this function is to parse the license information from `package.json` or similar configuration files, there need to be a fallback in case the string doesn't match a known SPDX ID.
+move to #148121
