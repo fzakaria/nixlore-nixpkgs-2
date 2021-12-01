@@ -1,27 +1,23 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Wed, 01 Dec 2021 20:31:24 +0000
-Message-ID: <124556.rc760548333@nixpkgs.nixlore.dev>
-In-Reply-To: <124556.rc759831797@nixpkgs.nixlore.dev>
-References: <124556@nixpkgs.nixlore.dev> <124556.rc759831797@nixpkgs.nixlore.dev>
+Subject: Re: nixos: Booting form LVM/LUKS fails with "failed to alloc_cipher" and "crypt: unknown target type" after upgrade
+Date: Wed, 01 Dec 2021 20:41:44 +0000
+Message-ID: <124902.c984037389@nixpkgs.nixlore.dev>
+In-Reply-To: <124902@nixpkgs.nixlore.dev>
+References: <124902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r760548333
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124902#issuecomment-984037389
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper.sh b/pkgs/build-support/setup-hooks/make-binary-wrapper.sh
-> @@ -0,0 +1,260 @@
-> [...]
-> +}
-> +
-> +# setDefaultEnv KEY VALUE
-> +setDefaultEnv() {
-> +    local key value
-> +    key=$(escapeStringLiteral "$1")
-> +    value=$(escapeStringLiteral "$2")
-> +    printf '%s' "setenv(\"$key\", \"$value\", 0);"
+which one of those are required to be added?
 
-it's more likely to be equivalent to `raise(SIGABRT)`/`abort()`, which would indeed be better than using exit!
+sha256 and aes are already specified 
+
+CONFIG_CRYPTO_HMAC is set to y so its already builtin
+
+rng is a builtin too
+
+so only the encrypted_keys should need to be added so could someone try just adding that?
