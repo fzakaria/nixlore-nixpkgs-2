@@ -1,40 +1,67 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: Consider extraComponents in hardening decisions
-Date: Wed, 01 Dec 2021 00:21:18 +0000
-Message-ID: <148086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/home-assistant: consider extraComponents in hardening
+Date: Wed, 01 Dec 2021 00:21:19 +0000
+Message-ID: <148086.patch.254dd2a1025e@nixpkgs.nixlore.dev>
+In-Reply-To: <148086@nixpkgs.nixlore.dev>
+References: <148086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148086/commits/254dd2a1025e46bccd05c4cc0dd461093b689480
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Consider `extraComponents` overrides in the modules hardening decision. This may become a cleaner way to explicitly opt into component dependencies down the road.
+Previously the extraComponents added to an overriden package would not
+have been considered in hardening measures enforced by the module.
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Home Assistant is warning the user about component definitions having
+moved away from YAML, so using an override to include support for a
+component might become the better way moving forward.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148086
-base-commit: 537e1d62180644a0be2c37cf46994f8be23ad333
+ nixos/modules/services/misc/home-assistant.nix | 9 +++++++--
+ pkgs/servers/home-assistant/default.nix        | 2 +-
+ 2 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+index 8279d075bafb..2de25d87ed39 100644
+--- a/nixos/modules/services/misc/home-assistant.nix
++++ b/nixos/modules/services/misc/home-assistant.nix
+@@ -24,6 +24,8 @@ let
+ 
+   availableComponents = cfg.package.availableComponents;
+ 
++  explicitComponents = cfg.package.extraComponents;
++
+   usedPlatforms = config:
+     if isAttrs config then
+       optional (config ? platform) config.platform
+@@ -42,10 +44,13 @@ let
+   # } ];
+   useComponentPlatform = component: elem component (usedPlatforms cfg.config);
+ 
+-  # Returns whether component is used in config
++  useExplicitComponent = component: elem component explicitComponents;
++
++  # Returns whether component is used in config or explicitly passed into package
+   useComponent = component:
+     hasAttrByPath (splitString "." component) cfg.config
+-    || useComponentPlatform component;
++    || useComponentPlatform component
++    || useExplicitComponent component;
+ 
+   # List of components used in config
+   extraComponents = filter useComponent availableComponents;
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 4b4cb222e964..5febf010dff8 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -888,7 +888,7 @@ in with py.pkgs; buildPythonApplication rec {
+   '';
+ 
+   passthru = {
+-    inherit availableComponents;
++    inherit availableComponents extraComponents;
+     python = py;
+     tests = {
+       inherit (nixosTests) home-assistant;
