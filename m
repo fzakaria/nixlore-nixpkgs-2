@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.11] qemu, runInLinuxVM: fix KVM availability check
-Date: Wed, 01 Dec 2021 19:49:34 +0000
-Message-ID: <148015.merged.1638388174@nixpkgs.nixlore.dev>
-In-Reply-To: <148015@nixpkgs.nixlore.dev>
-References: <148015@nixpkgs.nixlore.dev>
+Subject: Re: using magic-wormhole gives "ZIP does not support timestamps before 1980"
+Date: Wed, 01 Dec 2021 19:49:38 +0000
+Message-ID: <147840.c983999710@nixpkgs.nixlore.dev>
+In-Reply-To: <147840@nixpkgs.nixlore.dev>
+References: <147840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148015
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147840#issuecomment-983999710
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 82dab2172a8086d79ac7a91d947dc870ea04faf2.
+@asymmetric wormhole creates a zip when it needs to send several files so you wont trigger the behavior with just one: try the same command with a folder for instance (just tried it and could see my initial error)
