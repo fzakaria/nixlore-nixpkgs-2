@@ -1,15 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: abricotine
-Date: Wed, 01 Dec 2021 18:18:52 +0000
-Message-ID: <148152.c983932469@nixpkgs.nixlore.dev>
-In-Reply-To: <148152@nixpkgs.nixlore.dev>
-References: <148152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: 7.3 -> 7.3.1
+Date: Wed, 01 Dec 2021 18:21:54 +0000
+Message-ID: <148176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148152#issuecomment-983932469
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148176
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ready, I was able to package it. Let's see how it goes.
+New Gradle release, see https://docs.gradle.org/7.3.1/release-notes.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148176
+base-commit: fd58133e8e526cf12cc2a8e23d22a1c81ce3f21b
