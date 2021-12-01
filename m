@@ -1,54 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plan9port: add DarwinTools to buildInputs on darwin
-Date: Wed, 01 Dec 2021 11:31:23 +0000
-Message-ID: <148087.c983550340@nixpkgs.nixlore.dev>
-In-Reply-To: <148087@nixpkgs.nixlore.dev>
-References: <148087@nixpkgs.nixlore.dev>
+Subject: Regression on google-compute-engine 20190124 => 20200113.0: all binaries are lost
+Date: Wed, 01 Dec 2021 11:33:12 +0000
+Message-ID: <148127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148087#issuecomment-983550340
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148127
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you update the way the Darwin inputs are done? New derivations switched from:
-
-```nix
-{ darwin
-}:
-
-# ...
-
-  buildInputs = [ ... ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-    Carbon
-    Cocoa
-    # ...
-  ]);
+google-compute-engine-20190124 provided binaries:
+```shell
+$ ls /nix/store/6g2pd9ip0c1vczva134xqa5axc2kqlv7-python3.8-google-compute-engine-20190124/bin
+google_accounts_daemon  google_clock_skew_daemon  google_instance_setup  google_metadata_script_runner  google_network_daemon  google_optimize_local_ssd  google_set_multiqueue
 ```
 
-to:
+google-compute-engine-20200113.0 doesn't:
+```sh
 
-```nix
-{ Carbon
-, Cocoa
-# ...
-}:
-
-# ...
-
-  buildInputs = [ ... ] ++ lib.optionals stdenv.isDarwin [
-    Carbon
-    Cocoa
-    # ...
-  ];
+$ ls /nix/store/n1a9avrpyi0szq991aw4jfxrpjllnyzp-python3.8-google-compute-engine-20200113.0/bin
+ls: cannot access '/nix/store/n1a9avrpyi0szq991aw4jfxrpjllnyzp-python3.8-google-compute-engine-20200113.0/bin': No such file or directory
 ```
 
-\+ in `all-packages.nix`:
+FYI, it also breaks https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/google-compute-config.nix which assumes these binaries to be present.
 
-```nix
-  plan9port = callPackage ../tools/system/plan9port {
-    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa ...;
-    inherit (darwin) DarwinTools;
-  };
-```
+@cpcloud @zimbatm @SuperSandro2000
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148127
