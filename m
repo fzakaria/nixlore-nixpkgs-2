@@ -1,37 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.lib{,.compose}.doDistribute: default to lib.platforms.all
-Date: Wed, 01 Dec 2021 22:25:12 +0000
-Message-ID: <148209.patch.6496069ddaa3@nixpkgs.nixlore.dev>
-In-Reply-To: <148209@nixpkgs.nixlore.dev>
-References: <148209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] unbound-full: fix the build again
+Date: Wed, 01 Dec 2021 22:26:20 +0000
+Message-ID: <148200.merged.1638397580@nixpkgs.nixlore.dev>
+In-Reply-To: <148200@nixpkgs.nixlore.dev>
+References: <148200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148209/commits/6496069ddaa38504450897831579b44798cab454
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148200
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reflects the default value set in generic-builder.nix, following
-the reasoning that GHC can cross-compile and we assume that packages are
-generally portable.
----
- pkgs/development/haskell-modules/lib/compose.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/lib/compose.nix b/pkgs/development/haskell-modules/lib/compose.nix
-index d84c804272db..f19b6241f267 100644
---- a/pkgs/development/haskell-modules/lib/compose.nix
-+++ b/pkgs/development/haskell-modules/lib/compose.nix
-@@ -121,7 +121,10 @@ rec {
-   /* doDistribute enables the distribution of binaries for the package
-      via hydra.
-    */
--  doDistribute = overrideCabal (drv: { hydraPlatforms = drv.platforms or ["i686-linux" "x86_64-linux" "x86_64-darwin"]; });
-+  doDistribute = overrideCabal (drv: {
-+    # lib.platforms.all is the default value for platforms (since GHC can cross-compile)
-+    hydraPlatforms = drv.platforms or lib.platforms.all;
-+  });
-   /* dontDistribute disables the distribution of binaries for the package
-      via hydra.
-    */
+Merged into release-21.11 as 40fa88393788a4f5d7171f0758620bceb944ec6e.
