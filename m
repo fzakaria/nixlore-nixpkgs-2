@@ -1,16 +1,16 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/github-runner: refactor tokens handling
-Date: Wed, 01 Dec 2021 15:24:22 +0000
-Message-ID: <148164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/github-runner: refactor tokens handling
+Date: Wed, 01 Dec 2021 15:24:23 +0000
+Message-ID: <148164.patch.3cf9508c72c3@nixpkgs.nixlore.dev>
+In-Reply-To: <148164@nixpkgs.nixlore.dev>
+References: <148164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148164/commits/3cf9508c72c31e93aa3af566437efd5aff5fb3bd
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This commit changes how we deal with the current token, i.e., the token
 which may exist from a previous runner registration, and the configured
@@ -36,32 +36,137 @@ If a new token file exists in the state directory, the configuration
 script should trigger a new runner registration. Afterward, it deletes
 the new token file. The token is still available using the path of the
 current token which is inaccessible within the service's sandbox.
-
-Fixes #148024
-Supersedes #148047
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148164
-base-commit: ff4e7665c2bb4824f99212a0255ae1e94d0a86d0
+ .../continuous-integration/github-runner.nix  | 60 ++++++++-----------
+ 1 file changed, 26 insertions(+), 34 deletions(-)
+
+diff --git a/nixos/modules/services/continuous-integration/github-runner.nix b/nixos/modules/services/continuous-integration/github-runner.nix
+index 943c1e4598df..79cc84b1589a 100644
+--- a/nixos/modules/services/continuous-integration/github-runner.nix
++++ b/nixos/modules/services/continuous-integration/github-runner.nix
+@@ -10,6 +10,8 @@ let
+   stateDir = "%S/${systemdDir}";
+   # %L: Log directory root (usually /var/log); see systemd.unit(5)
+   logsDir = "%L/${systemdDir}";
++  # Name of file stored in service state directory
++  currentConfigTokenFilename = ".current-token";
+ in
+ {
+   options.services.github-runner = {
+@@ -143,13 +145,11 @@ in
+         ExecStart = "${cfg.package}/bin/runsvc.sh";
+ 
+         # Does the following, sequentially:
+-        # - Copy the current and the previous `tokenFile` to the $RUNTIME_DIRECTORY
+-        #   and make it accessible to the service user to allow for a content
+-        #   comparison.
+-        # - If the module configuration or the token has changed, clear the state directory.
+-        # - Configure the runner.
+-        # - Copy the configured `tokenFile` to the $STATE_DIRECTORY and make it
+-        #   inaccessible to the service user.
++        # - If the module configuration or the token has changed, purge the state directory,
++        #   and create the current and the new token file with the contents of the configured
++        #   token. While both files have the same content, only the later is accessible by
++        #   the service user.
++        # - Configure the runner using the new token file. When finished, delete it.
+         # - Set up the directory structure by creating the necessary symlinks.
+         ExecStartPre =
+           let
+@@ -172,37 +172,20 @@ in
+             currentConfigPath = "$STATE_DIRECTORY/.nixos-current-config.json";
+             runnerRegistrationConfig = getAttrs [ "name" "tokenFile" "url" "runnerGroup" "extraLabels" ] cfg;
+             newConfigPath = builtins.toFile "${svcName}-config.json" (builtins.toJSON runnerRegistrationConfig);
+-            currentConfigTokenFilename = ".current-token";
+             newConfigTokenFilename = ".new-token";
+             runnerCredFiles = [
+               ".credentials"
+               ".credentials_rsaparams"
+               ".runner"
+             ];
+-            ownConfigTokens = writeScript "own-config-tokens" ''
+-              # Copy current and new token file to runtime dir and make it accessible to the service user
+-              cp ${escapeShellArg cfg.tokenFile} "$RUNTIME_DIRECTORY/${newConfigTokenFilename}"
+-              chmod 600 "$RUNTIME_DIRECTORY/${newConfigTokenFilename}"
+-              chown "$USER" "$RUNTIME_DIRECTORY/${newConfigTokenFilename}"
+-
+-              if [[ -e "$STATE_DIRECTORY/${currentConfigTokenFilename}" ]]; then
+-                cp "$STATE_DIRECTORY/${currentConfigTokenFilename}" "$RUNTIME_DIRECTORY/${currentConfigTokenFilename}"
+-                chmod 600 "$RUNTIME_DIRECTORY/${currentConfigTokenFilename}"
+-                chown "$USER" "$RUNTIME_DIRECTORY/${currentConfigTokenFilename}"
+-              fi
+-            '';
+-            disownConfigTokens = writeScript "disown-config-tokens" ''
+-              # Make the token inaccessible to the runner service user
+-              chmod 600 "$STATE_DIRECTORY/${currentConfigTokenFilename}"
+-              chown root:root "$STATE_DIRECTORY/${currentConfigTokenFilename}"
+-            '';
+             unconfigureRunner = writeScript "unconfigure" ''
+               differs=
+               # Set `differs = 1` if current and new runner config differ or if `currentConfigPath` does not exist
+               ${pkgs.diffutils}/bin/diff -q '${newConfigPath}' "${currentConfigPath}" >/dev/null 2>&1 || differs=1
+               # Also trigger a registration if the token content changed
+               ${pkgs.diffutils}/bin/diff -q \
+-                "$RUNTIME_DIRECTORY"/{${currentConfigTokenFilename},${newConfigTokenFilename}} \
++                "$STATE_DIRECTORY"/${currentConfigTokenFilename} \
++                ${escapeShellArg cfg.tokenFile} \
+                 >/dev/null 2>&1 || differs=1
+ 
+               if [[ -n "$differs" ]]; then
+@@ -210,13 +193,18 @@ in
+                 echo "The old runner will still appear in the GitHub Actions UI." \
+                   "You have to remove it manually."
+                 find "$STATE_DIRECTORY/" -mindepth 1 -delete
++
++                # Copy the configured token file to the state dir and allow the service user to read the file
++                install --mode=666 ${escapeShellArg cfg.tokenFile} "$STATE_DIRECTORY/${newConfigTokenFilename}"
++                # Also copy current file to allow for a diff on the next start
++                install --mode=600 ${escapeShellArg cfg.tokenFile} "$STATE_DIRECTORY/${currentConfigTokenFilename}"
+               fi
+             '';
+             configureRunner = writeScript "configure" ''
+-              empty=$(ls -A "$STATE_DIRECTORY")
+-              if [[ -z "$empty" ]]; then
++              if [[ -e "$STATE_DIRECTORY/${newConfigTokenFilename}" ]]; then
+                 echo "Configuring GitHub Actions Runner"
+-                token=$(< "$RUNTIME_DIRECTORY"/${newConfigTokenFilename})
++
++                token=$(< "$STATE_DIRECTORY"/${newConfigTokenFilename})
+                 RUNNER_ROOT="$STATE_DIRECTORY" ${cfg.package}/bin/config.sh \
+                   --unattended \
+                   --work "$RUNTIME_DIRECTORY" \
+@@ -233,8 +221,7 @@ in
+                 rm    -rf "$STATE_DIRECTORY/_diag/"
+ 
+                 # Cleanup token from config
+-                rm -f "$RUNTIME_DIRECTORY"/${currentConfigTokenFilename}
+-                mv    "$RUNTIME_DIRECTORY"/${newConfigTokenFilename} "$STATE_DIRECTORY/${currentConfigTokenFilename}"
++                rm "$STATE_DIRECTORY/${newConfigTokenFilename}"
+ 
+                 # Symlink to new config
+                 ln -s '${newConfigPath}' "${currentConfigPath}"
+@@ -249,10 +236,8 @@ in
+             '';
+           in
+           map (x: "${x} ${escapeShellArgs [ stateDir runtimeDir logsDir ]}") [
+-            "+${ownConfigTokens}" # runs as root
+-            unconfigureRunner
++            "+${unconfigureRunner}" # runs as root
+             configureRunner
+-            "+${disownConfigTokens}" # runs as root
+             setupRuntimeDir
+           ];
+ 
+@@ -265,6 +250,13 @@ in
+         StateDirectoryMode = "0700";
+         WorkingDirectory = runtimeDir;
+ 
++        InaccessiblePaths = [
++          # Token file path given in the configuration
++          cfg.tokenFile
++          # Token file in the state directory
++          "${stateDir}/${currentConfigTokenFilename}"
++        ];
++
+         # By default, use a dynamically allocated user
+         DynamicUser = true;
+ 
