@@ -1,40 +1,68 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plag: init at unstable-2021-12-01
-Date: Wed, 01 Dec 2021 23:19:54 +0000
-Message-ID: <148216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plag: init at unstable-2021-11-01
+Date: Wed, 01 Dec 2021 23:19:55 +0000
+Message-ID: <148216.patch.c460c18f8ab4@nixpkgs.nixlore.dev>
+In-Reply-To: <148216@nixpkgs.nixlore.dev>
+References: <148216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148216/commits/c460c18f8ab4f77f4d60e696e63f20b45116ea27
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add [plag](https://gitlab.com/qratorlabs/plag) to nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148216
-base-commit: 0d02ab20287ebf6bbd249ca18a53a3d7952b05e3
+ pkgs/tools/networking/plag/default.nix | 29 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/networking/plag/default.nix
+
+diff --git a/pkgs/tools/networking/plag/default.nix b/pkgs/tools/networking/plag/default.nix
+new file mode 100644
+index 000000000000..462369df0aa6
+--- /dev/null
++++ b/pkgs/tools/networking/plag/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++}:
++
++stdenv.mkDerivation rec {
++  version = "unstable-2021-12-01";
++  pname = "plag";
++
++  src = fetchFromGitLab {
++    owner = "qratorlabs";
++    repo = "plag";
++    rev = "d860bc330ce039d1eb1e5e9fd257bd4a0f8ed48b";
++    sha256 = "06q2ydix48k3c8k3dqimg7r33g4aq3nyg46g6qajgvafgnfk1r39";
++  };
++
++  installPhase = ''
++    install -Dm755 plagmax "$out/bin/plagmax"
++    install -Dm755 plageq "$out/bin/plaggeq"
++  '';
++
++  meta = with lib; {
++    description = "Aggregate a list of IPv4 and IPv6 prefixes";
++    homepage = "https://gitlab.com/qratorlabs/plag/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ _0x4A6F ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 031e293860f2..d269c836c39e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8630,6 +8630,8 @@ with pkgs;
+ 
+   pk2cmd = callPackage ../tools/misc/pk2cmd { };
+ 
++  plag = callPackage ../tools/networking/plag { };
++
+   plantuml = callPackage ../tools/misc/plantuml { };
+ 
+   plantuml-server = callPackage ../tools/misc/plantuml-server { };
