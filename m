@@ -1,44 +1,41 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale: 2.11.2 -> 2.13.0
-Date: Wed, 01 Dec 2021 05:40:10 +0000
-Message-ID: <148101.patch.c8ddc08aabf8@nixpkgs.nixlore.dev>
-In-Reply-To: <148101@nixpkgs.nixlore.dev>
-References: <148101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] init python/pass2csv: init at 0.3.2
+Date: Wed, 01 Dec 2021 06:05:12 +0000
+Message-ID: <148102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148101/commits/c8ddc08aabf8aa5bfac408696184f866c4c338c4
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148102
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/vale/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Wanted to use pass2csv on nix
 
-diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
-index fc350162845a..7b4cde33f5d1 100644
---- a/pkgs/tools/text/vale/default.nix
-+++ b/pkgs/tools/text/vale/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "vale";
--  version = "2.11.2";
-+  version = "2.13.0";
- 
-   subPackages = [ "cmd/vale" ];
-   outputs = [ "out" "data" ];
-@@ -11,10 +11,10 @@ buildGoModule rec {
-     owner = "errata-ai";
-     repo = "vale";
-     rev = "v${version}";
--    sha256 = "1g8k9723d1xmx918f60lpla52ly90rz6z0ffzwsb2rh62r3h80h5";
-+    sha256 = "sha256-I1hrmlNZUDhjWTsOzmp8xIc8rv2gTGRx2/yiAmCy9IY=";
-   };
- 
--  vendorSha256 = "0czxigagjbqdzzgmh1iw3q0d4sj6635384lnn1w5smws8nsqr9ia";
-+  vendorSha256 = "sha256-tZarz6xwZo9IFfKB9qGxqezYaFrPyQp3wcug5jGaElY=";
- 
-   postInstall = ''
-     mkdir -p $data/share/vale
+###### Things done
+The version is set to 0.3.1 but rev from master is used, because a patch for nixos packaging was merged to master but no new version was released.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148102
+base-commit: d0d209fd591c40ac8a2be4a0379ee14ab5b556bb
