@@ -1,42 +1,47 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "Krzysztof Nazarewski" <3494992+nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] KeePass: update to 2.49 and fix error popups
-Date: Wed, 01 Dec 2021 12:15:27 +0000
-Message-ID: <148136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] keepass: stop saving config to /nix/store
+Date: Wed, 01 Dec 2021 12:15:28 +0000
+Message-ID: <148136.patch.aaaaa76988a7@nixpkgs.nixlore.dev>
+In-Reply-To: <148136@nixpkgs.nixlore.dev>
+References: <148136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148136/commits/aaaaa76988a7163807ef5ff588cdd601682311e3
 X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+TLDR: makes KeePass prefer $XDG_CONFIG_HOME instead of install (/nix/store) location
 
-1. Get rid of not-really-error dialogs, see commit message for details
-2. Update `keepass` to latest
+KeePass defaults `PreferUserConfiguration` to `false`,r
+ the only way to set it to `true` is through global
+ KeePass.config.xml at the install location.
+The default installer configuration does just that and nothing else.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Excerpt from documentation (see https://keepass.info/help/base/configuration.html#tech )
+> If the PreferUserConfiguration flag is false,
+>  try to store all configuration items into the global configuration file.
+>  If this fails, report the error and try to store them into the local configuration file.
+>  If this fails, report the error.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148136
-base-commit: 9cb58616cc4f95300c7b9eedf05c5c9eb8b60ce8
+ pkgs/applications/misc/keepass/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/keepass/default.nix b/pkgs/applications/misc/keepass/default.nix
+index f2846de37d3f..106dff404dca 100644
+--- a/pkgs/applications/misc/keepass/default.nix
++++ b/pkgs/applications/misc/keepass/default.nix
+@@ -76,7 +76,11 @@ with builtins; buildDotnetPackage rec {
+     ];
+   };
+ 
+-  outputFiles = [ "Build/KeePass/Release/*" "Build/KeePassLib/Release/*" ];
++  outputFiles = [
++    "Build/KeePass/Release/*"
++    "Build/KeePassLib/Release/*"
++    "Ext/KeePass.config.xml" # contains <PreferUserConfiguration>true</PreferUserConfiguration>
++  ];
+   dllFiles = [ "KeePassLib.dll" ];
+   exeFiles = [ "KeePass.exe" ];
+ 
