@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: improve example of renaming network interfaces
-Date: Wed, 01 Dec 2021 08:03:15 +0000
-Message-ID: <146967.merged.1638345795@nixpkgs.nixlore.dev>
-In-Reply-To: <146967@nixpkgs.nixlore.dev>
-References: <146967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiimms-iso-tools: pull pending upstream inclusion fix for ncurses-6.3
+Date: Wed, 01 Dec 2021 08:55:16 +0000
+Message-ID: <146600.merged.1638348916@nixpkgs.nixlore.dev>
+In-Reply-To: <146600@nixpkgs.nixlore.dev>
+References: <146600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146967
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146600
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d616fde3aeb0acb592f271ad02689247aae823e0.
+Merged into master as 7e513adf850dc6c319bc27f31a4b8a43a9809219.
