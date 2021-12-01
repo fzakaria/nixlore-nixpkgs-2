@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pylama: 7.7.1 -> 8.0.6
-Date: Wed, 01 Dec 2021 12:21:22 +0000
-Message-ID: <147524.rc760132845@nixpkgs.nixlore.dev>
-In-Reply-To: <147524.rc759830896@nixpkgs.nixlore.dev>
-References: <147524@nixpkgs.nixlore.dev> <147524.rc759830896@nixpkgs.nixlore.dev>
+Subject: Re: [staging] python3Packages.sphinx: fails to build on staging
+Date: Wed, 01 Dec 2021 13:24:12 +0000
+Message-ID: <147547.c983637962@nixpkgs.nixlore.dev>
+In-Reply-To: <147547@nixpkgs.nixlore.dev>
+References: <147547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147524#discussion_r760132845
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147547#issuecomment-983637962
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydocstyle/default.nix b/pkgs/development/python-modules/pydocstyle/default.nix
-> @@ -1,33 +1,40 @@
-> [...]
-> +  format = "setuptools";
-> +
->    src = fetchFromGitHub {
->      owner = "PyCQA";
->      repo = pname;
->      rev = version;
-> -    sha256 = "03z8miyppm2xncrc9yjilwl7z5c5cpv51zha580v64p8sb2l0j7j";
-> +    hash = "sha256-j0WMD2qKDdMaKG2FxrrM/O7zX4waJ1afaRPRv70djkE=";
-
-You mean `nix-update`? Works fine for me with `hash` instead of `sha256`.
+I'll look into this today. I'm not sure why the rename affects the test. We could go with a different fix for x86_64-darwin if necessary.
