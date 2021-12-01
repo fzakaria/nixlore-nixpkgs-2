@@ -1,74 +1,46 @@
-From: "Kim Simmons" <zoomulator@gmail.com>
+From: "seandheath" <seandheath@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Removing zoomulator (my self) as maintainer.
-Date: Wed, 01 Dec 2021 19:05:18 +0000
-Message-ID: <148178.patch.6c55d68c16b3@nixpkgs.nixlore.dev>
-In-Reply-To: <148178@nixpkgs.nixlore.dev>
-References: <148178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ddclient: fix permission for ddclient.conf
+Date: Wed, 01 Dec 2021 19:05:28 +0000
+Message-ID: <148179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148178/commits/6c55d68c16b351fcaeffd09b0cf3848e515cb396
-X-GitHub-Login: Zoomulator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148179
+X-GitHub-Login: seandheath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                  | 6 ------
- pkgs/applications/audio/milkytracker/default.nix | 2 +-
- pkgs/applications/graphics/grafx2/default.nix    | 2 +-
- pkgs/development/libraries/gtest/default.nix     | 2 +-
- 4 files changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 11612c41c28b..f715a28540be 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12956,12 +12956,6 @@
-     githubId = 1772064;
-     name = "Tim Zook";
-   };
--  zoomulator = {
--    email = "zoomulator@gmail.com";
--    github = "zoomulator";
--    githubId = 1069303;
--    name = "Kim Simmons";
--  };
-   zopieux = {
-     email = "zopieux@gmail.com";
-     github = "zopieux";
-diff --git a/pkgs/applications/audio/milkytracker/default.nix b/pkgs/applications/audio/milkytracker/default.nix
-index ce29a587d232..32e5cec9dd02 100644
---- a/pkgs/applications/audio/milkytracker/default.nix
-+++ b/pkgs/applications/audio/milkytracker/default.nix
-@@ -30,6 +30,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://milkytracker.org";
-     license = licenses.gpl3Plus;
-     platforms = [ "x86_64-linux" "i686-linux" ];
--    maintainers = with maintainers; [ zoomulator ];
-+    maintainers = with maintainers; [];
-   };
- }
-diff --git a/pkgs/applications/graphics/grafx2/default.nix b/pkgs/applications/graphics/grafx2/default.nix
-index 3529f827b4a7..df570008b0f7 100644
---- a/pkgs/applications/graphics/grafx2/default.nix
-+++ b/pkgs/applications/graphics/grafx2/default.nix
-@@ -24,6 +24,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://pulkomandy.tk/projects/GrafX2";
-     license = lib.licenses.gpl2;
-     platforms = [ "x86_64-linux" "i686-linux" ];
--    maintainers = [ lib.maintainers.zoomulator ];
-+    maintainers = [];
-   };
- }
-diff --git a/pkgs/development/libraries/gtest/default.nix b/pkgs/development/libraries/gtest/default.nix
-index ffe85538684d..59bfb4492783 100644
---- a/pkgs/development/libraries/gtest/default.nix
-+++ b/pkgs/development/libraries/gtest/default.nix
-@@ -26,6 +26,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/google/googletest";
-     license = licenses.bsd3;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ zoomulator ivan-tkatchev ];
-+    maintainers = with maintainers; [ ivan-tkatchev ];
-   };
- }
+###### Motivation for this change
+
+When running ddclient with the current configuration we receive this warning:
+```
+WARNING:  file /run/ddclient/ddclient.conf: file /run/ddclient/ddclient.conf must be accessible only by its owner.
+```
+###### Things done
+
+I modified the `install` command to apply the mode `0400` so the ddclient.conf is read only by it's owner.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148179
+base-commit: 57dc1085dc4d5a479231badfc6ef71307a8addea
