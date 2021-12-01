@@ -1,29 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.terraformpy
-Date: Wed, 01 Dec 2021 03:10:51 +0000
-Message-ID: <148084.rc759821495@nixpkgs.nixlore.dev>
-In-Reply-To: <148084@nixpkgs.nixlore.dev>
-References: <148084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 1.68.0 -> 1.69.0
+Date: Wed, 01 Dec 2021 03:25:42 +0000
+Message-ID: <148085.r819769973@nixpkgs.nixlore.dev>
+In-Reply-To: <148085@nixpkgs.nixlore.dev>
+References: <148085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148084#discussion_r759821495
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148085#pullrequestreview-819769973
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mo_installer/default.nix b/pkgs/development/python-modules/mo_installer/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-> +
-> +  nativeBuildInputs = [
-> +    setuptools-scm
-> +  ];
-> +
-> +  # contains no tests
-> +  doCheck = false;
+Approved.
 
-looks like they have tags https://github.com/s-ball/mo_installer/tags and test in their source, do you mind trying to build from the repo?
+Not built but changes lgtm
 
-Also, the repo looks to have 0 activity in 3  years.
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
