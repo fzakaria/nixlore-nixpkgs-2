@@ -1,31 +1,30 @@
 From: "Patryk Wychowaniec" <wychowaniec.patryk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: update patryk27's email
-Date: Wed, 01 Dec 2021 17:08:37 +0000
-Message-ID: <148169.patch.e87aec124e71@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clang-tools: update maintainers
+Date: Wed, 01 Dec 2021 17:08:38 +0000
+Message-ID: <148169.patch.33b9a3048d12@nixpkgs.nixlore.dev>
 In-Reply-To: <148169@nixpkgs.nixlore.dev>
 References: <148169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148169/commits/e87aec124e710d3ccbf7c6a0d4f7538ec62ffa68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148169/commits/33b9a3048d1201c4abb610908aecad664c75b872
 X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 2 +-
+ pkgs/development/tools/clang-tools/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8851889ef566..3fac740a11ee 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8923,7 +8923,7 @@
-     name = "pasqui23";
+diff --git a/pkgs/development/tools/clang-tools/default.nix b/pkgs/development/tools/clang-tools/default.nix
+index ba829f2c41df..bfc00fb6e3d3 100644
+--- a/pkgs/development/tools/clang-tools/default.nix
++++ b/pkgs/development/tools/clang-tools/default.nix
+@@ -34,6 +34,6 @@ in stdenv.mkDerivation {
+ 
+   meta = unwrapped.meta // {
+     description = "Standalone command line tools for C++ development";
+-    maintainers = with lib.maintainers; [ aherrmann ];
++    maintainers = with lib.maintainers; [ patryk27 ];
    };
-   patryk27 = {
--    email = "wychowaniec.patryk@gmail.com";
-+    email = "pwychowaniec@pm.me";
-     github = "Patryk27";
-     githubId = 3395477;
-     name = "Patryk Wychowaniec";
+ }
