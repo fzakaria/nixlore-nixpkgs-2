@@ -1,30 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] super-productivity: 7.6.0 -> 7.9.1
-Date: Wed, 01 Dec 2021 17:08:27 +0000
-Message-ID: <148162.rc760390268@nixpkgs.nixlore.dev>
-In-Reply-To: <148162.patch.d703fdc619ed@nixpkgs.nixlore.dev>
-References: <148162@nixpkgs.nixlore.dev> <148162.patch.d703fdc619ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clang-tools: update maintainers
+Date: Wed, 01 Dec 2021 17:08:36 +0000
+Message-ID: <148169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148162#discussion_r760390268
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148169
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/super-productivity/default.nix b/pkgs/applications/office/super-productivity/default.nix
-> @@ -1,15 +1,15 @@
-> -{ stdenv , lib , fetchurl , appimageTools , makeWrapper , electron_11 }:
-> +{ stdenv , lib , fetchurl , appimageTools , makeWrapper , electron_12 }:
->  
->  let
-> -  electron = electron_11;
-> +  electron = electron_12;
+https://github.com/NixOS/nixpkgs/issues/146659#issuecomment-977794156
 
-Would be better to move it to top level:
-```
-  super-productivity = callPackage ../applications/office/super-productivity {
-    electron = electron_12;
-  };
+cc @aherrmann 🙂
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148169
+base-commit: 9342984bdece31153f409f373b947e31aec8f9b5
