@@ -1,27 +1,22 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.terraformpy
-Date: Wed, 01 Dec 2021 14:17:01 +0000
-Message-ID: <148084.rc760224869@nixpkgs.nixlore.dev>
-In-Reply-To: <148084.rc759821495@nixpkgs.nixlore.dev>
-References: <148084@nixpkgs.nixlore.dev> <148084.rc759821495@nixpkgs.nixlore.dev>
+Date: Wed, 01 Dec 2021 14:21:50 +0000
+Message-ID: <148084.c983689760@nixpkgs.nixlore.dev>
+In-Reply-To: <148084@nixpkgs.nixlore.dev>
+References: <148084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148084#discussion_r760224869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148084#issuecomment-983689760
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mo_installer/default.nix b/pkgs/development/python-modules/mo_installer/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-> +
-> +  nativeBuildInputs = [
-> +    setuptools-scm
-> +  ];
-> +
-> +  # contains no tests
-> +  doCheck = false;
+Result of `nixpkgs-review pr 148084` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@jonringer I resolved this by removing the mo_installer package entirely. The tests for that package seem to fail and mo_installer was only a build time dependency in schematics that does not seem to be used.
+  4 packages built:
+
+- python38Packages.schematics
+- python38Packages.terraformpy
+- python39Packages.schematics
+- python39Packages.terraformpy
