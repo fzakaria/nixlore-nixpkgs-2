@@ -1,19 +1,30 @@
-From: "schlichtanders" <schlichtanders@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: abricotine
-Date: Wed, 01 Dec 2021 16:16:36 +0000
-Message-ID: <148152.c983801739@nixpkgs.nixlore.dev>
-In-Reply-To: <148152@nixpkgs.nixlore.dev>
-References: <148152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init python/pass2csv: init at 0.3.2
+Date: Wed, 01 Dec 2021 16:20:46 +0000
+Message-ID: <148102.rc760346878@nixpkgs.nixlore.dev>
+In-Reply-To: <148102.patch.427bfce047a9@nixpkgs.nixlore.dev>
+References: <148102@nixpkgs.nixlore.dev> <148102.patch.427bfce047a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148152#issuecomment-983801739
-X-GitHub-Login: schlichtanders
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148102#discussion_r760346878
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @WolfangAukang 
-thank you very much for explaining the difficulty of the situation.
-Very impressive how a package can be setup such that it is impossible for it to be build on NixOS.
+> diff --git a/pkgs/development/python-modules/pass2csv/default.nix b/pkgs/development/python-modules/pass2csv/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  pname = "pass2csv";
+> +  version = "0.3.1";
+> +
+> +  src = fetchFromGitHub {
+> +    repo = pname;
+> +    owner = "reinefjord";
+> +    rev = "26f796afbab1048e592b282fd2deceffee7d6e51";
+> +    sha256 = "sha256:0bp5chbbssanprncrx2dvgn7rvm6h1w6pclxpr5jfhvdm14cinsc";
 
-What would be the hacky workaround to at least try it out on NixOS (within an overlay or nix-shell or whatever)?
+```suggestion
+    rev = "v${version}";
+    sha256 = "sha256-dAqPTm6n6JuCA+QiBHJtuIto+FH2daDKs6jtbazhEQI=";
+```
