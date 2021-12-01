@@ -1,37 +1,42 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linux-firmware is really big
-Date: Wed, 01 Dec 2021 21:05:58 +0000
-Message-ID: <148197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tailscale: 0.1.2 -> 0.1.3
+Date: Wed, 01 Dec 2021 21:07:08 +0000
+Message-ID: <148198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148197
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148198
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Update to latest upstream release 0.1.3
 
-firmwareLinuxNonfree, aka firmware-linux-nonfree, aka https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git is giant. A look today revealed it to be over 700M. This is getting to a size that some machine's firmware can't fit it in to the limited available memory when netbooting.
+Change log: https://github.com/frenck/python-tailscale/releases/tag/v0.1.3
 
-For reference, Alpine splits the firmware in to several packages: https://pkgs.alpinelinux.org/packages?name=linux-firmware-*&branch=edge&arch=aarch64
+###### Things done
 
-```
-# Put /lib/firmware/* folders in subpackages
-_folders="3com acenic adaptec advansys amd amd-ucode amdgpu ar3k ath10k ath11k
-	ath6k ath9k_htc atmel atusb av7110 bnx2 bnx2x brcm cadence cavium cis cpia2
-	cxgb3 cxgb4 cypress dabusb dpaa2 dsp56k e100 edgeport emi26 emi62 ene-ub6250
-	ess go7007 i915 imx inside-secure intel isci kaweth keyspan keyspan_pda korg
-	libertas liquidio matrox mediatek mellanox meson microchip moxa mrvl mwl8k
-	mwlwifi myricom netronome nvidia ositech qca qcom qed qlogic r128 radeon
-	rockchip rsi rtl8192e rtl_bt rtl_nic rtlwifi rtw88 rtw89 sb16 silabs slicoss
-	sun sxg tehuti ti ti-connectivity ti-keystone tigon ttusb-budget ueagle-atm
-	vicam vxge yam yamaha"
-```
-
-I propose making individual packages for each subdirectory to allow users to opt in to specific subsets of the firmware as needed.
-
-This will likely require a much more advanced configuration generator.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/148197
+GitHub: https://github.com/NixOS/nixpkgs/pull/148198
+base-commit: 01486b481a250aa82a696d3ee8ce8154019e5d20
