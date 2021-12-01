@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.24.0 -> 5.25.0
-Date: Wed, 01 Dec 2021 22:54:57 +0000
-Message-ID: <148210.c984131976@nixpkgs.nixlore.dev>
-In-Reply-To: <148210@nixpkgs.nixlore.dev>
-References: <148210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meshtastic: 1.2.40 -> 1.2.43
+Date: Wed, 01 Dec 2021 22:59:19 +0000
+Message-ID: <148109.merged.1638399559@nixpkgs.nixlore.dev>
+In-Reply-To: <148109@nixpkgs.nixlore.dev>
+References: <148109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148210#issuecomment-984131976
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148109
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #148214 for `release-21.11`.
+Merged into master as 6e92c47d8efc013c7ffb1f7743300102998242f2.
