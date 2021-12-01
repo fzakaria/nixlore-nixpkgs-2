@@ -1,31 +1,23 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tarlz: init at 0.11
-Date: Wed, 01 Dec 2021 15:35:02 +0000
-Message-ID: <148157.rc760302136@nixpkgs.nixlore.dev>
-In-Reply-To: <148157.patch.3044ba26b96c@nixpkgs.nixlore.dev>
-References: <148157@nixpkgs.nixlore.dev> <148157.patch.3044ba26b96c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passky-desktop: init at 5.0.0
+Date: Wed, 01 Dec 2021 15:41:16 +0000
+Message-ID: <148161.rc760308397@nixpkgs.nixlore.dev>
+In-Reply-To: <148161.patch.f1871f04f398@nixpkgs.nixlore.dev>
+References: <148161@nixpkgs.nixlore.dev> <148161.patch.f1871f04f398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148157#discussion_r760302136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148161#discussion_r760308397
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/tarlz/default.nix b/pkgs/tools/archivers/tarlz/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  nativeBuildInputs = [ lzip texinfo ];
-> +  buildInputs = [ lzlib ];
-> +
-> +  src = fetchurl {
-> +    url = "mirror://savannah/lzip/${pname}/${pname}-${version}.tar.lz";
-> +    sha256 = "sha256-PalRMerepfYDSaDs4irck+1v5Gy/vlB9CyU6omWUXlk=";
-> +  };
-> +
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -417,6 +417,16 @@
+>      github = "akho";
+>      githubId = 104951;
+>    };
+> +  akkesm = {
 
-Fix cross-compilation:
-```suggestion
-  makeFlags = [ "CXX:=$(CXX)" ];
-
-```
+Adding yourself as a maintainer is preferred to be a separate commit.
+Something like, `maintainers: add akkesm`. Then apply the passky-desktop commit.
