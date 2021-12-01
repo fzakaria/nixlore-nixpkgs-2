@@ -1,15 +1,27 @@
-From: "uralbash" <uralbash@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mxu11x0: 1.4 -> 4.1
-Date: Wed, 01 Dec 2021 11:30:43 +0000
-Message-ID: <148045.c983549818@nixpkgs.nixlore.dev>
-In-Reply-To: <148045@nixpkgs.nixlore.dev>
-References: <148045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postman: 9.1.4 -> 9.2.0
+Date: Wed, 01 Dec 2021 11:44:45 +0000
+Message-ID: <147845.rc760107170@nixpkgs.nixlore.dev>
+In-Reply-To: <147845.rc759082541@nixpkgs.nixlore.dev>
+References: <147845@nixpkgs.nixlore.dev> <147845.rc759082541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148045#issuecomment-983549818
-X-GitHub-Login: uralbash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147845#discussion_r760107170
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg  Could you explain me how to apply these changes on my NixOS version 21.11 for check moxa uport converter with this driver
+> diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
+> @@ -96,10 +127,11 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +
+>    meta = with lib; {
+> -    homepage = "https://www.getpostman.com";
+> +    homepage = "https://www.postman.com/";
+>      description = "API Development Environment";
+> -    license = licenses.postman;
+> +    #license = licenses.postman;
+
+Exactly, when opening a new working tree. I only touch `flake.nix` when necessary. I don't often need to compile unfree packages.
