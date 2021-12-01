@@ -1,46 +1,81 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lush2: remove package
-Date: Wed, 01 Dec 2021 04:25:52 +0000
-Message-ID: <148092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lush2: remove package
+Date: Wed, 01 Dec 2021 04:25:53 +0000
+Message-ID: <148092.patch.12cb1380061b@nixpkgs.nixlore.dev>
+In-Reply-To: <148092@nixpkgs.nixlore.dev>
+References: <148092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148092/commits/12cb1380061ba95afee747eca670ae2370082e93
 X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-No releases or activity after v2.0.1 (since 2011).
-Broken on hydra for almost a year: https://hydra.nixos.org/build/158721804
-
-ZHF: #144627
-
-ping maintainer @7c6f434c
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+No releases or activity after v2.0.1 (since 2011)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148092
-base-commit: 7e513adf850dc6c319bc27f31a4b8a43a9809219
+ .../development/interpreters/lush/default.nix | 29 -------------------
+ .../interpreters/lush/default.upstream        |  4 ---
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 35 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/lush/default.nix
+ delete mode 100644 pkgs/development/interpreters/lush/default.upstream
+
+diff --git a/pkgs/development/interpreters/lush/default.nix b/pkgs/development/interpreters/lush/default.nix
+deleted file mode 100644
+index fe51d154956a..000000000000
+--- a/pkgs/development/interpreters/lush/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{lib, stdenv, fetchurl, libX11, xorgproto, indent, readline, gsl, freeglut, libGLU, libGL, SDL
+-, blas, libbfd, intltool, gettext, zlib, libSM}:
+-
+-stdenv.mkDerivation rec {
+-  baseName = "lush";
+-  version = "2.0.1";
+-  name = "${baseName}-${version}";
+-
+-  src = fetchurl {
+-    url="mirror://sourceforge/project/lush/lush2/lush-2.0.1.tar.gz";
+-    sha256 = "02pkfn3nqdkm9fm44911dbcz0v3r0l53vygj8xigl6id5g3iwi4k";
+-  };
+-
+-  buildInputs = [
+-    libX11 libSM xorgproto indent readline gsl freeglut libGLU libGL SDL blas libbfd
+-    intltool gettext zlib
+-  ];
+-
+-  hardeningDisable = [ "pic" ];
+-
+-  NIX_LDFLAGS=" -lz ";
+-
+-  meta = {
+-    description = "Lisp Universal SHell";
+-    license = lib.licenses.gpl2Plus ;
+-    maintainers = [ lib.maintainers.raskin ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/development/interpreters/lush/default.upstream b/pkgs/development/interpreters/lush/default.upstream
+deleted file mode 100644
+index 8a8b08fcd68a..000000000000
+--- a/pkgs/development/interpreters/lush/default.upstream
++++ /dev/null
+@@ -1,4 +0,0 @@
+-url https://sourceforge.net/projects/lush/files/lush2/
+-version_link '[.]tar[.]gz/download$'
+-SF_redirect
+-minimize_overwrite
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d21ad89c5a3..6bfdbee7aa4d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13470,8 +13470,6 @@ with pkgs;
+ 
+   ### End of CuboCore
+ 
+-  lush2 = callPackage ../development/interpreters/lush {};
+-
+   maude = callPackage ../development/interpreters/maude {
+     stdenv = if stdenv.cc.isClang then llvmPackages_5.stdenv else stdenv;
+   };
