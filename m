@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Replace Squeak VM with OpenSmalltalk VM
-Date: Wed, 01 Dec 2021 09:48:07 +0000
-Message-ID: <147478.c983467801@nixpkgs.nixlore.dev>
-In-Reply-To: <147478@nixpkgs.nixlore.dev>
-References: <147478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probe-run: 0.3.0 -> 0.3.1
+Date: Wed, 01 Dec 2021 10:12:51 +0000
+Message-ID: <147539.merged.1638353571@nixpkgs.nixlore.dev>
+In-Reply-To: <147539@nixpkgs.nixlore.dev>
+References: <147539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147478#issuecomment-983467801
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147539
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, #133310 is the better PR.
+Merged into master as 7ae0d2f260768d13301361cd8bd04679a6d54f99.
