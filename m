@@ -1,29 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nfd: init at 0.7.1
-Date: Tue, 30 Nov 2021 20:15:25 +0000
-Message-ID: <144010.rc759626926@nixpkgs.nixlore.dev>
-In-Reply-To: <144010.patch.47087065bcbc@nixpkgs.nixlore.dev>
-References: <144010@nixpkgs.nixlore.dev> <144010.patch.47087065bcbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: 0.10.0 -> 0.10.3
+Date: Wed, 01 Dec 2021 13:07:27 +0000
+Message-ID: <144026.c983623320@nixpkgs.nixlore.dev>
+In-Reply-To: <144026@nixpkgs.nixlore.dev>
+References: <144026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010#discussion_r759626926
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144026#issuecomment-983623320
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nfd/default.nix b/pkgs/servers/nfd/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    # build/unit-tests-daemon # 3 tests fail
-> +    build/unit-tests-rib
-> +    build/unit-tests-tools
-> +    runHook postCheck
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "http://named-data.net/";
+Since I made this, v0.10.4 was released. Unfortunately, it doesn't work for me due to some weird latte-containment issues.
 
-```suggestion
-    homepage = "https://named-data.net/";
+```
+file:///nix/store/w75m02n2ggx6m2iz0rvmwcngr6d8y5r8-latte-dock-0.10.4/share/plasma/plasmoids/org.kde.latte.containment/contents/ui/main.qml:980:5: Type Ability.Indicators unavailable
+
+file:///nix/store/w75m02n2ggx6m2iz0rvmwcngr6d8y5r8-latte-dock-0.10.4/share/plasma/plasmoids/org.kde.latte.containment/contents/ui/abilities/Indicators.qml:97:9: Cannot assign to non-existent property "backgroundCornerMargin"
 ```
