@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csvdiff: Init at 1.4.0
-Date: Wed, 01 Dec 2021 23:24:27 +0000
-Message-ID: <147001.rc760647751@nixpkgs.nixlore.dev>
-In-Reply-To: <147001.patch.28731a2d43e7@nixpkgs.nixlore.dev>
-References: <147001@nixpkgs.nixlore.dev> <147001.patch.28731a2d43e7@nixpkgs.nixlore.dev>
+Subject: Re: clang-tools is broken (again)
+Date: Wed, 01 Dec 2021 23:46:51 +0000
+Message-ID: <146659.c984160212@nixpkgs.nixlore.dev>
+In-Reply-To: <146659@nixpkgs.nixlore.dev>
+References: <146659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147001#discussion_r760647751
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146659#issuecomment-984160212
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/csvdiff/default.nix b/pkgs/tools/text/csvdiff/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "csvdiff";
-> +  version = "1.4.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "aswinkarthik";
-> +    repo = "csvdiff";
-> +    rev = "refs/tags/v${version}";
-
-```suggestion
-    rev = "v${version}";
-```
+Sure, I think we can make that happen. Each release has its own staging branch for mass rebuilds, and this is a regression bugfix so I think it qualifies for a backport.
