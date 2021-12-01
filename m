@@ -1,38 +1,37 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastp: 0.23.1 -> 0.23.2
-Date: Wed, 01 Dec 2021 21:04:35 +0000
-Message-ID: <148196.patch.82aef7957db4@nixpkgs.nixlore.dev>
-In-Reply-To: <148196@nixpkgs.nixlore.dev>
-References: <148196@nixpkgs.nixlore.dev>
+Subject: linux-firmware is really big
+Date: Wed, 01 Dec 2021 21:05:58 +0000
+Message-ID: <148197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148196/commits/82aef7957db4f08ff7415761321ace9ec77d89e3
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148197
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/fastp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/science/biology/fastp/default.nix b/pkgs/applications/science/biology/fastp/default.nix
-index 2e44113f40ef..4dace9e63b42 100644
---- a/pkgs/applications/science/biology/fastp/default.nix
-+++ b/pkgs/applications/science/biology/fastp/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fastp";
--  version = "0.23.1";
-+  version = "0.23.2";
- 
-   src = fetchFromGitHub {
-     owner = "OpenGene";
-     repo = "fastp";
-     rev = "v${version}";
--    sha256 = "sha256-vRJlNtg2JabBAUaX91Y04z8MdyxEnreBAlIHn7VB+u4=";
-+    sha256 = "sha256-W1mXTfxD7/gHJhao6qqbNcyM3t2cfrUYiBYPJi/O1RI=";
-   };
- 
-   buildInputs = [ zlib libdeflate isa-l ];
+firmwareLinuxNonfree, aka firmware-linux-nonfree, aka https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git is giant. A look today revealed it to be over 700M. This is getting to a size that some machine's firmware can't fit it in to the limited available memory when netbooting.
+
+For reference, Alpine splits the firmware in to several packages: https://pkgs.alpinelinux.org/packages?name=linux-firmware-*&branch=edge&arch=aarch64
+
+```
+# Put /lib/firmware/* folders in subpackages
+_folders="3com acenic adaptec advansys amd amd-ucode amdgpu ar3k ath10k ath11k
+	ath6k ath9k_htc atmel atusb av7110 bnx2 bnx2x brcm cadence cavium cis cpia2
+	cxgb3 cxgb4 cypress dabusb dpaa2 dsp56k e100 edgeport emi26 emi62 ene-ub6250
+	ess go7007 i915 imx inside-secure intel isci kaweth keyspan keyspan_pda korg
+	libertas liquidio matrox mediatek mellanox meson microchip moxa mrvl mwl8k
+	mwlwifi myricom netronome nvidia ositech qca qcom qed qlogic r128 radeon
+	rockchip rsi rtl8192e rtl_bt rtl_nic rtlwifi rtw88 rtw89 sb16 silabs slicoss
+	sun sxg tehuti ti ti-connectivity ti-keystone tigon ttusb-budget ueagle-atm
+	vicam vxge yam yamaha"
+```
+
+I propose making individual packages for each subdirectory to allow users to opt in to specific subsets of the firmware as needed.
+
+This will likely require a much more advanced configuration generator.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148197
