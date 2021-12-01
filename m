@@ -1,63 +1,56 @@
-From: "alsvartr" <alsvartr@users.noreply.github.com>
+From: "bwolf" <bwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gdm crash on 21.11
-Date: Wed, 01 Dec 2021 22:11:09 +0000
-Message-ID: <148207@nixpkgs.nixlore.dev>
+Subject: Firefox browserpass doesn't work, although enabled, messaging-hosts empty
+Date: Wed, 01 Dec 2021 22:12:29 +0000
+Message-ID: <148208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148207
-X-GitHub-Login: alsvartr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148208
+X-GitHub-Login: bwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GDM crashes after switching to 21.11 (no problems on 21.05) on boot and restart.
-Interesting part of log:
-```
-(WW) xf86CloseConsole: KDSETMODE failed: Operation not permitted               
-(WW) xf86CloseConsole: VT_SETMODE failed: Operation not permitted              
-(WW) xf86CloseConsole: VT_ACTIVATE failed: Operation not permitted             
-(EE) Server terminated with error (1). Closing log file.                       
-```
-Just like in https://github.com/NixOS/nixpkgs/issues/24172
+### Describe the bug
+I enabled ` programs.browserpass.enable = true;` and also enabled Firefox with `environment.systemPackages = [ pkgs.firefox ];`. After that I installed the extension `browserpass-extension` (https://github.com/browserpass/browserpass-extension) into Firefox. When I click on the extension icon in Firefox it says "Error: Attempt to postMessage on disconnected port".
 
-Problem is solved by setting
-`systemd.targets."multi-user".conflicts = [ "getty@tty1.service" ];`
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable `programs.browserpass` and have `pass` installed and configured
+2. Install Firefox via `environment.systemPackages`
+3. Install `browserpass-extension` into Firefox
 
-Additional info:
+### Expected behavior
+The extension connects to its native messaging host component.
+
+### Additional context
+Although I enabled browserpass, and installed Firefox via `systemPackages`, the Firefox directory is missing the messaging host:
+
 ```
-~ » nix-shell -p nix-info --run "nix-info -m"                                                                                                                                                                                  alsvartr@aske 
+find (dirname (dirname (readlink (which firefox))))/lib/mozilla/native-messaging-hosts # note: fish syntax
+/nix/store/64nhgp9hyqkfi8i2ky5pk5csjcpl459f-firefox-94.0.2/lib/mozilla/native-messaging-hosts
+```
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 5.15.2-xanmod1-tt, NixOS, 21.11 (Porcupine)`
+ - host os: `Linux 5.15.4, NixOS, 22.05 (Quokka)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.333823.96b4157790f, nixos-unstable-22.05pre333986.73369f8d086"`
+ - version: `nix-env (Nix) 2.5pre20211007_844dd90`
+ - channels(root): `"nixos-21.05.4381.3bea86e918d"`
+ - channels(marcus): `""`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 
-Related configuration:
-```
-  services.xserver = {
-    desktopManager.gnome.enable = true;
-    displayManager.gdm.enable = true;
-  };
+Not sure if it matters: I maintain my System with flakes: https://git.sr.ht/~bwolf/dotfiles/tree/master/item/flake.nix
+It worked before I switched to unstable nixpkgs.
 
-  boot = {
-    kernelModules = [ "kvm-intel" "acpi_call" "thinkpad_acpi fan_control=1 software_mute=0" ];
-  };
-
-  services.xserver.videoDrivers = [ "nvidia" ];
-  hardware.nvidia = {
-    nvidiaPersistenced = true;
-    modesetting.enable = true;
-
-    prime = {
-      offload.enable = true;
-      intelBusId = "PCI:0:2:0";
-      nvidiaBusId = "PCI:1:0:0";
-    };
-  };
+Maintainer information:
+```yaml
+# a list of nixos modules affected by the problem
+module: programs.browserpass
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/148207
+GitHub: https://github.com/NixOS/nixpkgs/issues/148208
