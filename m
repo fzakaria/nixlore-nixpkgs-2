@@ -1,20 +1,15 @@
-From: "walkah" <walkah@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tailscale: 1.14.6 -> 1.18.1
-Date: Wed, 01 Dec 2021 02:59:21 +0000
-Message-ID: <141148.rc759817660@nixpkgs.nixlore.dev>
-In-Reply-To: <141148.rc759401057@nixpkgs.nixlore.dev>
-References: <141148@nixpkgs.nixlore.dev> <141148.rc759401057@nixpkgs.nixlore.dev>
+Date: Wed, 01 Dec 2021 03:51:17 +0000
+Message-ID: <141148.merged.1638330677@nixpkgs.nixlore.dev>
+In-Reply-To: <141148@nixpkgs.nixlore.dev>
+References: <141148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141148#discussion_r759817660
-X-GitHub-Login: walkah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141148
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-> @@ -1,21 +1,21 @@
-> -{ lib, stdenv, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute2, procps }:
-> +{ lib, stdenv, buildGo117Module, fetchFromGitHub, makeWrapper, iptables, iproute2, procps }:
-
-done!
+Merged into master as c6fc79a2ac611b58ff93574cf787260ed2101d06.
