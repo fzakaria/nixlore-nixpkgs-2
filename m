@@ -1,31 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: Don't use GitHub API for PR diff.
-Date: Wed, 01 Dec 2021 02:46:34 +0000
-Message-ID: <147625.c983232309@nixpkgs.nixlore.dev>
-In-Reply-To: <147625@nixpkgs.nixlore.dev>
-References: <147625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] haskell.compiler.*: mark as unsupported on aarch64-darwin
+Date: Wed, 01 Dec 2021 03:55:12 +0000
+Message-ID: <147964.c983261367@nixpkgs.nixlore.dev>
+In-Reply-To: <147964@nixpkgs.nixlore.dev>
+References: <147964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147625#issuecomment-983232309
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147964#issuecomment-983261367
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, thanks anyway for you work on this.
-
-I'll try to reuse the `$HOME/changed_files` method as that did address another bug. 
-
-> https://docs.github.com/en/actions/managing-workflow-runs/skipping-workflow-runs
->
-> - [skip ci]
-> - [ci skip]
-> - [no ci]
-> - [skip actions]
-> - [actions skip]
->
-> Alternatively, you can end the commit message with two empty lines followed by either skip-checks: true or skip-checks:true.
-
-As this only needs to be implemented for the `editorconfig` check (and I guess we may be able drop it after the formatting PRs are merged) I might just use `[skip editorconfig]`, trying to match all of the github conditions will be a bit tedious and also using a generic `[skip ci]` may be a bit confusing for contributors. `ofborg` has its own behaviour for skipping builds as well just to make it more confusing.
-
-Using a label may also be possible but it's probably not a good idea as it would need to be applied before the PR is opened to avoid the API issue.
+The error in the logs, `Killed: 9`, is often a sign of a broken code signature. Skimming through #147260 I see a few places where unwrapped bintools (ie, cctools) are being used directly. Running `ld`, `strip`, or `install_name_tool` without the wrapped version will break the signature. It’s a bit of a guess, I’m waiting on a build to confirm.
