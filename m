@@ -1,61 +1,42 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/workflows/editorconfig.yml: write changed files to disk
-Date: Wed, 01 Dec 2021 05:35:34 +0000
-Message-ID: <148099.patch.c17cba9828df@nixpkgs.nixlore.dev>
-In-Reply-To: <148099@nixpkgs.nixlore.dev>
-References: <148099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncspot: 0.9.0 -> 0.9.2
+Date: Wed, 01 Dec 2021 05:38:13 +0000
+Message-ID: <148100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148099/commits/c17cba9828df93e8d73da69816a76c1a46de9247
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148100
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids errors when exporting long lists to $GITHUB_ENV.
 
-Co-authored-by: Moritz Hedtke <Moritz.Hedtke@t-online.de>
+###### Motivation for this change
+https://github.com/hrkfdn/ncspot/releases/tag/v0.9.1
+https://github.com/hrkfdn/ncspot/releases/tag/v0.9.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .github/workflows/editorconfig.yml | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
-
-diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-index 4cd3a1dfa8e8..01a6d736c137 100644
---- a/.github/workflows/editorconfig.yml
-+++ b/.github/workflows/editorconfig.yml
-@@ -17,30 +17,26 @@ jobs:
-       env:
-         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-       run: |
--        echo 'PR_DIFF<<EOF' >> $GITHUB_ENV
-         gh api \
-           repos/NixOS/nixpkgs/pulls/${{github.event.number}}/files --paginate \
-           | jq '.[] | select(.status != "removed") | .filename' \
--          >> $GITHUB_ENV
--        echo 'EOF' >> $GITHUB_ENV
-+          > "$HOME/changed_files"
-+    - name: print list of changed files
-+      run: |
-+        cat "$HOME/changed_files"
-     - uses: actions/checkout@v2
-       with:
-         # pull_request_target checks out the base branch by default
-         ref: refs/pull/${{ github.event.pull_request.number }}/merge
--      if: env.PR_DIFF
-     - uses: cachix/install-nix-action@v16
--      if: env.PR_DIFF
-       with:
-         # nixpkgs commit is pinned so that it doesn't break
-         nix_path: nixpkgs=https://github.com/NixOS/nixpkgs/archive/f93ecc4f6bc60414d8b73dbdf615ceb6a2c604df.tar.gz
-     - name: install editorconfig-checker
-       run: nix-env -iA editorconfig-checker -f '<nixpkgs>'
--      if: env.PR_DIFF
-     - name: Checking EditorConfig
--      if: env.PR_DIFF
-       run: |
--        echo "$PR_DIFF" | xargs editorconfig-checker -disable-indent-size
-+        cat "$HOME/changed_files" | xargs -r editorconfig-checker -disable-indent-size
-     - if: ${{ failure() }}
-       run: |
-         echo "::error :: Hey! It looks like your changes don't follow our editorconfig settings. Read https://editorconfig.org/#download to configure your editor so you never see this error again."
--
+GitHub: https://github.com/NixOS/nixpkgs/pull/148100
+base-commit: 3f03bdbceb4953c4b9e1cc672e90c96f9e95d2bc
