@@ -1,39 +1,100 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_goverlay:_0.6.4_=E2=86=92_0.7?=
-Date: Wed, 01 Dec 2021 04:33:13 +0000
-Message-ID: <148094@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_goverlay:_0.6.4_=E2=86=92_0.7?=
+Date: Wed, 01 Dec 2021 04:33:14 +0000
+Message-ID: <148094.patch.3151b3d7174e@nixpkgs.nixlore.dev>
+In-Reply-To: <148094@nixpkgs.nixlore.dev>
+References: <148094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148094/commits/3151b3d7174ef35219dd63896503990ae9623a04
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to the latest version: https://github.com/benjamimgois/goverlay/releases/tag/0.7
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148094
-base-commit: c6fc79a2ac611b58ff93574cf787260ed2101d06
+ pkgs/tools/graphics/goverlay/default.nix               |  9 +++++++--
+ pkgs/tools/graphics/goverlay/find-xdg-data-files.patch | 10 +++++-----
+ 2 files changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/graphics/goverlay/default.nix b/pkgs/tools/graphics/goverlay/default.nix
+index b8cd6df4751f..11fe1a20a195 100644
+--- a/pkgs/tools/graphics/goverlay/default.nix
++++ b/pkgs/tools/graphics/goverlay/default.nix
+@@ -20,6 +20,7 @@
+ , util-linux
+ , vulkan-tools
+ , which
++, nix-update-script
+ }:
+ 
+ let
+@@ -36,13 +37,13 @@ let
+   '';
+ in stdenv.mkDerivation rec {
+   pname = "goverlay";
+-  version = "0.6.4";
++  version = "0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "benjamimgois";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-xuv7u2lLQAB0Zmu7UHGXP/sJwcb8vHDf9hFL+pF+818=";
++    sha256 = "sha256-LdpgEfCNbf0/sY8v8D3KiapYEd23tVy4nQ7RuGwl7jM=";
+   };
+ 
+   outputs = [ "out" "man" ];
+@@ -102,6 +103,10 @@ in stdenv.mkDerivation rec {
+     "--set QT_QPA_PLATFORM xcb"
+   ];
+ 
++  passthru.updateScript = nix-update-script {
++    attrPath = pname;
++  };
++
+   meta = with lib; {
+     description = "An opensource project that aims to create a Graphical UI to help manage Linux overlays";
+     homepage = "https://github.com/benjamimgois/goverlay";
+diff --git a/pkgs/tools/graphics/goverlay/find-xdg-data-files.patch b/pkgs/tools/graphics/goverlay/find-xdg-data-files.patch
+index 96970cd769a1..86f31a68dc70 100644
+--- a/pkgs/tools/graphics/goverlay/find-xdg-data-files.patch
++++ b/pkgs/tools/graphics/goverlay/find-xdg-data-files.patch
+@@ -1,8 +1,8 @@
+ diff --git a/overlayunit.pas b/overlayunit.pas
+-index 8c2276d..a62e60a 100644
++index 537491b..744f604 100644
+ --- a/overlayunit.pas
+ +++ b/overlayunit.pas
+-@@ -4913,7 +4913,7 @@ begin
++@@ -5011,7 +5011,7 @@ begin
+     //Determine Mangohud dependency status
+  
+            //locate MangoHud and store result in tmp folder
+@@ -11,7 +11,7 @@ index 8c2276d..a62e60a 100644
+  
+            // Assign Text file dependency_mangohud to variable mangohudVAR
+            AssignFile(mangohudVAR, '/tmp/goverlay/dependency_mangohud');
+-@@ -4922,7 +4922,7 @@ begin
++@@ -5020,7 +5020,7 @@ begin
+            CloseFile(mangohudVAR);
+  
+            // Read String and store value on mangohuddependencyVALUE based on result
+@@ -20,7 +20,7 @@ index 8c2276d..a62e60a 100644
+            mangohuddependencyVALUE := 1
+            else
+            mangohuddependencyVALUE := 0;
+-@@ -4931,7 +4931,7 @@ begin
++@@ -5029,7 +5029,7 @@ begin
+     //Determine vkBasalt dependency staus
+  
+             //locate vkBasalt and store result in tmp folder
+@@ -29,7 +29,7 @@ index 8c2276d..a62e60a 100644
+  
+             // Assign Text file dependency_mangohud to variable mangohudVAR
+             AssignFile(vkbasaltVAR, '/tmp/goverlay/dependency_vkbasalt');
+-@@ -4940,7 +4940,7 @@ begin
++@@ -5038,7 +5038,7 @@ begin
+             CloseFile(vkbasaltVAR);
+  
+             // Read String and store value on vkbasaltdependencyVALUE based on result
