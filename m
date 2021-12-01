@@ -1,21 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morgen: init at 2.3.2
-Date: Wed, 01 Dec 2021 02:01:06 +0000
-Message-ID: <142697.c983210709@nixpkgs.nixlore.dev>
-In-Reply-To: <142697@nixpkgs.nixlore.dev>
-References: <142697@nixpkgs.nixlore.dev>
+Subject: Re: GNOME 41 starts in X11 by default
+Date: Wed, 01 Dec 2021 13:10:09 +0000
+Message-ID: <142882.c983625753@nixpkgs.nixlore.dev>
+In-Reply-To: <142882@nixpkgs.nixlore.dev>
+References: <142882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142697#issuecomment-983210709
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142882#issuecomment-983625753
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+I cannot start GNOME 41 in X11 on NixOS 21.11: selecting "GNOME on Xorg" i still end up in Wayland.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Should it be considered the same issue, or should i open a new one?
