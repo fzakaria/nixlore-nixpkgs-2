@@ -1,13 +1,13 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Wed, 01 Dec 2021 20:23:03 +0000
-Message-ID: <124556.rc760542865@nixpkgs.nixlore.dev>
+Date: Wed, 01 Dec 2021 20:31:24 +0000
+Message-ID: <124556.rc760548333@nixpkgs.nixlore.dev>
 In-Reply-To: <124556.rc759831797@nixpkgs.nixlore.dev>
 References: <124556@nixpkgs.nixlore.dev> <124556.rc759831797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r760542865
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r760548333
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    value=$(escapeStringLiteral "$2")
 > +    printf '%s' "setenv(\"$key\", \"$value\", 0);"
 
-I `exit(1)` *equivalent enough* with an `assert()` return value?
-
-I'm reading it's likely to be 134 (128 + SIGABRT), tbf I haven't tested.
-
-Is there value in ensuring it exits in a similar manner?
+it's more likely to be equivalent to `raise(SIGABRT)`/`abort()`, which would indeed be better than using exit!
