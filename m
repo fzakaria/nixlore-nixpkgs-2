@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 7.3 -> 7.3.1
-Date: Wed, 01 Dec 2021 18:23:22 +0000
-Message-ID: <148176.c983935983@nixpkgs.nixlore.dev>
-In-Reply-To: <148176@nixpkgs.nixlore.dev>
-References: <148176@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild.drv Segmentation fault while upgrading NixOS from 21.05 to 21.11
+Date: Wed, 01 Dec 2021 18:33:26 +0000
+Message-ID: <148174.c983943565@nixpkgs.nixlore.dev>
+In-Reply-To: <148174@nixpkgs.nixlore.dev>
+References: <148174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148176#issuecomment-983935983
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148174#issuecomment-983943565
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+What happens if you run the command with `GC_DONT_GC=1`?
