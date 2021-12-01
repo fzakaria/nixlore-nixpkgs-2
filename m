@@ -1,32 +1,19 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/ddccontrol: Ensure that i2c_dev module is loaded
-Date: Wed, 01 Dec 2021 04:35:19 +0000
-Message-ID: <148095.patch.d9b8919e34e0@nixpkgs.nixlore.dev>
-In-Reply-To: <148095@nixpkgs.nixlore.dev>
-References: <148095@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_goverlay:_0.6.4_=E2=86=92_0.7?=
+Date: Wed, 01 Dec 2021 04:38:46 +0000
+Message-ID: <148094.c983282127@nixpkgs.nixlore.dev>
+In-Reply-To: <148094@nixpkgs.nixlore.dev>
+References: <148094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148095/commits/d9b8919e34e0460dd1a098b6cc033f34c6ab67e8
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148094#issuecomment-983282127
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/ddccontrol.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 148094` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/hardware/ddccontrol.nix b/nixos/modules/services/hardware/ddccontrol.nix
-index 766bf12ee9f0..f0b5a9c81960 100644
---- a/nixos/modules/services/hardware/ddccontrol.nix
-+++ b/nixos/modules/services/hardware/ddccontrol.nix
-@@ -20,6 +20,9 @@ in
-   ###### implementation
- 
-   config = lib.mkIf cfg.enable {
-+    # Load the i2c-dev module
-+    boot.kernelModules = [ "i2c_dev" ];
-+
-     # Give users access to the "gddccontrol" tool
-     environment.systemPackages = [
-       pkgs.ddccontrol
+  1 package built:
+
+- goverlay
