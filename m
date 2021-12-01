@@ -1,45 +1,65 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tarlz: init at 0.11
-Date: Wed, 01 Dec 2021 14:46:59 +0000
-Message-ID: <148157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lzlib: init at 1.10
+Date: Wed, 01 Dec 2021 14:47:00 +0000
+Message-ID: <148157.patch.db1e80b38a33@nixpkgs.nixlore.dev>
+In-Reply-To: <148157@nixpkgs.nixlore.dev>
+References: <148157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148157/commits/db1e80b38a332333129b1ce4d65e7eb39dd8bb16
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
->  Tarlz is a massively parallel (multi-threaded) combined implementation of the tar archiver and the lzip compressor. Tarlz uses the compression library lzlib.
->
-> Tarlz creates tar archives using a simplified and safer variant of the POSIX pax format compressed in lzip format, keeping the alignment between tar members and lzip members. The resulting multimember tar.lz archive is fully backward compatible with standard tar tools like GNU tar, which treat it like any other tar.lz archive. Tarlz can append files to the end of such compressed archives. 
-
-https://www.nongnu.org/lzip/tarlz.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148157
-base-commit: d24027a6846d64d081f5a1c74aa02c49bf44d288
+ pkgs/development/libraries/lzlib/default.nix | 26 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/lzlib/default.nix
+
+diff --git a/pkgs/development/libraries/lzlib/default.nix b/pkgs/development/libraries/lzlib/default.nix
+new file mode 100644
+index 000000000000..098336dfbd12
+--- /dev/null
++++ b/pkgs/development/libraries/lzlib/default.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv, fetchurl, texinfo }:
++
++stdenv.mkDerivation rec {
++  pname = "lzlib";
++  version = "1.10";
++  outputs = [ "out" "info" ];
++
++  nativeBuildInputs = [ texinfo ];
++
++  src = fetchurl {
++    url = "mirror://savannah/lzip/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "sha256-HWq3gApbQ+Vv0gYH/Sz9qeVQNQ3JX1vrakzhT4W0EEM=";
++  };
++
++  makeFlags = [ "AR:=$(AR)" "CC:=$(CC)" ];
++  doCheck = true;
++
++  meta = with lib; {
++    homepage = "https://www.nongnu.org/lzip/${pname}.html";
++    description =
++      "Data compression library providing in-memory LZMA compression and decompression functions, including integrity checking of the decompressed data";
++    license = licenses.bsd2;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ ehmry ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc81aeb9e789..c238be1a107d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18621,6 +18621,8 @@ with pkgs;
+ 
+   lyra = callPackage ../development/libraries/lyra { };
+ 
++  lzlib = callPackage ../development/libraries/lzlib { };
++
+   lzo = callPackage ../development/libraries/lzo { };
+ 
+   opencl-clang = callPackage ../development/libraries/opencl-clang { };
