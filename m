@@ -1,15 +1,17 @@
-From: "Jake-Gillberg" <Jake-Gillberg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/manual: add pkg to the lexical scope of opengl.extraPackages
-Date: Mon, 22 Nov 2021 22:34:36 +0000
-Message-ID: <96960.closed.1637620476@nixpkgs.nixlore.dev>
-In-Reply-To: <96960@nixpkgs.nixlore.dev>
-References: <96960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Wordpress improvements
+Date: Wed, 01 Dec 2021 17:00:16 +0000
+Message-ID: <96910.c983839969@nixpkgs.nixlore.dev>
+In-Reply-To: <96910@nixpkgs.nixlore.dev>
+References: <96910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96960
-X-GitHub-Login: Jake-Gillberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96910#issuecomment-983839969
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/45
