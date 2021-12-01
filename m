@@ -1,17 +1,26 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware is really big
-Date: Wed, 01 Dec 2021 21:45:51 +0000
-Message-ID: <148197.c984082462@nixpkgs.nixlore.dev>
-In-Reply-To: <148197@nixpkgs.nixlore.dev>
-References: <148197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-serve: fix NIX_SECRET_KEY_FILE
+Date: Wed, 01 Dec 2021 21:46:54 +0000
+Message-ID: <148201.rc760595298@nixpkgs.nixlore.dev>
+In-Reply-To: <148201.patch.2fb77151e8fb@nixpkgs.nixlore.dev>
+References: <148201@nixpkgs.nixlore.dev> <148201.patch.2fb77151e8fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148197#issuecomment-984082462
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148201#discussion_r760595298
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder how often there's a new subdir...
+> diff --git a/nixos/modules/services/networking/nix-serve.nix b/nixos/modules/services/networking/nix-serve.nix
+> @@ -61,16 +61,19 @@ in
+>  
+>        path = [ config.nix.package.out pkgs.bzip2.bin ];
+>        environment.NIX_REMOTE = "daemon";
+> -      environment.NIX_SECRET_KEY_FILE = cfg.secretKeyFile;
+> +
+> +      script = ''
+> +        export NIX_SECRET_KEY_FILE="$CREDENTIALS_DIRECTORY/NIX_SECRET_KEY_FILE"
+> +        ${pkgs.nix-serve}/bin/nix-serve --listen ${cfg.bindAddress}:${toString cfg.port} ${cfg.extraParams}
 
-And uh, what about files at the root? Looks like [they use `other` there](https://git.alpinelinux.org/aports/tree/main/linux-firmware/APKBUILD?id=87f6509d7aee77e5c5f5b2753690e039be33d359#n82).
+Should probably prepend ``exec`` here.
