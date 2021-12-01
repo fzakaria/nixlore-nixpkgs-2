@@ -1,41 +1,63 @@
-From: "arezvov" <arezvov@users.noreply.github.com>
+From: "Alexander Rezvov" <alex@rezvov.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openipmi: 2.0.31 -> 2.0.32
-Date: Wed, 01 Dec 2021 20:46:18 +0000
-Message-ID: <148191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openipmi: 2.0.31 -> 2.0.32
+Date: Wed, 01 Dec 2021 20:46:19 +0000
+Message-ID: <148191.patch.b9599767e872@nixpkgs.nixlore.dev>
+In-Reply-To: <148191@nixpkgs.nixlore.dev>
+References: <148191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148191/commits/b9599767e8729ffe7309e7724e8cc50c0fd407d3
 X-GitHub-Login: arezvov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://sourceforge.net/p/openipmi/news/2021/11/openipmi-2032-released/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148191
-base-commit: 01486b481a250aa82a696d3ee8ce8154019e5d20
+ pkgs/tools/system/openipmi/default.nix                | 10 ++--------
+ .../tools/system/openipmi/fix-collectd-assertion.diff | 11 -----------
+ 2 files changed, 2 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/tools/system/openipmi/fix-collectd-assertion.diff
+
+diff --git a/pkgs/tools/system/openipmi/default.nix b/pkgs/tools/system/openipmi/default.nix
+index 06df9afa8139..7e54a5549b71 100644
+--- a/pkgs/tools/system/openipmi/default.nix
++++ b/pkgs/tools/system/openipmi/default.nix
+@@ -2,19 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "OpenIPMI";
+-  version = "2.0.31";
++  version = "2.0.32";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/openipmi/OpenIPMI-${version}.tar.gz";
+-    sha256 = "05wpkn74nxqp5p6sa2yaf2ajrh8b0gfkb7y4r86lnigz4rvz6lkh";
++    sha256 = "sha256-9tD9TAp0sF+AkHIp0LJw9UyiMpS8wRl5+LjRJ2Z4aUU=";
+   };
+ 
+-  patches = [
+-    # fix assertion when used as a library in collectd
+-    # taken from https://sourceforge.net/p/openipmi/code/ci/d613d279dbce2d5e4594f6fed39653d83af0d99b/
+-    ./fix-collectd-assertion.diff
+-  ];
+-
+   buildInputs = [ ncurses popt python3 readline ];
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
+diff --git a/pkgs/tools/system/openipmi/fix-collectd-assertion.diff b/pkgs/tools/system/openipmi/fix-collectd-assertion.diff
+deleted file mode 100644
+index af39fcc05677..000000000000
+--- a/pkgs/tools/system/openipmi/fix-collectd-assertion.diff
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/unix/posix_thread_os_hnd.c
+-+++ b/unix/posix_thread_os_hnd.c
+-@@ -140,8 +140,6 @@
+-     fd_data->data_ready = data_ready;
+-     fd_data->handler = handler;
+-     fd_data->freed = freed;
+--    sel_set_fd_write_handler(posix_sel, fd, SEL_FD_HANDLER_DISABLED);
+--    sel_set_fd_except_handler(posix_sel, fd, SEL_FD_HANDLER_DISABLED);
+-     rv = sel_set_fd_handlers(posix_sel, fd, fd_data, fd_handler, NULL, NULL,
+- 			     free_fd_data);
+-     if (rv) {
