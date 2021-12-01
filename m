@@ -1,23 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: make valgrind an optional dependency
-Date: Wed, 01 Dec 2021 07:57:57 +0000
-Message-ID: <147997.rc759934282@nixpkgs.nixlore.dev>
-In-Reply-To: <147997.rc759404951@nixpkgs.nixlore.dev>
-References: <147997@nixpkgs.nixlore.dev> <147997.rc759404951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warzone2100: set platforms to all
+Date: Wed, 01 Dec 2021 08:09:33 +0000
+Message-ID: <148051.c983391022@nixpkgs.nixlore.dev>
+In-Reply-To: <148051@nixpkgs.nixlore.dev>
+References: <148051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147997#discussion_r759934282
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148051#issuecomment-983391022
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-> @@ -28,6 +27,8 @@
->  , makeFontsConf
->  , callPackage
->  , nixosTests
-> +, withValgrind ? lib.meta.availableOn stdenv.hostPlatform valgrind
-> +, valgrind ? null
-
-Should I also remove all `? null` below? Seems there are a lot.
+I don't think ofBorg has a working darwin builder, right now.
