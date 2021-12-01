@@ -1,38 +1,17 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] compcert: fix for Coq 8.14.1
-Date: Wed, 01 Dec 2021 13:32:11 +0000
-Message-ID: <148150.patch.482c27353448@nixpkgs.nixlore.dev>
-In-Reply-To: <148150@nixpkgs.nixlore.dev>
-References: <148150@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_goverlay:_0.6.4_=E2=86=92_0.7?=
+Date: Wed, 01 Dec 2021 13:32:55 +0000
+Message-ID: <148094.r820260590@nixpkgs.nixlore.dev>
+In-Reply-To: <148094@nixpkgs.nixlore.dev>
+References: <148094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148150/commits/482c273534482e95000c4419a213788dddbfb159
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148094#pullrequestreview-820260590
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/compcert/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
-index 253b710048d4..9757b3e43c8b 100644
---- a/pkgs/development/coq-modules/compcert/default.nix
-+++ b/pkgs/development/coq-modules/compcert/default.nix
-@@ -106,6 +106,15 @@ compcert.overrideAttrs (o:
-           })
-         ];
-       }
-+      { cases = [ (isEq "8.14") "3.10" ];
-+        out = [
-+          # Support for Coq 8.14.1
-+          (fetchpatch {
-+            url = "https://github.com/AbsInt/CompCert/commit/a79f0f99831aa0b0742bf7cce459cc9353bd7cd0.patch";
-+            sha256 = "sha256:0g20x8gfzvplpad9y9vr1p33k6qv6rsp691x6687v9ffvz7zsz94";
-+          })
-+        ];
-+      }
-     ] [];
-   }
- )
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
