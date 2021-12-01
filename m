@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.05] Improve/fix "nix-prefetch-git --fetch-lfs"
-Date: Mon, 29 Nov 2021 20:05:06 +0000
-Message-ID: <136020.closed.1638216306@nixpkgs.nixlore.dev>
-In-Reply-To: <136020@nixpkgs.nixlore.dev>
-References: <136020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordpress: allow updating builtin themes and plugins
+Date: Wed, 01 Dec 2021 17:00:15 +0000
+Message-ID: <135966.c983839961@nixpkgs.nixlore.dev>
+In-Reply-To: <135966@nixpkgs.nixlore.dev>
+References: <135966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136020
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135966#issuecomment-983839961
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/45
