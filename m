@@ -1,19 +1,29 @@
-From: "kciredor" <kciredor@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: User management: passwordFile does not work as advertised on current stable NixOS
-Date: Wed, 01 Dec 2021 08:56:42 +0000
-Message-ID: <148044.c983424931@nixpkgs.nixlore.dev>
-In-Reply-To: <148044@nixpkgs.nixlore.dev>
-References: <148044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.5.1 -> 0.6.0
+Date: Wed, 01 Dec 2021 09:06:30 +0000
+Message-ID: <148040.r819978669@nixpkgs.nixlore.dev>
+In-Reply-To: <148040@nixpkgs.nixlore.dev>
+References: <148040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148044#issuecomment-983424931
-X-GitHub-Login: kciredor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148040#pullrequestreview-819978669
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes @ncfavier my first attempts were without the removal of newline. But because it was not working, and a hint on IRC, I took a better look at the produced hash via a hex dump, and I figured: "ah that must be it, there's a newline character added to the hash". But that was not the problem, I left it there though because for the workaround with hashedPassword it still makes sense.
+Approved.
 
-To be honest /etc/shadow has a hash of '!' for my user after nixos-install. The docs state that it will be updated on system activation, which in my mind is after a boot into the new system.
+Result of `nixpkgs-review pr 148040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-So currently I'm thinking: what if nixos-install is not the same thing as nixos-rebuild? Could it be nixos-install which does not play nicely with passwordFile?
+  7 packages built:
+
+- gnvim
+- neovim-qt
+- neovim-qt-unwrapped
+- neovim-remote
+- neovim-unwrapped
+- nvimpager
+- vimPlugins.minimap-vim
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>
