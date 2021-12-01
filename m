@@ -1,65 +1,67 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lzlib: init at 1.10
-Date: Wed, 01 Dec 2021 14:47:00 +0000
-Message-ID: <148157.patch.db1e80b38a33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tarlz: init at 0.11
+Date: Wed, 01 Dec 2021 14:47:01 +0000
+Message-ID: <148157.patch.3044ba26b96c@nixpkgs.nixlore.dev>
 In-Reply-To: <148157@nixpkgs.nixlore.dev>
 References: <148157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148157/commits/db1e80b38a332333129b1ce4d65e7eb39dd8bb16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148157/commits/3044ba26b96cac4f56224a7f4d192704105a9666
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/lzlib/default.nix | 26 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/lzlib/default.nix
+ pkgs/tools/archivers/tarlz/default.nix | 28 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/archivers/tarlz/default.nix
 
-diff --git a/pkgs/development/libraries/lzlib/default.nix b/pkgs/development/libraries/lzlib/default.nix
+diff --git a/pkgs/tools/archivers/tarlz/default.nix b/pkgs/tools/archivers/tarlz/default.nix
 new file mode 100644
-index 000000000000..098336dfbd12
+index 000000000000..d5b53c5eaaaa
 --- /dev/null
-+++ b/pkgs/development/libraries/lzlib/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, stdenv, fetchurl, texinfo }:
++++ b/pkgs/tools/archivers/tarlz/default.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchurl, lzip, lzlib, texinfo }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "lzlib";
-+  version = "1.10";
-+  outputs = [ "out" "info" ];
++  pname = "tarlz";
++  version = "0.11";
++  outputs = [ "out" "man" "info" ];
 +
-+  nativeBuildInputs = [ texinfo ];
++  nativeBuildInputs = [ lzip texinfo ];
++  buildInputs = [ lzlib ];
 +
 +  src = fetchurl {
-+    url = "mirror://savannah/lzip/${pname}/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-HWq3gApbQ+Vv0gYH/Sz9qeVQNQ3JX1vrakzhT4W0EEM=";
++    url = "mirror://savannah/lzip/${pname}/${pname}-${version}.tar.lz";
++    sha256 = "sha256-PalRMerepfYDSaDs4irck+1v5Gy/vlB9CyU6omWUXlk=";
 +  };
 +
-+  makeFlags = [ "AR:=$(AR)" "CC:=$(CC)" ];
++  enableParallelBuilding = true;
++  makeFlags = [ "CXX:=$(CXX)" ];
 +  doCheck = true;
 +
 +  meta = with lib; {
 +    homepage = "https://www.nongnu.org/lzip/${pname}.html";
 +    description =
-+      "Data compression library providing in-memory LZMA compression and decompression functions, including integrity checking of the decompressed data";
-+    license = licenses.bsd2;
++      "Massively parallel combined implementation of the tar archiver and the lzip compressor";
++    license = licenses.gpl2Plus;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ ehmry ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc81aeb9e789..c238be1a107d 100644
+index c238be1a107d..de21a51a72ed 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18621,6 +18621,8 @@ with pkgs;
+@@ -9913,6 +9913,8 @@ with pkgs;
  
-   lyra = callPackage ../development/libraries/lyra { };
+   target-isns = callPackage ../os-specific/linux/target-isns { };
  
-+  lzlib = callPackage ../development/libraries/lzlib { };
++  tarlz = callPackage ../tools/archivers/tarlz { };
 +
-   lzo = callPackage ../development/libraries/lzo { };
+   tarsnap = callPackage ../tools/backup/tarsnap { };
  
-   opencl-clang = callPackage ../development/libraries/opencl-clang { };
+   tarsnapper = callPackage ../tools/backup/tarsnapper { };
