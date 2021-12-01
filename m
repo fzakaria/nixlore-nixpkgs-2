@@ -1,61 +1,41 @@
-From: "figsoda" <figsoda@pm.me>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunatic: 0.6.2 -> 0.7.0
-Date: Wed, 01 Dec 2021 13:53:33 +0000
-Message-ID: <148153.patch.06473a1c6faf@nixpkgs.nixlore.dev>
-In-Reply-To: <148153@nixpkgs.nixlore.dev>
-References: <148153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] morgen: init at 2.4.3
+Date: Wed, 01 Dec 2021 13:54:03 +0000
+Message-ID: <148154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148153/commits/06473a1c6faf8c085449550d2bb7192cc070886b
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148154
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/lunatic/default.nix          | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/lunatic/default.nix b/pkgs/development/interpreters/lunatic/default.nix
-index de0c927567d1..cf4339c69ac4 100644
---- a/pkgs/development/interpreters/lunatic/default.nix
-+++ b/pkgs/development/interpreters/lunatic/default.nix
-@@ -1,33 +1,24 @@
--{ lib, rustPlatform, fetchFromGitHub, fetchpatch, cmake, stdenv }:
-+{ lib, rustPlatform, fetchFromGitHub, cmake, stdenv }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lunatic";
--  version = "0.6.2";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "lunatic-solutions";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1dz8v19jw9v55p3mz4932v6z24ihp6wk238n4d4lx9xj91mf3g6r";
-+    sha256 = "sha256-+4014p+4QJ7nytFHHszAOYQHXLYXqR+Cip+vHxsH9l8=";
-   };
- 
--  cargoPatches = [
--    # NOTE: remove on next update
--    # update dependencies to resolve incompatibility with rust 1.56
--    (fetchpatch {
--      name = "update-wasmtime.patch";
--      url = "https://github.com/lunatic-solutions/lunatic/commit/cd8db51732712c19a8114db290882d1bb6b928c0.patch";
--      sha256 = "sha256-eyoIOTqGSU/XNfF55FG+WrQPSMvt9L/S/KBsUQB5z1k=";
--    })
--  ];
--
--  cargoSha256 = "sha256-yoG4gCk+nHE8pBqV6ND9NCegx4bxbdGEU5hY5JauloM=";
-+  cargoSha256 = "sha256-RnaAiumTP4cW2eHUbnwyPdgJQLK65gqDI/NP2SOrO4E=";
- 
-   nativeBuildInputs = [ cmake ];
- 
-   meta = with lib; {
-     description = "An Erlang inspired runtime for WebAssembly";
-     homepage = "https://lunatic.solutions";
-+    changelog = "https://github.com/lunatic-solutions/lunatic/blob/v${version}/RELEASES.md";
-     license = with licenses; [ mit /* or */ asl20 ];
-     maintainers = with maintainers; [ figsoda ];
-     broken = stdenv.isDarwin;
+#131496
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148154
+base-commit: 1cff421c6417bc3ea5771be442a805ff46d915f8
