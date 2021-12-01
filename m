@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-gvm: 21.10.0 -> 21.11.0
-Date: Wed, 01 Dec 2021 07:13:47 +0000
-Message-ID: <148071.merged.1638342827@nixpkgs.nixlore.dev>
-In-Reply-To: <148071@nixpkgs.nixlore.dev>
-References: <148071@nixpkgs.nixlore.dev>
+Subject: Re: openssh-8.8p1 test failed for Unsafe (group or world writable) directory permissions found: /tmp
+Date: Wed, 01 Dec 2021 07:29:47 +0000
+Message-ID: <148106.c983365375@nixpkgs.nixlore.dev>
+In-Reply-To: <148106@nixpkgs.nixlore.dev>
+References: <148106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148071
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148106#issuecomment-983365375
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33538a8b2d17ff754447e49b451da0cc98f977c8.
+Please send your config
