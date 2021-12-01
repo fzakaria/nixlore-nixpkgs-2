@@ -1,29 +1,46 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_protontricks:_1.6.1_=E2=86=92_1.6.2?=
-Date: Wed, 01 Dec 2021 04:59:46 +0000
-Message-ID: <148093.rc759854999@nixpkgs.nixlore.dev>
-In-Reply-To: <148093.patch.bc25e8f24f31@nixpkgs.nixlore.dev>
-References: <148093@nixpkgs.nixlore.dev> <148093.patch.bc25e8f24f31@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mrtrix: 3.0.2 -> unstable-2021-11-25
+Date: Wed, 01 Dec 2021 05:08:12 +0000
+Message-ID: <148096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148093#discussion_r759854999
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148096
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/protontricks/default.nix b/pkgs/tools/package-management/protontricks/default.nix
-> @@ -55,6 +56,10 @@ buildPythonApplication rec {
->  
->    pythonImportsCheck = [ "protontricks" ];
->  
-> +  passthru.updateScript = nix-update-script {
-> +    attrPath = pname;
-> +  };
-> +
+###### Motivation for this change
+The latest stable version fails to build with latest eigen (> 3).
+https://github.com/MRtrix3/mrtrix3/pull/2368
 
-The default updater for `buildPythonApplication` doesn't work because it expects a stable release: https://github.com/NixOS/nixpkgs/blob/bc25e8f24f317daadaa8b19ed3d5c1937ae9cb69/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py#L208-L210
+Update to latest unstable master to fix build.
+https://hydra.nixos.org/build/158660746
 
-but protontricks is only "released" through tags: 
-- https://github.com/Matoking/protontricks/releases
-- https://github.com/Matoking/protontricks/tags
+ZHF: #144627
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148096
+base-commit: c6fc79a2ac611b58ff93574cf787260ed2101d06
