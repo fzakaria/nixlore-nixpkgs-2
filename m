@@ -1,42 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.twitterapi: 2.7.7 -> 2.7.9.1
-Date: Wed, 01 Dec 2021 09:37:24 +0000
-Message-ID: <148115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.twitterapi: 2.7.7 -> 2.7.9.1
+Date: Wed, 01 Dec 2021 09:37:25 +0000
+Message-ID: <148115.patch.21e5acd30888@nixpkgs.nixlore.dev>
+In-Reply-To: <148115@nixpkgs.nixlore.dev>
+References: <148115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148115/commits/21e5acd30888d414953ef69257f9510e29a311c5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.7.9.1
-
-Change log: https://github.com/geduldig/TwitterAPI/blob/master/CHANGE.log
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148115
-base-commit: 43ed12450ef5f6d6388ad5164a9f874a5e3b2f62
+ pkgs/development/python-modules/twitterapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/twitterapi/default.nix b/pkgs/development/python-modules/twitterapi/default.nix
+index 313e408ca50d..6bbb68c28f5a 100644
+--- a/pkgs/development/python-modules/twitterapi/default.nix
++++ b/pkgs/development/python-modules/twitterapi/default.nix
+@@ -7,14 +7,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "twitterapi";
+-  version = "2.7.7";
++  version = "2.7.9.1";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "geduldig";
+     repo = "TwitterAPI";
+     rev = "v${version}";
+-    sha256 = "sha256-KEJ0lAg6Zi2vps+ZPTkT6ts87qnIBL9pFe1tPEzviCI=";
++    sha256 = "sha256-3Ho8iw//X+eB7B/Q9TJGeoxAYjUJ96qsI1T3WYqZOpM=";
+   };
+ 
+   propagatedBuildInputs = [
