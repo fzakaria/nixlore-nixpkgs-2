@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.11 Feature Freeze
-Date: Wed, 01 Dec 2021 07:35:07 +0000
-Message-ID: <140168.closed.1638344107@nixpkgs.nixlore.dev>
-In-Reply-To: <140168@nixpkgs.nixlore.dev>
-References: <140168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] datree: init at 0.13.4
+Date: Wed, 01 Dec 2021 08:55:30 +0000
+Message-ID: <140473.c983423996@nixpkgs.nixlore.dev>
+In-Reply-To: <140473@nixpkgs.nixlore.dev>
+References: <140473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140473#issuecomment-983423996
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000 thanks, I update the PR according to your requests.
