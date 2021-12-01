@@ -1,30 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] athens: init at 2.0.0-beta.3
-Date: Wed, 01 Dec 2021 17:30:41 +0000
-Message-ID: <148026.rc760414990@nixpkgs.nixlore.dev>
-In-Reply-To: <148026.patch.2cd44864e37e@nixpkgs.nixlore.dev>
-References: <148026@nixpkgs.nixlore.dev> <148026.patch.2cd44864e37e@nixpkgs.nixlore.dev>
+Subject: Re: User management: passwordFile does not work as advertised on current stable NixOS
+Date: Wed, 01 Dec 2021 17:38:47 +0000
+Message-ID: <148044.c983874293@nixpkgs.nixlore.dev>
+In-Reply-To: <148044@nixpkgs.nixlore.dev>
+References: <148044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148026#discussion_r760414990
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148044#issuecomment-983874293
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/athens/default.nix b/pkgs/applications/misc/athens/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  extraInstallCommands = ''
-> +    mv $out/bin/${pname}-${version} $out/bin/${pname}
-> +    install -m 444 -D ${appimageContents}/athens.desktop -t $out/share/applications
-> +    substituteInPlace $out/share/applications/athens.desktop \
-> +      --replace 'Exec=AppRun' 'Exec=${pname}'
-> +    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/0x0/apps/athens.png \
-> +      $out/share/icons/hicolor/512x512/apps/athens.png
+Quoting the description of the [`passwordFile`](https://search.nixos.org/options?channel=21.11&show=users.users.%3Cname%3E.passwordFile&from=0&size=50&sort=relevance&type=packages&query=passwordFile) option:
 
-```suggestion
-    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/0x0/apps/athens.png \
-      -t $out/share/icons/hicolor/512x512/apps
-```
+> The password file is read on each system activation.
+
+And system activation happens when you `nixos-install`, `nixos-rebuild` _and_ when you boot the machine.
