@@ -1,21 +1,22 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pyscf: 1.7.6.post1 -> 2.0.1
-Date: Thu, 02 Dec 2021 10:12:05 +0000
-Message-ID: <144253.c984482703@nixpkgs.nixlore.dev>
-In-Reply-To: <144253@nixpkgs.nixlore.dev>
-References: <144253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/specialisation: Rephrase in terms of extendModules, noUserModules
+Date: Thu, 02 Dec 2021 13:22:46 +0000
+Message-ID: <144094.c984623393@nixpkgs.nixlore.dev>
+In-Reply-To: <144094@nixpkgs.nixlore.dev>
+References: <144094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144253#issuecomment-984482703
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144094#issuecomment-984623393
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried to figure out what's going on in the code there. The nwchem basis parser opens a file for each atom (or at least element) for each basis set, but it does so safely in a bracket pattern and closes them immediately. So there is no apparent reason why especially the nwchem basis set parser (with which one of the hydra jobs fails) should have too many open files. I've no idea why this is not working on Hydra and for [this](https://github.com/NixOS/nixpkgs/pull/144253#pullrequestreview-803917750) build. 
+Can't build my config which uses specialisations and I think it's after this change went in.
 
-The other Hydra jobs fails with numerical issues (huge ones), which very much looks like some faulty behaviour with respect to BLAS/LAPACK - numpy interaction or something like this. I still can't reproduce any of these errors on any of my Intel machines. Hydra has some AMD Epyc instances, correct? I've also built with mkl as the blas and lapack provider for all packages (global overlay) and can also not reproduce any of the errors with MKL. 
-@markuskowa , could you try building on your AMD machines with MKL for everything just once? 
-I've also tried to use `blas-reference` and `lapack-reference` (this is what upstream does) but numpy refuses to build with those, due to an attribute conflict in its derivation.
+https://gist.github.com/TransLunarInjection/0121aa404aab1786cd2a347d2b80380e - full error trace
 
-If MKL also does not solve the problem I will open an issue upstream and try to get an idea from the developers.
+```
+error: attribute 'baseModules' missing ...
+while evaluating the module argument `baseModules' in "/nix/store/cvcnw3lnf3p76dd697l84qvyj5srql4k-source/nixos/modules/misc/documentation.nix":
+```
