@@ -1,64 +1,15 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jadx: 1.2.0 -> 1.3.0
-Date: Thu, 02 Dec 2021 21:05:28 +0000
-Message-ID: <148331.patch.89369e069d45@nixpkgs.nixlore.dev>
-In-Reply-To: <148331@nixpkgs.nixlore.dev>
-References: <148331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc/manual/release-notes/rl-2111: move highlights introduction
+Date: Thu, 02 Dec 2021 21:06:07 +0000
+Message-ID: <148307.merged.1638479167@nixpkgs.nixlore.dev>
+In-Reply-To: <148307@nixpkgs.nixlore.dev>
+References: <148307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148331/commits/89369e069d456a4fc4b3799967d00719433a5e24
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148307
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/jadx/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/security/jadx/default.nix b/pkgs/tools/security/jadx/default.nix
-index 02533f7f6f5f..9749f93282ef 100644
---- a/pkgs/tools/security/jadx/default.nix
-+++ b/pkgs/tools/security/jadx/default.nix
-@@ -2,13 +2,13 @@
- 
- let
-   pname = "jadx";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "skylot";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1w1wc81mkjcsgjbrihbsphxkcmwnfnf555pmlsd2vs2a04nki01y";
-+    hash = "sha256-dEtmn6d7B+0p3SOmnpJigBCDjfnyY1qazXdmwtvoWwE=";
-   };
- 
-   deps = stdenv.mkDerivation {
-@@ -21,6 +21,14 @@ let
-       export GRADLE_USER_HOME=$(mktemp -d)
-       export JADX_VERSION=${version}
-       gradle --no-daemon jar
-+
-+      # Apparently, Gradle won't cache the `compileOnlyApi` dependency
-+      # `org.jetbrains:annotations:22.0.0` which is defined in
-+      # `io.github.skylot:raung-common`. To make it available in the
-+      # output, we patch `build.gradle` and run Gradle again.
-+      substituteInPlace build.gradle \
-+        --replace 'org.jetbrains:annotations:23.0.0' 'org.jetbrains:annotations:22.0.0'
-+      gradle --no-daemon jar
-     '';
- 
-     # Mavenize dependency paths
-@@ -31,9 +39,8 @@ let
-         | sh
-     '';
- 
--    outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "05fsycpd90dbak2vgdpd9cz08liq5j78ag9ry9y1s62ld776g0hz";
-+    outputHash = "sha256-t2kfih5JbIZvJMSHcCsTteDJ9MWJK/wUiqmHU5odMdY=";
-   };
- in stdenv.mkDerivation {
-   inherit pname version src;
+Merged into master as 42ffc378728e2bd6a9fbb90ed59adfbef3ef4715.
