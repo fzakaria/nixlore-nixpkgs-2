@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [21.05] nss: 3.64 -> 3.68.1; nss_latest: 3.71 -> 3.73; xmlsec: 1.2.31 -> 1.2.32; nss_3_53: mark vulnerable
-Date: Thu, 02 Dec 2021 00:29:52 +0000
-Message-ID: <148225.c984181559@nixpkgs.nixlore.dev>
-In-Reply-To: <148225@nixpkgs.nixlore.dev>
-References: <148225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nss: 3.72 -> 3.73, fix CVE-2021-43527
+Date: Thu, 02 Dec 2021 00:30:14 +0000
+Message-ID: <148228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148225#issuecomment-984181559
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148228
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe target `staging-21.11` :thinking: ?
+Bot-based backport to `release-21.11`, triggered by a label in #148219.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148228
+base-commit: ba8956c79111b421a39c89dc39ecee9b436bc817
