@@ -1,20 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Zoomulator" <Zoomulator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jadx: 1.2.0 -> 1.3.0
-Date: Thu, 02 Dec 2021 21:35:46 +0000
-Message-ID: <148331.c985019687@nixpkgs.nixlore.dev>
-In-Reply-To: <148331@nixpkgs.nixlore.dev>
-References: <148331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Removing myself as maintainer.
+Date: Thu, 02 Dec 2021 21:38:36 +0000
+Message-ID: <148178.c985021415@nixpkgs.nixlore.dev>
+In-Reply-To: <148178@nixpkgs.nixlore.dev>
+References: <148178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148331#issuecomment-985019687
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148178#issuecomment-985021415
+X-GitHub-Login: Zoomulator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 148331` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- apkleaks
-- jadx
+My bad. I some how created a fork that was 300k commits behind. Must've had it since the old days or something and didn't notice last night when I clicked fork 😂
