@@ -1,23 +1,25 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: allow PRs to skip check [skip editorconfig]
-Date: Thu, 02 Dec 2021 21:07:42 +0000
-Message-ID: <148327.rc761465972@nixpkgs.nixlore.dev>
-In-Reply-To: <148327.rc761455250@nixpkgs.nixlore.dev>
-References: <148327@nixpkgs.nixlore.dev> <148327.rc761455250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc/manual/release-notes/rl-2111: move highlights introduction
+Date: Thu, 02 Dec 2021 21:10:47 +0000
+Message-ID: <148307.c985003732@nixpkgs.nixlore.dev>
+In-Reply-To: <148307@nixpkgs.nixlore.dev>
+References: <148307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148327#discussion_r761465972
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148307#issuecomment-985003732
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-> @@ -11,7 +11,7 @@ on:
->  jobs:
->    tests:
->      runs-on: ubuntu-latest
-> -    if: github.repository_owner == 'NixOS'
-> +    if: "github.repository_owner == 'NixOS' && !contains(github.event.pull_request.title, '[skip editorconfig]')"
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-This will probably be used really little (mostly mass (test) formatting PRs) so I think it's fine
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-148307-to-release-21.11 origin/release-21.11
+cd .worktree/backport-148307-to-release-21.11
+git checkout -b backport-148307-to-release-21.11
+ancref=$(git merge-base 80c7745b4e8fae6e533475208fe947b0bcae3cdf 34d4676e9d9d8778523235e52b9e9c5bd1f8d6d9)
+git cherry-pick -x $ancref..34d4676e9d9d8778523235e52b9e9c5bd1f8d6d9
+```
