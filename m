@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "cid-chan" <cid-chan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/podman: Fix AppArmor support
-Date: Thu, 02 Dec 2021 08:10:00 +0000
-Message-ID: <146969.r821160196@nixpkgs.nixlore.dev>
-In-Reply-To: <146969@nixpkgs.nixlore.dev>
-References: <146969@nixpkgs.nixlore.dev>
+Subject: Re: Sway refuses to start with LightDM
+Date: Thu, 02 Dec 2021 08:10:58 +0000
+Message-ID: <146912.c984385431@nixpkgs.nixlore.dev>
+In-Reply-To: <146912@nixpkgs.nixlore.dev>
+References: <146912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146969#pullrequestreview-821160196
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146912#issuecomment-984385431
+X-GitHub-Login: cid-chan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I missed the notification for this.
-
-cc @NixOS/podman Anyone familiar with `apparmor` on NixOS?
+Still, sway ships with a .desktop file. why provide them when it doesn't work anyway?
