@@ -1,43 +1,43 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/eval-config: Deprecate extraArgs and check parameters
-Date: Thu, 02 Dec 2021 18:32:34 +0000
-Message-ID: <148315.patch.78ada833615d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] lib/modules: Deprecate args and check
+Date: Thu, 02 Dec 2021 18:32:35 +0000
+Message-ID: <148315.patch.260b941dd0e7@nixpkgs.nixlore.dev>
 In-Reply-To: <148315@nixpkgs.nixlore.dev>
 References: <148315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148315/commits/78ada833615d241ed76463aa5a024b614150eb4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148315/commits/260b941dd0e7e72cf9b87f36f92b7e60f38d661f
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/eval-config.nix | 7 ++++++-
+ lib/modules.nix | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
-index 07653c22fb5c..d4567409f401 100644
---- a/nixos/lib/eval-config.nix
-+++ b/nixos/lib/eval-config.nix
-@@ -52,6 +52,11 @@ let
-     };
-   };
- 
-+  withWarnings = x:
-+    lib.warnIf (evalConfigArgs?args) "The extraArgs argument to eval-config.nix is deprecated. Please set config._module.args instead."
-+    lib.warnIf (evalConfigArgs?check) "The check argument to eval-config.nix is deprecated. Please set config._module.check instead."
-+    x;
+diff --git a/lib/modules.nix b/lib/modules.nix
+index b9f1b6359753..ee1aa16dbb04 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -101,6 +101,11 @@ rec {
+                   check ? true
+                 }:
+     let
++      withWarnings = x:
++        lib.warnIf (evalModulesArgs?args) "The args argument to evalModules is deprecated. Please set config._module.args instead."
++        lib.warnIf (evalModulesArgs?check) "The check argument to evalModules is deprecated. Please set config._module.check instead."
++        x;
 +
-   legacyModules =
-     lib.optional (evalConfigArgs?args) {
-       config = {
-@@ -83,7 +88,7 @@ let
+       legacyModules =
+         optional (evalModulesArgs?args) {
+           config = {
+@@ -248,7 +253,7 @@ rec {
+         inherit modules specialArgs;
+       };
  
-   nixosWithUserModules = noUserModules.extendModules { modules = allUserModules; };
- 
--in {
-+in withWarnings {
- 
-   # Merge the option definitions in all modules, forming the full
-   # system configuration.
+-      result = {
++      result = withWarnings {
+         options = checked options;
+         config = checked (removeAttrs config [ "_module" ]);
+         _module = checked (config._module);
