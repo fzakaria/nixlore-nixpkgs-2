@@ -1,45 +1,90 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale" <p3dimaria@hotmail.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xdg-portals: add portals to systemPackages
-Date: Thu, 02 Dec 2021 22:14:58 +0000
-Message-ID: <148344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xdg-portals: add portals' desktop files to XDG_DATA_DIRS
+Date: Thu, 02 Dec 2021 22:14:59 +0000
+Message-ID: <148344.patch.e9c491052479@nixpkgs.nixlore.dev>
+In-Reply-To: <148344@nixpkgs.nixlore.dev>
+References: <148344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148344/commits/e9c491052479cfa4479748eaedd33cc56e59eb19
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/145174
-Also https://github.com/flatpak/xdg-desktop-portal-gtk/commit/3fd9e6715a98a71c09eea0f6eb00888a7ecd1970 will be installed, associating a name and icon with the name
-xdg-desktop-portal-gtk, for the cases where xdg-desktop-portal-gtk fail to
-associate a portal dialog with an application toplevel.
-window.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148344
-base-commit: f9a214044be750fb8e186b21e4dbe90ad2e2c0b2
+ nixos/modules/config/xdg/portal.nix | 35 +++++++++++++++++++----------
+ 1 file changed, 23 insertions(+), 12 deletions(-)
+
+diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
+index 80ec3126ca54..088f2af59e22 100644
+--- a/nixos/modules/config/xdg/portal.nix
++++ b/nixos/modules/config/xdg/portal.nix
+@@ -1,4 +1,4 @@
+-{ config, pkgs ,lib ,... }:
++{ config, pkgs, lib, ... }:
+ 
+ with lib;
+ 
+@@ -13,13 +13,13 @@ with lib;
+ 
+   options.xdg.portal = {
+     enable =
+-      mkEnableOption "<link xlink:href='https://github.com/flatpak/xdg-desktop-portal'>xdg desktop integration</link>"//{
++      mkEnableOption "<link xlink:href='https://github.com/flatpak/xdg-desktop-portal'>xdg desktop integration</link>" // {
+         default = false;
+       };
+ 
+     extraPortals = mkOption {
+       type = types.listOf types.package;
+-      default = [];
++      default = [ ];
+       description = ''
+         List of additional portals to add to path. Portals allow interaction
+         with system, like choosing files or taking screenshots. At minimum,
+@@ -46,25 +46,36 @@ with lib;
+     let
+       cfg = config.xdg.portal;
+       packages = [ pkgs.xdg-desktop-portal ] ++ cfg.extraPortals;
+-      joinedPortals = pkgs.symlinkJoin {
++      joinedPortals = pkgs.buildEnv {
+         name = "xdg-portals";
+-        paths = cfg.extraPortals;
++        paths = packages;
++        pathsToLink = [ "/share/xdg-desktop-portal/portals" "/share/applications" ];
+       };
+ 
+-    in mkIf cfg.enable {
++    in
++    mkIf cfg.enable {
+ 
+       assertions = [
+-        { assertion = (cfg.gtkUsePortal -> cfg.extraPortals != []);
+-          message = "Setting xdg.portal.gtkUsePortal to true requires a portal implementation in xdg.portal.extraPortals such as xdg-desktop-portal-gtk or xdg-desktop-portal-kde.";
++        {
++          assertion = cfg.extraPortals != [ ];
++          message = "Setting xdg.portal.enable to true requires a portal implementation in xdg.portal.extraPortals such as xdg-desktop-portal-gtk or xdg-desktop-portal-kde.";
+         }
+       ];
+ 
+-      services.dbus.packages  = packages;
++      services.dbus.packages = packages;
+       systemd.packages = packages;
+ 
+-      environment.sessionVariables = {
+-        GTK_USE_PORTAL = mkIf cfg.gtkUsePortal "1";
+-        XDG_DESKTOP_PORTAL_DIR = "${joinedPortals}/share/xdg-desktop-portal/portals";
++      environment = {
++        # fixes screen sharing on plasmawayland on non-chromium apps by linking
++        # share/applications/*.desktop files
++        # see https://github.com/NixOS/nixpkgs/issues/145174
++        systemPackages = [ joinedPortals ];
++        pathsToLink = [ "/share/applications" ];
++
++        sessionVariables = {
++          GTK_USE_PORTAL = mkIf cfg.gtkUsePortal "1";
++          XDG_DESKTOP_PORTAL_DIR = "${joinedPortals}/share/xdg-desktop-portal/portals";
++        };
+       };
+     };
+ }
