@@ -1,10 +1,12 @@
-From: "tomprince" <tomprince@users.noreply.github.com>
+From: "Tom Prince" <tom.prince@private.storage>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.11] Fix some places where python2 packages fail to evaluate.
-Date: Thu, 02 Dec 2021 20:59:35 +0000
-Message-ID: <148329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Fix some places where python2 packages fail to evaluate.
+Date: Thu, 02 Dec 2021 20:59:36 +0000
+Message-ID: <148329.patch.f792b120516d@nixpkgs.nixlore.dev>
+In-Reply-To: <148329@nixpkgs.nixlore.dev>
+References: <148329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148329/commits/f792b120516d535e4d5e036c38f11630ea593c80
 X-GitHub-Login: tomprince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +16,48 @@ I unfortunately still depend on some python2 packages. It appears
 that these two packages fail to evaluate, in a way that `tryEval`
 doesn't catch. This changes them to be explicitly disabled there.
 
-Backport of #148328.
+(cherry picked from commit deaec9f2890f900c74b6fe3fa698092c16fde320)
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This also includes disabling tensorflow-bin_2 which has been removed
+from master.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148329
-base-commit: a898a9d1f0503d3b2c66a5bbf8ac459003d3c843
+ pkgs/top-level/python-packages.nix  | 2 ++
+ pkgs/top-level/python2-packages.nix | 5 ++++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b02145a16087..557cb74c7ce2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -540,6 +540,8 @@ in {
+ 
+   appdirs = callPackage ../development/python-modules/appdirs { };
+ 
++  appleseed = toPythonModule (pkgs.appleseed.override { python3 = self.python; });
++
+   applicationinsights = callPackage ../development/python-modules/applicationinsights { };
+ 
+   appnope = callPackage ../development/python-modules/appnope { };
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index f9f9dc3bdb66..43342d861027 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -12,7 +12,7 @@ with self; with super; {
+     inherit (pkgs) antlr4;
+   };
+ 
+-  appleseed = toPythonModule (pkgs.appleseed.override { inherit (self) python; });
++  appleseed = disabled super.appleseed;
+ 
+   application = callPackage ../development/python-modules/application { };
+ 
+@@ -625,6 +625,9 @@ with self; with super; {
+ 
+   tarman = callPackage ../development/python-modules/tarman { };
+ 
++  tensorflow-bin = disabled super.tensorflow-bin;
++  tensorflow-bin_2 = disabled super.tensorflow-bin_2;
++
+   thumbor = callPackage ../development/python-modules/thumbor { };
+ 
+   tmdb3 = callPackage ../development/python-modules/tmdb3 { };
