@@ -1,15 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ell: 0.45 -> 0.46; iwd: 1.19 -> 1.20
-Date: Thu, 02 Dec 2021 16:28:29 +0000
-Message-ID: <146993.merged.1638462509@nixpkgs.nixlore.dev>
-In-Reply-To: <146993@nixpkgs.nixlore.dev>
-References: <146993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: Add moduleType parameter
+Date: Thu, 02 Dec 2021 21:19:18 +0000
+Message-ID: <147000.c985009268@nixpkgs.nixlore.dev>
+In-Reply-To: <147000@nixpkgs.nixlore.dev>
+References: <147000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146993
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147000#issuecomment-985009268
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 72e8045ebc26e7d842f8b878c112c725151dcd0c.
+> Whoa this is a highly specific use case, and strangely expressive.
+
+:100: 
+
+It is similar to `extendModules`, which is useful for features like NixOS specialisations and the alterations required for the NixOS docs generation to work.
+
+
+> However, as the test case demonstrate, there is a high risk of infinite recursions
+
+It is productive recursion though. This is fine as long as you're not trying to compute something over all the data, which is generally not something you do in modules anyway, except in some "data" submodules (which I dislike) and in RFC42 style settings with a freeformType (which are ok).
+
+> if there is no override of the variant value to prevent such recursion.
+
+You'd have to condition the `type` on a config value, which is awkward but possible. Dependent types, I guess.
+
+> Do you have examples where this might be used?
+
+Besides the NixOS use cases, which use the same functionality via `extendModules` primarily, I also use it in a flake where I want to provide variations of a build and test that use a different version of an important dependency.
