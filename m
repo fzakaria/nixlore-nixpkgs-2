@@ -1,27 +1,20 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Easier avahi/geoclue/libsecret disabling
-Date: Thu, 02 Dec 2021 14:52:05 +0000
-Message-ID: <148257.rc761168733@nixpkgs.nixlore.dev>
-In-Reply-To: <148257.rc761123339@nixpkgs.nixlore.dev>
-References: <148257@nixpkgs.nixlore.dev> <148257.rc761123339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] strace: 5.14 -> 5.15
+Date: Thu, 02 Dec 2021 14:52:44 +0000
+Message-ID: <148288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148257#discussion_r761168733
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148288
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-> @@ -113,6 +111,7 @@ stdenv.mkDerivation rec {
->      at-spi2-core
->      enchant2
->      libepoxy
-> +    geoclue2
+Bot-based backport to `release-21.05`, triggered by a label in #148271.
 
-I currently arrived at:
-```nix
-  ++ lib.optional (geoclue2 != null) geoclue2
-  ++ lib.optional (libsecret != null) libsecret
-```
-why can't we just include that as a filter into `stdenv.mkDerivation` (so that it automatically filters out all values which are strictly equal to null; for all the different buildInput arrays)?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148288
+base-commit: 43cdc5b364511eabdcad9fde639777ffd9e5bab1
