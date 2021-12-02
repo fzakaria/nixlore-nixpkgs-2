@@ -1,37 +1,47 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/38] haskellPackages.hadolint: reflect dependency hackage updates
-Date: Thu, 02 Dec 2021 23:54:11 +0000
-Message-ID: <148359.patch.016839f1db55@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/38] haskellPackages.hledger_1_24: init at 1.24
+Date: Thu, 02 Dec 2021 23:54:12 +0000
+Message-ID: <148359.patch.44012780f72f@nixpkgs.nixlore.dev>
 In-Reply-To: <148359@nixpkgs.nixlore.dev>
 References: <148359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148359/commits/016839f1db551a507084370a067e32a48fef9b73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148359/commits/44012780f72f013ff49f980df4047b8e916ecc68
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+haskellPackages.hledger-lib_1_24: init at 1.24
+haskellPackages.hledger_1_23: remove at 1.23
+haskellPackages.hledger-lib_1_23: remove at 1.23
 ---
  pkgs/development/haskell-modules/configuration-common.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ef13c924efa0..897694b9baa9 100644
+index 897694b9baa9..b6898f22e982 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2097,10 +2097,10 @@ EOT
+@@ -852,8 +852,8 @@ self: super: {
+     })
+     super.hledger-lib;
  
-   # Jailbreak isn't sufficient, but this is ok as it's a leaf package.
-   hadolint = super.hadolint.overrideScope (self: super: {
--    language-docker = self.language-docker_10_3_0;
--    hspec = dontCheck self.hspec_2_9_1;
--    hspec-core = dontCheck self.hspec-core_2_9_1;
--    hspec-discover = dontCheck self.hspec-discover_2_9_1;
-+    language-docker = self.language-docker_10_4_0;
-+    hspec = dontCheck self.hspec_2_9_2;
-+    hspec-core = dontCheck self.hspec-core_2_9_2;
-+    hspec-discover = dontCheck self.hspec-discover_2_9_2;
-     colourista = doJailbreak super.colourista;
+-  # hledger-lib 1.23 depends on doctest >= 0.18
+-  hledger-lib_1_23 = super.hledger-lib_1_23.override {
++  # hledger-lib 1.24 depends on doctest >= 0.18
++  hledger-lib_1_24 = super.hledger-lib_1_24.override {
+     doctest = self.doctest_0_18_2;
+   };
+ 
+@@ -2105,8 +2105,8 @@ EOT
    });
  
+   # These should be updated in lockstep
+-  hledger_1_23 = super.hledger_1_23.override {
+-    hledger-lib = self.hledger-lib_1_23;
++  hledger_1_24 = super.hledger_1_24.override {
++    hledger-lib = self.hledger-lib_1_24;
+   };
+ 
+   # Needs brick > 0.64
