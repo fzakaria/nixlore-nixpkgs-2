@@ -1,15 +1,22 @@
-From: "cid-chan" <cid-chan@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sway refuses to start with LightDM
-Date: Thu, 02 Dec 2021 08:10:58 +0000
-Message-ID: <146912.c984385431@nixpkgs.nixlore.dev>
-In-Reply-To: <146912@nixpkgs.nixlore.dev>
-References: <146912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: 6.2 -> 6.3
+Date: Thu, 02 Dec 2021 08:29:19 +0000
+Message-ID: <146685.c984398250@nixpkgs.nixlore.dev>
+In-Reply-To: <146685@nixpkgs.nixlore.dev>
+References: <146685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146912#issuecomment-984385431
-X-GitHub-Login: cid-chan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146685#issuecomment-984398250
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still, sway ships with a .desktop file. why provide them when it doesn't work anyway?
+Thank you!
+
+I asked a hydra run against this PR: https://hydra.nixos.org/jobset/nixpkgs/pr-146685 . Current run is against somewhat older staging state.
+
+My immediate plan is:
+1. [done] Rebase against recent `master` run : https://hydra.nixos.org/eval/1727143?compare=1727080&full=0
+1. [done] Fix failures against `master`
+1. [done] Promote this PR from draft.
