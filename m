@@ -1,38 +1,24 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Thu, 02 Dec 2021 02:31:19 +0000
-Message-ID: <124556.rc760717898@nixpkgs.nixlore.dev>
-In-Reply-To: <124556.rc760631112@nixpkgs.nixlore.dev>
-References: <124556@nixpkgs.nixlore.dev> <124556.rc760631112@nixpkgs.nixlore.dev>
+Date: Thu, 02 Dec 2021 08:42:13 +0000
+Message-ID: <124556.rc760869762@nixpkgs.nixlore.dev>
+In-Reply-To: <124556.rc760628535@nixpkgs.nixlore.dev>
+References: <124556@nixpkgs.nixlore.dev> <124556.rc760628535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r760717898
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r760869762
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper.sh b/pkgs/build-support/setup-hooks/make-binary-wrapper.sh
-> @@ -0,0 +1,274 @@
-> [...]
-> +# Generate source code for the wrapper in such a way that the wrapper source code
-> +# will still be readable even after compilation
-> +# makeDocumentedCWrapper EXECUTABLE ARGS
-> +# ARGS: same as makeBinaryWrapper
-> +makeDocumentedCWrapper() {
-> +    local src docs
-> +    src=$(makeCWrapper "$@")
-> +    docs=$(documentationString "$src")
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -790,6 +790,14 @@ There’s many more kinds of arguments, they are documented in `nixpkgs/pkgs/bui
+> 
+>  `wrapProgram` is a convenience function you probably want to use most of the time.
+> 
+> +### `makeBinaryWrapper` \<executable\> \<wrapperfile\> \<args\> {#fun-makeBinaryWrapper}
+> +
+> +A setup-hook very similar to `makeWrapper`, only it creates a tiny _compiled_ wrapper executable, that can be used as a shebang interpreter. This is needed mostly on Darwin, where shebangs cannot point to scripts, [due to a limitation with the `execve`-syscall](https://stackoverflow.com/questions/67100831/macos-shebang-with-absolute-path-not-working). The arguments it accepts are  similar to those of `makeWrapper` and they are documented in `nixpkgs/pkgs/build-support/setup-hooks/make-binary-wrapper.sh`.
 
-> That said, if someone actually needs to debug the output of makeCWrapper, it is an advantage if the code is as easy to read as possible.
-
-as you've noted in your opening post, you can still get at the code by running `makeCWrapper`. perhaps the best way is in between, something like
-```
-# the C code for this wrapper binary can be recreated with
-nix-shell -p makeBinaryWrapper --run '
-  makeCWrapper <programName> \
-    --argv0 <argv0> \
-    ... etc ...
-'
-```
-debugging the actual *wrapper* probably isn't a common operation, we *do* however inspect wrappers for what they do quite a lot.
+According to what I see in `git grep -A3 '\(makeWrapper\|wrapProgram\)' | grep -- --run` the vast majority of usages for `--run` is for `cd` and for making the wrappers add paths for env vars relative to `$HOME`. How about adding a flag: `--set-relative` and `--set-relative-default`? Perhaps also we can add flags such as `--run-c` which will add c code to be embedded?
