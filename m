@@ -1,34 +1,35 @@
 From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Thu, 02 Dec 2021 02:05:17 +0000
-Message-ID: <124556.rc760708906@nixpkgs.nixlore.dev>
-In-Reply-To: <124556.rc760628535@nixpkgs.nixlore.dev>
-References: <124556@nixpkgs.nixlore.dev> <124556.rc760628535@nixpkgs.nixlore.dev>
+Date: Thu, 02 Dec 2021 02:16:00 +0000
+Message-ID: <124556.rc760712544@nixpkgs.nixlore.dev>
+In-Reply-To: <124556.rc760631112@nixpkgs.nixlore.dev>
+References: <124556@nixpkgs.nixlore.dev> <124556.rc760631112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r760708906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r760712544
 X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -790,6 +790,14 @@ There’s many more kinds of arguments, they are documented in `nixpkgs/pkgs/bui
-> 
->  `wrapProgram` is a convenience function you probably want to use most of the time.
-> 
-> +### `makeBinaryWrapper` \<executable\> \<wrapperfile\> \<args\> {#fun-makeBinaryWrapper}
-> +
-> +A setup-hook very similar to `makeWrapper`, only it creates a tiny _compiled_ wrapper executable, that can be used as a shebang interpreter. This is needed mostly on Darwin, where shebangs cannot point to scripts, [due to a limitation with the `execve`-syscall](https://stackoverflow.com/questions/67100831/macos-shebang-with-absolute-path-not-working). The arguments it accepts are  similar to those of `makeWrapper` and they are documented in `nixpkgs/pkgs/build-support/setup-hooks/make-binary-wrapper.sh`.
+> diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper.sh b/pkgs/build-support/setup-hooks/make-binary-wrapper.sh
+> @@ -0,0 +1,274 @@
+> [...]
+> +# Generate source code for the wrapper in such a way that the wrapper source code
+> +# will still be readable even after compilation
+> +# makeDocumentedCWrapper EXECUTABLE ARGS
+> +# ARGS: same as makeBinaryWrapper
+> +makeDocumentedCWrapper() {
+> +    local src docs
+> +    src=$(makeCWrapper "$@")
+> +    docs=$(documentationString "$src")
 
-I'm a bit conflicted between `--set-workdir DIR` and `--chdir DIR` now. What do you think?
+I've actually had this thought myself. Depends on whether people want to see what happens "under the hood" or if they prefer seeing the higher level description.
 
-Some examples of `--run` in nixpkgs which would be hard to recreate in makeBinaryWrapper:
+If someone is debugging the difference between makeWrapper and makeBinaryWrapper for their program - being able to see the C code would definitely be an advantage.
 
-https://github.com/NixOS/nixpkgs/blob/971b383a28f4baee8ea3931af4840fa221929fd6/pkgs/development/libraries/gstreamer/core/default.nix#L99 (changes environment inside --run)
+Switching to embedding inputs (arguments) instead of outputs (C-code) could certainly simplify the code generation quite a bit, by removing the need for uses_-flags. Making the code look tidy is less important if it is not embedded in the executable.
 
-https://github.com/NixOS/nixpkgs/blob/971b383a28f4baee8ea3931af4840fa221929fd6/pkgs/tools/graphics/gnuplot/default.nix#L60
-(sources a script to change the environment inside --run)
+That said, if someone actually needs to debug the output of makeCWrapper, it is an advantage if the code is as easy to read as possible. So in that sense, there might still be an advantage to keep the code minimal/readable, even if it doesn't affect the binary size.
 
-https://github.com/NixOS/nixpkgs/blob/971b383a28f4baee8ea3931af4840fa221929fd6/pkgs/tools/text/popfile/default.nix#L45
-(changes environment inside --run in a way which depends on other environment variables)
+Another option is to embed both the C code and the input arguments to makeCWrapper - with the downside being slightly bigger binary files.
