@@ -1,19 +1,29 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jadx: 1.2.0 -> 1.3.0
-Date: Thu, 02 Dec 2021 21:43:26 +0000
-Message-ID: <148331.r822049817@nixpkgs.nixlore.dev>
-In-Reply-To: <148331@nixpkgs.nixlore.dev>
-References: <148331@nixpkgs.nixlore.dev>
+Subject: Binary Build of Julia 1.7: julia_17-bin
+Date: Thu, 02 Dec 2021 21:43:42 +0000
+Message-ID: <148339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148331#pullrequestreview-822049817
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148339
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Julia 1.7 has been released recently as the new stable version.
+I'd love to get this packaged on NixOS to make use of the new features listed in the [release notes](https://docs.julialang.org/en/v1.7/NEWS/).
 
-Tested basic usage of jadx-gui and things still seem fine. LGTM. Thank you!
+**Metadata**
 
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+* homepage URL: https://docs.julialang.org/en/v1.7/
+* source URL: https://julialang.org/downloads/#current_stable_release
+* license: mit
+* platforms: unix, linux, darwin
+
+Documentation might also have to be updated:
+https://nixos.wiki/wiki/Julia
+
+Pinging @samuela, as they seem to have been involved in packaging the Julia binary packages in the past.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148339
