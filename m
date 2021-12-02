@@ -1,16 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Infer: Static Analysis suite by Facebook
-Date: Thu, 02 Dec 2021 21:04:30 +0000
-Message-ID: <148048.c984999767@nixpkgs.nixlore.dev>
-In-Reply-To: <148048@nixpkgs.nixlore.dev>
-References: <148048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafkactl: init at 1.23.1
+Date: Thu, 02 Dec 2021 21:11:16 +0000
+Message-ID: <148041.r822023760@nixpkgs.nixlore.dev>
+In-Reply-To: <148041@nixpkgs.nixlore.dev>
+References: <148041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148048#issuecomment-984999767
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148041#pullrequestreview-822023760
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DId you try a clang-based stdenv?
-With `nix repl` I see `clangStdenv` and a bunch of versioned ones like `clang12Stdenv`.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
