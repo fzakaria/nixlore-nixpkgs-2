@@ -1,17 +1,25 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nss: 3.72 -> 3.73, fix CVE-2021-43527
-Date: Thu, 02 Dec 2021 00:32:11 +0000
-Message-ID: <148228.c984182652@nixpkgs.nixlore.dev>
-In-Reply-To: <148228@nixpkgs.nixlore.dev>
-References: <148228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bunnyfetch: unstable-2021-06-19 -> 0.2.0
+Date: Thu, 02 Dec 2021 00:32:39 +0000
+Message-ID: <148223.rc760675706@nixpkgs.nixlore.dev>
+In-Reply-To: <148223.r820939586@nixpkgs.nixlore.dev>
+References: <148223@nixpkgs.nixlore.dev> <148223.r820939586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148228#issuecomment-984182652
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148223#discussion_r760675706
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's check a random nixos test here too to validate nss looks like it still works
+> diff --git a/pkgs/tools/misc/bunnyfetch/default.nix b/pkgs/tools/misc/bunnyfetch/default.nix
+> @@ -2,16 +2,16 @@
+>  
+>  buildGoModule rec {
+>    pname = "bunnyfetch";
+> -  version = "unstable-2021-06-19";
+> +  version = "v0.2.0";
 
-@ofborg build nixosTests.opensmtpd
+```suggestion
+  version = "0.2.0";
+```
