@@ -1,40 +1,155 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] elpa: init at 2021.05.002_bugfix
-Date: Thu, 02 Dec 2021 17:36:37 +0000
-Message-ID: <148303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] elpa: init at 2021.05.002_bugfix
+Date: Thu, 02 Dec 2021 17:36:38 +0000
+Message-ID: <148303.patch.1c20debb1a2b@nixpkgs.nixlore.dev>
+In-Reply-To: <148303@nixpkgs.nixlore.dev>
+References: <148303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148303/commits/1c20debb1a2b83cb896fe49dc01ebca25b50967c
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add ELPA, an eigenvalue solver for large scale computations and build CP2K with ELPA.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148303
-base-commit: 80c7745b4e8fae6e533475208fe947b0bcae3cdf
+ pkgs/development/libraries/elpa/default.nix   | 95 +++++++++++++++++++
+ .../libraries/elpa/pkg-config.patch           | 13 +++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 110 insertions(+)
+ create mode 100644 pkgs/development/libraries/elpa/default.nix
+ create mode 100644 pkgs/development/libraries/elpa/pkg-config.patch
+
+diff --git a/pkgs/development/libraries/elpa/default.nix b/pkgs/development/libraries/elpa/default.nix
+new file mode 100644
+index 000000000000..53fcf12c3b05
+--- /dev/null
++++ b/pkgs/development/libraries/elpa/default.nix
+@@ -0,0 +1,95 @@
++{ lib, stdenv, fetchurl, autoreconfHook, gfortran, perl
++, mpi, blas, lapack, scalapack, openssh
++# CPU optimizations
++, avxSupport ? stdenv.hostPlatform.avxSupport
++, avx2Support ? stdenv.hostPlatform.avx2Support
++, avx512Support ? stdenv.hostPlatform.avx512Support
++# Enable NIVIA GPU support
++# Note, that this needs to be built on a system with a GPU
++# present for the tests to succeed.
++, enableCuda ? false
++# type of GPU architecture
++, nvidiaArch ? "sm_60"
++, cudatoolkit
++} :
++
++# The standard Scalapack has no iLP64 interface
++assert (!blas.isILP64) && (!lapack.isILP64);
++
++stdenv.mkDerivation rec {
++  pname = "elpa";
++  version = "2021.05.002_bugfix";
++
++  src = fetchurl {
++    url = "https://elpa.mpcdf.mpg.de/software/tarball-archive/Releases/${version}/elpa-${version}.tar.gz";
++    sha256 = "0jr2j1ncslbr7fi47dj58b7afm7kr0sx6jfpfgqb5r5rwn6w9ayy";
++  };
++
++  patches = [
++    # Use a plain name for the pkg-config file
++    ./pkg-config.patch
++  ];
++
++  postPatch = ''
++    patchShebangs ./fdep/fortran_dependencies.pl
++    patchShebangs ./test-driver
++
++    # Fix the test script generator
++    substituteInPlace Makefile.am --replace '#!/bin/bash' '#!${stdenv.shell}'
++  '';
++
++  nativeBuildInputs = [ autoreconfHook perl openssh ];
++
++  buildInputs = [ mpi blas lapack scalapack ]
++    ++ lib.optional enableCuda cudatoolkit;
++
++  preConfigure = ''
++    export FC="mpifort"
++    export CC="mpicc"
++
++    # These need to be set for configure to succeed
++    export FCFLAGS="${lib.optionalString stdenv.hostPlatform.isx86_64 "-msse3 "
++      + lib.optionalString avxSupport "-mavx "
++      + lib.optionalString avx2Support "-mavx2 -mfma "
++      + lib.optionalString avx512Support "-mavx512"}"
++
++    export CFLAGS=$FCFLAGS
++  '';
++
++  configureFlags = [
++    "--with-mpi"
++    "--enable-openmp"
++    "--without-threading-support-check-during-build"
++  ] ++ lib.optional (!avxSupport) "--disable-avx"
++    ++ lib.optional (!avx2Support) "--disable-avx2"
++    ++ lib.optional (!avx512Support) "--disable-avx512"
++    ++ lib.optional (!stdenv.hostPlatform.isx86_64) "--disable-sse"
++    ++ lib.optional stdenv.hostPlatform.isx86_64 "--enable-sse-assembly"
++    ++ lib.optionals enableCuda [  "--enable-nvidia-gpu" "--with-NVIDIA-GPU-compute-capability=${nvidiaArch}" ];
++
++  doCheck = true;
++
++  preCheck = ''
++    #patchShebangs ./
++
++    # make sure the test starts even if we have less than 4 cores
++    export OMPI_MCA_rmaps_base_oversubscribe=1
++
++    # Fix to make mpich run in a sandbox
++    export HYDRA_IFACE=lo
++
++    # Run dual threaded
++    export OMP_NUM_THREADS=2
++
++    # Reduce test problem sizes
++    export TEST_FLAGS="1500 50 16"
++  '';
++
++  meta = with lib; {
++    description = "Eigenvalue Solvers for Petaflop-Applications";
++    homepage = "https://elpa.mpcdf.mpg.de/";
++    license = licenses.lgpl3Only;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.markuskowa ];
++  };
++}
+diff --git a/pkgs/development/libraries/elpa/pkg-config.patch b/pkgs/development/libraries/elpa/pkg-config.patch
+new file mode 100644
+index 000000000000..7a996849207b
+--- /dev/null
++++ b/pkgs/development/libraries/elpa/pkg-config.patch
+@@ -0,0 +1,13 @@
++diff --git a/configure.ac b/configure.ac
++index a14dd8a..3519a64 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -2229,7 +2229,7 @@ if test x"$have_loop_blocking" = x"yes"; then
++ fi
++ 
++ AC_SUBST([SUFFIX])
++-AC_SUBST([PKG_CONFIG_FILE],[elpa${SUFFIX}-${PACKAGE_VERSION}.pc])
+++AC_SUBST([PKG_CONFIG_FILE],[elpa.pc])
++ 
++ AC_CONFIG_FILES([
++   Makefile
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e0571e6717e..22d06026f79d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2883,6 +2883,8 @@ with pkgs;
+ 
+   elogind = callPackage ../applications/misc/elogind { };
+ 
++  elpa = callPackage ../development/libraries/elpa { };
++
+   enca = callPackage ../tools/text/enca { };
+ 
+   enigma = callPackage ../games/enigma {};
