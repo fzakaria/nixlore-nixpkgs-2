@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `runInLinuxVM` fails if `/dev/kvm` is not world-read-writable like it is in NixOS
-Date: Tue, 30 Nov 2021 13:06:27 +0000
-Message-ID: <124371.closed.1638277587@nixpkgs.nixlore.dev>
-In-Reply-To: <124371@nixpkgs.nixlore.dev>
-References: <124371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] frr: init at 7.5.1
+Date: Thu, 02 Dec 2021 18:52:28 +0000
+Message-ID: <124506.rc761378688@nixpkgs.nixlore.dev>
+In-Reply-To: <124506.rc666545517@nixpkgs.nixlore.dev>
+References: <124506@nixpkgs.nixlore.dev> <124506.rc666545517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124371
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124506#discussion_r761378688
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/networking/frr.nix b/nixos/modules/services/networking/frr.nix
+> @@ -0,0 +1,201 @@
+> [...]
+> +              serviceConfig = {
+> +                Type = "forking";
+> +                PIDFile = "/run/frr/${daemon}.pid";
+> +                ExecStart = "@${pkgs.frr}/libexec/frr/${daemon} ${daemon} -d -f ${configFile service}"
+> +                  + optionalString (scfg.vtyListenAddress != "") " -A ${scfg.vtyListenAddress}"
+> +                  + optionalString (scfg.vtyListenPort != null) " -P ${toString scfg.vtyListenPort}";
+> +                ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+> +                Restart = "on-abnormal";
+
+You're right, watchfrr should be used and this needs cleanup and rework. I don't know when I can do it yet.
