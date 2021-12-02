@@ -1,36 +1,20 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_proverif:_2.03_=E2=86=92_2.04?=
-Date: Thu, 02 Dec 2021 19:19:29 +0000
-Message-ID: <148319.patch.cc61ed1f5d8f@nixpkgs.nixlore.dev>
-In-Reply-To: <148319@nixpkgs.nixlore.dev>
-References: <148319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] pop-icon-theme: remove some dependencies
+Date: Thu, 02 Dec 2021 19:20:44 +0000
+Message-ID: <148320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148319/commits/cc61ed1f5d8f0d56eee5684a8d11b475606065ca
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148320
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/proverif/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #148285.
 
-diff --git a/pkgs/applications/science/logic/proverif/default.nix b/pkgs/applications/science/logic/proverif/default.nix
-index fbc9eb2d8a15..b6d15162fec3 100644
---- a/pkgs/applications/science/logic/proverif/default.nix
-+++ b/pkgs/applications/science/logic/proverif/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "proverif";
--  version = "2.03";
-+  version = "2.04";
- 
-   src = fetchurl {
-     url    = "https://bblanche.gitlabpages.inria.fr/proverif/proverif${version}.tar.gz";
--    sha256 = "sha256:1q5mp9il09jylimcaqczb3kh34gb5px88js127gxv0jj5b4bqfc7";
-+    sha256 = "sha256:0xgwnp59779xc40sb7ck8rmfn620pilxyq79l3bymj9m7z0mwvm9";
-   };
- 
-   buildInputs = with ocamlPackages; [ ocaml findlib ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148320
+base-commit: 8e87ea556605e6947d1edb7cd81e58814eeadcae
