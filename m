@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] wlr-protocols: init at unstable-2021-11-01
-Date: Thu, 02 Dec 2021 21:18:59 +0000
-Message-ID: <148313.merged.1638479939@nixpkgs.nixlore.dev>
-In-Reply-To: <148313@nixpkgs.nixlore.dev>
-References: <148313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: Add darwin support
+Date: Thu, 02 Dec 2021 21:19:05 +0000
+Message-ID: <148184.c985009106@nixpkgs.nixlore.dev>
+In-Reply-To: <148184@nixpkgs.nixlore.dev>
+References: <148184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148313
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148184#issuecomment-985009106
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as e3519944248b590d8b655d783818f6ef9b6ddbae.
+Your issue did not hit me, so I expect it was fixed somehow upstream.
