@@ -1,17 +1,20 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opensnitch-ui doesn't install .desktop file at the right place and can't be found in the desktop environment menu
-Date: Thu, 02 Dec 2021 13:12:04 +0000
-Message-ID: <148168.c984615328@nixpkgs.nixlore.dev>
-In-Reply-To: <148168@nixpkgs.nixlore.dev>
-References: <148168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] snappy: add patch to re-enable RTTI
+Date: Thu, 02 Dec 2021 13:15:13 +0000
+Message-ID: <148272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148168#issuecomment-984615328
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148272
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested with XFCE and I confirm it doesn't appear either. I didn't want to meant it was GNOME specific at first but I only had tried on GNOME.
+Bot-based backport to `release-21.11`, triggered by a label in #148270.
 
-I changed the title to be more generic.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148272
+base-commit: 6525c02d2b1692a3bcd457ff8943ce55b9c129da
