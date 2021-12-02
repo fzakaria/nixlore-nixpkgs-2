@@ -1,85 +1,27 @@
-From: "Tom" <twitchyliquid64@ciphersink.net>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wl-mirror: init at 0.5.0
-Date: Thu, 02 Dec 2021 17:51:27 +0000
-Message-ID: <148309.patch.44ffab49ce15@nixpkgs.nixlore.dev>
-In-Reply-To: <148309@nixpkgs.nixlore.dev>
-References: <148309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualisation.image: init
+Date: Thu, 02 Dec 2021 17:58:21 +0000
+Message-ID: <148186.rc761340379@nixpkgs.nixlore.dev>
+In-Reply-To: <148186.rc760937567@nixpkgs.nixlore.dev>
+References: <148186@nixpkgs.nixlore.dev> <148186.rc760937567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148309/commits/44ffab49ce15ae35bd25746bd048e9be28468cf9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148186#discussion_r761340379
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b71ed45cfc402ee498b973dc919e8bcf433deeea)
----
- pkgs/tools/wayland/wl-mirror/default.nix | 45 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/tools/wayland/wl-mirror/default.nix
+> diff --git a/nixos/modules/virtualisation/qcow.nix b/nixos/modules/virtualisation/qcow.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +        default = "legacy";
+> +        example = "efi";
+> +        description = ''
+> +          Type of partition table to use for the image, available options are <literal>legacy</literal>, <literal>efi</literal>, <literal>legacy+gpt</literal>, <literal>hybrid</literal> or <literal>none</literal>. For additional information about eacch option: <link>https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/make-disk-image.nix#L32</link>.
+> +        '';
+> +      };
+> +      filesystemType = mkOption {
+> +        type = types.str;
 
-diff --git a/pkgs/tools/wayland/wl-mirror/default.nix b/pkgs/tools/wayland/wl-mirror/default.nix
-new file mode 100644
-index 000000000000..0836723760e7
---- /dev/null
-+++ b/pkgs/tools/wayland/wl-mirror/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, pkg-config
-+, wayland
-+, wayland-protocols
-+, wayland-scanner
-+, wlr-protocols
-+, libGL
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "wl-mirror";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Ferdi265";
-+    repo = "wl-mirror";
-+    rev = "v${version}";
-+    sha256 = "1wjdjzj6h1q51yg70gdrq2yrgg6ihamcwhizxfrjq8955yy2y6ly";
-+  };
-+
-+  patchPhase = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace 'WL_PROTOCOL_DIR "/usr' 'WL_PROTOCOL_DIR "${wayland-protocols}' \
-+      --replace 'WLR_PROTOCOL_DIR "/usr' 'WLR_PROTOCOL_DIR "${wlr-protocols}'
-+  '';
-+
-+  nativeBuildInputs = [ cmake pkg-config wayland-scanner ];
-+  buildInputs = [
-+    libGL
-+    wayland
-+    wayland-protocols
-+    wlr-protocols
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/Ferdi265/wl-mirror";
-+    description = "Mirrors an output onto a Wayland surface.";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ twitchyliquid64 ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 61caf96e43b4..7f143213b474 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2547,6 +2547,8 @@ with pkgs;
- 
-   wl-clipboard = callPackage ../tools/wayland/wl-clipboard { };
- 
-+  wl-mirror = callPackage ../tools/wayland/wl-mirror { };
-+
-   wlogout = callPackage ../tools/wayland/wlogout { };
- 
-   wlr-randr = callPackage ../tools/wayland/wlr-randr { };
+well after reading the code at https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/make-disk-image.nix again. I guess we can remove this option, since only ext4 is supported anyway. and its ignored if partitonTableType is set to none
