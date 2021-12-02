@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] concatTextFile: init
-Date: Thu, 02 Dec 2021 10:02:09 +0000
-Message-ID: <147690.rc760935685@nixpkgs.nixlore.dev>
-In-Reply-To: <147690.patch.767d56e8347c@nixpkgs.nixlore.dev>
-References: <147690@nixpkgs.nixlore.dev> <147690.patch.767d56e8347c@nixpkgs.nixlore.dev>
+Date: Thu, 02 Dec 2021 10:02:23 +0000
+Message-ID: <147690.rc760935862@nixpkgs.nixlore.dev>
+In-Reply-To: <147690.rc760935685@nixpkgs.nixlore.dev>
+References: <147690@nixpkgs.nixlore.dev> <147690.rc760935685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147690#discussion_r760935685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147690#discussion_r760935862
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +   * }
 > +   */
 
-Could you add or move the examples to the manual?
+Same for the other two.
