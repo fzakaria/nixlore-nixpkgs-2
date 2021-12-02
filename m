@@ -1,87 +1,48 @@
-From: "Tom" <twitchyliquid64@ciphersink.net>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlr-protocols: init at unstable-2021-11-01
-Date: Thu, 02 Dec 2021 18:30:15 +0000
-Message-ID: <148314.patch.61be44a7ee0a@nixpkgs.nixlore.dev>
-In-Reply-To: <148314@nixpkgs.nixlore.dev>
-References: <148314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] NixOS/evalModules legacy cleanup
+Date: Thu, 02 Dec 2021 18:32:29 +0000
+Message-ID: <148315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148314/commits/61be44a7ee0a815428bf3382b0f2554a0050b7a9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148315
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3664cbde798a7861c770ecbf65953962d62b67e6)
----
- .../libraries/wlroots/protocols.nix           | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/libraries/wlroots/protocols.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/wlroots/protocols.nix b/pkgs/development/libraries/wlroots/protocols.nix
-new file mode 100644
-index 000000000000..0ec158405587
---- /dev/null
-+++ b/pkgs/development/libraries/wlroots/protocols.nix
-@@ -0,0 +1,47 @@
-+{ lib, stdenv, fetchFromGitLab, wayland-scanner }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "wlr-protocols";
-+  version = "unstable-2021-11-01";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    owner = "wlroots";
-+    repo = "wlr-protocols";
-+    rev = "d998ee6fc64ea7e066014023653d1271b7702c09";
-+    sha256 = "1vw8b10d1pwsj6f4sr3imvwsy55d3435sp068sj4hdszkxc6axsr";
-+  };
-+
-+  checkInputs = [ wayland-scanner ];
-+
-+  patchPhase = ''
-+    substituteInPlace wlr-protocols.pc.in \
-+      --replace '=''${pc_sysrootdir}' "=" \
-+      --replace '=@prefix@' "=$out"
-+
-+    substituteInPlace Makefile \
-+      --replace 'wlr-output-power-management-v1.xml' 'wlr-output-power-management-unstable-v1.xml'
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    make check
-+  '';
-+
-+  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-+
-+  meta = with lib; {
-+    description = "Wayland roots protocol extensions";
-+    longDescription = ''
-+      wlr-protocols contains Wayland protocols that add functionality not
-+      available in the Wayland core protocol, and specific to wlroots-based
-+      compositors. Such protocols either add completely new functionality, or
-+      extend the functionality of some other protocol either in Wayland core,
-+      or some other protocol in wayland-protocols.
-+    '';
-+    homepage    = "https://gitlab.freedesktop.org/wlroots/wlr-protocols";
-+    license     = licenses.mit; # See file headers
-+    platforms   = platforms.linux;
-+    maintainers = with maintainers; [ twitchyliquid64 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b62a8402c31b..61caf96e43b4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20093,6 +20093,8 @@ with pkgs;
- 
-   wiredtiger = callPackage ../development/libraries/wiredtiger { };
- 
-+  wlr-protocols = callPackage ../development/libraries/wlroots/protocols.nix { };
-+
-   wt = wt4;
-   inherit (callPackages ../development/libraries/wt {})
-     wt3
+The supposedly legacy `args` flags was still used and was not passed along correctly. This PR fixes this at the module system level, at the NixOS level and in the documentation module. While only one of these would be sufficient to solve the issue, it is clear that we should get rid of the redundant code.
+
+ - First and foremost, address the issue raised in https://github.com/NixOS/nixpkgs/pull/144094#issuecomment-984623393.
+
+ - Deprecate the legacy parameters that, combined with #144094, created the problem.
+
+ - Simplify the documentation module and make it more complete and accurate.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - **The fix is to simplify, so that a new test case is not necessary**
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148315
+base-commit: 80c7745b4e8fae6e533475208fe947b0bcae3cdf
