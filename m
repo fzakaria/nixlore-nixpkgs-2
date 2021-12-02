@@ -1,38 +1,29 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3: 4.20 -> 4.20.1
-Date: Thu, 02 Dec 2021 09:23:09 +0000
-Message-ID: <148253.c984442651@nixpkgs.nixlore.dev>
-In-Reply-To: <148253@nixpkgs.nixlore.dev>
-References: <148253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-serve: fix NIX_SECRET_KEY_FILE
+Date: Thu, 02 Dec 2021 09:23:58 +0000
+Message-ID: <148201.rc760902741@nixpkgs.nixlore.dev>
+In-Reply-To: <148201.patch.2fb77151e8fb@nixpkgs.nixlore.dev>
+References: <148201@nixpkgs.nixlore.dev> <148201.patch.2fb77151e8fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148253#issuecomment-984442651
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148201#discussion_r760902741
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 148253` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/nix-serve.nix b/nixos/modules/services/networking/nix-serve.nix
+> @@ -61,16 +59,19 @@ in
+> [...]
+>          Restart = "always";
+>          RestartSec = "5s";
+> -        ExecStart = "${pkgs.nix-serve}/bin/nix-serve " +
+> -          "--listen ${cfg.bindAddress}:${toString cfg.port} ${cfg.extraParams}";
+>          User = "nix-serve";
+>          Group = "nix-serve";
+>          DynamicUser = true;
+> +        LoadCredential = "NIX_SECRET_KEY_FILE:${cfg.secretKeyFile}";
 
-  20 packages built:
-
-- autotiling
-- flashfocus
-- i3
-- i3-balance-workspace
-- i3-layout-manager
-- i3-resurrect
-- i3-wk-switch
-- i3altlayout
-- nwg-panel
-- nwg-wrapper
-- polybarFull
-- powerline (python39Packages.powerline)
-- python38Packages.i3ipc
-- python38Packages.powerline
-- python38Packages.py3status
-- python39Packages.i3ipc
-- python39Packages.py3status
-- raiseorlaunch
-- sway-contrib.inactive-windows-transparency
-- xkb-switch-i3
+```suggestion
+        LoadCredential = lib.optionalString (cfg.secretKeyFile != null) "NIX_SECRET_KEY_FILE:${cfg.secretKeyFile}";
+```
