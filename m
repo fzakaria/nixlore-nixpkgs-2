@@ -1,43 +1,78 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gqrx: update support for different audio backends
-Date: Thu, 02 Dec 2021 14:49:01 +0000
-Message-ID: <148287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gqrx: update support for different audio backends
+Date: Thu, 02 Dec 2021 14:49:02 +0000
+Message-ID: <148287.patch.0f2403662bd7@nixpkgs.nixlore.dev>
+In-Reply-To: <148287@nixpkgs.nixlore.dev>
+References: <148287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148287/commits/0f2403662bd7c6bada9a2312861e1165f3fed893
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I tried to build gqrx with `pulseaudioSupport = false` but that failed due to missing Pulseaudio. Wat.
-
-The Portaudio and Gr-audio builds contained herein still hang waiting for Pulseaudio on my Pipewire system.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148287
-base-commit: 80c7745b4e8fae6e533475208fe947b0bcae3cdf
+ pkgs/applications/radio/gqrx/default.nix | 19 ++++++++++++++++++-
+ pkgs/top-level/all-packages.nix          |  8 ++++++++
+ 2 files changed, 26 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/radio/gqrx/default.nix b/pkgs/applications/radio/gqrx/default.nix
+index 572efa3fac6c..d18fca6f91bb 100644
+--- a/pkgs/applications/radio/gqrx/default.nix
++++ b/pkgs/applications/radio/gqrx/default.nix
+@@ -14,9 +14,13 @@
+ , rtl-sdr
+ , hackrf
+ , pulseaudioSupport ? true, libpulseaudio
++, portaudioSupport ? false, portaudio
+ }:
+ 
+ assert pulseaudioSupport -> libpulseaudio != null;
++assert portaudioSupport -> portaudio != null;
++# audio backends are mutually exclusive
++assert !(pulseaudioSupport && portaudioSupport);
+ 
+ gnuradio3_8Minimal.pkgs.mkDerivation rec {
+   pname = "gqrx";
+@@ -49,7 +53,20 @@ gnuradio3_8Minimal.pkgs.mkDerivation rec {
+   ] ++ lib.optionals (gnuradio3_8Minimal.hasFeature "gr-ctrlport") [
+     thrift
+     gnuradio3_8Minimal.unwrapped.python.pkgs.thrift
+-  ] ++ lib.optionals pulseaudioSupport [ libpulseaudio ];
++  ] ++ lib.optionals pulseaudioSupport [ libpulseaudio ]
++    ++ lib.optionals portaudioSupport [ portaudio ];
++
++  cmakeFlags =
++    let
++      audioBackend =
++        if pulseaudioSupport
++        then "Pulseaudio"
++        else if portaudioSupport
++        then "Portaudio"
++        else "Gr-audio";
++    in [
++      "-DLINUX_AUDIO_BACKEND=${audioBackend}"
++    ];
+ 
+   postInstall = ''
+     install -vD $src/gqrx.desktop -t "$out/share/applications/"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b264c9b828fd..8d061faf26fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25217,6 +25217,14 @@ with pkgs;
+   gpx = callPackage ../applications/misc/gpx { };
+ 
+   gqrx = callPackage ../applications/radio/gqrx { };
++  gqrx-portaudio = callPackage ../applications/radio/gqrx {
++    portaudioSupport = true;
++    pulseaudioSupport = false;
++  };
++  gqrx-gr-audio = callPackage ../applications/radio/gqrx {
++    portaudioSupport = false;
++    pulseaudioSupport = false;
++  };
+ 
+   gpx-viewer = callPackage ../applications/misc/gpx-viewer { };
+ 
