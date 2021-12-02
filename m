@@ -1,27 +1,22 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] concatTextFile: init
-Date: Thu, 02 Dec 2021 10:02:23 +0000
-Message-ID: <147690.rc760935862@nixpkgs.nixlore.dev>
-In-Reply-To: <147690.rc760935685@nixpkgs.nixlore.dev>
-References: <147690@nixpkgs.nixlore.dev> <147690.rc760935685@nixpkgs.nixlore.dev>
+Date: Thu, 02 Dec 2021 10:05:14 +0000
+Message-ID: <147690.rc760938241@nixpkgs.nixlore.dev>
+In-Reply-To: <147690@nixpkgs.nixlore.dev>
+References: <147690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147690#discussion_r760935862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147690#discussion_r760938241
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -322,6 +322,67 @@ rec {
-> [...]
-> +   * # Writes executable my-file to /nix/store/<store path>/bin/my-file
-> +   * concatTextFile {
-> +   *   name = "my-file";
-> +   *   files = [ drv1 "${drv2}/path/to/file" ];
-> +   *   executable = true;
-> +   *   destination = "/bin/my-file";
-> +   * }
-> +   */
+> diff --git a/pkgs/build-support/trivial-builders/test/writeStringReferencesToFile.nix b/pkgs/build-support/trivial-builders/test/writeStringReferencesToFile.nix
+> @@ -1,9 +1,11 @@
+> -{ callPackage, lib, pkgs, runCommand, writeText, writeStringReferencesToFile }:
+> +{ callPackage, lib, pkgs, runCommand, writeText, concatText, writeStringReferencesToFile }:
 
-Same for the other two.
+This is the writeStringReferencesToFile test.
+
+Please create a separate file in this directory and a new attribute in `pkgs/test/default.nix`.
