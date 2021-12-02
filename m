@@ -1,15 +1,15 @@
-From: "zoedsoupe" <zoedsoupe@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs package org-20210519 fails to build, with a 404 error
-Date: Thu, 02 Dec 2021 16:11:45 +0000
-Message-ID: <144943.closed.1638461505@nixpkgs.nixlore.dev>
-In-Reply-To: <144943@nixpkgs.nixlore.dev>
-References: <144943@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 21.11
+Date: Thu, 02 Dec 2021 18:07:15 +0000
+Message-ID: <144627.c984871204@nixpkgs.nixlore.dev>
+In-Reply-To: <144627@nixpkgs.nixlore.dev>
+References: <144627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144943
-X-GitHub-Login: zoedsoupe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144627#issuecomment-984871204
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you everyone for a wonderful ZHF!
