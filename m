@@ -1,88 +1,64 @@
 From: "zseri" <zseri.devel@ytrizja.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] cups-filters: run nixpkgs-fmt
-Date: Thu, 02 Dec 2021 09:57:20 +0000
-Message-ID: <148257.patch.a91e85efa3d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] cups-filters: make it easier to disable avahi
+Date: Thu, 02 Dec 2021 09:57:21 +0000
+Message-ID: <148257.patch.9a9327973870@nixpkgs.nixlore.dev>
 In-Reply-To: <148257@nixpkgs.nixlore.dev>
 References: <148257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148257/commits/a91e85efa3d9b39b9b9930fd7a961192b9a1c754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148257/commits/9a93279738708df0801185a35fb31671b4616b70
 X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+: previous override code to do this was :
+  cups-filters = prev.lib.pipe prev.cups-filters [
+    (x: x.overrideAttrs (old: { configureFlags = old.configureFlags ++ ["--disable-avahi"]; }))
+    (x: x.override { avahi = null; })
+  ];
+
+: new override code to do this is :
+  cups-filters = prev.cups-filters.override { withAvahi = false; };
 ---
- pkgs/misc/cups/filters.nix | 50 ++++++++++++++++++++++++++++++++------
- 1 file changed, 42 insertions(+), 8 deletions(-)
+ pkgs/misc/cups/filters.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/misc/cups/filters.nix b/pkgs/misc/cups/filters.nix
-index a20e3b71b093..a4cb617a22aa 100644
+index a4cb617a22aa..5efa78edcd9a 100644
 --- a/pkgs/misc/cups/filters.nix
 +++ b/pkgs/misc/cups/filters.nix
-@@ -1,13 +1,36 @@
--{ lib, stdenv, fetchurl, pkg-config, cups, poppler, poppler_utils, fontconfig
--, libjpeg, libpng, perl, ijs, qpdf, dbus, avahi
--, makeWrapper, coreutils, gnused, bc, gawk, gnugrep, which, ghostscript
--, mupdf, dejavu_fonts, liblouis
-+{ lib
-+, avahi
-+, bc
-+, coreutils
-+, cups
-+, dbus
-+, dejavu_fonts
-+, fetchurl
-+, fontconfig
-+, gawk
-+, ghostscript
-+, gnugrep
-+, gnused
-+, ijs
-+, libjpeg
-+, liblouis
-+, libpng
-+, makeWrapper
-+, mupdf
-+, perl
-+, pkg-config
-+, poppler
-+, poppler_utils
-+, qpdf
-+, stdenv
-+, which
+@@ -24,6 +24,7 @@
+ , qpdf
+ , stdenv
+ , which
++, withAvahi ? true
  }:
  
  let
--  binPath = lib.makeBinPath [ coreutils gnused bc gawk gnugrep which ];
-+  binPath = lib.makeBinPath [ bc coreutils gawk gnused gnugrep which ];
- 
--in stdenv.mkDerivation rec {
-+in
-+stdenv.mkDerivation rec {
-   pname = "cups-filters";
-   version = "1.28.11";
- 
-@@ -19,9 +42,20 @@ in stdenv.mkDerivation rec {
+@@ -42,7 +43,6 @@ stdenv.mkDerivation rec {
    nativeBuildInputs = [ pkg-config makeWrapper ];
  
    buildInputs = [
--    cups poppler poppler_utils fontconfig libjpeg libpng perl
--    ijs qpdf dbus avahi ghostscript mupdf
-+    avahi
-+    cups
-+    dbus
-+    fontconfig
-+    ghostscript
-+    ijs
-+    libjpeg
-     liblouis # braille embosser support
-+    libpng
-+    mupdf
-+    perl
-+    poppler
-+    poppler_utils
-+    qpdf
-   ];
+-    avahi
+     cups
+     dbus
+     fontconfig
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+     poppler
+     poppler_utils
+     qpdf
+-  ];
++  ] ++ lib.optionals withAvahi [ avahi ];
  
    configureFlags = [
+     "--with-mutool-path=${mupdf}/bin/mutool"
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+     "--with-test-font-path=${dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf"
+     "--localstatedir=/var"
+     "--sysconfdir=/etc"
+-  ];
++  ] ++ lib.optionals (!withAvahi) [ "--disable-avahi" ];
+ 
+   makeFlags = [ "CUPS_SERVERBIN=$(out)/lib/cups" "CUPS_DATADIR=$(out)/share/cups" "CUPS_SERVERROOT=$(out)/etc/cups" ];
+ 
