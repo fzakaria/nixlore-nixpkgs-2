@@ -1,15 +1,36 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/38] Merge master into haskell-updates
-Date: Thu, 02 Dec 2021 23:54:24 +0000
-Message-ID: <148359.patch.f20d4753ee7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/38] haskellPackages.dhall-nixpkgs: use revised cabal file
+Date: Thu, 02 Dec 2021 23:54:25 +0000
+Message-ID: <148359.patch.5606343aa538@nixpkgs.nixlore.dev>
 In-Reply-To: <148359@nixpkgs.nixlore.dev>
 References: <148359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148359/commits/f20d4753ee7e60be9680d5b957137e051f13b0a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148359/commits/5606343aa538da916fa6c6f03837544b218ee624
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f20d4753ee7e60be9680d5b957137e051f13b0a3 is a merge and has no patch of its own.]
+This allows the Stackage LTS version of base64-bytestring (1.1.0.0).
+---
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 41fd89fb3265..be353c6e834e 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -946,6 +946,12 @@ self: super: {
+   dhall-json = generateOptparseApplicativeCompletions ["dhall-to-json" "dhall-to-yaml"] (dontCheck super.dhall-json);
+   dhall-nix = generateOptparseApplicativeCompletion "dhall-to-nix" super.dhall-nix;
+   dhall-yaml = generateOptparseApplicativeCompletions ["dhall-to-yaml-ng" "yaml-to-dhall"] super.dhall-yaml;
++  # Too strict lower bound on base64-bytestring
++  # https://github.com/dhall-lang/dhall-haskell/issues/2346
++  dhall-nixpkgs = overrideCabal (drv: {
++    revision = assert !(drv ? revision); "1";
++    editedCabalFile = "0ld4z4d3gw9mxyhm5g2hgw4w68izjnwrcqd6j7yhwhrblhdmqrr4";
++  }) super.dhall-nixpkgs;
+ 
+   # https://github.com/haskell-hvr/netrc/pull/2#issuecomment-469526558
+   netrc = doJailbreak super.netrc;
