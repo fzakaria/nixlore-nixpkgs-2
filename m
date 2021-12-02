@@ -1,38 +1,23 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] github-runner: 2.285.0 -> 2.285.1
-Date: Thu, 02 Dec 2021 22:02:13 +0000
-Message-ID: <148342.patch.d498380c8847@nixpkgs.nixlore.dev>
-In-Reply-To: <148342@nixpkgs.nixlore.dev>
-References: <148342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Easier avahi/geoclue/libsecret disabling
+Date: Thu, 02 Dec 2021 22:05:27 +0000
+Message-ID: <148257.rc761500805@nixpkgs.nixlore.dev>
+In-Reply-To: <148257.patch.72957a2dc0c0@nixpkgs.nixlore.dev>
+References: <148257@nixpkgs.nixlore.dev> <148257.patch.72957a2dc0c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148342/commits/d498380c8847e013f3158e1b5206c58b861426c1
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148257#discussion_r761500805
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+> @@ -40,7 +41,7 @@ mkYarnPackage rec {
+>    nativeBuildInputs = [ makeWrapper ];
+>  
+>    seshat = callPackage ./seshat { inherit CoreServices; };
+> -  keytar = callPackage ./keytar { inherit Security AppKit; };
+> +  keytar = if useKeytar then (callPackage ./keytar { inherit Security AppKit; }) else null;
 
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index 70355f1e3f4a..17a0cff31fef 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "github-runner";
--  version = "2.285.0";
-+  version = "2.285.1";
- 
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-vlipA1ovVkBrwpZ8B0bMEykBMUwOaYzV+/FxY9kT6Z4=";
-+    hash = "sha256-SlKUuebsoZ9OgYuDTNOlY1KMg01LFSFazrLCctiFq3A=";
-   };
- 
-   nativeBuildInputs = [
+I'm unsure if this is the appropriate method to do this.
