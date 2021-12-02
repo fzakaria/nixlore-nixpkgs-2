@@ -1,53 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [21.05] nss: 3.64 -> 3.68.1; nss_latest: 3.71 -> 3.73; xmlsec: 1.2.31 -> 1.2.32; nss_3_53: mark vulnerable
-Date: Thu, 02 Dec 2021 00:18:57 +0000
-Message-ID: <148225@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] nss: 3.64 -> 3.66
+Date: Thu, 02 Dec 2021 00:18:58 +0000
+Message-ID: <148225.patch.5b13e007352c@nixpkgs.nixlore.dev>
+In-Reply-To: <148225@nixpkgs.nixlore.dev>
+References: <148225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148225/commits/5b13e007352c15ad13a0f0edd5d920fe8288a804
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.mozilla.org/en-US/security/advisories/mfsa2021-51/
-
-`nss`:
- - Backported releases up to 3.68, then bumped to 3.68.1 ESR, which received the fix.
-
-`nss_3_53`:
-  - Added known vulnerabilities
-  - Backported `xmlsec` update to remove nss_3_53 pin
-
-`nss_latest`
-  - 3.71 -> 3.73
-  - used by `thunderbird` (91 ESR)
-
-<s>This maybe isn't ideal. We could also try to backport https://hg.mozilla.org/projects/nss/rev/dea71cbef9e03636f37c6cb120f8deccce6e17dd.</s>
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit db82e8c2e21610222d00c507fb7a16d83dfd8738)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148225
-base-commit: fb8e85783e4d76184cda608b2e0168b980f6434d
+ pkgs/development/libraries/nss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 962204268d7f..e23aff9fcd83 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -18,7 +18,7 @@ let
+   #       It will rebuild itself using the version of this package (NSS) and if
+   #       an update is required do the required changes to the expression.
+   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+-  version = "3.64";
++  version = "3.66";
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+ 
+ in stdenv.mkDerivation rec {
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
+-    sha256 = "09hivz4qf3dw7m21lshw34l0yncinwn4ax5w3rpkm71f2wkm85yk";
++    sha256 = "1jfdnh5l4k57r2vb07s06hqi7m2qzk0d9x25lsdsrw3cflx9x9w9";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
