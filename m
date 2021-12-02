@@ -1,54 +1,17 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyarrow: fix darwin build for when a build flag is false
-Date: Thu, 02 Dec 2021 10:35:07 +0000
-Message-ID: <148262.patch.e5690827b5b6@nixpkgs.nixlore.dev>
-In-Reply-To: <148262@nixpkgs.nixlore.dev>
-References: <148262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pop-icon-theme: 2020-03-04 -> 2021-11-17
+Date: Thu, 02 Dec 2021 10:35:13 +0000
+Message-ID: <148246.r821320996@nixpkgs.nixlore.dev>
+In-Reply-To: <148246@nixpkgs.nixlore.dev>
+References: <148246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148262/commits/e5690827b5b6fc5aef4c8e135653ff507412b2d8
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148246#pullrequestreview-821320996
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-repl> with import <nixpkgs> {}; stdenv.mkDerivation { name="test"; true = true; false = false; }
-«derivation /nix/store/2xk4hhfnaqymwq0iw9hxi5a34a8dbywz-test.drv»
+Approved.
 
-nix show-derivation /nix/store/2xk4hhfnaqymwq0iw9hxi5a34a8dbywz-test.drv | grep -E '(true|false)'
-      "false": "",
-      "true": "1"
-
-  File "setup.py", line 77, in strtobool
-    raise ValueError("invalid truth value %r" % (val,))
-ValueError: invalid truth value ''
----
- pkgs/development/python-modules/pyarrow/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
-index 9c74f0a5ea6a..c47cdaa02b70 100644
---- a/pkgs/development/python-modules/pyarrow/default.nix
-+++ b/pkgs/development/python-modules/pyarrow/default.nix
-@@ -1,6 +1,8 @@
- { lib, stdenv, buildPythonPackage, python, isPy3k, arrow-cpp, cmake, cython, hypothesis, numpy, pandas, pytestCheckHook, pytest-lazy-fixture, pkg-config, setuptools-scm, six }:
- 
- let
-+  zero_or_one = cond: if cond then 1 else 0;
-+
-   _arrow-cpp = arrow-cpp.override { python3 = python; };
- in
- 
-@@ -18,9 +20,9 @@ buildPythonPackage rec {
- 
-   PYARROW_BUILD_TYPE = "release";
- 
--  PYARROW_WITH_DATASET = true;
--  PYARROW_WITH_FLIGHT = _arrow-cpp.enableFlight;
--  PYARROW_WITH_PARQUET = true;
-+  PYARROW_WITH_DATASET = zero_or_one true;
-+  PYARROW_WITH_FLIGHT = zero_or_one _arrow-cpp.enableFlight;
-+  PYARROW_WITH_PARQUET = zero_or_one true;
- 
-   PYARROW_CMAKE_OPTIONS = [
-     "-DCMAKE_INSTALL_RPATH=${ARROW_HOME}/lib"
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>
