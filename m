@@ -1,13 +1,13 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualisation.image: init
-Date: Thu, 02 Dec 2021 17:58:21 +0000
-Message-ID: <148186.rc761340379@nixpkgs.nixlore.dev>
+Date: Thu, 02 Dec 2021 18:00:55 +0000
+Message-ID: <148186.rc761342392@nixpkgs.nixlore.dev>
 In-Reply-To: <148186.rc760937567@nixpkgs.nixlore.dev>
 References: <148186@nixpkgs.nixlore.dev> <148186.rc760937567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148186#discussion_r761340379
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148186#discussion_r761342392
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      filesystemType = mkOption {
 > +        type = types.str;
 
-well after reading the code at https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/make-disk-image.nix again. I guess we can remove this option, since only ext4 is supported anyway. and its ignored if partitonTableType is set to none
+Well, what if we make it possible to modify the filesystem too in nixos-generators?
