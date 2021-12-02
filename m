@@ -1,41 +1,46 @@
-From: "AdsonCicilioti" <AdsonCicilioti@users.noreply.github.com>
+From: "Adson Cicilioti" <eu@adsonagencia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pop-gtk-theme: 2020-06-30 -> 2021-08-19
-Date: Thu, 02 Dec 2021 04:00:24 +0000
-Message-ID: <148239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pop-gtk-theme: 2020-06-30 -> 2021-08-19
+Date: Thu, 02 Dec 2021 04:00:25 +0000
+Message-ID: <148239.patch.bf8af0b8d454@nixpkgs.nixlore.dev>
+In-Reply-To: <148239@nixpkgs.nixlore.dev>
+References: <148239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148239/commits/bf8af0b8d454d6ec9609a3295cc8e26ffbf671c7
 X-GitHub-Login: AdsonCicilioti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It's been almost a year since the last update and upstream has made several recent updates that make the theme possibly more compatible with the latest versions of Gnome (40+) / GTK (2/3/4).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148239
-base-commit: 971b383a28f4baee8ea3931af4840fa221929fd6
+ pkgs/data/themes/pop-gtk/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
+index ec17be3261d8..022e1dd81b2f 100644
+--- a/pkgs/data/themes/pop-gtk/default.nix
++++ b/pkgs/data/themes/pop-gtk/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , meson
+ , ninja
+@@ -14,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pop-gtk-theme";
+-  version = "2020-06-30";
++  version = "2021-08-19";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "gtk-theme";
+-    rev = "8c31be9f9257375bf7a049069cb4ecbac7d281a1";
+-    sha256 = "16dxxazpllcxlbiblynqq4b65wfn9k1jab8dl69l819v73z303ky";
++    rev = "6615e4510485c5dc0b379746acc40f538d987c86";
++    sha256 = "16h03x2m4j4hfwp7pdmw1navcy5q7di38jvigfgf263wajyxbznr";
+   };
+ 
+   nativeBuildInputs = [
