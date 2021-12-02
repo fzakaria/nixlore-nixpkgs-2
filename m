@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "arthurl" <arthurl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: 2.7.4 -> 2.7.5, 3.0.2 -> 3.0.3
-Date: Thu, 02 Dec 2021 09:29:15 +0000
-Message-ID: <147343.c984447914@nixpkgs.nixlore.dev>
-In-Reply-To: <147343@nixpkgs.nixlore.dev>
-References: <147343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add "Lightweight Music Server" application + service
+Date: Thu, 02 Dec 2021 11:09:22 +0000
+Message-ID: <147408.rc760989724@nixpkgs.nixlore.dev>
+In-Reply-To: <147408.rc759611610@nixpkgs.nixlore.dev>
+References: <147408@nixpkgs.nixlore.dev> <147408.rc759611610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147343#issuecomment-984447914
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147408#discussion_r760989724
+X-GitHub-Login: arthurl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #148254 for `release-21.11`.
+> diff --git a/pkgs/servers/misc/lms/default.nix b/pkgs/servers/misc/lms/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +       }
+> +      diff --git a/src/lms/main.cpp b/src/lms/main.cpp
+> +      index 98c0cec..b60e26a 100644
+> +      --- a/src/lms/main.cpp
+> +      +++ b/src/lms/main.cpp
+> +      @@ -53,7 +53,7 @@ generateWtConfig(std::string execPath)
+> +       	const std::filesystem::path wtConfigPath {Service<IConfig>::get()->getPath("working-dir") / "wt_config.xml"};
+> +       	const std::filesystem::path wtLogFilePath {Service<IConfig>::get()->getPath("log-file", "/var/log/lms.log")};
+
+That's possible, but seems way uglier than simply inlining the patch?
