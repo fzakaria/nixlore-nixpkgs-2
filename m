@@ -1,46 +1,20 @@
-From: "Adson Cicilioti" <eu@adsonagencia.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pop-gtk-theme: 2020-06-30 -> 2021-08-19
-Date: Thu, 02 Dec 2021 04:00:25 +0000
-Message-ID: <148239.patch.bf8af0b8d454@nixpkgs.nixlore.dev>
-In-Reply-To: <148239@nixpkgs.nixlore.dev>
-References: <148239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4: 2020.1.2007551 -> 2020.1.2179737
+Date: Thu, 02 Dec 2021 04:00:59 +0000
+Message-ID: <148224.c984271350@nixpkgs.nixlore.dev>
+In-Reply-To: <148224@nixpkgs.nixlore.dev>
+References: <148224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148239/commits/bf8af0b8d454d6ec9609a3295cc8e26ffbf671c7
-X-GitHub-Login: AdsonCicilioti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148224#issuecomment-984271350
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/pop-gtk/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> Please target `master` first then backport to `release-21.11`. `nixos-21.11` is a read-only branch.
+> 
+> I guess it will be nice to draft the PR when switching the base so CODEOWNERs won't be pinged.
 
-diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
-index ec17be3261d8..022e1dd81b2f 100644
---- a/pkgs/data/themes/pop-gtk/default.nix
-+++ b/pkgs/data/themes/pop-gtk/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , meson
- , ninja
-@@ -14,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pop-gtk-theme";
--  version = "2020-06-30";
-+  version = "2021-08-19";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "gtk-theme";
--    rev = "8c31be9f9257375bf7a049069cb4ecbac7d281a1";
--    sha256 = "16dxxazpllcxlbiblynqq4b65wfn9k1jab8dl69l819v73z303ky";
-+    rev = "6615e4510485c5dc0b379746acc40f538d987c86";
-+    sha256 = "16h03x2m4j4hfwp7pdmw1navcy5q7di38jvigfgf263wajyxbznr";
-   };
- 
-   nativeBuildInputs = [
+Will do I didn't mean to target the release branch ( this is my punishment for using the GitHub web interface most likely haha ).
+I'll close this and re-open a fresh one.
