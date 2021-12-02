@@ -1,41 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] nss: 3.64 -> 3.66
-Date: Thu, 02 Dec 2021 00:18:58 +0000
-Message-ID: <148225.patch.5b13e007352c@nixpkgs.nixlore.dev>
-In-Reply-To: <148225@nixpkgs.nixlore.dev>
-References: <148225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drbd: update, fix, add test
+Date: Thu, 02 Dec 2021 00:18:59 +0000
+Message-ID: <148061.c984176501@nixpkgs.nixlore.dev>
+In-Reply-To: <148061@nixpkgs.nixlore.dev>
+References: <148061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148225/commits/5b13e007352c15ad13a0f0edd5d920fe8288a804
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148061#issuecomment-984176501
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db82e8c2e21610222d00c507fb7a16d83dfd8738)
----
- pkgs/development/libraries/nss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 962204268d7f..e23aff9fcd83 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -18,7 +18,7 @@ let
-   #       It will rebuild itself using the version of this package (NSS) and if
-   #       an update is required do the required changes to the expression.
-   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
--  version = "3.64";
-+  version = "3.66";
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
- 
- in stdenv.mkDerivation rec {
-@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "09hivz4qf3dw7m21lshw34l0yncinwn4ax5w3rpkm71f2wkm85yk";
-+    sha256 = "1jfdnh5l4k57r2vb07s06hqi7m2qzk0d9x25lsdsrw3cflx9x9w9";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+Overall looks good to me. I'm a bit removed from this recently, so I'll wait for @ryantm to approve as well before we merge. Thanks!
