@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coqprime:_8.12_=E2=86=92_8.14.1?=
-Date: Thu, 02 Dec 2021 12:21:40 +0000
-Message-ID: <147395.c984578794@nixpkgs.nixlore.dev>
-In-Reply-To: <147395@nixpkgs.nixlore.dev>
-References: <147395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_13.libcxx: require gcc >=10 on gcc platforms
+Date: Thu, 02 Dec 2021 13:18:47 +0000
+Message-ID: <147543.c984620370@nixpkgs.nixlore.dev>
+In-Reply-To: <147543@nixpkgs.nixlore.dev>
+References: <147543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147395#issuecomment-984578794
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147543#issuecomment-984620370
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #148269 for `release-21.11`.
+Seems sensible.
