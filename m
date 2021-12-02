@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudmonkey: 6.1.0 -> 6.2.0
-Date: Thu, 02 Dec 2021 14:22:23 +0000
-Message-ID: <143602.merged.1638454943@nixpkgs.nixlore.dev>
-In-Reply-To: <143602@nixpkgs.nixlore.dev>
-References: <143602@nixpkgs.nixlore.dev>
+Subject: Re: Systemd-boot fails to recognize keyboard input on some systems
+Date: Thu, 02 Dec 2021 16:07:48 +0000
+Message-ID: <143847.c984770310@nixpkgs.nixlore.dev>
+In-Reply-To: <143847@nixpkgs.nixlore.dev>
+References: <143847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143602
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143847#issuecomment-984770310
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6800d74c5079a34c7e656cd5ec19c98f28befa0.
+That does seem to work, thank you for the great explanation! I think this can be closed again now :)
