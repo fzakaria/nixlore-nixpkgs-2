@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunwind: 1.4.0 -> 1.6.2
-Date: Thu, 02 Dec 2021 21:55:18 +0000
-Message-ID: <147665.r822059106@nixpkgs.nixlore.dev>
-In-Reply-To: <147665@nixpkgs.nixlore.dev>
-References: <147665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-generate: 0.5.3 -> 0.11.0
+Date: Thu, 02 Dec 2021 21:55:19 +0000
+Message-ID: <148020.c985032269@nixpkgs.nixlore.dev>
+In-Reply-To: <148020@nixpkgs.nixlore.dev>
+References: <148020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147665#pullrequestreview-822059106
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148020#issuecomment-985032269
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+@SuperSandro2000 I think this is ready for merge. thanks
