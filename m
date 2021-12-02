@@ -1,32 +1,27 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pop-icon-theme: restrict platforms to linux
-Date: Thu, 02 Dec 2021 19:20:46 +0000
-Message-ID: <148320.patch.10fa59eb0344@nixpkgs.nixlore.dev>
-In-Reply-To: <148320@nixpkgs.nixlore.dev>
-References: <148320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualisation.image: init
+Date: Thu, 02 Dec 2021 19:24:57 +0000
+Message-ID: <148186.rc761400235@nixpkgs.nixlore.dev>
+In-Reply-To: <148186.rc761396239@nixpkgs.nixlore.dev>
+References: <148186@nixpkgs.nixlore.dev> <148186.rc761396239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148320/commits/10fa59eb0344935fe4d3a8c54bcd4e22f8eb1ac5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148186#discussion_r761400235
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 82ee5f20c7a3881a00257978f98b2e2c4622330c)
----
- pkgs/data/icons/pop-icon-theme/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/virtualisation/qcow.nix b/nixos/modules/virtualisation/qcow.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +        '';
+> +      };
+> +      imagePartitionTableType = mkOption {
+> +        type = types.enum [ "legacy" "efi" "legacy+gpt" "hybrid" "none" ];
+> +        default = "legacy";
+> +        example = "efi";
+> +        description = ''
+> +          Type of partition table to use for the image, available options are <literal>legacy</literal>, <literal>efi</literal>, <literal>legacy+gpt</literal>, <literal>hybrid</literal> or <literal>none</literal>. For additional information about eacch option: <link>https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/make-disk-image.nix#L32</link>.
 
-diff --git a/pkgs/data/icons/pop-icon-theme/default.nix b/pkgs/data/icons/pop-icon-theme/default.nix
-index bb94a36d98d7..7254e8bc2139 100644
---- a/pkgs/data/icons/pop-icon-theme/default.nix
-+++ b/pkgs/data/icons/pop-icon-theme/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     description = "Icon theme for Pop!_OS with a semi-flat design and raised 3D motifs";
-     homepage = "https://github.com/pop-os/icon-theme";
-     license = with licenses; [ cc-by-sa-40 gpl3 ];
--    platforms = platforms.unix;
-+    platforms = platforms.linux; # hash mismatch on darwin due to file names differing only in case
-     maintainers = with maintainers; [ romildo ];
-   };
- }
+fixed.
