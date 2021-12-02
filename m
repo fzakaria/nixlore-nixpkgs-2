@@ -1,12 +1,12 @@
 From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Thu, 02 Dec 2021 00:07:34 +0000
-Message-ID: <124556.rc760666103@nixpkgs.nixlore.dev>
+Date: Thu, 02 Dec 2021 00:09:18 +0000
+Message-ID: <124556.rc760666759@nixpkgs.nixlore.dev>
 In-Reply-To: <124556.rc760652299@nixpkgs.nixlore.dev>
 References: <124556@nixpkgs.nixlore.dev> <124556.rc760652299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r760666103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r760666759
 X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # shellcheck disable=SC2016
 > +    makeBinaryWrapper "$hidden" "$prog" --argv0 '$0' "${@:2}"
 
-One option here could be to make `'$0'` a "magic value" when passed to --argv0 (making us not override argv[0]). That way, if existing scripts use this trick elsewhere with makeWrapper, they will continue to work with makeBinaryWrapper.
+The downside is that people might expect `'$1'` or `'$SOME_VAR'` to work as well, or try to pass `'$0'` to other things than --argv0
