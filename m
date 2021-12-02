@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: build with notification support
-Date: Thu, 02 Dec 2021 15:36:16 +0000
-Message-ID: <148226.merged.1638459376@nixpkgs.nixlore.dev>
-In-Reply-To: <148226@nixpkgs.nixlore.dev>
-References: <148226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] mcomix: fix invalid .desktop icon name
+Date: Thu, 02 Dec 2021 15:37:47 +0000
+Message-ID: <148291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148226
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148291
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7ecf35978d5d51b72a5bd4910564452be0fe385.
+Bot-based backport to `release-21.11`, triggered by a label in #148256.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148291
+base-commit: 80e818c0fb9fb4255f45ea8e982a87ab66f1555c
