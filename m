@@ -1,15 +1,15 @@
-From: "ylh" <ylh@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plan9port: add DarwinTools to buildInputs on darwin
-Date: Thu, 02 Dec 2021 01:12:26 +0000
-Message-ID: <148087.c984201791@nixpkgs.nixlore.dev>
-In-Reply-To: <148087@nixpkgs.nixlore.dev>
-References: <148087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] pinta: 1.6 -> 1.7.1
+Date: Thu, 02 Dec 2021 01:15:44 +0000
+Message-ID: <148230.merged.1638407744@nixpkgs.nixlore.dev>
+In-Reply-To: <148230@nixpkgs.nixlore.dev>
+References: <148230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148087#issuecomment-984201791
-X-GitHub-Login: ylh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148230
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I was thinking of doing that myself too; however, I'd strongly prefer to do that in a separate PR so this one (that consists of tangible fixes to the operational characteristics of the packaged software program) doesn't touch `all-packages.nix` and spend a week sitting in open becoming stale in the name of stylistic bikeshedding
+Merged into release-21.11 as 0d3c5de1f61cbfd82cdae66594beda3023fdbce1.
