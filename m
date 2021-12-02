@@ -1,15 +1,53 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-serve: fix NIX_SECRET_KEY_FILE
-Date: Thu, 02 Dec 2021 12:00:26 +0000
-Message-ID: <148201.c984562676@nixpkgs.nixlore.dev>
-In-Reply-To: <148201@nixpkgs.nixlore.dev>
-References: <148201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages*.xmm7360-pci: unbreak for kernels > 5.14
+Date: Thu, 02 Dec 2021 12:08:48 +0000
+Message-ID: <148267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148201#issuecomment-984562676
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148267
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the test fails with `vm-test-run-nix-ssh-serve> client # error: experimental Nix feature 'nix-command' is disabled; use '--extra-experimental-features nix-command' to override`
+Continuation of https://github.com/NixOS/nixpkgs/pull/147709.
+
+As of v5.15, the `put_tty_driver` alias has been dropped in favor of
+directly calling `tty_driver_kref_put` (9f90a4ddef4e). Apply this change
+in the xmm7360 driver in order to allow building on recent kernels:
+https://github.com/xmm7360/xmm7360-pci/pull/152
+
+Also, apply some [incompatible pointer type fixes](https://github.com/xmm7360/xmm7360-pci/pull/139)
+and [stability fixes](https://github.com/xmm7360/xmm7360-pci/pull/149)
+which are queued in that repository.
+
+I successfully built this for 5.14 and 5.15, so let's remove the
+isBroken for these versions.
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148267
+base-commit: 1304435f48c4b07f2886f240b674a38069f94758
