@@ -1,17 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: 3.72 -> 3.73, fix CVE-2021-43527
-Date: Thu, 02 Dec 2021 00:11:23 +0000
-Message-ID: <148219.c984172585@nixpkgs.nixlore.dev>
-In-Reply-To: <148219@nixpkgs.nixlore.dev>
-References: <148219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drbd: update, fix, add test
+Date: Thu, 02 Dec 2021 00:18:21 +0000
+Message-ID: <148061.rc760670380@nixpkgs.nixlore.dev>
+In-Reply-To: <148061.patch.036b9094211e@nixpkgs.nixlore.dev>
+References: <148061@nixpkgs.nixlore.dev> <148061.patch.036b9094211e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148219#issuecomment-984172585
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148061#discussion_r760670380
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There also needs a decision to be made on how this is going to be backported to 21.05. We currently have version 3.64 back there, but the [earliest fixed version is 3.68.1](https://www.mozilla.org/en-US/security/advisories/mfsa2021-51/).
+> diff --git a/pkgs/os-specific/linux/drbd/default.nix b/pkgs/os-specific/linux/drbd/default.nix
+> @@ -1,49 +1,128 @@
+> [...]
+> +                  "${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd"
+> +    }
+> +    patch_docbook45 documentation/v9/drbd.conf.xml.in
+> +    patch_docbook45 documentation/v9/drbdsetup.xml.in
+> +    patch_docbook45 documentation/v84/drbdsetup.xml
+> +    patch_docbook45 documentation/v84/drbd.conf.xml
+> +    # The ja documentation is disabled because:
+> +    # make[1]: Entering directory '/build/drbd-utils-9.16.0/documentation/ja/v84'
 
-Unfortunately they don't list any releases newer than 3.65 on their website -.- https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_Releases
+Any chance of filing an issue upstream about this?
