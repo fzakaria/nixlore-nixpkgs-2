@@ -1,20 +1,85 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Tom" <twitchyliquid64@ciphersink.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] wl-mirror: init at 0.5.0
-Date: Thu, 02 Dec 2021 17:51:17 +0000
-Message-ID: <148308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wl-mirror: init at 0.5.0
+Date: Thu, 02 Dec 2021 17:51:18 +0000
+Message-ID: <148308.patch.b40eb036e319@nixpkgs.nixlore.dev>
+In-Reply-To: <148308@nixpkgs.nixlore.dev>
+References: <148308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148308/commits/b40eb036e3198a9eceac0cfae686239d6d83296a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #147297.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit b71ed45cfc402ee498b973dc919e8bcf433deeea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148308
-base-commit: 43cdc5b364511eabdcad9fde639777ffd9e5bab1
+ pkgs/tools/wayland/wl-mirror/default.nix | 45 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/tools/wayland/wl-mirror/default.nix
+
+diff --git a/pkgs/tools/wayland/wl-mirror/default.nix b/pkgs/tools/wayland/wl-mirror/default.nix
+new file mode 100644
+index 000000000000..0836723760e7
+--- /dev/null
++++ b/pkgs/tools/wayland/wl-mirror/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, pkg-config
++, wayland
++, wayland-protocols
++, wayland-scanner
++, wlr-protocols
++, libGL
++}:
++
++stdenv.mkDerivation rec {
++  pname = "wl-mirror";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "Ferdi265";
++    repo = "wl-mirror";
++    rev = "v${version}";
++    sha256 = "1wjdjzj6h1q51yg70gdrq2yrgg6ihamcwhizxfrjq8955yy2y6ly";
++  };
++
++  patchPhase = ''
++    substituteInPlace CMakeLists.txt \
++      --replace 'WL_PROTOCOL_DIR "/usr' 'WL_PROTOCOL_DIR "${wayland-protocols}' \
++      --replace 'WLR_PROTOCOL_DIR "/usr' 'WLR_PROTOCOL_DIR "${wlr-protocols}'
++  '';
++
++  nativeBuildInputs = [ cmake pkg-config wayland-scanner ];
++  buildInputs = [
++    libGL
++    wayland
++    wayland-protocols
++    wlr-protocols
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/Ferdi265/wl-mirror";
++    description = "Mirrors an output onto a Wayland surface.";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ twitchyliquid64 ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 965caa1dd4f8..d9889e287c82 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2231,6 +2231,8 @@ in
+ 
+   wl-clipboard = callPackage ../tools/wayland/wl-clipboard { };
+ 
++  wl-mirror = callPackage ../tools/wayland/wl-mirror { };
++
+   wlogout = callPackage ../tools/wayland/wlogout { };
+ 
+   wlr-randr = callPackage ../tools/wayland/wlr-randr { };
