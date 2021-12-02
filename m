@@ -1,15 +1,23 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.pulseAudio: init
-Date: Thu, 02 Dec 2021 18:54:37 +0000
-Message-ID: <148217.c984906515@nixpkgs.nixlore.dev>
-In-Reply-To: <148217@nixpkgs.nixlore.dev>
-References: <148217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud23: init at 23.0.0
+Date: Thu, 02 Dec 2021 18:55:49 +0000
+Message-ID: <148301.c984907359@nixpkgs.nixlore.dev>
+In-Reply-To: <148301@nixpkgs.nixlore.dev>
+References: <148301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148217#issuecomment-984906515
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148301#issuecomment-984907359
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @lovek323 btw
+Result of `nixpkgs-review pr 148301` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  1 package built:
+
+- nextcloud23
