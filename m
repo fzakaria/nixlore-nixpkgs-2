@@ -1,65 +1,39 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cp2k: build with elpa
-Date: Thu, 02 Dec 2021 17:36:39 +0000
-Message-ID: <148303.patch.53f32adc65b9@nixpkgs.nixlore.dev>
-In-Reply-To: <148303@nixpkgs.nixlore.dev>
-References: <148303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpeditor: init at 6.10.1
+Date: Thu, 02 Dec 2021 17:40:36 +0000
+Message-ID: <148304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148303/commits/53f32adc65b9124ba6f48e1924f5ec962650b4c3
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148304
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/cp2k/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/chemistry/cp2k/default.nix b/pkgs/applications/science/chemistry/cp2k/default.nix
-index 6bb99ce556dd..daf0d4d9b2f1 100644
---- a/pkgs/applications/science/chemistry/cp2k/default.nix
-+++ b/pkgs/applications/science/chemistry/cp2k/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, python3, gfortran, blas, lapack
- , fftw, libint, libvori, libxc, mpi, gsl, scalapack, openssh, makeWrapper
--, libxsmm, spglib, which
-+, libxsmm, spglib, which, elpa, pkg-config
- } :
- 
- let
-@@ -19,8 +19,9 @@ in stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ python3 which openssh makeWrapper ];
-+  nativeBuildInputs = [ python3 which openssh makeWrapper pkg-config ];
-   buildInputs = [
-+    elpa
-     gfortran
-     fftw
-     gsl
-@@ -60,20 +61,20 @@ in stdenv.mkDerivation rec {
-     AR         = ar -r
-     DFLAGS     = -D__FFTW3 -D__LIBXC -D__LIBINT -D__parallel -D__SCALAPACK \
-                  -D__MPI_VERSION=3 -D__F2008 -D__LIBXSMM -D__SPGLIB \
--                 -D__MAX_CONTR=4 -D__LIBVORI
-+                 -D__MAX_CONTR=4 -D__LIBVORI -D__ELPA
-     CFLAGS    = -fopenmp
-     FCFLAGS    = \$(DFLAGS) -O2 -ffree-form -ffree-line-length-none \
-                  -ftree-vectorize -funroll-loops -msse2 \
-                  -std=f2008 \
-                  -fopenmp -ftree-vectorize -funroll-loops \
-                  -I${libxc}/include -I${libxsmm}/include \
--                 -I${libint}/include
-+                 -I${libint}/include $(pkg-config --variable=fcflags elpa)
-     LIBS       = -lfftw3 -lfftw3_threads \
-                  -lscalapack -lblas -llapack \
-                  -lxcf03 -lxc -lxsmmf -lxsmm -lsymspg \
-                  -lint2 -lstdc++ -lvori \
-                  -lgomp -lpthread -lm \
--                 -fopenmp
-+                 -fopenmp $(pkg-config --libs elpa)
-     LDFLAGS    = \$(FCFLAGS) \$(LIBS)
-     EOF
-   '';
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148304
+base-commit: cdd46b8767fc59f436dc2f561dfd34261430dea0
