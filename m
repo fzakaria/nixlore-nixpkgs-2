@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] babashka: 0.6.7 -> 0.6.8
-Date: Thu, 02 Dec 2021 23:20:44 +0000
-Message-ID: <148356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: 0.6.7 -> 0.6.8
+Date: Thu, 02 Dec 2021 23:20:45 +0000
+Message-ID: <148324.c985080857@nixpkgs.nixlore.dev>
+In-Reply-To: <148324@nixpkgs.nixlore.dev>
+References: <148324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148324#issuecomment-985080857
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #148324.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/148356
-base-commit: dc6b93f729ddd8cc1222279162ef05ec7eee80e7
+Successfully created backport PR #148356 for `release-21.11`.
