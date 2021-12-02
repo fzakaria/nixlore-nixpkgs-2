@@ -1,27 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pylama: 7.7.1 -> 8.0.6
-Date: Thu, 02 Dec 2021 23:21:17 +0000
-Message-ID: <147524.rc761538761@nixpkgs.nixlore.dev>
-In-Reply-To: <147524.rc759830896@nixpkgs.nixlore.dev>
-References: <147524@nixpkgs.nixlore.dev> <147524.rc759830896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: 2.7.4 -> 2.7.5, 3.0.2 -> 3.0.3
+Date: Thu, 02 Dec 2021 23:47:48 +0000
+Message-ID: <147343.c985093120@nixpkgs.nixlore.dev>
+In-Reply-To: <147343@nixpkgs.nixlore.dev>
+References: <147343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147524#discussion_r761538761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147343#issuecomment-985093120
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydocstyle/default.nix b/pkgs/development/python-modules/pydocstyle/default.nix
-> @@ -1,33 +1,40 @@
-> [...]
-> +  format = "setuptools";
-> +
->    src = fetchFromGitHub {
->      owner = "PyCQA";
->      repo = pname;
->      rev = version;
-> -    sha256 = "03z8miyppm2xncrc9yjilwl7z5c5cpv51zha580v64p8sb2l0j7j";
-> +    hash = "sha256-j0WMD2qKDdMaKG2FxrrM/O7zX4waJ1afaRPRv70djkE=";
+these updates going straight to master are really disruptive, because it causes rebuilds on master, and staging-next, and the release channel.
 
-I meant `./maintainers/scripts/update-python-libraries`
+Please use staging next time
