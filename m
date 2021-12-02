@@ -1,62 +1,68 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/doc/manual/release-notes/rl-2111: move highlights introduction
-Date: Thu, 02 Dec 2021 17:46:22 +0000
-Message-ID: <148307.patch.d1da5658a64e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/doc/manual/release-notes/rl-2111: fix multiple option links
+Date: Thu, 02 Dec 2021 17:46:23 +0000
+Message-ID: <148307.patch.34d4676e9d9d@nixpkgs.nixlore.dev>
 In-Reply-To: <148307@nixpkgs.nixlore.dev>
 References: <148307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148307/commits/d1da5658a64eae7b22d87b8ac928310a59ab3196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148307/commits/34d4676e9d9d8778523235e52b9e9c5bd1f8d6d9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../doc/manual/from_md/release-notes/rl-2111.section.xml  | 8 ++++----
- nixos/doc/manual/release-notes/rl-2111.section.md         | 4 ++--
+ nixos/doc/manual/from_md/release-notes/rl-2111.section.xml | 6 +++---
+ nixos/doc/manual/release-notes/rl-2111.section.md          | 6 +++---
  2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index fb98b6a4b01c..4776d2bfad19 100644
+index 4776d2bfad19..ed5ffe352323 100644
 --- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
 +++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -1,9 +1,5 @@
- <section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-release-21.11">
-   <title>Release 21.11 (“Porcupine”, 2021/11/30)</title>
--  <para>
--    In addition to numerous new and upgraded packages, this release has
--    the following highlights:
--  </para>
-   <itemizedlist spacing="compact">
-     <listitem>
-       <para>
-@@ -14,6 +10,10 @@
-   </itemizedlist>
-   <section xml:id="sec-release-21.11-highlights">
-     <title>Highlights</title>
-+    <para>
-+      In addition to numerous new and upgraded packages, this release
-+      has the following highlights:
-+    </para>
-     <itemizedlist>
+@@ -255,14 +255,14 @@
+         <para>
+           <link xlink:href="https://www.isc.org/kea/">Kea</link>, ISCs
+           2nd generation DHCP and DDNS server suite. Available at
+-          <link xlink:href="options.html#opt-services.kea">services.kea</link>.
++          <link xlink:href="options.html#opt-services.kea.dhcp4">services.kea</link>.
+         </para>
+       </listitem>
        <listitem>
          <para>
+           <link xlink:href="https://owncast.online/">owncast</link>,
+           self-hosted video live streaming solution. Available at
+-          <link xlink:href="options.html#opt-services.owncast">services.owncast</link>.
++          <link xlink:href="options.html#opt-services.owncast.enable">services.owncast</link>.
+         </para>
+       </listitem>
+       <listitem>
+@@ -270,7 +270,7 @@
+           <link xlink:href="https://joinpeertube.org/">PeerTube</link>,
+           developed by Framasoft, is the free and decentralized
+           alternative to video platforms. Available at
+-          <link xlink:href="options.html#opt-services.peertube">services.peertube</link>.
++          <link xlink:href="options.html#opt-services.peertube.enable">services.peertube</link>.
+         </para>
+       </listitem>
+       <listitem>
 diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 5abfa6beb106..6ac1acf67494 100644
+index 6ac1acf67494..61bcd745a356 100644
 --- a/nixos/doc/manual/release-notes/rl-2111.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -1,11 +1,11 @@
- # Release 21.11 (“Porcupine”, 2021/11/30) {#sec-release-21.11}
+@@ -68,11 +68,11 @@ In addition to numerous new and upgraded packages, this release has the followin
  
--In addition to numerous new and upgraded packages, this release has the following highlights:
--
- - Support is planned until the end of June 2022, handing over to 22.05.
+ - [Jibri](https://github.com/jitsi/jibri), a service for recording or streaming a Jitsi Meet conference. Available as [services.jibri](options.html#opt-services.jibri.enable).
  
- ## Highlights {#sec-release-21.11-highlights}
+-- [Kea](https://www.isc.org/kea/), ISCs 2nd generation DHCP and DDNS server suite. Available at [services.kea](options.html#opt-services.kea).
++- [Kea](https://www.isc.org/kea/), ISCs 2nd generation DHCP and DDNS server suite. Available at [services.kea](options.html#opt-services.kea.dhcp4).
  
-+In addition to numerous new and upgraded packages, this release has the following highlights:
-+
- - Nix has been updated to version 2.4, reference its [release notes](https://discourse.nixos.org/t/nix-2-4-released/15822) for more information on what has changed. The previous version of Nix, 2.3.16, remains available for the time being in the `nix_2_3` package.
+-- [owncast](https://owncast.online/), self-hosted video live streaming solution. Available at [services.owncast](options.html#opt-services.owncast).
++- [owncast](https://owncast.online/), self-hosted video live streaming solution. Available at [services.owncast](options.html#opt-services.owncast.enable).
  
- - `iptables` now uses `nf_tables` backend.
+-- [PeerTube](https://joinpeertube.org/), developed by Framasoft, is the free and decentralized alternative to video platforms. Available at [services.peertube](options.html#opt-services.peertube).
++- [PeerTube](https://joinpeertube.org/), developed by Framasoft, is the free and decentralized alternative to video platforms. Available at [services.peertube](options.html#opt-services.peertube.enable).
+ 
+ - [sourcehut](https://sr.ht), a collection of tools useful for software development. Available as [services.sourcehut](options.html#opt-services.sourcehut.enable).
+ 
