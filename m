@@ -1,40 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] nss_latest: 3.71 -> 3.73
-Date: Thu, 02 Dec 2021 00:19:05 +0000
-Message-ID: <148225.patch.34d063e013fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] xmlsec: 1.2.31 -> 1.2.32
+Date: Thu, 02 Dec 2021 00:19:06 +0000
+Message-ID: <148225.patch.1eb20dbf3982@nixpkgs.nixlore.dev>
 In-Reply-To: <148225@nixpkgs.nixlore.dev>
 References: <148225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148225/commits/34d063e013fc890aa39b266ea8f55048784b22b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148225/commits/1eb20dbf39821bbe4dae02be35c928259b65c6b6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 19822abfed1f7a0a7d34011552f797fd30dff83d)
 ---
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/xmlsec/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 21d4459a4f80..7d20d3c1913a 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -18,7 +18,7 @@ let
-   #       It will rebuild itself using the version of this package (NSS) and if
-   #       an update is required do the required changes to the expression.
-   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
--  version = "3.71";
-+  version = "3.73";
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+diff --git a/pkgs/development/libraries/xmlsec/default.nix b/pkgs/development/libraries/xmlsec/default.nix
+index 8bf987609500..2dceaeda6490 100644
+--- a/pkgs/development/libraries/xmlsec/default.nix
++++ b/pkgs/development/libraries/xmlsec/default.nix
+@@ -4,16 +4,13 @@
+ , openssl, nss_3_53, lib, runCommandCC, writeText }:
  
- in stdenv.mkDerivation rec {
-@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
+ lib.fix (self:
+-let
+-  version = "1.2.31";
+-in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "xmlsec";
+-  inherit version;
++  version = "1.2.32";
  
    src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "0ly2l3dv6z5hlxs72h5x6796ni3x1bq60saavaf42ddgv4ax7b4r";
-+    sha256 = "sha256-Vm06aNqbENfanvhOtP4YL48E4g2FxV0b82C7LACW2OU=";
+     url = "https://www.aleksey.com/xmlsec/download/xmlsec1-${version}.tar.gz";
+-    sha256 = "mxC8Uswx5PdhYuOXXlDbJrcatJxXHYELMRymJr5aCyY=";
++    sha256 = "sha256-44NwKFMjYATlsI5CS4r+m1P+nzGqp6U4LznZUz63wEM=";
    };
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   patches = [
