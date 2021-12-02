@@ -1,41 +1,46 @@
-From: "AdsonCicilioti" <AdsonCicilioti@users.noreply.github.com>
+From: "Adson Cicilioti" <eu@adsonagencia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pop-icon-theme: 2020-03-04 -> 2021-11-17
-Date: Thu, 02 Dec 2021 05:42:48 +0000
-Message-ID: <148246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pop-icon-theme: 2020-03-04 -> 2021-11-17
+Date: Thu, 02 Dec 2021 05:42:49 +0000
+Message-ID: <148246.patch.9487f3aeba77@nixpkgs.nixlore.dev>
+In-Reply-To: <148246@nixpkgs.nixlore.dev>
+References: <148246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148246/commits/9487f3aeba776f7f28b1befd6c0f5a17982cc531
 X-GitHub-Login: AdsonCicilioti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Almost two years since the last update. Upstream has made several recent updates that make the icon theme more compatible and with better coverage of system icons.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148246
-base-commit: 70b7a52406e9594101fca81fe1a331e90cda161c
+ pkgs/data/icons/pop-icon-theme/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/icons/pop-icon-theme/default.nix b/pkgs/data/icons/pop-icon-theme/default.nix
+index 1bcfab57b4a9..3f980539a110 100644
+--- a/pkgs/data/icons/pop-icon-theme/default.nix
++++ b/pkgs/data/icons/pop-icon-theme/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , meson
+ , ninja
+@@ -11,13 +12,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pop-icon-theme";
+-  version = "2020-03-04";
++  version = "2021-11-17";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "icon-theme";
+-    rev = "11f18cb48455b47b6535018f1968777100471be1";
+-    sha256 = "1s4pjwv2ynw400gnzgzczlxzw3gxh5s8cxxbi9zpxq4wzjg6jqyv";
++    rev = "9998b20b78f3ff65ecbf2253bb863d1e669abe74";
++    sha256 = "0lwdmaxs9xj4bm21ldh64bzyb6iz5d5k1256iwvyjp725l7686cl";
+   };
+ 
+   nativeBuildInputs = [
