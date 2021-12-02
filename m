@@ -1,43 +1,47 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: should only warn about KVM on Linux
-Date: Thu, 02 Dec 2021 17:41:41 +0000
-Message-ID: <148305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: should only enable and warn about KVM on Linux
+Date: Thu, 02 Dec 2021 17:41:42 +0000
+Message-ID: <148305.patch.0369a7388fa2@nixpkgs.nixlore.dev>
+In-Reply-To: <148305@nixpkgs.nixlore.dev>
+References: <148305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148305/commits/0369a7388fa2c478d2287907e712cbee6c888e2f
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #125948 introduced a warning when KVM is not avialalbe,
+PR #125948 introduced a warning when KVM is not available,
 which should only be emitted on Linux.
-
-###### Motivation for this change
-Inaccurate warning.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Similarly the -enable-kvm flag itself also never
+needs to be added on platforms other than Linux.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148305
-base-commit: 28880f4fe7d50e9640289d24666ea9cfd5d57382
+ pkgs/applications/virtualization/qemu/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 2955b2272980..c751651d4b2b 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -242,13 +242,17 @@ stdenv.mkDerivation rec {
+   preBuild = "cd build";
+ 
+   # Add a ‘qemu-kvm’ wrapper for compatibility/convenience.
+-  postInstall = ''
+-    install -m755 -D $emitKvmWarningsPath $out/libexec/emit-kvm-warnings
++  postInstall =
++    lib.optionalString stdenv.isLinux ''
++      install -m755 -D $emitKvmWarningsPath $out/libexec/emit-kvm-warnings
++    '' + ''
+     if [ -x $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} ]; then
+       makeWrapper $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} \
+-                  $out/bin/qemu-kvm \
++                  $out/bin/qemu-kvm ${
++      lib.optionalString stdenv.isLinux '' \
+                   --run $out/libexec/emit-kvm-warnings \
+                   --add-flags "\$([ -r /dev/kvm -a -w /dev/kvm ] && echo -enable-kvm)"
++      ''}
+     fi
+   '';
+ 
