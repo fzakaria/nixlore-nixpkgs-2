@@ -1,15 +1,17 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME 41 starts in X11 by default
-Date: Thu, 02 Dec 2021 08:39:32 +0000
-Message-ID: <142882.c984409485@nixpkgs.nixlore.dev>
-In-Reply-To: <142882@nixpkgs.nixlore.dev>
-References: <142882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python39Packages.pyautogui: init at 0.9.53
+Date: Thu, 02 Dec 2021 14:57:40 +0000
+Message-ID: <142698.r821614752@nixpkgs.nixlore.dev>
+In-Reply-To: <142698@nixpkgs.nixlore.dev>
+References: <142698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142882#issuecomment-984409485
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142698#pullrequestreview-821614752
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Today with `nixos-21.11.333896.a640d8394f3` everything seems to work normally. I hope i didn't mix up something.
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
