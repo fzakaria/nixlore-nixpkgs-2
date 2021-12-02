@@ -1,60 +1,43 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/documentation: Use new extendModules instead of legacy args
-Date: Thu, 02 Dec 2021 18:32:33 +0000
-Message-ID: <148315.patch.1a223857ab67@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/eval-config: Deprecate extraArgs and check parameters
+Date: Thu, 02 Dec 2021 18:32:34 +0000
+Message-ID: <148315.patch.78ada833615d@nixpkgs.nixlore.dev>
 In-Reply-To: <148315@nixpkgs.nixlore.dev>
 References: <148315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148315/commits/1a223857ab679d6f0baf116e6b1c0f80b06cb818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148315/commits/78ada833615d241ed76463aa5a024b614150eb4d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/documentation.nix | 20 +++++++-------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+ nixos/lib/eval-config.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-index 1f837f9efa22..64b1c15086fc 100644
---- a/nixos/modules/misc/documentation.nix
-+++ b/nixos/modules/misc/documentation.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, baseModules, extraModules, modules, modulesPath, ... }:
-+{ config, lib, pkgs, extendModules, noUserModules, ... }:
+diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
+index 07653c22fb5c..d4567409f401 100644
+--- a/nixos/lib/eval-config.nix
++++ b/nixos/lib/eval-config.nix
+@@ -52,6 +52,11 @@ let
+     };
+   };
  
- with lib;
++  withWarnings = x:
++    lib.warnIf (evalConfigArgs?args) "The extraArgs argument to eval-config.nix is deprecated. Please set config._module.args instead."
++    lib.warnIf (evalConfigArgs?check) "The check argument to eval-config.nix is deprecated. Please set config._module.check instead."
++    x;
++
+   legacyModules =
+     lib.optional (evalConfigArgs?args) {
+       config = {
+@@ -83,7 +88,7 @@ let
  
-@@ -6,11 +6,8 @@ let
+   nixosWithUserModules = noUserModules.extendModules { modules = allUserModules; };
  
-   cfg = config.documentation;
+-in {
++in withWarnings {
  
--  manualModules =
--    baseModules
--    # Modules for which to show options even when not imported
--    ++ [ ../virtualisation/qemu-vm.nix ]
--    ++ optionals cfg.nixos.includeAllModules (extraModules ++ modules);
-+  /* Modules for which to show options even when not imported. */
-+  extraDocModules = [ ../virtualisation/qemu-vm.nix ];
- 
-   /* For the purpose of generating docs, evaluate options with each derivation
-     in `pkgs` (recursively) replaced by a fake with path "\${pkgs.attribute.path}".
-@@ -24,13 +21,10 @@ let
-     extraSources = cfg.nixos.extraModuleSources;
-     options =
-       let
--        scrubbedEval = evalModules {
--          modules = [ { nixpkgs.localSystem = config.nixpkgs.localSystem; } ] ++ manualModules;
--          args = (config._module.args) // { modules = [ ]; };
--          specialArgs = {
--            pkgs = scrubDerivations "pkgs" pkgs;
--            inherit modulesPath;
--          };
-+        extendNixOS = if cfg.nixos.includeAllModules then extendModules else noUserModules.extendModules;
-+        scrubbedEval = extendNixOS {
-+          modules = extraDocModules;
-+          specialArgs.pkgs = scrubDerivations "pkgs" pkgs;
-         };
-         scrubDerivations = namePrefix: pkgSet: mapAttrs
-           (name: value:
+   # Merge the option definitions in all modules, forming the full
+   # system configuration.
