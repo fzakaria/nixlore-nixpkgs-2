@@ -1,79 +1,43 @@
-From: "rewine" <lhongxu@outlook.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpeditor: init at 6.10.1
-Date: Thu, 02 Dec 2021 17:40:37 +0000
-Message-ID: <148304.patch.4251a340e0c4@nixpkgs.nixlore.dev>
-In-Reply-To: <148304@nixpkgs.nixlore.dev>
-References: <148304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: should only warn about KVM on Linux
+Date: Thu, 02 Dec 2021 17:41:41 +0000
+Message-ID: <148305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148304/commits/4251a340e0c4ba0b1126a15bd3dfd62d228c9fec
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148305
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/cpeditor/default.nix | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/editors/cpeditor/default.nix
+PR #125948 introduced a warning when KVM is not avialalbe,
+which should only be emitted on Linux.
 
-diff --git a/pkgs/applications/editors/cpeditor/default.nix b/pkgs/applications/editors/cpeditor/default.nix
-new file mode 100644
-index 000000000000..74394418fd53
---- /dev/null
-+++ b/pkgs/applications/editors/cpeditor/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, qtbase
-+, qttools
-+, wrapQtAppsHook
-+, cmake
-+, ninja
-+, python3
-+, runtimeShell
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cpeditor";
-+  version = "6.10.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "cpeditor";
-+    repo = "cpeditor";
-+    rev = version;
-+    sha256 = "sha256-SIREoOapaZTLtqi0Z07lKmNqF9a9qIpgGxuhqaY3yfU=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [ cmake ninja pkg-config wrapQtAppsHook python3 ];
-+  buildInputs = [ qtbase qttools ];
-+
-+  postPatch = ''
-+    substituteInPlace src/Core/Runner.cpp --replace "/bin/bash" "${runtimeShell}"
-+  '';
-+
-+  meta = with lib; {
-+    description = "An IDE specially designed for competitive programming";
-+    homepage = "https://cpeditor.org";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ rewine ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b264c9b828fd..3496695afe2c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24505,6 +24505,8 @@ with pkgs;
-     ffmpeg = ffmpeg-full;
-   };
- 
-+  cpeditor = libsForQt515.callPackage ../applications/editors/cpeditor { };
-+
-   csa = callPackage ../applications/audio/csa { };
- 
-   csound = callPackage ../applications/audio/csound { };
+###### Motivation for this change
+Inaccurate warning.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148305
+base-commit: 28880f4fe7d50e9640289d24666ea9cfd5d57382
