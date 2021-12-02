@@ -1,22 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] concatTextFile: init
-Date: Thu, 02 Dec 2021 10:05:14 +0000
-Message-ID: <147690.rc760938241@nixpkgs.nixlore.dev>
-In-Reply-To: <147690@nixpkgs.nixlore.dev>
-References: <147690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shairport-sync: add firewall rules
+Date: Thu, 02 Dec 2021 11:44:04 +0000
+Message-ID: <148049.rc761014474@nixpkgs.nixlore.dev>
+In-Reply-To: <148049.rc759657716@nixpkgs.nixlore.dev>
+References: <148049@nixpkgs.nixlore.dev> <148049.rc759657716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147690#discussion_r760938241
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148049#discussion_r761014474
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/test/writeStringReferencesToFile.nix b/pkgs/build-support/trivial-builders/test/writeStringReferencesToFile.nix
-> @@ -1,9 +1,11 @@
-> -{ callPackage, lib, pkgs, runCommand, writeText, writeStringReferencesToFile }:
-> +{ callPackage, lib, pkgs, runCommand, writeText, concatText, writeStringReferencesToFile }:
+> diff --git a/nixos/modules/services/networking/shairport-sync.nix b/nixos/modules/services/networking/shairport-sync.nix
+> @@ -66,6 +74,9 @@ in
+>          extraGroups = [ "audio" ] ++ optional config.hardware.pulseaudio.enable "pulse";
+>        };
+>  
+> +    networking.firewall.allowedTCPPorts = if cfg.openFirewall then [ 5000 ] else [];
 
-This is the writeStringReferencesToFile test.
-
-Please create a separate file in this directory and a new attribute in `pkgs/test/default.nix`.
+Great idea!  I've changed this to use `mkIf`.
