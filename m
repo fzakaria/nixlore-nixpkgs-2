@@ -1,52 +1,42 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: esphome seems broken - upload fails - ERROR Running command failed: fileno
-Date: Thu, 02 Dec 2021 21:06:30 +0000
-Message-ID: <148332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.qcs-api-client: 0.20.3 -> 0.20.4
+Date: Thu, 02 Dec 2021 21:07:37 +0000
+Message-ID: <148333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148332
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148333
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yay python
-```
-~/code/nixcfg_backup/hosts/xeep/modules/home-assistant/esphome main* ⇡ 54s
-❯ esphome upload desk110.yaml
-INFO Reading configuration desk110.yaml...
-Found multiple options, please choose one:
-  [1] /dev/ttyUSB1 (CP2102 USB to UART Bridge Controller - CP2102 USB to UART Bridge Controller)
-  [2] Over The Air (192.168.69.110)
-(number): 1
-ERROR Running command failed: fileno
-ERROR Please try running platformio run -d desk110 -t idedata locally.
-Traceback (most recent call last):
-  File "/nix/store/h0xkwl4n9vwdkc4yv73qrwbjx97c41fv-esphome-2021.10.1/bin/.esphome-wrapped", line 9, in <module>
-    sys.exit(main())
-  File "/nix/store/h0xkwl4n9vwdkc4yv73qrwbjx97c41fv-esphome-2021.10.1/lib/python3.9/site-packages/esphome/__main__.py", line 815, in main
-    return run_esphome(sys.argv)
-  File "/nix/store/h0xkwl4n9vwdkc4yv73qrwbjx97c41fv-esphome-2021.10.1/lib/python3.9/site-packages/esphome/__main__.py", line 802, in run_esphome
-    rc = POST_CONFIG_ACTIONS[args.command](args, config)
-  File "/nix/store/h0xkwl4n9vwdkc4yv73qrwbjx97c41fv-esphome-2021.10.1/lib/python3.9/site-packages/esphome/__main__.py", line 343, in command_upload
-    exit_code = upload_program(config, args, port)
-  File "/nix/store/h0xkwl4n9vwdkc4yv73qrwbjx97c41fv-esphome-2021.10.1/lib/python3.9/site-packages/esphome/__main__.py", line 255, in upload_program
-    return upload_using_esptool(config, host)
-  File "/nix/store/h0xkwl4n9vwdkc4yv73qrwbjx97c41fv-esphome-2021.10.1/lib/python3.9/site-packages/esphome/__main__.py", line 241, in upload_using_esptool
-    rc = run_esptool(first_baudrate)
-  File "/nix/store/h0xkwl4n9vwdkc4yv73qrwbjx97c41fv-esphome-2021.10.1/lib/python3.9/site-packages/esphome/__main__.py", line 198, in run_esptool
-    idedata = platformio_api.get_idedata(config)
-  File "/nix/store/h0xkwl4n9vwdkc4yv73qrwbjx97c41fv-esphome-2021.10.1/lib/python3.9/site-packages/esphome/platformio_api.py", line 149, in get_idedata
-    idedata = IDEData(_load_idedata(config))
-  File "/nix/store/h0xkwl4n9vwdkc4yv73qrwbjx97c41fv-esphome-2021.10.1/lib/python3.9/site-packages/esphome/platformio_api.py", line 137, in _load_idedata
-    data = _run_idedata(config)
-  File "/nix/store/h0xkwl4n9vwdkc4yv73qrwbjx97c41fv-esphome-2021.10.1/lib/python3.9/site-packages/esphome/platformio_api.py", line 105, in _run_idedata
-    match = re.search(r'{\s*".*}', stdout)
-  File "/nix/store/5bh6rpya1ar6l49vrhx1rg58dsa42906-python3-3.9.6/lib/python3.9/re.py", line 201, in search
-    return _compile(pattern, flags).search(string)
-TypeError: cannot use a string pattern on a bytes-like object
-```
-current nixos-unstable
+###### Motivation for this change
+Update to latest upstream release 0.20.4
+
+Change log: https://github.com/rigetti/qcs-api-client-python/releases/tag/v0.20.4
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/148332
+GitHub: https://github.com/NixOS/nixpkgs/pull/148333
+base-commit: 42ffc378728e2bd6a9fbb90ed59adfbef3ef4715
