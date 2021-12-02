@@ -1,17 +1,17 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: 0.6.7 -> 0.6.8
-Date: Thu, 02 Dec 2021 22:55:19 +0000
-Message-ID: <148324.r822101470@nixpkgs.nixlore.dev>
-In-Reply-To: <148324@nixpkgs.nixlore.dev>
-References: <148324@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild failing: attribute 'baseModules' missing
+Date: Thu, 02 Dec 2021 22:57:12 +0000
+Message-ID: <148343.c985068686@nixpkgs.nixlore.dev>
+In-Reply-To: <148343@nixpkgs.nixlore.dev>
+References: <148343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148324#pullrequestreview-822101470
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148343#issuecomment-985068686
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/NixOS/nixpkgs/pull/144094#issuecomment-984623393
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/148315
