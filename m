@@ -1,15 +1,20 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ec2-amis: add release 21.11
-Date: Thu, 02 Dec 2021 16:01:48 +0000
-Message-ID: <148167.merged.1638460908@nixpkgs.nixlore.dev>
-In-Reply-To: <148167@nixpkgs.nixlore.dev>
-References: <148167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] ec2-amis: add release 21.11
+Date: Thu, 02 Dec 2021 16:05:40 +0000
+Message-ID: <148293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148167
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148293
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa06cf556e84ed7991ba78d92a4093a8dc0d5056.
+Bot-based backport to `release-21.11`, triggered by a label in #148167.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148293
+base-commit: 80e818c0fb9fb4255f45ea8e982a87ab66f1555c
