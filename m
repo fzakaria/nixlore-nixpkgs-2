@@ -1,15 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Lahvuun" <Lahvuun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-onlineaccounts: 6.2.1 -> 6.2.2
-Date: Wed, 01 Dec 2021 22:33:08 +0000
-Message-ID: <147445.r820873201@nixpkgs.nixlore.dev>
-In-Reply-To: <147445@nixpkgs.nixlore.dev>
-References: <147445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: relax dependencies
+Date: Thu, 02 Dec 2021 00:31:10 +0000
+Message-ID: <147483.c984182158@nixpkgs.nixlore.dev>
+In-Reply-To: <147483@nixpkgs.nixlore.dev>
+References: <147483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147445#pullrequestreview-820873201
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147483#issuecomment-984182158
+X-GitHub-Login: Lahvuun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick review looks good. Thank you!
+I'm running nixos-21.11 on aarch64 and home-assistant doesn't build without the changes in this PR because it there is no aiohttp-3.7.4.post0
+
+Is it possible to merge this into 21.11?
