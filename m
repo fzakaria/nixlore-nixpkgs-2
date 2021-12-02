@@ -1,17 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Binary Build of Julia 1.7: julia_17-bin
-Date: Thu, 02 Dec 2021 23:00:33 +0000
-Message-ID: <148339.c985070420@nixpkgs.nixlore.dev>
-In-Reply-To: <148339@nixpkgs.nixlore.dev>
-References: <148339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualisation.image: init
+Date: Thu, 02 Dec 2021 23:00:53 +0000
+Message-ID: <148186.rc761529695@nixpkgs.nixlore.dev>
+In-Reply-To: <148186.patch.a5f07c52e301@nixpkgs.nixlore.dev>
+References: <148186@nixpkgs.nixlore.dev> <148186.patch.a5f07c52e301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148339#issuecomment-985070420
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148186#discussion_r761529695
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, getting 1.7 packaged would be dope. And AFAIU there's no good reason for the lts versions to be outdated. We just need to get around to fixing them. The big problem with Julia is that source builds don't really work for any of the recent releases. I've wasted many hours trying to fix them. I think the easiest way forward is to just do the binary `-bin` releases. Previously there was some contention about whether or not we should ever alias `julia-lts` to a `-bin` package. But there's no reason for the `-bin` packages to be outdated AFAIK.
+> diff --git a/nixos/modules/virtualisation/make-image.nix b/nixos/modules/virtualisation/make-image.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +      };
+> +      partitionTableType = mkOption {
+> +        type = types.enum [ "legacy" "efi" "legacy+gpt" "hybrid" "none" ];
+> +        default = "legacy";
+> +        example = "efi";
+> +        description = ''
+> +          Type of partition table to use for the image, available options are <literal>legacy</literal>, <literal>efi</literal>, <literal>legacy+gpt</literal>, <literal>hybrid</literal> or <literal>none</literal>. For additional information about each option: <link>https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/make-disk-image.nix#L32</link>.
+> +        '';
 
-The search.nixos.org issue has been brought up in the past (https://github.com/NixOS/nixpkgs/issues/116697#issuecomment-982094681) but I don't think there's a bug report for it yet. No idea why that's failing...
+Missing `}`
