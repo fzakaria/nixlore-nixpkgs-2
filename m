@@ -1,47 +1,19 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jackett: 0.19.138 -> 0.20.83
-Date: Thu, 02 Dec 2021 20:35:50 +0000
-Message-ID: <148326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] nix-update: use nix_2_4
+Date: Thu, 02 Dec 2021 20:36:53 +0000
+Message-ID: <148325.c984981843@nixpkgs.nixlore.dev>
+In-Reply-To: <148325@nixpkgs.nixlore.dev>
+References: <148325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148326
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148325#issuecomment-984981843
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Result of `nixpkgs-review pr 148325` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+  1 package built:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: jackett
-
-current version: 0.19.138
-desired version: 0.20.83
-
-###### Notify maintainers
-
-maintainers:
-
-###### Note for maintainers
-
-From 0.19.x to 0.20.x, Jackett has upgraded from .NET 5 to .NET 6 so the following changes are required in `default.nix`:
-```diff
-@@ -19,8 +19,8 @@ buildDotnetModule rec {
-   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
-   nugetDeps = ./deps.nix;
- 
--  dotnetInstallFlags = [ "-p:TargetFramework=net5.0" ];
--  dotnet-runtime = dotnetCorePackages.aspnetcore_5_0;
-+  dotnetInstallFlags = [ "-p:TargetFramework=net6.0" ];
-+  dotnet-runtime = dotnetCorePackages.aspnetcore_6_0;
- 
-   runtimeDeps = [ openssl ];
-```
-I was planning to do it myself, but `nix-shell maintainers/scripts/update.nix --argstr package jackett` has been running for 72 hours and no signs of finishing.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/148326
+- nix-update
