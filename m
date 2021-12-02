@@ -1,36 +1,55 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] terraform-providers.vault: 3.0.0 -> 3.0.1
-Date: Thu, 02 Dec 2021 09:09:12 +0000
-Message-ID: <148252.patch.11e476bc2257@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] terraform-providers: sort
+Date: Thu, 02 Dec 2021 09:09:13 +0000
+Message-ID: <148252.patch.2545ebb99f85@nixpkgs.nixlore.dev>
 In-Reply-To: <148252@nixpkgs.nixlore.dev>
 References: <148252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148252/commits/11e476bc225718af8d90e8f962628b546a9cdf6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148252/commits/2545ebb99f85da6359595292765ee2db357315ab
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Merged ba798538d076f5dea9e5f8bafdec0384fef9b1d6 out of order.
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../cluster/terraform-providers/providers.json | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 8594dd98224c..822308419ca6 100644
+index 822308419ca6..e2f181d02abe 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1129,10 +1129,10 @@
-     "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/vault",
-     "repo": "terraform-provider-vault",
--    "rev": "v3.0.0",
--    "sha256": "0k6wwkjxj9ywv16713k6r3ybni9041jx0y0ma7ygcxwk3mciac1z",
-+    "rev": "v3.0.1",
-+    "sha256": "0ppx8kc4zf0yp09vbkmj875sqvklbx0p8a1ganpzdm3462zskra4",
-     "vendorSha256": "03l8bk9jsqf4c7gv0hs1rli7wmlcvpdxmxhra9vndnz6g0jvkvyx",
--    "version": "3.0.0"
-+    "version": "3.0.1"
+@@ -259,15 +259,6 @@
+     "vendorSha256": "1i5ph7p4pj5ph9rkynii50n3npjprrcsmd15i430wpyjxvsjnw8c",
+     "version": "3.6.0"
    },
-   "vcd": {
+-  "digitalocean": {
+-    "owner": "digitalocean",
+-    "provider-source-address": "registry.terraform.io/digitalocean/digitalocean",
+-    "repo": "terraform-provider-digitalocean",
+-    "rev": "v2.16.0",
+-    "sha256": "0l67yd7l0s36lwp1hm44d77i7d5019j0ddjzf22aw8cv9xd5fhxw",
+-    "vendorSha256": null,
+-    "version": "2.16.0"
+-  },
+   "dhall": {
+     "owner": "awakesecurity",
+     "provider-source-address": "registry.terraform.io/awakesecurity/dhall",
+@@ -277,6 +268,15 @@
+     "vendorSha256": "0m11cpis171j9aicw0c66y4m1ckg41gjknj86qvblh57ai96gc1n",
+     "version": "0.0.1"
+   },
++  "digitalocean": {
++    "owner": "digitalocean",
++    "provider-source-address": "registry.terraform.io/digitalocean/digitalocean",
++    "repo": "terraform-provider-digitalocean",
++    "rev": "v2.16.0",
++    "sha256": "0l67yd7l0s36lwp1hm44d77i7d5019j0ddjzf22aw8cv9xd5fhxw",
++    "vendorSha256": null,
++    "version": "2.16.0"
++  },
+   "dme": {
      "owner": "terraform-providers",
+     "repo": "terraform-provider-dme",
