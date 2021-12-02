@@ -1,42 +1,54 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyarrow: fix darwin build for when a build flag is false
-Date: Thu, 02 Dec 2021 10:35:06 +0000
-Message-ID: <148262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyarrow: fix darwin build for when a build flag is false
+Date: Thu, 02 Dec 2021 10:35:07 +0000
+Message-ID: <148262.patch.e5690827b5b6@nixpkgs.nixlore.dev>
+In-Reply-To: <148262@nixpkgs.nixlore.dev>
+References: <148262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148262/commits/e5690827b5b6fc5aef4c8e135653ff507412b2d8
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+nix-repl> with import <nixpkgs> {}; stdenv.mkDerivation { name="test"; true = true; false = false; }
+«derivation /nix/store/2xk4hhfnaqymwq0iw9hxi5a34a8dbywz-test.drv»
 
-###### Motivation for this change
+nix show-derivation /nix/store/2xk4hhfnaqymwq0iw9hxi5a34a8dbywz-test.drv | grep -E '(true|false)'
+      "false": "",
+      "true": "1"
 
-Fix regression from #147718
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+  File "setup.py", line 77, in strtobool
+    raise ValueError("invalid truth value %r" % (val,))
+ValueError: invalid truth value ''
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148262
-base-commit: e9e53499b26ad98ac97f97b45e827d5c24d13789
+ pkgs/development/python-modules/pyarrow/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+index 9c74f0a5ea6a..c47cdaa02b70 100644
+--- a/pkgs/development/python-modules/pyarrow/default.nix
++++ b/pkgs/development/python-modules/pyarrow/default.nix
+@@ -1,6 +1,8 @@
+ { lib, stdenv, buildPythonPackage, python, isPy3k, arrow-cpp, cmake, cython, hypothesis, numpy, pandas, pytestCheckHook, pytest-lazy-fixture, pkg-config, setuptools-scm, six }:
+ 
+ let
++  zero_or_one = cond: if cond then 1 else 0;
++
+   _arrow-cpp = arrow-cpp.override { python3 = python; };
+ in
+ 
+@@ -18,9 +20,9 @@ buildPythonPackage rec {
+ 
+   PYARROW_BUILD_TYPE = "release";
+ 
+-  PYARROW_WITH_DATASET = true;
+-  PYARROW_WITH_FLIGHT = _arrow-cpp.enableFlight;
+-  PYARROW_WITH_PARQUET = true;
++  PYARROW_WITH_DATASET = zero_or_one true;
++  PYARROW_WITH_FLIGHT = zero_or_one _arrow-cpp.enableFlight;
++  PYARROW_WITH_PARQUET = zero_or_one true;
+ 
+   PYARROW_CMAKE_OPTIONS = [
+     "-DCMAKE_INSTALL_RPATH=${ARROW_HOME}/lib"
