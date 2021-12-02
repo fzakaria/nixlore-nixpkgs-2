@@ -1,39 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apk-tools: 2.12.7 -> 2.12.8
-Date: Thu, 02 Dec 2021 13:56:40 +0000
-Message-ID: <148281.patch.c283a575ab7b@nixpkgs.nixlore.dev>
-In-Reply-To: <148281@nixpkgs.nixlore.dev>
-References: <148281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] pop-gtk-theme: 2020-06-30 -> 2021-08-19
+Date: Thu, 02 Dec 2021 13:59:07 +0000
+Message-ID: <148276.merged.1638453547@nixpkgs.nixlore.dev>
+In-Reply-To: <148276@nixpkgs.nixlore.dev>
+References: <148276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148281/commits/c283a575ab7bcda0cefc3c6ddfe7b481783d7850
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148276
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/apk-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/package-management/apk-tools/default.nix b/pkgs/tools/package-management/apk-tools/default.nix
-index 8d8645de2deb..eda95f25529c 100644
---- a/pkgs/tools/package-management/apk-tools/default.nix
-+++ b/pkgs/tools/package-management/apk-tools/default.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "apk-tools";
--  version = "2.12.7";
-+  version = "2.12.8";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.alpinelinux.org";
-     owner = "alpine";
-     repo = "apk-tools";
-     rev = "v${version}";
--    sha256 = "sha256-sGAsC5HZV5jaaUXgaPDUf4+vDL4zSGldzhykpdZlFS4=";
-+    sha256 = "1bqrvdyqqllzsyx9gdkqmd17wxcmli6ljwxxa8wj9gzg9pqhlhqz";
-   };
- 
-   nativeBuildInputs = [ pkg-config scdoc ]
+Merged into release-21.11 as 14751b965df0d060eb81dc95844644c6fb2e25cf.
