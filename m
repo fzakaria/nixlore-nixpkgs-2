@@ -1,42 +1,47 @@
 From: "Adson Cicilioti" <eu@adsonagencia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flat-remix-icon-theme: 20200710 -> 20211106
+Subject: [PATCH 1/1] pop-gtk-theme: 2020-06-30 -> 2021-08-19
 Date: Thu, 02 Dec 2021 13:35:17 +0000
-Message-ID: <148275.patch.7055f06d2f34@nixpkgs.nixlore.dev>
-In-Reply-To: <148275@nixpkgs.nixlore.dev>
-References: <148275@nixpkgs.nixlore.dev>
+Message-ID: <148276.patch.6da2b6fad6c7@nixpkgs.nixlore.dev>
+In-Reply-To: <148276@nixpkgs.nixlore.dev>
+References: <148276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148275/commits/7055f06d2f346d7cb22484b0e111e289a9b8fbd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148276/commits/6da2b6fad6c732b9084dca508f1893151e03058e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 552f9ca7652861e6dcc6ab2c0ba80d3c68bdab1e)
+(cherry picked from commit bf8af0b8d454d6ec9609a3295cc8e26ffbf671c7)
 ---
- pkgs/data/icons/flat-remix-icon-theme/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/data/themes/pop-gtk/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/data/icons/flat-remix-icon-theme/default.nix b/pkgs/data/icons/flat-remix-icon-theme/default.nix
-index 743bcba54de2..69e18beec32d 100644
---- a/pkgs/data/icons/flat-remix-icon-theme/default.nix
-+++ b/pkgs/data/icons/flat-remix-icon-theme/default.nix
-@@ -1,14 +1,14 @@
--{ lib, stdenv, fetchFromGitHub , gtk3, breeze-icons, pantheon, gnome-icon-theme, hicolor-icon-theme }:
-+{ lib, stdenv, fetchFromGitHub, gtk3, breeze-icons, pantheon, gnome-icon-theme, hicolor-icon-theme }:
+diff --git a/pkgs/data/themes/pop-gtk/default.nix b/pkgs/data/themes/pop-gtk/default.nix
+index ec17be3261d8..022e1dd81b2f 100644
+--- a/pkgs/data/themes/pop-gtk/default.nix
++++ b/pkgs/data/themes/pop-gtk/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , meson
+ , ninja
+@@ -14,13 +15,13 @@
  
- stdenv.mkDerivation rec  {
-   pname = "flat-remix-icon-theme";
--  version = "20200710";
-+  version = "20211106";
+ stdenv.mkDerivation rec {
+   pname = "pop-gtk-theme";
+-  version = "2020-06-30";
++  version = "2021-08-19";
  
--  src = fetchFromGitHub  {
-+  src = fetchFromGitHub {
-     owner = "daniruiz";
-     repo = "flat-remix";
-     rev = version;
--    sha256 = "0rlrmgimvs9rrj64g5jn04jgyi7wmn2dnsk7ckmxk6p8cdfjd0hx";
-+    sha256 = "1dlz88bg764zzd0s3yqci4m1awhwdrrql9l9plsjjzgdx9r7ndmf";
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "gtk-theme";
+-    rev = "8c31be9f9257375bf7a049069cb4ecbac7d281a1";
+-    sha256 = "16dxxazpllcxlbiblynqq4b65wfn9k1jab8dl69l819v73z303ky";
++    rev = "6615e4510485c5dc0b379746acc40f538d987c86";
++    sha256 = "16h03x2m4j4hfwp7pdmw1navcy5q7di38jvigfgf263wajyxbznr";
    };
  
    nativeBuildInputs = [
