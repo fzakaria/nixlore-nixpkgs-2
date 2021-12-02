@@ -1,22 +1,21 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/specialisation: Rephrase in terms of extendModules, noUserModules
-Date: Thu, 02 Dec 2021 13:22:46 +0000
-Message-ID: <144094.c984623393@nixpkgs.nixlore.dev>
-In-Reply-To: <144094@nixpkgs.nixlore.dev>
-References: <144094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kde-rounded-corners: init at unstable-2021-11-06
+Date: Thu, 02 Dec 2021 18:24:02 +0000
+Message-ID: <144196.c984883909@nixpkgs.nixlore.dev>
+In-Reply-To: <144196@nixpkgs.nixlore.dev>
+References: <144196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144094#issuecomment-984623393
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144196#issuecomment-984883909
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't build my config which uses specialisations and I think it's after this change went in.
+**Reminder: Please review!**
 
-https://gist.github.com/TransLunarInjection/0121aa404aab1786cd2a347d2b80380e - full error trace
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
 
-```
-error: attribute 'baseModules' missing ...
-while evaluating the module argument `baseModules' in "/nix/store/cvcnw3lnf3p76dd697l84qvyj5srql4k-source/nixos/modules/misc/documentation.nix":
-```
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
