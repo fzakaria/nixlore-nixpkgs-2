@@ -1,15 +1,20 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p4: 2020.1.2007551 -> 2020.1.2179737
-Date: Thu, 02 Dec 2021 04:45:33 +0000
-Message-ID: <148241.c984288825@nixpkgs.nixlore.dev>
-In-Reply-To: <148241@nixpkgs.nixlore.dev>
-References: <148241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] hydrus: 463 -> 464
+Date: Thu, 02 Dec 2021 04:48:07 +0000
+Message-ID: <148243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148241#issuecomment-984288825
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148243
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you just fetch and cherry-pick 6e3af11c2a17c5e9b282dd38fa7106ae2fb50bec to this branch, that would do it.  Or if you want to commit it yourself, that's fine too.  It'll save you having to do the archive.org stuff.  Just make sure to change the PR title since it's 2021.2.2201121.
+Bot-based backport to `release-21.11`, triggered by a label in #148212.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148243
+base-commit: 5b80f23502f8e902612a8c631dfce383e1c56596
