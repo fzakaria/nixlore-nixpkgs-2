@@ -1,17 +1,15 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "niknetniko" <niknetniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix Shell returns arm64 processor architecture on M1 Mac
-Date: Thu, 02 Dec 2021 14:45:18 +0000
-Message-ID: <147914.c984693218@nixpkgs.nixlore.dev>
-In-Reply-To: <147914@nixpkgs.nixlore.dev>
-References: <147914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: 2021.2.3 -> 2021.3
+Date: Thu, 02 Dec 2021 15:53:07 +0000
+Message-ID: <148052.c984756432@nixpkgs.nixlore.dev>
+In-Reply-To: <148052@nixpkgs.nixlore.dev>
+References: <148052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147914#issuecomment-984693218
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148052#issuecomment-984756432
+X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My [fix](https://github.com/sqlcipher/sqlcipher/pull/414) for [SQLCipher](https://github.com/sqlcipher/sqlcipher) was rejected. Seems to me like this needs to be fixed in the Nix shell itself and how it reports the processor architecture.
-
-Based on contributions in https://github.com/NixOS/nixpkgs/issues/95903 I'm going to ping @domenkozar and @Kloenk.
+I've been IntelliJ Ultimate from this PR, and everything seems to work fine :+1: (outside of the markdown preview)
