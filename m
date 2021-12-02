@@ -1,32 +1,16 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: fix darwin build
-Date: Thu, 02 Dec 2021 08:55:34 +0000
-Message-ID: <148251.patch.56ea0c9308e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: fix darwin build
+Date: Thu, 02 Dec 2021 08:58:20 +0000
+Message-ID: <148251.c984422843@nixpkgs.nixlore.dev>
 In-Reply-To: <148251@nixpkgs.nixlore.dev>
 References: <148251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148251/commits/56ea0c9308e084acdf59b46721619cc847ae8b06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148251#issuecomment-984422843
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index b4a31c657cdc..5c22b1649239 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -228,8 +228,7 @@ stdenv.mkDerivation rec {
- 
-   # Add a ‘qemu-kvm’ wrapper for compatibility/convenience.
-   postInstall = ''
--    cp -- $emitKvmWarningsPath $out/libexec/emit-kvm-warnings
--    chmod a+x -- $out/libexec/emit-kvm-warnings
-+    install -m755 -D $emitKvmWarningsPath $out/libexec/emit-kvm-warnings
-     if [ -x $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} ]; then
-       makeWrapper $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} \
-                   $out/bin/qemu-kvm \
+cannot test darwin just now.
+@GrahamcOfBorg build qemu
