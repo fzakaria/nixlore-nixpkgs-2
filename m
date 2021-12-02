@@ -1,15 +1,15 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: intel-compute-runtime and intel-ocl are broken
-Date: Wed, 01 Dec 2021 11:25:33 +0000
-Message-ID: <131817.closed.1638357933@nixpkgs.nixlore.dev>
-In-Reply-To: <131817@nixpkgs.nixlore.dev>
-References: <131817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.16.2 -> 1.20.0
+Date: Thu, 02 Dec 2021 20:58:06 +0000
+Message-ID: <131623.c984995690@nixpkgs.nixlore.dev>
+In-Reply-To: <131623@nixpkgs.nixlore.dev>
+References: <131623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131817
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131623#issuecomment-984995690
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by #147985.
