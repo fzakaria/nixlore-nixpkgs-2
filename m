@@ -1,47 +1,47 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-desktop: 1.9.4 -> 1.9.5
-Date: Thu, 02 Dec 2021 16:49:27 +0000
-Message-ID: <148299.patch.49e82dfdce13@nixpkgs.nixlore.dev>
-In-Reply-To: <148299@nixpkgs.nixlore.dev>
-References: <148299@nixpkgs.nixlore.dev>
+Subject: Wxpython fails to build
+Date: Thu, 02 Dec 2021 16:50:50 +0000
+Message-ID: <148300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148299/commits/49e82dfdce134be2f1532978425cb3a8d0b0789a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148300
+X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e0eb89f3916ae5b5e8e3c45909df8c82383b622a)
----
- .../instant-messengers/element/element-desktop-package.json | 2 +-
- .../networking/instant-messengers/element/pin.json          | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
+When I use mach-nix to package a python app, wxWidgets fails to build.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. package a python app with mach-nix.
+2. nix-build default.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-index 235955ac14e5..d00efd5ac872 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "element-desktop",
-   "productName": "Element",
-   "main": "lib/electron-main.js",
--  "version": "1.9.4",
-+  "version": "1.9.5",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "Element",
-   "repository": {
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
-index 6d47eb9fe711..7697c0d5b9a4 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.json
-@@ -1,6 +1,6 @@
- {
--  "version": "1.9.4",
--  "desktopSrcHash": "sTY55DWeEKV3Ma5DTr4W6K6BjrE019aY8LRk/5f8pPM=",
-+  "version": "1.9.5",
-+  "desktopSrcHash": "8x3TBu0zSNEVWp+ULydule8bPSd01pMkCZHdJbQf82U=",
-   "desktopYarnHash": "0axz0d5qryd0k89lrziah1r6j1154c1cibf1qsjk1azlri3k4298",
--  "webHash": "141iz2jcvwyv3fpi63ddi697qzkk6jg100d0lz6iam98m8m35g24"
-+  "webHash": "04pabvvb3l88gp866fkbjngl9r20s300pvw7qykynl0ps8fjms0l"
- }
+### Expected behavior
+A clear and concise description of what you expected to happen.
+wxWidgets works
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148300
