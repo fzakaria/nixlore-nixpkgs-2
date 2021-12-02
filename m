@@ -1,41 +1,56 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scala-cli: 0.0.8 -> 0.0.9
-Date: Thu, 02 Dec 2021 21:55:10 +0000
-Message-ID: <148340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scala-cli: 0.0.8 -> 0.0.9
+Date: Thu, 02 Dec 2021 21:55:11 +0000
+Message-ID: <148340.patch.2b7b0684e4af@nixpkgs.nixlore.dev>
+In-Reply-To: <148340@nixpkgs.nixlore.dev>
+References: <148340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148340/commits/2b7b0684e4afc1df3ffcf2b6844070b91482bd21
 X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A new version was released.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148340
-base-commit: b0819012c4d3bcbe68024d6da3576a7e5607606d
+ .../tools/build-managers/scala-cli/default.nix     | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
+index 7d7e084a79ff..33f9811ab836 100644
+--- a/pkgs/development/tools/build-managers/scala-cli/default.nix
++++ b/pkgs/development/tools/build-managers/scala-cli/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, coreutils, lib, installShellFiles, zlib, autoPatchelfHook, fetchurl }:
+ 
+ let
+-  version = "0.0.8";
++  version = "0.0.9";
+   assets = {
+     x86_64-darwin = {
+       asset = "scala-cli-x86_64-apple-darwin.gz";
+-      sha256 = "14bf1zwvfq86vh00qlf8jf4sb82p9jakrmwqhnv9p0x13lq56xm5";
++      sha256 = "sha256-1KwJuapqGhMEIMwrJp2LKlpYFtl+OP9DyaMtge9ZedI=";
+     };
+     x86_64-linux = {
+       asset = "scala-cli-x86_64-pc-linux.gz";
+-      sha256 = "01dhcj6q9c87aqpz8vy1kwaa1qqq9bh43rkx2sabhnfrzj4vypjr";
++      sha256 = "sha256-IDXO+MgFlnT7VPugcQr/IGLZeD/vWFqJ0D0zVIbTtk4=";
+     };
+   };
+ in
+@@ -22,10 +22,10 @@ stdenv.mkDerivation {
+     let
+       asset = assets."${stdenv.hostPlatform.system}" or (throw "Unsupported platform ${stdenv.hostPlatform.system}");
+     in
+-      fetchurl {
+-        url = "https://github.com/Virtuslab/scala-cli/releases/download/v${version}/${asset.asset}";
+-        sha256 = asset.sha256;
+-      };
++    fetchurl {
++      url = "https://github.com/Virtuslab/scala-cli/releases/download/v${version}/${asset.asset}";
++      sha256 = asset.sha256;
++    };
+ 
+   unpackPhase = ''
+     runHook preUnpack
