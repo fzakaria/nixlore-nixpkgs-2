@@ -1,39 +1,57 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "Hunter Jones" <hjones2199@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adopt multiple packages
-Date: Thu, 02 Dec 2021 04:06:21 +0000
-Message-ID: <148240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adopt multiple packages
+Date: Thu, 02 Dec 2021 04:06:22 +0000
+Message-ID: <148240.patch.b952a9b16ee8@nixpkgs.nixlore.dev>
+In-Reply-To: <148240@nixpkgs.nixlore.dev>
+References: <148240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148240/commits/b952a9b16ee8a8b6c45d16d84aa298717624e34f
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148240
-base-commit: 971b383a28f4baee8ea3931af4840fa221929fd6
+ pkgs/applications/science/astronomy/celestia/default.nix        | 1 +
+ pkgs/development/libraries/boost/generic.nix                    | 1 +
+ .../development/libraries/science/astronomy/cfitsio/default.nix | 2 +-
+ 3 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/astronomy/celestia/default.nix b/pkgs/applications/science/astronomy/celestia/default.nix
+index 6b76c2de4b05..3f21987661cf 100644
+--- a/pkgs/applications/science/astronomy/celestia/default.nix
++++ b/pkgs/applications/science/astronomy/celestia/default.nix
+@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
+     description = "Real-time 3D simulation of space";
+     changelog = "https://github.com/CelestiaProject/Celestia/releases/tag/${version}";
+     license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ hjones2199 ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index fdc8f7c21f18..6358df1a555c 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -137,6 +137,7 @@ stdenv.mkDerivation {
+     badPlatforms = optional (versionOlder version "1.59") "aarch64-linux"
+                  ++ optional ((versionOlder version "1.57") || version == "1.58") "x86_64-darwin"
+                  ++ optionals (versionOlder version "1.73") lib.platforms.riscv;
++    maintainers = with maintainers; [ hjones2199 ];
+   };
+ 
+   preConfigure = optionalString useMpi ''
+diff --git a/pkgs/development/libraries/science/astronomy/cfitsio/default.nix b/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
+index e38c384009c9..9f9545e52f3b 100644
+--- a/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
++++ b/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+       '';
+     changelog = "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/docs/changes.txt";
+     license = licenses.mit;
+-    maintainers = [ maintainers.xbreak ];
++    maintainers = with maintainers; [ xbreak hjones2199 ];
+     platforms = with platforms; linux ++ darwin;
+   };
+ }
