@@ -1,43 +1,81 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] github-runner: 2.284.0 -> 2.285.1
-Date: Thu, 02 Dec 2021 22:02:11 +0000
-Message-ID: <148342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] github-runner: 2.284.0 -> 2.285.0
+Date: Thu, 02 Dec 2021 22:02:12 +0000
+Message-ID: <148342.patch.5f0466376bce@nixpkgs.nixlore.dev>
+In-Reply-To: <148342@nixpkgs.nixlore.dev>
+References: <148342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148342/commits/5f0466376bce42e54960ffe163c5e9cf5ee855a9
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update the GitHub Actions Runner to the [v2.285.0 release](https://github.com/actions/runner/releases/tag/v2.285.0).
-
 Adds support for Node.js 16.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148342
-base-commit: 0d03c4318bbdf7475fe3fc3dbbb38d75c06fb960
+ .../github-runner/default.nix                    | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+index 97312c835f51..70355f1e3f4a 100644
+--- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+@@ -14,6 +14,7 @@
+ , lttng-ust
+ , makeWrapper
+ , nodejs-12_x
++, nodejs-16_x
+ , openssl
+ , stdenv
+ , zlib
+@@ -37,13 +38,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "github-runner";
+-  version = "2.284.0";
++  version = "2.285.0";
+ 
+   src = fetchFromGitHub {
+     owner = "actions";
+     repo = "runner";
+     rev = "v${version}";
+-    sha256 = "sha256-JR0OzbT5gGhO/dxb/eSjP/d/VxW/aLmTs/oPwN8b8Rc=";
++    hash = "sha256-vlipA1ovVkBrwpZ8B0bMEykBMUwOaYzV+/FxY9kT6Z4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -142,6 +143,9 @@ stdenv.mkDerivation rec {
+   disabledTests = [
+     # Self-updating is patched out, hence this test will fail
+     "FullyQualifiedName!=GitHub.Runner.Common.Tests.Listener.RunnerL0.TestRunOnceHandleUpdateMessage"
++  ] ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
++    # "JavaScript Actions in Alpine containers are only supported on x64 Linux runners. Detected Linux Arm64"
++    "FullyQualifiedName!=GitHub.Runner.Common.Tests.Worker.StepHostL0.DetermineNodeRuntimeVersionInAlpineContainerAsync"
+   ] ++ map
+     # Online tests
+     (x: "FullyQualifiedName!=GitHub.Runner.Common.Tests.Worker.ActionManagerL0.PrepareActions_${x}")
+@@ -189,6 +193,7 @@ stdenv.mkDerivation rec {
+ 
+     mkdir -p _layout/externals
+     ln -s ${nodejs-12_x} _layout/externals/node12
++    ln -s ${nodejs-16_x} _layout/externals/node16
+ 
+     # BUILDCONFIG needs to be "Debug"
+     dotnet msbuild \
+@@ -230,11 +235,12 @@ stdenv.mkDerivation rec {
+       --replace './externals' "$out/externals" \
+       --replace './bin' "$out/lib"
+ 
+-    # The upstream package includes Node 12 and expects it at the path
+-    # externals/node12. As opposed to the official releases, we don't
+-    # link the Alpine Node flavor.
++    # The upstream package includes Node {12,16} and expects it at the path
++    # externals/node{12,16}. As opposed to the official releases, we don't
++    # link the Alpine Node flavors.
+     mkdir -p $out/externals
+     ln -s ${nodejs-12_x} $out/externals/node12
++    ln -s ${nodejs-16_x} $out/externals/node16
+ 
+     runHook postInstall
+   '';
