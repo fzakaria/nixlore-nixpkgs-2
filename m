@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Julia changes related to the release of 1.7.0
-Date: Thu, 02 Dec 2021 04:25:51 +0000
-Message-ID: <148170.c984281305@nixpkgs.nixlore.dev>
-In-Reply-To: <148170@nixpkgs.nixlore.dev>
-References: <148170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4: 2020.1.2007551 -> 2020.1.2179737
+Date: Thu, 02 Dec 2021 04:28:51 +0000
+Message-ID: <148241.rc760753971@nixpkgs.nixlore.dev>
+In-Reply-To: <148241.patch.9bf94fe7f5ff@nixpkgs.nixlore.dev>
+References: <148241@nixpkgs.nixlore.dev> <148241.patch.9bf94fe7f5ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148170#issuecomment-984281305
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148241#discussion_r760753971
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, if there is need to debug beyond checking the build outcome on OfBorg, it would not be «just»
+> diff --git a/pkgs/applications/version-management/p4/default.nix b/pkgs/applications/version-management/p4/default.nix
+> @@ -2,11 +2,11 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "p4";
+> -  version = "2020.1.2007551";
+> +  version = "2020.1.2179737";
+
+I think this should be 2021.1...
