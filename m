@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] snappy: add patch to re-enable RTTI
-Date: Thu, 02 Dec 2021 20:03:41 +0000
-Message-ID: <148272.merged.1638475421@nixpkgs.nixlore.dev>
-In-Reply-To: <148272@nixpkgs.nixlore.dev>
-References: <148272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hasura: 2.0.9 -> 2.0.10
+Date: Thu, 02 Dec 2021 20:07:42 +0000
+Message-ID: <148321.c984962301@nixpkgs.nixlore.dev>
+In-Reply-To: <148321@nixpkgs.nixlore.dev>
+References: <148321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148272
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148321#issuecomment-984962301
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 94724efb7b3acc1cac10b4eb7c00f587175b07a2.
+@Lassulus Thanks! Does it look correct now?
