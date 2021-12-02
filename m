@@ -1,25 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc/manual/release-notes/rl-2111: move highlights introduction
-Date: Thu, 02 Dec 2021 21:10:47 +0000
-Message-ID: <148307.c985003732@nixpkgs.nixlore.dev>
-In-Reply-To: <148307@nixpkgs.nixlore.dev>
-References: <148307@nixpkgs.nixlore.dev>
+Subject: Add `boot.loader.grub.systemEntryFlags`
+Date: Thu, 02 Dec 2021 21:11:15 +0000
+Message-ID: <148334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148307#issuecomment-985003732
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148334
+X-GitHub-Login: viniciusmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+## Issue description
+I can't see a way to customize the entry flags of the generated grub configuration. This can be useful for things such as setting a class to the NixOS system (useful for theming) and others. I think something such as `boot.loader.grub.systemEntryFlags` could be added which is interpolated inside the entry flags of the NixOS system.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-148307-to-release-21.11 origin/release-21.11
-cd .worktree/backport-148307-to-release-21.11
-git checkout -b backport-148307-to-release-21.11
-ancref=$(git merge-base 80c7745b4e8fae6e533475208fe947b0bcae3cdf 34d4676e9d9d8778523235e52b9e9c5bd1f8d6d9)
-git cherry-pick -x $ancref..34d4676e9d9d8778523235e52b9e9c5bd1f8d6d9
+
+### Steps to reproduce
+Try to add a class to the generated NixOS entry inside grub config.
+
+Related issue: https://github.com/NixOS/nixpkgs/pull/122481
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.4, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148334
