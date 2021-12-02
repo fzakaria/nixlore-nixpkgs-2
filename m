@@ -1,15 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: Add store dependencies of the customization layer
+Subject: [PATCH 0/1] [Backport release-21.11] babashka: 0.6.7 -> 0.6.8
 Date: Thu, 02 Dec 2021 23:20:44 +0000
-Message-ID: <148341.merged.1638487244@nixpkgs.nixlore.dev>
-In-Reply-To: <148341@nixpkgs.nixlore.dev>
-References: <148341@nixpkgs.nixlore.dev>
+Message-ID: <148356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148341
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148356
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66c19d856bb4eece4dce7f35787126dd67274acd.
+Bot-based backport to `release-21.11`, triggered by a label in #148324.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148356
+base-commit: dc6b93f729ddd8cc1222279162ef05ec7eee80e7
