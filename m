@@ -1,17 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-serve: fix NIX_SECRET_KEY_FILE
-Date: Thu, 02 Dec 2021 14:55:09 +0000
-Message-ID: <148201.c984702254@nixpkgs.nixlore.dev>
-In-Reply-To: <148201@nixpkgs.nixlore.dev>
-References: <148201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipman: 1.6.0 -> 1.6.1
+Date: Thu, 02 Dec 2021 15:04:41 +0000
+Message-ID: <148261.merged.1638457481@nixpkgs.nixlore.dev>
+In-Reply-To: <148261@nixpkgs.nixlore.dev>
+References: <148261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148201#issuecomment-984702254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148261
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the test fails with `vm-test-run-nix-ssh-serve> client # error: experimental Nix feature 'nix-command' is disabled; use '--extra-experimental-features nix-command' to override`
-
-I cannot reproduce this error locally, can you?
+Merged into master as 673d497d2c1e7b30f938e9d5443a8193c81354fa.
