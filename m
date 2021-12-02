@@ -1,57 +1,71 @@
 From: "Tom Prince" <tom.prince@private.storage>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Fix some places where python2 packages fail to evaluate.
-Date: Thu, 02 Dec 2021 20:57:34 +0000
-Message-ID: <148328.patch.56e3264363a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Move where a couple of existing packages are disabled on python2.
+Date: Thu, 02 Dec 2021 20:57:35 +0000
+Message-ID: <148328.patch.7190813dbfbe@nixpkgs.nixlore.dev>
 In-Reply-To: <148328@nixpkgs.nixlore.dev>
 References: <148328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148328/commits/56e3264363a229c347fbdc1f2c4f6b78ac5f6d32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148328/commits/7190813dbfbe3be177cda7355a833e049d6e0425
 X-GitHub-Login: tomprince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I unfortunately still depend on some python2 packages. It appears
-that these two packages fail to evaluate, in a way that `tryEval`
-doesn't catch. This changes them to be explicitly disabled there.
+This moves where the package are disabled to `pkgs/top-level/python2-packages.nix`.
 ---
- pkgs/top-level/python-packages.nix  | 2 ++
- pkgs/top-level/python2-packages.nix | 4 +++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix  | 8 ++++----
+ pkgs/top-level/python2-packages.nix | 4 ++++
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6fa682290567..3de47e316323 100644
+index 3de47e316323..ac55da27bd35 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -537,6 +537,8 @@ in {
+@@ -5409,10 +5409,10 @@ in {
  
-   appdirs = callPackage ../development/python-modules/appdirs { };
+   opentracing = callPackage ../development/python-modules/opentracing { };
  
-+  appleseed = toPythonModule (pkgs.appleseed.override { python3 = self.python; });
-+
-   applicationinsights = callPackage ../development/python-modules/applicationinsights { };
+-  openvino = disabledIf isPy27 (toPythonModule (pkgs.openvino.override {
++  openvino = toPythonModule (pkgs.openvino.override {
+     inherit (self) python;
+     enablePython = true;
+-  }));
++  });
  
-   appnope = callPackage ../development/python-modules/appnope { };
+   openwebifpy = callPackage ../development/python-modules/openwebifpy { };
+ 
+@@ -8146,9 +8146,9 @@ in {
+ 
+   recaptcha_client = callPackage ../development/python-modules/recaptcha_client { };
+ 
+-  recoll = disabledIf (!isPy3k) (toPythonModule (pkgs.recoll.override {
++  recoll = toPythonModule (pkgs.recoll.override {
+     python3Packages = self;
+-  }));
++  });
+ 
+   recommonmark = callPackage ../development/python-modules/recommonmark { };
+ 
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index d96d5a4252f7..3a572d399bbd 100644
+index 3a572d399bbd..6e44e480e50e 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -12,7 +12,7 @@ with self; with super; {
-     inherit (pkgs) antlr4;
-   };
+@@ -378,6 +378,8 @@ with self; with super; {
  
--  appleseed = toPythonModule (pkgs.appleseed.override { inherit (self) python; });
-+  appleseed = disabled super.appleseed;
+   openpyxl = callPackage ../development/python-modules/openpyxl/2.nix { };
  
-   application = callPackage ../development/python-modules/application { };
- 
-@@ -623,6 +623,8 @@ with self; with super; {
- 
-   tarman = callPackage ../development/python-modules/tarman { };
- 
-+  tensorflow-bin = disabled super.tensorflow-bin;
++  openvino = disabled super.openvino;
 +
-   thumbor = callPackage ../development/python-modules/thumbor { };
+   openwrt-luci-rpc = disabled super.openwrt-luci-rpc;
  
-   tmdb3 = callPackage ../development/python-modules/tmdb3 { };
+   opt-einsum = callPackage ../development/python-modules/opt-einsum/2.nix { };
+@@ -527,6 +529,8 @@ with self; with super; {
+ 
+   remotecv = callPackage ../development/python-modules/remotecv { };
+ 
++  recoll = disabled super.recoll;
++
+   rhpl = callPackage ../development/python-modules/rhpl { };
+ 
+   rivet = disabled super.rivet;
