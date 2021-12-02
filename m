@@ -1,84 +1,90 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] lib/modules: Pass legacy args argument along through extendModules
-Date: Thu, 02 Dec 2021 18:32:30 +0000
-Message-ID: <148315.patch.b37f099ae7fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/eval-config: Avoid evalModules args and check parameters
+Date: Thu, 02 Dec 2021 18:32:31 +0000
+Message-ID: <148315.patch.59c4a35aabbb@nixpkgs.nixlore.dev>
 In-Reply-To: <148315@nixpkgs.nixlore.dev>
 References: <148315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148315/commits/b37f099ae7fa01e263530754b8e23bcc8730f221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148315/commits/59c4a35aabbb69233a252638a63ae8f3dff3401c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 25 +++++++++++++++++++++----
- 1 file changed, 21 insertions(+), 4 deletions(-)
+ nixos/lib/eval-config.nix | 38 +++++++++++++++++++++++++++-----------
+ 1 file changed, 27 insertions(+), 11 deletions(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 2468b6fbdd22..b9f1b6359753 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -101,9 +101,26 @@ rec {
-                   check ? true
-                 }:
-     let
-+      legacyModules =
-+        optional (evalModulesArgs?args) {
-+          config = {
-+            _module.args = args;
-+          };
-+        }
-+        ++ optional (evalModulesArgs?check) {
-+          config = {
-+            _module.check = mkDefault check;
-+          };
-+        };
-+      regularModules = modules ++ legacyModules;
+diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
+index 74b52daa3c8e..0297ca4bd9d9 100644
+--- a/nixos/lib/eval-config.nix
++++ b/nixos/lib/eval-config.nix
+@@ -8,6 +8,7 @@
+ # as subcomponents (e.g. the container feature, or nixops if network
+ # expressions are ever made modular at the top level) can just use
+ # types.submodule instead of using eval-config.nix
++evalConfigArgs@
+ { # !!! system can be set modularly, would be nice to remove
+   system ? builtins.currentSystem
+ , # !!! is this argument needed any more? The pkgs argument can
+@@ -28,7 +29,7 @@
+                  in if e == "" then [] else [(import e)]
+ }:
+ 
+-let extraArgs_ = extraArgs; pkgs_ = pkgs;
++let pkgs_ = pkgs;
+ in
+ 
+ let
+@@ -51,25 +52,40 @@ let
+     };
+   };
+ 
+-  noUserModules = lib.evalModules {
+-    inherit prefix check;
+-    modules = baseModules ++ extraModules ++ [ pkgsModule ];
+-    args = extraArgs;
++  legacyModules =
++    lib.optional (evalConfigArgs?args) {
++      config = {
++        _module.args = extraArgs;
++      };
++    }
++    ++ lib.optional (evalConfigArgs?check) {
++      config = {
++        _module.check = lib.mkDefault check;
++      };
++    };
++  allUserModules = modules ++ legacyModules;
 +
-       # This internal module declare internal options under the `_module'
-       # attribute.  These options are fragile, as they are used by the
-       # module system to change the interpretation of modules.
-+      #
-+      # When extended with extendModules or moduleType, a fresh instance of
-+      # this module is used, to avoid conflicts and allow chaining of
-+      # extendModules.
-       internalModule = rec {
-         _file = ./modules.nix;
++  noUserModules = lib.evalModules ({
++    inherit prefix;
++    modules = baseModules ++ extraModules ++ [ pkgsModule modulesModule ];
+     specialArgs =
+       { modulesPath = builtins.toString ../modules; } // specialArgs;
+-  };
++  });
  
-@@ -125,7 +142,7 @@ rec {
-           _module.check = mkOption {
-             type = types.bool;
-             internal = true;
--            default = check;
-+            default = true;
-             description = "Whether to check whether all option definitions have matching declarations.";
-           };
+-  # These are the extra arguments passed to every module.  In
+-  # particular, Nixpkgs is passed through the "pkgs" argument.
+-  extraArgs = extraArgs_ // {
+-    inherit noUserModules baseModules extraModules modules;
++  # Extra arguments that are useful for constructing a similar configuration.
++  modulesModule = {
++    config = {
++      _module.args = {
++        inherit noUserModules baseModules extraModules modules;
++      };
++    };
+   };
  
-@@ -151,14 +168,14 @@ rec {
-           _module.args = {
-             inherit extendModules;
-             moduleType = type;
--          } // args;
-+          };
-         };
-       };
+ in rec {
  
-       merged =
-         let collected = collectModules
-           (specialArgs.modulesPath or "")
--          (modules ++ [ internalModule ])
-+          (regularModules ++ [ internalModule ])
-           ({ inherit lib options config specialArgs; } // specialArgs);
-         in mergeModules prefix (reverseList collected);
+   # Merge the option definitions in all modules, forming the full
+   # system configuration.
+-  inherit (noUserModules.extendModules { inherit modules; })
++  inherit (noUserModules.extendModules { modules = allUserModules; })
+     config options _module type;
  
-@@ -222,7 +239,7 @@ rec {
-         prefix ? [],
-         }:
-           evalModules (evalModulesArgs // {
--            modules = evalModulesArgs.modules ++ modules;
-+            modules = regularModules ++ modules;
-             specialArgs = evalModulesArgs.specialArgs or {} // specialArgs;
-             prefix = extendArgs.prefix or evalModulesArgs.prefix;
-           });
+   inherit extraArgs;
