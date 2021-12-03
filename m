@@ -1,23 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault{,bin}: 1.8.4 -> 1.9.0
-Date: Fri, 03 Dec 2021 21:37:55 +0000
-Message-ID: <147588.rc762301564@nixpkgs.nixlore.dev>
-In-Reply-To: <147588.patch.6b973f9d1762@nixpkgs.nixlore.dev>
-References: <147588@nixpkgs.nixlore.dev> <147588.patch.6b973f9d1762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns-admin: fix and add module
+Date: Fri, 03 Dec 2021 21:47:24 +0000
+Message-ID: <147714.c985865109@nixpkgs.nixlore.dev>
+In-Reply-To: <147714@nixpkgs.nixlore.dev>
+References: <147714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147588#discussion_r762301564
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147714#issuecomment-985865109
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/vault-postgresql.nix b/nixos/tests/vault-postgresql.nix
-> @@ -64,6 +64,6 @@ import ./make-test-python.nix ({ pkgs, ... }:
->        machine.wait_for_unit("vault.service")
->        machine.wait_for_open_port(8200)
->        machine.succeed("vault operator init")
-> -      machine.succeed("vault status | grep Sealed | grep true")
-> +      machine.succeed("echo \"$(vault status)\" | grep Sealed | grep true")
+> I added a test for mysql, but that seems to run through fine without chown permissions.
 
-Can we reuse the same method as the `vault` test? https://github.com/NixOS/nixpkgs/commit/cd687af9f4825f82cb7c77456d6ffdf826a44d31
+Aha, my setup required `@chown` because I was making it listen on a Unix socket (`extraArgs = [ "-b" "unix:%t/http.sock" ];`). I added tests for that case [here](https://github.com/zhaofengli/nixpkgs/commit/91858d2985664bad7d374c09d468257ab3cb307f). Could you cherry-pick? If you are testing on that commit, remove `@chown` from the syscall filter to make the test fail.
