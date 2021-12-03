@@ -1,27 +1,26 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genmap: init 1.3.0
-Date: Fri, 03 Dec 2021 19:52:39 +0000
-Message-ID: <148350.rc762204753@nixpkgs.nixlore.dev>
-In-Reply-To: <148350.rc761643044@nixpkgs.nixlore.dev>
-References: <148350@nixpkgs.nixlore.dev> <148350.rc761643044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add daedalus
+Date: Fri, 03 Dec 2021 19:53:54 +0000
+Message-ID: <148354.rc762205446@nixpkgs.nixlore.dev>
+In-Reply-To: <148354.rc761627308@nixpkgs.nixlore.dev>
+References: <148354@nixpkgs.nixlore.dev> <148354.rc761627308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148350#discussion_r762204753
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148354#discussion_r762205446
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/genmap/default.nix b/pkgs/applications/science/biology/genmap/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  nativeBuildInputs = [ cmake ];
+> diff --git a/pkgs/applications/blockchains/daedalus/default.nix b/pkgs/applications/blockchains/daedalus/default.nix
+> @@ -0,0 +1,8 @@
+> +{ fetchFromGitHub, lib }:
 > +
-> +  # disable tests & benchmarks as these attempt to fetch googletest
-> +  # and googlebenchmark via git
-> +  preConfigure = ''
-> +    echo > tests/CMakeLists.txt
-> +    echo > benchmarks/CMakeLists.txt
-> +  '';
+> +(import (fetchFromGitHub {
+> +  owner = "input-output-hk";
+> +  repo = "daedalus";
+> +  rev = "1ae99357a794fb73e78852abc984c3e5cd37d6bf";
+> +  sha256 = "QBYvDDsvLnWx0mv9wCLtM0RkUEaSuGFXnimR0v+ciFI=";
+> +}) { }).daedalus
 
-Patched, all tests passing.
+Look at the ofborg failure, IFD isn't allowed because it dramatically increases evaluation time
