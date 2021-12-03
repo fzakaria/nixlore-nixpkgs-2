@@ -1,44 +1,53 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python/update-python-libraries: enable updates when file contains many pnames
-Date: Fri, 03 Dec 2021 18:04:50 +0000
-Message-ID: <148489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python/update-python-libraries: enable updates when file contains many pnames
+Date: Fri, 03 Dec 2021 18:04:51 +0000
+Message-ID: <148489.patch.3fc5b613e8b9@nixpkgs.nixlore.dev>
+In-Reply-To: <148489@nixpkgs.nixlore.dev>
+References: <148489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148489/commits/3fc5b613e8b963499f6450044e7c51690d0c9387
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed that #148435 should have been included in the last python-unstable round.
-
-Turns out that the update logic doesn't like it when the fetcher also defines a pname.
-
-Also, enabled usage of `hash` in a fetcher.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148489
-base-commit: a3f918d3400e817e77685287103da3de8d7b7343
+ .../update-python-libraries.py                  | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+index d3642592ae43..b27204c16245 100755
+--- a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
++++ b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+@@ -309,8 +309,8 @@ def _update_package(path, target):
+     with open(path, 'r') as f:
+         text = f.read()
+ 
+-    # Determine pname.
+-    pname = _get_unique_value('pname', text)
++    # Determine pname. Many files have more than one pname
++    pnames = _get_values('pname', text)
+ 
+     # Determine version.
+     version = _get_unique_value('version', text)
+@@ -320,7 +320,18 @@ def _update_package(path, target):
+ 
+     extension = _determine_extension(text, fetcher)
+ 
+-    new_version, new_sha256, prefix = FETCHERS[fetcher](pname, extension, version, target)
++    # Attempt a fetch using each pname, e.g. backports-zoneinfo vs backports.zoneinfo
++    successful_fetch = False
++    for pname in pnames:
++        try:
++            new_version, new_sha256, prefix = FETCHERS[fetcher](pname, extension, version, target)
++            successful_fetch = True
++            break
++        except ValueError:
++            continue
++
++    if not successful_fetch:
++        raise ValueError(f"Unable to find correct package using these pnames: {pnames}")
+ 
+     if new_version == version:
+         logging.info("Path {}: no update available for {}.".format(path, pname))
