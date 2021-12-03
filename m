@@ -1,41 +1,35 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Chuang Zhu" <chuang@melty.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] image-roll: add desktop entry
-Date: Fri, 03 Dec 2021 17:54:27 +0000
-Message-ID: <148484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] image-roll: add desktop entry
+Date: Fri, 03 Dec 2021 17:54:28 +0000
+Message-ID: <148484.patch.6644e53bd0e9@nixpkgs.nixlore.dev>
+In-Reply-To: <148484@nixpkgs.nixlore.dev>
+References: <148484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148484/commits/6644e53bd0e9c25b100a2f49f4c18f88de6bd603
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add desktop entry and icon for image-roll.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148484
-base-commit: 99c916dd8eef8e63a54defe1eab0b821add4392f
+ pkgs/applications/graphics/image-roll/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/graphics/image-roll/default.nix b/pkgs/applications/graphics/image-roll/default.nix
+index eb5761fbd554..35f766e21bc8 100644
+--- a/pkgs/applications/graphics/image-roll/default.nix
++++ b/pkgs/applications/graphics/image-roll/default.nix
+@@ -24,6 +24,12 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildInputs = [ gtk3 ];
+ 
++  postInstall = ''
++    install -Dm444 src/resources/com.github.weclaw1.ImageRoll.desktop -t $out/share/applications/
++    install -Dm444 src/resources/com.github.weclaw1.ImageRoll.svg -t $out/share/icons/hicolor/scalable/apps/
++    install -Dm444 src/resources/com.github.weclaw1.ImageRoll.metainfo.xml -t $out/share/metainfo/
++  '';
++
+   meta = with lib; {
+     description = "Simple and fast GTK image viewer with basic image manipulation tools";
+     homepage = "https://github.com/weclaw1/image-roll";
