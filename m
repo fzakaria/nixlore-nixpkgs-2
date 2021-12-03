@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.keymap.qwertz: reduce platforms in `tested`
-Date: Fri, 03 Dec 2021 07:37:35 +0000
-Message-ID: <147715.c985282963@nixpkgs.nixlore.dev>
-In-Reply-To: <147715@nixpkgs.nixlore.dev>
-References: <147715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flex: use fetchurl instead of fetchpatch to avoid extra depends
+Date: Fri, 03 Dec 2021 07:59:20 +0000
+Message-ID: <147678.c985293899@nixpkgs.nixlore.dev>
+In-Reply-To: <147678@nixpkgs.nixlore.dev>
+References: <147678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147715#issuecomment-985282963
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147678#issuecomment-985293899
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #148390 for `release-21.05`.
+Squashed patches together.
+
+I had impression people sometimes use github's squash merge feature and thus minor follow-up commits are OK.
