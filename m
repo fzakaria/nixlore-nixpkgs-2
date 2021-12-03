@@ -1,41 +1,31 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] writers.makePythonWriter: disable flake8 checks for Python 2
-Date: Fri, 03 Dec 2021 09:58:35 +0000
-Message-ID: <148403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python2Packages.flake8: disable since flake8 v4 dropped Python 2 support
+Date: Fri, 03 Dec 2021 09:58:36 +0000
+Message-ID: <148403.patch.138c3b581627@nixpkgs.nixlore.dev>
+In-Reply-To: <148403@nixpkgs.nixlore.dev>
+References: <148403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148403/commits/138c3b581627430e5ebd448da20a2ca23523246f
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Flake8 dropped support for Python 2 starting with version 4. Script writers like writePython2/writePython2Bin checks fail due to that incompatibility.
-
-###### Things done
-Disabled flake8 for Python 2, disabled flake8 check for generated Python 2 scripts.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148403
-base-commit: bba15d728c23842e27afd7144277d5c38e419454
+ pkgs/development/python-modules/flake8/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/flake8/default.nix b/pkgs/development/python-modules/flake8/default.nix
+index 7f51cd2703c4..c707cb3caaa1 100644
+--- a/pkgs/development/python-modules/flake8/default.nix
++++ b/pkgs/development/python-modules/flake8/default.nix
+@@ -51,6 +51,8 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabled = pythonOlder "3.6";
++
+   meta = with lib; {
+     description = "Flake8 is a wrapper around pyflakes, pycodestyle and mccabe.";
+     homepage = "https://github.com/pycqa/flake8";
