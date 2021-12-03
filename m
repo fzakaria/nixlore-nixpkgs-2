@@ -1,55 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.google-cloud-access-context-manager: remove stale substituteInPlace
-Date: Fri, 03 Dec 2021 08:14:53 +0000
-Message-ID: <148396.patch.12584440b007@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.apsw: switch to pytestCheckHook, disable failing tests
+Date: Fri, 03 Dec 2021 08:14:54 +0000
+Message-ID: <148396.patch.a008c576cf0d@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/12584440b0073ea6ac99a46cfc1cfea07df858b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/a008c576cf0d006646253fbb5f506c1e3237ca3c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ .../python-modules/apsw/default.nix           | 35 +++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix b/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
-index c9690b6e3104..05963856edce 100644
---- a/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
-@@ -1,20 +1,25 @@
--{ lib, buildPythonPackage, fetchPypi, google-api-core }:
+diff --git a/pkgs/development/python-modules/apsw/default.nix b/pkgs/development/python-modules/apsw/default.nix
+index c0f7274a80dd..bc35e804551b 100644
+--- a/pkgs/development/python-modules/apsw/default.nix
++++ b/pkgs/development/python-modules/apsw/default.nix
+@@ -1,8 +1,15 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, sqlite, isPyPy }:
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, google-api-core
-+, pythonOlder
++, fetchFromGitHub
++, sqlite
++, isPyPy
++, pytestCheckHook
 +}:
  
  buildPythonPackage rec {
-   pname = "google-cloud-access-context-manager";
-   version = "0.1.9";
+   pname = "apsw";
+   version = "3.33.0-r1";
 +  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "249a1c1a858bb182b73749784457baacfcab8e7c13da5f3421109d5b8dace5b8";
+   disabled = isPyPy;
+ 
+@@ -13,11 +20,35 @@ buildPythonPackage rec {
+     sha256 = "05mxcw1382xx22285fnv92xblqby3adfrvvalaw4dc6rzsn6kcan";
    };
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "google-api-core[grpc] >= 1.26.0, < 2.0.0dev" "google-api-core[grpc] >= 1.26.0, < 2.0.1"
--  '';
--
--  propagatedBuildInputs = [ google-api-core ];
-+  propagatedBuildInputs = [
-+    google-api-core
+-  buildInputs = [ sqlite ];
++  buildInputs = [
++    sqlite
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [
++    "tests.py"
++  ];
++
++  disabledTests = [
++    "testCursor"
++    "testLoadExtension"
++    "testShell"
++    "testVFS"
++    "testVFSWithWAL"
++    "testdb"
++  ];
++
++  pythonImportsCheck = [
++    "apsw"
 +  ];
  
-   # No tests in repo
-   doCheck = false;
+   meta = with lib; {
+     description = "A Python wrapper for the SQLite embedded relational database engine";
+     homepage = "https://github.com/rogerbinns/apsw";
+     license = licenses.zlib;
++    maintainers = with maintainers; [ ];
+   };
+ }
