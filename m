@@ -1,12 +1,12 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arduino: use buildFHSUserEnv to support compilation of boards
-Date: Fri, 03 Dec 2021 23:56:46 +0000
-Message-ID: <144772.rc762350023@nixpkgs.nixlore.dev>
-In-Reply-To: <144772.patch.5e4c4fe76ed6@nixpkgs.nixlore.dev>
-References: <144772@nixpkgs.nixlore.dev> <144772.patch.5e4c4fe76ed6@nixpkgs.nixlore.dev>
+Date: Fri, 03 Dec 2021 23:58:16 +0000
+Message-ID: <144772.rc762350385@nixpkgs.nixlore.dev>
+In-Reply-To: <144772.rc762350023@nixpkgs.nixlore.dev>
+References: <144772@nixpkgs.nixlore.dev> <144772.rc762350023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144772#discussion_r762350023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144772#discussion_r762350385
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ncurses
 > +      arduino-core-unwrapped
 
-currently there is a problem with the package `arduino` from "all-packages.nix":
-`arduino = arduino-core.override { withGui = true; };`
-it used to result into the package `arduino-1.8.16` and now results into `arduino-core-1.8.16` which could be weird to debug, because `arduino-core` is another package.
+same problem with the parameter: `withTeensyduino` as for `withGui`. The package `arduino-core-unwrapped` will always be the same, but should be a different one for each package.
