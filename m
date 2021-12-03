@@ -1,23 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.validators: remove superfluous dependencies
-Date: Fri, 03 Dec 2021 08:08:44 +0000
-Message-ID: <148379.r822354344@nixpkgs.nixlore.dev>
-In-Reply-To: <148379@nixpkgs.nixlore.dev>
-References: <148379@nixpkgs.nixlore.dev>
+Subject: package-request: WARP Desktop Client
+Date: Fri, 03 Dec 2021 08:10:49 +0000
+Message-ID: <148395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148379#pullrequestreview-822354344
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148395
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+An official Desktop Client for WARP was recently released by Cloudflare but is only for Debian and CentOS based distros.
 
-LGTM
+**Metadata**
+* homepage URL: https://pkg.cloudflareclient.com/
+* license: Unfree
+* platforms: linux
 
-Result of nixpkgs-review pr 148379 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- python3Packages.validators
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148395
