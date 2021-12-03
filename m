@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.config.allowUnfreePredicate does not work with flakes
-Date: Sat, 20 Nov 2021 18:19:27 +0000
-Message-ID: <118115.c974690567@nixpkgs.nixlore.dev>
-In-Reply-To: <118115@nixpkgs.nixlore.dev>
-References: <118115@nixpkgs.nixlore.dev>
+Subject: Re: Backport Darwin TBD Fixes to 20.09
+Date: Fri, 03 Dec 2021 03:23:20 +0000
+Message-ID: <118103.closed.1638501800@nixpkgs.nixlore.dev>
+In-Reply-To: <118103@nixpkgs.nixlore.dev>
+References: <118103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118115#issuecomment-974690567
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118103
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-config-in-flakes-crash-on-impure-nix/16178/1
+Closed.
