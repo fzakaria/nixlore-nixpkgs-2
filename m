@@ -1,126 +1,76 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] libunwind: 1.4.0 -> 1.6.2
-Date: Fri, 03 Dec 2021 08:15:51 +0000
-Message-ID: <148396.patch.8169ad8838ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.prompt-toolkit: 3.0.19 -> 3.0.22
+Date: Fri, 03 Dec 2021 08:15:52 +0000
+Message-ID: <148396.patch.35e41e6f89ff@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/8169ad8838ceb9f7a9a5315d72f456057b4923aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/35e41e6f89ffc4e8f69d1dcecab035787c2eca09
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libunwind/backtrace-only-with-glibc.patch | 45 -------------------
- .../libraries/libunwind/default.nix           | 18 ++------
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 5 insertions(+), 60 deletions(-)
- delete mode 100644 pkgs/development/libraries/libunwind/backtrace-only-with-glibc.patch
+ .../python-modules/prompt-toolkit/default.nix | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libunwind/backtrace-only-with-glibc.patch b/pkgs/development/libraries/libunwind/backtrace-only-with-glibc.patch
-deleted file mode 100644
-index 5fcaa72c0c01..000000000000
---- a/pkgs/development/libraries/libunwind/backtrace-only-with-glibc.patch
-+++ /dev/null
-@@ -1,45 +0,0 @@
--From 04437142399662b576bd55a85485c6dcc14d0812 Mon Sep 17 00:00:00 2001
--From: Khem Raj <raj.khem at gmail.com>
--Date: Thu, 31 Dec 2015 06:44:07 +0000
--Subject: [PATCH] backtrace: Use only with glibc and uclibc
--
--backtrace API is glibc specific not linux specific
--so make it behave so.
--
--Signed-off-by: Khem Raj <raj.khem at gmail.com>
-----
--Upstream-Status: Pending
--
-- tests/test-coredump-unwind.c | 4 +++-
-- 1 file changed, 3 insertions(+), 1 deletion(-)
--
--diff --git a/tests/test-coredump-unwind.c b/tests/test-coredump-unwind.c
--index 5254708..8767b42 100644
----- a/tests/test-coredump-unwind.c
--+++ b/tests/test-coredump-unwind.c
--@@ -57,7 +57,9 @@
-- #include <grp.h>
-- 
-- /* For SIGSEGV handler code */
--+#ifdef __GLIBC__
-- #include <execinfo.h>
--+#endif
-- #include <sys/ucontext.h>
-- 
-- #include <libunwind-coredump.h>
--@@ -238,11 +240,11 @@ void handle_sigsegv(int sig, siginfo_t *info, void *ucontext)
-- 			ip);
-- 
--   {
--+#ifdef __GLIBC__
--     /* glibc extension */
--     void *array[50];
--     int size;
--     size = backtrace(array, 50);
---#ifdef __linux__
--     backtrace_symbols_fd(array, size, 2);
-- #endif
--   }
---- 
--2.6.4
--
-diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-index 643752da1dc5..4e0fe9a4aa8d 100644
---- a/pkgs/development/libraries/libunwind/default.nix
-+++ b/pkgs/development/libraries/libunwind/default.nix
-@@ -1,24 +1,14 @@
--{ stdenv, lib, fetchurl, fetchpatch, autoreconfHook, xz, coreutils }:
-+{ stdenv, lib, fetchurl, autoreconfHook, xz, coreutils }:
+diff --git a/pkgs/development/python-modules/prompt-toolkit/default.nix b/pkgs/development/python-modules/prompt-toolkit/default.nix
+index 9aed0211a956..ae67d3d556dc 100644
+--- a/pkgs/development/python-modules/prompt-toolkit/default.nix
++++ b/pkgs/development/python-modules/prompt-toolkit/default.nix
+@@ -2,28 +2,39 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pytestCheckHook
+-, six
++, pythonOlder
+ , wcwidth
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libunwind";
--  version = "1.4.0";
-+  version = "1.6.2";
+ buildPythonPackage rec {
+   pname = "prompt-toolkit";
+-  version = "3.0.19";
++  version = "3.0.22";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
  
-   src = fetchurl {
-     url = "mirror://savannah/libunwind/${pname}-${version}.tar.gz";
--    sha256 = "0dc46flppifrv2z0mrdqi60165ghxm1wk0g47vcbyzjdplqwjnfz";
-+    sha256 = "sha256-SmrsZmmR+0XQiJxErt6K1usQgHHDVU/N/2cfnJR5SXY=";
+   src = fetchPypi {
+     pname = "prompt_toolkit";
+     inherit version;
+-    sha256 = "08360ee3a3148bdb5163621709ee322ec34fc4375099afa4bbf751e9b7b7fa4f";
++    sha256 = "sha256-RJ8zPdEgvQH10paozhRSEUujpx+ucojS8K4skYdk+nI=";
    };
  
--  patches = [
--    ./backtrace-only-with-glibc.patch
--
--    (fetchpatch {
--      # upstream build fix against -fno-common compilers like >=gcc-10
--      url = "https://github.com/libunwind/libunwind/commit/29e17d8d2ccbca07c423e3089a6d5ae8a1c9cb6e.patch";
--      sha256 = "1angwfq6h0jskg6zx8g6w9min38g5mgmrcbppcy5hqn59cgsxbw0";
--    })
--  ];
--
-   postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
-     substituteInPlace configure.ac --replace "-lgcc_s" "-lgcc_eh"
-   '';
-@@ -46,7 +36,7 @@ stdenv.mkDerivation rec {
-     description = "A portable and efficient API to determine the call-chain of a program";
-     maintainers = with maintainers; [ orivej ];
-     platforms = platforms.linux;
--    badPlatforms = [ "riscv32-linux" "riscv64-linux" ];
-+    badPlatforms = [ "riscv32-linux" ];
-     license = licenses.mit;
+-  propagatedBuildInputs = [ six wcwidth ];
++  propagatedBuildInputs = [
++    wcwidth
++  ];
+ 
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+   disabledTests = [
+     "test_pathcompleter_can_expanduser"
+   ];
+ 
++  pythonImportsCheck = [
++    "prompt_toolkit"
++  ];
++
+   meta = with lib; {
+     description = "Python library for building powerful interactive command lines";
+     longDescription = ''
+@@ -33,7 +44,7 @@ buildPythonPackage rec {
+       with a nice interactive Python shell (called ptpython) built on top.
+     '';
+     homepage = "https://github.com/jonathanslenders/python-prompt-toolkit";
+-    maintainers = with maintainers; [ ];
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ ];
    };
  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca17856aad3e..3844f0f8731c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18427,7 +18427,7 @@ with pkgs;
- 
-   libunwind =
-     if stdenv.isDarwin then darwin.libunwind
--    else if stdenv.hostPlatform.isRiscV then llvmPackages_latest.libunwind
-+    else if stdenv.hostPlatform.system == "riscv32-linux" then llvmPackages_latest.libunwind
-     else callPackage ../development/libraries/libunwind { };
- 
-   libuv = callPackage ../development/libraries/libuv {
