@@ -1,19 +1,17 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trouble running waydroid
-Date: Fri, 03 Dec 2021 22:24:33 +0000
-Message-ID: <147596.c985883436@nixpkgs.nixlore.dev>
-In-Reply-To: <147596@nixpkgs.nixlore.dev>
-References: <147596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns-admin: fix and add module
+Date: Fri, 03 Dec 2021 22:39:34 +0000
+Message-ID: <147714.c985889827@nixpkgs.nixlore.dev>
+In-Reply-To: <147714@nixpkgs.nixlore.dev>
+References: <147714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147596#issuecomment-985883436
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147714#issuecomment-985889827
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone sees `Failed to add service waydroidhardware:` in the output of `waydroid container start`, it's likely due to a bad/missing `/etc/gbinder.d/waydroid.conf`. As a solution you can set `virtualisation.waydroid.enable = true;`
+Oh right, there is another thing which would be nice to add. Could you add an option `secretKeyFile` which requires the user to either specify a path to a file that contains the secret key (and inject a line to read the file in the config), or `null` if they intend to specify `SECRET_KEY` manually themselves.
 
-If Waydroid complains about `/dev/binder` missing, it's likely due to bad modprobe paramters, it can be fixed by setting: `boot.kernelModules = [ "binder_linux" ];  boot.kernelPackages = pkgs.linuxPackages_xanmod;` until #145768 gets into nixos-unstable.
-
-If `waydroid show-full-ui` does not display anything, it might be due to a GPU problem, in that case you could enable software rendering: https://wiki.archlinux.org/title/Waydroid#GPU_Requirements.
+This is important because if a `SECRET_KEY` is not specified, powerdns-admin will still start but with [the default key](https://github.com/ngoduykhanh/PowerDNS-Admin/blob/701a442d126ebd816d2a9728dba5d3a306ba0efb/powerdnsadmin/default_config.py) which allows anyone to trivially spoof a session. The README didn't even mention this [until someone sent a PR](https://github.com/ngoduykhanh/PowerDNS-Admin/pull/931) earlier this year. We need to make this explicit so users can't accidentally spin up an insecure instance.
