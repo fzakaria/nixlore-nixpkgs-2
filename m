@@ -1,52 +1,41 @@
-From: "Michcioperz" <Michcioperz@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/ddclient: fewer passwords are supported in 21.11 than in 21.05
-Date: Fri, 03 Dec 2021 09:53:51 +0000
-Message-ID: <148402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] writers.makePythonWriter: disable flake8 checks for Python 2
+Date: Fri, 03 Dec 2021 09:58:35 +0000
+Message-ID: <148403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148402
-X-GitHub-Login: Michcioperz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148403
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I was using ddclient with a strong randomly generated password and I migrated it to a passwordFile as part of the 21.11 upgrade. Ddclient didn't start after the upgrade.
+###### Motivation for this change
+Flake8 dropped support for Python 2 starting with version 4. Script writers like writePython2/writePython2Bin checks fail due to that incompatibility.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Configure `services.ddclient` with `passwordFile` pointing at a file containing characters such as `/` followed by characters that aren't valid options for sed's s command such as `o`.
-2. Rebuild.
-3. Sed in prestart script of ddclient should choke on unknown option for s command.
+###### Things done
+Disabled flake8 for Python 2, disabled flake8 check for generated Python 2 scripts.
 
-### Expected behavior
-Ddclient starts despite non-alphanumeric chars in the passwordFile.
-
-### Notify maintainers
-I don't know how to check maintainers for a module but I see @felschr did #143705
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[michcioperz@allison:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 5.10.81, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.333896.a640d8394f3, nixos-21.05-21.05.4394.2553aee74fe, unstable-22.05pre335103.6daa4a5c045"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-- ddclient
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/148402
+GitHub: https://github.com/NixOS/nixpkgs/pull/148403
+base-commit: bba15d728c23842e27afd7144277d5c38e419454
