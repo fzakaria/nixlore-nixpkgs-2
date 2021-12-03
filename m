@@ -1,29 +1,43 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-msrv: 0.4.0 -> 0.12.0
-Date: Fri, 03 Dec 2021 10:52:05 +0000
-Message-ID: <148407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-msrv: 0.4.0 -> 0.12.0
+Date: Fri, 03 Dec 2021 10:52:06 +0000
+Message-ID: <148407.patch.962d5c8e0632@nixpkgs.nixlore.dev>
+In-Reply-To: <148407@nixpkgs.nixlore.dev>
+References: <148407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148407/commits/962d5c8e0632b294504895e72f0e198dfad92f71
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148407
-base-commit: 7fff1e9c0c77a22c83504bf9ba63c3c949bd66f0
+ pkgs/development/tools/rust/cargo-msrv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-msrv/default.nix b/pkgs/development/tools/rust/cargo-msrv/default.nix
+index 32ce1464f82b..6a1b3876a690 100644
+--- a/pkgs/development/tools/rust/cargo-msrv/default.nix
++++ b/pkgs/development/tools/rust/cargo-msrv/default.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-msrv";
+-  version = "0.4.0";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "foresterre";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1ynv5d2rxlc1gzq93v8qjyl5063w7q42g9m95250yh2lmf9hdj5i";
++    sha256 = "sha256-zc6jJqG7OGqfsPnb3VeKmEnz8AL2p1wHqgDvHQC5OX8=";
+   };
+ 
+-  cargoSha256 = "03rphdps17gzcmf8n5w14x5i5rjnfznsl150s3cz5vzhbmnlpszf";
++  cargoSha256 = "sha256-SjgYkDDe11SVN6rRZTi/fYB8CgYhu2kfSXrIyimlhkk=";
+ 
+   passthru = {
+     updateScript = nix-update-script {
