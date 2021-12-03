@@ -1,15 +1,56 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to build gcc9.4 due to signal 11 (Segmentation fault)
-Date: Fri, 03 Dec 2021 09:02:53 +0000
-Message-ID: <148391.c985333664@nixpkgs.nixlore.dev>
-In-Reply-To: <148391@nixpkgs.nixlore.dev>
-References: <148391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.minio: 7.1.1 -> 7.1.2
+Date: Fri, 03 Dec 2021 09:10:52 +0000
+Message-ID: <148398.c985339682@nixpkgs.nixlore.dev>
+In-Reply-To: <148398@nixpkgs.nixlore.dev>
+References: <148398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148391#issuecomment-985333664
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148398#issuecomment-985339682
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, OK.  I don't know being a segfault doesn't give much information by itself.  Probably a bug in gcc or some of the build tools.  Or something else, e.g. a zen CPU bug also used to cause segfaults in gcc build for me IIRC.
+Result of `nixpkgs-review pr 148398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python38Packages.rl-coach
+- python39Packages.rl-coach
+
+  1 package failed to build:
+
+- home-assistant
+
+  29 packages built:
+
+- python38Packages.karton-asciimagic
+- python38Packages.karton-autoit-ripper
+- python38Packages.karton-classifier
+- python38Packages.karton-config-extractor
+- python38Packages.karton-core
+- python38Packages.karton-dashboard
+- python38Packages.karton-mwdb-reporter
+- python38Packages.karton-yaramatcher
+- python38Packages.minio
+- python39Packages.karton-asciimagic
+- python39Packages.karton-autoit-ripper
+- python39Packages.karton-classifier
+- python39Packages.karton-config-extractor
+- python39Packages.karton-core
+- python39Packages.karton-dashboard
+- python39Packages.karton-mwdb-reporter
+- python39Packages.karton-yaramatcher
+- python39Packages.minio
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
