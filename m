@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] f1viewer: init at 2.4.0
-Date: Fri, 03 Dec 2021 04:47:25 +0000
-Message-ID: <148349.r822249283@nixpkgs.nixlore.dev>
-In-Reply-To: <148349@nixpkgs.nixlore.dev>
-References: <148349@nixpkgs.nixlore.dev>
+Subject: Re: esphome seems broken - upload fails - ERROR Running command failed: fileno
+Date: Fri, 03 Dec 2021 04:49:57 +0000
+Message-ID: <148332.c985214458@nixpkgs.nixlore.dev>
+In-Reply-To: <148332@nixpkgs.nixlore.dev>
+References: <148332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148349#pullrequestreview-822249283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148332#issuecomment-985214458
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+fixed by https://github.com/NixOS/nixpkgs/pull/148180
