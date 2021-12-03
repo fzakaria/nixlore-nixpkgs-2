@@ -1,41 +1,48 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gimpPlugins.texturize:_2.2.2017-07-28_=E2=86=92_2.2?= =?utf-8?q?+unstable=3D2021-12-03?=
-Date: Fri, 03 Dec 2021 12:49:56 +0000
-Message-ID: <148430@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gimpPlugins.texturize:_2.2.2017-07-28_=E2=86=92_2.2?= =?utf-8?q?+unstable=3D2021-12-03?=
+Date: Fri, 03 Dec 2021 12:49:57 +0000
+Message-ID: <148430.patch.ce494f547f62@nixpkgs.nixlore.dev>
+In-Reply-To: <148430@nixpkgs.nixlore.dev>
+References: <148430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148430/commits/ce494f547f6287b2ce6dd3fd73cf6e415a8ee644
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 No longer broken, switched to Meson.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148430
-base-commit: c71f061c68ba8ce53471b767d5049cbd0f3d8490
+ .../applications/graphics/gimp/plugins/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
+index 17d87b60fece..fe1afe5b07b6 100644
+--- a/pkgs/applications/graphics/gimp/plugins/default.nix
++++ b/pkgs/applications/graphics/gimp/plugins/default.nix
+@@ -170,15 +170,19 @@ in
+   };
+ 
+   texturize = pluginDerivation {
+-    name = "texturize-2.2.2017-07-28";
++    pname = "texturize";
++    version = "2.2+unstable=2021-12-03";
+     src = fetchFromGitHub {
+       owner = "lmanul";
+       repo = "gimp-texturize";
+-      rev = "de4367f71e40fe6d82387eaee68611a80a87e0e1";
+-      sha256 = "1zzvbczly7k456c0y6s92a1i8ph4ywmbvdl8i4rcc29l4qd2z8fw";
++      rev = "9ceff0d411cda018108e5477320669b8d00d811e";
++      sha256 = "haYS0K3oAPlHtHB8phOCX5/gtWq9uiVQhG5ZhAFX0t0=";
+     };
+-    installPhase = "installPlugin src/texturize";
+-    meta.broken = true; # https://github.com/lmanul/gimp-texturize/issues/1
++    nativeBuildInputs = with pkgs; [
++      meson
++      ninja
++      gettext
++    ];
+   };
+ 
+   waveletSharpen = pluginDerivation {
