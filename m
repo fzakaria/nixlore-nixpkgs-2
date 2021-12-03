@@ -1,20 +1,17 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_*.llvm: fix llvm-config-native with static libs
-Date: Fri, 03 Dec 2021 03:55:12 +0000
-Message-ID: <148367.r822231709@nixpkgs.nixlore.dev>
-In-Reply-To: <148367@nixpkgs.nixlore.dev>
-References: <148367@nixpkgs.nixlore.dev>
+Subject: Re: globalprotect-openconnect package installs wrong version
+Date: Fri, 03 Dec 2021 03:56:21 +0000
+Message-ID: <148378.c985194618@nixpkgs.nixlore.dev>
+In-Reply-To: <148378@nixpkgs.nixlore.dev>
+References: <148378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148367#pullrequestreview-822231709
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148378#issuecomment-985194618
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is the second time I've seen @r-ryantm do this (https://github.com/NixOS/nixpkgs/pull/143302 was the first).
 
-Checked that cross-compilation now works fine in [my LLVM 12 project](https://git.m-labs.hk/M-Labs/nac3/) with this patch, and some LLVM 13 programs (lld, rustc, cargo) are still OK.
-Anything else I should test?
-
-Reviewed-by: sbourdeauducq <sbourdeauducq@users.noreply.github.com>
+CC @Artturin, who merged #143712, as an FYI.
