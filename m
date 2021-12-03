@@ -1,78 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.python-izone: 1.1.6 -> 1.1.8
-Date: Fri, 03 Dec 2021 21:48:51 +0000
-Message-ID: <148522.patch.8ec1af4182c8@nixpkgs.nixlore.dev>
-In-Reply-To: <148522@nixpkgs.nixlore.dev>
-References: <148522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vault-bin: set dontStrip for darwin
+Date: Fri, 03 Dec 2021 21:52:54 +0000
+Message-ID: <148523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148522/commits/8ec1af4182c839abe7e267a80f38e413577339b1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148523
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-izone/default.nix   | 25 ++++++++-----------
- 1 file changed, 10 insertions(+), 15 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/python-izone/default.nix b/pkgs/development/python-modules/python-izone/default.nix
-index 67aa8eb43512..22f541d6712d 100644
---- a/pkgs/development/python-modules/python-izone/default.nix
-+++ b/pkgs/development/python-modules/python-izone/default.nix
-@@ -2,26 +2,25 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
--, fetchpatch
- , aiohttp
- , netifaces
--, asynctest
--, pytest-aiohttp
-+, pytest-aio
-+, pytest-asyncio
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "python-izone";
--  version = "1.1.6";
-+  version = "1.1.8";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "Swamp-Ig";
-     repo = "pizone";
-     rev = "v${version}";
--    sha256 = "sha256-zgE1ccEPSa9nX0SEMN02VEGfnHexk/+jCJe7ugUL5UA=";
-+    sha256 = "sha256-/qPWSTO0PV4lEgwWpgcoBnbUtDUrEVItb4NF9TV2QJU=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -30,18 +29,14 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    asynctest
--    pytest-aiohttp
-+    pytest-aio
-+    pytest-asyncio
-     pytestCheckHook
-   ];
- 
--  patches = [
--    # async_timeout 4.0.0 removes current_task, https://github.com/Swamp-Ig/pizone/pull/15
--    (fetchpatch {
--      name = "remove-current-task.patch";
--      url = "https://github.com/Swamp-Ig/pizone/commit/988998cf009a39938e4ee37079337b0c187977f2.patch";
--      sha256 = "nVCQBMc4ZE7CQsYC986wqvPPyA7zJ/g278jJrpaiAIw=";
--    })
-+  disabledTestPaths = [
-+    # Test are blocking
-+    "tests/test_fullstack.py"
-   ];
- 
-   pythonImportsCheck = [
+immediately errors unless this is set
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148523
+base-commit: f9a1652a858329525c143450db2474ef439cf6c1
