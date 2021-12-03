@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Steven0351" <Steven0351@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/development: rename name to pname&version part 2
-Date: Thu, 02 Dec 2021 22:47:19 +0000
-Message-ID: <145252.c985063365@nixpkgs.nixlore.dev>
-In-Reply-To: <145252@nixpkgs.nixlore.dev>
-References: <145252@nixpkgs.nixlore.dev>
+Subject: Re: A call for Darwin maintainers
+Date: Fri, 03 Dec 2021 02:42:55 +0000
+Message-ID: <145230.c985168428@nixpkgs.nixlore.dev>
+In-Reply-To: <145230@nixpkgs.nixlore.dev>
+References: <145230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145252#issuecomment-985063365
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-985168428
+X-GitHub-Login: Steven0351
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for reaching out, but it is fixed.
+I'm a little late to the party here and new to Nix, but I have both x86_64 (macbook pro) and aarch64 (mac mini) darwin machines and would like to help out.
