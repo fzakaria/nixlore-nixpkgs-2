@@ -1,19 +1,67 @@
-From: "kyren" <kyren@users.noreply.github.com>
+From: "kyren" <kyren@kyju.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] Fix shairport-sync module to create and set an explicit group
-Date: Fri, 03 Dec 2021 14:45:37 +0000
-Message-ID: <148449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix shairport-sync module to create and set an explicit group
+Date: Fri, 03 Dec 2021 14:45:38 +0000
+Message-ID: <148449.patch.8061234cc50e@nixpkgs.nixlore.dev>
+In-Reply-To: <148449@nixpkgs.nixlore.dev>
+References: <148449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148449/commits/8061234cc50e1299d15e8d44a1a1e60fc84ab188
 X-GitHub-Login: kyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backport of https://github.com/NixOS/nixpkgs/pull/148388 for 21.11
-
-I'm not sure if I'm doing this backport PR correctly or not, let me know if I should have done this differently.  The PR for master doesn't apply cleanly to release-21.11 so I don't think it could have been done via the bot?
-
+(cherry picked from commit c23851c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148449
-base-commit: 510df24e58ee33baa43c285809b4723d70aadbc9
+ .../services/networking/shairport-sync.nix     | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/shairport-sync.nix b/nixos/modules/services/networking/shairport-sync.nix
+index ac526c0e9f6f..71d60063af78 100644
+--- a/nixos/modules/services/networking/shairport-sync.nix
++++ b/nixos/modules/services/networking/shairport-sync.nix
+@@ -45,6 +45,15 @@ in
+         '';
+       };
+ 
++      group = mkOption {
++        type = types.str;
++        default = "shairport";
++        description = ''
++          Group account name under which to run shairport-sync. The account
++          will be created.
++        '';
++      };
++
+     };
+ 
+   };
+@@ -58,13 +67,17 @@ in
+     services.avahi.publish.enable = true;
+     services.avahi.publish.userServices = true;
+ 
+-    users.users.${cfg.user} =
+-      { description = "Shairport user";
++    users = {
++      users.${cfg.user} = {
++        description = "Shairport user";
+         isSystemUser = true;
+         createHome = true;
+         home = "/var/lib/shairport-sync";
++        group = cfg.group;
+         extraGroups = [ "audio" ] ++ optional config.hardware.pulseaudio.enable "pulse";
+       };
++      groups.${cfg.group} = {};
++    };
+ 
+     systemd.services.shairport-sync =
+       {
+@@ -73,6 +86,7 @@ in
+         wantedBy = [ "multi-user.target" ];
+         serviceConfig = {
+           User = cfg.user;
++          Group = cfg.group;
+           ExecStart = "${pkgs.shairport-sync}/bin/shairport-sync ${cfg.arguments}";
+           RuntimeDirectory = "shairport-sync";
+         };
