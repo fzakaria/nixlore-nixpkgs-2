@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/prometheus-postfix-exporter: whitelist addr-family `AF_UNIX`
-Date: Fri, 03 Dec 2021 19:39:17 +0000
-Message-ID: <148505.merged.1638560357@nixpkgs.nixlore.dev>
-In-Reply-To: <148505@nixpkgs.nixlore.dev>
-References: <148505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] image-roll: add desktop entry
+Date: Fri, 03 Dec 2021 19:41:33 +0000
+Message-ID: <148484.c985780651@nixpkgs.nixlore.dev>
+In-Reply-To: <148484@nixpkgs.nixlore.dev>
+References: <148484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148505
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148484#issuecomment-985780651
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 7a1e3294472404b5fe1d98f00f1657af4e897bcc.
+Result of `nixpkgs-review pr 148484` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- image-roll
