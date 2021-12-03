@@ -1,75 +1,123 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.pydocstyle: 5.0.2 -> 6.1.1
-Date: Fri, 03 Dec 2021 08:15:39 +0000
-Message-ID: <148396.patch.4217371c1c34@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.pylama: 7.7.1 -> 8.0.6
+Date: Fri, 03 Dec 2021 08:15:40 +0000
+Message-ID: <148396.patch.795894a34718@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/4217371c1c347b6cea7cce26c59ca2b10a0422a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/795894a347183de9a8e1eba5a6267f2b0834559c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/klen/pylama/blob/8.0.6/Changelog
 ---
- .../python-modules/pydocstyle/default.nix     | 31 ++++++++++++-------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ .../python-modules/pylama/default.nix         | 56 +++++++++++++++----
+ .../python-modules/pylama/paths.patch         | 13 +++++
+ 2 files changed, 57 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pylama/paths.patch
 
-diff --git a/pkgs/development/python-modules/pydocstyle/default.nix b/pkgs/development/python-modules/pydocstyle/default.nix
-index 36c61ace8563..0658e1857174 100644
---- a/pkgs/development/python-modules/pydocstyle/default.nix
-+++ b/pkgs/development/python-modules/pydocstyle/default.nix
-@@ -1,33 +1,40 @@
--{ lib, buildPythonPackage, fetchFromGitHub, isPy3k
--, mock
--, pytest
+diff --git a/pkgs/development/python-modules/pylama/default.nix b/pkgs/development/python-modules/pylama/default.nix
+index 1aa96dfe464d..12378cfd72d1 100644
+--- a/pkgs/development/python-modules/pylama/default.nix
++++ b/pkgs/development/python-modules/pylama/default.nix
+@@ -1,34 +1,66 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, eradicate, mccabe, pycodestyle, pydocstyle, pyflakes
+-, pytest, ipdb }:
 +{ lib
 +, buildPythonPackage
-+, isPy3k
 +, fetchFromGitHub
- , snowballstemmer
++, substituteAll
++, git
++, eradicate
++, mccabe
++, mypy
++, pycodestyle
++, pydocstyle
++, pyflakes
++, vulture
 +, pytestCheckHook
- }:
++}:
  
  buildPythonPackage rec {
-   pname = "pydocstyle";
--  version = "5.0.2";
-+  version = "6.1.1";
-   disabled = !isPy3k;
+   pname = "pylama";
+-  version = "7.7.1";
++  version = "8.0.6";
  
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "9bae53ef9c1a431371d6a8dca406816a60d547147b60a4934721898f553b7d8f";
 +  format = "setuptools";
 +
-   src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = pname;
-     rev = version;
--    sha256 = "03z8miyppm2xncrc9yjilwl7z5c5cpv51zha580v64p8sb2l0j7j";
-+    sha256 = "sha256-j0WMD2qKDdMaKG2FxrrM/O7zX4waJ1afaRPRv70djkE=";
++  src = fetchFromGitHub {
++    owner = "klen";
++    repo = "pylama";
++    rev = version;
++    sha256 = "sha256-Olq/CZ/t1wqACoknAKsvdDKnyLZkxRtHokpu33I3trg=";
    };
  
--  propagatedBuildInputs = [ snowballstemmer ];
-+  propagatedBuildInputs = [
-+    snowballstemmer
++  patches = [
++    (substituteAll {
++      src = ./paths.patch;
++      git = "${lib.getBin git}/bin/git";
++    })
 +  ];
++
+   propagatedBuildInputs = [
+     eradicate
+     mccabe
++    mypy
+     pycodestyle
+     pydocstyle
+     pyflakes
++    vulture
+   ];
  
--  checkInputs = [ pytest mock ];
+-  checkInputs = [ pytest ipdb ];
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
  
--  checkPhase = ''
--    # test_integration.py installs packages via pip
--    py.test --cache-clear -vv src/tests -k "not test_integration"
--  '';
-+  disabledTestPaths = [
-+    "src/tests/test_integration.py" # runs pip install
+-  # tries to mess with the file system
+-  doCheck = false;
++  disabledTests = [
++    "test_pylint" # infinite recursion
++    "test_quotes" # FIXME package pylama-quotes
++    "test_radon" # FIXME package radon
++  ];
++
++  pythonImportsCheck = [
++    "pylama.main"
 +  ];
  
    meta = with lib; {
-     description = "Python docstring style checker";
--    homepage = "https://github.com/PyCQA/pydocstyle/";
-+    homepage = "https://github.com/PyCQA/pydocstyle";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dzabraev ];
+     description = "Code audit tool for python";
+     homepage = "https://github.com/klen/pylama";
+-    # ambiguous license declarations: https://github.com/klen/pylama/issues/64
+-    license = [ licenses.lgpl3 ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda ];
    };
+ }
+diff --git a/pkgs/development/python-modules/pylama/paths.patch b/pkgs/development/python-modules/pylama/paths.patch
+new file mode 100644
+index 000000000000..ab6a4719f354
+--- /dev/null
++++ b/pkgs/development/python-modules/pylama/paths.patch
+@@ -0,0 +1,13 @@
++diff --git a/pylama/hook.py b/pylama/hook.py
++index 029c9dc..9f1a9b9 100644
++--- a/pylama/hook.py
+++++ b/pylama/hook.py
++@@ -26,7 +26,7 @@ def run(command: str) -> Tuple[int, List[bytes], List[bytes]]:
++ 
++ def git_hook(error=True):
++     """Run pylama after git commit."""
++-    _, files_modified, _ = run("git diff-index --cached --name-only HEAD")
+++    _, files_modified, _ = run("@git@ diff-index --cached --name-only HEAD")
++ 
++     options = parse_options()
++     setup_logger(options)
