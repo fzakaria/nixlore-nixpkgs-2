@@ -1,27 +1,15 @@
-From: "mathisloge" <mathisloge@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mapnik: 3.1.0 -> unstable-2022-04-14
-Date: Fri, 03 Dec 2021 11:16:48 +0000
-Message-ID: <146039.rc761849849@nixpkgs.nixlore.dev>
-In-Reply-To: <146039.rc753668074@nixpkgs.nixlore.dev>
-References: <146039@nixpkgs.nixlore.dev> <146039.rc753668074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: CONFIG_ASHMEM=y, CONFIG_ANDROID=y
+Date: Fri, 03 Dec 2021 12:00:58 +0000
+Message-ID: <145768.merged.1638532858@nixpkgs.nixlore.dev>
+In-Reply-To: <145768@nixpkgs.nixlore.dev>
+References: <145768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146039#discussion_r761849849
-X-GitHub-Login: mathisloge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145768
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mapnik/cmake-harfbuzz.patch b/pkgs/development/libraries/mapnik/cmake-harfbuzz.patch
-> @@ -0,0 +1,24 @@
-> [...]
-> +-else()
-> +-    # we use our "own" FindHarfBuzz. See https://github.com/mapnik/mapnik/pull/4191#issuecomment-874728157 for more details
-> +-    message(STATUS "Fallback to FindHarfBuzz")
-> +-    mapnik_find_package(HarfBuzz ${HARFBUZZ_MIN_VERSION} REQUIRED COMPONENTS ICU)
-> +-    list(APPEND MAPNIK_OPTIONAL_LIBS HarfBuzz::HarfBuzz HarfBuzz::ICU)
-> +-endif()
-> ++pkg_check_modules(harfbuzz REQUIRED IMPORTED_TARGET harfbuzz)
-> ++list(APPEND MAPNIK_OPTIONAL_LIBS PkgConfig::harfbuzz)
-
-merged. Patch could be removed
+Merged into staging as 0c287b011e07819c5b7249eff94f6f561841ab3b.
