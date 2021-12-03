@@ -1,30 +1,29 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "kyren" <kyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] libxc: fix darwin build
-Date: Fri, 03 Dec 2021 05:47:20 +0000
-Message-ID: <148229.r822273982@nixpkgs.nixlore.dev>
-In-Reply-To: <148229@nixpkgs.nixlore.dev>
-References: <148229@nixpkgs.nixlore.dev>
+Subject: shairport-sync group is unset
+Date: Fri, 03 Dec 2021 05:58:49 +0000
+Message-ID: <148386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148229#pullrequestreview-822273982
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148386
+X-GitHub-Login: kyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+shairport-sync module creates the `shairport-sync` user without a default group, running into https://github.com/NixOS/nixpkgs/pull/133166
 
-Works for me:
+enabling `services.shairport-sync` causes the following error:
 
-Result of `nixpkgs-review pr 148229` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+```
+error:
+       Failed assertions:
+       - users.users.shairport.group is unset. This used to default to
+       nogroup, but this is unsafe. For example you can create a group
+       for this user with:
+       users.users.shairport.group = "shairport";
+       users.groups.shairport = {};
+(use '--show-trace' to show detailed location information)
+```
 
-  2 packages marked as broken and skipped:
-
-- python38Packages.pyscf
-- python39Packages.pyscf
-
-  1 package built:
-
-- libxc
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148386
