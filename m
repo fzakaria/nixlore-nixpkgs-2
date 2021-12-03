@@ -1,19 +1,23 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 0.9.12-1 -> 0.9.14
-Date: Fri, 03 Dec 2021 18:19:28 +0000
-Message-ID: <148345.c985731669@nixpkgs.nixlore.dev>
-In-Reply-To: <148345@nixpkgs.nixlore.dev>
-References: <148345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ddclient: support using forward & backward slash in password
+Date: Fri, 03 Dec 2021 18:20:40 +0000
+Message-ID: <148417.rc762152216@nixpkgs.nixlore.dev>
+In-Reply-To: <148417.patch.f0bd0f3e4c23@nixpkgs.nixlore.dev>
+References: <148417@nixpkgs.nixlore.dev> <148417.patch.f0bd0f3e4c23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148345#issuecomment-985731669
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148417#discussion_r762152216
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 148345` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
+> @@ -31,7 +31,7 @@ let
+>    preStart = ''
+>      install ${configFile} /run/${RuntimeDirectory}/ddclient.conf
+>      ${lib.optionalString (cfg.configFile == null) (if (cfg.passwordFile != null) then ''
+> -      password=$(head -n 1 ${cfg.passwordFile})
+> +      password=$(head -n 1 ${cfg.passwordFile} | sed 's,\\,\\\\,g' | sed 's,/,\\/,g')
 
-  1 package built:
-
-- polkadot
+'printf "%q"' feels like a good idea here.
