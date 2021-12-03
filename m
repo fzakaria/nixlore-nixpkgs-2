@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/options: Warn about options without type
-Date: Tue, 30 Nov 2021 17:57:39 +0000
-Message-ID: <127066.c982880350@nixpkgs.nixlore.dev>
-In-Reply-To: <127066@nixpkgs.nixlore.dev>
-References: <127066@nixpkgs.nixlore.dev>
+Subject: Re: llvm-config-native --libs --link-shared fails because it can't find libLLVM-9.so
+Date: Fri, 03 Dec 2021 01:40:21 +0000
+Message-ID: <127505.c985143621@nixpkgs.nixlore.dev>
+In-Reply-To: <127505@nixpkgs.nixlore.dev>
+References: <127505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127066#issuecomment-982880350
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127505#issuecomment-985143621
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wait, just realized that the force push didn't work, looks like I can't push to this branch.
-
-Pushed it to my own branch: https://github.com/Infinisil/nixpkgs/tree/feat/warn-no-type
+Noticed this is still happening while looking at https://github.com/NixOS/nixpkgs/issues/148117. What's weird to me is that AFAICT the .so file it's looking for is right there alongside the static libs, but it doesn't see it for some reason.
