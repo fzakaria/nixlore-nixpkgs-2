@@ -1,66 +1,81 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.adjusttext: add packaging
-Date: Fri, 03 Dec 2021 08:14:47 +0000
-Message-ID: <148396.patch.7fd5aa824c08@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.avro: switch to pytestCheckHook
+Date: Fri, 03 Dec 2021 08:14:48 +0000
+Message-ID: <148396.patch.9e3234aa9f77@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/7fd5aa824c087f107adf3e78bdfa2b495c0205c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/9e3234aa9f7720f8f3abd18110e18586d457a8c3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/adjusttext/default.nix     | 23 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ .../python-modules/avro/default.nix           | 42 ++++++++++++-------
+ 1 file changed, 28 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/adjusttext/default.nix b/pkgs/development/python-modules/adjusttext/default.nix
-index 82613ffa52aa..9685f5c9969d 100644
---- a/pkgs/development/python-modules/adjusttext/default.nix
-+++ b/pkgs/development/python-modules/adjusttext/default.nix
-@@ -1,13 +1,15 @@
--{ buildPythonPackage
--, numpy
--, matplotlib
+diff --git a/pkgs/development/python-modules/avro/default.nix b/pkgs/development/python-modules/avro/default.nix
+index e85f2e9bf042..d69f009aaf4c 100644
+--- a/pkgs/development/python-modules/avro/default.nix
++++ b/pkgs/development/python-modules/avro/default.nix
+@@ -1,30 +1,44 @@
+-{ lib, buildPythonPackage, isPy3k, fetchPypi, pycodestyle, isort }:
 +{ lib
 +, buildPythonPackage
- , fetchFromGitHub
--, lib
-+, matplotlib
-+, numpy
-+, packaging
- }:
++, pythonOlder
++, fetchPypi
++, typing-extensions
++, pytestCheckHook
++}:
  
  buildPythonPackage rec {
-   pname = "adjusttext";
-   version = "0.7.3";
+   pname = "avro";
+   version = "1.11.0";
 +  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "Phlya";
-@@ -16,12 +18,21 @@ buildPythonPackage rec {
-     sha256 = "02apaznnnmwmrn342f22dj5dldn56gdl9v5qix07ah6kgp9503yw";
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "1206365cc30ad561493f735329857dd078533459cee4e928aec2505f341ce445";
    };
  
--  propagatedBuildInputs = [ matplotlib numpy ];
-+  nativeBuildInputs = [
-+    packaging
+-  patchPhase = ''
+-    # this test requires network access
+-    sed -i 's/test_server_with_path/noop/' avro/test/test_ipc.py
+-  '' + (lib.optionalString isPy3k ''
+-    # these files require twisted, which is not python3 compatible
+-    rm avro/txipc.py
+-    rm avro/test/txsample*
+-  '');
++  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
++    typing-extensions
 +  ];
 +
-+  propagatedBuildInputs = [
-+    matplotlib
-+    numpy
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Requires network access
++    "test_server_with_path"
 +  ];
  
-   # Project has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [ "adjustText" ];
+-  nativeBuildInputs = [ pycodestyle ];
+-  propagatedBuildInputs = [ isort ];
 +  pythonImportsCheck = [
-+    "adjustText"
++    "avro"
 +  ];
  
    meta = with lib; {
-     description = "Iteratively adjust text position in matplotlib plots to minimize overlaps";
+-    description = "A serialization and RPC framework";
+-    homepage = "https://pypi.python.org/pypi/avro/";
++    description = "Python serialization and RPC framework";
++    homepage = "https://github.com/apache/avro";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.zimbatm ];
++    maintainers = with maintainers; [ zimbatm ];
+   };
+ }
