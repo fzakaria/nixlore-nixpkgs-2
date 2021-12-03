@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add daedalus
-Date: Fri, 03 Dec 2021 19:53:54 +0000
-Message-ID: <148354.rc762205446@nixpkgs.nixlore.dev>
+Date: Fri, 03 Dec 2021 19:54:06 +0000
+Message-ID: <148354.rc762205574@nixpkgs.nixlore.dev>
 In-Reply-To: <148354.rc761627308@nixpkgs.nixlore.dev>
 References: <148354@nixpkgs.nixlore.dev> <148354.rc761627308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148354#discussion_r762205446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148354#discussion_r762205574
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  sha256 = "QBYvDDsvLnWx0mv9wCLtM0RkUEaSuGFXnimR0v+ciFI=";
 > +}) { }).daedalus
 
-Look at the ofborg failure, IFD isn't allowed because it dramatically increases evaluation time
+https://gist.github.com/GrahamcOfBorg/9e0d59aac812189ea3f937d94252cfbf
