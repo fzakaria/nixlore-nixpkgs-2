@@ -1,15 +1,15 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bundlerApp is unable to install/build gem from a git source
-Date: Mon, 29 Nov 2021 21:39:13 +0000
-Message-ID: <128223.c982047745@nixpkgs.nixlore.dev>
-In-Reply-To: <128223@nixpkgs.nixlore.dev>
-References: <128223@nixpkgs.nixlore.dev>
+Subject: Re: Freezer, music player, package
+Date: Fri, 03 Dec 2021 17:11:22 +0000
+Message-ID: <128258.c985687268@nixpkgs.nixlore.dev>
+In-Reply-To: <128258@nixpkgs.nixlore.dev>
+References: <128258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128223#issuecomment-982047745
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128258#issuecomment-985687268
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm this, I have the same issue trying to package https://github.com/castwide/readapt
+Package is not maintained anymore as Deezer has patched up. freezer.life points to Namecheap. Closing.
