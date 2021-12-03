@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: allow PRs to skip check [skip editorconfig]
-Date: Fri, 03 Dec 2021 02:54:08 +0000
-Message-ID: <148327.merged.1638500048@nixpkgs.nixlore.dev>
-In-Reply-To: <148327@nixpkgs.nixlore.dev>
-References: <148327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Vala updates 2021-12-02
+Date: Fri, 03 Dec 2021 02:59:02 +0000
+Message-ID: <148372.r822211914@nixpkgs.nixlore.dev>
+In-Reply-To: <148372@nixpkgs.nixlore.dev>
+References: <148372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148327
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148372#pullrequestreview-822211914
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3338bcdc4634d846354b3a24e6b0ad45d3c6a83.
+Approved.
+
+Changes look good, not tested
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
