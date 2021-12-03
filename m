@@ -1,19 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] isync: 1.4.3 -> 1.4.4
-Date: Fri, 03 Dec 2021 14:23:30 +0000
-Message-ID: <148440.c985560777@nixpkgs.nixlore.dev>
-In-Reply-To: <148440@nixpkgs.nixlore.dev>
-References: <148440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.11] linux: CONFIG_ASHMEM=y, CONFIG_ANDROID=y
+Date: Fri, 03 Dec 2021 14:24:49 +0000
+Message-ID: <148442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148440#issuecomment-985560777
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148442
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 148440` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `staging-21.11`, triggered by a label in #145768.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- isync
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148442
+base-commit: c64c17e8380337294309671b4fb34758aac84537
