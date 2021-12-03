@@ -1,15 +1,21 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: add step-ca test
-Date: Thu, 02 Dec 2021 23:54:11 +0000
-Message-ID: <145695.merged.1638489251@nixpkgs.nixlore.dev>
-In-Reply-To: <145695@nixpkgs.nixlore.dev>
-References: <145695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts-cjk: add missing serif font
+Date: Fri, 03 Dec 2021 06:24:15 +0000
+Message-ID: <145767.c985249606@nixpkgs.nixlore.dev>
+In-Reply-To: <145767@nixpkgs.nixlore.dev>
+References: <145767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145695
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145767#issuecomment-985249606
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 559552ea19ccf7bb23a31781d0273492fc600b05.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
