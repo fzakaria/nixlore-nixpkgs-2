@@ -1,31 +1,19 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] k9s: fix for sandbox mode
-Date: Fri, 03 Dec 2021 13:07:36 +0000
-Message-ID: <148433.patch.974271a5e62a@nixpkgs.nixlore.dev>
-In-Reply-To: <148433@nixpkgs.nixlore.dev>
-References: <148433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isync: 1.4.3 -> 1.4.4
+Date: Fri, 03 Dec 2021 13:09:05 +0000
+Message-ID: <148432.c985505675@nixpkgs.nixlore.dev>
+In-Reply-To: <148432@nixpkgs.nixlore.dev>
+References: <148432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148433/commits/974271a5e62ad4bb6cbadfcb193e9ed9c830eac8
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148432#issuecomment-985505675
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k9s/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 148432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
-index e759fa5ec37c..ce3d24facbd8 100644
---- a/pkgs/applications/networking/cluster/k9s/default.nix
-+++ b/pkgs/applications/networking/cluster/k9s/default.nix
-@@ -19,6 +19,8 @@ buildGoModule rec {
- 
-   vendorSha256 = "sha256-v4cd+f2GSE2ad0wWrW9x6/U6RREhFV83wVNFUMfWaA4=";
- 
-+  preCheck = "export HOME=$(mktemp -d)";
-+
-   doCheck = true;
- 
-   meta = with lib; {
+  1 package built:
+
+- isync
