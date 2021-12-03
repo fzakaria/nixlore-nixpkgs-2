@@ -1,55 +1,66 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.pastescript: disable tests suite, doesn't respect PYTHONPATH
-Date: Fri, 03 Dec 2021 08:14:46 +0000
-Message-ID: <148396.patch.19142373dbd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.adjusttext: add packaging
+Date: Fri, 03 Dec 2021 08:14:47 +0000
+Message-ID: <148396.patch.7fd5aa824c08@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/19142373dbd699bbf66eb1fe36ff4db458ac5cfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/7fd5aa824c087f107adf3e78bdfa2b495c0205c8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pastescript/default.nix       | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ .../python-modules/adjusttext/default.nix     | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pastescript/default.nix b/pkgs/development/python-modules/pastescript/default.nix
-index bc15e5e9f2a6..244b51f3f844 100644
---- a/pkgs/development/python-modules/pastescript/default.nix
-+++ b/pkgs/development/python-modules/pastescript/default.nix
-@@ -2,6 +2,8 @@
- , buildPythonPackage
- , fetchPypi
- , nose
-+, python
-+, pytestCheckHook
- , six
- , paste
- , pastedeploy
-@@ -23,10 +25,22 @@ buildPythonPackage rec {
-     six
-   ];
+diff --git a/pkgs/development/python-modules/adjusttext/default.nix b/pkgs/development/python-modules/adjusttext/default.nix
+index 82613ffa52aa..9685f5c9969d 100644
+--- a/pkgs/development/python-modules/adjusttext/default.nix
++++ b/pkgs/development/python-modules/adjusttext/default.nix
+@@ -1,13 +1,15 @@
+-{ buildPythonPackage
+-, numpy
+-, matplotlib
++{ lib
++, buildPythonPackage
+ , fetchFromGitHub
+-, lib
++, matplotlib
++, numpy
++, packaging
+ }:
  
--  checkInputs = [ nose ];
-+  # test suite seems to unset PYTHONPATH
-+  doCheck = false;
-+  checkInputs = [ nose pytestCheckHook ];
+ buildPythonPackage rec {
+   pname = "adjusttext";
+   version = "0.7.3";
++  format = "setuptools";
  
-   pythonNamespaces = [ "paste" ];
+   src = fetchFromGitHub {
+     owner = "Phlya";
+@@ -16,12 +18,21 @@ buildPythonPackage rec {
+     sha256 = "02apaznnnmwmrn342f22dj5dldn56gdl9v5qix07ah6kgp9503yw";
+   };
  
-+  disabledTestPaths = [
-+    "appsetup/testfiles"
+-  propagatedBuildInputs = [ matplotlib numpy ];
++  nativeBuildInputs = [
++    packaging
 +  ];
 +
++  propagatedBuildInputs = [
++    matplotlib
++    numpy
++  ];
+ 
+   # Project has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "adjustText" ];
 +  pythonImportsCheck = [
-+    "paste.script"
-+    "paste.deploy"
-+    "paste.util"
++    "adjustText"
 +  ];
-+
+ 
    meta = with lib; {
-     description = "A pluggable command-line frontend, including commands to setup package file layouts";
-     homepage = "https://github.com/cdent/pastescript/";
+     description = "Iteratively adjust text position in matplotlib plots to minimize overlaps";
