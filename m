@@ -1,44 +1,42 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python3Packages.jschema-to-python: init at 1.2.3
-Date: Fri, 03 Dec 2021 08:14:49 +0000
-Message-ID: <148396.patch.87acd0eb0210@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.sarif-om: init at 1.0.4
+Date: Fri, 03 Dec 2021 08:14:50 +0000
+Message-ID: <148396.patch.7270fad50f59@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/87acd0eb02104ba22ccbc146d54bf425f911fbd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/7270fad50f590a50834b800e9b6bf64a49175982
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jschema-to-python/default.nix             | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/jschema-to-python/default.nix
+ .../python-modules/sarif-om/default.nix       | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sarif-om/default.nix
 
-diff --git a/pkgs/development/python-modules/jschema-to-python/default.nix b/pkgs/development/python-modules/jschema-to-python/default.nix
+diff --git a/pkgs/development/python-modules/sarif-om/default.nix b/pkgs/development/python-modules/sarif-om/default.nix
 new file mode 100644
-index 000000000000..a9100e061d7b
+index 000000000000..b7b334ebf9ba
 --- /dev/null
-+++ b/pkgs/development/python-modules/jschema-to-python/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/sarif-om/default.nix
+@@ -0,0 +1,35 @@
 +{ lib, buildPythonPackage, fetchPypi
 +, attrs
-+, jsonpickle
 +, pbr
-+, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jschema-to-python";
-+  version = "1.2.3";
++  pname = "sarif-om";
++  version = "1.0.4";
 +
 +  src = fetchPypi {
-+    pname = "jschema_to_python";
++    pname = "sarif_om";
 +    inherit version;
-+    sha256 = "76ff14fe5d304708ccad1284e4b11f96a658949a31ee7faed9e0995279549b91";
++    sha256 = "cd5f416b3083e00d402a92e449a7ff67af46f11241073eea0461802a3b5aef98";
 +  };
 +
 +  nativeBuildInputs = [
@@ -47,32 +45,30 @@ index 000000000000..a9100e061d7b
 +
 +  propagatedBuildInputs = [
 +    attrs
-+    jsonpickle
 +  ];
 +
-+  checkInputs =[
-+    pytestCheckHook
-+  ];
++  pythonImportsCheck = [ "sarif_om" ];
 +
-+  pythonImportsCheck = [ "jschema_to_python" ];
++  # no tests included with tarball
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Generate source code for Python classes from a JSON schema";
-+    homepage = "https://github.com/microsoft/jschema-to-python";
++    description = "Classes implementing the SARIF 2.1.0 object model";
++    homepage = "https://github.com/microsoft/sarif-python-om";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 01f3a1299c90..86aaf89231d9 100644
+index 86aaf89231d9..9885c175b926 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4040,6 +4040,8 @@ in {
+@@ -8467,6 +8467,8 @@ in {
  
-   jsbeautifier = callPackage ../development/python-modules/jsbeautifier { };
+   sapi-python-client = callPackage ../development/python-modules/sapi-python-client { };
  
-+  jschema-to-python = callPackage ../development/python-modules/jschema-to-python { };
++  sarif-om = callPackage ../development/python-modules/sarif-om { };
 +
-   jsmin = callPackage ../development/python-modules/jsmin { };
+   sarge = callPackage ../development/python-modules/sarge { };
  
-   json5 = callPackage ../development/python-modules/json5 { };
+   sasmodels = callPackage ../development/python-modules/sasmodels { };
