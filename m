@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seahub: fix webpack loader compatibility
-Date: Fri, 03 Dec 2021 18:37:30 +0000
-Message-ID: <148477.rc762162271@nixpkgs.nixlore.dev>
-In-Reply-To: <148477.patch.34c6467a27f2@nixpkgs.nixlore.dev>
-References: <148477@nixpkgs.nixlore.dev> <148477.patch.34c6467a27f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.keyboard: init at 0.13.5
+Date: Fri, 03 Dec 2021 18:38:25 +0000
+Message-ID: <148064.merged.1638556705@nixpkgs.nixlore.dev>
+In-Reply-To: <148064@nixpkgs.nixlore.dev>
+References: <148064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148477#discussion_r762162271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148064
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/seahub/default.nix b/pkgs/development/python-modules/seahub/default.nix
-> @@ -1,5 +1,8 @@
-> -{ lib, fetchFromGitHub, python3Packages, makeWrapper }:
-> +{ lib, fetchFromGitHub, python3Packages, makeWrapper, fetchPypi }:
->  
-> +let
-> +  django-webpack-loader = import ./django-webpack-loader.nix { inherit lib fetchPypi; buildPythonPackage = python3Packages.buildPythonPackage; };
-> +in
-
-We can't do this in pythonPackages. This need to be done outside in the package itself.
+Merged into master as 2d05d5558694dd4eba9353547fcf1397277a5082.
