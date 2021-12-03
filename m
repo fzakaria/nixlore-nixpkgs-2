@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Endless sky: 0.9.12 -> 0.9.14
-Date: Fri, 03 Dec 2021 19:37:02 +0000
-Message-ID: <145044.c985778031@nixpkgs.nixlore.dev>
-In-Reply-To: <145044@nixpkgs.nixlore.dev>
-References: <145044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] meson: 0.57.1 -> 0.60.3, gst-plugins-base 1.18.4 -> 1.18.5
+Date: Fri, 03 Dec 2021 20:05:31 +0000
+Message-ID: <144779.c985794291@nixpkgs.nixlore.dev>
+In-Reply-To: <144779@nixpkgs.nixlore.dev>
+References: <144779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145044#issuecomment-985778031
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144779#issuecomment-985794291
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I took so long to see this! I've pushed a commit that fixes the build.
+@alyssais I have the "Allow edits and access to secrets by maintainers" option checked. Is that not working?
