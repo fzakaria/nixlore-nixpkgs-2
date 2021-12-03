@@ -1,43 +1,71 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next 2021-12-03
-Date: Fri, 03 Dec 2021 08:14:43 +0000
-Message-ID: <148396@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] corrscope: add packaging
+Date: Fri, 03 Dec 2021 08:14:44 +0000
+Message-ID: <148396.patch.a00e7e357ce5@nixpkgs.nixlore.dev>
+In-Reply-To: <148396@nixpkgs.nixlore.dev>
+References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/a00e7e357ce5680d18cbff8d1678fda6098b3f5d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-constitutents: https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next
-
-Previous staging-next:  #147092
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148396
-base-commit: 7883f6a958bd5c4b9de4f06dc67c28206607638c
+ pkgs/applications/video/corrscope/default.nix | 26 +++++++++++++++----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/video/corrscope/default.nix b/pkgs/applications/video/corrscope/default.nix
+index c1d6669c8c2f..0e1d377be28e 100644
+--- a/pkgs/applications/video/corrscope/default.nix
++++ b/pkgs/applications/video/corrscope/default.nix
+@@ -11,6 +11,7 @@
+ mkDerivationWith python3Packages.buildPythonApplication rec {
+   pname = "corrscope";
+   version = "0.7.1";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "corrscope";
+@@ -19,8 +20,6 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     sha256 = "0c9kmrw6pcda68li04b5j2kmsgdw1q463qlc32wn96zn9hl82v6m";
+   };
+ 
+-  format = "pyproject";
+-
+   patches = [
+     # Remove when bumping past 0.7.1
+     (fetchpatch {
+@@ -30,11 +29,28 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ wrapQtAppsHook ] ++ (with python3Packages; [ poetry-core ]);
++  nativeBuildInputs = [
++    wrapQtAppsHook
++  ] ++ (with python3Packages; [
++    poetry-core
++  ]);
+ 
+-  buildInputs = [ ffmpeg qtbase ];
++  buildInputs = [
++    ffmpeg
++    qtbase
++  ];
+ 
+-  propagatedBuildInputs = with python3Packages; [ appdirs atomicwrites attrs click matplotlib numpy pyqt5 ruamel-yaml ];
++  propagatedBuildInputs = with python3Packages; [
++    appdirs
++    atomicwrites
++    attrs
++    click
++    matplotlib
++    numpy
++    packaging
++    pyqt5
++    ruamel-yaml
++  ];
+ 
+   dontWrapQtApps = true;
+ 
