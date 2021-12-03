@@ -1,30 +1,22 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] powerdns-admin: fix and add module
-Date: Fri, 03 Dec 2021 19:02:08 +0000
-Message-ID: <147714.rc762176473@nixpkgs.nixlore.dev>
-In-Reply-To: <147714.rc760177025@nixpkgs.nixlore.dev>
-References: <147714@nixpkgs.nixlore.dev> <147714.rc760177025@nixpkgs.nixlore.dev>
+Date: Fri, 03 Dec 2021 19:19:04 +0000
+Message-ID: <147714.rc762185985@nixpkgs.nixlore.dev>
+In-Reply-To: <147714.patch.368b22d09b15@nixpkgs.nixlore.dev>
+References: <147714@nixpkgs.nixlore.dev> <147714.patch.368b22d09b15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147714#discussion_r762176473
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147714#discussion_r762185985
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/powerdns-admin.nix b/nixos/modules/services/web-apps/powerdns-admin.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +        ProtectProc = "invisible";
-> +        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" ];
-> +        RestrictNamespaces = true;
-> +        RestrictRealtime = true;
-> +        RestrictSUIDSGID = true;
-> +        SystemCallArchitectures = "native";
-> +        # gunicorn needs setuid
-> +        SystemCallFilter = [ "@system-service" "~@privileged @resources @keyring" "@setuid" ];
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -1019,6 +1019,7 @@
+>    ./services/web-apps/plantuml-server.nix
+>    ./services/web-apps/plausible.nix
+>    ./services/web-apps/pgpkeyserver-lite.nix
+> +  ./services/web-apps/powerdns-admin.nix
 
-I just tried again, but this doesn’t work. The order is important.
-1. Add `@system-service`
-2. Remove `@privileged` and others, which includes `@setuid`
-3. Readd `@setuid`
+We should also add a line to the release notes for the new module.
