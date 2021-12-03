@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bloop: 1.4.9 -> 1.4.11
-Date: Fri, 03 Dec 2021 02:10:03 +0000
-Message-ID: <144673.c985155229@nixpkgs.nixlore.dev>
-In-Reply-To: <144673@nixpkgs.nixlore.dev>
-References: <144673@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 21.11
+Date: Fri, 03 Dec 2021 02:47:34 +0000
+Message-ID: <144627.c985170014@nixpkgs.nixlore.dev>
+In-Reply-To: <144627@nixpkgs.nixlore.dev>
+References: <144627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144673#issuecomment-985155229
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144627#issuecomment-985170014
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #148370 for `release-21.11`.
+> Do we have staging jobsets for 21.11? I don't see them in https://hydra.nixos.org/project/nixpkgs. Iirc, this has been improved in the last release, but maybe it hasn't been documented as part of the release process yet? cc @jonringer
+
+we should
