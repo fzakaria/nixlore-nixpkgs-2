@@ -1,28 +1,42 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ddclient: support using forward & backward slash in password
-Date: Fri, 03 Dec 2021 19:57:04 +0000
-Message-ID: <148417.rc762207303@nixpkgs.nixlore.dev>
-In-Reply-To: <148417.patch.f0bd0f3e4c23@nixpkgs.nixlore.dev>
-References: <148417@nixpkgs.nixlore.dev> <148417.patch.f0bd0f3e4c23@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.quantum-gateway: init at 0.0.6
+Date: Fri, 03 Dec 2021 19:59:46 +0000
+Message-ID: <148506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148417#discussion_r762207303
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148506
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
-> @@ -31,8 +31,8 @@ let
->    preStart = ''
->      install ${configFile} /run/${RuntimeDirectory}/ddclient.conf
->      ${lib.optionalString (cfg.configFile == null) (if (cfg.passwordFile != null) then ''
-> -      password=$(head -n 1 ${cfg.passwordFile})
-> -      sed -i "s/^password=$/password=$password/" /run/${RuntimeDirectory}/ddclient.conf
-> +      password=$(printf "%q" $(head -n 1 ${cfg.passwordFile}))
+###### Motivation for this change
+Python library for interacting with Verizon Fios Quantum gateway devices
 
-Suggestion: add quotes to not break password with space:
+https://github.com/cisasteelersfan/quantum_gateway
 
-`password=$(printf "%q" "$(head -n 1 "${cfg.passwordFile}")")`
+###### Things done
 
-(And quotes around the passwordFile in case someone is crazy enough to use spaces in the filename :-D)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148506
+base-commit: 7a75191093dc6b3c7fd8f3e3fe455c97c5ee5fb8
