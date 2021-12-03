@@ -1,16 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Infer: Static Analysis suite by Facebook
-Date: Fri, 03 Dec 2021 12:42:37 +0000
-Message-ID: <148048.c985488518@nixpkgs.nixlore.dev>
-In-Reply-To: <148048@nixpkgs.nixlore.dev>
-References: <148048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] influxdb2: 2.0.8 -> 2.1.1
+Date: Fri, 03 Dec 2021 13:11:03 +0000
+Message-ID: <147679.c985507119@nixpkgs.nixlore.dev>
+In-Reply-To: <147679@nixpkgs.nixlore.dev>
+References: <147679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148048#issuecomment-985488518
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147679#issuecomment-985507119
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe the clang stdenv is still better than the gcc stdenv for getting the pre-packaged clang to work.
-~Probably the real reason why it didn't work is that it needs to be patchelf-ed: https://nixos.wiki/wiki/Packaging/Binaries~ idk why I thought they distributed a binary.
+Result of `nixpkgs-review pr 147679` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- influxdb2
