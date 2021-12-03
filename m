@@ -1,43 +1,31 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-driver: add 10ms delay to send_key
-Date: Fri, 03 Dec 2021 18:07:57 +0000
-Message-ID: <148491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-driver: add 10ms delay to send_key
+Date: Fri, 03 Dec 2021 18:07:58 +0000
+Message-ID: <148491.patch.60422ba2ead0@nixpkgs.nixlore.dev>
+In-Reply-To: <148491@nixpkgs.nixlore.dev>
+References: <148491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148491/commits/60422ba2ead07583dba311e9597f07789fe061d6
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 attempt to fix https://github.com/NixOS/nixpkgs/issues/147294
-
-###### Motivation for this change
-
-note to myself: revert https://github.com/NixOS/nixpkgs/pull/147715 if this is merged and backported to 21.11
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148491
-base-commit: 4f08634a1878229b5b9c17d2a0225a34fcc504a1
+ nixos/lib/test-driver/test-driver.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index 2cdf4fc2732e..90c9e9be45cd 100755
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -916,6 +916,7 @@ class Machine:
+     def send_key(self, key: str) -> None:
+         key = CHAR_TO_KEY.get(key, key)
+         self.send_monitor_command("sendkey {}".format(key))
++        time.sleep(0.01)
+ 
+     def start(self) -> None:
+         if self.booted:
