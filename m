@@ -1,34 +1,45 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lightdm: fix tmpfile by changing 0 to -
-Date: Fri, 03 Dec 2021 17:35:07 +0000
-Message-ID: <148478.patch.fe0570ef8635@nixpkgs.nixlore.dev>
-In-Reply-To: <148478@nixpkgs.nixlore.dev>
-References: <148478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vcv-rack: 1.1.6 -> 2.0.6
+Date: Fri, 03 Dec 2021 17:39:13 +0000
+Message-ID: <148479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148478/commits/fe0570ef86356bddff762c2536a392846bd919a8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148479
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/116631
+###### Motivation for this change
 
-(cherry picked from commit ebbfccf8a05baf55b0b6e4ac78c1a846589a22da)
+Update to next major version, with great improvements in visual and sound engine, latency, usability, etc. https://vcvrack.com/Rack
+
+It's a packaging of Rack 2 Free (the opensource one) + Fundamental (a default set of modules, like in VCV 1.x)
+
+I've been using this for a couple of days for my own use, but I thought it may be a desirable update to have for everyone, so I'm opening this MR.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/x11/display-managers/lightdm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
-index 9a7532b47641..84b75c83aeab 100644
---- a/nixos/modules/services/x11/display-managers/lightdm.nix
-+++ b/nixos/modules/services/x11/display-managers/lightdm.nix
-@@ -312,7 +312,7 @@ in
-     };
- 
-     systemd.tmpfiles.rules = [
--      "d /run/lightdm 0711 lightdm lightdm 0"
-+      "d /run/lightdm 0711 lightdm lightdm -"
-       "d /var/cache/lightdm 0711 root lightdm -"
-       "d /var/lib/lightdm 1770 lightdm lightdm -"
-       "d /var/lib/lightdm-data 1775 lightdm lightdm -"
+GitHub: https://github.com/NixOS/nixpkgs/pull/148479
+base-commit: 6c18c013f47245deb8196c9688b6c3760dfef86e
