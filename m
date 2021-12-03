@@ -1,23 +1,20 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Easier avahi/geoclue/libsecret disabling
-Date: Fri, 03 Dec 2021 20:40:28 +0000
-Message-ID: <148257.rc762229172@nixpkgs.nixlore.dev>
-In-Reply-To: <148257.rc761500805@nixpkgs.nixlore.dev>
-References: <148257@nixpkgs.nixlore.dev> <148257.rc761500805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zeversolarlocal: init at 1.1.0
+Date: Fri, 03 Dec 2021 20:40:37 +0000
+Message-ID: <148509.c985813764@nixpkgs.nixlore.dev>
+In-Reply-To: <148509@nixpkgs.nixlore.dev>
+References: <148509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148257#discussion_r762229172
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148509#issuecomment-985813764
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-> @@ -40,7 +41,7 @@ mkYarnPackage rec {
->    nativeBuildInputs = [ makeWrapper ];
->  
->    seshat = callPackage ./seshat { inherit CoreServices; };
-> -  keytar = callPackage ./keytar { inherit Security AppKit; };
-> +  keytar = if useKeytar then (callPackage ./keytar { inherit Security AppKit; }) else null;
+Result of `nixpkgs-review pr 148509` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Huh, but `keytar` is turned into `$keytar` inside of the derivation scripts, how can nix know if it is used or not?
+  2 packages built:
+
+- python38Packages.zeversolarlocal
+- python39Packages.zeversolarlocal
