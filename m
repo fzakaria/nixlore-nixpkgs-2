@@ -1,19 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] evcc: init at 0.107.0; nixos/evcc: init; nixos/tests/evcc: init
-Date: Fri, 03 Dec 2021 00:14:15 +0000
-Message-ID: <131475.c985105118@nixpkgs.nixlore.dev>
+Date: Fri, 03 Dec 2021 00:22:27 +0000
+Message-ID: <131475.c985108834@nixpkgs.nixlore.dev>
 In-Reply-To: <131475@nixpkgs.nixlore.dev>
 References: <131475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475#issuecomment-985105118
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475#issuecomment-985108834
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 0.70.
-
-Removed the release notes, since they don't apply anymore.
-
-> - [EVCC](https://github.com/andig/evcc) is an EV charge controller with PV integration. It supports a multitude of chargers, meters, vehicle APIs and more and ties that together with a well-tested backend and a lightweight web frontend. Available as [services.evcc](#opt-services.evcc.enable).
+I don't see why or how I was requested for review. The module system usage looks pretty straightforward and ok to me. The rest I can't really comment on.
+EDIT: I wasn't requested, but I've responded to a comment here. Don't mind me.
