@@ -1,29 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python39Packages.*: cleanups
-Date: Fri, 03 Dec 2021 00:48:58 +0000
-Message-ID: <140875.rc761572232@nixpkgs.nixlore.dev>
-In-Reply-To: <140875.patch.6f9982c2d969@nixpkgs.nixlore.dev>
-References: <140875@nixpkgs.nixlore.dev> <140875.patch.6f9982c2d969@nixpkgs.nixlore.dev>
+Subject: Re: haskell packages with separate bin outputs fail due to a reference cycle on aarch64-darwin
+Date: Fri, 03 Dec 2021 09:40:02 +0000
+Message-ID: <140774.c985369862@nixpkgs.nixlore.dev>
+In-Reply-To: <140774@nixpkgs.nixlore.dev>
+References: <140774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140875#discussion_r761572232
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-985369862
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paste/default.nix b/pkgs/development/python-modules/paste/default.nix
-> @@ -1,34 +1,42 @@
-> [...]
->  
-> -  propagatedBuildInputs = [ six ];
-> +  postPatch = ''
-> +    patchShebangs tests/cgiapp_data/
-> +  '';
->  
-> -  checkInputs = [ pytest-runner pytest ];
-> +  # propagatedBuildInputs = [ six ];
-
-What's up with that change? It has no explanation provided either in comments or in the commit description.
-
-FYI this broke the build of a Python module I'm packaging (but haven't upstreamed), so I suspect it's problematic.
+I can upload the failed build directory of ormolu (a failing haskell package) being built on aarch64-darwin if that helps?
