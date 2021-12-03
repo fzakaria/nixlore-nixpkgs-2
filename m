@@ -1,41 +1,50 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "Greizgh" <greizgh@ephax.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seahub: fix webpack loader compatibility
-Date: Fri, 03 Dec 2021 17:30:26 +0000
-Message-ID: <148477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seahub: fix webpack loader compatibility
+Date: Fri, 03 Dec 2021 17:30:27 +0000
+Message-ID: <148477.patch.34c6467a27f2@nixpkgs.nixlore.dev>
+In-Reply-To: <148477@nixpkgs.nixlore.dev>
+References: <148477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148477/commits/34c6467a27f26250ffa58f02d45d9ea7adf0eee9
 X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-django-webpack-loader is currently in version 1.4.1, but seahub 8.x.x requires version 0.7.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+django-webpack-loader is currently in version 1.4.1, but seahub 8.x.x
+requires version 0.7.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148477
-base-commit: af6071db609bdf86f5d36f0bc4a4ac0fe8e92c35
+ pkgs/development/python-modules/seahub/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/seahub/default.nix b/pkgs/development/python-modules/seahub/default.nix
+index 81728dfe7864..6cf34bc5d948 100644
+--- a/pkgs/development/python-modules/seahub/default.nix
++++ b/pkgs/development/python-modules/seahub/default.nix
+@@ -1,5 +1,15 @@
+-{ lib, fetchFromGitHub, python3Packages, makeWrapper }:
++{ lib, fetchFromGitHub, python3Packages, makeWrapper, django-webpack-loader }:
+ 
++let
++  # Seahub 8.x.x does not support django-webpack-loader >=1.x.x
++  django-webpack-loader' = django-webpack-loader.overridePythonAttrs (old: rec {
++    version = "0.7.0";
++    src = old.src.override {
++      inherit version;
++      sha256 = "0izl6bibhz3v538ad5hl13lfr6kvprf62rcl77wq2i5538h8hg3s";
++    };
++  });
++in
+ python3Packages.buildPythonPackage rec {
+   pname = "seahub";
+   version = "8.0.7";
+@@ -20,7 +30,7 @@ python3Packages.buildPythonPackage rec {
+     django
+     future
+     django-statici18n
+-    django-webpack-loader
++    django-webpack-loader'
+     django-simple-captcha
+     django-picklefield
+     django-formtools
