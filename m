@@ -1,41 +1,87 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudflare-warp: init at 2022.02.24
-Date: Fri, 03 Dec 2021 14:34:57 +0000
-Message-ID: <148444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudflare-warp: init at 2022.02.24
+Date: Fri, 03 Dec 2021 14:34:58 +0000
+Message-ID: <148444.patch.d70a22ecf6fa@nixpkgs.nixlore.dev>
+In-Reply-To: <148444@nixpkgs.nixlore.dev>
+References: <148444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148444/commits/d70a22ecf6fa4cc47746c9d9bb5f8f59984293b9
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#148395
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148444
-base-commit: 8bb3b8ad0e11876a3001136344e6ba2bd019cf89
+ .../networking/cloudflare-warp/default.nix    | 48 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/tools/networking/cloudflare-warp/default.nix
+
+diff --git a/pkgs/tools/networking/cloudflare-warp/default.nix b/pkgs/tools/networking/cloudflare-warp/default.nix
+new file mode 100644
+index 000000000000..a96b8e005e3b
+--- /dev/null
++++ b/pkgs/tools/networking/cloudflare-warp/default.nix
+@@ -0,0 +1,48 @@
++{ stdenv, lib, fetchurl, dpkg, autoPatchelfHook, dbus }:
++
++stdenv.mkDerivation rec {
++  pname = "cloudflare-warp";
++  version = "2022.02.24";
++
++  src = fetchurl {
++    url = "https://pkg.cloudflareclient.com/uploads/cloudflare_warp_2022_2_288_1_amd64_a0be7b47b3.deb";
++    sha256 = "sha256-gBXF0EfFMT6BC6ts/6PQYJH3AAQSDsFoZGK3RZIqmOA=";
++  };
++
++  nativeBuildInputs = [
++    dpkg
++    autoPatchelfHook
++  ];
++
++  buildInputs = [ dbus ];
++
++  dontBuild = true;
++  dontConfigure = true;
++
++  unpackPhase = ''
++    dpkg-deb -x ${src} ./
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mv usr $out
++    mv lib $out
++    mv bin $out
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    substituteInPlace $out/lib/systemd/system/warp-svc.service \
++      --replace "ExecStart=" "ExecStart=$out"
++  '';
++
++  meta = with lib; {
++    description = "Replaces the connection between your device and the Internet with a modern, optimized, protocol";
++    homepage = "https://pkg.cloudflareclient.com/packages/cloudflare-warp";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ wolfangaukang ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e6ca179fcfc1..ce2f26ac1051 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14749,6 +14749,8 @@ with pkgs;
+ 
+   cloudcompare = libsForQt5.callPackage ../applications/graphics/cloudcompare {};
+ 
++  cloudflare-warp = callPackage ../tools/networking/cloudflare-warp { };
++
+   cloudfoundry-cli = callPackage ../applications/networking/cluster/cloudfoundry-cli { };
+ 
+   clpm = callPackage ../development/tools/clpm {};
