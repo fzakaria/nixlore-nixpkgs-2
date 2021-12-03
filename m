@@ -1,47 +1,38 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: Add patch for socket_sockaddr_to_address_unix assertion errors
-Date: Fri, 03 Dec 2021 22:12:22 +0000
-Message-ID: <148524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: Add patch for socket_sockaddr_to_address_unix assertion errors
+Date: Fri, 03 Dec 2021 22:12:23 +0000
+Message-ID: <148524.patch.2544cf289e4b@nixpkgs.nixlore.dev>
+In-Reply-To: <148524@nixpkgs.nixlore.dev>
+References: <148524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148524/commits/2544cf289e4b78f3f16cb4f142b4a67f7eb8d6aa
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-QEMU 6.1.0 introduced faulty checks on unix socket paths which were [fixed in master](https://gitlab.com/qemu-project/qemu/-/commit/118d527f2e4baec5fe8060b22a6212468b8e4d3f#1ed60fcec09e2f593be9339145503c0d9087475d). This makes QEMU not crash in my libvirtd setup.
-
-This should be backported to 21.11. I'm a bit surprised how no one has sent a PR for this.
-
 See also:
 - http://bugs.debian.org/993145
 - https://bugs.archlinux.org/task/72115
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148524
-base-commit: 660a7744c6557667366db5874742891aa1548620
+ pkgs/applications/virtualization/qemu/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 5c22b1649239..352c0c442d98 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -119,6 +119,12 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.com/qemu-project/qemu/-/commit/eb94846280df3f1e2a91b6179fc05f9890b7e384.patch";
+       sha256 = "sha256-p31fd47RTSw928DOMrubQQybnzDAGm23z4Yhe+hGJQ8=";
+     })
++    # Fixes socket_sockaddr_to_address_unix assertion errors in some setups. Remove with next release.
++    (fetchpatch {
++      name = "fix-unix-socket-path-copy-again.patch";
++      url = "https://gitlab.com/qemu-project/qemu/-/commit/118d527f2e4baec5fe8060b22a6212468b8e4d3f.patch";
++      sha256 = "sha256-ox+JSpc0pqd3bMi5Ot7ljQyk70SX8g+BLufR06mZPps=";
++    })
+   ] ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch
+     ++ lib.optionals stdenv.hostPlatform.isMusl [
+     ./sigrtminmax.patch
