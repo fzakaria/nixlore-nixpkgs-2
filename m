@@ -1,69 +1,61 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.green: limit to three test cases
-Date: Fri, 03 Dec 2021 08:15:12 +0000
-Message-ID: <148396.patch.20bf164237c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.datashader: disable failing tests, upstream notified
+Date: Fri, 03 Dec 2021 08:15:13 +0000
+Message-ID: <148396.patch.9845b94ab645@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/20bf164237c5ee5744fff14c59f50b963a0024c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/9845b94ab645e2bbd4f56c98d0ddcd58b001cc05
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/green/default.nix            | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ .../python-modules/datashader/default.nix     | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/pkgs/development/python-modules/green/default.nix b/pkgs/development/python-modules/green/default.nix
-index 540d3027b94e..e4a3401109b4 100644
---- a/pkgs/development/python-modules/green/default.nix
-+++ b/pkgs/development/python-modules/green/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , isPy3k
- , fetchPypi
-+, django
- , colorama
- , coverage
- , unidecode
-@@ -11,6 +12,7 @@
- buildPythonPackage rec {
-   pname = "green";
-   version = "3.3.0";
-+  format = "setuptools";
+diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
+index 5738dc64e759..587f73d81ed8 100644
+--- a/pkgs/development/python-modules/datashader/default.nix
++++ b/pkgs/development/python-modules/datashader/default.nix
+@@ -31,6 +31,13 @@ buildPythonPackage rec {
+     sha256 = "sha256-6JscHm1QjDmXOLLa83qhAvY/xwvlPM6duQ1lSxnCVV8=";
+   };
  
-   disabled = !isPy3k;
- 
-@@ -29,17 +31,28 @@ buildPythonPackage rec {
-   '';
- 
++  # the complete extra is for usage with conda, which we
++  # don't care about
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "dask[complete]" "dask"
++  '';
++
    propagatedBuildInputs = [
--    colorama coverage unidecode lxml
-+    colorama
-+    coverage
-+    unidecode
-+    lxml
+     dask
+     bokeh
+@@ -56,11 +63,24 @@ buildPythonPackage rec {
+     netcdf4
    ];
  
-   # let green run it's own test suite
-   checkPhase = ''
--    $out/bin/green -tvvv green
-+    $out/bin/green -tvvv \
-+      green.test.test_version \
-+      green.test.test_cmdline \
-+      green.test.test_command
-   '';
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
++
+   pytestFlagsArray = [
+     "-n $NIX_BUILD_CORES"
+     "datashader"
+   ];
  
-+  pythonImportsCheck = [
-+    "green"
++  disabledTests = [
++    # not compatible with current version of bokeh
++    # see: https://github.com/holoviz/datashader/issues/1031
++    "test_interactive_image_update"
++    # latest dask broken array marshalling
++    # see: https://github.com/holoviz/datashader/issues/1032
++    "test_raster_quadmesh_autorange_reversed"
 +  ];
 +
-   meta = with lib; {
-     description = "Python test runner";
-     homepage = "https://github.com/CleanCut/green";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+   disabledTestPaths = [
+     # 31/50 tests fail with TypeErrors
+     "datashader/tests/test_datatypes.py"
