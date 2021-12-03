@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] m17n_lib: fix m17n-db support
-Date: Fri, 03 Dec 2021 11:53:35 +0000
-Message-ID: <148422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m17n_lib: fix m17n-db support
+Date: Fri, 03 Dec 2021 11:53:36 +0000
+Message-ID: <148418.c985458431@nixpkgs.nixlore.dev>
+In-Reply-To: <148418@nixpkgs.nixlore.dev>
+References: <148418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148418#issuecomment-985458431
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #148418.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/148422
-base-commit: 19df09617db3022225761dfbf68d3ed798c96f14
+Successfully created backport PR #148422 for `release-21.11`.
