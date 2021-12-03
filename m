@@ -1,40 +1,94 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] mesa: 21.2.6 -> 21.3.1
-Date: Fri, 03 Dec 2021 08:15:16 +0000
-Message-ID: <148396.patch.5390a7030247@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] epoxy: 1.5.4 -> 1.5.9
+Date: Fri, 03 Dec 2021 08:15:17 +0000
+Message-ID: <148396.patch.8f633d6fb423@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/5390a7030247627e5b28e35ec87cc23a9d17c726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/8f633d6fb42359c7111cff25abdb6de36dee0a2d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+autotools -> meson as upstream no longer supports the former.
 ---
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/libepoxy/default.nix            | 47 +++++++++++++------
+ 1 file changed, 33 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index a5d41d48629f..97b5613ea263 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -33,7 +33,7 @@ with lib;
- let
-   # Release calendar: https://www.mesa3d.org/release-calendar.html
-   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
--  version = "21.2.6";
-+  version = "21.3.1";
-   branch  = versions.major version;
+diff --git a/pkgs/development/libraries/libepoxy/default.nix b/pkgs/development/libraries/libepoxy/default.nix
+index 83b8ba8960d5..bd9520da1c4f 100644
+--- a/pkgs/development/libraries/libepoxy/default.nix
++++ b/pkgs/development/libraries/libepoxy/default.nix
+@@ -1,37 +1,56 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, utilmacros, python3
+-, libGL, libX11
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, utilmacros
++, python3
++, libGL
++, libX11
+ }:
  
- self = stdenv.mkDerivation {
-@@ -47,7 +47,7 @@ self = stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-     ];
--    sha256 = "0m69h3f9fr66h6xjxfc485zfdci6kl8j24ab0kx5k23f7kcj4zhy";
-+    sha256 = "0ka7rh00inkzkir6bz6shn8k91j5pinp03yh85bm54mi1iac439b";
+-with lib;
++let
++  inherit (lib) getLib optional optionalString;
+ 
++in
+ stdenv.mkDerivation rec {
+   pname = "libepoxy";
+-  version = "1.5.4";
++  version = "1.5.9";
+ 
+   src = fetchFromGitHub {
+     owner = "anholt";
+     repo = pname;
+     rev = version;
+-    sha256 = "0rmg0qlswn250h0arx434jh3hwzsr95lawanpmh1czsfvrcx59l6";
++    sha256 = "sha256-8rdmC8FZUkKkEvWPJIdfrBQHiwa81vl5tmVqRdU4UIY=";
    };
  
-   # TODO:
+-  outputs = [ "out" "dev" ];
+-
+-  nativeBuildInputs = [ autoreconfHook pkg-config utilmacros python3 ];
+-  buildInputs = [ libGL libX11 ];
++  patches = [ ./libgl-path.patch ];
+ 
+-  preConfigure = optionalString stdenv.isDarwin ''
+-    substituteInPlace configure --replace build_glx=no build_glx=yes
++  postPatch = ''
++    patchShebangs src/*.py
++  ''
++  + optionalString stdenv.isDarwin ''
+     substituteInPlace src/dispatch_common.h --replace "PLATFORM_HAS_GLX 0" "PLATFORM_HAS_GLX 1"
+   '';
+ 
+-  patches = [ ./libgl-path.patch ];
++  outputs = [ "out" "dev" ];
++
++  nativeBuildInputs = [ meson ninja pkg-config utilmacros python3 ];
++
++  buildInputs = [ libGL libX11 ];
++
++  mesonFlags = [
++    "-Dtests=${if doCheck then "true" else "false"}"
++  ]
++  ++ optional stdenv.isDarwin "-Dglx=yes";
+ 
+   NIX_CFLAGS_COMPILE = ''-DLIBGL_PATH="${getLib libGL}/lib"'';
+ 
+-  doCheck = false; # needs X11
++  # tests are running from version 1.5.9
++  doCheck = true;
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A library for handling OpenGL function pointer management";
+     homepage = "https://github.com/anholt/libepoxy";
+     license = licenses.mit;
