@@ -1,15 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.awkward: 1.5.1 -> 1.7.0
-Date: Fri, 03 Dec 2021 17:18:00 +0000
-Message-ID: <148468.merged.1638551880@nixpkgs.nixlore.dev>
-In-Reply-To: <148468@nixpkgs.nixlore.dev>
-References: <148468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moonraker-api: init at 2.0.2
+Date: Fri, 03 Dec 2021 17:18:18 +0000
+Message-ID: <148473.c985692120@nixpkgs.nixlore.dev>
+In-Reply-To: <148473@nixpkgs.nixlore.dev>
+References: <148473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148468
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148473#issuecomment-985692120
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd50ed327475aa09e8f15103e081580fea5ec665.
+Result of `nixpkgs-review pr 148473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.moonraker-api
+- python39Packages.moonraker-api
