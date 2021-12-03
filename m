@@ -1,17 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Vala updates 2021-12-02
-Date: Fri, 03 Dec 2021 14:52:49 +0000
-Message-ID: <148372.c985583245@nixpkgs.nixlore.dev>
-In-Reply-To: <148372@nixpkgs.nixlore.dev>
-References: <148372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openipmi: 2.0.31 -> 2.0.32
+Date: Fri, 03 Dec 2021 15:01:03 +0000
+Message-ID: <148191.c985589724@nixpkgs.nixlore.dev>
+In-Reply-To: <148191@nixpkgs.nixlore.dev>
+References: <148191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148372#issuecomment-985583245
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148191#issuecomment-985589724
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ooooops, actually `gnome.caribou` builds with latest vala with [this patch](https://gitlab.gnome.org/GNOME/caribou/-/commit/c52ce71c49dc8d6109a58d16cc8d491d7bd1d781)... 😳
+Result of `nixpkgs-review pr 148191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@ofborg eval
+  3 packages built:
+
+- collectd
+- collectd-data
+- openipmi
