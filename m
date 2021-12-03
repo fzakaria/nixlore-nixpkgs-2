@@ -1,45 +1,20 @@
-From: "lunik1" <ch.gpg@themaw.xyz>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/snapraid: relax permissions of snapraid-sync
-Date: Fri, 03 Dec 2021 16:09:05 +0000
-Message-ID: <148458.patch.6073b099d054@nixpkgs.nixlore.dev>
-In-Reply-To: <148458@nixpkgs.nixlore.dev>
-References: <148458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-21.11] python3Packages.flake8-polyfill: disable failing tests
+Date: Fri, 03 Dec 2021 16:09:15 +0000
+Message-ID: <148459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148458/commits/6073b099d05458ba4dc3ade6cae7cb838ae5b2b9
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148459
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove PrivateDevices to silence warning about SnapRAID being
-unable to access disk UUIDs.
+Bot-based backport to `release-21.11`, triggered by a label in #147531.
 
-Add CAP_FOWNER when touch is enabled so file time stamps can be
-set.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- nixos/modules/tasks/snapraid.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/tasks/snapraid.nix b/nixos/modules/tasks/snapraid.nix
-index 4529009930fc..ff956f306709 100644
---- a/nixos/modules/tasks/snapraid.nix
-+++ b/nixos/modules/tasks/snapraid.nix
-@@ -193,7 +193,6 @@ in
-             LockPersonality = true;
-             MemoryDenyWriteExecute = true;
-             NoNewPrivileges = true;
--            PrivateDevices = true;
-             PrivateTmp = true;
-             ProtectClock = true;
-             ProtectControlGroups = true;
-@@ -208,7 +207,8 @@ in
-             SystemCallArchitectures = "native";
-             SystemCallFilter = "@system-service";
-             SystemCallErrorNumber = "EPERM";
--            CapabilityBoundingSet = "CAP_DAC_OVERRIDE";
-+            CapabilityBoundingSet = "CAP_DAC_OVERRIDE" ++
-+              lib.optionalString cfg.touchBeforeSync " CAP_FOWNER";
- 
-             ProtectSystem = "strict";
-             ProtectHome = "read-only";
+GitHub: https://github.com/NixOS/nixpkgs/pull/148459
+base-commit: d1beb8af88a6e171a75c5ce94c762546cabaa64d
