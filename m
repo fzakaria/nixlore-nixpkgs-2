@@ -1,34 +1,15 @@
-From: "cmarcelo" <cmarcelo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libdrm: Update to 2.4.109
-Date: Fri, 03 Dec 2021 20:29:23 +0000
-Message-ID: <148510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agate: fix meta
+Date: Fri, 03 Dec 2021 20:32:15 +0000
+Message-ID: <148502.c985809293@nixpkgs.nixlore.dev>
+In-Reply-To: <148502@nixpkgs.nixlore.dev>
+References: <148502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148510
-X-GitHub-Login: cmarcelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148502#issuecomment-985809293
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: libdrm
-
-current version: 2.4.108
-desired version: 2.4.109
-
-###### Notify maintainers
-
-maintainers: @primeos
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/148510
+requiring gemini protocol to see the homepage is a non-starter for me. Using their github seems a safe bet.
