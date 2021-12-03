@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "LeUlukai" <LeUlukai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyjwt: 2.1.0 -> 2.3.0
-Date: Fri, 03 Dec 2021 13:50:41 +0000
-Message-ID: <148435.r822674005@nixpkgs.nixlore.dev>
-In-Reply-To: <148435@nixpkgs.nixlore.dev>
-References: <148435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] super-productivity: 7.6.0 -> 7.9.1
+Date: Fri, 03 Dec 2021 13:51:52 +0000
+Message-ID: <148162.c985537266@nixpkgs.nixlore.dev>
+In-Reply-To: <148162@nixpkgs.nixlore.dev>
+References: <148162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148435#pullrequestreview-822674005
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148162#issuecomment-985537266
+X-GitHub-Login: LeUlukai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This rebuild number seems to be much more scary than I initially thought, calling the Python folks.
-
-CC @jonringer @SuperSandro2000 @fabaff .
+@bobby285271 Good point, I am going to test using a newer version of electron for super productivity.
