@@ -1,43 +1,20 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-wipe: 0.3.1 -> 0.3.2
-Date: Fri, 03 Dec 2021 11:58:26 +0000
-Message-ID: <148423.patch.77c4dbb017fc@nixpkgs.nixlore.dev>
-In-Reply-To: <148423@nixpkgs.nixlore.dev>
-References: <148423@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.11]_coqPackages.equations:_1.2?= =?utf-8?q?.4_=E2=86=92_1.3_(for_Coq_8.13)?=
+Date: Fri, 03 Dec 2021 11:58:54 +0000
+Message-ID: <148424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148423/commits/77c4dbb017fc56b8caca6e56794a0408b258b369
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148424
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/development/tools/rust/cargo-wipe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #147515.
 
-diff --git a/pkgs/development/tools/rust/cargo-wipe/default.nix b/pkgs/development/tools/rust/cargo-wipe/default.nix
-index a59a124317b9..d5652c82ec7f 100644
---- a/pkgs/development/tools/rust/cargo-wipe/default.nix
-+++ b/pkgs/development/tools/rust/cargo-wipe/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-wipe";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "mihai-dinculescu";
-     repo = "cargo-wipe";
-     rev = "v${version}";
--    sha256 = "sha256-sVekfGHg2wspP5/zJzXTXupspwJr4hQBucY5+8iUjUQ=";
-+    sha256 = "sha256-AlmXq2jbU8mQ23Q64a8QiKXwiWkIfr98vAoq7FLImhA=";
-   };
- 
--  cargoSha256 = "sha256-EoXgsWg1Rh7C+fIqvefkLdck4Yj3kox2ZAU3kn6nH8Q=";
-+  cargoSha256 = "sha256-vsN4cM4Q9LX1ZgAA5x7PupOTh0IcjI65xzuCPjy8YOs=";
- 
-   passthru = {
-     updateScript = nix-update-script {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148424
+base-commit: 19df09617db3022225761dfbf68d3ed798c96f14
