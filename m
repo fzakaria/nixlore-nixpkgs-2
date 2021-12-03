@@ -1,19 +1,18 @@
-From: "Mephistophiles" <Mephistophiles@users.noreply.github.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-generate: 0.5.3 -> 0.11.0
-Date: Fri, 03 Dec 2021 11:30:50 +0000
-Message-ID: <148020.c985444956@nixpkgs.nixlore.dev>
-In-Reply-To: <148020@nixpkgs.nixlore.dev>
-References: <148020@nixpkgs.nixlore.dev>
+Subject: Re: Infer: Static Analysis suite by Facebook
+Date: Fri, 03 Dec 2021 12:38:23 +0000
+Message-ID: <148048.c985485971@nixpkgs.nixlore.dev>
+In-Reply-To: <148048@nixpkgs.nixlore.dev>
+References: <148048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148020#issuecomment-985444956
-X-GitHub-Login: Mephistophiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148048#issuecomment-985485971
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > `git::should_canonicalize` failed on darwin, any reasons it is failing and shall we skip it on darwin?
-> 
-> I'll check why this crash happened.
+I'm not sure if using a standard precompiled clang is going to work:
+> Replace ./build-infer.sh java with ./build-infer.sh clang to build the C and Objective-C analyzer from source. Beware that this command may take a really long time because it will compile a custom version of clang. This custom version is used by Infer to parse C and Objective-C source code. [(INSTALL.md)](https://github.com/facebook/infer/blob/main/INSTALL.md)
 
-Yeah, this test assumes that is runs from `/Users/` directory
+Without having looked into what happens under the hood, it seems like infer expects the paths facebook-clang-plugins/clang/* to exist and contain the clang compilation inputs/outputs.
