@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] ptcollab: 0.4.1 -> 0.4.2
-Date: Mon, 22 Nov 2021 19:34:48 +0000
-Message-ID: <135287.merged.1637609688@nixpkgs.nixlore.dev>
-In-Reply-To: <135287@nixpkgs.nixlore.dev>
-References: <135287@nixpkgs.nixlore.dev>
+Subject: Re: Package MobileCoin Wallet
+Date: Fri, 03 Dec 2021 16:21:45 +0000
+Message-ID: <135210.c985651969@nixpkgs.nixlore.dev>
+In-Reply-To: <135210@nixpkgs.nixlore.dev>
+References: <135210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135287
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135210#issuecomment-985651969
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 80569bb00fc21ec8ffbcee9d4f1fd512341eb462.
+Was able to package it from the AppImage. Tried from the tarball, but the application is too dependent of AppImage mechanisms that it was impossible to execute.
