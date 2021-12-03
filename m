@@ -1,72 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.sanic-auth: support later httpx releases
-Date: Fri, 03 Dec 2021 08:15:11 +0000
-Message-ID: <148396.patch.3b032c60a5b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.green: limit to three test cases
+Date: Fri, 03 Dec 2021 08:15:12 +0000
+Message-ID: <148396.patch.20bf164237c5@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/3b032c60a5b3295b657ff5454a08178bc11f6913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/20bf164237c5ee5744fff14c59f50b963a0024c0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sanic-auth/default.nix     | 30 +++++++++++++++----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+ .../python-modules/green/default.nix            | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sanic-auth/default.nix b/pkgs/development/python-modules/sanic-auth/default.nix
-index 38d73d461c2d..c854017ae782 100644
---- a/pkgs/development/python-modules/sanic-auth/default.nix
-+++ b/pkgs/development/python-modules/sanic-auth/default.nix
-@@ -1,24 +1,44 @@
--{ lib, buildPythonPackage, fetchPypi, sanic, sanic-testing, pytestCheckHook }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, sanic
-+, sanic-testing
-+, pytestCheckHook
-+}:
- 
+diff --git a/pkgs/development/python-modules/green/default.nix b/pkgs/development/python-modules/green/default.nix
+index 540d3027b94e..e4a3401109b4 100644
+--- a/pkgs/development/python-modules/green/default.nix
++++ b/pkgs/development/python-modules/green/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , isPy3k
+ , fetchPypi
++, django
+ , colorama
+ , coverage
+ , unidecode
+@@ -11,6 +12,7 @@
  buildPythonPackage rec {
-   pname = "Sanic-Auth";
-   version = "0.3.0";
+   pname = "green";
+   version = "3.3.0";
 +  format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "0dc24ynqjraqwgvyk0g9bj87zgpq4xnssl24hnsn7l5vlkmk8198";
-   };
+   disabled = !isPy3k;
  
--  propagatedBuildInputs = [ sanic ];
-+  propagatedBuildInputs = [
-+    sanic
-+  ];
+@@ -29,17 +31,28 @@ buildPythonPackage rec {
+   '';
  
--  checkInputs = [ pytestCheckHook sanic-testing ];
-+  checkInputs = [
-+    pytestCheckHook
-+    sanic-testing
-+  ];
+   propagatedBuildInputs = [
+-    colorama coverage unidecode lxml
++    colorama
++    coverage
++    unidecode
++    lxml
+   ];
  
--  pythonImportsCheck = [ "sanic_auth" ];
-+  postPatch = ''
-+    # Support for httpx>=0.20.0
-+    substituteInPlace tests/test_auth.py \
-+      --replace "allow_redirects=False" "follow_redirects=False"
-+  '';
-+
+   # let green run it's own test suite
+   checkPhase = ''
+-    $out/bin/green -tvvv green
++    $out/bin/green -tvvv \
++      green.test.test_version \
++      green.test.test_cmdline \
++      green.test.test_command
+   '';
+ 
 +  pythonImportsCheck = [
-+    "sanic_auth"
++    "green"
 +  ];
- 
++
    meta = with lib; {
-     description = "Simple Authentication for Sanic";
-     homepage = "https://github.com/pyx/sanic-auth/";
-     license = licenses.bsdOriginal;
--    maintainers = [ maintainers.arnoldfarkas ];
-+    maintainers = with maintainers; [ arnoldfarkas ];
+     description = "Python test runner";
+     homepage = "https://github.com/CleanCut/green";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
    };
  }
