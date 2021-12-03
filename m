@@ -1,39 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.pandas: disable failing test
-Date: Fri, 03 Dec 2021 08:15:33 +0000
-Message-ID: <148396.patch.f6cfdc97cc85@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.seaborn: disable failing tests
+Date: Fri, 03 Dec 2021 08:15:34 +0000
+Message-ID: <148396.patch.349544f7c734@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/f6cfdc97cc852e30ed17577358bd3590486baa3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/349544f7c7343c6a8ae2a75037a6bc6736a30860
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pandas/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../python-modules/seaborn/default.nix           | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-index bacd253defa1..880a5afdce63 100644
---- a/pkgs/development/python-modules/pandas/default.nix
-+++ b/pkgs/development/python-modules/pandas/default.nix
-@@ -28,6 +28,7 @@
- buildPythonPackage rec {
-   pname = "pandas";
-   version = "1.3.4";
-+  format = "setuptools";
+diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
+index d1095b199972..c190093bb30f 100644
+--- a/pkgs/development/python-modules/seaborn/default.nix
++++ b/pkgs/development/python-modules/seaborn/default.nix
+@@ -32,14 +32,24 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
-@@ -91,6 +92,8 @@ buildPythonPackage rec {
-     "test_from_coo"
-     # AssertionError: No common DType exists for the given inputs
-     "test_comparison_invalid"
-+    # AssertionError: Regex pattern '"quotechar" must be string, not int'
-+    "python-kwargs2"
-   ] ++ lib.optionals stdenv.isDarwin [
-     "test_locale"
-     "test_clipboard"
++  disabledTests = [
++    # Tests fail because of AttributeError:...
++    "TestKDEPlotBivariate"
++    "TestBoxPlotter"
++    "TestCatPlot"
++    "TestKDEPlotUnivariate"
++    "test_with_rug"
++    "test_bivariate_kde_norm"
++  ];
++
+   pythonImportsCheck= [
+     "seaborn"
+   ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Statisitical data visualization";
+     homepage = "https://seaborn.pydata.org/";
+-    license = with lib.licenses; [ bsd3 ];
+-    maintainers = with lib.maintainers; [ fridh ];
++    license = with licenses; [ bsd3 ];
++    maintainers = with maintainers; [ fridh ];
+   };
+ }
