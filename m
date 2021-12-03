@@ -1,32 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Thu, 02 Dec 2021 20:20:21 +0000
-Message-ID: <119719.c984970762@nixpkgs.nixlore.dev>
+Date: Fri, 03 Dec 2021 17:23:08 +0000
+Message-ID: <119719.c985695600@nixpkgs.nixlore.dev>
 In-Reply-To: <119719@nixpkgs.nixlore.dev>
 References: <119719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#issuecomment-984970762
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#issuecomment-985695600
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just hit the same issue that @Pacman99 has hit. I am fronting everything with nginx and the following virtualhost entry:
-
-```
-        "seafile.example.com" = {                                                                              
-          forceSSL = true;                                                                     
-          enableACME = true;                                                                               
-                                                                                                                                                                                                
-          locations."/" = {
-            proxyPass =
-              "http://unix:/var/run/seahub/gunicorn.sock";
-          };  
-                                   
-          locations."/seafhttp" = {
-            proxyPass =                                             
-              "http://127.0.0.1:${toString config.services.seafile.seafileSettings.fileserver.port}";
-          };        
-        }; 
-        ```
+@Pacman99 @qbit the issue is related to an incompatible dependency version. [PR with a fix](https://github.com/NixOS/nixpkgs/pull/148477).
