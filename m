@@ -1,17 +1,30 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] athens: init at 2.0.0-beta.3
-Date: Fri, 03 Dec 2021 18:42:27 +0000
-Message-ID: <148026.c985745419@nixpkgs.nixlore.dev>
-In-Reply-To: <148026@nixpkgs.nixlore.dev>
-References: <148026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns-admin: fix and add module
+Date: Fri, 03 Dec 2021 19:02:08 +0000
+Message-ID: <147714.rc762176473@nixpkgs.nixlore.dev>
+In-Reply-To: <147714.rc760177025@nixpkgs.nixlore.dev>
+References: <147714@nixpkgs.nixlore.dev> <147714.rc760177025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148026#issuecomment-985745419
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147714#discussion_r762176473
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One small note: this is missing an or throw unsupported system to evaluate cleanly on every platform.
+> diff --git a/nixos/modules/services/web-apps/powerdns-admin.nix b/nixos/modules/services/web-apps/powerdns-admin.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +        ProtectProc = "invisible";
+> +        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" ];
+> +        RestrictNamespaces = true;
+> +        RestrictRealtime = true;
+> +        RestrictSUIDSGID = true;
+> +        SystemCallArchitectures = "native";
+> +        # gunicorn needs setuid
+> +        SystemCallFilter = [ "@system-service" "~@privileged @resources @keyring" "@setuid" ];
 
-But we have `platforms = builtins.attrNames srcs;` (that's actually `platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];`). Why it's needed to throw unsupported system?
+I just tried again, but this doesn’t work. The order is important.
+1. Add `@system-service`
+2. Remove `@privileged` and others, which includes `@setuid`
+3. Readd `@setuid`
