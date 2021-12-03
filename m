@@ -1,65 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.django-formtools: fix build
-Date: Fri, 03 Dec 2021 08:15:27 +0000
-Message-ID: <148396.patch.e4f2f9188805@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.easy-thumbnails: fix build
+Date: Fri, 03 Dec 2021 08:15:28 +0000
+Message-ID: <148396.patch.8d39962f9ba4@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/e4f2f91888056cd573f4e40e0f681a9a0782c2c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/8d39962f9ba4c20c8362cc631fb2d30ae9fb88e2
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-formtools/default.nix              | 25 +++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+ .../easy-thumbnails/default.nix               | 39 +++++++++++++++----
+ 1 file changed, 31 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-formtools/default.nix b/pkgs/development/python-modules/django-formtools/default.nix
-index b8db4ccfd404..c85d5d3fcc75 100644
---- a/pkgs/development/python-modules/django-formtools/default.nix
-+++ b/pkgs/development/python-modules/django-formtools/default.nix
-@@ -1,19 +1,40 @@
--{ lib, buildPythonPackage, fetchPypi, django, python }:
+diff --git a/pkgs/development/python-modules/easy-thumbnails/default.nix b/pkgs/development/python-modules/easy-thumbnails/default.nix
+index 58489c2534af..e896e79908b6 100644
+--- a/pkgs/development/python-modules/easy-thumbnails/default.nix
++++ b/pkgs/development/python-modules/easy-thumbnails/default.nix
+@@ -1,21 +1,44 @@
+-{ lib, buildPythonPackage, fetchPypi,
+-  django, pillow
 +{ lib
 +, buildPythonPackage
 +, django
 +, fetchPypi
-+, python
++, pillow
++, pytestCheckHook
 +, pythonOlder
-+, setuptools-scm
-+}:
++, reportlab
++, svglib
+ }:
  
  buildPythonPackage rec {
-   pname = "django-formtools";
-   version = "2.3";
+   pname = "easy-thumbnails";
+   version = "2.8";
 +  format = "setuptools";
-+
+ 
+-  meta = {
+-    description = "Easy thumbnails for Django";
+-    homepage = "https://github.com/SmileyChris/easy-thumbnails";
+-    license = lib.licenses.bsd3;
+-  };
 +  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
-     sha256 = "9663b6eca64777b68d6d4142efad8597fe9a685924673b25aa8a1dcff4db00c3";
+     sha256 = "fd2249d936671847fc54a2d6c8c87bcca8f803001967dd03bab6b8bcb7590825";
    };
  
--  propagatedBuildInputs = [ django ];
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
+-  propagatedBuildInputs = [ django pillow ];
 +  propagatedBuildInputs = [
 +    django
++    pillow
++    svglib
++    reportlab
 +  ];
 +
-   checkPhase = ''
-     ${python.interpreter} -m django test --settings=tests.settings
-   '';
- 
++  # Tests require a Django instance which is setup
++  doCheck = false;
++
 +  pythonImportsCheck = [
-+    "formtools"
++    "easy_thumbnails"
 +  ];
 +
-   meta = with lib; {
-     description = "A set of high-level abstractions for Django forms";
-     homepage = "https://github.com/jazzband/django-formtools";
++  meta = with lib; {
++    description = "Easy thumbnails for Django";
++    homepage = "https://github.com/SmileyChris/easy-thumbnails";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ ];
++  };
+ }
