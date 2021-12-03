@@ -1,30 +1,39 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualisation.image: init
-Date: Fri, 03 Dec 2021 00:13:41 +0000
-Message-ID: <148186.rc761559727@nixpkgs.nixlore.dev>
-In-Reply-To: <148186.rc761545610@nixpkgs.nixlore.dev>
-References: <148186@nixpkgs.nixlore.dev> <148186.rc761545610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook-graphviz: 0.1.2 -> 0.1.3
+Date: Fri, 03 Dec 2021 00:14:02 +0000
+Message-ID: <148362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148186#discussion_r761559727
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148362
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/make-image.nix b/nixos/modules/virtualisation/make-image.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +with lib;
-> +
-> +let
-> +  cfg = config.virtualisation.image;
-> +in
-> +{
-> +  options = {
-> +    virtualisation.image = {
+###### Motivation for this change
 
-Looks decent.
-Next step is to validate and test it. Seems like the existing `make-disk-image.nix` calls cannot simply be replaced because that could cause conflicts when multiple such modules are used. I initially assumed you were writing this for a completely new use case where that is not an issue. If your goal is to replace those calls, we'll have to use more complicated techniques.
-If the goal is to keep it simple for a new use case, perhaps you could take inspiration from `nixos/tests/image-contents.nix` although that's using `makeEc2Test`, which it probably doesn't need (much).
-Otherwise, refactoring is necessary, but let's wait for a blog post I'm writing about that topic.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148362
+base-commit: 571cbf3d1db477058303cef8754fb85a14e90eb7
