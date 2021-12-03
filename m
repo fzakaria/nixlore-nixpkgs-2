@@ -1,22 +1,17 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/acme: Features and bug fixes
-Date: Fri, 03 Dec 2021 18:41:08 +0000
-Message-ID: <147784.rc762164440@nixpkgs.nixlore.dev>
-In-Reply-To: <147784.rc758212350@nixpkgs.nixlore.dev>
-References: <147784@nixpkgs.nixlore.dev> <147784.rc758212350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] athens: init at 2.0.0-beta.3
+Date: Fri, 03 Dec 2021 18:42:27 +0000
+Message-ID: <148026.c985745419@nixpkgs.nixlore.dev>
+In-Reply-To: <148026@nixpkgs.nixlore.dev>
+References: <148026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147784#discussion_r762164440
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148026#issuecomment-985745419
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -77,6 +77,7 @@ let
->  
->      unitConfig = {
->        ConditionPathExists = "!/var/lib/acme/.minica/key.pem";
-> +      StartLimitIntervalSec = 0;
+> One small note: this is missing an or throw unsupported system to evaluate cleanly on every platform.
 
-For those wondering - Mic92 did this in #147834 :)
+But we have `platforms = builtins.attrNames srcs;` (that's actually `platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];`). Why it's needed to throw unsupported system?
