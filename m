@@ -1,34 +1,27 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos/borgbackup: specify systemd WorkingDirectory"
-Date: Fri, 03 Dec 2021 11:22:29 +0000
-Message-ID: <148415.patch.ac8a9c3f03e1@nixpkgs.nixlore.dev>
-In-Reply-To: <148415@nixpkgs.nixlore.dev>
-References: <148415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] uwsgi: fix compiling against php 8, bump to 2.0.20
+Date: Fri, 03 Dec 2021 11:23:10 +0000
+Message-ID: <148163.rc761853795@nixpkgs.nixlore.dev>
+In-Reply-To: <148163.rc761559590@nixpkgs.nixlore.dev>
+References: <148163@nixpkgs.nixlore.dev> <148163.rc761559590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148415/commits/ac8a9c3f03e11faba46d75a3b52a63a74ea725cc
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148163#discussion_r761853795
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 62ab77a322514cfcd24d7cfd41c7e00c9a20f0b8.
+> diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
+> @@ -91,12 +92,15 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+>    postPatch = ''
+>      for f in uwsgiconfig.py plugins/*/uwsgiplugin.py; do
+>        substituteInPlace "$f" \
+>          --replace pkg-config "$PKG_CONFIG"
+>      done
+> -  '';
+> +  '' + (lib.optionalString php8 php8_no_version);
 
-This broke nixosTests.borgbackup:
-https://github.com/NixOS/nixpkgs/pull/143995#issuecomment-985136152
----
- nixos/modules/services/backup/borgbackup.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index b2147c1bbfc9..220c571b927e 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -152,7 +152,6 @@ let
-       serviceConfig = {
-         # The service's only task is to ensure that the specified path exists
-         Type = "oneshot";
--        WorkingDirectory = cfg.path;
-       };
-       wantedBy = [ "multi-user.target" ];
-     };
+changed it, does it look ok now?
