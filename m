@@ -1,42 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-http-client: 3.3.3 -> 3.3.4
-Date: Fri, 03 Dec 2021 09:46:54 +0000
-Message-ID: <148401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-http-client: 3.3.3 -> 3.3.4
+Date: Fri, 03 Dec 2021 09:46:55 +0000
+Message-ID: <148401.patch.61f773eefe90@nixpkgs.nixlore.dev>
+In-Reply-To: <148401@nixpkgs.nixlore.dev>
+References: <148401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148401/commits/61f773eefe90ba67b3209bb819f020a1ec7cadb8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.3.4
-
-Change log: https://github.com/sendgrid/python-http-client/releases/tag/3.3.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148401
-base-commit: b0dc82783979e5fc71223c1d2f935720f5b560b8
+ .../python-modules/python-http-client/default.nix     | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-http-client/default.nix b/pkgs/development/python-modules/python-http-client/default.nix
+index b69c478ef27d..db79870ad591 100644
+--- a/pkgs/development/python-modules/python-http-client/default.nix
++++ b/pkgs/development/python-modules/python-http-client/default.nix
+@@ -7,13 +7,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "python_http_client";
+-  version = "3.3.3";
++  version = "3.3.4";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "sendgrid";
+     repo = "python-http-client";
+     rev = version;
+-    sha256 = "sha256-cZqyu67xP0UIKYbhYYTNL5kLiPjjMjayde75sqkHZhg=";
++    sha256 = "sha256-wTXHq+tC+rfvmDZIWvcGhQZqm6DxOmx50BsX0c6asec=";
+   };
+ 
+   checkInputs = [
+@@ -21,9 +22,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  # Failure was fixed by https://github.com/sendgrid/python-http-client/commit/6d62911ab0d0645b499e14bb17c302b48f3c10e4
+-  disabledTests = [ "test__daterange" ];
+-  pythonImportsCheck = [ "python_http_client" ];
++  pythonImportsCheck = [
++    "python_http_client"
++  ];
+ 
+   meta = with lib; {
+     description = "Python HTTP library to call APIs";
