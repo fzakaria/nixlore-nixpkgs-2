@@ -1,34 +1,22 @@
-From: "Enno Richter" <enno@nerdworks.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] writers.makePythonWriter: drop flake8 checks for Python 2 scripts
-Date: Fri, 03 Dec 2021 09:58:37 +0000
-Message-ID: <148403.patch.10c725dc6bc2@nixpkgs.nixlore.dev>
-In-Reply-To: <148403@nixpkgs.nixlore.dev>
-References: <148403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-http-client: 3.3.3 -> 3.3.4
+Date: Fri, 03 Dec 2021 10:10:10 +0000
+Message-ID: <148401.c985391458@nixpkgs.nixlore.dev>
+In-Reply-To: <148401@nixpkgs.nixlore.dev>
+References: <148401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148403/commits/10c725dc6bc28859870fd7c54d0d6399fcaecd7c
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148401#issuecomment-985391458
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/writers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 148401` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
-index 4b4d4bb203e0..3797df56afa5 100644
---- a/pkgs/build-support/writers/default.nix
-+++ b/pkgs/build-support/writers/default.nix
-@@ -240,9 +240,9 @@ rec {
-       then "${python}/bin/python"
-       else "${python.withPackages (ps: libraries)}/bin/python"
-     ;
--    check = writeDash "python2check.sh" ''
-+    check = optionalString python.isPy3k (writeDash "pythoncheck.sh" ''
-       exec ${pythonPackages.flake8}/bin/flake8 --show-source ${ignoreAttribute} "$1"
--    '';
-+    '');
-   } name;
- 
-   # writePython2 takes a name an attributeset with libraries and some python2 sourcecode and
+  4 packages built:
+
+- python38Packages.python-http-client
+- python38Packages.sendgrid
+- python39Packages.python-http-client
+- python39Packages.sendgrid
