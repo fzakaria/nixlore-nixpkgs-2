@@ -1,29 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.gmplot: Init at 1.4.1
-Date: Fri, 03 Dec 2021 04:37:01 +0000
-Message-ID: <148373.rc761641066@nixpkgs.nixlore.dev>
-In-Reply-To: <148373.patch.d2d21a1a4bcc@nixpkgs.nixlore.dev>
-References: <148373@nixpkgs.nixlore.dev> <148373.patch.d2d21a1a4bcc@nixpkgs.nixlore.dev>
+Date: Fri, 03 Dec 2021 04:37:56 +0000
+Message-ID: <148373.r822245069@nixpkgs.nixlore.dev>
+In-Reply-To: <148373@nixpkgs.nixlore.dev>
+References: <148373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148373#discussion_r761641066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148373#pullrequestreview-822245069
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gmplot/default.nix b/pkgs/development/python-modules/gmplot/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +}:
-> +
-> +buildPythonApplication rec {
-> +  pname = "gmplot";
-> +  version = "1.4.1";
-> +
-> +  src = fetchFromGitHub {
-> +    repo = pname;
+Changes requested.
 
-```suggestion
-    repo = "gmplot";
-```
+Please add a `checkPhase` or add `pytestCheckHook` to `checkInputs`.
