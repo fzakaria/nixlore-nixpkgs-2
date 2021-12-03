@@ -1,27 +1,17 @@
-From: "michzappa" <michzappa@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] f1viewer: init at 2.4.0
-Date: Fri, 03 Dec 2021 16:39:10 +0000
-Message-ID: <148349.rc762086506@nixpkgs.nixlore.dev>
-In-Reply-To: <148349.rc762085590@nixpkgs.nixlore.dev>
-References: <148349@nixpkgs.nixlore.dev> <148349.rc762085590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] uwsgi: fix compiling against php 8, bump to 2.0.20
+Date: Fri, 03 Dec 2021 16:39:14 +0000
+Message-ID: <148163.r822864626@nixpkgs.nixlore.dev>
+In-Reply-To: <148163@nixpkgs.nixlore.dev>
+References: <148163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148349#discussion_r762086506
-X-GitHub-Login: michzappa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148163#pullrequestreview-822864626
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/f1viewer/default.nix b/pkgs/applications/video/f1viewer/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  vendorSha256 = "4pQ8NT0mh3w7naHEHh2w6Csop0uitlWClZ95VlYaPW0=";
-> +
-> +  meta = with lib; {
-> +    description = "TUI for F1TV";
-> +    homepage = "https://github.com/SoMuchForSubtlety/f1viewer";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ michzappa ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+Approved.
 
-ah, the platforms are? will remove.
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
