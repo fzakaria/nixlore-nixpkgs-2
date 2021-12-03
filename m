@@ -1,44 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pykakasi: init at 2.2.1
-Date: Fri, 03 Dec 2021 13:43:11 +0000
-Message-ID: <148437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.jaconv: init at 0.3
+Date: Fri, 03 Dec 2021 13:43:12 +0000
+Message-ID: <148437.patch.c217d97cc48b@nixpkgs.nixlore.dev>
+In-Reply-To: <148437@nixpkgs.nixlore.dev>
+References: <148437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148437/commits/c217d97cc48bf2b4d88224a22dcd4ba3aa7edaa4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python converter for Japanese Kana-kanji sentences into Kana-Roman
-
-https://github.com/miurahr/pykakasi
-
-Fixes https://github.com/NixOS/nixpkgs/issues/148414
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148437
-base-commit: 999101736288ab56d680af77e0064873a0ddb866
+ .../python-modules/jaconv/default.nix         | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jaconv/default.nix
+
+diff --git a/pkgs/development/python-modules/jaconv/default.nix b/pkgs/development/python-modules/jaconv/default.nix
+new file mode 100644
+index 000000000000..17f044dbd914
+--- /dev/null
++++ b/pkgs/development/python-modules/jaconv/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, nose
++, pythonOlder
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "jaconv";
++  version = "0.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "ikegami-yukino";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "rityHi1JWWlV7+sAxNrlbcmfHmORZWrMZqXTRlsclhQ=";
++  };
++
++  checkInputs = [
++    nose
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "jaconv"
++  ];
++
++  meta = with lib; {
++    description = "Python Japanese character interconverter for Hiragana, Katakana, Hankaku and Zenkaku";
++    homepage = "https://github.com/ikegami-yukino/jaconv";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2f415e50f96f..ea20d1f5f141 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3947,6 +3947,8 @@ in {
+ 
+   j2cli = callPackage ../development/python-modules/j2cli { };
+ 
++  jaconv = callPackage ../development/python-modules/jaconv { };
++
+   jaeger-client = callPackage ../development/python-modules/jaeger-client { };
+ 
+   janus = callPackage ../development/python-modules/janus { };
