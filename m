@@ -1,40 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pydelijn: support for async_timeout >4
-Date: Fri, 03 Dec 2021 11:27:25 +0000
-Message-ID: <148416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pydelijn: support for async_timeout >4
+Date: Fri, 03 Dec 2021 11:27:26 +0000
+Message-ID: <148416.patch.19b3258ea07f@nixpkgs.nixlore.dev>
+In-Reply-To: <148416@nixpkgs.nixlore.dev>
+References: <148416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148416/commits/19b3258ea07f5088664f3726b0ec7fd28a940ac6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/160237934)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148416
-base-commit: 16cabe2824aeff7f3fdfeeb573e21c6d1fdd6302
+ .../python-modules/devolo-plc-api/default.nix     |  4 ++--
+ .../python-modules/pydelijn/default.nix           | 15 ++++++++++++++-
+ 2 files changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/devolo-plc-api/default.nix b/pkgs/development/python-modules/devolo-plc-api/default.nix
+index 7a513233b19d..5abe989e98d5 100644
+--- a/pkgs/development/python-modules/devolo-plc-api/default.nix
++++ b/pkgs/development/python-modules/devolo-plc-api/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "devolo-plc-api";
+-  version = "0.6.4";
++  version = "0.7.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "2Fake";
+     repo = "devolo_plc_api";
+     rev = "v${version}";
+-    sha256 = "sha256-hlIHNVJG/2hU5psGXhi05SCupORfgIjB+YT/ZlJEqFM=";
++    sha256 = "sha256-qzjH52bKQ/oSFd580V92uE2/Z2g+2nLh/JXOXYqVfSY=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+diff --git a/pkgs/development/python-modules/pydelijn/default.nix b/pkgs/development/python-modules/pydelijn/default.nix
+index 08a3bf823611..f8a5d2ed4ae9 100644
+--- a/pkgs/development/python-modules/pydelijn/default.nix
++++ b/pkgs/development/python-modules/pydelijn/default.nix
+@@ -10,6 +10,8 @@
+ buildPythonPackage rec {
+   pname = "pydelijn";
+   version = "0.6.1";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+@@ -23,10 +25,21 @@ buildPythonPackage rec {
+     pytz
+   ];
+ 
++  postPatch = ''
++    # Remove with next release
++    substituteInPlace setup.py \
++      --replace "async_timeout>=3.0.1,<4.0" "async_timeout>=3.0.1"
++    # https://github.com/bollewolle/pydelijn/pull/11
++    substituteInPlace pydelijn/common.py \
++      --replace ", loop=self.loop" ""
++  '';
++
+   # Project has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "pydelijn" ];
++  pythonImportsCheck = [
++    "pydelijn"
++  ];
+ 
+   meta = with lib; {
+     description = "Python package to retrieve realtime data of passages at stops of De Lijn";
