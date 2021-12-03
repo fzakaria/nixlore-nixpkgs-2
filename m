@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pykakasi: init at 2.2.1
-Date: Fri, 03 Dec 2021 13:46:08 +0000
-Message-ID: <148437.c985533407@nixpkgs.nixlore.dev>
-In-Reply-To: <148437@nixpkgs.nixlore.dev>
-References: <148437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] f1viewer: init at 2.4.0
+Date: Fri, 03 Dec 2021 13:46:56 +0000
+Message-ID: <148349.rc761949627@nixpkgs.nixlore.dev>
+In-Reply-To: <148349.patch.309554ecae89@nixpkgs.nixlore.dev>
+References: <148349@nixpkgs.nixlore.dev> <148349.patch.309554ecae89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148437#issuecomment-985533407
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148349#discussion_r761949627
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 148437` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7606,6 +7606,12 @@
+> [...]
+>      name = "Michal Minář";
+>    };
+> +  michzappa = {
+> +    email = "me@michzappa.com";
+> +    github = "michzappa";
+> +    githubId = 59343378;
+> +    name = "Michael Zappa";
+> +  };
 
-  4 packages built:
-
-- python38Packages.jaconv
-- python38Packages.pykakasi
-- python39Packages.jaconv
-- python39Packages.pykakasi
+Different commit: `maintainers: add michzappa`
