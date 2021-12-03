@@ -1,15 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isync: 1.4.3 -> 1.4.4
-Date: Fri, 03 Dec 2021 14:11:45 +0000
-Message-ID: <148432.c985552161@nixpkgs.nixlore.dev>
-In-Reply-To: <148432@nixpkgs.nixlore.dev>
-References: <148432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hstspreload: 2021.11.1 -> 2021.12.1
+Date: Fri, 03 Dec 2021 14:12:39 +0000
+Message-ID: <148439.c985552873@nixpkgs.nixlore.dev>
+In-Reply-To: <148439@nixpkgs.nixlore.dev>
+References: <148439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148432#issuecomment-985552161
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148439#issuecomment-985552873
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #148440 for `release-21.11`.
+Result of `nixpkgs-review pr 148439` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.hstspreload
+- python39Packages.hstspreload
