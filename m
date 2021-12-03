@@ -1,19 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "michzappa" <michzappa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Vala updates 2021-12-02
-Date: Fri, 03 Dec 2021 15:55:59 +0000
-Message-ID: <148372.r822818905@nixpkgs.nixlore.dev>
-In-Reply-To: <148372@nixpkgs.nixlore.dev>
-References: <148372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] f1viewer: init at 2.4.0
+Date: Fri, 03 Dec 2021 16:01:32 +0000
+Message-ID: <148349.rc762058445@nixpkgs.nixlore.dev>
+In-Reply-To: <148349.rc761643750@nixpkgs.nixlore.dev>
+References: <148349@nixpkgs.nixlore.dev> <148349.rc761643750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148372#pullrequestreview-822818905
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148349#discussion_r762058445
+X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/f1viewer/default.nix b/pkgs/applications/video/f1viewer/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "7eXRUG74l9+9nU7EmDvNcHc+2pg5+/amjqtrzT60f94=";
+> +  };
+> +
+> +  vendorSha256 = "4pQ8NT0mh3w7naHEHh2w6Csop0uitlWClZ95VlYaPW0=";
+> +
+> +  meta = with lib; {
+> +    description = "TUI for F1TV.";
 
-Great job. Personally I would just drop Vala 0.40 and mark the stuff that depends on it as broken but :woman_shrugging:
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+How about 'An application to view Formula 1 races and highlights without a browser, using VLC or other media player.' ?
