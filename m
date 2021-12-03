@@ -1,55 +1,41 @@
-From: "rongxuanhong" <rongxuanhong@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Failed to build gcc9.4 due to signal 11 (Segmentation fault)
-Date: Fri, 03 Dec 2021 07:46:31 +0000
-Message-ID: <148391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oci-containers: fix imageFile example
+Date: Fri, 03 Dec 2021 07:49:31 +0000
+Message-ID: <148392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148391
-X-GitHub-Login: rongxuanhong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148392
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-In order to get a specific version of gcc, using overlay to override the gcc's src attribute for recompiling it.
-When I try to recompile gcc9,eg gcc9.4，before building gcc，it have been stuck at building `bootstrap-stage0-stdenv-linux.drv`, and throw the error message: failed due to signal 11 (Segmentation fault).
+The example for `virtualisation.oci-containers.containers.<name>.imageFile` is incorrect.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```
-# gcc_overlay.nix
-self: pkgs:
-with pkgs;
-{
-  gcc9 = lowPrio (wrapCC (gcc9.cc.overrideAttrs ( oldAttrs : rec  {
-           version = "9.4.0";
-           src = [ ./gcc-9.4.0.tar.xz ];
-  })));
-}
-```
-```
-# gcc.nix
-let
-  overlay = import ./gcc_overlay.nix;
-  pkgs = import <nixpkgs> { overlays = [ overlay ]; };
-in pkgs.gcc9
-```
-then，just run `nix-build gcc.nix`。
+###### Things done
 
-### Expected behavior
-recompile any gcc9 version through overlaying the default pkgs.gcc9
-
-### Screenshots
-[error output](https://discourse.nixos.org/uploads/default/optimized/2X/a/a0b802d8482d321f9416ac57c42b0b2ab05e06ad_2_690x70.png)
-
-### Additional context
-the machine memory is 128G,currently 110G avaliable
-nixpkgs version: 2.4pre-rc1
-sanbox: yes
-system :aarch64
-
-I also tried to build gcc9.4，but overlay the default pkgs.gcc10，it didn‘t show such error，so strange！
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/148391
+GitHub: https://github.com/NixOS/nixpkgs/pull/148392
+base-commit: 745f45dacef478e3e07da616befc23d94b5f308c
