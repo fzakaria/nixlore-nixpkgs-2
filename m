@@ -1,79 +1,58 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/33] nixos: Move specialfs activation script to filesystems.nix
-Date: Fri, 03 Dec 2021 16:06:40 +0000
-Message-ID: <148456.patch.b9cb18288756@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/33] nixos/top-level.nix: Move configurationName to grub.nix
+Date: Fri, 03 Dec 2021 16:06:41 +0000
+Message-ID: <148456.patch.db05855521be@nixpkgs.nixlore.dev>
 In-Reply-To: <148456@nixpkgs.nixlore.dev>
 References: <148456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148456/commits/b9cb1828875635c04c264653e2275b5bef2454f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148456/commits/db05855521be357be0058e8318e7fba3d720b194
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A system may not need to configure file system; for instance a
-container image does not manage its own mounts.
+The configuration-name file is grub specific, so it should not be
+in top-level.nix.
 ---
- .../system/activation/activation-script.nix    | 18 ------------------
- nixos/modules/tasks/filesystems.nix            | 18 ++++++++++++++++++
- 2 files changed, 18 insertions(+), 18 deletions(-)
+ nixos/modules/system/activation/top-level.nix  | 3 ---
+ nixos/modules/system/boot/loader/grub/grub.nix | 5 +++++
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
-index 4a32387db8da..0775d023c1b3 100644
---- a/nixos/modules/system/activation/activation-script.nix
-+++ b/nixos/modules/system/activation/activation-script.nix
-@@ -238,24 +238,6 @@ in
-         rmdir --ignore-fail-on-non-empty /usr/bin /usr
-       '';
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index bb88be635169..b2f5148d69cf 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -10,7 +10,6 @@ let
+       ln -s ${config.system.build.etc}/etc $out/etc
+       ln -s ${config.system.path} $out/sw
  
--    system.activationScripts.specialfs =
--      ''
--        specialMount() {
--          local device="$1"
--          local mountPoint="$2"
--          local options="$3"
--          local fsType="$4"
--
--          if mountpoint -q "$mountPoint"; then
--            local options="remount,$options"
--          else
--            mkdir -m 0755 -p "$mountPoint"
--          fi
--          mount -t "$fsType" -o "$options" "$device" "$mountPoint"
--        }
--        source ${config.system.build.earlyMountScript}
--      '';
--
-     systemd.user = {
-       services.nixos-activation = {
-         description = "Run user-specific NixOS activation";
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index 225bcbe58e01..523b6a147cd0 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -241,6 +241,24 @@ in
-     system.build.fileSystems = fileSystems;
-     system.build.earlyMountScript = makeSpecialMounts (toposort fsBefore (attrValues config.boot.specialFileSystems)).result;
+-      echo -n "$configurationName" > $out/configuration-name
+       echo -n "$nixosLabel" > $out/nixos-version
  
-+    system.activationScripts.specialfs =
-+      ''
-+        specialMount() {
-+          local device="$1"
-+          local mountPoint="$2"
-+          local options="$3"
-+          local fsType="$4"
-+
-+          if mountpoint -q "$mountPoint"; then
-+            local options="remount,$options"
-+          else
-+            mkdir -m 0755 -p "$mountPoint"
-+          fi
-+          mount -t "$fsType" -o "$options" "$device" "$mountPoint"
-+        }
-+        source ${config.system.build.earlyMountScript}
+       echo -n "${toString config.system.extraDependencies}" > $out/extra-dependencies
+@@ -43,8 +42,6 @@ let
+       or "echo 'Warning: do not know how to make this configuration bootable; please enable a boot loader.' 1>&2; true";
+     nixosLabel = config.system.nixos.label;
+ 
+-    configurationName = config.boot.loader.grub.configurationName;
+-
+     # Needed by switch-to-configuration.
+     perl = pkgs.perl.withPackages (p: with p; [ FileSlurp NetDBus XMLParser XMLTwig ]);
+   } // config.system.systemBuilderAttrs);
+diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+index 8db271f87135..b8c450ec62e7 100644
+--- a/nixos/modules/system/boot/loader/grub/grub.nix
++++ b/nixos/modules/system/boot/loader/grub/grub.nix
+@@ -724,6 +724,11 @@ in
+ 
+       boot.loader.supportsInitrdSecrets = true;
+ 
++      system.systemBuilderAttrs.configurationName = cfg.configurationName;
++      system.systemBuilderCommands = ''
++        echo -n "$configurationName" > $out/configuration-name
 +      '';
 +
-     boot.supportedFilesystems = map (fs: fs.fsType) fileSystems;
- 
-     # Add the mount helpers to the system path so that `mount' can find them.
+       system.build.installBootLoader =
+         let
+           install-grub-pl = pkgs.substituteAll {
