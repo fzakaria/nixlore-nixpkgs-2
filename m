@@ -1,110 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.matplotlib: update requirements
-Date: Fri, 03 Dec 2021 08:15:23 +0000
-Message-ID: <148396.patch.b59406317b94@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.ase: 3.22.0 -> 3.22.1
+Date: Fri, 03 Dec 2021 08:15:24 +0000
+Message-ID: <148396.patch.acc6771654f4@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/b59406317b94936aca53a23ef7faba11b4c90bab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/acc6771654f4ec768ea2578d1db2240c768a2e23
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/matplotlib/default.nix     | 53 +++++++++++++++----
- 1 file changed, 42 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/ase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index be53c995d72d..a9ecee77dce9 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchPypi, writeText, buildPythonPackage, isPy3k, pycairo
- , which, cycler, python-dateutil, numpy, pyparsing, sphinx, tornado, kiwisolver
- , freetype, qhull, libpng, pkg-config, mock, pytz, pygobject3, gobject-introspection
--, certifi, pillow, fonttools, setuptools-scm, setuptools-scm-git-archive
-+, certifi, pillow, fonttools, setuptools-scm, setuptools-scm-git-archive, packaging
- , enableGhostscript ? true, ghostscript, gtk3
- , enableGtk3 ? false, cairo
- # darwin has its own "MacOSX" backend
-@@ -19,6 +19,7 @@ in
+diff --git a/pkgs/development/python-modules/ase/default.nix b/pkgs/development/python-modules/ase/default.nix
+index 25210e4740bd..c3ec514844c2 100644
+--- a/pkgs/development/python-modules/ase/default.nix
++++ b/pkgs/development/python-modules/ase/default.nix
+@@ -12,12 +12,12 @@
+ 
  buildPythonPackage rec {
-   version = "3.5.0";
-   pname = "matplotlib";
-+  format = "setuptools";
+   pname = "ase";
+-  version = "3.22.0";
++  version = "3.22.1";
+   disabled = isPy27;
  
-   disabled = !isPy3k;
- 
-@@ -35,16 +36,45 @@ buildPythonPackage rec {
-     setuptools-scm-git-archive
-   ];
- 
--  buildInputs = [ which sphinx ]
--    ++ lib.optional enableGhostscript ghostscript
--    ++ lib.optional stdenv.isDarwin [ Cocoa ];
-+  buildInputs = [
-+    which
-+    sphinx
-+  ] ++ lib.optional enableGhostscript [
-+    ghostscript
-+  ] ++ lib.optional stdenv.isDarwin [
-+    Cocoa
-+  ];
- 
--  propagatedBuildInputs =
--    [ cycler fonttools python-dateutil numpy pyparsing tornado freetype qhull
--      kiwisolver certifi libpng mock pytz pillow ]
--    ++ lib.optionals enableGtk3 [ cairo pycairo gtk3 gobject-introspection pygobject3 ]
--    ++ lib.optionals enableTk [ tcl tk tkinter libX11 ]
--    ++ lib.optionals enableQt [ pyqt5 ];
-+  propagatedBuildInputs = [
-+    certifi
-+    cycler
-+    fonttools
-+    freetype
-+    kiwisolver
-+    libpng
-+    mock
-+    numpy
-+    packaging
-+    pillow
-+    pyparsing
-+    python-dateutil
-+    pytz
-+    qhull
-+    tornado
-+  ] ++ lib.optionals enableGtk3 [
-+    cairo
-+    gobject-introspection
-+    gtk3
-+    pycairo
-+    pygobject3
-+  ] ++ lib.optionals enableTk [
-+    libX11
-+    tcl
-+    tk
-+    tkinter
-+  ] ++ lib.optionals enableQt [
-+    pyqt5
-+  ];
- 
-   passthru.config = {
-     directories = { basedirlist = "."; };
-@@ -56,7 +86,9 @@ buildPythonPackage rec {
-       enable_lto = false;
-     };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-5gJZx7UIZ7HLgXyvk4/MHtODcCQT320uGv5+oH9lrO4=";
++    sha256 = "sha256-AE32sOoEsRFMeQ+t/kXUEl6w5TElxmqTQlr4U9gqtDI=";
    };
-+
-   setup_cfg = writeText "setup.cfg" (lib.generators.toINI {} passthru.config);
-+
-   preBuild = ''
-     cp "$setup_cfg" ./setup.cfg
-   '';
-@@ -96,5 +128,4 @@ buildPythonPackage rec {
-     license     = with licenses; [ psfl bsd0 ];
-     maintainers = with maintainers; [ lovek323 veprbl ];
-   };
--
- }
+ 
+   propagatedBuildInputs = [ numpy scipy matplotlib flask pillow psycopg2 ];
