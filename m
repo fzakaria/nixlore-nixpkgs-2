@@ -1,15 +1,17 @@
-From: "chisui" <chisui@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OpenJDK: expose more versions
-Date: Fri, 03 Dec 2021 10:52:18 +0000
-Message-ID: <143836.c985419821@nixpkgs.nixlore.dev>
-In-Reply-To: <143836@nixpkgs.nixlore.dev>
-References: <143836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/{gollum,borgbackup,radicale}: specifiy systemd `WorkingDirectory`
+Date: Fri, 03 Dec 2021 11:20:39 +0000
+Message-ID: <143995.c985438561@nixpkgs.nixlore.dev>
+In-Reply-To: <143995@nixpkgs.nixlore.dev>
+References: <143995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143836#issuecomment-985419821
-X-GitHub-Login: chisui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143995#issuecomment-985438561
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Besides the openjdk17 fix on darwin this PR just moves around existing packages and exposes them. I don't know what the policies on backporting are in such a case.
+Shit. My apologies. One more data point for that running a seemingly trivial change for months isn't a replacement for proper testing.
+
+I looked at the failure but didn't understand it enough yet. Will create a revert PR at first.
