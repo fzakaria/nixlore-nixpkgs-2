@@ -1,81 +1,78 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.avro: switch to pytestCheckHook
-Date: Fri, 03 Dec 2021 08:14:48 +0000
-Message-ID: <148396.patch.9e3234aa9f77@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.jschema-to-python: init at 1.2.3
+Date: Fri, 03 Dec 2021 08:14:49 +0000
+Message-ID: <148396.patch.87acd0eb0210@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/9e3234aa9f7720f8f3abd18110e18586d457a8c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/87acd0eb02104ba22ccbc146d54bf425f911fbd3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/avro/default.nix           | 42 ++++++++++++-------
- 1 file changed, 28 insertions(+), 14 deletions(-)
+ .../jschema-to-python/default.nix             | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jschema-to-python/default.nix
 
-diff --git a/pkgs/development/python-modules/avro/default.nix b/pkgs/development/python-modules/avro/default.nix
-index e85f2e9bf042..d69f009aaf4c 100644
---- a/pkgs/development/python-modules/avro/default.nix
-+++ b/pkgs/development/python-modules/avro/default.nix
-@@ -1,30 +1,44 @@
--{ lib, buildPythonPackage, isPy3k, fetchPypi, pycodestyle, isort }:
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, typing-extensions
+diff --git a/pkgs/development/python-modules/jschema-to-python/default.nix b/pkgs/development/python-modules/jschema-to-python/default.nix
+new file mode 100644
+index 000000000000..a9100e061d7b
+--- /dev/null
++++ b/pkgs/development/python-modules/jschema-to-python/default.nix
+@@ -0,0 +1,39 @@
++{ lib, buildPythonPackage, fetchPypi
++, attrs
++, jsonpickle
++, pbr
 +, pytestCheckHook
 +}:
- 
- buildPythonPackage rec {
-   pname = "avro";
-   version = "1.11.0";
-+  format = "setuptools";
 +
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "1206365cc30ad561493f735329857dd078533459cee4e928aec2505f341ce445";
-   };
- 
--  patchPhase = ''
--    # this test requires network access
--    sed -i 's/test_server_with_path/noop/' avro/test/test_ipc.py
--  '' + (lib.optionalString isPy3k ''
--    # these files require twisted, which is not python3 compatible
--    rm avro/txipc.py
--    rm avro/test/txsample*
--  '');
-+  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-+    typing-extensions
++buildPythonPackage rec {
++  pname = "jschema-to-python";
++  version = "1.2.3";
++
++  src = fetchPypi {
++    pname = "jschema_to_python";
++    inherit version;
++    sha256 = "76ff14fe5d304708ccad1284e4b11f96a658949a31ee7faed9e0995279549b91";
++  };
++
++  nativeBuildInputs = [
++    pbr
 +  ];
 +
-+  checkInputs = [
++  propagatedBuildInputs = [
++    attrs
++    jsonpickle
++  ];
++
++  checkInputs =[
 +    pytestCheckHook
 +  ];
 +
-+  disabledTests = [
-+    # Requires network access
-+    "test_server_with_path"
-+  ];
++  pythonImportsCheck = [ "jschema_to_python" ];
++
++  meta = with lib; {
++    description = "Generate source code for Python classes from a JSON schema";
++    homepage = "https://github.com/microsoft/jschema-to-python";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 01f3a1299c90..86aaf89231d9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4040,6 +4040,8 @@ in {
  
--  nativeBuildInputs = [ pycodestyle ];
--  propagatedBuildInputs = [ isort ];
-+  pythonImportsCheck = [
-+    "avro"
-+  ];
+   jsbeautifier = callPackage ../development/python-modules/jsbeautifier { };
  
-   meta = with lib; {
--    description = "A serialization and RPC framework";
--    homepage = "https://pypi.python.org/pypi/avro/";
-+    description = "Python serialization and RPC framework";
-+    homepage = "https://github.com/apache/avro";
-     license = licenses.asl20;
--    maintainers = [ maintainers.zimbatm ];
-+    maintainers = with maintainers; [ zimbatm ];
-   };
- }
++  jschema-to-python = callPackage ../development/python-modules/jschema-to-python { };
++
+   jsmin = callPackage ../development/python-modules/jsmin { };
+ 
+   json5 = callPackage ../development/python-modules/json5 { };
