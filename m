@@ -1,74 +1,62 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.sarif-om: init at 1.0.4
-Date: Fri, 03 Dec 2021 08:14:50 +0000
-Message-ID: <148396.patch.7270fad50f59@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.cfn-lint: add missing deps
+Date: Fri, 03 Dec 2021 08:14:51 +0000
+Message-ID: <148396.patch.d590b27cc606@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/7270fad50f590a50834b800e9b6bf64a49175982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/d590b27cc6060282110920d3dbf91b684b038a63
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sarif-om/default.nix       | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/sarif-om/default.nix
+ pkgs/development/python-modules/cfn-lint/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sarif-om/default.nix b/pkgs/development/python-modules/sarif-om/default.nix
-new file mode 100644
-index 000000000000..b7b334ebf9ba
---- /dev/null
-+++ b/pkgs/development/python-modules/sarif-om/default.nix
-@@ -0,0 +1,35 @@
-+{ lib, buildPythonPackage, fetchPypi
-+, attrs
-+, pbr
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sarif-om";
-+  version = "1.0.4";
-+
-+  src = fetchPypi {
-+    pname = "sarif_om";
-+    inherit version;
-+    sha256 = "cd5f416b3083e00d402a92e449a7ff67af46f11241073eea0461802a3b5aef98";
-+  };
-+
-+  nativeBuildInputs = [
-+    pbr
-+  ];
-+
-+  propagatedBuildInputs = [
-+    attrs
-+  ];
-+
-+  pythonImportsCheck = [ "sarif_om" ];
-+
-+  # no tests included with tarball
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Classes implementing the SARIF 2.1.0 object model";
-+    homepage = "https://github.com/microsoft/sarif-python-om";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jonringer ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86aaf89231d9..9885c175b926 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8467,6 +8467,8 @@ in {
+diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
+index c9d500ac836a..4a409cb41e03 100644
+--- a/pkgs/development/python-modules/cfn-lint/default.nix
++++ b/pkgs/development/python-modules/cfn-lint/default.nix
+@@ -5,6 +5,7 @@
+ , aws-sam-translator
+ , importlib-metadata
+ , importlib-resources
++, jschema-to-python
+ , jsonpatch
+ , jsonschema
+ , junit-xml
+@@ -12,6 +13,7 @@
+ , pathlib2
+ , pyyaml
+ , requests
++, sarif-om
+ , setuptools
+ , six
+ , mock
+@@ -37,6 +39,7 @@ buildPythonPackage rec {
  
-   sapi-python-client = callPackage ../development/python-modules/sapi-python-client { };
+   propagatedBuildInputs = [
+     aws-sam-translator
++    jschema-to-python
+     jsonpatch
+     jsonschema
+     junit-xml
+@@ -44,6 +47,7 @@ buildPythonPackage rec {
+     pathlib2
+     pyyaml
+     requests
++    sarif-om
+     setuptools
+     six
+   ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata importlib-resources ];
+@@ -70,6 +74,7 @@ buildPythonPackage rec {
+     # Tests depend on network access (fails in getaddrinfo)
+     "test_update_resource_specs_python_2"
+     "test_update_resource_specs_python_3"
++    "test_sarif_formatter"
+   ];
  
-+  sarif-om = callPackage ../development/python-modules/sarif-om { };
-+
-   sarge = callPackage ../development/python-modules/sarge { };
- 
-   sasmodels = callPackage ../development/python-modules/sasmodels { };
+   pythonImportsCheck = [
