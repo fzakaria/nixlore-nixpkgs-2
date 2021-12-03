@@ -1,43 +1,67 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/33] pkgs.nixosModule: init
-Date: Fri, 03 Dec 2021 16:06:27 +0000
-Message-ID: <148456.patch.dd6d8e3f0c38@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/33] nixos/build.nix: Make independent
+Date: Fri, 03 Dec 2021 16:06:28 +0000
+Message-ID: <148456.patch.7f129e32362b@nixpkgs.nixlore.dev>
 In-Reply-To: <148456@nixpkgs.nixlore.dev>
 References: <148456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148456/commits/dd6d8e3f0c38370ac8fb082ea7a3be06c949deed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148456/commits/7f129e32362b0eeb439c811ba286c2bbc79b151c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ nixos/modules/system/activation/top-level.nix | 10 +---------
+ nixos/modules/system/build.nix                | 16 ++++++++++++++++
+ 2 files changed, 17 insertions(+), 9 deletions(-)
+ create mode 100644 nixos/modules/system/build.nix
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9bcd0a7e2ed1..0f6d60dc2b15 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32626,6 +32626,20 @@ with pkgs;
-       in
-         c.config.system.build // c;
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index 501998fa399e..7e53a901c340 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -141,19 +141,11 @@ in
+   imports = [
+     (mkRemovedOptionModule [ "nesting" "clone" ] "Use `specialisation.«name» = { inheritParentConfig = true; configuration = { ... }; }` instead.")
+     (mkRemovedOptionModule [ "nesting" "children" ] "Use `specialisation.«name».configuration = { ... }` instead.")
++    ../build.nix
+   ];
  
-+  /*
-+    A NixOS module that sets the `pkgs` module argument.
-+   */
-+  nixosModule = { lib, options, ... }: {
-+    config =
-+      if options?nixpkgs.pkgs then {
-+        # legacy / nixpkgs.nix style
-+        nixpkgs.pkgs = pkgs;
-+      }
-+      else {
-+        # minimal
-+        _module.args.pkgs = pkgs;
-+      };
+   options = {
+ 
+-    system.build = mkOption {
+-      internal = true;
+-      default = {};
+-      type = types.attrs;
+-      description = ''
+-        Attribute set of derivations used to setup the system.
+-      '';
+-    };
+-
+     specialisation = mkOption {
+       default = {};
+       example = lib.literalExpression "{ fewJobsManyCores.configuration = { nix.buildCores = 0; nix.maxJobs = 1; }; }";
+diff --git a/nixos/modules/system/build.nix b/nixos/modules/system/build.nix
+new file mode 100644
+index 000000000000..a2a2e02f81a2
+--- /dev/null
++++ b/nixos/modules/system/build.nix
+@@ -0,0 +1,16 @@
++{ lib, ... }:
++let
++  inherit (lib) mkOption types;
++in {
++  options = {
++    # TODO: replace by submodule with free-form type
++    system.build = mkOption {
++      internal = true;
++      default = {};
++      type = types.attrs;
++      description = ''
++        Attribute set of derivations used to set up the system.
++      '';
++    };
 +  };
- 
-   /*
-    * Run a NixOS VM network test using this evaluation of Nixpkgs.
++}
