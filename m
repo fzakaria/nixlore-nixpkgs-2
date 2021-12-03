@@ -1,23 +1,15 @@
-From: "Michcioperz" <Michcioperz@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ddclient: support using forward & backward slash in password
-Date: Fri, 03 Dec 2021 14:02:37 +0000
-Message-ID: <148417.rc761961286@nixpkgs.nixlore.dev>
-In-Reply-To: <148417.rc761878854@nixpkgs.nixlore.dev>
-References: <148417@nixpkgs.nixlore.dev> <148417.rc761878854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isync: 1.4.3 -> 1.4.4
+Date: Fri, 03 Dec 2021 14:05:01 +0000
+Message-ID: <148432.c985546873@nixpkgs.nixlore.dev>
+In-Reply-To: <148432@nixpkgs.nixlore.dev>
+References: <148432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148417#discussion_r761961286
-X-GitHub-Login: Michcioperz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148432#issuecomment-985546873
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
-> @@ -31,7 +31,7 @@ let
->    preStart = ''
->      install ${configFile} /run/${RuntimeDirectory}/ddclient.conf
->      ${lib.optionalString (cfg.configFile == null) (if (cfg.passwordFile != null) then ''
-> -      password=$(head -n 1 ${cfg.passwordFile})
-> +      password=$(head -n 1 ${cfg.passwordFile} | sed -i 's,/,\\/,g')
-
-`-i` flag won't work in this context
+Also seems to affect release 21.05, however I don't think the automatic backport will work in this case.
