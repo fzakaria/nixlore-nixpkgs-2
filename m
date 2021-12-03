@@ -1,15 +1,29 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell packages with separate bin outputs fail due to a reference cycle on aarch64-darwin
-Date: Thu, 02 Dec 2021 13:37:04 +0000
-Message-ID: <140774.c984634567@nixpkgs.nixlore.dev>
-In-Reply-To: <140774@nixpkgs.nixlore.dev>
-References: <140774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python39Packages.*: cleanups
+Date: Fri, 03 Dec 2021 00:48:58 +0000
+Message-ID: <140875.rc761572232@nixpkgs.nixlore.dev>
+In-Reply-To: <140875.patch.6f9982c2d969@nixpkgs.nixlore.dev>
+References: <140875@nixpkgs.nixlore.dev> <140875.patch.6f9982c2d969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-984634567
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140875#discussion_r761572232
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should change the title of the issue to reflect the broader scope. I tried bisecting on my M1 machine earlier but build times are brutal for all the Haskell machinery. I might have to try a different approach later on. I did check if `otool -l path/to/ghcid-bin` references anything from the `ghcid` lib output but it did not. Which is strange because then what's responsible for the circular reference? Anyhow, will look into this more later.
+> diff --git a/pkgs/development/python-modules/paste/default.nix b/pkgs/development/python-modules/paste/default.nix
+> @@ -1,34 +1,42 @@
+> [...]
+>  
+> -  propagatedBuildInputs = [ six ];
+> +  postPatch = ''
+> +    patchShebangs tests/cgiapp_data/
+> +  '';
+>  
+> -  checkInputs = [ pytest-runner pytest ];
+> +  # propagatedBuildInputs = [ six ];
+
+What's up with that change? It has no explanation provided either in comments or in the commit description.
+
+FYI this broke the build of a Python module I'm packaging (but haven't upstreamed), so I suspect it's problematic.
