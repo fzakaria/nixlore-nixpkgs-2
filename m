@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: add depsHostHost splicing
-Date: Fri, 03 Dec 2021 02:02:04 +0000
-Message-ID: <147983.c985152080@nixpkgs.nixlore.dev>
-In-Reply-To: <147983@nixpkgs.nixlore.dev>
-References: <147983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.21.2 -> 3.22.1
+Date: Fri, 03 Dec 2021 02:02:17 +0000
+Message-ID: <147818.c985152136@nixpkgs.nixlore.dev>
+In-Reply-To: <147818@nixpkgs.nixlore.dev>
+References: <147818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147983#issuecomment-985152080
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147818#issuecomment-985152136
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Can you try cherry-picking this bump back to master (prior to https://github.com/NixOS/nixpkgs/commit/cb292462cfad8f2c8abfec898d590f542ead8309)?
