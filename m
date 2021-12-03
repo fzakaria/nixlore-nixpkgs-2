@@ -1,41 +1,56 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] k9s: 0.24.15 -> 0.25.7
-Date: Fri, 03 Dec 2021 13:07:34 +0000
-Message-ID: <148433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] k9s: 0.24.15 -> 0.25.7
+Date: Fri, 03 Dec 2021 13:07:35 +0000
+Message-ID: <148433.patch.cea2e32bca42@nixpkgs.nixlore.dev>
+In-Reply-To: <148433@nixpkgs.nixlore.dev>
+References: <148433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148433/commits/cea2e32bca42381197ab0a1214b74fd5d6a6d35d
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to the latest release, also add myself as maintainer.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148433
-base-commit: c71f061c68ba8ce53471b767d5049cbd0f3d8490
+ pkgs/applications/networking/cluster/k9s/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
+index 871ab8b93456..e759fa5ec37c 100644
+--- a/pkgs/applications/networking/cluster/k9s/default.nix
++++ b/pkgs/applications/networking/cluster/k9s/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "k9s";
+-  version = "0.24.15";
++  version = "0.25.7";
+ 
+   src = fetchFromGitHub {
+     owner  = "derailed";
+     repo   = "k9s";
+     rev    = "v${version}";
+-    sha256 = "sha256-ws5JC2/WkgwxKwYtP9xtFELRhztzL6tNSvopyeC6H0Q=";
++    sha256 = "sha256-CFXPo8dpefrrBxCGpcGtZfLdfMYCBL/eQhHqZggK/yA=";
+   };
+ 
+   ldflags = [
+@@ -17,14 +17,14 @@ buildGoModule rec {
+     "-X github.com/derailed/k9s/cmd.commit=${src.rev}"
+   ];
+ 
+-  vendorSha256 = "sha256-T9khJeg5XPhVyUiu4gEEHZR6RgJF4P8LYFycqJglms8=";
++  vendorSha256 = "sha256-v4cd+f2GSE2ad0wWrW9x6/U6RREhFV83wVNFUMfWaA4=";
+ 
+-  doCheck = false;
++  doCheck = true;
+ 
+   meta = with lib; {
+     description = "Kubernetes CLI To Manage Your Clusters In Style";
+     homepage = "https://github.com/derailed/k9s";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ Gonzih markus1189 ];
++    maintainers = with maintainers; [ Gonzih markus1189 bryanasdev000 ];
+   };
+ }
