@@ -1,36 +1,27 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.awkward: 1.5.1 -> 1.7.0
-Date: Fri, 03 Dec 2021 16:44:27 +0000
-Message-ID: <148468.patch.cdf88255ce82@nixpkgs.nixlore.dev>
-In-Reply-To: <148468@nixpkgs.nixlore.dev>
-References: <148468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-tree: init at 0.4.1
+Date: Fri, 03 Dec 2021 16:46:27 +0000
+Message-ID: <148453.rc762091901@nixpkgs.nixlore.dev>
+In-Reply-To: <148453.rc762089801@nixpkgs.nixlore.dev>
+References: <148453@nixpkgs.nixlore.dev> <148453.rc762089801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148468/commits/cdf88255ce8258df744110c630fd15b7b8be99eb
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148453#discussion_r762091901
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awkward/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/kubectl-tree/default.nix b/pkgs/applications/networking/cluster/kubectl-tree/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "sha256-5+INUr7ewSJrFwdhDgdrRu+xDB3FkWRjWbbVJO8cgkc=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-/GLzIoFHXpTmY2601zA83tB2V2XS0rWy1bEDQ6P6D8k=";
+> +
+> +  meta = with lib; {
+> +    description = "kubectl plugin to browse Kubernetes object hierarchies as a tree christmas_tree (star the repo if you are using) ";
 
-diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-index c60122ff1802..f1152da2d1d4 100644
---- a/pkgs/development/python-modules/awkward/default.nix
-+++ b/pkgs/development/python-modules/awkward/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "awkward";
--  version = "1.5.1";
-+  version = "1.7.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c0357c62223fefcfc7a7565389dbd4db900623bf10eccf2bc8e87586ec59b38d";
-+    sha256 = "e4e642dfe496d2acb245c90e37dc18028e25d5e936421e7371ea6ba0fde6435a";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Thanks!
