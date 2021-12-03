@@ -1,15 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isync: 1.4.3 -> 1.4.4 (security)
-Date: Fri, 03 Dec 2021 13:18:50 +0000
-Message-ID: <148431.closed.1638537530@nixpkgs.nixlore.dev>
-In-Reply-To: <148431@nixpkgs.nixlore.dev>
-References: <148431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] libxc: fix darwin build
+Date: Fri, 03 Dec 2021 13:20:32 +0000
+Message-ID: <148229.c985513743@nixpkgs.nixlore.dev>
+In-Reply-To: <148229@nixpkgs.nixlore.dev>
+References: <148229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148431
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148229#issuecomment-985513743
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have *extremely* limited abilities to debug aarch64-darwin.
