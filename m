@@ -1,15 +1,15 @@
-From: "AdsonCicilioti" <AdsonCicilioti@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Extension X11 Gestures hardcodes Touchegg path
-Date: Fri, 03 Dec 2021 12:40:04 +0000
-Message-ID: <137621.c985486930@nixpkgs.nixlore.dev>
-In-Reply-To: <137621@nixpkgs.nixlore.dev>
-References: <137621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pyjwt1: 1.7.1 -> 2.1.0
+Date: Fri, 03 Dec 2021 14:56:34 +0000
+Message-ID: <137668.c985586250@nixpkgs.nixlore.dev>
+In-Reply-To: <137668@nixpkgs.nixlore.dev>
+References: <137668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137621#issuecomment-985486930
-X-GitHub-Login: AdsonCicilioti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137668#issuecomment-985586250
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Thanks!
+Obsolete
