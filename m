@@ -1,19 +1,19 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alda: 1.5.0 -> 2.0.6
-Date: Fri, 03 Dec 2021 02:20:49 +0000
-Message-ID: <148366.r822196963@nixpkgs.nixlore.dev>
-In-Reply-To: <148366@nixpkgs.nixlore.dev>
-References: <148366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-runner: 2.284.0 -> 2.285.1
+Date: Fri, 03 Dec 2021 02:22:29 +0000
+Message-ID: <148342.r822197663@nixpkgs.nixlore.dev>
+In-Reply-To: <148342@nixpkgs.nixlore.dev>
+References: <148342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148366#pullrequestreview-822196963
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148342#pullrequestreview-822197663
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Works on aarch64-linux, thanks for updating this!
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+Reviewed-by: newAM <newAM@users.noreply.github.com>
