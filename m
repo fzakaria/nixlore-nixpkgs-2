@@ -1,31 +1,17 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kaldi: enable parallel building
-Date: Fri, 03 Dec 2021 18:09:16 +0000
-Message-ID: <148492.patch.cd142455e71b@nixpkgs.nixlore.dev>
-In-Reply-To: <148492@nixpkgs.nixlore.dev>
-References: <148492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/lightdm: fix tmpfile by changing 0 to -
+Date: Fri, 03 Dec 2021 18:12:08 +0000
+Message-ID: <148478.r822950790@nixpkgs.nixlore.dev>
+In-Reply-To: <148478@nixpkgs.nixlore.dev>
+References: <148478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148492/commits/cd142455e71bc497c1a77c8c95a7342d7939add6
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148478#pullrequestreview-822950790
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/kaldi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/tools/audio/kaldi/default.nix b/pkgs/tools/audio/kaldi/default.nix
-index 0351cfecb620..662a6f2b5348 100644
---- a/pkgs/tools/audio/kaldi/default.nix
-+++ b/pkgs/tools/audio/kaldi/default.nix
-@@ -37,6 +37,8 @@ stdenv.mkDerivation {
-     "-DBUILD_SHARED_LIBS=on"
-   ];
- 
-+  enableParallelBuilding = true;
-+
-   preConfigure = ''
-     mkdir bin
-     cat > bin/git <<'EOF'
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
