@@ -1,86 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.doc8: fix build and enable tests
-Date: Fri, 03 Dec 2021 08:15:09 +0000
-Message-ID: <148396.patch.2711b62a095b@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.sanic: disable redirect tests
+Date: Fri, 03 Dec 2021 08:15:10 +0000
+Message-ID: <148396.patch.fed6ea42930c@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/2711b62a095bde2754c7559e184f8b9ef93b88c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/fed6ea42930c1efaad440db91e36cc207bb4e634
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/doc8/default.nix           | 35 +++++++++++++------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/sanic/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/doc8/default.nix b/pkgs/development/python-modules/doc8/default.nix
-index b8b040feb8af..dbfb857614e1 100644
---- a/pkgs/development/python-modules/doc8/default.nix
-+++ b/pkgs/development/python-modules/doc8/default.nix
-@@ -1,39 +1,52 @@
- { lib
- , buildPythonPackage
-+, chardet
-+, docutils
- , fetchPypi
- , pbr
--, docutils
--, six
--, chardet
--, stevedore
--, restructuredtext_lint
- , pygments
-+, pytestCheckHook
+diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+index 62c2bd36944c..2fab2a3df889 100644
+--- a/pkgs/development/python-modules/sanic/default.nix
++++ b/pkgs/development/python-modules/sanic/default.nix
+@@ -12,6 +12,7 @@
+ , pytest-benchmark
+ , pytest-sugar
+ , pytestCheckHook
 +, pythonOlder
-+, restructuredtext_lint
-+, stevedore
- }:
- 
+ , sanic-routing
+ , sanic-testing
+ , ujson
+@@ -23,6 +24,9 @@
  buildPythonPackage rec {
-   pname = "doc8";
-   version = "0.10.1";
-+  format = "pyproject";
+   pname = "sanic";
+   version = "21.9.3";
++  format = "setuptools";
 +
-+  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "376e50f4e70a1ae935416ddfcf93db35dd5d4cc0e557f2ec72f0667d0ace4548";
-   };
+   src = fetchFromGitHub {
+     owner = "sanic-org";
+@@ -85,6 +89,10 @@ buildPythonPackage rec {
+     "test_auto_reload"
+     "test_no_exceptions_when_cancel_pending_request"
+     "test_ipv6_address_is_not_wrapped"
++    # Failure of the redirect tests seems to be related to httpx>0.20.0
++    "test_redirect"
++    "test_chained_redirect"
++    "test_unix_connection"
+     # These appear to be very sensitive to output of commands
+     "test_access_logs"
+     "test_auto_reload"
+@@ -99,7 +107,9 @@ buildPythonPackage rec {
+   # for the same local port
+   __darwinAllowLocalNetworking = true;
  
--  buildInputs = [ pbr ];
-+  buildInputs = [
-+    pbr
-+  ];
-+
-   propagatedBuildInputs = [
-     docutils
--    six
-     chardet
-     stevedore
-     restructuredtext_lint
-     pygments
-   ];
- 
--  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
+-  pythonImportsCheck = [ "sanic" ];
 +  pythonImportsCheck = [
-+    "doc8"
++    "sanic"
 +  ];
  
--  meta = {
-+  meta = with lib; {
-     description = "Style checker for Sphinx (or other) RST documentation";
--    homepage = "https://launchpad.net/doc8";
--    license = lib.licenses.asl20;
-+    homepage = "https://github.com/pycqa/doc8";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-   };
- }
+   meta = with lib; {
+     description = "Web server and web framework";
