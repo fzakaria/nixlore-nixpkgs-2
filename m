@@ -1,43 +1,29 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-wipe: 0.3.1 -> 0.3.2
-Date: Fri, 03 Dec 2021 10:50:29 +0000
-Message-ID: <148406.patch.be01cc4fd8d5@nixpkgs.nixlore.dev>
-In-Reply-To: <148406@nixpkgs.nixlore.dev>
-References: <148406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-msrv: 0.4.0 -> 0.12.0
+Date: Fri, 03 Dec 2021 10:52:05 +0000
+Message-ID: <148407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148406/commits/be01cc4fd8d5c591bbc3e1712d4e58868c59c379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148407
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/development/tools/rust/cargo-wipe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/pkgs/development/tools/rust/cargo-wipe/default.nix b/pkgs/development/tools/rust/cargo-wipe/default.nix
-index c4c079c523b1..d5652c82ec7f 100644
---- a/pkgs/development/tools/rust/cargo-wipe/default.nix
-+++ b/pkgs/development/tools/rust/cargo-wipe/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-wipe";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "mihai-dinculescu";
-     repo = "cargo-wipe";
-     rev = "v${version}";
--    sha256 = "sha256-sVekfGHg2wspP5/zJzXTXupspwJr4hQBucY5+8iUjUQ=";
-+    sha256 = "sha256-AlmXq2jbU8mQ23Q64a8QiKXwiWkIfr98vAoq7FLImhA=";
-   };
- 
--  cargoSha256 = "sha256-IzEurJcPoM/JMQlSL7N84wzZddNpynrsjQEOUNms2YQ=";
-+  cargoSha256 = "sha256-vsN4cM4Q9LX1ZgAA5x7PupOTh0IcjI65xzuCPjy8YOs=";
- 
-   passthru = {
-     updateScript = nix-update-script {
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148407
+base-commit: 7fff1e9c0c77a22c83504bf9ba63c3c949bd66f0
