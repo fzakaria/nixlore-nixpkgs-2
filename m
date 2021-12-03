@@ -1,32 +1,19 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "kyren" <kyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql: fix build on riscv
-Date: Fri, 03 Dec 2021 14:44:28 +0000
-Message-ID: <148448.patch.7941fcd3617d@nixpkgs.nixlore.dev>
-In-Reply-To: <148448@nixpkgs.nixlore.dev>
-References: <148448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] Fix shairport-sync module to create and set an explicit group
+Date: Fri, 03 Dec 2021 14:45:37 +0000
+Message-ID: <148449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148448/commits/7941fcd3617d488b16b65f06f9825df9db7320b8
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148449
+X-GitHub-Login: kyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This is a backport of https://github.com/NixOS/nixpkgs/pull/148388 for 21.11
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 6e5f41d68828..5b0190b93ac5 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -71,7 +71,8 @@ let
-       (if stdenv.isDarwin then "--with-uuid=e2fs" else "--with-ossp-uuid")
-     ] ++ lib.optionals icuEnabled [ "--with-icu" ]
-       ++ lib.optionals lz4Enabled [ "--with-lz4" ]
--      ++ lib.optionals gssSupport [ "--with-gssapi" ];
-+      ++ lib.optionals gssSupport [ "--with-gssapi" ]
-+      ++ lib.optionals stdenv.hostPlatform.isRiscV [ "--disable-spinlocks" ];
- 
-     patches =
-       [ (if atLeast "9.4" then ./patches/disable-resolve_symlinks-94.patch else ./patches/disable-resolve_symlinks.patch)
+I'm not sure if I'm doing this backport PR correctly or not, let me know if I should have done this differently.  The PR for master doesn't apply cleanly to release-21.11 so I don't think it could have been done via the bot?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148449
+base-commit: 510df24e58ee33baa43c285809b4723d70aadbc9
