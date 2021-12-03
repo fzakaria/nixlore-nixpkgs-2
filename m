@@ -1,34 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.distributed: fix build
-Date: Fri, 03 Dec 2021 08:15:03 +0000
-Message-ID: <148396.patch.df82ec2ad04e@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.huggingface-hub: add missing pyyaml dependency
+Date: Fri, 03 Dec 2021 08:15:04 +0000
+Message-ID: <148396.patch.2b3c4986d89b@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/df82ec2ad04ed0ddce085c415b9fbdc267845e67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/2b3c4986d89b37fc8cd784a55a74eae641e207f0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/distributed/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/huggingface-hub/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index 3a7b12478b7f..6dfb531a78b6 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -28,6 +28,11 @@ buildPythonPackage rec {
-     sha256 = "f86a01a2e1e678865d2e42300c47552b5012cd81a2d354e47827a1fd074cc302";
-   };
+diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
+index b0aa6a48d352..cf0b27c6c5b3 100644
+--- a/pkgs/development/python-modules/huggingface-hub/default.nix
++++ b/pkgs/development/python-modules/huggingface-hub/default.nix
+@@ -5,6 +5,7 @@
+ , filelock
+ , importlib-metadata
+ , packaging
++, pyyaml
+ , requests
+ , ruamel-yaml
+ , tqdm
+@@ -26,6 +27,7 @@ buildPythonPackage rec {
  
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "dask == 2021.11.2" "dask"
-+  '';
-+
    propagatedBuildInputs = [
-     bokeh
-     click
+     filelock
++    pyyaml
+     requests
+     ruamel-yaml
+     tqdm
