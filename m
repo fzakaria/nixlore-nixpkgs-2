@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package-request: WARP Desktop Client
-Date: Fri, 03 Dec 2021 14:36:01 +0000
-Message-ID: <148395.c985570504@nixpkgs.nixlore.dev>
-In-Reply-To: <148395@nixpkgs.nixlore.dev>
-References: <148395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] isync 1.4.2 -> 1.4.4
+Date: Fri, 03 Dec 2021 14:37:44 +0000
+Message-ID: <148441.merged.1638542264@nixpkgs.nixlore.dev>
+In-Reply-To: <148441@nixpkgs.nixlore.dev>
+References: <148441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148395#issuecomment-985570504
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148441
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created the PR, but I need someone to test it, as I really can't ensure how this works, and don't want to push something that might not work while I am the maintainer (unless someone wants to take it :) )
+Merged into release-21.05 as c383928ee1bc6eaf051455f3dbcdb6835b096479.
