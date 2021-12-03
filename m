@@ -2,14 +2,14 @@ From: "maydayv7" <maydayv7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GNOME Extension X11 Gestures hardcodes Touchegg path
 Date: Fri, 03 Dec 2021 12:06:09 +0000
-Message-ID: <137621.c985466016@nixpkgs.nixlore.dev>
+Message-ID: <137621.closed.1638533169@nixpkgs.nixlore.dev>
 In-Reply-To: <137621@nixpkgs.nixlore.dev>
 References: <137621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137621#issuecomment-985466016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137621
 X-GitHub-Login: maydayv7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot! #145382 seems to have updated the extension to the version which has the fixes, so I'll close this issue
+Closed.
