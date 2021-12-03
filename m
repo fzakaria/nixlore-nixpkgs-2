@@ -1,15 +1,15 @@
-From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/install-grub: add classes to NixOS entry
-Date: Thu, 02 Dec 2021 20:50:43 +0000
-Message-ID: <122481.c984990777@nixpkgs.nixlore.dev>
-In-Reply-To: <122481@nixpkgs.nixlore.dev>
-References: <122481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: Add support for building the Zink driver
+Date: Fri, 03 Dec 2021 12:40:45 +0000
+Message-ID: <122147.c985487345@nixpkgs.nixlore.dev>
+In-Reply-To: <122147@nixpkgs.nixlore.dev>
+References: <122147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122481#issuecomment-984990777
-X-GitHub-Login: viniciusmuller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122147#issuecomment-985487345
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @S-NA @davidak, any news on this? I also want that feature and I don't think there's currently a workaround for it. Could we try to merge it or create a grub option such as `nixosEntryFlags` which is interpolated inside the entry flags?
+Looks like a simple addition that does not change anything by default so I see no problem with this. Could you rebase this on current master?
