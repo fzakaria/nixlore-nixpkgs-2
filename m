@@ -1,127 +1,42 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "AdsonCicilioti" <AdsonCicilioti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/33] nixos/binsh.nix: Extract module
+Subject: [PATCH 0/2] gnomeExtensions.x11-gestures: can't find Touchegg
 Date: Fri, 03 Dec 2021 16:06:55 +0000
-Message-ID: <148456.patch.25093d76c8a2@nixpkgs.nixlore.dev>
-In-Reply-To: <148456@nixpkgs.nixlore.dev>
-References: <148456@nixpkgs.nixlore.dev>
+Message-ID: <148457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148456/commits/25093d76c8a283f56779cdbf82c51475f2dc2b40
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148457
+X-GitHub-Login: AdsonCicilioti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/binsh.nix              | 40 +++++++++++++++++++++
- nixos/modules/config/shells-environment.nix | 25 -------------
- nixos/modules/module-list.nix               |  1 +
- 3 files changed, 41 insertions(+), 25 deletions(-)
- create mode 100644 nixos/modules/config/binsh.nix
+###### Motivation for this change
+Fix #137621
 
-diff --git a/nixos/modules/config/binsh.nix b/nixos/modules/config/binsh.nix
-new file mode 100644
-index 000000000000..5fac1295cd1e
---- /dev/null
-+++ b/nixos/modules/config/binsh.nix
-@@ -0,0 +1,40 @@
-+{ config, lib, utils, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+
-+  cfg = config.environment;
-+in
-+{
-+  options = {
-+    environment.binsh = mkOption {
-+      default = "${config.system.build.binsh}/bin/sh";
-+      defaultText = literalExpression ''"''${config.system.build.binsh}/bin/sh"'';
-+      example = literalExpression ''"''${pkgs.dash}/bin/dash"'';
-+      type = types.path;
-+      visible = false;
-+      description = ''
-+        The shell executable that is linked system-wide to
-+        <literal>/bin/sh</literal>. Please note that NixOS assumes all
-+        over the place that shell to be Bash, so override the default
-+        setting only if you know exactly what you're doing.
-+      '';
-+    };
-+  };
-+
-+
-+  config = {
-+    system.build.binsh = pkgs.bashInteractive;
-+
-+    system.activationScripts.binsh = stringAfter [ "stdio" ]
-+      ''
-+        # Create the required /bin/sh symlink; otherwise lots of things
-+        # (notably the system() function) won't work.
-+        mkdir -m 0755 -p /bin
-+        ln -sfn "${cfg.binsh}" /bin/.sh.tmp
-+        mv /bin/.sh.tmp /bin/sh # atomically replace /bin/sh
-+      '';
-+
-+  };
-+}
-diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-index ae3f618e273c..3687debeb925 100644
---- a/nixos/modules/config/shells-environment.nix
-+++ b/nixos/modules/config/shells-environment.nix
-@@ -134,20 +134,6 @@ in
-       type = types.bool;
-     };
- 
--    environment.binsh = mkOption {
--      default = "${config.system.build.binsh}/bin/sh";
--      defaultText = literalExpression ''"''${config.system.build.binsh}/bin/sh"'';
--      example = literalExpression ''"''${pkgs.dash}/bin/dash"'';
--      type = types.path;
--      visible = false;
--      description = ''
--        The shell executable that is linked system-wide to
--        <literal>/bin/sh</literal>. Please note that NixOS assumes all
--        over the place that shell to be Bash, so override the default
--        setting only if you know exactly what you're doing.
--      '';
--    };
--
-     environment.shells = mkOption {
-       default = [];
-       example = literalExpression "[ pkgs.bashInteractive pkgs.zsh ]";
-@@ -163,8 +149,6 @@ in
- 
-   config = {
- 
--    system.build.binsh = pkgs.bashInteractive;
--
-     # Set session variables in the shell as well. This is usually
-     # unnecessary, but it allows changes to session variables to take
-     # effect without restarting the session (e.g. by opening a new
-@@ -210,15 +194,6 @@ in
-         ''}
-       '';
- 
--    system.activationScripts.binsh = stringAfter [ "stdio" ]
--      ''
--        # Create the required /bin/sh symlink; otherwise lots of things
--        # (notably the system() function) won't work.
--        mkdir -m 0755 -p /bin
--        ln -sfn "${cfg.binsh}" /bin/.sh.tmp
--        mv /bin/.sh.tmp /bin/sh # atomically replace /bin/sh
--      '';
--
-   };
- 
- }
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 251f745c2ab4..0c1b9cdaaadc 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1,4 +1,5 @@
- [
-+  ./config/binsh.nix
-   ./config/debug-info.nix
-   ./config/fonts/fontconfig.nix
-   ./config/fonts/fontdir.nix
+gnomeExtensions.x11-gestures: can't find Touchegg, which is a dependency on it.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148457
+base-commit: 07a112ceba17af400bc86b75ae49022bc63f4d78
