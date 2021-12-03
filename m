@@ -1,15 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quake3e: fix libcurl.so.4 location
-Date: Fri, 03 Dec 2021 18:45:28 +0000
-Message-ID: <148476.c985747186@nixpkgs.nixlore.dev>
-In-Reply-To: <148476@nixpkgs.nixlore.dev>
-References: <148476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Easier avahi/geoclue/libsecret disabling
+Date: Fri, 03 Dec 2021 18:50:16 +0000
+Message-ID: <148257.rc762169524@nixpkgs.nixlore.dev>
+In-Reply-To: <148257.rc761532993@nixpkgs.nixlore.dev>
+References: <148257@nixpkgs.nixlore.dev> <148257.rc761532993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148476#issuecomment-985747186
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148257#discussion_r762169524
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #148499 for `release-21.11`.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+> @@ -15,7 +15,6 @@
+>  , sendEmailSupport
+>  , darwin
+>  , nixosTests
+> -, withLibsecret ? false
+>  , pkg-config, glib, libsecret
+
+> that's what's also common for other packages
+
+and quite ugly. It is nicer to have a boolean flag.
