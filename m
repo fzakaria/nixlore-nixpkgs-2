@@ -1,15 +1,29 @@
-From: "LeUlukai" <LeUlukai@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] super-productivity: 7.6.0 -> 7.9.1
-Date: Fri, 03 Dec 2021 13:51:52 +0000
-Message-ID: <148162.c985537266@nixpkgs.nixlore.dev>
-In-Reply-To: <148162@nixpkgs.nixlore.dev>
-References: <148162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] f1viewer: init at 2.4.0
+Date: Fri, 03 Dec 2021 13:52:54 +0000
+Message-ID: <148349.rc761954132@nixpkgs.nixlore.dev>
+In-Reply-To: <148349.patch.20aea0a82391@nixpkgs.nixlore.dev>
+References: <148349@nixpkgs.nixlore.dev> <148349.patch.20aea0a82391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148162#issuecomment-985537266
-X-GitHub-Login: LeUlukai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148349#discussion_r761954132
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobby285271 Good point, I am going to test using a newer version of electron for super productivity.
+> diff --git a/pkgs/applications/video/f1viewer/default.nix b/pkgs/applications/video/f1viewer/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  };
+> +
+> +  vendorSha256 = "4pQ8NT0mh3w7naHEHh2w6Csop0uitlWClZ95VlYaPW0=";
+> +
+> +  meta = with lib; {
+> +    description = "TUI for F1TV.";
+> +    homepage = "https://github.com/SoMuchForSubtlety/f1viewer";
+> +    license = licenses.gpl3;
+
+```suggestion
+    license = licenses.gpl3Plus;
+```
