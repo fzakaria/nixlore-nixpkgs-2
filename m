@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.testpath: fix tests on Darwin
-Date: Fri, 03 Dec 2021 18:55:30 +0000
-Message-ID: <145276.c985753010@nixpkgs.nixlore.dev>
-In-Reply-To: <145276@nixpkgs.nixlore.dev>
-References: <145276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sauerbraten: add desktop-icon
+Date: Fri, 03 Dec 2021 18:57:10 +0000
+Message-ID: <145445.c985754015@nixpkgs.nixlore.dev>
+In-Reply-To: <145445@nixpkgs.nixlore.dev>
+References: <145445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145276#issuecomment-985753010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145445#issuecomment-985754015
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Minimal fails on staging so it is quite hard to validate if this change works or not.
+@ofborg build sauerbraten
