@@ -1,35 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.gmplot: Init at 1.4.1
-Date: Fri, 03 Dec 2021 03:39:05 +0000
-Message-ID: <148373.rc761626182@nixpkgs.nixlore.dev>
-In-Reply-To: <148373.patch.d2d21a1a4bcc@nixpkgs.nixlore.dev>
-References: <148373@nixpkgs.nixlore.dev> <148373.patch.d2d21a1a4bcc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add daedalus
+Date: Fri, 03 Dec 2021 03:43:02 +0000
+Message-ID: <148354.rc761627308@nixpkgs.nixlore.dev>
+In-Reply-To: <148354.patch.a6e2b4baf083@nixpkgs.nixlore.dev>
+References: <148354@nixpkgs.nixlore.dev> <148354.patch.a6e2b4baf083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148373#discussion_r761626182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148354#discussion_r761627308
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gmplot/default.nix b/pkgs/development/python-modules/gmplot/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib
-> +, buildPythonApplication
-> +, fetchFromGitHub
-> +, requests
-> +}:
+> diff --git a/pkgs/applications/blockchains/daedalus/default.nix b/pkgs/applications/blockchains/daedalus/default.nix
+> @@ -0,0 +1,8 @@
+> +{ fetchFromGitHub, lib }:
 > +
-> +buildPythonApplication rec {
+> +(import (fetchFromGitHub {
+> +  owner = "input-output-hk";
+> +  repo = "daedalus";
+> +  rev = "1ae99357a794fb73e78852abc984c3e5cd37d6bf";
+> +  sha256 = "QBYvDDsvLnWx0mv9wCLtM0RkUEaSuGFXnimR0v+ciFI=";
+> +}) { }).daedalus
 
-If this is meant to be imported, then please make it a package
-```suggestion
-buildPythonPackage rec {
-```
-However, If this is an actual application:
-
-Do you mind adding the following to `pkgs/top-level/all-packages.nix`:
-```
-  <pkg-name> = with python3Packages; toPythonApplication <python-module>;
-```
-More information on this can be found [here](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#topythonapplication-function)
+IFD isn't allowed in nixpkgs
