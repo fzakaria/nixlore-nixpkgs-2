@@ -1,62 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.sanic: disable redirect tests
-Date: Fri, 03 Dec 2021 08:15:10 +0000
-Message-ID: <148396.patch.fed6ea42930c@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.sanic-auth: support later httpx releases
+Date: Fri, 03 Dec 2021 08:15:11 +0000
+Message-ID: <148396.patch.3b032c60a5b3@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/fed6ea42930c1efaad440db91e36cc207bb4e634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/3b032c60a5b3295b657ff5454a08178bc11f6913
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sanic/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ .../python-modules/sanic-auth/default.nix     | 30 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
-index 62c2bd36944c..2fab2a3df889 100644
---- a/pkgs/development/python-modules/sanic/default.nix
-+++ b/pkgs/development/python-modules/sanic/default.nix
-@@ -12,6 +12,7 @@
- , pytest-benchmark
- , pytest-sugar
- , pytestCheckHook
-+, pythonOlder
- , sanic-routing
- , sanic-testing
- , ujson
-@@ -23,6 +24,9 @@
+diff --git a/pkgs/development/python-modules/sanic-auth/default.nix b/pkgs/development/python-modules/sanic-auth/default.nix
+index 38d73d461c2d..c854017ae782 100644
+--- a/pkgs/development/python-modules/sanic-auth/default.nix
++++ b/pkgs/development/python-modules/sanic-auth/default.nix
+@@ -1,24 +1,44 @@
+-{ lib, buildPythonPackage, fetchPypi, sanic, sanic-testing, pytestCheckHook }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, sanic
++, sanic-testing
++, pytestCheckHook
++}:
+ 
  buildPythonPackage rec {
-   pname = "sanic";
-   version = "21.9.3";
+   pname = "Sanic-Auth";
+   version = "0.3.0";
 +  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "0dc24ynqjraqwgvyk0g9bj87zgpq4xnssl24hnsn7l5vlkmk8198";
+   };
+ 
+-  propagatedBuildInputs = [ sanic ];
++  propagatedBuildInputs = [
++    sanic
++  ];
+ 
+-  checkInputs = [ pytestCheckHook sanic-testing ];
++  checkInputs = [
++    pytestCheckHook
++    sanic-testing
++  ];
+ 
+-  pythonImportsCheck = [ "sanic_auth" ];
++  postPatch = ''
++    # Support for httpx>=0.20.0
++    substituteInPlace tests/test_auth.py \
++      --replace "allow_redirects=False" "follow_redirects=False"
++  '';
 +
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "sanic-org";
-@@ -85,6 +89,10 @@ buildPythonPackage rec {
-     "test_auto_reload"
-     "test_no_exceptions_when_cancel_pending_request"
-     "test_ipv6_address_is_not_wrapped"
-+    # Failure of the redirect tests seems to be related to httpx>0.20.0
-+    "test_redirect"
-+    "test_chained_redirect"
-+    "test_unix_connection"
-     # These appear to be very sensitive to output of commands
-     "test_access_logs"
-     "test_auto_reload"
-@@ -99,7 +107,9 @@ buildPythonPackage rec {
-   # for the same local port
-   __darwinAllowLocalNetworking = true;
- 
--  pythonImportsCheck = [ "sanic" ];
 +  pythonImportsCheck = [
-+    "sanic"
++    "sanic_auth"
 +  ];
  
    meta = with lib; {
-     description = "Web server and web framework";
+     description = "Simple Authentication for Sanic";
+     homepage = "https://github.com/pyx/sanic-auth/";
+     license = licenses.bsdOriginal;
+-    maintainers = [ maintainers.arnoldfarkas ];
++    maintainers = with maintainers; [ arnoldfarkas ];
+   };
+ }
