@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 2.3.1 -> 2.4.0
-Date: Tue, 30 Nov 2021 10:08:08 +0000
-Message-ID: <142535.c982482358@nixpkgs.nixlore.dev>
-In-Reply-To: <142535@nixpkgs.nixlore.dev>
-References: <142535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.allure-pytest: init at 2.9.45
+Date: Fri, 03 Dec 2021 19:07:22 +0000
+Message-ID: <142396.c985760528@nixpkgs.nixlore.dev>
+In-Reply-To: <142396@nixpkgs.nixlore.dev>
+References: <142396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142535#issuecomment-982482358
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142396#issuecomment-985760528
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #147999 for `release-21.05`.
+@ofborg build python39Packages.allure-python-commons-test python39Packages.allure-python-commons python39Packages
