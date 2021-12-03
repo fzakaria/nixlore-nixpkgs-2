@@ -1,21 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "mathisloge" <mathisloge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts-cjk: add missing serif font
-Date: Fri, 03 Dec 2021 06:24:15 +0000
-Message-ID: <145767.c985249606@nixpkgs.nixlore.dev>
-In-Reply-To: <145767@nixpkgs.nixlore.dev>
-References: <145767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mapnik: 3.1.0 -> unstable-2022-04-14
+Date: Fri, 03 Dec 2021 11:16:48 +0000
+Message-ID: <146039.rc761849849@nixpkgs.nixlore.dev>
+In-Reply-To: <146039.rc753668074@nixpkgs.nixlore.dev>
+References: <146039@nixpkgs.nixlore.dev> <146039.rc753668074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145767#issuecomment-985249606
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146039#discussion_r761849849
+X-GitHub-Login: mathisloge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/development/libraries/mapnik/cmake-harfbuzz.patch b/pkgs/development/libraries/mapnik/cmake-harfbuzz.patch
+> @@ -0,0 +1,24 @@
+> [...]
+> +-else()
+> +-    # we use our "own" FindHarfBuzz. See https://github.com/mapnik/mapnik/pull/4191#issuecomment-874728157 for more details
+> +-    message(STATUS "Fallback to FindHarfBuzz")
+> +-    mapnik_find_package(HarfBuzz ${HARFBUZZ_MIN_VERSION} REQUIRED COMPONENTS ICU)
+> +-    list(APPEND MAPNIK_OPTIONAL_LIBS HarfBuzz::HarfBuzz HarfBuzz::ICU)
+> +-endif()
+> ++pkg_check_modules(harfbuzz REQUIRED IMPORTED_TARGET harfbuzz)
+> ++list(APPEND MAPNIK_OPTIONAL_LIBS PkgConfig::harfbuzz)
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+merged. Patch could be removed
