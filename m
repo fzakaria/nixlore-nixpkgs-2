@@ -1,30 +1,45 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.capstone: enable for non-x86
-Date: Fri, 03 Dec 2021 18:42:22 +0000
-Message-ID: <148497.patch.5e58aed9382d@nixpkgs.nixlore.dev>
-In-Reply-To: <148497@nixpkgs.nixlore.dev>
-References: <148497@nixpkgs.nixlore.dev>
+Subject: Error with make-derivation.nix: 'name' is not a valid system type
+Date: Fri, 03 Dec 2021 18:43:26 +0000
+Message-ID: <148498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148497/commits/5e58aed9382d2897384c808c4545485ff2e012c7
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148498
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/capstone/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/capstone/default.nix b/pkgs/development/python-modules/capstone/default.nix
-index e6c42ac0c4d6..f10f34c381d4 100644
---- a/pkgs/development/python-modules/capstone/default.nix
-+++ b/pkgs/development/python-modules/capstone/default.nix
-@@ -31,7 +31,5 @@ buildPythonPackage rec {
-     license = licenses.bsdOriginal;
-     description = "Python bindings for Capstone disassembly engine";
-     maintainers = with maintainers; [ bennofs ris ];
--    # creates a manylinux2014-x86_64 wheel
--    broken = !stdenv.isx86_64;
-   };
- }
+`nix flake check` on [my flake here](https://github.com/JonathanReeve/jonreeve.com/blob/flake/flake.nix) returns the error: 
+
+```
+error: 'name' is not a valid system type, at /nix/store/n34qb77ksbikrw5ns5vq28i2migw74j7-source/pkgs/stdenv/generic/make-derivation.nix:205:7
+```
+
+That seems to refer to [this line in make-derivation.nix](https://github.com/NixOS/nixpkgs/blob/b864be6850906912c4e4a2d13c90609b45d64740/pkgs/stdenv/generic/make-derivation.nix#L205). 
+
+I don't know much about what's happening here, but I'm guessing this is a bug in Nix, if the error is in make-derivation.nix, and not in my flake file. 
+
+### Steps to reproduce
+
+1. Download my flake. 
+2. Run `nix flake check`
+3. Notice that it fails with the error above
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.4, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `"nixos-20.09.4393.068984c00e0"`
+ - channels(jon): `"home-manager, nixpkgs-21.05pre276604.8e1891d5b8d"`
+ - nixpkgs: `/home/jon/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148498
