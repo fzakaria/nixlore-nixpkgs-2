@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pescea: init at 1.0.10
-Date: Fri, 03 Dec 2021 22:18:15 +0000
-Message-ID: <148525.c985880516@nixpkgs.nixlore.dev>
-In-Reply-To: <148525@nixpkgs.nixlore.dev>
-References: <148525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: Add fakechroot to fakeRootCommands
+Date: Fri, 03 Dec 2021 22:31:20 +0000
+Message-ID: <148363.c985886279@nixpkgs.nixlore.dev>
+In-Reply-To: <148363@nixpkgs.nixlore.dev>
+References: <148363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148525#issuecomment-985880516
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148363#issuecomment-985886279
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 148525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.pescea
-- python39Packages.pescea
+@roberth It does look like a minimal change to me, but unfortunately I do not know much about chroot or fakeroot, so I think someone else (maybe @vroad) would be a better reviewer.
