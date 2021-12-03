@@ -1,32 +1,24 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lightdm: fix tmpfile by changing 0 to -
-Date: Fri, 03 Dec 2021 04:27:45 +0000
-Message-ID: <148382.patch.ebbfccf8a05b@nixpkgs.nixlore.dev>
-In-Reply-To: <148382@nixpkgs.nixlore.dev>
-References: <148382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: fix flag handling
+Date: Fri, 03 Dec 2021 04:32:36 +0000
+Message-ID: <148279.c985208037@nixpkgs.nixlore.dev>
+In-Reply-To: <148279@nixpkgs.nixlore.dev>
+References: <148279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148382/commits/ebbfccf8a05baf55b0b6e4ac78c1a846589a22da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148279#issuecomment-985208037
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/116631
----
- nixos/modules/services/x11/display-managers/lightdm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+needs to target staging 
 
-diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
-index 9a7532b47641..84b75c83aeab 100644
---- a/nixos/modules/services/x11/display-managers/lightdm.nix
-+++ b/nixos/modules/services/x11/display-managers/lightdm.nix
-@@ -312,7 +312,7 @@ in
-     };
- 
-     systemd.tmpfiles.rules = [
--      "d /run/lightdm 0711 lightdm lightdm 0"
-+      "d /run/lightdm 0711 lightdm lightdm -"
-       "d /var/cache/lightdm 0711 root lightdm -"
-       "d /var/lib/lightdm 1770 lightdm lightdm -"
-       "d /var/lib/lightdm-data 1775 lightdm lightdm -"
+
+```
+# finding the common merge base will avoid pinging all CODEOWNERs
+common=$(git merge-base origin/master origin/staging)
+git rebase --onto=$common HEAD~1 # or however many commits you want to pull
+git push --force
+```
+then change the base branch in the github PR from `master` -> `staging`
