@@ -1,19 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: automatically generate completion for haskell packages with optparse-applicative
-Date: Fri, 03 Dec 2021 00:09:02 +0000
-Message-ID: <147722.c985102551@nixpkgs.nixlore.dev>
-In-Reply-To: <147722@nixpkgs.nixlore.dev>
-References: <147722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkg-config: always pass --static in static builds
+Date: Fri, 03 Dec 2021 00:11:20 +0000
+Message-ID: <147958.r822141114@nixpkgs.nixlore.dev>
+In-Reply-To: <147958@nixpkgs.nixlore.dev>
+References: <147958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147722#issuecomment-985102551
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147958#pullrequestreview-822141114
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you know, that we already have a wrapper that generates the completions?
+Approved.
 
-do you mean "generateOptparseApplicativeCompletion" ? I didnt, I just searched for it because of your remark.
+LGTM
 
-Maybe we can catch when the wrapper fails and ignore the failure (convert it to a warning) ?
+we can stabilize in staging-next
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
