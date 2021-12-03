@@ -1,41 +1,74 @@
-From: "robwhitaker" <robwhitaker@users.noreply.github.com>
+From: "Rob Whitaker" <dev@robwhitaker.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alda: 1.5.0 -> 2.0.6
-Date: Fri, 03 Dec 2021 01:27:20 +0000
-Message-ID: <148366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alda: 1.5.0 -> 2.0.6
+Date: Fri, 03 Dec 2021 01:27:21 +0000
+Message-ID: <148366.patch.9cd2330e7d77@nixpkgs.nixlore.dev>
+In-Reply-To: <148366@nixpkgs.nixlore.dev>
+References: <148366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148366/commits/9cd2330e7d77984b01b77cc18d93afa3d8332dd5
 X-GitHub-Login: robwhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump major version number + fix an issue where alda was unable to find the java executable.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This also fixes an issue where alda was unable to find the java
+executable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148366
-base-commit: 296de886d0afadff59796004d02411218a56320d
+ .../development/interpreters/alda/default.nix | 33 +++++++++++++------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/interpreters/alda/default.nix b/pkgs/development/interpreters/alda/default.nix
+index 96d4207dbe8f..ec46a5e3923d 100644
+--- a/pkgs/development/interpreters/alda/default.nix
++++ b/pkgs/development/interpreters/alda/default.nix
+@@ -1,20 +1,34 @@
+-{ lib, stdenv, fetchurl, jre }:
++{ lib, stdenv, fetchurl, makeWrapper, jre }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "alda";
+-  version = "1.5.0";
++  version = "2.0.6";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/alda-lang/alda/releases/download/${version}/alda";
+-    sha256 = "sha256-OHbOsgYN87ThU7EgjCgxADnOv32qIi+7XwDwcW0dmV0=";
++  src_alda = fetchurl {
++    url = "https://alda-releases.nyc3.digitaloceanspaces.com/${version}/client/linux-amd64/alda";
++    sha256 = "1078hywl3gim5wfgxb0xwbk1dn80ls3i7y33n76qsdd4b0x0sn7i";
++  };
++
++  src_player = fetchurl {
++    url = "https://alda-releases.nyc3.digitaloceanspaces.com/${version}/player/non-windows/alda-player";
++    sha256 = "1g7k2qnh4vcw63604z7zbvhbpn7l1v3m9mx4j4vywfq6qar1r6ck";
+   };
+ 
+   dontUnpack = true;
+ 
+-  installPhase = ''
+-    install -Dm755 $src $out/bin/alda
+-    sed -i -e '1 s!java!${jre}/bin/java!' $out/bin/alda
+-  '';
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase =
++    let
++      binPath = lib.makeBinPath [ jre ];
++    in
++    ''
++      install -D $src_alda $out/bin/alda
++      install -D $src_player $out/bin/alda-player
++
++      wrapProgram $out/bin/alda --prefix PATH : $out/bin:${binPath}
++      wrapProgram $out/bin/alda-player --prefix PATH : $out/bin:${binPath}
++    '';
+ 
+   meta = with lib; {
+     description = "A music programming language for musicians";
+@@ -23,5 +37,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ maintainers.ericdallo ];
+     platforms = jre.meta.platforms;
+   };
+-
+ }
