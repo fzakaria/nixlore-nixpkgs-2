@@ -1,41 +1,67 @@
-From: "kyren" <kyren@users.noreply.github.com>
+From: "kyren" <kyren@kyju.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix shairport-sync module to create and set an explicit group
-Date: Fri, 03 Dec 2021 06:54:57 +0000
-Message-ID: <148388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix shairport-sync module to create and set an explicit group
+Date: Fri, 03 Dec 2021 06:54:58 +0000
+Message-ID: <148388.patch.c23851c47e2d@nixpkgs.nixlore.dev>
+In-Reply-To: <148388@nixpkgs.nixlore.dev>
+References: <148388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148388/commits/c23851c47e2d5e6c0b1d8364aad53cc9a4d18139
 X-GitHub-Login: kyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/148386
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148388
-base-commit: 745f45dacef478e3e07da616befc23d94b5f308c
+ .../services/networking/shairport-sync.nix    | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/shairport-sync.nix b/nixos/modules/services/networking/shairport-sync.nix
+index bd24931abb01..eb61663e4d92 100644
+--- a/nixos/modules/services/networking/shairport-sync.nix
++++ b/nixos/modules/services/networking/shairport-sync.nix
+@@ -53,6 +53,15 @@ in
+         '';
+       };
+ 
++      group = mkOption {
++        type = types.str;
++        default = "shairport";
++        description = ''
++          Group account name under which to run shairport-sync. The account
++          will be created.
++        '';
++      };
++
+     };
+ 
+   };
+@@ -66,14 +75,17 @@ in
+     services.avahi.publish.enable = true;
+     services.avahi.publish.userServices = true;
+ 
+-    users.users.${cfg.user} =
+-      { description = "Shairport user";
++    users = {
++      users.${cfg.user} = {
++        description = "Shairport user";
+         isSystemUser = true;
+         createHome = true;
+         home = "/var/lib/shairport-sync";
++        group = cfg.group;
+         extraGroups = [ "audio" ] ++ optional config.hardware.pulseaudio.enable "pulse";
+       };
+-
++      groups.${cfg.group} = {};
++    };
+ 
+     networking.firewall = mkIf cfg.openFirewall {
+       allowedTCPPorts = [ 5000 ];
+@@ -87,6 +99,7 @@ in
+         wantedBy = [ "multi-user.target" ];
+         serviceConfig = {
+           User = cfg.user;
++          Group = cfg.group;
+           ExecStart = "${pkgs.shairport-sync}/bin/shairport-sync ${cfg.arguments}";
+           RuntimeDirectory = "shairport-sync";
+         };
