@@ -1,52 +1,32 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] perlPackages.DBDSQLite: 1.66 -> 1.70
-Date: Fri, 03 Dec 2021 08:16:13 +0000
-Message-ID: <148396.patch.5df292dcc8c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] rav1e: switch to checkType debug
+Date: Fri, 03 Dec 2021 08:16:14 +0000
+Message-ID: <148396.patch.ddaafeeebc2c@nixpkgs.nixlore.dev>
 In-Reply-To: <148396@nixpkgs.nixlore.dev>
 References: <148396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/5df292dcc8c9f3082bcaed6fdc0f865c12b51e35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396/commits/ddaafeeebc2c7bfaa437bef19675d752a5b4b30a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While at it pull upstream fix for sqlite-3.37 test compatibilty.
+see https://github.com/xiph/rav1e/issues/2851
 ---
- pkgs/top-level/perl-packages.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/tools/video/rav1e/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9609c122727a..dc8e980fd121 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -6078,11 +6078,11 @@ let
+diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
+index d6fc422b4cd4..bbf1e81a83d3 100644
+--- a/pkgs/tools/video/rav1e/default.nix
++++ b/pkgs/tools/video/rav1e/default.nix
+@@ -16,6 +16,8 @@ in rustPlatform.buildRustPackage rec {
+   nativeBuildInputs = [ nasm cargo-c ];
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
  
-   DBDSQLite = buildPerlPackage {
-     pname = "DBD-SQLite";
--    version = "1.66";
-+    version = "1.70";
- 
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.66.tar.gz";
--      sha256 = "1zljln5nh61gj3k22a1fv2vhx5l83waizmarwkh77hk6kzzmvrw9";
-+      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.70.tar.gz";
-+      sha256 = "0gpyv89p3yfwifbm005bz5ci8c63jikkfvafg8x7f3lyaggqvza0";
-     };
- 
-     propagatedBuildInputs = [ DBI ];
-@@ -6091,6 +6091,13 @@ let
-     patches = [
-       # Support building against our own sqlite.
-       ../development/perl-modules/DBD-SQLite/external-sqlite.patch
++  checkType = "debug";
 +
-+      # Pull upstream fix for test failures against sqlite-3.37.
-+      (fetchpatch {
-+        name = "sqlite-3.37-compat.patch";
-+        url = "https://github.com/DBD-SQLite/DBD-SQLite/commit/ba4f472e7372dbf453444c7764d1c342e7af12b8.patch";
-+        sha256 = "02lg1y6px7h89pfvgrf23anhbl3v050gn0kmaajvv5h6layhjzly";
-+      })
-     ];
- 
-     makeMakerFlags = "SQLITE_INC=${pkgs.sqlite.dev}/include SQLITE_LIB=${pkgs.sqlite.out}/lib";
+   postBuild = ''
+     cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
+   '';
