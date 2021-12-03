@@ -1,15 +1,22 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-ucm-conf:_backport_upstream_fix_for_https:?= =?utf-8?q?//github.com/alsa-proj=E2=80=A6?=
-Date: Fri, 03 Dec 2021 22:03:05 +0000
-Message-ID: <148481.r823153440@nixpkgs.nixlore.dev>
-In-Reply-To: <148481@nixpkgs.nixlore.dev>
-References: <148481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isync: 1.4.3 -> 1.4.4
+Date: Fri, 03 Dec 2021 22:04:36 +0000
+Message-ID: <148432.c985873790@nixpkgs.nixlore.dev>
+In-Reply-To: <148432@nixpkgs.nixlore.dev>
+References: <148432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148481#pullrequestreview-823153440
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148432#issuecomment-985873790
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use `fetchpatch` for these patches
+Thanks everyone, much appreciated :heart: :)
+I'm glad that they made a timely new release (when I first got the CVE notification I couldn't find anything yet).
+
+BTW: Does https://github.com/advisories/GHSA-2h85-c54w-28vc work for anyone? I still get an HTTP 404 error:
+```console
+$ curl -sI https://github.com/advisories/GHSA-2h85-c54w-28vc | head -n1
+HTTP/2 404
+```
