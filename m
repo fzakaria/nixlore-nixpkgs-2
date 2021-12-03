@@ -1,22 +1,30 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerdns-admin: fix and add module
-Date: Fri, 03 Dec 2021 19:19:04 +0000
-Message-ID: <147714.rc762185985@nixpkgs.nixlore.dev>
-In-Reply-To: <147714.patch.368b22d09b15@nixpkgs.nixlore.dev>
-References: <147714@nixpkgs.nixlore.dev> <147714.patch.368b22d09b15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psitransfer: init at 2.0.1
+Date: Fri, 03 Dec 2021 19:24:26 +0000
+Message-ID: <148054.rc762188927@nixpkgs.nixlore.dev>
+In-Reply-To: <148054.patch.b1675725b008@nixpkgs.nixlore.dev>
+References: <148054@nixpkgs.nixlore.dev> <148054.patch.b1675725b008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147714#discussion_r762185985
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148054#discussion_r762188927
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-> @@ -1019,6 +1019,7 @@
->    ./services/web-apps/plantuml-server.nix
->    ./services/web-apps/plausible.nix
->    ./services/web-apps/pgpkeyserver-lite.nix
-> +  ./services/web-apps/powerdns-admin.nix
+> diff --git a/pkgs/servers/psitransfer/default.nix b/pkgs/servers/psitransfer/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    # version is not defined in source package.json
+> +    # version must also be maintained in node-packages.json for node2nix
+> +    version = "2.0.1";
+> +
+> +    # override node2nix package src to pull pre-built release of same version
+> +    src = fetchzip {
+> +      url
+> +      = "https://github.com/psi-4ward/psitransfer/releases/download/v${version}/psitransfer-v${version}.tar.gz";
 
-We should also add a line to the release notes for the new module.
+```suggestion
+      url = "https://github.com/psi-4ward/psitransfer/releases/download/v${version}/psitransfer-v${version}.tar.gz";
+```
+should fix the highlighting here.
