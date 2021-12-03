@@ -1,12 +1,12 @@
 From: "michzappa" <michzappa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] f1viewer: init at 2.4.0
-Date: Fri, 03 Dec 2021 16:01:32 +0000
-Message-ID: <148349.rc762058445@nixpkgs.nixlore.dev>
+Date: Fri, 03 Dec 2021 16:04:43 +0000
+Message-ID: <148349.rc762060890@nixpkgs.nixlore.dev>
 In-Reply-To: <148349.rc761643750@nixpkgs.nixlore.dev>
 References: <148349@nixpkgs.nixlore.dev> <148349.rc761643750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148349#discussion_r762058445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148349#discussion_r762060890
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    description = "TUI for F1TV.";
 
-How about 'An application to view Formula 1 races and highlights without a browser, using VLC or other media player.' ?
+I also will note that the period has been removed from the proposed changes, keeping this conversation un-resolved to reach resolution on the contents of the description itself.
