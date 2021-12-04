@@ -1,51 +1,44 @@
-From: "Xinglu Chen" <public@yoctocell.xyz>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terminal-typeracer: 2.0.4 -> 2.0.8
-Date: Sat, 04 Dec 2021 14:13:24 +0000
-Message-ID: <148590.patch.d1916993471b@nixpkgs.nixlore.dev>
-In-Reply-To: <148590@nixpkgs.nixlore.dev>
-References: <148590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions: fix ddterm
+Date: Sat, 04 Dec 2021 14:15:36 +0000
+Message-ID: <148591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148590/commits/d1916993471b4e31ba593caf60f828d2edc2c0c2
-X-GitHub-Login: yoctocell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148591
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: <https://gitlab.com/ttyperacer/terminal-typeracer/-/releases/v2.0.8>
----
- pkgs/applications/misc/terminal-typeracer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+It needs gjs, zenity & vte.
 
-diff --git a/pkgs/applications/misc/terminal-typeracer/default.nix b/pkgs/applications/misc/terminal-typeracer/default.nix
-index 48ae142c1aef..c6a700753f3a 100644
---- a/pkgs/applications/misc/terminal-typeracer/default.nix
-+++ b/pkgs/applications/misc/terminal-typeracer/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "terminal-typeracer";
--  version = "2.0.4";
-+  version = "2.0.8";
- 
-   src = fetchFromGitLab {
-     owner = "ttyperacer";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "RjGHY6KN6thxbg9W5FRwaAmUeD+5/WCeMCvzFHqZ+J4=";
-+    sha256 = "Fb2MCQaQaJseXa8Csesz1s5Yel4wcSMxfMeKSW7rlU4=";
-   };
- 
--  cargoSha256 = "sha256-A7O/e8PAcW36i8pT71SkWoWDIiMuEhSS9SmASNzNCjk=";
-+  cargoSha256 = "sha256-SAVDSUm2jpDwTfwo4L6MVUKzBxZvCfjn4UNIGUJziSY=";
- 
-   buildInputs = [ openssl sqlite ] ++ lib.optionals stdenv.isDarwin [ libiconv Security ];
-   nativeBuildInputs = [ pkg-config ];
-@@ -29,6 +29,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://gitlab.com/ttyperacer/terminal-typeracer";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ yoctocell ];
--    platforms = platforms.x86_64;
-+    platforms = platforms.unix;
-   };
- }
+Fixes #125363.
+
+###### Motivation for this change
+The Gnome extension "ddterm" is part of Nixpkgs but does not work.
+
+###### Things done
+
+- Built on platform(s)
+  - [v] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148591
+base-commit: 493d66a22509a17d81feb11318581f0e63450583
