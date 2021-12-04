@@ -1,43 +1,21 @@
-From: "Reed" <mrnitsuj1@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shticker-book-unwritten: add libpulseaudio
-Date: Sat, 04 Dec 2021 18:49:20 +0000
-Message-ID: <148622.patch.f0520e88a8f1@nixpkgs.nixlore.dev>
-In-Reply-To: <148622@nixpkgs.nixlore.dev>
-References: <148622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liboping: fix format arguments for printf()
+Date: Sat, 04 Dec 2021 18:55:10 +0000
+Message-ID: <148623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148622/commits/f0520e88a8f1947e31c68dcc90b8d5fca2db5a36
-X-GitHub-Login: reedrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148623
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/shticker-book-unwritten/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Without the change build fails on `ncurses-6.3` as:
 
-diff --git a/pkgs/games/shticker-book-unwritten/default.nix b/pkgs/games/shticker-book-unwritten/default.nix
-index 7dbd5c257e89..aa02087a75aa 100644
---- a/pkgs/games/shticker-book-unwritten/default.nix
-+++ b/pkgs/games/shticker-book-unwritten/default.nix
-@@ -1,4 +1,4 @@
--{ buildFHSUserEnv, callPackage, lib, stdenvNoCC }:
-+{ buildFHSUserEnv, callPackage, lib }:
- let
- 
-   shticker-book-unwritten-unwrapped = callPackage ./unwrapped.nix { };
-@@ -7,11 +7,12 @@ in buildFHSUserEnv {
-   name = "shticker_book_unwritten";
-   targetPkgs = pkgs: with pkgs; [
-       alsa-lib
-+      libglvnd
-+      libpulseaudio
-+      shticker-book-unwritten-unwrapped
-       xorg.libX11
-       xorg.libXcursor
-       xorg.libXext
--      libglvnd
--      shticker-book-unwritten-unwrapped
-   ];
-   runScript = "shticker_book_unwritten";
- 
+  oping.c:1601:38: error: too many arguments for format [-Werror=format-extra-args]
+   1601 |                         HOST_PRINTF ("%zu bytes from %s (%s): icmp_seq=%u ttl=%i ",
+        |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148623
+base-commit: 4fba6092c438f09a46fb4ed23a3944d7499ae91a
