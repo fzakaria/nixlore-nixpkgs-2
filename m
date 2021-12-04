@@ -1,29 +1,35 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python39Packages.pyautogui: init at 0.9.53
-Date: Sat, 04 Dec 2021 12:55:59 +0000
-Message-ID: <142698.rc762424028@nixpkgs.nixlore.dev>
-In-Reply-To: <142698.rc762377326@nixpkgs.nixlore.dev>
-References: <142698@nixpkgs.nixlore.dev> <142698.rc762377326@nixpkgs.nixlore.dev>
+Subject: Re: GNOME 41 starts in X11 by default
+Date: Sat, 04 Dec 2021 12:58:10 +0000
+Message-ID: <142882.c986023227@nixpkgs.nixlore.dev>
+In-Reply-To: <142882@nixpkgs.nixlore.dev>
+References: <142882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142698#discussion_r762424028
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142882#issuecomment-986023227
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyautogui/fixes.patch b/pkgs/development/python-modules/pyautogui/fixes.patch
-> @@ -0,0 +1,30 @@
-> [...]
-> + 
-> +     @raisePyAutoGUIImageNotFoundException
-> +     def locateOnWindow(*args, **kwargs):
-> +-        return pyscreeze.locateOnWindow(*args, **kwargs)
-> ++        return pyscreeze.locateOnScreen(*args, **kwargs)
-> + 
-> +-    locateOnWindow.__doc__ = pyscreeze.locateOnWindow.__doc__
-> ++    locateOnWindow.__doc__ = pyscreeze.locateOnScreen.__doc__
+@alexeymuranov see @Elinvention's comment. It seems that the issue has been fixed upstream. Now we're waiting for the next release and this should be fixed.
 
-We generally prefer to use the patches from PRs, even if the PR itself is not merged yet.
+As a sidenote, I've tried manually adding the patch like this:
+```nix
+  nixpkgs.overlays = [
+    (final: prev: {
+      gnome.gdm = prev.gnome.gdm.overrideAttrs (o: { patches = o.patches ++ [ ../pkgs/patches/gdm.patch ]; });
+    })
+  ];
+```
+but this causes `gnome-shell` not to build anymore:
+```sh
+error: attribute 'gnome-shell' missing
 
-Also, I am not seeing this specific change on the PRs, so I still think this `pyscreeze` change is worth it upsteraming.
+       at /nix/store/ypirn5v82ry7q8j8s089cx246w1k4gg3-source/nixos/modules/services/x11/desktop-managers/gnome.nix:433:9:
+
+          432|       xdg.portal.extraPortals = [
+          433|         pkgs.gnome.gnome-shell
+             |         ^
+          434|       ];
+```
