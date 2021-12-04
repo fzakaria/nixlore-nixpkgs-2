@@ -1,12 +1,12 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] vimPlugins.vim-asymptote: init at 2014-06-26
-Date: Sat, 04 Dec 2021 00:30:31 +0000
-Message-ID: <148534.patch.d2f7fad215db@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] vimPlugins.vim-mustache-handlebars: init at 2021-11-30
+Date: Sat, 04 Dec 2021 00:30:32 +0000
+Message-ID: <148534.patch.225365b29daf@nixpkgs.nixlore.dev>
 In-Reply-To: <148534@nixpkgs.nixlore.dev>
 References: <148534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148534/commits/d2f7fad215dbb9f1965435f0ac0626fc33b14351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148534/commits/225365b29daf87fb0fcaf501d5c310ccbc9877b0
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ pkgs/misc/vim-plugins/vim-plugin-names |  3 ++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index a96629bd05d1..30d44be9d52e 100644
+index 30d44be9d52e..06690f2048ff 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -6965,6 +6965,18 @@ final: prev:
-     meta.homepage = "https://github.com/haya14busa/vim-asterisk/";
+@@ -9104,6 +9104,18 @@ final: prev:
+     meta.homepage = "https://github.com/simnalamburt/vim-mundo/";
    };
  
-+  vim-asymptote = buildVimPluginFrom2Nix {
-+    pname = "vim-asymptote";
-+    version = "2014-06-26";
++  vim-mustache-handlebars = buildVimPluginFrom2Nix {
++    pname = "vim-mustache-handlebars";
++    version = "2021-11-30";
 +    src = fetchFromGitHub {
-+      owner = "hura";
-+      repo = "vim-asymptote";
-+      rev = "2c59b7d173bf3837c1378e60b0c51d911cdbe15c";
-+      sha256 = "0j4hrirssgnh37crl3yvy2vxf7wigdir860z1qvn1m72hld8n32y";
++      owner = "mustache";
++      repo = "vim-mustache-handlebars";
++      rev = "0153fe03a919add2d6cf2d41b2d5b6e1188bc0e0";
++      sha256 = "0dnafs9bcfm539plx5hq6nzq6k8li3xbkizdhv71cpmfcbw2srln";
 +    };
-+    meta.homepage = "https://github.com/hura/vim-asymptote/";
++    meta.homepage = "https://github.com/mustache/vim-mustache-handlebars/";
 +  };
 +
-   vim-auto-save = buildVimPluginFrom2Nix {
-     pname = "vim-auto-save";
-     version = "2021-10-15";
+   vim-nerdtree-syntax-highlight = buildVimPluginFrom2Nix {
+     pname = "vim-nerdtree-syntax-highlight";
+     version = "2021-01-11";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 0cf4c4b208c5..1f98fe8dd6f8 100644
+index 1f98fe8dd6f8..6c6fccefb8d9 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -247,6 +247,7 @@ hrsh7th/vim-vsnip
- hrsh7th/vim-vsnip-integ
- hsanson/vim-android
- hsitz/VimOrganizer
-+hura/vim-asymptote
- iamcco/coc-spell-checker
- iamcco/markdown-preview.nvim
- ianks/vim-tsx
+@@ -487,7 +487,8 @@ motus/pig.vim
+ mpickering/hlint-refactor-vim
+ ms-jpq/chadtree@chad
+ mtikekar/vim-bsv
+-MunifTanjim/nui.nvim
++MunifTanjim/nui.nvim@main
++mustache/vim-mustache-handlebars
+ mzlogin/vim-markdown-toc
+ mzlogin/vim-smali
+ nacro90/numb.nvim
