@@ -1,15 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.autopep8: 1.5.7 -> 1.6.0
-Date: Sat, 04 Dec 2021 13:36:44 +0000
-Message-ID: <148578.merged.1638625004@nixpkgs.nixlore.dev>
-In-Reply-To: <148578@nixpkgs.nixlore.dev>
-References: <148578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] grafana: 8.2.5 -> 8.3.1
+Date: Sat, 04 Dec 2021 13:51:28 +0000
+Message-ID: <148585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148578
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148585
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11a5b0b895efcfa4b1ad4ee762caa2e0a0fc3e20.
+Bot-based backport to `release-21.11`, triggered by a label in #148294.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148585
+base-commit: ce487485e9190bb37e08adfa2b2e2fa4f345c61d
