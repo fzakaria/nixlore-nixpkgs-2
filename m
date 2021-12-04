@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum-ltc: 3.3.8.1 -> 4.0.9.3
-Date: Sat, 04 Dec 2021 08:33:55 +0000
-Message-ID: <148516.c985991481@nixpkgs.nixlore.dev>
-In-Reply-To: <148516@nixpkgs.nixlore.dev>
-References: <148516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] theharvester: 4.0.2 -> 4.0.3
+Date: Sat, 04 Dec 2021 08:35:05 +0000
+Message-ID: <148413.merged.1638606905@nixpkgs.nixlore.dev>
+In-Reply-To: <148413@nixpkgs.nixlore.dev>
+References: <148413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148516#issuecomment-985991481
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148413
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Merged into master as 90a7dda8806318b0170102f4ba391c8a1d06ab45.
