@@ -1,41 +1,40 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbeans: 12.5 -> 12.6
-Date: Sat, 04 Dec 2021 22:26:33 +0000
-Message-ID: <148643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbeans: 12.5 -> 12.6
+Date: Sat, 04 Dec 2021 22:26:34 +0000
+Message-ID: <148643.patch.d897bd56af04@nixpkgs.nixlore.dev>
+In-Reply-To: <148643@nixpkgs.nixlore.dev>
+References: <148643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148643/commits/d897bd56af04b0383075bd85d074d6c2be0bc6f3
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated netbeans to most recent update.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148643
-base-commit: 0e3be5c30b528b7dac26607ad30ceecd773cb16d
+ pkgs/applications/editors/netbeans/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/netbeans/default.nix b/pkgs/applications/editors/netbeans/default.nix
+index ae538575367d..0c40f83b67fa 100644
+--- a/pkgs/applications/editors/netbeans/default.nix
++++ b/pkgs/applications/editors/netbeans/default.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ let
+-  version = "12.5";
++  version = "12.6";
+   desktopItem = makeDesktopItem {
+     name = "netbeans";
+     exec = "netbeans";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+   inherit version;
+   src = fetchurl {
+     url = "mirror://apache/netbeans/netbeans/${version}/netbeans-${version}-bin.zip";
+-    sha512 = "3yagspb2clcvd87a9vnpwd64w3afm4kyprqyjccpckysh4php5vhf7dfza3zhs4yzmkikc2pfs7470w54mxz9rcmaixh23h3hlgd1ii";
++    hash = "sha512-K0HjEO/yw9h+2+Y5CvxyYG1+kx+KH9NSn+QsKCsvh/rG/ilYLYyy93iZfx+wzwrgEfRtfMpZGtDAxd6nyUSnCA==";
+   };
+ 
+   buildCommand = ''
