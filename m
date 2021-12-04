@@ -1,65 +1,56 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fwupd fails to update BIOS
-Date: Sat, 04 Dec 2021 01:40:02 +0000
-Message-ID: <148542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] bpf update: bcc remove linux kernel dep + devendor libbpf again, bpftrace 0.13.0 -> 0.14.0 + remove kernel dep, pahole 1.20 -> 1.22 + remove submodule, libbpf revert 0.6.0 -> 0.5.0 (unusable)
+Date: Sat, 04 Dec 2021 01:49:23 +0000
+Message-ID: <148535.c985944119@nixpkgs.nixlore.dev>
+In-Reply-To: <148535@nixpkgs.nixlore.dev>
+References: <148535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148542
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535#issuecomment-985944119
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-fwupd fails to update BIOS with error:
+My original version had missed the nixos programs.bcc.enable, so figured I might as well add a test for this.
+
+Took me some time to figure right commands that would exit immediately (most probes just run indefinitely..), but I'm happy with the result (I can remove the print() statements if that's a problem, but when running manually I think it's nice to see)
 ```
-/nix/store/kjlgvswvr2p21xwp9aa47wiba2n78aid-fwupd-1.7.1/libexec/fwupd/efi/fwupdx64.efi cannot be found
-```
+(finished: must succeed: syscount -d 1, in 13.43 seconds)
+clock_gettime                 6
+Tracing syscalls, printing top 10... Ctrl+C to quit.
+[01:45:29]
+SYSCALL                   COUNT
+bpf                           3
+ioctl                         2
+epoll_pwait                   2
+sendmsg                       1
+epoll_ctl                     1
+close                         1
+pselect6                      1
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Have BIOS update
-2. Run `fwupd update`
+Detaching...
 
-### Expected behavior
-Update happens
+machine: must succeed: bpftrace -l
+(finished: must succeed: bpftrace -l, in 2.27 seconds)
+machine: must succeed: bpftrace -e 'BEGIN { print("ok"); exit(); }'
+(finished: must succeed: bpftrace -e 'BEGIN { print("ok"); exit(); }', in 1.07 seconds)
+Attaching 1 probe...
+ok
 
-### Additional context
-Missing configuration and/or documentation. Using uefi package doesn't seems to work:
-```
-error: attribute 'filesInstalledToEtc' missing
 
-       at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/hardware/fwupd.nix:29:35:
 
-           28|       mkEtcFile = n: nameValuePair n { source = "${cfg.package}/etc/${n}"; };
-           29|     in listToAttrs (map mkEtcFile cfg.package.filesInstalledToEtc);
-             |                                   ^
-           30|   extraTrustedKeys =
-(use '--show-trace' to show detailed location information)
-```
+machine: must succeed: bpftrace -e 'tracepoint:syscalls:sys_enter_* { print(probe); exit(); }'
+(finished: must succeed: bpftrace -e 'tracepoint:syscalls:sys_enter_* { print(probe); exit(); }', in 1.05 seconds)
+Attaching 336 probes...
+tracepoint:syscalls:sys_enter_bpf
 
-### Notify maintainers
-@jtojnar
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.81, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"nixos-22.05pre335103.6daa4a5c045"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+machine: must succeed: bpftrace -e 'kprobe:schedule { print(probe); exit() }'
+(finished: must succeed: bpftrace -e 'kprobe:schedule { print(probe); exit() }', in 0.50 seconds)
+Attaching 1 probe...
+kprobe:schedule
+
 
 ```
-
-Maintainer information:
-```yaml
-attribute:
-module: fwupd
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/148542
