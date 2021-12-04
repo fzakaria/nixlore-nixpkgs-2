@@ -1,24 +1,15 @@
-From: "AnzenKodo" <AnzenKodo@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package-request: Dmenu & Rofi Emoji Picker
-Date: Sat, 04 Dec 2021 03:29:05 +0000
-Message-ID: <148548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
+Date: Sat, 04 Dec 2021 03:38:09 +0000
+Message-ID: <148541.c985959453@nixpkgs.nixlore.dev>
+In-Reply-To: <148541@nixpkgs.nixlore.dev>
+References: <148541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148548
-X-GitHub-Login: AnzenKodo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#issuecomment-985959453
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Dmenu & Rofi Emoji Picker - Get a selection of emojis and pick one to copy to clipboard.
-
-**Metadata**
-
-* homepage URL: https://github.com/thingsiplay/emojipick
-* source URL: https://github.com/thingsiplay/emojipick
-* license: mit
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/148548
+I also finally fell for it, the infamous fucking up git merge...
