@@ -1,17 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroic: init at 1.10.3
-Date: Sat, 04 Dec 2021 14:59:18 +0000
-Message-ID: <148470.c986041046@nixpkgs.nixlore.dev>
-In-Reply-To: <148470@nixpkgs.nixlore.dev>
-References: <148470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] NixOS/evalModules legacy cleanup
+Date: Sat, 04 Dec 2021 15:11:50 +0000
+Message-ID: <148315.c986042974@nixpkgs.nixlore.dev>
+In-Reply-To: <148315@nixpkgs.nixlore.dev>
+References: <148315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148470#issuecomment-986041046
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148315#issuecomment-986042974
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you try building Heroic from source first? Building from source is always preferred in nixpkgs.
+This seems to fix #148343 for me.
 
-Yes, already did, but it fails. If someone can build it from source, specially being a JS project, then I could close this and favor the other one.
+It then started to fail with `FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/<hash>-source/kernel'`, so I also needed to apply #132688 to fix systemd-boot with specializations again.
