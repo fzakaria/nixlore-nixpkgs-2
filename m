@@ -1,29 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
-Date: Sat, 04 Dec 2021 14:13:19 +0000
-Message-ID: <148541.rc762430637@nixpkgs.nixlore.dev>
-In-Reply-To: <148541.patch.7d1d2fe2f8c9@nixpkgs.nixlore.dev>
-References: <148541@nixpkgs.nixlore.dev> <148541.patch.7d1d2fe2f8c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: Add fakechroot to fakeRootCommands
+Date: Sat, 04 Dec 2021 14:13:32 +0000
+Message-ID: <148363.c986034626@nixpkgs.nixlore.dev>
+In-Reply-To: <148363@nixpkgs.nixlore.dev>
+References: <148363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#discussion_r762430637
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148363#issuecomment-986034626
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +      };
-> +      groups.asf = { };
-> +    };
-> +
-> +    systemd.services = {
-> +      asf = {
-> +        description = "Archis-Steam-Farm Service";
-> +        after = [ "network.target" ];
-
-Did you want this service to start on system boot?
-
-`wantedBy = [ "multi-user.target" ];`.
+Fair enough. I've disabled it by default, so the change is entirely opt-in. I'll merge it so we can gain some experience over time.
