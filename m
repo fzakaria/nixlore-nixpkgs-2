@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "gardspirito" <guardspirit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] nixos/mx-puppet-discord: provide necessary registration file & fix typo in settings example
-Date: Sat, 04 Dec 2021 21:16:53 +0000
-Message-ID: <148635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mx-puppet-discord: provide registration file & fix typo in settings example
+Date: Sat, 04 Dec 2021 21:16:54 +0000
+Message-ID: <148635.patch.fb258cc84f24@nixpkgs.nixlore.dev>
+In-Reply-To: <148635@nixpkgs.nixlore.dev>
+References: <148635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148635/commits/fb258cc84f24d48adb6dc3481dfd0a1fea9cb912
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #145732.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit a3358146dff95aacfaf727555843a08cbfe91cdc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148635
-base-commit: 510df24e58ee33baa43c285809b4723d70aadbc9
+ nixos/modules/services/misc/mx-puppet-discord.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/misc/mx-puppet-discord.nix b/nixos/modules/services/misc/mx-puppet-discord.nix
+index c34803f97223..fb7592458295 100644
+--- a/nixos/modules/services/misc/mx-puppet-discord.nix
++++ b/nixos/modules/services/misc/mx-puppet-discord.nix
+@@ -39,7 +39,7 @@ in {
+ 
+           #defaults to sqlite but can be configured to use postgresql with
+           #connstring
+-          database.filename = "${dataDir}/mx-puppet-discord/database.db";
++          database.filename = "${dataDir}/database.db";
+           logging = {
+             console = "info";
+             lineDateFormat = "MMM-D HH:mm:ss.SSS";
+@@ -110,7 +110,9 @@ in {
+         UMask = 0027;
+ 
+         ExecStart = ''
+-          ${pkgs.mx-puppet-discord}/bin/mx-puppet-discord -c ${settingsFile}
++          ${pkgs.mx-puppet-discord}/bin/mx-puppet-discord \
++            -c ${settingsFile} \
++            -f ${registrationFile}
+         '';
+       };
+     };
