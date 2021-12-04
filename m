@@ -1,17 +1,40 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] bpf update: bcc remove linux kernel dep + devendor libbpf again, bpftrace 0.13.0 -> 0.14.0 + remove kernel dep, pahole 1.20 -> 1.22 + remove submodule, libbpf revert 0.6.0 -> 0.5.0 (unusable)
-Date: Sat, 04 Dec 2021 12:03:32 +0000
-Message-ID: <148535.c986016518@nixpkgs.nixlore.dev>
-In-Reply-To: <148535@nixpkgs.nixlore.dev>
-References: <148535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/knot: systemd hardening
+Date: Sat, 04 Dec 2021 12:05:10 +0000
+Message-ID: <148543.rc762419650@nixpkgs.nixlore.dev>
+In-Reply-To: <148543.patch.67f102d8d8de@nixpkgs.nixlore.dev>
+References: <148543@nixpkgs.nixlore.dev> <148543.patch.67f102d8d8de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535#issuecomment-986016518
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148543#discussion_r762419650
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think buildInputs should have priority over glibc's own header in our cc-wrapper, so we would be safe unless someone adds glibc to buildInputs.
+> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+> @@ -98,17 +98,52 @@ in {
+> [...]
+>          RuntimeDirectory = "knot";
+>          StateDirectory = "knot";
+>          StateDirectoryMode = "0700";
+> -        PrivateDevices = true;
+> -        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6";
+>          SystemCallArchitectures = "native";
+> -        Restart = "on-abort";
+> +        SystemCallFilter = [
 
-Fair enough. Pushing this patch then and removing draft here, let's see how this goes :)
+This breaks my knot instance:
+
+```
+: knot.service: Main process exited, code=killed, status=31/SYS
+: knot.service: Failed with result 'signal'.
+: Failed to start Authoritative-only DNS server from .cz domain registry.
+: knot.service: Scheduled restart job, restart counter is at 5.
+: Stopped Authoritative-only DNS server from .cz domain registry.
+: knot.service: Start request repeated too quickly.
+: knot.service: Failed with result 'signal'.
+: Failed to start Authoritative-only DNS server from .cz domain registry.
+```
+
+I am not so sure which syscall causes this.
