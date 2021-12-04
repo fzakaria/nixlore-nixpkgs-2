@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.11] linux: CONFIG_ASHMEM=y, CONFIG_ANDROID=y
-Date: Sat, 04 Dec 2021 00:41:02 +0000
-Message-ID: <148442.c985930254@nixpkgs.nixlore.dev>
-In-Reply-To: <148442@nixpkgs.nixlore.dev>
-References: <148442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrypt: fix build on aarch64-darwin
+Date: Sat, 04 Dec 2021 00:41:06 +0000
+Message-ID: <148528.merged.1638578466@nixpkgs.nixlore.dev>
+In-Reply-To: <148528@nixpkgs.nixlore.dev>
+References: <148528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148442#issuecomment-985930254
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148528
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure if this is a good PR to backport, seems quite risk.
+Merged into master as a2a684ac1385bd277bb611d60a377801f8779414.
