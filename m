@@ -1,33 +1,32 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] qcdnum: fix build with gfortran 10
-Date: Sat, 04 Dec 2021 01:25:38 +0000
-Message-ID: <148539.patch.3f1c889d0889@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] mvapich: fix build with gfortran 10
+Date: Sat, 04 Dec 2021 01:25:39 +0000
+Message-ID: <148539.patch.6240a5697f8d@nixpkgs.nixlore.dev>
 In-Reply-To: <148539@nixpkgs.nixlore.dev>
 References: <148539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148539/commits/3f1c889d088965c6b091c4e7cb7eaad8ececde7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148539/commits/6240a5697f8dece2f32793093baf6bcba2253e76
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Similar to mpich, there are difficulties preventing fixing the
+mismatched arguments upstream.
 ---
- pkgs/development/libraries/physics/qcdnum/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/mvapich/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/physics/qcdnum/default.nix b/pkgs/development/libraries/physics/qcdnum/default.nix
-index 834e3fcbba89..f09a1a0e19bd 100644
---- a/pkgs/development/libraries/physics/qcdnum/default.nix
-+++ b/pkgs/development/libraries/physics/qcdnum/default.nix
-@@ -12,6 +12,10 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ gfortran ];
-   buildInputs = [ zlib ];
- 
-+  FFLAGS = [
-+    "-std=legacy" # fix build with gfortran 10
-+  ];
-+
-   enableParallelBuilding = true;
- 
-   meta = {
+diff --git a/pkgs/development/libraries/mvapich/default.nix b/pkgs/development/libraries/mvapich/default.nix
+index c496927ebca5..0f358c279628 100644
+--- a/pkgs/development/libraries/mvapich/default.nix
++++ b/pkgs/development/libraries/mvapich/default.nix
+@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
+     "--enable-threads=multiple"
+     "--enable-hybrid"
+     "--enable-shared"
++    "FFLAGS=-fallow-argument-mismatch" # fix build with gfortran 10
+   ] ++ optional useSlurm "--with-pm=slurm"
+     ++ optional (network == "ethernet") "--with-device=ch3:sock"
+     ++ optionals (network == "infiniband") [ "--with-device=ch3:mrail" "--with-rdma=gen2" ]
