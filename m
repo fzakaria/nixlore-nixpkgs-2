@@ -1,55 +1,67 @@
 From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] pahole: remove submodule
-Date: Sat, 04 Dec 2021 00:32:59 +0000
-Message-ID: <148535.patch.0ae1623ea3f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] bcc: remove submodule
+Date: Sat, 04 Dec 2021 00:33:00 +0000
+Message-ID: <148535.patch.2318433b7388@nixpkgs.nixlore.dev>
 In-Reply-To: <148535@nixpkgs.nixlore.dev>
 References: <148535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535/commits/0ae1623ea3f146b07477a8e81d6bbcef23ea91f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535/commits/2318433b7388444c67a54cc79a9d7baf7df27e26
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.22 merged the EMBEDDED_LIBBPF patch back
+reverting libbpf back to 0.5.0 fixes bcc compilation with our libbpf
+This also shows this was a libbpf bug rather than a bcc problem...
 ---
- pkgs/development/tools/misc/pahole/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/bcc/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/pahole/default.nix b/pkgs/development/tools/misc/pahole/default.nix
-index a6cf8355faeb..e0100154f3be 100644
---- a/pkgs/development/tools/misc/pahole/default.nix
-+++ b/pkgs/development/tools/misc/pahole/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchgit, cmake, elfutils, zlib }:
-+{ lib, stdenv, fetchgit, pkg-config, libbpf, cmake, elfutils, zlib }:
+diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
+index 4e8f28a0eda1..7033329b9b39 100644
+--- a/pkgs/os-specific/linux/bcc/default.nix
++++ b/pkgs/os-specific/linux/bcc/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub
+ , makeWrapper, cmake, llvmPackages
+ , flex, bison, elfutils, python, luajit, netperf, iperf, libelf
+-, bash
++, bash, libbpf
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "pahole";
-@@ -7,14 +7,13 @@ stdenv.mkDerivation rec {
-     url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git";
+ python.pkgs.buildPythonApplication rec {
+@@ -14,15 +14,14 @@ python.pkgs.buildPythonApplication rec {
+     owner = "iovisor";
+     repo = "bcc";
      rev = "v${version}";
-     sha256 = "sha256-U1/i9WNlLphPIcNysC476sqil/q9tMYmu+Y6psga8I0=";
+-    sha256 = "sha256-4zfjr3VLg26uZ4xNKA1wayti7f2tqGvYSbwoZnr+Ygk=";
 -    fetchSubmodules = true;
++    sha256 = "sha256-iLVUwJTDQ8Bn38sgHOcIR8TYxIB+gIlfTgr9+gPU0gE=";
    };
+   format = "other";
  
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ elfutils zlib ];
-+  nativeBuildInputs = [ cmake pkg-config ];
-+  buildInputs = [ elfutils zlib libbpf ];
+   buildInputs = with llvmPackages; [
+     llvm llvm.dev libclang
+     elfutils luajit netperf iperf
+-    flex bash
++    flex bash libbpf
+   ];
  
-   # Put libraries in "lib" subdirectory, not top level of $out
--  cmakeFlags = [ "-D__LIB=lib" ];
-+  cmakeFlags = [ "-D__LIB=lib" "-DLIBBPF_EMBEDDED=OFF" ];
+   patches = [
+@@ -39,6 +38,7 @@ python.pkgs.buildPythonApplication rec {
+     "-DREVISION=${version}"
+     "-DENABLE_USDT=ON"
+     "-DENABLE_CPP_API=ON"
++    "-DCMAKE_USE_LIBBPF_PACKAGE=ON"
+   ];
  
-   meta = with lib; {
-     homepage = "https://git.kernel.org/cgit/devel/pahole/pahole.git/";
-@@ -22,6 +21,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Only;
- 
-     platforms = platforms.linux;
--    maintainers = [ maintainers.bosu ];
-+    maintainers = with maintainers; [ bosu martinetd ];
+   postPatch = ''
+@@ -73,6 +73,6 @@ python.pkgs.buildPythonApplication rec {
+     description = "Dynamic Tracing Tools for Linux";
+     homepage    = "https://iovisor.github.io/bcc/";
+     license     = licenses.asl20;
+-    maintainers = with maintainers; [ ragge mic92 thoughtpolice ];
++    maintainers = with maintainers; [ ragge mic92 thoughtpolice martinetd ];
    };
  }
