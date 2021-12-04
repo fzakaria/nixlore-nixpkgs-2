@@ -1,113 +1,84 @@
 From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] nixos/tests: add bpf test
-Date: Sat, 04 Dec 2021 00:33:01 +0000
-Message-ID: <148535.patch.559fe436657b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] bpftrace: fix build with libbpf 0.6.0
+Date: Sat, 04 Dec 2021 00:33:02 +0000
+Message-ID: <148535.patch.fa857bb43579@nixpkgs.nixlore.dev>
 In-Reply-To: <148535@nixpkgs.nixlore.dev>
 References: <148535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535/commits/559fe436657bf68f83718548c02cdcd6e93e6add
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535/commits/fa857bb4357937a20675ae1ef49cf37e54e2f20c
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test bcc and bpftrace briefly
+libbpf 0.6.0 relies on typeof in bpf/btf.h to pick the right version of
+btf_dump__new() but that's not valid c++.
+see https://github.com/iovisor/bpftrace/issues/2068
 ---
- nixos/tests/all-tests.nix                   |  1 +
- nixos/tests/bpf.nix                         | 25 +++++++++++++++++++++
- pkgs/os-specific/linux/bcc/default.nix      |  6 ++++-
- pkgs/os-specific/linux/bpftrace/default.nix |  5 +++++
- 4 files changed, 36 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/bpf.nix
+ .../linux/bpftrace/btf-dump-new-0.6.0.patch   | 39 +++++++++++++++++++
+ pkgs/os-specific/linux/bpftrace/default.nix   |  5 +++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/bpftrace/btf-dump-new-0.6.0.patch
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1ff1b8d58642..d67cfea11646 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -44,6 +44,7 @@ in
-   boot-stage1 = handleTest ./boot-stage1.nix {};
-   borgbackup = handleTest ./borgbackup.nix {};
-   botamusique = handleTest ./botamusique.nix {};
-+  bpf = handleTestOn ["x86_64-linux" "aarch64-linux"] ./bpf.nix {};
-   btrbk = handleTest ./btrbk.nix {};
-   buildbot = handleTest ./buildbot.nix {};
-   buildkite-agents = handleTest ./buildkite-agents.nix {};
-diff --git a/nixos/tests/bpf.nix b/nixos/tests/bpf.nix
+diff --git a/pkgs/os-specific/linux/bpftrace/btf-dump-new-0.6.0.patch b/pkgs/os-specific/linux/bpftrace/btf-dump-new-0.6.0.patch
 new file mode 100644
-index 000000000000..233c7dab1ee2
+index 000000000000..b5037192203c
 --- /dev/null
-+++ b/nixos/tests/bpf.nix
-@@ -0,0 +1,25 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "bpf";
-+  meta.maintainers = with pkgs.lib.maintainers; [ martinetd ];
-+
-+  machine = { pkgs, ... }: {
-+    programs.bcc.enable = true;
-+    environment.systemPackages = with pkgs; [ bpftrace ];
-+  };
-+
-+  testScript = ''
-+    ## bcc
-+    # syscount -d 1 stops 1s after probe started so is good for that
-+    print(machine.succeed("syscount -d 1"))
-+
-+    ## bpftrace
-+    # list probes
-+    machine.succeed("bpftrace -l")
-+    # simple BEGIN probe (user probe on bpftrace itself)
-+    print(machine.succeed("bpftrace -e 'BEGIN { print(\"ok\"); exit(); }'"))
-+    # tracepoint
-+    print(machine.succeed("bpftrace -e 'tracepoint:syscalls:sys_enter_* { print(probe); exit(); }'"))
-+    # kprobe
-+    print(machine.succeed("bpftrace -e 'kprobe:schedule { print(probe); exit() }'"))
-+  '';
-+})
-diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
-index 7033329b9b39..c87740ed0217 100644
---- a/pkgs/os-specific/linux/bcc/default.nix
-+++ b/pkgs/os-specific/linux/bcc/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub
- , makeWrapper, cmake, llvmPackages
- , flex, bison, elfutils, python, luajit, netperf, iperf, libelf
--, bash, libbpf
-+, bash, libbpf, nixosTests
- }:
- 
- python.pkgs.buildPythonApplication rec {
-@@ -69,6 +69,10 @@ python.pkgs.buildPythonApplication rec {
-     wrapPythonProgramsIn "$out/share/bcc/tools" "$out $pythonPath"
-   '';
- 
-+  passthru.tests = {
-+    bpf = nixosTests.bpf;
-+  };
-+
-   meta = with lib; {
-     description = "Dynamic Tracing Tools for Linux";
-     homepage    = "https://iovisor.github.io/bcc/";
++++ b/pkgs/os-specific/linux/bpftrace/btf-dump-new-0.6.0.patch
+@@ -0,0 +1,39 @@
++diff -ur source/src/btf.cpp new/src/btf.cpp
++--- source/src/btf.cpp	1970-01-01 09:00:01.000000000 +0900
+++++ new/src/btf.cpp	2021-12-04 21:46:59.337023489 +0900
++@@ -225,7 +225,7 @@
++   char err_buf[256];
++   int err;
++ 
++-  dump = btf_dump__new(btf, nullptr, &opts, dump_printf);
+++  dump = btf_dump__new_deprecated(btf, nullptr, &opts, dump_printf);
++   err = libbpf_get_error(dump);
++   if (err)
++   {
++@@ -496,7 +496,7 @@
++   char err_buf[256];
++   int err;
++ 
++-  dump = btf_dump__new(btf, nullptr, &opts, dump_printf);
+++  dump = btf_dump__new_deprecated(btf, nullptr, &opts, dump_printf);
++   err = libbpf_get_error(dump);
++   if (err)
++   {
++@@ -554,7 +554,7 @@
++   char err_buf[256];
++   int err;
++ 
++-  dump = btf_dump__new(btf, nullptr, &opts, dump_printf);
+++  dump = btf_dump__new_deprecated(btf, nullptr, &opts, dump_printf);
++   err = libbpf_get_error(dump);
++   if (err)
++   {
++@@ -648,7 +648,7 @@
++   char err_buf[256];
++   int err;
++ 
++-  dump = btf_dump__new(btf, nullptr, &opts, dump_printf);
+++  dump = btf_dump__new_deprecated(btf, nullptr, &opts, dump_printf);
++   err = libbpf_get_error(dump);
++   if (err)
++   {
 diff --git a/pkgs/os-specific/linux/bpftrace/default.nix b/pkgs/os-specific/linux/bpftrace/default.nix
-index e737a4f1f37a..b69514e8080f 100644
+index b69514e8080f..9a197b4c78c8 100644
 --- a/pkgs/os-specific/linux/bpftrace/default.nix
 +++ b/pkgs/os-specific/linux/bpftrace/default.nix
-@@ -3,6 +3,7 @@
- , llvmPackages, elfutils
- , libelf, libbfd, libbpf, libopcodes, bcc
- , cereal, asciidoctor
-+, nixosTests
- }:
+@@ -17,6 +17,11 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-rlaajNfpoiMtU/4aNAnbQ0VixPz9/302TZMarGzsb58=";
+   };
  
- stdenv.mkDerivation rec {
-@@ -43,6 +44,10 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "man" ];
- 
-+  passthru.tests = {
-+    bpf = nixosTests.bpf;
-+  };
++  # libbpf 0.6.0 relies on typeof in bpf/btf.h to pick the right version of
++  # btf_dump__new() but that's not valid c++.
++  # see https://github.com/iovisor/bpftrace/issues/2068
++  patches = [ ./btf-dump-new-0.6.0.patch ];
 +
-   meta = with lib; {
-     description = "High-level tracing language for Linux eBPF";
-     homepage    = "https://github.com/iovisor/bpftrace";
+   buildInputs = with llvmPackages;
+     [ llvm libclang
+       elfutils libelf bcc
