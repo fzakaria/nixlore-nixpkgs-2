@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 3.9.1 -> 3.9.2
-Date: Sat, 04 Dec 2021 09:48:21 +0000
-Message-ID: <148387.merged.1638611301@nixpkgs.nixlore.dev>
-In-Reply-To: <148387@nixpkgs.nixlore.dev>
-References: <148387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamerpresenter: 0.2.0 -> 0.2.1
+Date: Sat, 04 Dec 2021 09:48:54 +0000
+Message-ID: <148151.merged.1638611334@nixpkgs.nixlore.dev>
+In-Reply-To: <148151@nixpkgs.nixlore.dev>
+References: <148151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148387
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148151
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1407ce63136929e2f7487ce9a38e6675cd1bb31.
+Merged into master as 39a44f3a760d5c4dbd1651523d4b8dfb55172b85.
