@@ -1,44 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.mediafile: 0.8.1 -> 0.9.0
-Date: Sat, 04 Dec 2021 18:31:52 +0000
-Message-ID: <148620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mediafile: 0.8.1 -> 0.9.0
+Date: Sat, 04 Dec 2021 18:31:53 +0000
+Message-ID: <148620.patch.4e04f239a163@nixpkgs.nixlore.dev>
+In-Reply-To: <148620@nixpkgs.nixlore.dev>
+References: <148620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148620/commits/4e04f239a16383d5e9d30c0f11c2b274d255a6ad
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.9.0
-
-Change log: https://github.com/beetbox/mediafile/blob/master/docs/index.rst#v090
-
-- Enable tests
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148620
-base-commit: e0c74a4d1fcdfd5d439322e95bdcf3b0a7b3812a
+ .../python-modules/mediafile/default.nix      | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mediafile/default.nix b/pkgs/development/python-modules/mediafile/default.nix
+index a90b3868eb00..986993ebf91c 100644
+--- a/pkgs/development/python-modules/mediafile/default.nix
++++ b/pkgs/development/python-modules/mediafile/default.nix
+@@ -1,23 +1,34 @@
+-{ buildPythonPackage
++{ lib
++, buildPythonPackage
+ , fetchPypi
+-, lib
+ , mutagen
+ , six
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mediafile";
+-  version = "0.8.1";
++  version = "0.9.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "878ccc378b77f2d6c175abea135ea25631f28c722e01e1a051924d962ebea165";
++    sha256 = "sha256-k8zvP7t9RVSg52idQSNs1WhqLy8XSTCYYiuDRM+D35o=";
+   };
+ 
+-  propagatedBuildInputs = [ mutagen six ];
++  propagatedBuildInputs = [
++    mutagen
++    six
++  ];
++
++  pythonImportsCheck = [
++    "mediafile"
++  ];
+ 
+   meta = with lib; {
+-    description = "MediaFile is a simple interface to the metadata tags for many audio file formats.";
++    description = "Python interface to the metadata tags for many audio file formats";
+     homepage = "https://github.com/beetbox/mediafile";
+     license = licenses.mit;
+     maintainers = with maintainers; [ lovesegfault ];
