@@ -1,15 +1,17 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update
-Date: Sat, 04 Dec 2021 06:49:17 +0000
-Message-ID: <148265.c985980269@nixpkgs.nixlore.dev>
-In-Reply-To: <148265@nixpkgs.nixlore.dev>
-References: <148265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [staging] gfortran: default to same gcc version as stdenv
+Date: Sat, 04 Dec 2021 06:54:46 +0000
+Message-ID: <148539.c985980902@nixpkgs.nixlore.dev>
+In-Reply-To: <148539@nixpkgs.nixlore.dev>
+References: <148539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148265#issuecomment-985980269
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148539#issuecomment-985980902
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for this. `vim-sandwich`'s surround-keymap is broken in `nixos-unstable` and this would fix it.
+The only change noted on the 9 -> 10 migration guide for fortran is that mismatched arguments cause errors now: https://gcc.gnu.org/gcc-10/porting_to.html
+
+This usage was already invalid fortran, and I haven't encountered any affected packages, but I'll keep testing to see if it's something we need to worry about.
