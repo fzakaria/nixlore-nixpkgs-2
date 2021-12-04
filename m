@@ -1,52 +1,54 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "chadmiller" <chadmiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.DBDSQLite: 1.66 -> 1.70
-Date: Sat, 04 Dec 2021 12:22:32 +0000
-Message-ID: <148574.patch.3629c44bbe3d@nixpkgs.nixlore.dev>
-In-Reply-To: <148574@nixpkgs.nixlore.dev>
-References: <148574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zpool-iostat-viz: init at unstable-2021-11-13
+Date: Sat, 04 Dec 2021 12:25:18 +0000
+Message-ID: <148565.c986019182@nixpkgs.nixlore.dev>
+In-Reply-To: <148565@nixpkgs.nixlore.dev>
+References: <148565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148574/commits/3629c44bbe3d1ff5d7fd658d815a207dd58307d2
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148565#issuecomment-986019182
+X-GitHub-Login: chadmiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While at it pull upstream fix for sqlite-3.37 test compatibilty.
----
- pkgs/top-level/perl-packages.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+There are tags representing stable milestones. Expect proper releases next
+time
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9609c122727a..dc8e980fd121 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -6078,11 +6078,11 @@ let
- 
-   DBDSQLite = buildPerlPackage {
-     pname = "DBD-SQLite";
--    version = "1.66";
-+    version = "1.70";
- 
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.66.tar.gz";
--      sha256 = "1zljln5nh61gj3k22a1fv2vhx5l83waizmarwkh77hk6kzzmvrw9";
-+      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.70.tar.gz";
-+      sha256 = "0gpyv89p3yfwifbm005bz5ci8c63jikkfvafg8x7f3lyaggqvza0";
-     };
- 
-     propagatedBuildInputs = [ DBI ];
-@@ -6091,6 +6091,13 @@ let
-     patches = [
-       # Support building against our own sqlite.
-       ../development/perl-modules/DBD-SQLite/external-sqlite.patch
-+
-+      # Pull upstream fix for test failures against sqlite-3.37.
-+      (fetchpatch {
-+        name = "sqlite-3.37-compat.patch";
-+        url = "https://github.com/DBD-SQLite/DBD-SQLite/commit/ba4f472e7372dbf453444c7764d1c342e7af12b8.patch";
-+        sha256 = "02lg1y6px7h89pfvgrf23anhbl3v050gn0kmaajvv5h6layhjzly";
-+      })
-     ];
- 
-     makeMakerFlags = "SQLITE_INC=${pkgs.sqlite.dev}/include SQLITE_LIB=${pkgs.sqlite.out}/lib";
+--
+Chad Miller    chad.org
+
+On Sat, Dec 4, 2021, 06:32 Maciej Krüger ***@***.***> wrote:
+
+> ***@***.**** commented on this pull request.
+> ------------------------------
+>
+> In pkgs/tools/filesystems/zpool-iostat-viz/default.nix
+> <https://github.com/NixOS/nixpkgs/pull/148565#discussion_r762416865>:
+>
+> > @@ -0,0 +1,40 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, python3Packages
+> +, installShellFiles
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "zpool-iostat-viz";
+> +  version = "cdd8f3d882ab7a9990fb2d26af3e5b2bcc4bb312";
+>
+> commonly unstable-MM-DD-YYYY is used
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/148565#pullrequestreview-823261905>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AACGIDWBFDGXOOKJMQSIUQTUPH33FANCNFSM5JLM2QVA>
+> .
+> Triage notifications on the go with GitHub Mobile for iOS
+> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
+> or Android
+> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>.
+>
+>
