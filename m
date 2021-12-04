@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
-Date: Sat, 04 Dec 2021 14:52:30 +0000
-Message-ID: <148541.rc762433891@nixpkgs.nixlore.dev>
-In-Reply-To: <148541.rc762431814@nixpkgs.nixlore.dev>
-References: <148541@nixpkgs.nixlore.dev> <148541.rc762431814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: init at 1.10.3
+Date: Sat, 04 Dec 2021 14:59:18 +0000
+Message-ID: <148470.c986041046@nixpkgs.nixlore.dev>
+In-Reply-To: <148470@nixpkgs.nixlore.dev>
+References: <148470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#discussion_r762433891
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148470#issuecomment-986041046
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +          echo -e '${
-> +            lib.strings.concatStringsSep "\\n"
-> +            (attrsets.mapAttrsToList mkBot cfg.bots)
-> +          }' \
-> +          | while read -r line; do
-> +            name="$(${pkgs.jq}/bin/jq -r .name <<< "$line")"
-> +            ${pkgs.jq}/bin/jq -r "del(.name)" <<< "$line" > "config/''${name}".json
-> +          done
+> Did you try building Heroic from source first? Building from source is always preferred in nixpkgs.
 
-You got upstream to add a password file option?? I can't give you enough bonus points!! You rock! 🚀 🎉
+Yes, already did, but it fails. If someone can build it from source, specially being a JS project, then I could close this and favor the other one.
