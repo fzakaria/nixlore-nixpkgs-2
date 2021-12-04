@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "wa1one" <wa1one@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Codeowners: update teams and add entry for GNOME
-Date: Sat, 04 Dec 2021 20:30:04 +0000
-Message-ID: <146951.merged.1638649804@nixpkgs.nixlore.dev>
-In-Reply-To: <146951@nixpkgs.nixlore.dev>
-References: <146951@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.psutil` is causing segfaults on darwin
+Date: Sat, 04 Dec 2021 21:28:07 +0000
+Message-ID: <146760.c986095487@nixpkgs.nixlore.dev>
+In-Reply-To: <146760@nixpkgs.nixlore.dev>
+References: <146760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146951
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146760#issuecomment-986095487
+X-GitHub-Login: wa1one
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f191650d9b7e21cef768510e11740d523b3e309b.
+how to resolve the issue?
