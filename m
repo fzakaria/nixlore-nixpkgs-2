@@ -1,15 +1,27 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_iosevka:_11.0.1_=E2=86=92_11.1.1?=
-Date: Sat, 04 Dec 2021 18:00:53 +0000
-Message-ID: <148310.c986067860@nixpkgs.nixlore.dev>
-In-Reply-To: <148310@nixpkgs.nixlore.dev>
-References: <148310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
+Date: Sat, 04 Dec 2021 18:11:40 +0000
+Message-ID: <148541.rc762451280@nixpkgs.nixlore.dev>
+In-Reply-To: <148541.rc762430559@nixpkgs.nixlore.dev>
+References: <148541@nixpkgs.nixlore.dev> <148541.rc762430559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148310#issuecomment-986067860
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#discussion_r762451280
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#148615
+> diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
+> @@ -0,0 +1,200 @@
+> [...]
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    users = {
+> +      users.asf = {
+> +        home = cfg.dataDir;
+> +        createHome = true;
+
+So I remove the createHome, and instead pass StateDirectory to the service? As far as I can tell it wants a literal name of the dir, not a path. Is there some way to programmatically get the name without `dirname` (which i don't have at build-time)?
