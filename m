@@ -1,124 +1,126 @@
 From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] bcc: move from linux-kernels packages to normal packages
-Date: Sat, 04 Dec 2021 00:32:53 +0000
-Message-ID: <148535.patch.efe6967e9359@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] bpftrace: move from linux kernel packages to normal package
+Date: Sat, 04 Dec 2021 00:32:54 +0000
+Message-ID: <148535.patch.eb774dd0391d@nixpkgs.nixlore.dev>
 In-Reply-To: <148535@nixpkgs.nixlore.dev>
 References: <148535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535/commits/efe6967e9359bda4b9407e0d2cf9d0b0a6666652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535/commits/eb774dd0391d8a70b714f5dd5a95088ad0771d5f
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bcc doesn't really need kernel itself, it just cares about module path.
-
-It's actually better to use /run/booted-system/kernel-modules/lib/modules
-for two reasons:
- - no need to rebuild bcc for each new kernel
- - can use a newer bcc with a booted kernel that doesn't match the current
-   system
+bpftrace doesn't actually need to be a kernel package anymore.
+It used to require path to kernel sources, but we build our kernels
+with IKHEADER and BTF so the currently running configuration can always
+be found automatically without any patch
 ---
- nixos/modules/programs/bcc.nix         |  6 +++---
- pkgs/os-specific/linux/bcc/default.nix | 14 ++++++--------
- pkgs/top-level/all-packages.nix        |  4 ++++
- pkgs/top-level/linux-kernels.nix       |  5 +----
- 4 files changed, 14 insertions(+), 15 deletions(-)
+ pkgs/os-specific/linux/bpftrace/default.nix   | 17 +++-----------
+ .../bpftrace/fix-kernel-include-dir.patch     | 22 -------------------
+ pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/top-level/linux-kernels.nix              |  4 +---
+ 4 files changed, 6 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/bpftrace/fix-kernel-include-dir.patch
 
-diff --git a/nixos/modules/programs/bcc.nix b/nixos/modules/programs/bcc.nix
-index d76249bb5cab..e475c6ceaa6c 100644
---- a/nixos/modules/programs/bcc.nix
-+++ b/nixos/modules/programs/bcc.nix
-@@ -1,9 +1,9 @@
--{ config, lib, ... }:
-+{ config, pkgs, lib, ... }:
- {
-   options.programs.bcc.enable = lib.mkEnableOption "bcc";
- 
-   config = lib.mkIf config.programs.bcc.enable {
--    environment.systemPackages = [ config.boot.kernelPackages.bcc ];
--    boot.extraModulePackages = [ config.boot.kernelPackages.bcc ];
-+    environment.systemPackages = [ pkgs.bcc ];
-+    boot.extraModulePackages = [ pkgs.bcc ];
-   };
- }
-diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
-index 91e53d686a1b..4e8f28a0eda1 100644
---- a/pkgs/os-specific/linux/bcc/default.nix
-+++ b/pkgs/os-specific/linux/bcc/default.nix
-@@ -1,7 +1,7 @@
+diff --git a/pkgs/os-specific/linux/bpftrace/default.nix b/pkgs/os-specific/linux/bpftrace/default.nix
+index 4d2f29491fca..f62ecc24b6aa 100644
+--- a/pkgs/os-specific/linux/bpftrace/default.nix
++++ b/pkgs/os-specific/linux/bpftrace/default.nix
+@@ -1,6 +1,6 @@
  { lib, stdenv, fetchFromGitHub
--, makeWrapper, cmake, llvmPackages, kernel
-+, makeWrapper, cmake, llvmPackages
- , flex, bison, elfutils, python, luajit, netperf, iperf, libelf
--, systemtap, bash
-+, bash
+ , cmake, pkg-config, flex, bison
+-, llvmPackages, kernel, elfutils
++, llvmPackages, elfutils
+ , libelf, libbfd, libbpf, libopcodes, bcc
  }:
  
- python.pkgs.buildPythonApplication rec {
-@@ -20,9 +20,9 @@ python.pkgs.buildPythonApplication rec {
-   format = "other";
+@@ -17,22 +17,11 @@ stdenv.mkDerivation rec {
  
-   buildInputs = with llvmPackages; [
--    llvm llvm.dev libclang kernel
-+    llvm llvm.dev libclang
-     elfutils luajit netperf iperf
--    systemtap.stapBuild flex bash
-+    flex bash
-   ];
+   buildInputs = with llvmPackages;
+     [ llvm libclang
+-      kernel elfutils libelf bcc
++      elfutils libelf bcc
+       libbpf libbfd libopcodes
+     ];
  
-   patches = [
-@@ -32,12 +32,10 @@ python.pkgs.buildPythonApplication rec {
-   ];
- 
-   propagatedBuildInputs = [ python.pkgs.netaddr ];
--  nativeBuildInputs = [ makeWrapper cmake flex bison llvmPackages.llvm.dev ]
+-  nativeBuildInputs = [ cmake pkg-config flex bison llvmPackages.llvm.dev ]
 -    # libelf is incompatible with elfutils-libelf
 -    ++ lib.filter (x: x != libelf) kernel.moduleBuildDependencies;
-+  nativeBuildInputs = [ makeWrapper cmake flex bison llvmPackages.llvm.dev ];
+-
+-  # patch the source, *then* substitute on @NIX_KERNEL_SRC@ in the result. we could
+-  # also in theory make this an environment variable around bpftrace, but this works
+-  # nicely without wrappers.
+-  patchPhase = ''
+-    patch -p1 < ${./fix-kernel-include-dir.patch}
+-    substituteInPlace ./src/utils.cpp \
+-      --subst-var-by NIX_KERNEL_SRC '${kernel.dev}/lib/modules/${kernel.modDirVersion}'
+-  '';
++  nativeBuildInputs = [ cmake pkg-config flex bison llvmPackages.llvm.dev ];
  
-   cmakeFlags = [
--    "-DBCC_KERNEL_MODULES_DIR=${kernel.dev}/lib/modules"
-+    "-DBCC_KERNEL_MODULES_DIR=/run/booted-system/kernel-modules/lib/modules"
-     "-DREVISION=${version}"
-     "-DENABLE_USDT=ON"
-     "-DENABLE_CPP_API=ON"
+   # tests aren't built, due to gtest shenanigans. see:
+   #
+diff --git a/pkgs/os-specific/linux/bpftrace/fix-kernel-include-dir.patch b/pkgs/os-specific/linux/bpftrace/fix-kernel-include-dir.patch
+deleted file mode 100644
+index bff370d51e27..000000000000
+--- a/pkgs/os-specific/linux/bpftrace/fix-kernel-include-dir.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-commit b6172952c0150d84912fa6f09bab782dd0549f1e
+-Author: Austin Seipp <aseipp@pobox.com>
+-Date:   Fri May 3 00:47:12 2019 -0500
+-
+-    src: special case nix build directories for clang
+-    
+-    Signed-off-by: Austin Seipp <aseipp@pobox.com>
+-
+-diff --git a/src/clang_parser.cpp b/src/clang_parser.cpp
+-index b1db8ff..0cfb01f 100644
+---- a/src/utils.cpp
+-+++ b/src/utils.cpp
+-@@ -140,6 +140,9 @@ static bool is_dir(const std::string& path)
+- // Both ksrc and kobj are guaranteed to be != "", if at least some trace of kernel sources was found.
+- std::tuple<std::string, std::string> get_kernel_dirs(const struct utsname& utsname)
+- {
+-+  // NB (aseipp): special case the kernel directory for nix
+-+  return { "@NIX_KERNEL_SRC@/source", "@NIX_KERNEL_SRC@/build" };
+-+
+- #ifdef KERNEL_HEADERS_DIR
+-   return {KERNEL_HEADERS_DIR, KERNEL_HEADERS_DIR};
+- #endif
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eabb434a3299..fd5a63bdc2cb 100644
+index fd5a63bdc2cb..d806d62d961e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14149,6 +14149,10 @@ with pkgs;
+@@ -14153,6 +14153,8 @@ with pkgs;
+     python = pkgs.python3;
+   };
  
-   bpftools = callPackage ../os-specific/linux/bpftools { };
- 
-+  bcc = callPackage ../os-specific/linux/bcc {
-+    python = pkgs.python3;
-+  };
++  bpftrace = callPackage ../os-specific/linux/bpftrace { };
 +
    bpm-tools = callPackage ../tools/audio/bpm-tools { };
  
    byacc = callPackage ../development/tools/parsing/byacc { };
 diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 2aa9f8482f18..e17bef470559 100644
+index e17bef470559..64b5d068220f 100644
 --- a/pkgs/top-level/linux-kernels.nix
 +++ b/pkgs/top-level/linux-kernels.nix
-@@ -250,6 +250,7 @@ in {
+@@ -250,7 +250,7 @@ in {
      inherit (kernel) kernelOlder kernelAtLeast;
      # Obsolete aliases (these packages do not depend on the kernel).
      inherit (pkgs) odp-dpdk pktgen; # added 2018-05
-+    inherit (pkgs) bcc; # added 2021-12
+-    inherit (pkgs) bcc; # added 2021-12
++    inherit (pkgs) bcc bpftrace; # added 2021-12
  
      acpi_call = callPackage ../os-specific/linux/acpi-call {};
  
-@@ -263,10 +264,6 @@ in {
+@@ -264,8 +264,6 @@ in {
  
      batman_adv = callPackage ../os-specific/linux/batman-adv {};
  
--    bcc = callPackage ../os-specific/linux/bcc {
--      python = pkgs.python3;
--    };
+-    bpftrace = callPackage ../os-specific/linux/bpftrace { };
 -
-     bpftrace = callPackage ../os-specific/linux/bpftrace { };
- 
      bbswitch = callPackage ../os-specific/linux/bbswitch {};
+ 
+     chipsec = callPackage ../tools/security/chipsec {
