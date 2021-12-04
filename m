@@ -1,38 +1,52 @@
-From: "Kirill Elagin" <kirelagin@gmail.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmapi: 0.0.17 -> 0.0.18
-Date: Sat, 04 Dec 2021 00:07:23 +0000
-Message-ID: <148531.patch.7e097ab29059@nixpkgs.nixlore.dev>
-In-Reply-To: <148531@nixpkgs.nixlore.dev>
-References: <148531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libvirt: 7.9.0 -> 7.10.0
+Date: Sat, 04 Dec 2021 00:07:45 +0000
+Message-ID: <148529.c985921460@nixpkgs.nixlore.dev>
+In-Reply-To: <148529@nixpkgs.nixlore.dev>
+References: <148529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148531/commits/7e097ab29059bbd65a3c4f356691ef1d05503dd5
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148529#issuecomment-985921460
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/remarkable/rmapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 148529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/remarkable/rmapi/default.nix b/pkgs/applications/misc/remarkable/rmapi/default.nix
-index 8482f85d927a..6a4beec6a5ec 100644
---- a/pkgs/applications/misc/remarkable/rmapi/default.nix
-+++ b/pkgs/applications/misc/remarkable/rmapi/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "rmapi";
--  version = "0.0.17";
-+  version = "0.0.18";
- 
-   src = fetchFromGitHub {
-     owner = "juruen";
-     repo = "rmapi";
-     rev = "v${version}";
--    sha256 = "sha256-KFoaZ0OAqwJm4tEUaEAGJ+70nHJUbxg0kvhm71mQB6E=";
-+    sha256 = "sha256-Yrq21eiyNem9P219FxuQMHpagKQDaNsASwi2REaDAgk=";
-   };
- 
-   vendorSha256 = "sha256-gu+BU2tL/xZ7D6lZ1ueO/9IB9H3NNm4mloCZaGqZskU=";
+  1 package marked as broken and skipped:
+
+- terraform-full
+
+  30 packages built:
+
+- collectd
+- collectd-data
+- diffoscope
+- docker-machine-kvm
+- docker-machine-kvm2
+- gnome.gnome-boxes
+- libguestfs
+- libguestfs-with-appliance
+- libvirt
+- libvirt-glib
+- libvmi
+- minikube
+- minishift
+- nixopsUnstable
+- ocamlPackages.ocaml_libvirt
+- perl532Packages.SysVirt
+- perl534Packages.SysVirt
+- python38Packages.guestfs
+- python38Packages.libvirt
+- python39Packages.guestfs
+- python39Packages.libvirt
+- rubyPackages.ruby-libvirt
+- rubyPackages_3_0.ruby-libvirt
+- terraform-providers.libvirt
+- vagrant
+- virt-manager
+- virt-manager-qt
+- virt-top
+- virt-viewer
+- virtlyst
