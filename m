@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gospider: 1.1.5 -> 1.1.6
-Date: Sat, 04 Dec 2021 08:38:40 +0000
-Message-ID: <148557.closed.1638607120@nixpkgs.nixlore.dev>
+Date: Sat, 04 Dec 2021 08:40:45 +0000
+Message-ID: <148557.reopened.1638607245@nixpkgs.nixlore.dev>
 In-Reply-To: <148557@nixpkgs.nixlore.dev>
 References: <148557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
