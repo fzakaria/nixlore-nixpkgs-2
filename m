@@ -1,63 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.mediafile: 0.8.1 -> 0.9.0
-Date: Sat, 04 Dec 2021 18:31:53 +0000
-Message-ID: <148620.patch.4e04f239a163@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.mediafile: enable tests
+Date: Sat, 04 Dec 2021 18:31:54 +0000
+Message-ID: <148620.patch.42fdb058dd4f@nixpkgs.nixlore.dev>
 In-Reply-To: <148620@nixpkgs.nixlore.dev>
 References: <148620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148620/commits/4e04f239a16383d5e9d30c0f11c2b274d255a6ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148620/commits/42fdb058dd4f6a7ad6a23dbccb8bd6a510cad0da
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mediafile/default.nix      | 23 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ .../python-modules/mediafile/default.nix      | 24 ++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mediafile/default.nix b/pkgs/development/python-modules/mediafile/default.nix
-index a90b3868eb00..986993ebf91c 100644
+index 986993ebf91c..c15bb59f4738 100644
 --- a/pkgs/development/python-modules/mediafile/default.nix
 +++ b/pkgs/development/python-modules/mediafile/default.nix
-@@ -1,23 +1,34 @@
--{ buildPythonPackage
-+{ lib
-+, buildPythonPackage
- , fetchPypi
--, lib
+@@ -1,28 +1,40 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
++, flit-core
  , mutagen
- , six
-+, pythonOlder
+-, six
++, pytestCheckHook
+ , pythonOlder
++, six
  }:
  
  buildPythonPackage rec {
    pname = "mediafile";
--  version = "0.8.1";
-+  version = "0.9.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
+   version = "0.9.0";
+-  format = "setuptools";
++  format = "flit";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "878ccc378b77f2d6c175abea135ea25631f28c722e01e1a051924d962ebea165";
-+    sha256 = "sha256-k8zvP7t9RVSg52idQSNs1WhqLy8XSTCYYiuDRM+D35o=";
+   disabled = pythonOlder "3.6";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-k8zvP7t9RVSg52idQSNs1WhqLy8XSTCYYiuDRM+D35o=";
++  src = fetchFromGitHub {
++    owner = "beetbox";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-S90BgjKXpE4kAR0mPXgacmr2A+0hrkGpHRMeuvyFNCg=";
    };
  
--  propagatedBuildInputs = [ mutagen six ];
-+  propagatedBuildInputs = [
-+    mutagen
-+    six
++  nativeBuildInputs = [
++    flit-core
 +  ];
 +
-+  pythonImportsCheck = [
-+    "mediafile"
-+  ];
+   propagatedBuildInputs = [
+     mutagen
+     six
+   ];
  
-   meta = with lib; {
--    description = "MediaFile is a simple interface to the metadata tags for many audio file formats.";
-+    description = "Python interface to the metadata tags for many audio file formats";
-     homepage = "https://github.com/beetbox/mediafile";
-     license = licenses.mit;
-     maintainers = with maintainers; [ lovesegfault ];
++  checkInputs = [
++    pytestCheckHook
++  ];
++
+   pythonImportsCheck = [
+     "mediafile"
+   ];
