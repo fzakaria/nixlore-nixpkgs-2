@@ -1,15 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: 2021.2.3 -> 2021.3
-Date: Sat, 04 Dec 2021 16:53:37 +0000
-Message-ID: <148052.c986057541@nixpkgs.nixlore.dev>
-In-Reply-To: <148052@nixpkgs.nixlore.dev>
-References: <148052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns-admin: fix and add module
+Date: Sat, 04 Dec 2021 17:21:45 +0000
+Message-ID: <147714.c986061826@nixpkgs.nixlore.dev>
+In-Reply-To: <147714@nixpkgs.nixlore.dev>
+References: <147714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148052#issuecomment-986057541
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147714#issuecomment-986061826
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #148608 for `release-21.11`.
+Nice find!
+I cherry-picked your commit and added a `secretKeyFile` and `saltFile` option as you suggested.
