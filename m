@@ -1,31 +1,49 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault: add vault-postgresql to passthru.tests
-Date: Sat, 04 Dec 2021 20:35:57 +0000
-Message-ID: <148630.patch.194efa317557@nixpkgs.nixlore.dev>
-In-Reply-To: <148630@nixpkgs.nixlore.dev>
-References: <148630@nixpkgs.nixlore.dev>
+Subject: DBeaver cannot show spatial data
+Date: Sat, 04 Dec 2021 20:39:10 +0000
+Message-ID: <148631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148630/commits/194efa31755719a31726dd68dc8543d9a128cb68
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148631
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vault/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+DBeaver has support to show spatial data on a map when the database is capable (e.g. postgres + postgis) but opening "spatial" tab gives this error:
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index 1c93369633e2..ec4fe42e00ef 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -38,7 +38,7 @@ buildGoModule rec {
-       --prefix PATH ${lib.makeBinPath [ gawk glibc ]}
-   '';
- 
--  passthru.tests.vault = nixosTests.vault;
-+  passthru.tests = { inherit (nixosTests) vault vault-postgresql; };
- 
-   meta = with lib; {
-     homepage = "https://www.vaultproject.io/";
+```
+Can't switch presentation
+
+Reason:
+No more handles because there is no underlying browser available.
+Please ensure that WebKit with its GTK 3.x bindings is installed (WebKit2 API level is preferred). Additionally, please note that GTK4 does not currently have Browser support.
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. open dbeaver
+2. navigate to a table that has a geometry, show data
+3. click "Spatial" on the left
+
+### Expected behavior
+A map should be shown
+
+### Notify maintainers
+@jojosch @mkg20001 
+
+### Metadata
+This happens on master and 21.05-release, didn't test on 21.11 but I suppose it's the same
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148631
