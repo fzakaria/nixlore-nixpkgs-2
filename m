@@ -1,27 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "JoseExposito" <JoseExposito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
-Date: Sat, 04 Dec 2021 16:37:56 +0000
-Message-ID: <148541.rc762443009@nixpkgs.nixlore.dev>
-In-Reply-To: <148541.rc762431814@nixpkgs.nixlore.dev>
-References: <148541@nixpkgs.nixlore.dev> <148541.rc762431814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.x11-gestures: can't find Touchegg
+Date: Sat, 04 Dec 2021 16:40:38 +0000
+Message-ID: <148457.r823282870@nixpkgs.nixlore.dev>
+In-Reply-To: <148457@nixpkgs.nixlore.dev>
+References: <148457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#discussion_r762443009
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148457#pullrequestreview-823282870
+X-GitHub-Login: JoseExposito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +          echo -e '${
-> +            lib.strings.concatStringsSep "\\n"
-> +            (attrsets.mapAttrsToList mkBot cfg.bots)
-> +          }' \
-> +          | while read -r line; do
-> +            name="$(${pkgs.jq}/bin/jq -r .name <<< "$line")"
-> +            ${pkgs.jq}/bin/jq -r "del(.name)" <<< "$line" > "config/''${name}".json
-> +          done
+Hi! Touchégg and this extension developer here.
 
-Amazing! Thanks.
+I arrived a bit late to review this. While this solution works fine, the steps to find the system configuration file are:
+
+> If $XDG_CONFIG_DIRS is set, check if the config is present in one of those directories. Otherwise, fallback to /etc/xdg, as in the spec:
+> https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html
+> Finally, fallback to `/usr/share/touchegg/touchegg.cong` for backwards compatibility.
+
+https://github.com/JoseExposito/gnome-shell-extension-x11gestures/blob/master/src/touchegg/ToucheggConfig.js#L165
+
+So, there is no need to patch the code, adding the right path to `$XDG_CONFIG_DIRS` should be enough.
