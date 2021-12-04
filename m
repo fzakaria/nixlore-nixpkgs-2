@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware is really big
-Date: Sat, 04 Dec 2021 13:32:12 +0000
-Message-ID: <148197.c986027908@nixpkgs.nixlore.dev>
-In-Reply-To: <148197@nixpkgs.nixlore.dev>
-References: <148197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 8.2.5 -> 8.3.0
+Date: Sat, 04 Dec 2021 13:46:52 +0000
+Message-ID: <148294.merged.1638625612@nixpkgs.nixlore.dev>
+In-Reply-To: <148294@nixpkgs.nixlore.dev>
+References: <148294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148197#issuecomment-986027908
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148294
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With FOD the impact on disk size doesn't depend on `nix.autoOptimiseStore = true;` (i.e. FOD helps with disk size in default settings)   EDIT: assuming you don't GC everything aggressively.
+Merged into master as da8f2d71a243feb3da9ab7a33142296e9e03a234.
