@@ -1,31 +1,33 @@
 From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/23] sgx-sdk: add veehaitch as a maintainer
-Date: Sat, 04 Dec 2021 13:30:01 +0000
-Message-ID: <148584.patch.8c2b6bbaefb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/23] sgx-sdk: fix BINUTILS_DIR substitute
+Date: Sat, 04 Dec 2021 13:30:02 +0000
+Message-ID: <148584.patch.cd0570313171@nixpkgs.nixlore.dev>
 In-Reply-To: <148584@nixpkgs.nixlore.dev>
 References: <148584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148584/commits/8c2b6bbaefb2b2ea54d22715e813e1bed0579cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148584/commits/cd057031317107f327c5080bc41923c510a38c15
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/sgx-sdk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/sgx-sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/sgx-sdk/default.nix b/pkgs/os-specific/linux/sgx-sdk/default.nix
-index 33b907b54370..8db63e7f1712 100644
+index 8db63e7f1712..3cda94c73862 100644
 --- a/pkgs/os-specific/linux/sgx-sdk/default.nix
 +++ b/pkgs/os-specific/linux/sgx-sdk/default.nix
-@@ -262,7 +262,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Intel SGX SDK for Linux built with IPP Crypto Library";
-     homepage = "https://github.com/intel/linux-sgx";
--    maintainers = with maintainers; [ sbellem arturcygan ];
-+    maintainers = with maintainers; [ sbellem arturcygan veehaitch ];
-     platforms = [ "x86_64-linux" ];
-     license = with licenses; [ bsd3 ];
-   };
+@@ -211,8 +211,8 @@ stdenv.mkDerivation rec {
+ 
+     header "Fixing BINUTILS_DIR in buildenv.mk"
+     substituteInPlace $out/share/bin/buildenv.mk \
+-      --replace 'BINUTILS_DIR := /usr/local/bin' \
+-                'BINUTILS_DIR := ${BINUTILS_DIR}'
++      --replace 'BINUTILS_DIR ?= /usr/local/bin' \
++                'BINUTILS_DIR ?= ${BINUTILS_DIR}'
+ 
+     header "Fixing GDB path in bin/sgx-gdb"
+     substituteInPlace $out/bin/sgx-gdb --replace '/usr/local/bin/gdb' '${gdb}/bin/gdb'
