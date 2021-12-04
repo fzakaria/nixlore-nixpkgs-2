@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Add support for Plasma Mobile
-Date: Sat, 04 Dec 2021 12:00:36 +0000
-Message-ID: <121345.c986016076@nixpkgs.nixlore.dev>
+Date: Sat, 04 Dec 2021 15:23:30 +0000
+Message-ID: <121345.c986044715@nixpkgs.nixlore.dev>
 In-Reply-To: <121345@nixpkgs.nixlore.dev>
 References: <121345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121345#issuecomment-986016076
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121345#issuecomment-986044715
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to, but I gave my pinephone to a friend to try it out, they are still waiting for their librem 5. Hope they can get some experience before they get it (if ever....). I'll probably get it back somewhere in the following weeks, but didn't really plan a date or anything.
-
-So I'll not be able to test soon, unfortunately.
+I can try this out on my pinephone this weekend if you'd like anything specific checking or just another person to test it (but don't feel you have to wait for my review if you feel ready to merge). It's updating now...
