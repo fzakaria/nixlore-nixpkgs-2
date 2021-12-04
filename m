@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/mx-puppet-discord: provide necessary registration file & fix typo in settings example
-Date: Sat, 04 Dec 2021 21:35:28 +0000
-Message-ID: <148635.merged.1638653728@nixpkgs.nixlore.dev>
-In-Reply-To: <148635@nixpkgs.nixlore.dev>
-References: <148635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.markdown-it-py: 1.1.0 -> 2.0.0
+Date: Sat, 04 Dec 2021 21:36:11 +0000
+Message-ID: <148562.merged.1638653771@nixpkgs.nixlore.dev>
+In-Reply-To: <148562@nixpkgs.nixlore.dev>
+References: <148562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148635
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148562
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as f60bdc3a34280ab8a86c348cbbf29ea5a1296681.
+Merged into master as f37a9174d94bde27fab4e1c8b26b107dba698d0d.
