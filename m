@@ -1,23 +1,17 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] bpf update: bcc remove linux kernel dep + devendor libbpf again, bpftrace 0.13.0 -> 0.14.0 + remove kernel dep, pahole 1.20 -> 1.22 + remove submodule, libbpf revert 0.6.0 -> 0.5.0 (unusable)
-Date: Sat, 04 Dec 2021 09:03:46 +0000
-Message-ID: <148535.rc762404503@nixpkgs.nixlore.dev>
-In-Reply-To: <148535.rc762403696@nixpkgs.nixlore.dev>
-References: <148535@nixpkgs.nixlore.dev> <148535.rc762403696@nixpkgs.nixlore.dev>
+Date: Sat, 04 Dec 2021 09:05:33 +0000
+Message-ID: <148535.c985995195@nixpkgs.nixlore.dev>
+In-Reply-To: <148535@nixpkgs.nixlore.dev>
+References: <148535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535#discussion_r762404503
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535#issuecomment-985995195
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
-> @@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
->      description = "Upstream mirror of libbpf";
->      homepage    = "https://github.com/libbpf/libbpf";
->      license     = with licenses; [ lgpl21 /* or */ bsd2 ];
-> -    maintainers = with maintainers; [ thoughtpolice vcunat saschagrunert ];
-> +    maintainers = with maintainers; [ thoughtpolice vcunat ];
+> (weird, I got mails but I see nothing on the web interface... I see your other comments though..) Jörg Thalheim wrote on Sat, 
 
-Good point, I just blindly reverted the commit but will amend to keep @saschagrunert there.
+I had my comments removed after re-reading your explanation.
