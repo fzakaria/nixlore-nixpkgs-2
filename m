@@ -1,38 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.15.6 -> 1.15.7
-Date: Sat, 04 Dec 2021 13:01:38 +0000
-Message-ID: <148576.patch.da4ca766df3d@nixpkgs.nixlore.dev>
-In-Reply-To: <148576@nixpkgs.nixlore.dev>
-References: <148576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] gnomeExtensions.x11-gestures: can't find Touchegg
+Date: Sat, 04 Dec 2021 13:01:45 +0000
+Message-ID: <148577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148576/commits/da4ca766df3d7f45eb867edf437fd86d7b209519
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148577
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.15.7
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #148457.
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index ab84a5143d28..68cf76153707 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -16,12 +16,12 @@ with lib;
- 
- buildGoPackage rec {
-   pname = "gitea";
--  version = "1.15.6";
-+  version = "1.15.7";
- 
-   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
-   src = fetchurl {
-     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
--    sha256 = "sha256-FMM/iQAxJcymv4jYBzaBXG0Uy8UxHh9gFWB5gzV9cn0=";
-+    sha256 = "sha256-Ckg8XKCPnyp4a0kXJrqju2jAJvD4tzjomaeJxlFwYzg=";
-   };
- 
-   unpackPhase = ''
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148577
+base-commit: ce487485e9190bb37e08adfa2b2e2fa4f345c61d
