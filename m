@@ -1,124 +1,39 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixosTests.aesmd: init
-Date: Sat, 04 Dec 2021 14:27:26 +0000
-Message-ID: <148593.patch.d6cc0ad96e0a@nixpkgs.nixlore.dev>
-In-Reply-To: <148593@nixpkgs.nixlore.dev>
-References: <148593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.menhirLib: 20211012 -> 20211128
+Date: Sat, 04 Dec 2021 14:29:27 +0000
+Message-ID: <148594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148593/commits/d6cc0ad96e0a8723d457d0a8c6c6bfc54df2920b
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148594
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/aesmd.nix                      | 62 ++++++++++++++++++++++
- nixos/tests/all-tests.nix                  |  1 +
- pkgs/os-specific/linux/sgx/psw/default.nix |  5 ++
- 3 files changed, 68 insertions(+)
- create mode 100644 nixos/tests/aesmd.nix
+###### Motivation for this change
 
-diff --git a/nixos/tests/aesmd.nix b/nixos/tests/aesmd.nix
-new file mode 100644
-index 000000000000..59c04fe7e96a
---- /dev/null
-+++ b/nixos/tests/aesmd.nix
-@@ -0,0 +1,62 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... }: {
-+  name = "aesmd";
-+  meta = {
-+    maintainers = with lib.maintainers; [ veehaitch ];
-+  };
-+
-+  machine = { lib, ... }: {
-+    services.aesmd = {
-+      enable = true;
-+      settings = {
-+        defaultQuotingType = "ecdsa_256";
-+        proxyType = "direct";
-+        whitelistUrl = "http://nixos.org";
-+      };
-+    };
-+
-+    # Should have access to the AESM socket
-+    users.users."sgxtest" = {
-+      isNormalUser = true;
-+      extraGroups = [ "sgx" ];
-+    };
-+
-+    # Should NOT have access to the AESM socket
-+    users.users."nosgxtest".isNormalUser = true;
-+
-+    # We don't have a real SGX machine in NixOS tests
-+    systemd.services.aesmd.unitConfig.AssertPathExists = lib.mkForce [ ];
-+  };
-+
-+  testScript = ''
-+    with subtest("aesmd.service starts"):
-+      machine.wait_for_unit("aesmd.service")
-+      status, main_pid = machine.systemctl("show --property MainPID --value aesmd.service")
-+      assert status == 0, "Could not get MainPID of aesmd.service"
-+      main_pid = main_pid.strip()
-+
-+    with subtest("aesmd.service runtime directory permissions"):
-+      runtime_dir = "/run/aesmd";
-+      res = machine.succeed(f"stat -c '%a %U %G' {runtime_dir}").strip()
-+      assert "750 aesmd sgx" == res, f"{runtime_dir} does not have the expected permissions: {res}"
-+
-+    with subtest("aesm.socket available on host"):
-+      socket_path = "/var/run/aesmd/aesm.socket"
-+      machine.wait_until_succeeds(f"test -S {socket_path}")
-+      machine.succeed(f"test 777 -eq $(stat -c '%a' {socket_path})")
-+      for op in [ "-r", "-w", "-x" ]:
-+        machine.succeed(f"sudo -u sgxtest test {op} {socket_path}")
-+        machine.fail(f"sudo -u nosgxtest test {op} {socket_path}")
-+
-+    with subtest("Copies white_list_cert_to_be_verify.bin"):
-+      whitelist_path = "/var/opt/aesmd/data/white_list_cert_to_be_verify.bin"
-+      whitelist_perms = machine.succeed(
-+        f"nsenter -m -t {main_pid} ${pkgs.coreutils}/bin/stat -c '%a' {whitelist_path}"
-+      ).strip()
-+      assert "644" == whitelist_perms, f"white_list_cert_to_be_verify.bin has permissions {whitelist_perms}"
-+
-+    with subtest("Writes and binds aesm.conf in service namespace"):
-+      aesmd_config = machine.succeed(f"nsenter -m -t {main_pid} ${pkgs.coreutils}/bin/cat /etc/aesmd.conf")
-+
-+      assert aesmd_config == "whitelist url = http://nixos.org\nproxy type = direct\ndefault quoting type = ecdsa_256\n", "aesmd.conf differs"
-+  '';
-+})
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 06305460c6ac..f86cc2544dab 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -23,6 +23,7 @@ in
- {
-   _3proxy = handleTest ./3proxy.nix {};
-   acme = handleTest ./acme.nix {};
-+  aesmd = handleTest ./aesmd.nix {};
-   agda = handleTest ./agda.nix {};
-   airsonic = handleTest ./airsonic.nix {};
-   amazon-init-shell = handleTest ./amazon-init-shell.nix {};
-diff --git a/pkgs/os-specific/linux/sgx/psw/default.nix b/pkgs/os-specific/linux/sgx/psw/default.nix
-index 0500dc149c26..e449c99b0776 100644
---- a/pkgs/os-specific/linux/sgx/psw/default.nix
-+++ b/pkgs/os-specific/linux/sgx/psw/default.nix
-@@ -7,6 +7,7 @@
- , file
- , glibc
- , makeWrapper
-+, nixosTests
- , protobuf
- , python3
- , sgx-sdk
-@@ -175,6 +176,10 @@ stdenv.mkDerivation rec {
-                 '${shadow}/bin/usermod'
-   '';
- 
-+  passthru.tests = {
-+    service = nixosTests.aesmd;
-+  };
-+
-   meta = with lib; {
-     description = "Intel SGX Architectural Enclave Service Manager";
-     homepage = "https://github.com/intel/linux-sgx";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148594
+base-commit: 6bd1daaf0fe8190a48ac5d27028ef8bed3891ec7
