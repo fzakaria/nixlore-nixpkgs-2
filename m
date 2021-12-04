@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/knot: systemd hardening
-Date: Sat, 04 Dec 2021 12:32:34 +0000
-Message-ID: <148543.c986020088@nixpkgs.nixlore.dev>
-In-Reply-To: <148543@nixpkgs.nixlore.dev>
-References: <148543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.56.1 -> 1.57.0
+Date: Sat, 04 Dec 2021 12:40:03 +0000
+Message-ID: <148358.c986021003@nixpkgs.nixlore.dev>
+In-Reply-To: <148358@nixpkgs.nixlore.dev>
+References: <148358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148543#issuecomment-986020088
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148358#issuecomment-986021003
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not familiar with most of these hardening restrictions.  Generally I suspect there will be some risk that with different configuration (or after major update) users might experience unexpected breakage.
+> rav1e
+
+Still an issue after: https://github.com/NixOS/nixpkgs/pull/148575 ?
