@@ -1,47 +1,26 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nicotine-plus: 3.0.6 -> 3.1.1
-Date: Sat, 04 Dec 2021 22:00:23 +0000
-Message-ID: <148638.patch.cb68c1fb9b59@nixpkgs.nixlore.dev>
-In-Reply-To: <148638@nixpkgs.nixlore.dev>
-References: <148638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network: add gre virtual interfaces
+Date: Sat, 04 Dec 2021 22:00:28 +0000
+Message-ID: <148637.rc762470820@nixpkgs.nixlore.dev>
+In-Reply-To: <148637.patch.5ce70619451a@nixpkgs.nixlore.dev>
+References: <148637@nixpkgs.nixlore.dev> <148637.patch.5ce70619451a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148638/commits/cb68c1fb9b59ef11419472a0c254d9477902ab4d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148637#discussion_r762470820
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/soulseek/nicotine-plus/default.nix           | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+> @@ -253,7 +253,11 @@ let
+>              '';
+>            };
+>  
+> -        createTunDevice = i: nameValuePair "${i.name}-netdev"
+> +          createTunDevice = i: nameValuePair "${i.name}-netdev"
 
-diff --git a/pkgs/applications/networking/soulseek/nicotine-plus/default.nix b/pkgs/applications/networking/soulseek/nicotine-plus/default.nix
-index fbf742c5e2a2..483d13b68950 100644
---- a/pkgs/applications/networking/soulseek/nicotine-plus/default.nix
-+++ b/pkgs/applications/networking/soulseek/nicotine-plus/default.nix
-@@ -5,13 +5,13 @@ with lib;
- 
- python3Packages.buildPythonApplication rec {
-   pname = "nicotine-plus";
--  version = "3.0.6";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "Nicotine-Plus";
-     repo = "nicotine-plus";
-     rev = version;
--    sha256 = "sha256-NL6TXFRB7OeqNEfdANkEqh+MCOF1+ehR+6RO1XsIix8=";
-+    hash = "sha256-NfI2RfxAYhA1qefml1ayfYWjbkrzUL4l9p2Rm/ROnzQ=";
-   };
- 
-   nativeBuildInputs = [ gettext wrapGAppsHook ];
-@@ -21,8 +21,6 @@ python3Packages.buildPythonApplication rec {
- 
-   postInstall = ''
-     mv $out/bin/nicotine $out/bin/nicotine-plus
--    substituteInPlace $out/share/applications/org.nicotine_plus.Nicotine.desktop \
--      --replace "Exec=nicotine" "Exec=$out/bin/nicotine-plus"
-   '';
- 
-   doCheck = false;
+```suggestion
+        createTunDevice = i: nameValuePair "${i.name}-netdev"
+```
+did your editor indent this by mistake?
