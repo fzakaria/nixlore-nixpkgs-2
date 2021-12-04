@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theharvester: 4.0.2 -> 4.0.3
-Date: Sat, 04 Dec 2021 08:35:05 +0000
-Message-ID: <148413.merged.1638606905@nixpkgs.nixlore.dev>
-In-Reply-To: <148413@nixpkgs.nixlore.dev>
-References: <148413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-11-27 -> 2021-12-02
+Date: Sat, 04 Dec 2021 08:35:25 +0000
+Message-ID: <148412.merged.1638606925@nixpkgs.nixlore.dev>
+In-Reply-To: <148412@nixpkgs.nixlore.dev>
+References: <148412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148412
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90a7dda8806318b0170102f4ba391c8a1d06ab45.
+Merged into master as 567b495ddbe8cbb71a40509dd82e5c25b17b4a2d.
