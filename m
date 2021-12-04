@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piping-server-rust: 0.10.1 -> 0.10.2
-Date: Sat, 04 Dec 2021 17:57:29 +0000
-Message-ID: <148443.merged.1638640649@nixpkgs.nixlore.dev>
-In-Reply-To: <148443@nixpkgs.nixlore.dev>
-References: <148443@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_iosevka:_11.0.1_=E2=86=92_11.1.1?=
+Date: Sat, 04 Dec 2021 18:00:53 +0000
+Message-ID: <148310.c986067860@nixpkgs.nixlore.dev>
+In-Reply-To: <148310@nixpkgs.nixlore.dev>
+References: <148310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148443
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148310#issuecomment-986067860
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14895ade52f7c3edba635ded0238939f3417b42d.
+#148615
