@@ -1,42 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gospider: 1.1.5 -> 1.1.6
-Date: Sat, 04 Dec 2021 08:31:49 +0000
-Message-ID: <148557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gospider: 1.1.5 -> 1.1.6
+Date: Sat, 04 Dec 2021 08:31:50 +0000
+Message-ID: <148557.patch.455e4356a3c4@nixpkgs.nixlore.dev>
+In-Reply-To: <148557@nixpkgs.nixlore.dev>
+References: <148557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148557/commits/455e4356a3c4d2b8ce485e8518979394c6f3a600
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.1.6
-
-Change log: https://github.com/jaeles-project/gospider/releases/tag/v1.1.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148557
-base-commit: 8ee873dcc07ca60db4716bd74404e5d80f84054f
+ pkgs/tools/security/gospider/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/security/gospider/default.nix b/pkgs/tools/security/gospider/default.nix
+index f4b750d394a0..469be63a9024 100644
+--- a/pkgs/tools/security/gospider/default.nix
++++ b/pkgs/tools/security/gospider/default.nix
+@@ -1,20 +1,20 @@
+-{ buildGoModule
++{ lib
++, buildGoModule
+ , fetchFromGitHub
+-, lib
+ }:
+ 
+ buildGoModule rec {
+   pname = "gospider";
+-  version = "1.1.5";
++  version = "1.1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "jaeles-project";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-yfW94sQzT1u6O0s1sqpeANlukC5y8fNvHNL2c77+dxU=";
++    rev = "v${version}";
++    sha256 = "sha256-1EnKheHaS1kxw0cjxCahT3rUWBXiqxjKefrDBI2xIvY=";
+   };
+ 
+-  vendorSha256 = "sha256-1aOw0lk+khcX9IETA0+wGx91BFXrJ79zYWhEI2JrhDU=";
++  vendorSha256 = "sha256-egjjSEZH8F6UMbnkz3xytIzdW/oITB3RL1ddxrmvSZM=";
+ 
+   # tests require internet access and API keys
+   doCheck = false;
