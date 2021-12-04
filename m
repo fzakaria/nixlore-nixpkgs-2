@@ -1,12 +1,12 @@
 From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] vimPlugins.timestamp-vim: init at 2010-11-06
-Date: Sat, 04 Dec 2021 00:30:30 +0000
-Message-ID: <148534.patch.b999fd0abebe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] vimPlugins.vim-asymptote: init at 2014-06-26
+Date: Sat, 04 Dec 2021 00:30:31 +0000
+Message-ID: <148534.patch.d2f7fad215db@nixpkgs.nixlore.dev>
 In-Reply-To: <148534@nixpkgs.nixlore.dev>
 References: <148534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148534/commits/b999fd0abebe01d74b1ebee5af18415d667cd2db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148534/commits/d2f7fad215dbb9f1965435f0ac0626fc33b14351
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 2cbb2e3f041a..a96629bd05d1 100644
+index a96629bd05d1..30d44be9d52e 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -6268,6 +6268,18 @@ final: prev:
-     meta.homepage = "https://github.com/itchyny/thumbnail.vim/";
+@@ -6965,6 +6965,18 @@ final: prev:
+     meta.homepage = "https://github.com/haya14busa/vim-asterisk/";
    };
  
-+  timestamp-vim = buildVimPluginFrom2Nix {
-+    pname = "timestamp.vim";
-+    version = "2010-11-06";
++  vim-asymptote = buildVimPluginFrom2Nix {
++    pname = "vim-asymptote";
++    version = "2014-06-26";
 +    src = fetchFromGitHub {
-+      owner = "vim-scripts";
-+      repo = "timestamp.vim";
-+      rev = "0437f9bddd4e699e8e9de176daacec234d42b56c";
-+      sha256 = "1dvssbmz7xm4p83jmsqalkshbrk67cacsjvxjpnlw870zf2hqc8p";
++      owner = "hura";
++      repo = "vim-asymptote";
++      rev = "2c59b7d173bf3837c1378e60b0c51d911cdbe15c";
++      sha256 = "0j4hrirssgnh37crl3yvy2vxf7wigdir860z1qvn1m72hld8n32y";
 +    };
-+    meta.homepage = "https://github.com/vim-scripts/timestamp.vim/";
++    meta.homepage = "https://github.com/hura/vim-asymptote/";
 +  };
 +
-   tlib_vim = buildVimPluginFrom2Nix {
-     pname = "tlib_vim";
-     version = "2021-07-17";
+   vim-auto-save = buildVimPluginFrom2Nix {
+     pname = "vim-auto-save";
+     version = "2021-10-15";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 4fa0e468cb0b..0cf4c4b208c5 100644
+index 0cf4c4b208c5..1f98fe8dd6f8 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -885,6 +885,7 @@ vim-scripts/ReplaceWithRegister
- vim-scripts/ShowMultiBase
- vim-scripts/tabmerge
- vim-scripts/taglist.vim
-+vim-scripts/timestamp.vim
- vim-scripts/utl.vim
- vim-scripts/vis
- vim-scripts/wombat256.vim
+@@ -247,6 +247,7 @@ hrsh7th/vim-vsnip
+ hrsh7th/vim-vsnip-integ
+ hsanson/vim-android
+ hsitz/VimOrganizer
++hura/vim-asymptote
+ iamcco/coc-spell-checker
+ iamcco/markdown-preview.nvim
+ ianks/vim-tsx
