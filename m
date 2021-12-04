@@ -1,25 +1,27 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ddclient: support using forward & backward slash in password
-Date: Sat, 04 Dec 2021 14:36:20 +0000
-Message-ID: <148417.rc762432502@nixpkgs.nixlore.dev>
-In-Reply-To: <148417.rc762406508@nixpkgs.nixlore.dev>
-References: <148417@nixpkgs.nixlore.dev> <148417.rc762406508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
+Date: Sat, 04 Dec 2021 14:41:15 +0000
+Message-ID: <148541.rc762432946@nixpkgs.nixlore.dev>
+In-Reply-To: <148541.rc762430948@nixpkgs.nixlore.dev>
+References: <148541@nixpkgs.nixlore.dev> <148541.rc762430948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148417#discussion_r762432502
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#discussion_r762432946
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
-> @@ -31,8 +31,8 @@ let
->    preStart = ''
->      install ${configFile} /run/${RuntimeDirectory}/ddclient.conf
->      ${lib.optionalString (cfg.configFile == null) (if (cfg.passwordFile != null) then ''
-> -      password=$(head -n 1 ${cfg.passwordFile})
-> -      sed -i "s/^password=$/password=$password/" /run/${RuntimeDirectory}/ddclient.conf
-> +      password=$(printf "%q" "$(head -n 1 "${cfg.passwordFile}")")
-> +      sed -i "s|^password=$|password=$password|" /run/${RuntimeDirectory}/ddclient.conf
+> diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
+> @@ -0,0 +1,200 @@
+> [...]
+> +        group = "asf";
+> +        description = "Archis-Steam-Farm service user";
+> +      };
+> +      groups.asf = { };
+> +    };
+> +
+> +    systemd.services = {
+> +      asf = {
 
-Thank you. Perhaps you or someone else with more insight than me could address this issues in a new PR?
+I have no idea how to use that with nixos, and I haven't seen any other services do that 😅 . I also don't really understand the need for several ASF services running at the same time, since one can already run an infinite amount of bots.
