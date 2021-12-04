@@ -1,42 +1,22 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireshark: 3.4.9 -> 3.4.10
-Date: Sat, 04 Dec 2021 19:08:45 +0000
-Message-ID: <148625.patch.6cf2385f1598@nixpkgs.nixlore.dev>
-In-Reply-To: <148625@nixpkgs.nixlore.dev>
-References: <148625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sysdig: fix pending upstream inclusion for ncurses-6.3
+Date: Sat, 04 Dec 2021 19:35:05 +0000
+Message-ID: <148626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148625/commits/6cf2385f15986231ad98708aea227a62274f3aff
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148626
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.wireshark.org/docs/relnotes/wireshark-3.4.10.html
-This release fixes a bunch of security issues.
----
- pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Without the change the build fails as:
 
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index 7c9eda762603..c5dc39c69d70 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -10,7 +10,7 @@ assert withQt  -> qt5  != null;
- with lib;
- 
- let
--  version = "3.4.9";
-+  version = "3.4.10";
-   variant = if withQt then "qt" else "cli";
- 
- in stdenv.mkDerivation {
-@@ -20,7 +20,7 @@ in stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
--    sha256 = "084nv4fbgpxsf6b6cfi6cinn8l3wsbn0g8lsd7p2aifjkf15wln6";
-+    sha256 = "sha256-iqfvSkSuYruNtGPPdh4swDuXMF4Od+1b5T+oNykYfO8=";
-   };
- 
-   cmakeFlags = [
+    sysdig/userspace/sinspui/cursescomponents.cpp: In member function 'void curses_textbox::print_no_data()':
+    sysdig/userspace/sinspui/cursescomponents.cpp:878:15: error: format not a string literal and no format arguments [-Werror=format-security]
+      878 |   wstr.c_str());
+          |               ^
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148626
+base-commit: eac53a865b53ce9e0697bc2020f9ee444eb27e7d
