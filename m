@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.myfitnesspal: 1.16.4 -> 1.16.5
-Date: Sat, 04 Dec 2021 21:35:14 +0000
-Message-ID: <148633.merged.1638653714@nixpkgs.nixlore.dev>
-In-Reply-To: <148633@nixpkgs.nixlore.dev>
-References: <148633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/mx-puppet-discord: provide necessary registration file & fix typo in settings example
+Date: Sat, 04 Dec 2021 21:35:28 +0000
+Message-ID: <148635.merged.1638653728@nixpkgs.nixlore.dev>
+In-Reply-To: <148635@nixpkgs.nixlore.dev>
+References: <148635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148633
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148635
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46447be2ff7b0c8e245e97595702983d972e67bf.
+Merged into release-21.11 as f60bdc3a34280ab8a86c348cbbf29ea5a1296681.
