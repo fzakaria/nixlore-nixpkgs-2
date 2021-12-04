@@ -1,42 +1,99 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlint: 0.16.0 -> 0.17.0
-Date: Sat, 04 Dec 2021 18:21:02 +0000
-Message-ID: <148617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlint: 0.16.0 -> 0.17.0
+Date: Sat, 04 Dec 2021 18:21:03 +0000
+Message-ID: <148617.patch.e9917d53cf17@nixpkgs.nixlore.dev>
+In-Reply-To: <148617@nixpkgs.nixlore.dev>
+References: <148617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148617/commits/e9917d53cf17691bea8fc23f70487b3a4bbcdb28
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.17.0
-
-Change log: https://github.com/jorisroovers/gitlint/releases/tag/v0.17.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148617
-base-commit: e0c74a4d1fcdfd5d439322e95bdcf3b0a7b3812a
+ pkgs/tools/misc/gitlint/default.nix | 54 ++++++++++-------------------
+ 1 file changed, 18 insertions(+), 36 deletions(-)
+
+diff --git a/pkgs/tools/misc/gitlint/default.nix b/pkgs/tools/misc/gitlint/default.nix
+index 23420a654a1c..c32171585969 100644
+--- a/pkgs/tools/misc/gitlint/default.nix
++++ b/pkgs/tools/misc/gitlint/default.nix
+@@ -5,58 +5,40 @@
+ , python3
+ }:
+ 
+-let
+-  py = python3.override {
+-    packageOverrides = self: super: {
+-
+-      click = super.click.overridePythonAttrs (oldAttrs: rec {
+-        version = "8.0.1";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "0ymdyf37acq4qxh038q0xx44qgj6y2kf0jd0ivvix6qij88w214c";
+-        };
+-      });
+-
+-      arrow = super.arrow.overridePythonAttrs (oldAttrs: rec {
+-        version = "1.2.0";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "0x70a057dqki2z1ny491ixbg980hg4lihc7g1zmy69g4v6xjkz0n";
+-        };
+-      });
+-
+-    };
+-  };
+-in
+-with py.pkgs;
+-
+-buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "gitlint";
+-  version = "0.16.0";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jorisroovers";
+     repo = "gitlint";
+     rev = "v${version}";
+-    sha256 = "1j6gfgqin5dmqd2qq0vib55d2r07s9sy4hwrvwlichxx5jjwncly";
++    sha256 = "sha256-RXBMb43BBiJ23X0eKC1kqgLw8iFKJnP5iejY0AWcUrU=";
+   };
+ 
+-  nativeBuildInputs = [
+-    wheel
+-  ];
++  # Upstream splitted the project into gitlint and gitlint-core to
++  # simplify the dependency handling
++  sourceRoot = "source/gitlint-core";
+ 
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
+     arrow
+     click
+     sh
+   ];
+ 
+-  preCheck = ''
+-    export PATH="$out/bin:$PATH"
++  checkInputs = with python3.pkgs; [
++    gitMinimal
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    # We don't need gitlint-core
++    substituteInPlace setup.py \
++      --replace "'gitlint-core[trusted-deps]==' + version," ""
+   '';
+ 
+-  checkInputs = [
+-    gitMinimal
++  pythonImportsCheck = [
++    "gitlint"
+   ];
+ 
+   meta = with lib; {
