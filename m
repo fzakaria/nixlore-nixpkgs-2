@@ -1,39 +1,43 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgformatter: 5.1 -> 5.2
-Date: Sat, 04 Dec 2021 13:22:46 +0000
-Message-ID: <148581.patch.a7f089b9bac6@nixpkgs.nixlore.dev>
-In-Reply-To: <148581@nixpkgs.nixlore.dev>
-References: <148581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Hunspell support for Central Thai (th-TH)
+Date: Sat, 04 Dec 2021 13:27:38 +0000
+Message-ID: <148582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148581/commits/a7f089b9bac627627ea28300fd046467cf7256a0
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148582
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/darold/pgFormatter/releases/tag/v5.2
----
- pkgs/development/tools/pgformatter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/pgformatter/default.nix b/pkgs/development/tools/pgformatter/default.nix
-index 6c0465c1cf35..16ef0a99390e 100644
---- a/pkgs/development/tools/pgformatter/default.nix
-+++ b/pkgs/development/tools/pgformatter/default.nix
-@@ -2,13 +2,13 @@
- 
- perlPackages.buildPerlPackage rec {
-   pname = "pgformatter";
--  version = "5.1";
-+  version = "5.2";
- 
-   src = fetchFromGitHub {
-     owner = "darold";
-     repo = "pgFormatter";
-     rev = "v${version}";
--    sha256 = "1a6rmph96s7c8lpmpkizcvdf0x4jlsr5iqi7qjprxqsf6zak2rfg";
-+    sha256 = "sha256-NNdg3H+tB5ovKWGneOs496c0b2dv/zFYF4CZhuH07Fs=";
-   };
- 
-   outputs = [ "out" ];
+Support Central Thai in Hunspell using the experimental repository people are using for LibreOffice https://github.com/SyafiqHadzir/Hunspell-TH
+
+###### Things done
+
+(also accidentally, but intentionally ran the nixpkg formatter on it on save)
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148582
+base-commit: 0bfec83a7e8613281e2146128667e72e199e674a
