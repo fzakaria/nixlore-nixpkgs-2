@@ -1,54 +1,41 @@
-From: "bacchanalia" <bacchanalia@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ghc 8.10.7 subtly broken
-Date: Sat, 04 Dec 2021 13:29:36 +0000
-Message-ID: <148583@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] sgx-sdk: improve derivation
+Date: Sat, 04 Dec 2021 13:29:49 +0000
+Message-ID: <148584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148583
-X-GitHub-Login: bacchanalia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148584
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The following fails with ghc 8.10.7 (haskell.compiler.ghc8107) on nixos, but works with ghc 8.10.4 (ghc) and also works with ghc 8.10.7 on other systems (tested with ghcup on debian sid)
+###### Motivation for this change
 
-### Steps To Reproduce
-```
-> nix-shell -p haskell.compiler.ghc8107 cabal-install zlib
-> git clone https://github.com/haskell/cabal
-> cd cabal
-> cabal build cabal-tests
-> cabal run cabal-tests
-```
-### Expected behavior
-tests run (can kill once tests start running)
+same as https://github.com/NixOS/nixpkgs/pull/146058 but without trailing whitespace
 
-### Actual behavior
-> threads: 1
-tests to run: 279
-\<command line>: cannot satisfy -package-id Cabal-3.7.0.0-inplace
-    (use -v for more information)
-GHCi exited with ExitFailure 1 (use -v for more information)
-cabal-tests: fd:14: hGetLine: end of file
+###### Things done
 
-### Notify maintainers
-@cdepillabout @sternenseemann
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.81, NixOS, 21.05.4438.5854a24cfcc (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.05.4438.5854a24cfcc"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-module:
-  - haskell.compiler.ghc8107
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/148583
+GitHub: https://github.com/NixOS/nixpkgs/pull/148584
+base-commit: 70798c644799533582fde1d96ba1ca1fae203495
