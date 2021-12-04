@@ -1,42 +1,79 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zpool-iostat-viz: init at unstable-2021-11-13
-Date: Sat, 04 Dec 2021 10:01:59 +0000
-Message-ID: <148565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zpool-iostat-viz: init at cdd8f3d882ab7a9990fb2d26af3e5b2bcc4bb312
+Date: Sat, 04 Dec 2021 10:02:00 +0000
+Message-ID: <148565.patch.8b0483470310@nixpkgs.nixlore.dev>
+In-Reply-To: <148565@nixpkgs.nixlore.dev>
+References: <148565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148565/commits/8b04834703104f428a88c253b6cd4fe13cbe8233
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Packaging https://github.com/chadmiller/zpool-iostat-viz
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-FYI, @chadmiller
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148565
-base-commit: 810515f8766eaefd61db358d54849c9d6cd76287
+ .../filesystems/zpool-iostat-viz/default.nix  | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/zpool-iostat-viz/default.nix
+
+diff --git a/pkgs/tools/filesystems/zpool-iostat-viz/default.nix b/pkgs/tools/filesystems/zpool-iostat-viz/default.nix
+new file mode 100644
+index 000000000000..f5eb7c7f02ef
+--- /dev/null
++++ b/pkgs/tools/filesystems/zpool-iostat-viz/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, fetchFromGitHub
++, python3Packages
++, installShellFiles
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "zpool-iostat-viz";
++  version = "unstable-2021-11-13";
++
++  src = fetchFromGitHub {
++    owner = "chadmiller";
++    repo = pname;
++    rev = "cdd8f3d882ab7a9990fb2d26af3e5b2bcc4bb312";
++    sha256 = "sha256-vNXD5SauBpCtP7VPTumQ0/wXfW0PjtooS21cjpAole8=";
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++    python3Packages.wrapPython
++  ];
++
++  # There is no setup.py
++  dontConfigure = true;
++  dontBuild = true;
++  doCheck = false;
++
++  installPhase = ''
++    wrapPythonPrograms
++    install -D zpool-iostat-viz $out/bin/zpool-iostat-viz
++    installManPage zpool-iostat-viz.1
++  '';
++
++  meta = with lib; {
++    description = "\"zpool iostats\" for humans; find the slow parts of your ZFS pool";
++    homepage = "https://github.com/chadmiller/zpool-iostat-viz";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ julm ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc81aeb9e789..e3df79eeeb35 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11190,6 +11190,8 @@ with pkgs;
+ 
+   zmap = callPackage ../tools/security/zmap { };
+ 
++  zpool-iostat-viz = callPackage ../tools/filesystems/zpool-iostat-viz { };
++
+ 
+   ### SHELLS
+ 
