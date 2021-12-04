@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "roworu" <roworu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] plan9port: add DarwinTools to buildInputs on darwin
-Date: Sat, 04 Dec 2021 04:40:13 +0000
-Message-ID: <148295.merged.1638592813@nixpkgs.nixlore.dev>
-In-Reply-To: <148295@nixpkgs.nixlore.dev>
-References: <148295@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_globalprotect-openconnect:_use_ver_rev_instead_?= =?utf-8?q?of_commit_&_correct_sh=E2=80=A6?=
+Date: Sat, 04 Dec 2021 05:04:46 +0000
+Message-ID: <148381.c985969233@nixpkgs.nixlore.dev>
+In-Reply-To: <148381@nixpkgs.nixlore.dev>
+References: <148381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148295
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148381#issuecomment-985969233
+X-GitHub-Login: roworu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 66c4ae20a3b6fffd54fa240701af3f3d8834c7da.
+Thank you so much for quick fix! Does it mean, that it is possible now to install latest version of globalprotect-openconnect  ?
+Because I just tried and got  v1.2.5 again :(
+
+@jerith666
+> Works great to connect to my corporate VPN!
