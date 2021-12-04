@@ -1,49 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gospider: 1.1.5 -> 1.1.6
-Date: Sat, 04 Dec 2021 08:31:50 +0000
-Message-ID: <148557.patch.455e4356a3c4@nixpkgs.nixlore.dev>
-In-Reply-To: <148557@nixpkgs.nixlore.dev>
-References: <148557@nixpkgs.nixlore.dev>
+Subject: lttng-modules broken on latest kernel
+Date: Sat, 04 Dec 2021 08:32:22 +0000
+Message-ID: <148558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148557/commits/455e4356a3c4d2b8ce485e8518979394c6f3a600
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148558
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gospider/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/security/gospider/default.nix b/pkgs/tools/security/gospider/default.nix
-index f4b750d394a0..469be63a9024 100644
---- a/pkgs/tools/security/gospider/default.nix
-+++ b/pkgs/tools/security/gospider/default.nix
-@@ -1,20 +1,20 @@
--{ buildGoModule
-+{ lib
-+, buildGoModule
- , fetchFromGitHub
--, lib
- }:
- 
- buildGoModule rec {
-   pname = "gospider";
--  version = "1.1.5";
-+  version = "1.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "jaeles-project";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-yfW94sQzT1u6O0s1sqpeANlukC5y8fNvHNL2c77+dxU=";
-+    rev = "v${version}";
-+    sha256 = "sha256-1EnKheHaS1kxw0cjxCahT3rUWBXiqxjKefrDBI2xIvY=";
-   };
- 
--  vendorSha256 = "sha256-1aOw0lk+khcX9IETA0+wGx91BFXrJ79zYWhEI2JrhDU=";
-+  vendorSha256 = "sha256-egjjSEZH8F6UMbnkz3xytIzdW/oITB3RL1ddxrmvSZM=";
- 
-   # tests require internet access and API keys
-   doCheck = false;
+lttng-modules is broken on latest kernels due to deprecated API.
+`get_online_cpus` and `put_online_cpus` were deprecated for a while and is finally removed in v5.15.
+It is fixed upstream https://github.com/lttng/lttng-modules/commit/ffcc873470121ef1ebb110df3d9038a38d9cb7cb
+
+I am avoiding the fix of pulling in as a patch just to remove it once we upgrade the version.
+Hopefully, a new release is coming soon (They usually do one every 3-4 months).
+
+Just keeping this issue here for now.
+
+### Steps To Reproduce
+1. Fails on hydra (https://hydra.nixos.org/build/159376052)
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@bjornfor
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148558
