@@ -1,45 +1,90 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wayland: 1.19.0 -> 1.20.0
-Date: Sat, 04 Dec 2021 14:02:07 +0000
-Message-ID: <148588.patch.fd0dec68ee57@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] SDL2: Fix the build with wayland 1.20.0
+Date: Sat, 04 Dec 2021 14:02:08 +0000
+Message-ID: <148588.patch.62ace066c510@nixpkgs.nixlore.dev>
 In-Reply-To: <148588@nixpkgs.nixlore.dev>
 References: <148588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148588/commits/fd0dec68ee576d1de6f1eb96b6080bf77997c744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148588/commits/62ace066c510b2d63b40a06919b6bb3d0ad765c0
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcement: https://lists.freedesktop.org/archives/wayland-devel/2021-December/042064.html
----
- pkgs/development/libraries/wayland/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+Source of the patch:
+https://github.com/libsdl-org/SDL/commit/e2ade2bfc46d915cd306c63c830b81d800b2575f
 
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 1d6bf0f7aa48..6b85a89367a8 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -30,19 +30,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "wayland";
--  version = "1.19.0";
-+  version = "1.20.0";
+I needed to manually backport it to SDL2 2.0.14.
+---
+ .../SDL2/Fix-build-against-wayland-1.20.patch | 43 +++++++++++++++++++
+ pkgs/development/libraries/SDL2/default.nix   |  6 ++-
+ 2 files changed, 48 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/SDL2/Fix-build-against-wayland-1.20.patch
+
+diff --git a/pkgs/development/libraries/SDL2/Fix-build-against-wayland-1.20.patch b/pkgs/development/libraries/SDL2/Fix-build-against-wayland-1.20.patch
+new file mode 100644
+index 000000000000..1be600bedb35
+--- /dev/null
++++ b/pkgs/development/libraries/SDL2/Fix-build-against-wayland-1.20.patch
+@@ -0,0 +1,43 @@
++From a31d1f1683ef2e9c063c3fa1db79d111cca99414 Mon Sep 17 00:00:00 2001
++From: David Redondo <kde@david-redondo.de>
++Date: Fri, 10 Dec 2021 16:22:34 +0100
++Subject: [PATCH] Fix build against wayland 1.20
++
++Fixes #5088
++
++(cherry picked from commit e2ade2bfc46d915cd306c63c830b81d800b2575f)
++---
++ src/video/wayland/SDL_waylanddyn.h | 2 ++
++ src/video/wayland/SDL_waylandsym.h | 4 ++++
++ 2 files changed, 6 insertions(+)
++
++diff --git a/src/video/wayland/SDL_waylanddyn.h b/src/video/wayland/SDL_waylanddyn.h
++index 485a9c19f..37070e946 100644
++--- a/src/video/wayland/SDL_waylanddyn.h
+++++ b/src/video/wayland/SDL_waylanddyn.h
++@@ -81,6 +81,8 @@ void SDL_WAYLAND_UnloadSymbols(void);
++ #define wl_proxy_add_listener (*WAYLAND_wl_proxy_add_listener)
++ #define wl_proxy_marshal_constructor (*WAYLAND_wl_proxy_marshal_constructor)
++ #define wl_proxy_marshal_constructor_versioned (*WAYLAND_wl_proxy_marshal_constructor_versioned)
+++#define wl_proxy_marshal_flags (*WAYLAND_wl_proxy_marshal_flags)
+++#define wl_proxy_marshal_array_flags (*WAYLAND_wl_proxy_marshal_array_flags)
++
++ #define wl_seat_interface (*WAYLAND_wl_seat_interface)
++ #define wl_surface_interface (*WAYLAND_wl_surface_interface)
++diff --git a/src/video/wayland/SDL_waylandsym.h b/src/video/wayland/SDL_waylandsym.h
++index c4c189d3c..789f49e27 100644
++--- a/src/video/wayland/SDL_waylandsym.h
+++++ b/src/video/wayland/SDL_waylandsym.h
++@@ -71,6 +71,10 @@ SDL_WAYLAND_SYM(struct wl_proxy *, wl_proxy_marshal_constructor, (struct wl_prox
++ SDL_WAYLAND_MODULE(WAYLAND_CLIENT_1_10)
++ SDL_WAYLAND_SYM(struct wl_proxy *, wl_proxy_marshal_constructor_versioned, (struct wl_proxy *proxy, uint32_t opcode, const struct wl_interface *interface, uint32_t version, ...))
++
+++SDL_WAYLAND_MODULE(WAYLAND_CLIENT_1_20)
+++SDL_WAYLAND_SYM(struct wl_proxy*, wl_proxy_marshal_flags, (struct wl_proxy *proxy, uint32_t opcode, const struct wl_interface *interfac, uint32_t version, uint32_t flags, ...))
+++SDL_WAYLAND_SYM(struct wl_proxy*, wl_proxy_marshal_array_flags, (struct wl_proxy *proxy, uint32_t opcode, const struct wl_interface *interface, uint32_t version,  uint32_t flags, union wl_argument *args))
+++
++ SDL_WAYLAND_INTERFACE(wl_seat_interface)
++ SDL_WAYLAND_INTERFACE(wl_surface_interface)
++ SDL_WAYLAND_INTERFACE(wl_shm_pool_interface)
++--
++2.33.1
+diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
+index d02dac1f562f..95022211d2f7 100644
+--- a/pkgs/development/libraries/SDL2/default.nix
++++ b/pkgs/development/libraries/SDL2/default.nix
+@@ -35,7 +35,11 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
+   outputBin = "dev"; # sdl-config
  
-   src = fetchurl {
-     url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "05bd2vphyx8qwa1mhsj1zdaiv4m4v94wrlssrn0lad8d601dkk5s";
-+    sha256 = "09c7rpbwavjg4y16mrfa57gk5ix6rnzpvlnv1wp7fnbh9hak985q";
-   };
+-  patches = [ ./find-headers.patch ];
++  patches = [
++    ./find-headers.patch
++    # To fix the build with wayland 1.20.0:
++    ./Fix-build-against-wayland-1.20.patch
++  ];
  
-   patches = [
--    # Picked from upstream 'main' branch for Darwin support.
--    (fetchpatch {
--      url = "https://gitlab.freedesktop.org/wayland/wayland/-/commit/f452e41264387dee4fd737cbf1af58b34b53941b.patch";
--      sha256 = "00mk32a01vgn31sm3wk4p8mfwvqv3xv02rxvdj1ygnzgb1ac62r7";
--    })
-     (substituteAll {
-       src = ./0001-add-placeholder-for-nm.patch;
-       nm = "${stdenv.cc.targetPrefix}nm";
+   # Fix with mesa 19.2: https://bugzilla.libsdl.org/show_bug.cgi?id=4797
+   postPatch = ''
