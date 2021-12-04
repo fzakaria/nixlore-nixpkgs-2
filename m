@@ -1,17 +1,19 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: fix ddterm
-Date: Sat, 04 Dec 2021 21:22:42 +0000
-Message-ID: <148591.c986094819@nixpkgs.nixlore.dev>
-In-Reply-To: <148591@nixpkgs.nixlore.dev>
-References: <148591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.myfitnesspal: 1.16.4 -> 1.16.5
+Date: Sat, 04 Dec 2021 21:35:05 +0000
+Message-ID: <148633.r823301891@nixpkgs.nixlore.dev>
+In-Reply-To: <148633@nixpkgs.nixlore.dev>
+References: <148633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148591#issuecomment-986094819
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148633#pullrequestreview-823301891
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Um, did anything change with the latest push?
+Approved.
 
-I was unclear on which "entries" you were referring to.  have I gotten it right this time?
+Thanks!
+
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
