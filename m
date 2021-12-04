@@ -1,40 +1,51 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbeaver: add webkitgtk and glib-networking for webbrowser support
-Date: Sat, 04 Dec 2021 22:13:25 +0000
-Message-ID: <148640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbeaver: add webkitgtk and glib-networking for webbrowser support
+Date: Sat, 04 Dec 2021 22:13:26 +0000
+Message-ID: <148640.patch.f957447d223c@nixpkgs.nixlore.dev>
+In-Reply-To: <148640@nixpkgs.nixlore.dev>
+References: <148640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148640/commits/f957447d223c51350c43723aaee75fffde04b90d
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #148631.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148640
-base-commit: 0e3be5c30b528b7dac26607ad30ceecd773cb16d
+ pkgs/applications/misc/dbeaver/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index edf12ffb6de9..156cc7188dcf 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -14,6 +14,8 @@
+ , libXtst
+ , zlib
+ , maven
++, webkitgtk
++, glib-networking
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -69,6 +71,9 @@ stdenv.mkDerivation rec {
+     libXrender
+     libXtst
+     zlib
++  ] ++ lib.optionals stdenv.isLinux [
++    webkitgtk
++    glib-networking
+   ];
+ 
+   desktopItems = [
+@@ -130,7 +135,8 @@ stdenv.mkDerivation rec {
+ 
+       makeWrapper $out/dbeaver/dbeaver $out/bin/dbeaver \
+         --prefix PATH : ${jdk}/bin \
+-        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath ([ glib gtk3 libXtst ])} \
++        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath ([ glib gtk3 libXtst webkitgtk glib-networking ])} \
++        --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules" \
+         --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
+ 
+       mkdir -p $out/share/pixmaps
