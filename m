@@ -1,119 +1,50 @@
-From: "Kirill Elagin" <kirelagin@gmail.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcsclite: 1.9.4 -> 1.9.5
+Subject: [PATCH 0/1] llvmPackages_13.compiler-rt: fix aarch32 patch
 Date: Sat, 04 Dec 2021 15:15:13 +0000
-Message-ID: <148601.patch.df3e661ac9a5@nixpkgs.nixlore.dev>
-In-Reply-To: <148601@nixpkgs.nixlore.dev>
-References: <148601@nixpkgs.nixlore.dev>
+Message-ID: <148602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148601/commits/df3e661ac9a586cb8ee7417c17985fbec4cef65d
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148602
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also updated our patch:
+###### Motivation for this change
 
-* Refreshed offsets.
-* hotplug_linux.c was removed upstream.
+```
+applying patch /nix/store/jd7mnr62kxgks1rwnrrfg22vwnggkpxf-armv7l.patch
+patching file cmake/builtin-config-ix.cmake
+Hunk #1 FAILED at 24.
+1 out of 1 hunk FAILED -- saving rejects to file cmake/builtin-config-ix.cmake.rej
+patching file lib/builtins/CMakeLists.txt
+Hunk #1 succeeded at 559 with fuzz 2 (offset 85 lines).
+Hunk #2 FAILED at 596.
+1 out of 2 hunks FAILED -- saving rejects to file lib/builtins/CMakeLists.txt.rej
+```
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/pcsclite/default.nix      |  4 +-
- .../pcsclite/no-dropdir-literals.patch        | 38 +++----------------
- 2 files changed, 8 insertions(+), 34 deletions(-)
-
-diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
-index 1488e6561c9a..db3ddd167a60 100644
---- a/pkgs/tools/security/pcsclite/default.nix
-+++ b/pkgs/tools/security/pcsclite/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pcsclite";
--  version = "1.9.4";
-+  version = "1.9.5";
- 
-   outputs = [ "bin" "out" "dev" "doc" "man" ];
- 
-   src = fetchurl {
-     url = "https://pcsclite.apdu.fr/files/pcsc-lite-${version}.tar.bz2";
--    sha256 = "sha256:0jqwnpywk9ka3q88b1k93p8s0xhmx1isdpcqa80nd8p04z1am34a";
-+    sha256 = "sha256:024x0hadn0kc0m9yz3l2pqzc5mdqyza9lmckg0bn4xak6frzkqwy";
-   };
- 
-   patches = [ ./no-dropdir-literals.patch ];
-diff --git a/pkgs/tools/security/pcsclite/no-dropdir-literals.patch b/pkgs/tools/security/pcsclite/no-dropdir-literals.patch
-index 6e6734c95432..4c6d5554d77a 100644
---- a/pkgs/tools/security/pcsclite/no-dropdir-literals.patch
-+++ b/pkgs/tools/security/pcsclite/no-dropdir-literals.patch
-@@ -1,8 +1,8 @@
- diff --git a/src/hotplug_libudev.c b/src/hotplug_libudev.c
--index a8ba1b8..a53700b 100644
-+index 51bd95f..84f959b 100644
- --- a/src/hotplug_libudev.c
- +++ b/src/hotplug_libudev.c
--@@ -119,7 +119,8 @@ static LONG HPReadBundleValues(void)
-+@@ -120,7 +120,8 @@ static LONG HPReadBundleValues(void)
-  
-  	if (NULL == hpDir)
-  	{
-@@ -12,7 +12,7 @@ index a8ba1b8..a53700b 100644
-  		Log1(PCSC_LOG_ERROR, "Disabling USB support for pcscd.");
-  		return -1;
-  	}
--@@ -722,7 +723,7 @@ ULONG HPRegisterForHotplugEvents(void)
-+@@ -741,7 +742,7 @@ ULONG HPRegisterForHotplugEvents(void)
-  
-  	if (driverSize <= 0)
-  	{
-@@ -22,10 +22,10 @@ index a8ba1b8..a53700b 100644
-  		Log1(PCSC_LOG_INFO, "Disabling USB support for pcscd");
-  		return 0;
- diff --git a/src/hotplug_libusb.c b/src/hotplug_libusb.c
--index eff8519..8dd496d 100644
-+index 0ada9f5..d49a407 100644
- --- a/src/hotplug_libusb.c
- +++ b/src/hotplug_libusb.c
--@@ -138,7 +138,8 @@ static LONG HPReadBundleValues(void)
-+@@ -142,7 +142,8 @@ static LONG HPReadBundleValues(void)
-  
-  	if (hpDir == NULL)
-  	{
-@@ -35,7 +35,7 @@ index eff8519..8dd496d 100644
-  		Log1(PCSC_LOG_ERROR, "Disabling USB support for pcscd.");
-  		return -1;
-  	}
--@@ -265,7 +266,8 @@ static LONG HPReadBundleValues(void)
-+@@ -282,7 +283,8 @@ static LONG HPReadBundleValues(void)
-  
-  	if (driverSize == 0)
-  	{
-@@ -45,29 +45,3 @@ index eff8519..8dd496d 100644
-  		Log1(PCSC_LOG_INFO, "Disabling USB support for pcscd");
-  	}
-  #ifdef DEBUG_HOTPLUG
--diff --git a/src/hotplug_linux.c b/src/hotplug_linux.c
--index bf69af8..64b0ed7 100644
----- a/src/hotplug_linux.c
--+++ b/src/hotplug_linux.c
--@@ -130,8 +130,8 @@ static LONG HPReadBundleValues(void)
-- 
-- 	if (hpDir == NULL)
-- 	{
---		Log1(PCSC_LOG_INFO,
---			"Cannot open PC/SC drivers directory: " PCSCLITE_HP_DROPDIR);
--+		Log2(PCSC_LOG_INFO, "Cannot open PC/SC drivers directory: %s",
--+			PCSCLITE_HP_DROPDIR);
-- 		Log1(PCSC_LOG_INFO, "Disabling USB support for pcscd.");
-- 		return -1;
-- 	}
--@@ -219,8 +219,8 @@ end:
-- 
-- 	if (bundleSize == 0)
-- 	{
---		Log1(PCSC_LOG_INFO,
---			"No bundle files in pcsc drivers directory: " PCSCLITE_HP_DROPDIR);
--+		Log2(PCSC_LOG_INFO, "No bundle files in pcsc drivers directory: %s",
--+			PCSCLITE_HP_DROPDIR);
-- 		Log1(PCSC_LOG_INFO, "Disabling USB support for pcscd");
-- 	}
-- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/148602
+base-commit: 6bd1daaf0fe8190a48ac5d27028ef8bed3891ec7
