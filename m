@@ -1,54 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "sleirsgoevy" <sleirsgoevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sysdig: fix pending upstream inclusion for ncurses-6.3
-Date: Sat, 04 Dec 2021 19:35:06 +0000
-Message-ID: <148626.patch.134db1c39787@nixpkgs.nixlore.dev>
-In-Reply-To: <148626@nixpkgs.nixlore.dev>
-References: <148626@nixpkgs.nixlore.dev>
+Subject: clang cannot find system headers when run in "-cc1" mode
+Date: Sat, 04 Dec 2021 19:40:05 +0000
+Message-ID: <148627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148626/commits/134db1c397873fb57864ebb9ae45bc55b19b9a0e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148627
+X-GitHub-Login: sleirsgoevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails as:
+### Describe the bug
+`clang` command has two modes of operation, the GCC compatibility mode (default) and the native mode (enabled via `-cc1` switch), that have incompatible command-line syntaxes. The wrapper script fails to properly pass include paths (and probably other options) when `-cc1` is specified.
 
-    sysdig/userspace/sinspui/cursescomponents.cpp: In member function 'void curses_textbox::print_no_data()':
-    sysdig/userspace/sinspui/cursescomponents.cpp:878:15: error: format not a string literal and no format arguments [-Werror=format-security]
-      878 |   wstr.c_str());
-          |               ^
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `clang -cc1 -x c - -o test.o <<< "#include <emmintrin.h>"`
+
+### Expected behavior
+`emmintrin.h` is properly included from `/nix/store/...-clang-wrapper-.../resource-root/include/emmintrin.h`
+
+### Additional context
+GCC compatibility mode is implemented in clang by translating argument syntax into the native format and execve()'ing itself. You can lookup a native counterpart to a GCC flag by passing the flag to clang and stracing it run.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.52, NixOS, 21.05.1970.11c662074e2 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05.1970.11c662074e2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+(the issue is still present on nixpkgs master)
+
 ---
- pkgs/os-specific/linux/sysdig/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
-index 564fbca37ba8..2c51e8c36d8d 100644
---- a/pkgs/os-specific/linux/sysdig/default.nix
-+++ b/pkgs/os-specific/linux/sysdig/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, kernel, installShellFiles
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, kernel, installShellFiles
- , luajit, ncurses, perl, jsoncpp, libb64, openssl, curl, jq, gcc, elfutils, tbb, protobuf, grpc
- }:
- 
-@@ -14,6 +14,19 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-lYjMvxMIReANNwMr62u881Nugrs9piOaN3EmrvGzRns=";
-   };
- 
-+  patches = [
-+    # Fix pending upstream inclusion for ncurses-6.3 support:
-+    #  https://github.com/draios/sysdig/pull/1810
-+    (fetchpatch {
-+      name = "ncurses-6.3.patch";
-+      url = "https://github.com/draios/sysdig/commit/1e37fffe0337b8f8f8e0b5345db2f8631851c209.patch";
-+      sha256 = "sha256-T+yC6iXQ3MY+ub0c+Hv+cC18PV8YlAOKB6YB1Hdm7Yc=";
-+      # change 'a/userspace/sinspui' for 'a/userspace/libsinsp' to follow upstream rename.
-+      stripLen = 3;
-+      extraPrefix = "userspace/libsinsp/";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake perl installShellFiles ];
-   buildInputs = [
-     luajit ncurses jsoncpp libb64 openssl curl jq gcc elfutils tbb protobuf grpc
+GitHub: https://github.com/NixOS/nixpkgs/issues/148627
