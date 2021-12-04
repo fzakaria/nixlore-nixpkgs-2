@@ -1,27 +1,29 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME 41 starts in X11 by default
-Date: Sat, 04 Dec 2021 12:37:29 +0000
-Message-ID: <142882.c986020660@nixpkgs.nixlore.dev>
-In-Reply-To: <142882@nixpkgs.nixlore.dev>
-References: <142882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python39Packages.pyautogui: init at 0.9.53
+Date: Sat, 04 Dec 2021 12:55:59 +0000
+Message-ID: <142698.rc762424028@nixpkgs.nixlore.dev>
+In-Reply-To: <142698.rc762377326@nixpkgs.nixlore.dev>
+References: <142698@nixpkgs.nixlore.dev> <142698.rc762377326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142882#issuecomment-986020660
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142698#discussion_r762424028
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @alexeymuranov can you check GDM logs? `journalctl -eu display-manager.service` In my case the display-manager starts the X server for some reason, so I suspect the problem lies with GDM itself rather than Gnome Shell.
+> diff --git a/pkgs/development/python-modules/pyautogui/fixes.patch b/pkgs/development/python-modules/pyautogui/fixes.patch
+> @@ -0,0 +1,30 @@
+> [...]
+> + 
+> +     @raisePyAutoGUIImageNotFoundException
+> +     def locateOnWindow(*args, **kwargs):
+> +-        return pyscreeze.locateOnWindow(*args, **kwargs)
+> ++        return pyscreeze.locateOnScreen(*args, **kwargs)
+> + 
+> +-    locateOnWindow.__doc__ = pyscreeze.locateOnWindow.__doc__
+> ++    locateOnWindow.__doc__ = pyscreeze.locateOnScreen.__doc__
 
-@fufexan, the issue is sporadic, i have it again. Here is a tail of the output of `journalctl -eu display-manager.service` after trying to log in with GNOME on Xorg and ending up in Wayland:
-```
--- Boot c1924e4e235e461b82ae46e243c2a495 --
-Dec 04 13:26:10 Alexey-BU403UA-NixOS systemd[1]: Starting X11 Server...
-Dec 04 13:26:10 Alexey-BU403UA-NixOS systemd[1]: Started X11 Server.
-Dec 04 13:26:24 Alexey-BU403UA-NixOS gdm-password][1599]: gkr-pam: unable to locate daemon control file
-Dec 04 13:26:24 Alexey-BU403UA-NixOS gdm-password][1599]: gkr-pam: stashed password to try later in open session
-Dec 04 13:26:24 Alexey-BU403UA-NixOS gdm-password][1599]: pam_unix(gdm-password:session): session opened for user alexey(uid=1000) by (uid=0)
-Dec 04 13:26:25 Alexey-BU403UA-NixOS gdm-password][1599]: gkr-pam: gnome-keyring-daemon started properly and unlocked keyring
-Dec 04 13:26:41 Alexey-BU403UA-NixOS gdm[1047]: Gdm: Child process -1217 was already dead.
-```
+We generally prefer to use the patches from PRs, even if the PR itself is not merged yet.
+
+Also, I am not seeing this specific change on the PRs, so I still think this `pyscreeze` change is worth it upsteraming.
