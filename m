@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_frama-c:_23.1_(Vanadium)_=E2=86=92_24.0_(Chromi?= =?utf-8?q?um)?=
-Date: Sat, 04 Dec 2021 09:21:17 +0000
-Message-ID: <148384.merged.1638609677@nixpkgs.nixlore.dev>
-In-Reply-To: <148384@nixpkgs.nixlore.dev>
-References: <148384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glitter: 1.5.7 -> 1.5.9
+Date: Sat, 04 Dec 2021 09:21:40 +0000
+Message-ID: <148317.merged.1638609700@nixpkgs.nixlore.dev>
+In-Reply-To: <148317@nixpkgs.nixlore.dev>
+References: <148317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148384
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148317
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deef812ae8b600fd6f70d06eddcb325b79e267dd.
+Merged into master as c1641865d8d35654092b052357f58dce0324e86a.
