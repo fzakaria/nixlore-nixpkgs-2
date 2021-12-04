@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] sgx-sdk: improve derivation
-Date: Sat, 04 Dec 2021 13:03:03 +0000
-Message-ID: <146058.rc762424620@nixpkgs.nixlore.dev>
-In-Reply-To: <146058.patch.6c2369d20f72@nixpkgs.nixlore.dev>
-References: <146058@nixpkgs.nixlore.dev> <146058.patch.6c2369d20f72@nixpkgs.nixlore.dev>
+Date: Sat, 04 Dec 2021 13:06:05 +0000
+Message-ID: <146058.rc762424856@nixpkgs.nixlore.dev>
+In-Reply-To: <146058.rc762424620@nixpkgs.nixlore.dev>
+References: <146058@nixpkgs.nixlore.dev> <146058.rc762424620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146058#discussion_r762424620
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146058#discussion_r762424856
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    buildFlags = [
 > +      "SGX_MODE=SIM"
 
-Does this run on amd cpus or on intel CPUs without SGX as well?
+Yes, this should work. I didn't test it though as I don't have a machine with an AMD CPU available.
