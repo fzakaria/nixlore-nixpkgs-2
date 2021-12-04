@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delta: 0.10.2 -> 0.10.3
-Date: Sat, 04 Dec 2021 14:23:59 +0000
-Message-ID: <148526.merged.1638627839@nixpkgs.nixlore.dev>
-In-Reply-To: <148526@nixpkgs.nixlore.dev>
-References: <148526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
+Date: Sat, 04 Dec 2021 14:24:05 +0000
+Message-ID: <148541.rc762431434@nixpkgs.nixlore.dev>
+In-Reply-To: <148541.patch.7d1d2fe2f8c9@nixpkgs.nixlore.dev>
+References: <148541@nixpkgs.nixlore.dev> <148541.patch.7d1d2fe2f8c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148526
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#discussion_r762431434
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bd1daaf0fe8190a48ac5d27028ef8bed3891ec7.
+> diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
+> @@ -0,0 +1,200 @@
+> [...]
+> +            description =
+> +              "Additional settings that are documented here: https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Configuration#bot-config";
+> +            default = { };
+> +          };
+> +        };
+> +      });
+> +      description = ''
+> +        Bots name and configuration
+
+Trailing period please.
