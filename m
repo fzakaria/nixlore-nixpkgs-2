@@ -1,42 +1,54 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ytcc: 2.5.3 -> 2.5.4
-Date: Sat, 04 Dec 2021 13:13:16 +0000
-Message-ID: <148579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ytcc: 2.5.3 -> 2.5.4
+Date: Sat, 04 Dec 2021 13:13:17 +0000
+Message-ID: <148579.patch.f9c667ab991e@nixpkgs.nixlore.dev>
+In-Reply-To: <148579@nixpkgs.nixlore.dev>
+References: <148579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148579/commits/f9c667ab991e4dfcb7b4343697f9d95b7c6e9e08
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 https://github.com/woefe/ytcc/releases/tag/v2.5.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148579
-base-commit: f2bda69e08efa44396ef6991f085ab1523879115
+ pkgs/tools/networking/ytcc/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/networking/ytcc/default.nix b/pkgs/tools/networking/ytcc/default.nix
+index 9062caa11d58..46b6e649b5c6 100644
+--- a/pkgs/tools/networking/ytcc/default.nix
++++ b/pkgs/tools/networking/ytcc/default.nix
+@@ -2,27 +2,20 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "ytcc";
+-  version = "2.5.3";
++  version = "2.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "woefe";
+     repo = "ytcc";
+     rev = "v${version}";
+-    sha256 = "1skhg8ca2bjjfi02pjsi3w7v3f4xhzg7bqyy0cajxsymzqzqp7lm";
++    sha256 = "sha256-nYHfmksZnIZGMSSFDhW7ajvv1F5h3aJo8IXw6yYOEw0=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "youtube_dl" "yt_dlp"
+-  '';
+-
+   nativeBuildInputs = [ gettext installShellFiles ];
+ 
+   propagatedBuildInputs = with python3Packages; [
+-    click
+-    feedparser
+-    lxml
+-    sqlalchemy
+     yt-dlp
++    click
+     wcwidth
+   ];
+ 
