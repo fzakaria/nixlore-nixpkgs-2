@@ -1,25 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ddclient: support using forward & backward slash in password
-Date: Sat, 04 Dec 2021 10:33:05 +0000
-Message-ID: <148417.rc762411670@nixpkgs.nixlore.dev>
-In-Reply-To: <148417.rc762406508@nixpkgs.nixlore.dev>
-References: <148417@nixpkgs.nixlore.dev> <148417.rc762406508@nixpkgs.nixlore.dev>
+Date: Sat, 04 Dec 2021 10:33:15 +0000
+Message-ID: <148417.r823258208@nixpkgs.nixlore.dev>
+In-Reply-To: <148417@nixpkgs.nixlore.dev>
+References: <148417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148417#discussion_r762411670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148417#pullrequestreview-823258208
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
-> @@ -31,8 +31,8 @@ let
->    preStart = ''
->      install ${configFile} /run/${RuntimeDirectory}/ddclient.conf
->      ${lib.optionalString (cfg.configFile == null) (if (cfg.passwordFile != null) then ''
-> -      password=$(head -n 1 ${cfg.passwordFile})
-> -      sed -i "s/^password=$/password=$password/" /run/${RuntimeDirectory}/ddclient.conf
-> +      password=$(printf "%q" "$(head -n 1 "${cfg.passwordFile}")")
-> +      sed -i "s|^password=$|password=$password|" /run/${RuntimeDirectory}/ddclient.conf
+Approved.
 
-Good point! (But since this PR doesn't make it worse, I think we can merge.)
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
