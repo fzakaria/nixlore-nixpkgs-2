@@ -1,15 +1,15 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lndmanage: 0.13.0 -> 0.14.0
-Date: Sat, 04 Dec 2021 09:56:27 +0000
-Message-ID: <147020.merged.1638611787@nixpkgs.nixlore.dev>
-In-Reply-To: <147020@nixpkgs.nixlore.dev>
-References: <147020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genpass: 0.4.12 -> 0.5.1
+Date: Sat, 04 Dec 2021 10:08:07 +0000
+Message-ID: <147044.merged.1638612487@nixpkgs.nixlore.dev>
+In-Reply-To: <147044@nixpkgs.nixlore.dev>
+References: <147044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147044
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75faf46d7a9d5664f6ca83573d32eba4f2f39525.
+Merged into master as 7639c9ef20ea4fa6f0a27fadd9c1310cd0a85fe8.
