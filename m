@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: 3.36.0 -> 3.37.0
-Date: Sat, 04 Dec 2021 12:23:21 +0000
-Message-ID: <147638.c986018951@nixpkgs.nixlore.dev>
-In-Reply-To: <147638@nixpkgs.nixlore.dev>
-References: <147638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] @prisma/language-server: init at 3.6.0
+Date: Sat, 04 Dec 2021 13:42:33 +0000
+Message-ID: <148039.merged.1638625353@nixpkgs.nixlore.dev>
+In-Reply-To: <148039@nixpkgs.nixlore.dev>
+References: <148039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147638#issuecomment-986018951
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148039
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed fix as https://github.com/NixOS/nixpkgs/pull/148574
+Merged into master as 2386bbb916306559b19ddb0aba5b7983781c2089.
