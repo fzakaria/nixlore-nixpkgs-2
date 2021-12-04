@@ -1,15 +1,16 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/openldap: refactor the openldap module to make it safer and more versatile
-Date: Sat, 04 Dec 2021 10:48:56 +0000
-Message-ID: <141240.c986007692@nixpkgs.nixlore.dev>
-In-Reply-To: <141240@nixpkgs.nixlore.dev>
-References: <141240@nixpkgs.nixlore.dev>
+Subject: Re: firefox-wayland: attribute 'gtk3' missing
+Date: Sat, 04 Dec 2021 21:31:40 +0000
+Message-ID: <141088.c986095968@nixpkgs.nixlore.dev>
+In-Reply-To: <141088@nixpkgs.nixlore.dev>
+References: <141088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240#issuecomment-986007692
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141088#issuecomment-986095968
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just in case you missed it, I opened a PR here: https://github.com/poscat0x04/nixpkgs/pull/1 - let me know what you think!
+I have the exact same issue while trying to override `firefox` to enable tridactyl native: https://github.com/nix-community/home-manager/issues/253
+My `stateVersion` is 22.05.
