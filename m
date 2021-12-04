@@ -1,66 +1,124 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] bpf update: bcc remove linux kernel dep + devendor libbpf again, bpftrace 0.13.0 -> 0.14.0 + remove kernel dep, pahole 1.20 -> 1.22 + remove submodule, libbpf revert 0.6.0 -> 0.5.0 (unusable)
-Date: Sat, 04 Dec 2021 00:32:52 +0000
-Message-ID: <148535@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] bcc: move from linux-kernels packages to normal packages
+Date: Sat, 04 Dec 2021 00:32:53 +0000
+Message-ID: <148535.patch.efe6967e9359@nixpkgs.nixlore.dev>
+In-Reply-To: <148535@nixpkgs.nixlore.dev>
+References: <148535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535/commits/efe6967e9359bda4b9407e0d2cf9d0b0a6666652
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+bcc doesn't really need kernel itself, it just cares about module path.
 
-There are quite a few changes here, happy to split this up if it helps, the commits are all split correctly
-
-- Remove kernel dependency
-This is something I had on my mind for a while. It had been discussed in another PR/issue around last year but I can't find the link back, iirc the feedback was rather positive, but memory tends to be embellished so please comment again.
-EDIT: found https://github.com/NixOS/nixpkgs/pull/118121#issuecomment-812991529 I think that was it -- in particular kheaders is loaded automatically if needed now so that point is no longer a problem
-
-As far as I can test it's all positive, the only thing I didn't test were stap probes (usdt) but I don't see how the stap build time dependency could have any impact on this given the source so I assume it'll still work if anyone uses it.
-bpftrace should also have no impact as far as I can see, I've used it a bit without any trouble.
-
-- reverting libbpf to 0.5.0
-~~Now that's something worth discussing.
-The upgrade to 0.6.0 made bcc go back to the vendored libbpf because libbpf was unusable ( #139867 ) and nobody blinked at that because libbpf is a real pain with compatibily; I'm frankly tempted to just remove the libbpf dependency and have all its users use their submodules instead (as pointed out, it's always compiled as static anyway so size won't change)
-The alternative I'd see would be for the libbpf package to ship its own uapi/linux/btf.h and have its users rely on this one instead of the one we provide in glibc's linux headers; that would remove 99% of the conflict we've seen with libbpf (it's really always that), but I don't know how to make a header preferred over another one to do this. We could explicitly remove the header from linux-headers? That could break other things, but they'd always get the updated libbpf one...
-(and I mean come on, it's a release tag and there are things in libbpf's btf.h that haven't been merged in linux master! What if the patch upstream gets refused?!)~~
-EDIT: no longer reverting this, instead installing linux/btf.h from libbpf to avoid that compatibility problem; this appears to work.
-
-Meanwhile we really shouldn't ship a libbpf nobody can use, so reverting is the most sensible choice to me.
-
-- bpftrace and pahole upgrade: these are straightforward and work without the rest, so could be split out if this drags on
-
-- EDIT:  bpftrace fails to build with libbpf 0.6.0 due to a typeof misusage in libbpf, workaround by not relying on that typeof
-
-- EDIT: add a nixos test for bpf stuff (bcc and libbpf, using a vm to run tests as root)
-
-cc @Mic92 @r-burns @saschagrunert @jonringer @vcunat 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-  - I tried nixpkgs-review but it wanted to rebuild all kernels (which now depend on pahole) so stopped. I did rebuild bcc, bpftrace, pahole and libbpf with just about all variants of these patches, so I'm confident it works and that removing part of the PR is also OK.
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It's actually better to use /run/booted-system/kernel-modules/lib/modules
+for two reasons:
+ - no need to rebuild bcc for each new kernel
+ - can use a newer bcc with a booted kernel that doesn't match the current
+   system
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148535
-base-commit: f88b90f5c329a5a4d49e142315fbcb27986a13b1
+ nixos/modules/programs/bcc.nix         |  6 +++---
+ pkgs/os-specific/linux/bcc/default.nix | 14 ++++++--------
+ pkgs/top-level/all-packages.nix        |  4 ++++
+ pkgs/top-level/linux-kernels.nix       |  5 +----
+ 4 files changed, 14 insertions(+), 15 deletions(-)
+
+diff --git a/nixos/modules/programs/bcc.nix b/nixos/modules/programs/bcc.nix
+index d76249bb5cab..e475c6ceaa6c 100644
+--- a/nixos/modules/programs/bcc.nix
++++ b/nixos/modules/programs/bcc.nix
+@@ -1,9 +1,9 @@
+-{ config, lib, ... }:
++{ config, pkgs, lib, ... }:
+ {
+   options.programs.bcc.enable = lib.mkEnableOption "bcc";
+ 
+   config = lib.mkIf config.programs.bcc.enable {
+-    environment.systemPackages = [ config.boot.kernelPackages.bcc ];
+-    boot.extraModulePackages = [ config.boot.kernelPackages.bcc ];
++    environment.systemPackages = [ pkgs.bcc ];
++    boot.extraModulePackages = [ pkgs.bcc ];
+   };
+ }
+diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
+index 91e53d686a1b..4e8f28a0eda1 100644
+--- a/pkgs/os-specific/linux/bcc/default.nix
++++ b/pkgs/os-specific/linux/bcc/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub
+-, makeWrapper, cmake, llvmPackages, kernel
++, makeWrapper, cmake, llvmPackages
+ , flex, bison, elfutils, python, luajit, netperf, iperf, libelf
+-, systemtap, bash
++, bash
+ }:
+ 
+ python.pkgs.buildPythonApplication rec {
+@@ -20,9 +20,9 @@ python.pkgs.buildPythonApplication rec {
+   format = "other";
+ 
+   buildInputs = with llvmPackages; [
+-    llvm llvm.dev libclang kernel
++    llvm llvm.dev libclang
+     elfutils luajit netperf iperf
+-    systemtap.stapBuild flex bash
++    flex bash
+   ];
+ 
+   patches = [
+@@ -32,12 +32,10 @@ python.pkgs.buildPythonApplication rec {
+   ];
+ 
+   propagatedBuildInputs = [ python.pkgs.netaddr ];
+-  nativeBuildInputs = [ makeWrapper cmake flex bison llvmPackages.llvm.dev ]
+-    # libelf is incompatible with elfutils-libelf
+-    ++ lib.filter (x: x != libelf) kernel.moduleBuildDependencies;
++  nativeBuildInputs = [ makeWrapper cmake flex bison llvmPackages.llvm.dev ];
+ 
+   cmakeFlags = [
+-    "-DBCC_KERNEL_MODULES_DIR=${kernel.dev}/lib/modules"
++    "-DBCC_KERNEL_MODULES_DIR=/run/booted-system/kernel-modules/lib/modules"
+     "-DREVISION=${version}"
+     "-DENABLE_USDT=ON"
+     "-DENABLE_CPP_API=ON"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eabb434a3299..fd5a63bdc2cb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14149,6 +14149,10 @@ with pkgs;
+ 
+   bpftools = callPackage ../os-specific/linux/bpftools { };
+ 
++  bcc = callPackage ../os-specific/linux/bcc {
++    python = pkgs.python3;
++  };
++
+   bpm-tools = callPackage ../tools/audio/bpm-tools { };
+ 
+   byacc = callPackage ../development/tools/parsing/byacc { };
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 2aa9f8482f18..e17bef470559 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -250,6 +250,7 @@ in {
+     inherit (kernel) kernelOlder kernelAtLeast;
+     # Obsolete aliases (these packages do not depend on the kernel).
+     inherit (pkgs) odp-dpdk pktgen; # added 2018-05
++    inherit (pkgs) bcc; # added 2021-12
+ 
+     acpi_call = callPackage ../os-specific/linux/acpi-call {};
+ 
+@@ -263,10 +264,6 @@ in {
+ 
+     batman_adv = callPackage ../os-specific/linux/batman-adv {};
+ 
+-    bcc = callPackage ../os-specific/linux/bcc {
+-      python = pkgs.python3;
+-    };
+-
+     bpftrace = callPackage ../os-specific/linux/bpftrace { };
+ 
+     bbswitch = callPackage ../os-specific/linux/bbswitch {};
