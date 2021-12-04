@@ -1,56 +1,40 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] bpf update: bcc remove linux kernel dep + devendor libbpf again, bpftrace 0.13.0 -> 0.14.0 + remove kernel dep, pahole 1.20 -> 1.22 + remove submodule, libbpf revert 0.6.0 -> 0.5.0 (unusable)
-Date: Sat, 04 Dec 2021 01:49:23 +0000
-Message-ID: <148535.c985944119@nixpkgs.nixlore.dev>
-In-Reply-To: <148535@nixpkgs.nixlore.dev>
-References: <148535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/knot: systemd hardening
+Date: Sat, 04 Dec 2021 01:56:16 +0000
+Message-ID: <148543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148535#issuecomment-985944119
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148543
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My original version had missed the nixos programs.bcc.enable, so figured I might as well add a test for this.
+###### Motivation for this change
+This was my first module ever over 2y ago. Time for some improvements.
 
-Took me some time to figure right commands that would exit immediately (most probes just run indefinitely..), but I'm happy with the result (I can remove the print() statements if that's a problem, but when running manually I think it's nice to see)
-```
-(finished: must succeed: syscount -d 1, in 13.43 seconds)
-clock_gettime                 6
-Tracing syscalls, printing top 10... Ctrl+C to quit.
-[01:45:29]
-SYSCALL                   COUNT
-bpf                           3
-ioctl                         2
-epoll_pwait                   2
-sendmsg                       1
-epoll_ctl                     1
-close                         1
-pselect6                      1
+###### Things done
 
-Detaching...
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-machine: must succeed: bpftrace -l
-(finished: must succeed: bpftrace -l, in 2.27 seconds)
-machine: must succeed: bpftrace -e 'BEGIN { print("ok"); exit(); }'
-(finished: must succeed: bpftrace -e 'BEGIN { print("ok"); exit(); }', in 1.07 seconds)
-Attaching 1 probe...
-ok
-
-
-
-machine: must succeed: bpftrace -e 'tracepoint:syscalls:sys_enter_* { print(probe); exit(); }'
-(finished: must succeed: bpftrace -e 'tracepoint:syscalls:sys_enter_* { print(probe); exit(); }', in 1.05 seconds)
-Attaching 336 probes...
-tracepoint:syscalls:sys_enter_bpf
-
-
-
-machine: must succeed: bpftrace -e 'kprobe:schedule { print(probe); exit() }'
-(finished: must succeed: bpftrace -e 'kprobe:schedule { print(probe); exit() }', in 0.50 seconds)
-Attaching 1 probe...
-kprobe:schedule
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148543
+base-commit: d6a4500f88725c24b82f6f86fb3129ed0561800c
