@@ -1,25 +1,19 @@
-From: "JoseExposito" <JoseExposito@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gnomeExtensions.x11-gestures: can't find Touchegg
-Date: Sat, 04 Dec 2021 16:40:38 +0000
-Message-ID: <148457.r823282870@nixpkgs.nixlore.dev>
+Date: Sat, 04 Dec 2021 16:47:59 +0000
+Message-ID: <148457.c986056766@nixpkgs.nixlore.dev>
 In-Reply-To: <148457@nixpkgs.nixlore.dev>
 References: <148457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148457#pullrequestreview-823282870
-X-GitHub-Login: JoseExposito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148457#issuecomment-986056766
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Touchégg and this extension developer here.
+> So, there is no need to patch the code, adding the right path to `$XDG_CONFIG_DIRS` should be enough.
 
-I arrived a bit late to review this. While this solution works fine, the steps to find the system configuration file are:
+Sadly I don't think we can set `$XDG_CONFIG_DIRS` in a way that this would work for everyone. We can expose `$XDG_CONFIG_DIRS` on NixOS itself using a module or something, however it wouldn't work for users of Nix package manager. An alternative is to wrap the binary, however in this case it is JavaScript file and not an executable, so it wouldn't also work.
 
-> If $XDG_CONFIG_DIRS is set, check if the config is present in one of those directories. Otherwise, fallback to /etc/xdg, as in the spec:
-> https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html
-> Finally, fallback to `/usr/share/touchegg/touchegg.cong` for backwards compatibility.
-
-https://github.com/JoseExposito/gnome-shell-extension-x11gestures/blob/master/src/touchegg/ToucheggConfig.js#L165
-
-So, there is no need to patch the code, adding the right path to `$XDG_CONFIG_DIRS` should be enough.
+I don't see another way to do this properly in nixpkgs unless we patch the binary.
