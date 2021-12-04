@@ -1,105 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.jupytext: 1.11.2 -> 1.13.2
-Date: Sat, 04 Dec 2021 09:12:15 +0000
-Message-ID: <148562.patch.d7ffe95f6437@nixpkgs.nixlore.dev>
-In-Reply-To: <148562@nixpkgs.nixlore.dev>
-References: <148562@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.11]_frama-c:_23.1_(Vanadium)_?= =?utf-8?q?=E2=86=92_24.0_(Chromium)?=
+Date: Sat, 04 Dec 2021 09:25:46 +0000
+Message-ID: <148563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148562/commits/d7ffe95f6437e32a2188dde24cab593b8f50be8f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148563
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jupytext/default.nix       | 42 ++++++++++++++-----
- 1 file changed, 31 insertions(+), 11 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #148384.
 
-diff --git a/pkgs/development/python-modules/jupytext/default.nix b/pkgs/development/python-modules/jupytext/default.nix
-index 89d8c288a795..08582d662262 100644
---- a/pkgs/development/python-modules/jupytext/default.nix
-+++ b/pkgs/development/python-modules/jupytext/default.nix
-@@ -1,23 +1,23 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, pythonOlder
- , GitPython
--, jupyter-packaging
- , jupyter-client
-+, jupyter-packaging
- , jupyterlab
- , markdown-it-py
- , mdit-py-plugins
- , nbformat
- , notebook
- , pytestCheckHook
-+, pythonOlder
- , pyyaml
- , toml
- }:
- 
- buildPythonPackage rec {
-   pname = "jupytext";
--  version = "1.11.2";
-+  version = "1.13.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -26,10 +26,14 @@ buildPythonPackage rec {
-     owner = "mwouts";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-S2SKAC2oT4VIVMMDbu/Puo87noAgnQs1hh88JphutA8=";
-+    sha256 = "sha256-S2SKAC2oT4VIVMMDbu/Puo87noAgnQs1hh88JphutA8=";
-   };
- 
--  buildInputs = [ jupyter-packaging jupyterlab ];
-+  buildInputs = [
-+    jupyter-packaging
-+    jupyterlab
-+  ];
-+
-   propagatedBuildInputs = [
-     markdown-it-py
-     mdit-py-plugins
-@@ -39,16 +43,32 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    pytestCheckHook
-     GitPython
-     jupyter-client
-     notebook
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    # https://github.com/mwouts/jupytext/pull/885
-+    substituteInPlace setup.py \
-+      --replace "markdown-it-py[plugins]>=1.0.0b3,<2.0.0" "markdown-it-py[plugins]>=1.0"
-+  '';
-+
-+  preCheck = ''
-+    # Tests that use a Jupyter notebook require $HOME to be writable
-+    export HOME=$(mktemp -d);
-+  '';
-+
-+  pytestFlagsArray = [
-+    # Pre-commit tests expect the source directory to be a Git repository
-+    "--ignore-glob='tests/test_pre_commit_*.py'"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "jupytext"
-+    "jupytext.cli"
-   ];
--  # Tests that use a Jupyter notebook require $HOME to be writable.
--  HOME = "$TMPDIR";
--  # Pre-commit tests expect the source directory to be a Git repository.
--  pytestFlagsArray = [ "--ignore-glob='tests/test_pre_commit_*.py'" ];
--  pythonImportsCheck = [ "jupytext" "jupytext.cli" ];
- 
-   meta = with lib; {
-     description = "Jupyter notebooks as Markdown documents, Julia, Python or R scripts";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148563
+base-commit: 66c4ae20a3b6fffd54fa240701af3f3d8834c7da
