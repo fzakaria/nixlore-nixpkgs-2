@@ -1,21 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.11] linux: CONFIG_ASHMEM=y, CONFIG_ANDROID=y
-Date: Sat, 04 Dec 2021 14:35:03 +0000
-Message-ID: <148442.c986037646@nixpkgs.nixlore.dev>
-In-Reply-To: <148442@nixpkgs.nixlore.dev>
-References: <148442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ddclient: support using forward & backward slash in password
+Date: Sat, 04 Dec 2021 14:36:20 +0000
+Message-ID: <148417.rc762432502@nixpkgs.nixlore.dev>
+In-Reply-To: <148417.rc762406508@nixpkgs.nixlore.dev>
+References: <148417@nixpkgs.nixlore.dev> <148417.rc762406508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148442#issuecomment-986037646
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148417#discussion_r762432502
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > seems quite risk.
-> 
-> Why?
+> diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
+> @@ -31,8 +31,8 @@ let
+>    preStart = ''
+>      install ${configFile} /run/${RuntimeDirectory}/ddclient.conf
+>      ${lib.optionalString (cfg.configFile == null) (if (cfg.passwordFile != null) then ''
+> -      password=$(head -n 1 ${cfg.passwordFile})
+> -      sed -i "s/^password=$/password=$password/" /run/${RuntimeDirectory}/ddclient.conf
+> +      password=$(printf "%q" "$(head -n 1 "${cfg.passwordFile}")")
+> +      sed -i "s|^password=$|password=$password|" /run/${RuntimeDirectory}/ddclient.conf
 
-Adding a whole bunch of code that only serves a very specific purpose. But again, maybe we already have a bunch amount of modules on kernel that only servers specific purposes.
-
-Anyway, I am not sure about backporting this until this stabilizes a little on unstable, but other people may have different opinions.
+Thank you. Perhaps you or someone else with more insight than me could address this issues in a new PR?
