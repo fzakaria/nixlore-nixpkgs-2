@@ -1,15 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamerpresenter: 0.2.0 -> 0.2.1
-Date: Sat, 04 Dec 2021 09:48:54 +0000
-Message-ID: <148151.merged.1638611334@nixpkgs.nixlore.dev>
-In-Reply-To: <148151@nixpkgs.nixlore.dev>
-References: <148151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taplo-cli: 0.4.1 -> 0.5.0
+Date: Sat, 04 Dec 2021 10:15:29 +0000
+Message-ID: <148533.c986003760@nixpkgs.nixlore.dev>
+In-Reply-To: <148533@nixpkgs.nixlore.dev>
+References: <148533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148151
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148533#issuecomment-986003760
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39a44f3a760d5c4dbd1651523d4b8dfb55172b85.
+Result of `nixpkgs-review pr 148533` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- taplo-cli
