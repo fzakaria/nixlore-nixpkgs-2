@@ -1,44 +1,95 @@
-From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aerc: 0.5.2 -> 0.6.0
-Date: Sat, 04 Dec 2021 14:24:03 +0000
-Message-ID: <148592.patch.9c1fc9a0180d@nixpkgs.nixlore.dev>
-In-Reply-To: <148592@nixpkgs.nixlore.dev>
-References: <148592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.poetry: 1.1.11 -> 1.1.12
+Date: Sat, 04 Dec 2021 14:24:10 +0000
+Message-ID: <148580.c986036081@nixpkgs.nixlore.dev>
+In-Reply-To: <148580@nixpkgs.nixlore.dev>
+References: <148580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148592/commits/9c1fc9a0180dd5e9cd304f8d62c935513ab6eeb6
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148580#issuecomment-986036081
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/aerc/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 148580` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/mailreaders/aerc/default.nix b/pkgs/applications/networking/mailreaders/aerc/default.nix
-index 09ce39027b5a..5ab0bfd8030d 100644
---- a/pkgs/applications/networking/mailreaders/aerc/default.nix
-+++ b/pkgs/applications/networking/mailreaders/aerc/default.nix
-@@ -5,17 +5,17 @@
- 
- buildGoModule rec {
-   pname = "aerc";
--  version = "0.5.2";
-+  version = "0.6.0";
- 
-   src = fetchFromSourcehut {
--    owner = "~sircmpwn";
-+    owner = "~rjarry";
-     repo = pname;
-     rev = version;
--    sha256 = "1ja639qry8h2d6y7qshf62ypkzs2rzady59p81scqh8nx0g9bils";
-+    sha256 = "sha256-RaHigTp1YGkjQ46gFLhKcJuajekcCgfozu0ndCNq5Ac=";
-   };
- 
-   runVend = true;
--  vendorSha256 = "9PXdUH0gu8PGaKlRJCUF15W1/LxA+sv3Pwl2UnjYxWY=";
-+  vendorSha256 = "sha256-A2MZzTYzGuZLFENn9OBIBBreJan+b3RKOEu5bQcDwS8=";
- 
-   doCheck = false;
- 
+  3 packages marked as broken and skipped:
+
+- python38Packages.tvdb_api
+- python39Packages.tvdb_api
+- tvnamer
+
+  1 package failed to build:
+
+- home-assistant
+
+  67 packages built:
+
+- awslimitchecker
+- cmake-language-server
+- cryptop
+- ioccheck
+- lexicon
+- mnamer
+- poetry2conda (python39Packages.poetry2conda)
+- python38Packages.aioeafm
+- python38Packages.aiogithubapi
+- python38Packages.aiomodernforms
+- python38Packages.aria2p
+- python38Packages.backoff
+- python38Packages.censys
+- python38Packages.geocachingapi
+- python38Packages.hypothesis-auto
+- python38Packages.jedi-language-server
+- python38Packages.myjwt
+- python38Packages.poetry
+- python38Packages.poetry2conda
+- python38Packages.pyairnow
+- python38Packages.pyiqvia
+- python38Packages.pyopenuv
+- python38Packages.pyprosegur
+- python38Packages.pysnow
+- python38Packages.pysychonaut
+- python38Packages.python-miio
+- python38Packages.questionary
+- python38Packages.requests-cache
+- python38Packages.simplisafe-python
+- python38Packages.tesla-wall-connector
+- python38Packages.teslajsonpy
+- python38Packages.toonapi
+- python38Packages.url-normalize
+- python38Packages.velbus-aio
+- python38Packages.versionfinder
+- python38Packages.wled
+- python38Packages.yalesmartalarmclient
+- python39Packages.aioeafm
+- python39Packages.aiogithubapi
+- python39Packages.aiomodernforms
+- python39Packages.aria2p
+- python39Packages.backoff
+- python39Packages.censys
+- python39Packages.geocachingapi
+- python39Packages.hypothesis-auto
+- python39Packages.jedi-language-server
+- python39Packages.myjwt
+- python39Packages.poetry
+- python39Packages.pyairnow
+- python39Packages.pyiqvia
+- python39Packages.pyopenuv
+- python39Packages.pyprosegur
+- python39Packages.pysnow
+- python39Packages.pysychonaut
+- python39Packages.python-miio
+- python39Packages.questionary
+- python39Packages.requests-cache
+- python39Packages.simplisafe-python
+- python39Packages.tesla-wall-connector
+- python39Packages.teslajsonpy
+- python39Packages.toonapi
+- python39Packages.url-normalize
+- python39Packages.velbus-aio
+- python39Packages.versionfinder
+- python39Packages.wled
+- python39Packages.yalesmartalarmclient
+- theharvester
