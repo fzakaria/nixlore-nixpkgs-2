@@ -1,17 +1,15 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] NixOS/evalModules legacy cleanup
-Date: Sat, 04 Dec 2021 15:11:50 +0000
-Message-ID: <148315.c986042974@nixpkgs.nixlore.dev>
-In-Reply-To: <148315@nixpkgs.nixlore.dev>
-References: <148315@nixpkgs.nixlore.dev>
+Subject: Re: nixos/ddclient: fewer passwords are supported in 21.11 than in 21.05
+Date: Sat, 04 Dec 2021 15:28:32 +0000
+Message-ID: <148402.closed.1638631712@nixpkgs.nixlore.dev>
+In-Reply-To: <148402@nixpkgs.nixlore.dev>
+References: <148402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148315#issuecomment-986042974
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148402
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to fix #148343 for me.
-
-It then started to fail with `FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/<hash>-source/kernel'`, so I also needed to apply #132688 to fix systemd-boot with specializations again.
+Closed.
