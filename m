@@ -1,17 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isync: 1.4.3 -> 1.4.4
-Date: Sat, 04 Dec 2021 00:13:13 +0000
-Message-ID: <148432.c985923238@nixpkgs.nixlore.dev>
-In-Reply-To: <148432@nixpkgs.nixlore.dev>
-References: <148432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: add 10ms delay to send_key
+Date: Sat, 04 Dec 2021 00:13:49 +0000
+Message-ID: <148491.merged.1638576829@nixpkgs.nixlore.dev>
+In-Reply-To: <148491@nixpkgs.nixlore.dev>
+References: <148491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148432#issuecomment-985923238
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148491
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxzi No worry, really :) It's good we're many interested in keeping this up to date.
-
-I meant this more as an informal review -- since commits were identical and I had tested mine, this PR was good for me as well. Appreciate the wording might have sounded a bit bitter, but it's alright really, better have too many folks updating packages than not enough :grin:
+Merged into master as 610b719d9138d3b1db1d0d06ee02165ddfb9cdb4.
