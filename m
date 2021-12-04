@@ -1,41 +1,80 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk3: support cross-compilation
-Date: Sat, 04 Dec 2021 18:23:07 +0000
-Message-ID: <148618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk3: support cross-compilation
+Date: Sat, 04 Dec 2021 18:23:08 +0000
+Message-ID: <148618.patch.d97e95e86298@nixpkgs.nixlore.dev>
+In-Reply-To: <148618@nixpkgs.nixlore.dev>
+References: <148618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148618/commits/d97e95e86298c09bff338c7e9d1778e06792168f
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There are some hacks in here which are not very clean / nice.
-In general, this does work fine though.
-Installing gtk-query-immodules-3.0 is the worst part of this,
-I wish we could avoid that or do something that doesn't make this part of the default closure.
-
-Some tips and tricks would be welcome to make this nicer.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross-compiled)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148618
-base-commit: 5d80ad5bcaf3223f4a58ae470e130772ef4aad9c
+ pkgs/development/libraries/gtk/3.x.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index c736c5cc7617..5e0dcf6ce03c 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -30,7 +30,7 @@
+ , gnome
+ , gsettings-desktop-schemas
+ , sassc
+-, trackerSupport ? stdenv.isLinux
++, trackerSupport ? stdenv.isLinux && (stdenv.buildPlatform == stdenv.hostPlatform)
+ , tracker
+ , x11Support ? stdenv.isLinux
+ , waylandSupport ? stdenv.isLinux
+@@ -39,12 +39,13 @@
+ , wayland-protocols
+ , xineramaSupport ? stdenv.isLinux
+ , cupsSupport ? stdenv.isLinux
+-, withGtkDoc ? stdenv.isLinux
++, withGtkDoc ? stdenv.isLinux && (stdenv.buildPlatform == stdenv.hostPlatform)
+ , cups
+ , AppKit
+ , Cocoa
+ , QuartzCore
+ , broadwaySupport ? true
++, wayland-scanner
+ }:
+ 
+ let
+@@ -85,6 +86,9 @@ stdenv.mkDerivation rec {
+     ./patches/3.0-darwin-x11.patch
+   ];
+ 
++  depsBuildBuild = [
++    pkg-config
++  ];
+   nativeBuildInputs = [
+     gettext
+     gobject-introspection
+@@ -94,12 +98,15 @@ stdenv.mkDerivation rec {
+     pkg-config
+     python3
+     sassc
++    gdk-pixbuf
+   ] ++ setupHooks ++ lib.optionals withGtkDoc [
+     docbook_xml_dtd_43
+     docbook-xsl-nons
+     gtk-doc
+     # For xmllint
+     libxml2
++  ] ++ lib.optionals waylandSupport [
++    wayland-scanner
+   ];
+ 
+   buildInputs = [
+@@ -151,6 +158,7 @@ stdenv.mkDerivation rec {
+     "-Dbroadway_backend=${lib.boolToString broadwaySupport}"
+     "-Dx11_backend=${lib.boolToString x11Support}"
+     "-Dquartz_backend=${lib.boolToString (stdenv.isDarwin && !x11Support)}"
++    "-Dintrospection=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
+   ];
+ 
+   doCheck = false; # needs X11
