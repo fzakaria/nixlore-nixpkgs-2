@@ -1,15 +1,19 @@
-From: "autc04" <autc04@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix Shell returns arm64 processor architecture on M1 Mac
-Date: Sun, 05 Dec 2021 20:50:55 +0000
-Message-ID: <147914.c986297967@nixpkgs.nixlore.dev>
-In-Reply-To: <147914@nixpkgs.nixlore.dev>
-References: <147914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns-admin: fix and add module
+Date: Sun, 05 Dec 2021 21:13:29 +0000
+Message-ID: <147714.r823433909@nixpkgs.nixlore.dev>
+In-Reply-To: <147714@nixpkgs.nixlore.dev>
+References: <147714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147914#issuecomment-986297967
-X-GitHub-Login: autc04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147714#pullrequestreview-823433909
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, this is a difference between GNU coreutils' `uname` and Apple's `uname`.
+Approved.
+
+Nice! Thanks for all the work :heart:
+
+Reviewed-by: zhaofengli <zhaofengli@users.noreply.github.com>
