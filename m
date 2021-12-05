@@ -1,41 +1,107 @@
 From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-container: add containers.<name>.overlayMounts
-Date: Sun, 05 Dec 2021 14:32:09 +0000
-Message-ID: <148715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nixos-container: add overlayMounts
+Date: Sun, 05 Dec 2021 14:32:10 +0000
+Message-ID: <148715.patch.460f8a5236b1@nixpkgs.nixlore.dev>
+In-Reply-To: <148715@nixpkgs.nixlore.dev>
+References: <148715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148715/commits/460f8a5236b19015bdd00bf3073b72a0af942f56
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add option for systemd-nspawn [--overlay[-ro]=](https://www.freedesktop.org/software/systemd/man/systemd-nspawn.html#--overlay=).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148715
-base-commit: 639295b1f6dc159631e7dec5a0b926ec2a2fdf9c
+ .../virtualisation/nixos-containers.nix       | 57 +++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index cd9f4b3a5d26..04231e8ededa 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -331,6 +331,38 @@ let
+ 
+   };
+ 
++  overlayMountOpts = { name, ... }: {
++
++    options = {
++      mountPoint = mkOption {
++        example = "/mnt/usb";
++        type = types.str;
++        description = lib.mdDoc "Mount point on the container file system.";
++      };
++      hostPaths = mkOption {
++        example = [ "/home" "/tmp/overlays/home" ];
++        type =
++          let
++            t = types.listOf types.str;
++          in
++            (types.addCheck t (x: (length x) >= 2)) // {
++               description = "${t.description} with at leasts two elements";
++            };
++        description = lib.mdDoc "Locations of the host path to be overlayed.";
++      };
++      isReadOnly = mkOption {
++        default = true;
++        type = types.bool;
++        description = lib.mdDoc "Determine whether the mounted path will be accessed in read-only mode.";
++      };
++    };
++
++    config = {
++      mountPoint = mkDefault name;
++    };
++
++  };
++
+   allowedDeviceOpts = { ... }: {
+     options = {
+       node = mkOption {
+@@ -358,6 +390,15 @@ let
+ 
+   mkBindFlags = bs: concatMapStrings mkBindFlag (lib.attrValues bs);
+ 
++  mkOverlayFlag = d:
++    let
++      flagPrefix = if d.isReadOnly then " --overlay-ro=" else " --overlay=";
++      mountstr = concatStringsSep ":" (d.hostPaths ++ [ d.mountPoint ]);
++    in
++      flagPrefix + mountstr;
++
++  mkOverlayFlags = bs: concatMapStrings mkOverlayFlag (lib.attrValues bs);
++
+   networkOptions = {
+     hostBridge = mkOption {
+       type = types.nullOr types.str;
+@@ -702,6 +743,21 @@ in
+                 '';
+             };
+ 
++            overlayMounts = mkOption {
++              type = with types; attrsOf (submodule overlayMountOpts);
++              default = {};
++              example = literalExpression ''
++                {
++                  "/home" = {
++                    hostPaths = [ "/home" "/tmp/overlays/home" ];
++                    isReadOnly = false;
++                  };
++                }
++              '';
++
++              description = lib.mdDoc "see --overlay=, --overlay-ro= at {manpage}`systemd-nspawn(1)`";
++            };
++
+             allowedDevices = mkOption {
+               type = with types; listOf (submodule allowedDeviceOpts);
+               default = [];
+@@ -903,6 +959,7 @@ in
+                 AUTO_START=1
+               ''}
+               EXTRA_NSPAWN_FLAGS="${mkBindFlags cfg.bindMounts +
++                mkOverlayFlags cfg.overlayMounts +
+                 optionalString (cfg.extraFlags != [])
+                   (" " + concatStringsSep " " cfg.extraFlags)}"
+             '';
