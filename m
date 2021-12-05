@@ -1,105 +1,43 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "sjagoe" <sjagoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc-arm-embedded-{6,7,8}: enable on aarch64-darwin
-Date: Sun, 05 Dec 2021 22:39:15 +0000
-Message-ID: <148788.patch.c3557f2e6495@nixpkgs.nixlore.dev>
-In-Reply-To: <148788@nixpkgs.nixlore.dev>
-References: <148788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grin: 1.2.1 -> 1.3.0
+Date: Sun, 05 Dec 2021 22:51:49 +0000
+Message-ID: <148789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148788/commits/c3557f2e6495722db017b76871c0870c8b95752d
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148789
+X-GitHub-Login: sjagoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(using x86_64-darwin binaries, these can be run if rosetta is installed)
----
- pkgs/development/compilers/gcc-arm-embedded/6/default.nix | 4 +++-
- pkgs/development/compilers/gcc-arm-embedded/7/default.nix | 4 +++-
- pkgs/development/compilers/gcc-arm-embedded/8/default.nix | 4 +++-
- 3 files changed, 9 insertions(+), 3 deletions(-)
+#148779 cc @piegamesde .
 
-diff --git a/pkgs/development/compilers/gcc-arm-embedded/6/default.nix b/pkgs/development/compilers/gcc-arm-embedded/6/default.nix
-index a0d414d974f0..6d7eed72932f 100644
---- a/pkgs/development/compilers/gcc-arm-embedded/6/default.nix
-+++ b/pkgs/development/compilers/gcc-arm-embedded/6/default.nix
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
-   subdir = "6-2017q2";
- 
-   suffix = {
-+    aarch64-darwin = "mac";  # use intel binaries via rosetta
-     x86_64-darwin = "mac";
-     x86_64-linux  = "linux";
-   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-@@ -19,6 +20,7 @@ stdenv.mkDerivation rec {
-   src = fetchurl {
-     url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${release}-${suffix}.tar.bz2";
-     sha256 = {
-+      aarch64-darwin = "0019ylpq4inq7p5gydpmc9m8ni72fz2csrjlqmgx1698998q0c3x";
-       x86_64-darwin = "0019ylpq4inq7p5gydpmc9m8ni72fz2csrjlqmgx1698998q0c3x";
-       x86_64-linux  = "1hvwi02mx34al525sngnl0cm7dkmzxfkb1brq9kvbv28wcplp3p6";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-@@ -48,6 +50,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://developer.arm.com/open-source/gnu-toolchain/gnu-rm";
-     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
-     maintainers = with maintainers; [ prusnak ];
--    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
-   };
- }
-diff --git a/pkgs/development/compilers/gcc-arm-embedded/7/default.nix b/pkgs/development/compilers/gcc-arm-embedded/7/default.nix
-index 4df2a90f52ea..36dc4fb12e45 100644
---- a/pkgs/development/compilers/gcc-arm-embedded/7/default.nix
-+++ b/pkgs/development/compilers/gcc-arm-embedded/7/default.nix
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
-   subdir = "7-2018q2";
- 
-   suffix = {
-+    aarch64-darwin = "mac";  # use intel binaries via rosetta
-     x86_64-darwin = "mac";
-     x86_64-linux  = "linux";
-   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-@@ -19,6 +20,7 @@ stdenv.mkDerivation rec {
-   src = fetchurl {
-     url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${release}-${suffix}.tar.bz2";
-     sha256 = {
-+      aarch64-darwin = "0nc7m0mpa39qyhfyydxkkyqm7spfc27xf6ygi2vd2aym4r9azi61";
-       x86_64-darwin = "0nc7m0mpa39qyhfyydxkkyqm7spfc27xf6ygi2vd2aym4r9azi61";
-       x86_64-linux  = "0sgysp3hfpgrkcbfiwkp0a7ymqs02khfbrjabm52b5z61sgi05xv";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-@@ -48,6 +50,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://developer.arm.com/open-source/gnu-toolchain/gnu-rm";
-     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
-     maintainers = with maintainers; [ prusnak ];
--    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
-   };
- }
-diff --git a/pkgs/development/compilers/gcc-arm-embedded/8/default.nix b/pkgs/development/compilers/gcc-arm-embedded/8/default.nix
-index 152ecdb867d9..25d8b611f3dd 100644
---- a/pkgs/development/compilers/gcc-arm-embedded/8/default.nix
-+++ b/pkgs/development/compilers/gcc-arm-embedded/8/default.nix
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
-   subdir = "8-2019q3/RC1.1";
- 
-   suffix = {
-+    aarch64-darwin = "mac";  # use intel binaries via rosetta
-     x86_64-darwin = "mac";
-     x86_64-linux  = "linux";
-   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-@@ -19,6 +20,7 @@ stdenv.mkDerivation rec {
-   src = fetchurl {
-     url = "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${subdir}/gcc-arm-none-eabi-${release}-${suffix}.tar.bz2";
-     sha256 = {
-+      aarch64-darwin = "fc235ce853bf3bceba46eff4b95764c5935ca07fc4998762ef5e5b7d05f37085";
-       x86_64-darwin = "fc235ce853bf3bceba46eff4b95764c5935ca07fc4998762ef5e5b7d05f37085";
-       x86_64-linux  = "b50b02b0a16e5aad8620e9d7c31110ef285c1dde28980b1a9448b764d77d8f92";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-@@ -48,6 +50,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://developer.arm.com/open-source/gnu-toolchain/gnu-rm";
-     license = with licenses; [ bsd2 gpl2 gpl3 lgpl21 lgpl3 mit ];
-     maintainers = with maintainers; [ prusnak ];
--    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
-   };
- }
+###### Motivation for this change
+
+Update `grin` to Python 3 compatible version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148789
+base-commit: 83c81e104525d215650d784169ff85afa6eaa247
