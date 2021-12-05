@@ -1,926 +1,515 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] treewide: add defaultText for options with simple interpolation defaults
-Date: Sun, 05 Dec 2021 22:23:59 +0000
-Message-ID: <148785.patch.fb0e5be84331@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] treewide: add defaultText for options with simple cfg.* expression defaults
+Date: Sun, 05 Dec 2021 22:24:00 +0000
+Message-ID: <148785.patch.ed673a69dbf5@nixpkgs.nixlore.dev>
 In-Reply-To: <148785@nixpkgs.nixlore.dev>
 References: <148785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785/commits/fb0e5be84331188a69b3edd31679ca6576edb75a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785/commits/ed673a69dbf5f9be67183621eb0f5c1759d48299
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adds defaultText for all options that use `cfg.*` values in their
-defaults, but only for interpolations with no extra processing (other
-than toString where necessary)
+adds defaultText for options with defaults that use only literals, full config.*
+paths, and the cfg shortcut binding.
 ---
- .../modules/services/cluster/hadoop/default.nix | 14 +++++++++++++-
- .../continuous-integration/buildbot/master.nix  |  4 +++-
- .../continuous-integration/buildbot/worker.nix  |  4 +++-
- .../gocd-agent/default.nix                      | 12 +++++++++++-
- .../gocd-server/default.nix                     | 17 ++++++++++++++++-
- nixos/modules/services/databases/neo4j.nix      |  5 +++++
- nixos/modules/services/hardware/tcsd.nix        |  6 +++++-
- nixos/modules/services/misc/etcd.nix            |  1 +
- nixos/modules/services/misc/exhibitor.nix       |  5 ++++-
- nixos/modules/services/misc/gitea.nix           |  8 +++++++-
- nixos/modules/services/misc/gogs.nix            |  5 ++++-
- nixos/modules/services/misc/headphones.nix      |  4 +++-
- .../services/misc/matrix-appservice-discord.nix |  4 +++-
- nixos/modules/services/misc/mwlib.nix           |  8 ++++++--
- nixos/modules/services/misc/sickbeard.nix       |  4 +++-
- .../modules/services/misc/sourcehut/builds.nix  |  4 +++-
- .../services/misc/sourcehut/dispatch.nix        |  4 +++-
- nixos/modules/services/misc/sourcehut/git.nix   |  4 +++-
- nixos/modules/services/misc/sourcehut/hg.nix    |  4 +++-
- nixos/modules/services/misc/sourcehut/hub.nix   |  4 +++-
- nixos/modules/services/misc/sourcehut/lists.nix |  4 +++-
- nixos/modules/services/misc/sourcehut/man.nix   |  4 +++-
- nixos/modules/services/misc/sourcehut/meta.nix  |  4 +++-
- nixos/modules/services/misc/sourcehut/paste.nix |  4 +++-
- nixos/modules/services/misc/sourcehut/todo.nix  |  4 +++-
- nixos/modules/services/monitoring/grafana.nix   |  1 +
- nixos/modules/services/monitoring/graphite.nix  |  5 ++++-
- nixos/modules/services/security/privacyidea.nix |  6 +++++-
- nixos/modules/services/torrent/peerflix.nix     |  4 +++-
- nixos/modules/services/torrent/rtorrent.nix     |  4 +++-
- nixos/modules/services/video/unifi-video.nix    |  4 +++-
- 31 files changed, 136 insertions(+), 29 deletions(-)
+ .../cluster/kubernetes/addons/dashboard.nix       | 14 +++++++++++++-
+ nixos/modules/services/misc/gitlab.nix            |  1 +
+ nixos/modules/services/misc/moonraker.nix         |  4 +++-
+ nixos/modules/services/monitoring/parsedmarc.nix  |  6 +++++-
+ nixos/modules/services/monitoring/uptime.nix      | 10 +++++++---
+ nixos/modules/services/networking/wireguard.nix   |  4 +++-
+ .../services/networking/wpa_supplicant.nix        |  4 +++-
+ nixos/modules/services/search/kibana.nix          |  6 +++++-
+ nixos/modules/services/security/tor.nix           |  8 +++++++-
+ nixos/modules/services/security/vault.nix         |  8 +++++++-
+ .../modules/services/video/epgstation/default.nix |  1 +
+ nixos/modules/services/web-apps/discourse.nix     |  1 +
+ nixos/modules/services/web-apps/keycloak.nix      |  4 +++-
+ nixos/modules/services/web-apps/peertube.nix      | 15 +++++++++++++++
+ nixos/modules/services/web-apps/zabbix.nix        |  8 +++++++-
+ .../services/x11/display-managers/default.nix     | 10 ++++++----
+ nixos/modules/services/x11/picom.nix              | 14 ++++++++++++--
+ nixos/modules/tasks/network-interfaces.nix        |  4 ++++
+ 18 files changed, 103 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/modules/services/cluster/hadoop/default.nix b/nixos/modules/services/cluster/hadoop/default.nix
-index 90f22c48e055..a1a95fe31cac 100644
---- a/nixos/modules/services/cluster/hadoop/default.nix
-+++ b/nixos/modules/services/cluster/hadoop/default.nix
-@@ -1,6 +1,7 @@
--{ config, lib, pkgs, ...}:
-+{ config, lib, options, pkgs, ...}:
- let
-   cfg = config.services.hadoop;
-+  opt = options.services.hadoop;
- in
+diff --git a/nixos/modules/services/cluster/kubernetes/addons/dashboard.nix b/nixos/modules/services/cluster/kubernetes/addons/dashboard.nix
+index 2ed7742eda09..54b1f3859fcb 100644
+--- a/nixos/modules/services/cluster/kubernetes/addons/dashboard.nix
++++ b/nixos/modules/services/cluster/kubernetes/addons/dashboard.nix
+@@ -1,9 +1,10 @@
+-{ config, pkgs, lib, ... }:
++{ config, options, pkgs, lib, ... }:
+ 
  with lib;
- {
-@@ -44,6 +45,14 @@ with lib;
-         "mapreduce.map.env" = "HADOOP_MAPRED_HOME=${cfg.package}/lib/${cfg.package.untarDir}";
-         "mapreduce.reduce.env" = "HADOOP_MAPRED_HOME=${cfg.package}/lib/${cfg.package.untarDir}";
+ 
+ let
+   cfg = config.services.kubernetes.addons.dashboard;
++  opt = options.services.kubernetes.addons.dashboard;
+ in {
+   imports = [
+     (mkRenamedOptionModule [ "services" "kubernetes" "addons" "dashboard" "enableRBAC" ] [ "services" "kubernetes" "addons" "dashboard" "rbac" "enable" ])
+@@ -28,6 +29,9 @@ in {
+             description = "Whether to enable role based access control is enabled for kubernetes dashboard";
+             type = types.bool;
+             default = elem "RBAC" config.services.kubernetes.apiserver.authorizationMode;
++            defaultText = literalExpression ''
++              elem "RBAC" config.${options.services.kubernetes.apiserver.authorizationMode}
++            '';
+           };
+ 
+           clusterAdmin = mkOption {
+@@ -54,6 +58,14 @@ in {
+         finalImageTag = cfg.version;
+         sha256 = "01xrr4pwgr2hcjrjsi3d14ifpzdfbxzqpzxbk2fkbjb9zkv38zxy";
        };
 +      defaultText = literalExpression ''
 +        {
-+          "mapreduce.framework.name" = "yarn";
-+          "yarn.app.mapreduce.am.env" = "HADOOP_MAPRED_HOME=''${config.${opt.package}}/lib/''${config.${opt.package}.untarDir}";
-+          "mapreduce.map.env" = "HADOOP_MAPRED_HOME=''${config.${opt.package}}/lib/''${config.${opt.package}.untarDir}";
-+          "mapreduce.reduce.env" = "HADOOP_MAPRED_HOME=''${config.${opt.package}}/lib/''${config.${opt.package}.untarDir}";
-+        }
++          imageName = "k8s.gcr.io/kubernetes-dashboard-amd64";
++          imageDigest = "sha256:0ae6b69432e78069c5ce2bcde0fe409c5c4d6f0f4d9cd50a17974fea38898747";
++          finalImageTag = config.${opt.version};
++          sha256 = "01xrr4pwgr2hcjrjsi3d14ifpzdfbxzqpzxbk2fkbjb9zkv38zxy";
++        };
 +      '';
-       type = types.attrsOf types.anything;
-       example = literalExpression ''
-         options.services.hadoop.mapredSite.default // {
-@@ -98,6 +107,9 @@ with lib;
- 
-     log4jProperties = mkOption {
-       default = "${cfg.package}/lib/${cfg.package.untarDir}/etc/hadoop/log4j.properties";
-+      defaultText = literalExpression ''
-+        "''${config.${opt.package}}/lib/''${config.${opt.package}.untarDir}/etc/hadoop/log4j.properties"
-+      '';
-       type = types.path;
-       example = literalExpression ''
-         "''${pkgs.hadoop}/lib/''${pkgs.hadoop.untarDir}/etc/hadoop/log4j.properties";
-diff --git a/nixos/modules/services/continuous-integration/buildbot/master.nix b/nixos/modules/services/continuous-integration/buildbot/master.nix
-index 2dc61c21ac71..aaa159d3cb18 100644
---- a/nixos/modules/services/continuous-integration/buildbot/master.nix
-+++ b/nixos/modules/services/continuous-integration/buildbot/master.nix
-@@ -1,11 +1,12 @@
- # NixOS module for Buildbot continous integration server.
- 
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- 
- let
-   cfg = config.services.buildbot-master;
-+  opt = options.services.buildbot-master;
- 
-   python = cfg.package.pythonModule;
- 
-@@ -152,6 +153,7 @@ in {
- 
-       buildbotDir = mkOption {
-         default = "${cfg.home}/master";
-+        defaultText = literalExpression ''"''${config.${opt.home}}/master"'';
-         type = types.path;
-         description = "Specifies the Buildbot directory.";
-       };
-diff --git a/nixos/modules/services/continuous-integration/buildbot/worker.nix b/nixos/modules/services/continuous-integration/buildbot/worker.nix
-index dd4f4a4a74a9..1d7f53bb6559 100644
---- a/nixos/modules/services/continuous-integration/buildbot/worker.nix
-+++ b/nixos/modules/services/continuous-integration/buildbot/worker.nix
-@@ -1,11 +1,12 @@
- # NixOS module for Buildbot Worker.
- 
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- 
- let
-   cfg = config.services.buildbot-worker;
-+  opt = options.services.buildbot-worker;
- 
-   python = cfg.package.pythonModule;
- 
-@@ -77,6 +78,7 @@ in {
- 
-       buildbotDir = mkOption {
-         default = "${cfg.home}/worker";
-+        defaultText = literalExpression ''"''${config.${opt.home}}/worker"'';
-         type = types.path;
-         description = "Specifies the Buildbot directory.";
-       };
-diff --git a/nixos/modules/services/continuous-integration/gocd-agent/default.nix b/nixos/modules/services/continuous-integration/gocd-agent/default.nix
-index acc3fb12484a..c63998c6736a 100644
---- a/nixos/modules/services/continuous-integration/gocd-agent/default.nix
-+++ b/nixos/modules/services/continuous-integration/gocd-agent/default.nix
-@@ -1,9 +1,10 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- 
- let
-   cfg = config.services.gocd-agent;
-+  opt = options.services.gocd-agent;
- in {
-   options = {
-     services.gocd-agent = {
-@@ -98,6 +99,15 @@ in {
-           "-Dcruise.console.publish.interval=10"
-           "-Djava.security.egd=file:/dev/./urandom"
-         ];
-+        defaultText = literalExpression ''
-+          [
-+            "-Xms''${config.${opt.initialJavaHeapSize}}"
-+            "-Xmx''${config.${opt.maxJavaHeapMemory}}"
-+            "-Djava.io.tmpdir=/tmp"
-+            "-Dcruise.console.publish.interval=10"
-+            "-Djava.security.egd=file:/dev/./urandom"
-+          ]
-+        '';
-         description = ''
-           Specifies startup command line arguments to pass to Go.CD agent
-           java process.
-diff --git a/nixos/modules/services/continuous-integration/gocd-server/default.nix b/nixos/modules/services/continuous-integration/gocd-server/default.nix
-index 646bf13ac67a..3540656f9344 100644
---- a/nixos/modules/services/continuous-integration/gocd-server/default.nix
-+++ b/nixos/modules/services/continuous-integration/gocd-server/default.nix
-@@ -1,9 +1,10 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- 
- let
-   cfg = config.services.gocd-server;
-+  opt = options.services.gocd-server;
- in {
-   options = {
-     services.gocd-server = {
-@@ -106,6 +107,20 @@ in {
-           "-Dcruise.server.port=${toString cfg.port}"
-           "-Dcruise.server.ssl.port=${toString cfg.sslPort}"
-         ];
-+        defaultText = literalExpression ''
-+          [
-+            "-Xms''${config.${opt.initialJavaHeapSize}}"
-+            "-Xmx''${config.${opt.maxJavaHeapMemory}}"
-+            "-Dcruise.listen.host=''${config.${opt.listenAddress}}"
-+            "-Duser.language=en"
-+            "-Djruby.rack.request.size.threshold.bytes=30000000"
-+            "-Duser.country=US"
-+            "-Dcruise.config.dir=''${config.${opt.workDir}}/conf"
-+            "-Dcruise.config.file=''${config.${opt.workDir}}/conf/cruise-config.xml"
-+            "-Dcruise.server.port=''${toString config.${opt.port}}"
-+            "-Dcruise.server.ssl.port=''${toString config.${opt.sslPort}}"
-+          ]
-+        '';
- 
-         description = ''
-           Specifies startup command line arguments to pass to Go.CD server
-diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
-index f37e5ad16939..b258d698664f 100644
---- a/nixos/modules/services/databases/neo4j.nix
-+++ b/nixos/modules/services/databases/neo4j.nix
-@@ -4,6 +4,7 @@ with lib;
- 
- let
-   cfg = config.services.neo4j;
-+  opt = options.services.neo4j;
-   certDirOpt = options.services.neo4j.directories.certificates;
-   isDefaultPathOption = opt: isOption opt && opt.type == types.path && opt.highestPrio >= 1500;
- 
-@@ -256,6 +257,7 @@ in {
-       certificates = mkOption {
-         type = types.path;
-         default = "${cfg.directories.home}/certificates";
-+        defaultText = literalExpression ''"''${config.${opt.directories.home}}/certificates"'';
-         description = ''
-           Directory for storing certificates to be used by Neo4j for
-           TLS connections.
-@@ -280,6 +282,7 @@ in {
-       data = mkOption {
-         type = types.path;
-         default = "${cfg.directories.home}/data";
-+        defaultText = literalExpression ''"''${config.${opt.directories.home}}/data"'';
-         description = ''
-           Path of the data directory. You must not configure more than one
-           Neo4j installation to use the same data directory.
-@@ -305,6 +308,7 @@ in {
-       imports = mkOption {
-         type = types.path;
-         default = "${cfg.directories.home}/import";
-+        defaultText = literalExpression ''"''${config.${opt.directories.home}}/import"'';
-         description = ''
-           The root directory for file URLs used with the Cypher
-           <literal>LOAD CSV</literal> clause. Only meaningful when
-@@ -321,6 +325,7 @@ in {
-       plugins = mkOption {
-         type = types.path;
-         default = "${cfg.directories.home}/plugins";
-+        defaultText = literalExpression ''"''${config.${opt.directories.home}}/plugins"'';
-         description = ''
-           Path of the database plugin directory. Compiled Java JAR files that
-           contain database procedures will be loaded if they are placed in
-diff --git a/nixos/modules/services/hardware/tcsd.nix b/nixos/modules/services/hardware/tcsd.nix
-index c549a6775013..e414b9647c9b 100644
---- a/nixos/modules/services/hardware/tcsd.nix
-+++ b/nixos/modules/services/hardware/tcsd.nix
-@@ -1,11 +1,12 @@
- # tcsd daemon.
- 
--{ config, pkgs, lib, ... }:
-+{ config, options, pkgs, lib, ... }:
- 
- with lib;
- let
- 
-   cfg = config.services.tcsd;
-+  opt = options.services.tcsd;
- 
-   tcsdConf = pkgs.writeText "tcsd.conf" ''
-     port = 30003
-@@ -83,6 +84,7 @@ in
- 
-       platformCred = mkOption {
-         default = "${cfg.stateDir}/platform.cert";
-+        defaultText = literalExpression ''"''${config.${opt.stateDir}}/platform.cert"'';
-         type = types.path;
-         description = ''
-           Path to the platform credential for your TPM. Your TPM
-@@ -96,6 +98,7 @@ in
- 
-       conformanceCred = mkOption {
-         default = "${cfg.stateDir}/conformance.cert";
-+        defaultText = literalExpression ''"''${config.${opt.stateDir}}/conformance.cert"'';
-         type = types.path;
-         description = ''
-           Path to the conformance credential for your TPM.
-@@ -104,6 +107,7 @@ in
- 
-       endorsementCred = mkOption {
-         default = "${cfg.stateDir}/endorsement.cert";
-+        defaultText = literalExpression ''"''${config.${opt.stateDir}}/endorsement.cert"'';
-         type = types.path;
-         description = ''
-           Path to the endorsement credential for your TPM.
-diff --git a/nixos/modules/services/misc/etcd.nix b/nixos/modules/services/misc/etcd.nix
-index fc6dfaa42850..88920d6a28ec 100644
---- a/nixos/modules/services/misc/etcd.nix
-+++ b/nixos/modules/services/misc/etcd.nix
-@@ -50,6 +50,7 @@ in {
-     initialCluster = mkOption {
-       description = "Etcd initial cluster configuration for bootstrapping.";
-       default = ["${cfg.name}=http://127.0.0.1:2380"];
-+      defaultText = literalExpression ''["''${config.${opt.name}}=http://127.0.0.1:2380"]'';
-       type = types.listOf types.str;
      };
+   };
  
-diff --git a/nixos/modules/services/misc/exhibitor.nix b/nixos/modules/services/misc/exhibitor.nix
-index 28c98edf47af..4c935efbd844 100644
---- a/nixos/modules/services/misc/exhibitor.nix
-+++ b/nixos/modules/services/misc/exhibitor.nix
-@@ -1,9 +1,10 @@
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index cc924163ef0e..b04ef29d93d5 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -310,6 +310,7 @@ in {
+       backup.path = mkOption {
+         type = types.str;
+         default = cfg.statePath + "/backup";
++        defaultText = literalExpression ''config.${opt.statePath} + "/backup"'';
+         description = "GitLab path for backups.";
+       };
+ 
+diff --git a/nixos/modules/services/misc/moonraker.nix b/nixos/modules/services/misc/moonraker.nix
+index de8668a0c066..14e767abb25d 100644
+--- a/nixos/modules/services/misc/moonraker.nix
++++ b/nixos/modules/services/misc/moonraker.nix
+@@ -1,8 +1,9 @@
 -{ config, lib, pkgs, ... }:
 +{ config, lib, options, pkgs, ... }:
- 
  with lib;
- 
  let
-   cfg = config.services.exhibitor;
-+  opt = options.services.exhibitor;
-   exhibitorConfig = ''
-     zookeeper-install-directory=${cfg.baseDir}/zookeeper
-     zookeeper-data-directory=${cfg.zkDataDir}
-@@ -165,6 +166,7 @@ in
-       zkDataDir = mkOption {
-         type = types.str;
-         default = "${cfg.baseDir}/zkData";
-+        defaultText = literalExpression ''"''${config.${opt.baseDir}}/zkData"'';
-         description = ''
-           The Zookeeper data directory
-         '';
-@@ -172,6 +174,7 @@ in
-       zkLogDir = mkOption {
+   pkg = pkgs.moonraker;
+   cfg = config.services.moonraker;
++  opt = options.services.moonraker;
+   format = pkgs.formats.ini {
+     # https://github.com/NixOS/nixpkgs/pull/121613#issuecomment-885241996
+     listToValue = l:
+@@ -30,6 +31,7 @@ in {
+       configDir = mkOption {
          type = types.path;
-         default = "${cfg.baseDir}/zkLogs";
-+        defaultText = literalExpression ''"''${config.${opt.baseDir}}/zkLogs"'';
+         default = cfg.stateDir + "/config";
++        defaultText = literalExpression ''config.${opt.stateDir} + "/config"'';
          description = ''
-           The Zookeeper logs directory
-         '';
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index c0f7661c5698..938bb28da90c 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -1,9 +1,10 @@
+           The directory containing client-writable configuration files.
+ 
+diff --git a/nixos/modules/services/monitoring/parsedmarc.nix b/nixos/modules/services/monitoring/parsedmarc.nix
+index eeee04b4400c..3bf267bdf297 100644
+--- a/nixos/modules/services/monitoring/parsedmarc.nix
++++ b/nixos/modules/services/monitoring/parsedmarc.nix
+@@ -1,7 +1,8 @@
 -{ config, lib, pkgs, ... }:
 +{ config, lib, options, pkgs, ... }:
- 
- with lib;
  
  let
-   cfg = config.services.gitea;
-+  opt = options.services.gitea;
-   gitea = cfg.package;
-   pg = config.services.postgresql;
-   useMysql = cfg.database.type == "mysql";
-@@ -51,6 +52,7 @@ in
-       log = {
-         rootPath = mkOption {
-           default = "${cfg.stateDir}/log";
-+          defaultText = literalExpression ''"''${config.${opt.stateDir}}/log"'';
-           type = types.str;
-           description = "Root path for log files.";
-         };
-@@ -130,6 +132,7 @@ in
-         path = mkOption {
-           type = types.str;
-           default = "${cfg.stateDir}/data/gitea.db";
-+          defaultText = literalExpression ''"''${config.${opt.stateDir}}/data/gitea.db"'';
-           description = "Path to the sqlite3 database file.";
-         };
- 
-@@ -166,6 +169,7 @@ in
-         backupDir = mkOption {
-           type = types.str;
-           default = "${cfg.stateDir}/dump";
-+          defaultText = literalExpression ''"''${config.${opt.stateDir}}/dump"'';
-           description = "Path to the dump files.";
-         };
-       };
-@@ -199,6 +203,7 @@ in
-         contentDir = mkOption {
-           type = types.str;
-           default = "${cfg.stateDir}/data/lfs";
-+          defaultText = literalExpression ''"''${config.${opt.stateDir}}/data/lfs"'';
-           description = "Where to store LFS files.";
-         };
-       };
-@@ -212,6 +217,7 @@ in
-       repositoryRoot = mkOption {
-         type = types.str;
-         default = "${cfg.stateDir}/repositories";
-+        defaultText = literalExpression ''"''${config.${opt.stateDir}}/repositories"'';
-         description = "Path to the git repositories.";
-       };
- 
-diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
-index d7233f10c7cb..c7ae4f494071 100644
---- a/nixos/modules/services/misc/gogs.nix
-+++ b/nixos/modules/services/misc/gogs.nix
-@@ -1,9 +1,10 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- 
- let
-   cfg = config.services.gogs;
-+  opt = options.services.gogs;
-   configFile = pkgs.writeText "app.ini" ''
-     APP_NAME = ${cfg.appName}
-     RUN_USER = ${cfg.user}
-@@ -129,6 +130,7 @@ in
-         path = mkOption {
-           type = types.str;
-           default = "${cfg.stateDir}/data/gogs.db";
-+          defaultText = literalExpression ''"''${config.${opt.stateDir}}/data/gogs.db"'';
-           description = "Path to the sqlite3 database file.";
-         };
-       };
-@@ -142,6 +144,7 @@ in
-       repositoryRoot = mkOption {
-         type = types.str;
-         default = "${cfg.stateDir}/repositories";
-+        defaultText = literalExpression ''"''${config.${opt.stateDir}}/repositories"'';
-         description = "Path to the git repositories.";
-       };
- 
-diff --git a/nixos/modules/services/misc/headphones.nix b/nixos/modules/services/misc/headphones.nix
-index 3ee0a4458bd0..31bd61cb4c20 100644
---- a/nixos/modules/services/misc/headphones.nix
-+++ b/nixos/modules/services/misc/headphones.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- 
-@@ -7,6 +7,7 @@ let
-   name = "headphones";
- 
-   cfg = config.services.headphones;
-+  opt = options.services.headphones;
- 
+   cfg = config.services.parsedmarc;
++  opt = options.services.parsedmarc;
+   ini = pkgs.formats.ini {};
  in
+ {
+@@ -80,6 +81,9 @@ in
+         datasource = lib.mkOption {
+           type = lib.types.bool;
+           default = cfg.provision.elasticsearch && config.services.grafana.enable;
++          defaultText = lib.literalExpression ''
++            config.${opt.provision.elasticsearch} && config.${options.services.grafana.enable}
++          '';
+           apply = x: x && cfg.provision.elasticsearch;
+           description = ''
+             Whether the automatically provisioned Elasticsearch
+diff --git a/nixos/modules/services/monitoring/uptime.nix b/nixos/modules/services/monitoring/uptime.nix
+index 245badc3e44f..79b86be6cc71 100644
+--- a/nixos/modules/services/monitoring/uptime.nix
++++ b/nixos/modules/services/monitoring/uptime.nix
+@@ -1,8 +1,9 @@
+-{ config, pkgs, lib, ... }:
++{ config, options, pkgs, lib, ... }:
+ let
+-  inherit (lib) mkOption mkEnableOption mkIf mkMerge types optional;
++  inherit (lib) literalExpression mkOption mkEnableOption mkIf mkMerge types optional;
  
-@@ -29,6 +30,7 @@ in
-       configFile = mkOption {
-         type = types.path;
-         default = "${cfg.dataDir}/config.ini";
-+        defaultText = literalExpression ''"''${config.${opt.dataDir}}/config.ini"'';
-         description = "Path to config file.";
+   cfg = config.services.uptime;
++  opt = options.services.uptime;
+ 
+   configDir = pkgs.runCommand "config" { preferLocalBuild = true; }
+   (if cfg.configFile != null then ''
+@@ -52,7 +53,10 @@ in {
+ 
+     enableWebService = mkEnableOption "the uptime monitoring program web service";
+ 
+-    enableSeparateMonitoringService = mkEnableOption "the uptime monitoring service" // { default = cfg.enableWebService; };
++    enableSeparateMonitoringService = mkEnableOption "the uptime monitoring service" // {
++      default = cfg.enableWebService;
++      defaultText = literalExpression "config.${opt.enableWebService}";
++    };
+ 
+     nodeEnv = mkOption {
+       description = "The node environment to run in (development, production, etc.)";
+diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+index 55b84935b6cb..7cd44b2f8a0a 100644
+--- a/nixos/modules/services/networking/wireguard.nix
++++ b/nixos/modules/services/networking/wireguard.nix
+@@ -1,10 +1,11 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, options, pkgs, ... }:
+ 
+ with lib;
+ 
+ let
+ 
+   cfg = config.networking.wireguard;
++  opt = options.networking.wireguard;
+ 
+   kernel = config.boot.kernelPackages;
+ 
+@@ -438,6 +439,7 @@ in
+         type = types.bool;
+         # 2019-05-25: Backwards compatibility.
+         default = cfg.interfaces != {};
++        defaultText = literalExpression "config.${opt.interfaces} != { }";
+         example = true;
        };
-       host = mkOption {
-diff --git a/nixos/modules/services/misc/matrix-appservice-discord.nix b/nixos/modules/services/misc/matrix-appservice-discord.nix
-index c448614eca32..84c4a5443fa8 100644
---- a/nixos/modules/services/misc/matrix-appservice-discord.nix
-+++ b/nixos/modules/services/misc/matrix-appservice-discord.nix
+ 
+diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+index 4aa350d21a2b..07dec8ea7181 100644
+--- a/nixos/modules/services/networking/wpa_supplicant.nix
++++ b/nixos/modules/services/networking/wpa_supplicant.nix
 @@ -1,4 +1,4 @@
+-{ config, lib, pkgs, utils, ... }:
++{ config, lib, options, pkgs, utils, ... }:
+ 
+ with lib;
+ 
+@@ -8,6 +8,7 @@ let
+     else pkgs.wpa_supplicant;
+ 
+   cfg = config.networking.wireless;
++  opt = options.networking.wireless;
+ 
+   # Content of wpa_supplicant.conf
+   generatedConfig = concatStringsSep "\n" (
+@@ -421,6 +422,7 @@ in {
+       dbusControlled = mkOption {
+         type = types.bool;
+         default = lib.length cfg.interfaces < 2;
++        defaultText = literalExpression "length config.${opt.interfaces} < 2";
+         description = ''
+           Whether to enable the DBus control interface.
+           This is only needed when using NetworkManager or connman.
+diff --git a/nixos/modules/services/search/kibana.nix b/nixos/modules/services/search/kibana.nix
+index 381f5156ceb6..e4ab85be9ef1 100644
+--- a/nixos/modules/services/search/kibana.nix
++++ b/nixos/modules/services/search/kibana.nix
+@@ -1,9 +1,10 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, options, pkgs, ... }:
+ 
+ with lib;
+ 
+ let
+   cfg = config.services.kibana;
++  opt = options.services.kibana;
+ 
+   ge7 = builtins.compareVersions cfg.package.version "7" >= 0;
+   lt6_6 = builtins.compareVersions cfg.package.version "6.6" < 0;
+@@ -130,6 +131,9 @@ in {
+           This defaults to the singleton list [ca] when the <option>ca</option> option is defined.
+         '';
+         default = if cfg.elasticsearch.ca == null then [] else [ca];
++        defaultText = literalExpression ''
++          if config.${opt.elasticsearch.ca} == null then [ ] else [ ca ]
++        '';
+         type = types.listOf types.path;
+       };
+ 
+diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+index c3e3248ee8ab..f3ed1d160eed 100644
+--- a/nixos/modules/services/security/tor.nix
++++ b/nixos/modules/services/security/tor.nix
+@@ -1,10 +1,11 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, options, pkgs, ... }:
+ 
+ with builtins;
+ with lib;
+ 
+ let
+   cfg = config.services.tor;
++  opt = options.services.tor;
+   stateDir = "/var/lib/tor";
+   runDir = "/run/tor";
+   descriptionGeneric = option: ''
+@@ -799,6 +800,11 @@ in
+           options.SOCKSPort = mkOption {
+             description = descriptionGeneric "SOCKSPort";
+             default = if cfg.settings.HiddenServiceNonAnonymousMode == true then [{port = 0;}] else [];
++            defaultText = literalExpression ''
++              if config.${opt.settings}.HiddenServiceNonAnonymousMode == true
++              then [ { port = 0; } ]
++              else [ ]
++            '';
+             example = [{port = 9090;}];
+             type = types.listOf (optionSOCKSPort true);
+           };
+diff --git a/nixos/modules/services/security/vault.nix b/nixos/modules/services/security/vault.nix
+index b0ade62d97c9..d48bc472cb82 100644
+--- a/nixos/modules/services/security/vault.nix
++++ b/nixos/modules/services/security/vault.nix
+@@ -1,9 +1,10 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, options, pkgs, ... }:
+ 
+ with lib;
+ 
+ let
+   cfg = config.services.vault;
++  opt = options.services.vault;
+ 
+   configFile = pkgs.writeText "vault.hcl" ''
+     listener "tcp" {
+@@ -83,6 +84,11 @@ in
+       storagePath = mkOption {
+         type = types.nullOr types.path;
+         default = if cfg.storageBackend == "file" then "/var/lib/vault" else null;
++        defaultText = literalExpression ''
++          if config.${opt.storageBackend} == "file"
++          then "/var/lib/vault"
++          else null
++        '';
+         description = "Data directory for file backend";
+       };
+ 
+diff --git a/nixos/modules/services/video/epgstation/default.nix b/nixos/modules/services/video/epgstation/default.nix
+index f895a1bfed11..afaa88c15d10 100644
+--- a/nixos/modules/services/video/epgstation/default.nix
++++ b/nixos/modules/services/video/epgstation/default.nix
+@@ -73,6 +73,7 @@ in
+     socketioPort = mkOption {
+       type = types.port;
+       default = cfg.port + 1;
++      defaultText = literalExpression "config.${opt.port} + 1";
+       description = ''
+         Socket.io port for EPGStation to listen on.
+       '';
+diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
+index e128e88cfad7..e72fdc053fe6 100644
+--- a/nixos/modules/services/web-apps/discourse.nix
++++ b/nixos/modules/services/web-apps/discourse.nix
+@@ -328,6 +328,7 @@ in
+         useSSL = lib.mkOption {
+           type = lib.types.bool;
+           default = cfg.redis.host != "localhost";
++          defaultText = lib.literalExpression ''config.${opt.redis.host} != "localhost"'';
+           description = ''
+             Connect to Redis with SSL.
+           '';
+diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+index df8c7114102f..fac8e08b3597 100644
+--- a/nixos/modules/services/web-apps/keycloak.nix
++++ b/nixos/modules/services/web-apps/keycloak.nix
+@@ -1,7 +1,8 @@
 -{ config, pkgs, lib, ... }:
 +{ config, options, pkgs, lib, ... }:
  
+ let
+   cfg = config.services.keycloak;
++  opt = options.services.keycloak;
+ in
+ {
+   options.services.keycloak = {
+@@ -147,6 +148,7 @@ in
+       useSSL = lib.mkOption {
+         type = lib.types.bool;
+         default = cfg.database.host != "localhost";
++        defaultText = lib.literalExpression ''config.${opt.database.host} != "localhost"'';
+         description = ''
+           Whether the database connection should be secured by SSL /
+           TLS.
+diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+index a9473fb81786..2abfd9152f49 100644
+--- a/nixos/modules/services/web-apps/peertube.nix
++++ b/nixos/modules/services/web-apps/peertube.nix
+@@ -154,6 +154,11 @@ in {
+       host = lib.mkOption {
+         type = lib.types.str;
+         default = if cfg.database.createLocally then "/run/postgresql" else null;
++        defaultText = lib.literalExpression ''
++          if config.${opt.database.createLocally}
++          then "/run/postgresql"
++          else null
++        '';
+         example = "192.168.15.47";
+         description = "Database host address or unix socket.";
+       };
+@@ -194,12 +199,22 @@ in {
+       host = lib.mkOption {
+         type = lib.types.nullOr lib.types.str;
+         default = if cfg.redis.createLocally && !cfg.redis.enableUnixSocket then "127.0.0.1" else null;
++        defaultText = lib.literalExpression ''
++          if config.${opt.redis.createLocally} && !config.${opt.redis.enableUnixSocket}
++          then "127.0.0.1"
++          else null
++        '';
+         description = "Redis host.";
+       };
+ 
+       port = lib.mkOption {
+         type = lib.types.nullOr lib.types.port;
+         default = if cfg.redis.createLocally && cfg.redis.enableUnixSocket then null else 6379;
++        defaultText = lib.literalExpression ''
++          if config.${opt.redis.createLocally} && config.${opt.redis.enableUnixSocket}
++          then null
++          else 6379
++        '';
+         description = "Redis port.";
+       };
+ 
+diff --git a/nixos/modules/services/web-apps/zabbix.nix b/nixos/modules/services/web-apps/zabbix.nix
+index ff50b95254f9..538dac0d5be2 100644
+--- a/nixos/modules/services/web-apps/zabbix.nix
++++ b/nixos/modules/services/web-apps/zabbix.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, options, pkgs, ... }:
+ 
+ let
+ 
+@@ -6,6 +6,7 @@ let
+   inherit (lib) literalExpression mapAttrs optionalString versionAtLeast;
+ 
+   cfg = config.services.zabbixWeb;
++  opt = options.services.zabbixWeb;
+   fpm = config.services.phpfpm.pools.zabbix;
+ 
+   user = "zabbix";
+@@ -82,6 +83,11 @@ in
+             if cfg.database.type == "mysql" then config.services.mysql.port
+             else if cfg.database.type == "pgsql" then config.services.postgresql.port
+             else 1521;
++          defaultText = literalExpression ''
++            if config.${opt.database.type} == "mysql" then config.${options.services.mysql.port}
++            else if config.${opt.database.type} == "pgsql" then config.${options.services.postgresql.port}
++            else 1521
++          '';
+           description = "Database host port.";
+         };
+ 
+diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+index bdc46faa7fd0..3adb50c678e4 100644
+--- a/nixos/modules/services/x11/display-managers/default.nix
++++ b/nixos/modules/services/x11/display-managers/default.nix
+@@ -7,13 +7,14 @@
+ # (e.g., KDE, Gnome or a plain xterm), and optionally the *window
+ # manager* (e.g. kwin or twm).
+ 
+-{ config, lib, pkgs, ... }:
++{ config, lib, options, pkgs, ... }:
+ 
  with lib;
  
-@@ -7,6 +7,7 @@ let
-   registrationFile = "${dataDir}/discord-registration.yaml";
-   appDir = "${pkgs.matrix-appservice-discord}/${pkgs.matrix-appservice-discord.passthru.nodeAppDir}";
-   cfg = config.services.matrix-appservice-discord;
-+  opt = options.services.matrix-appservice-discord;
-   # TODO: switch to configGen.json once RFC42 is implemented
-   settingsFile = pkgs.writeText "matrix-appservice-discord-settings.json" (builtins.toJSON cfg.settings);
+ let
  
-@@ -74,6 +75,7 @@ in {
-       url = mkOption {
-         type = types.str;
-         default = "http://localhost:${toString cfg.port}";
-+        defaultText = literalExpression ''"http://localhost:''${toString config.${opt.port}}"'';
-         description = ''
-           The URL where the application service is listening for HS requests.
-         '';
-diff --git a/nixos/modules/services/misc/mwlib.nix b/nixos/modules/services/misc/mwlib.nix
-index ec8ecee84230..fedc1e5542a4 100644
---- a/nixos/modules/services/misc/mwlib.nix
-+++ b/nixos/modules/services/misc/mwlib.nix
-@@ -47,6 +47,9 @@ in
+   cfg = config.services.xserver;
++  opt = options.services.xserver;
+   xorg = pkgs.xorg;
  
-       qserve = mkOption {
-         default = [ "${cfg.qserve.address}:${toString cfg.qserve.port}" ];
-+        defaultText = literalExpression ''
-+          [ "''${config.${opt.qserve.address}}:''${toString config.${opt.qserve.port}}"
-+        ]'';
-         type = types.listOf types.str;
-         description = "Register qserve instance.";
-       }; # nserve.qserve
-@@ -129,7 +132,7 @@ in
-           You have to enable it, or use your own way for serving files
-           and set the http.url option accordingly.
-           '';
--        type = types.submodule ({
+   fontconfig = config.fonts.fontconfig;
+@@ -337,11 +338,12 @@ in
+ 
+       # Configuration for automatic login. Common for all DM.
+       autoLogin = mkOption {
+-        type = types.submodule {
 +        type = types.submodule ({ config, options, ... }: {
            options = {
              enable = mkOption {
-               default = true;
-@@ -150,7 +153,8 @@ in
-             }; # nslave.http.address
- 
-             url = mkOption {
--              default = "http://localhost:${toString cfg.nslave.http.port}/cache";
-+              default = "http://localhost:${toString config.port}/cache";
-+              defaultText = literalExpression ''"http://localhost:''${toString config.${options.port}}/cache"'';
-               type = types.str;
+               type = types.bool;
+-              default = cfg.displayManager.autoLogin.user != null;
++              default = config.user != null;
++              defaultText = literalExpression "config.${options.user} != null";
                description = ''
-                 Specify URL for accessing generated files from cache.
-diff --git a/nixos/modules/services/misc/sickbeard.nix b/nixos/modules/services/misc/sickbeard.nix
-index 8e871309c98e..a3db99286342 100644
---- a/nixos/modules/services/misc/sickbeard.nix
-+++ b/nixos/modules/services/misc/sickbeard.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
+                 Automatically log in as <option>autoLogin.user</option>.
+               '';
+@@ -355,7 +357,7 @@ in
+               '';
+             };
+           };
+-        };
++        });
  
- with lib;
- 
-@@ -7,6 +7,7 @@ let
-   name = "sickbeard";
- 
-   cfg = config.services.sickbeard;
-+  opt = options.services.sickbeard;
-   sickbeard = cfg.package;
- 
- in
-@@ -39,6 +40,7 @@ in
-       configFile = mkOption {
-         type = types.path;
-         default = "${cfg.dataDir}/config.ini";
-+        defaultText = literalExpression ''"''${config.${opt.dataDir}}/config.ini"'';
-         description = "Path to config file.";
-       };
-       port = mkOption {
-diff --git a/nixos/modules/services/misc/sourcehut/builds.nix b/nixos/modules/services/misc/sourcehut/builds.nix
-index f806e8c51b99..2872606e78f2 100644
---- a/nixos/modules/services/misc/sourcehut/builds.nix
-+++ b/nixos/modules/services/misc/sourcehut/builds.nix
-@@ -1,8 +1,9 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- let
-   cfg = config.services.sourcehut;
-+  opt = options.services.sourcehut;
-   scfg = cfg.builds;
-   rcfg = config.services.redis;
-   iniKey = "builds.sr.ht";
-@@ -38,6 +39,7 @@ in
-     statePath = mkOption {
-       type = types.path;
-       default = "${cfg.statePath}/buildsrht";
-+      defaultText = literalExpression ''"''${config.${opt.statePath}}/buildsrht"'';
-       description = ''
-         State path for builds.sr.ht.
-       '';
-diff --git a/nixos/modules/services/misc/sourcehut/dispatch.nix b/nixos/modules/services/misc/sourcehut/dispatch.nix
-index a9db17bebe8e..292a51d3e1c5 100644
---- a/nixos/modules/services/misc/sourcehut/dispatch.nix
-+++ b/nixos/modules/services/misc/sourcehut/dispatch.nix
-@@ -1,8 +1,9 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- let
-   cfg = config.services.sourcehut;
-+  opt = options.services.sourcehut;
-   cfgIni = cfg.settings;
-   scfg = cfg.dispatch;
-   iniKey = "dispatch.sr.ht";
-@@ -38,6 +39,7 @@ in
-     statePath = mkOption {
-       type = types.path;
-       default = "${cfg.statePath}/dispatchsrht";
-+      defaultText = literalExpression ''"''${config.${opt.statePath}}/dispatchsrht"'';
-       description = ''
-         State path for dispatch.sr.ht.
-       '';
-diff --git a/nixos/modules/services/misc/sourcehut/git.nix b/nixos/modules/services/misc/sourcehut/git.nix
-index 2653d77876dc..5ce16df8cd87 100644
---- a/nixos/modules/services/misc/sourcehut/git.nix
-+++ b/nixos/modules/services/misc/sourcehut/git.nix
-@@ -1,8 +1,9 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- let
-   cfg = config.services.sourcehut;
-+  opt = options.services.sourcehut;
-   scfg = cfg.git;
-   iniKey = "git.sr.ht";
- 
-@@ -41,6 +42,7 @@ in
-     statePath = mkOption {
-       type = types.path;
-       default = "${cfg.statePath}/gitsrht";
-+      defaultText = literalExpression ''"''${config.${opt.statePath}}/gitsrht"'';
-       description = ''
-         State path for git.sr.ht.
-       '';
-diff --git a/nixos/modules/services/misc/sourcehut/hg.nix b/nixos/modules/services/misc/sourcehut/hg.nix
-index 5cd36bb04550..6ba1df8b6ddb 100644
---- a/nixos/modules/services/misc/sourcehut/hg.nix
-+++ b/nixos/modules/services/misc/sourcehut/hg.nix
-@@ -1,8 +1,9 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- let
-   cfg = config.services.sourcehut;
-+  opt = options.services.sourcehut;
-   scfg = cfg.hg;
-   iniKey = "hg.sr.ht";
- 
-@@ -40,6 +41,7 @@ in
-     statePath = mkOption {
-       type = types.path;
-       default = "${cfg.statePath}/hgsrht";
-+      defaultText = literalExpression ''"''${config.${opt.statePath}}/hgsrht"'';
-       description = ''
-         State path for hg.sr.ht.
-       '';
-diff --git a/nixos/modules/services/misc/sourcehut/hub.nix b/nixos/modules/services/misc/sourcehut/hub.nix
-index be3ea21011c7..7d137a765056 100644
---- a/nixos/modules/services/misc/sourcehut/hub.nix
-+++ b/nixos/modules/services/misc/sourcehut/hub.nix
-@@ -1,8 +1,9 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- let
-   cfg = config.services.sourcehut;
-+  opt = options.services.sourcehut;
-   cfgIni = cfg.settings;
-   scfg = cfg.hub;
-   iniKey = "hub.sr.ht";
-@@ -38,6 +39,7 @@ in
-     statePath = mkOption {
-       type = types.path;
-       default = "${cfg.statePath}/hubsrht";
-+      defaultText = literalExpression ''"''${config.${opt.statePath}}/hubsrht"'';
-       description = ''
-         State path for hub.sr.ht.
-       '';
-diff --git a/nixos/modules/services/misc/sourcehut/lists.nix b/nixos/modules/services/misc/sourcehut/lists.nix
-index 7b1fe9fd4630..76f155caa05b 100644
---- a/nixos/modules/services/misc/sourcehut/lists.nix
-+++ b/nixos/modules/services/misc/sourcehut/lists.nix
-@@ -1,11 +1,12 @@
- # Email setup is fairly involved, useful references:
- # https://drewdevault.com/2018/08/05/Local-mail-server.html
- 
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- let
-   cfg = config.services.sourcehut;
-+  opt = options.services.sourcehut;
-   cfgIni = cfg.settings;
-   scfg = cfg.lists;
-   iniKey = "lists.sr.ht";
-@@ -42,6 +43,7 @@ in
-     statePath = mkOption {
-       type = types.path;
-       default = "${cfg.statePath}/listssrht";
-+      defaultText = literalExpression ''"''${config.${opt.statePath}}/listssrht"'';
-       description = ''
-         State path for lists.sr.ht.
-       '';
-diff --git a/nixos/modules/services/misc/sourcehut/man.nix b/nixos/modules/services/misc/sourcehut/man.nix
-index 7693396d187c..8ca271c32ee3 100644
---- a/nixos/modules/services/misc/sourcehut/man.nix
-+++ b/nixos/modules/services/misc/sourcehut/man.nix
-@@ -1,8 +1,9 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- let
-   cfg = config.services.sourcehut;
-+  opt = options.services.sourcehut;
-   cfgIni = cfg.settings;
-   scfg = cfg.man;
-   iniKey = "man.sr.ht";
-@@ -38,6 +39,7 @@ in
-     statePath = mkOption {
-       type = types.path;
-       default = "${cfg.statePath}/mansrht";
-+      defaultText = literalExpression ''"''${config.${opt.statePath}}/mansrht"'';
-       description = ''
-         State path for man.sr.ht.
-       '';
-diff --git a/nixos/modules/services/misc/sourcehut/meta.nix b/nixos/modules/services/misc/sourcehut/meta.nix
-index 56127a824eb4..33e4f2332b53 100644
---- a/nixos/modules/services/misc/sourcehut/meta.nix
-+++ b/nixos/modules/services/misc/sourcehut/meta.nix
-@@ -1,8 +1,9 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- let
-   cfg = config.services.sourcehut;
-+  opt = options.services.sourcehut;
-   cfgIni = cfg.settings;
-   scfg = cfg.meta;
-   iniKey = "meta.sr.ht";
-@@ -39,6 +40,7 @@ in
-     statePath = mkOption {
-       type = types.path;
-       default = "${cfg.statePath}/metasrht";
-+      defaultText = literalExpression ''"''${config.${opt.statePath}}/metasrht"'';
-       description = ''
-         State path for meta.sr.ht.
-       '';
-diff --git a/nixos/modules/services/misc/sourcehut/paste.nix b/nixos/modules/services/misc/sourcehut/paste.nix
-index b2d5151969ea..b481ebaf8917 100644
---- a/nixos/modules/services/misc/sourcehut/paste.nix
-+++ b/nixos/modules/services/misc/sourcehut/paste.nix
-@@ -1,8 +1,9 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- let
-   cfg = config.services.sourcehut;
-+  opt = options.services.sourcehut;
-   cfgIni = cfg.settings;
-   scfg = cfg.paste;
-   iniKey = "paste.sr.ht";
-@@ -39,6 +40,7 @@ in
-     statePath = mkOption {
-       type = types.path;
-       default = "${cfg.statePath}/pastesrht";
-+      defaultText = literalExpression ''"''${config.${opt.statePath}}/pastesrht"'';
-       description = ''
-         State path for pastesrht.sr.ht.
-       '';
-diff --git a/nixos/modules/services/misc/sourcehut/todo.nix b/nixos/modules/services/misc/sourcehut/todo.nix
-index aec773b06692..262fa48f59d4 100644
---- a/nixos/modules/services/misc/sourcehut/todo.nix
-+++ b/nixos/modules/services/misc/sourcehut/todo.nix
-@@ -1,8 +1,9 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- let
-   cfg = config.services.sourcehut;
-+  opt = options.services.sourcehut;
-   cfgIni = cfg.settings;
-   scfg = cfg.todo;
-   iniKey = "todo.sr.ht";
-@@ -39,6 +40,7 @@ in
-     statePath = mkOption {
-       type = types.path;
-       default = "${cfg.statePath}/todosrht";
-+      defaultText = literalExpression ''"''${config.${opt.statePath}}/todosrht"'';
-       description = ''
-         State path for todo.sr.ht.
-       '';
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index 5067047e9690..81fca33f5fec 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -404,6 +404,7 @@ in {
-       path = mkOption {
-         description = "Database path.";
-         default = "${cfg.dataDir}/data/grafana.db";
-+        defaultText = literalExpression ''"''${config.${opt.dataDir}}/data/grafana.db"'';
-         type = types.path;
-       };
- 
-diff --git a/nixos/modules/services/monitoring/graphite.nix b/nixos/modules/services/monitoring/graphite.nix
-index 4690a252c925..feb952324d44 100644
---- a/nixos/modules/services/monitoring/graphite.nix
-+++ b/nixos/modules/services/monitoring/graphite.nix
-@@ -1,9 +1,10 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- 
- let
-   cfg = config.services.graphite;
-+  opt = options.services.graphite;
-   writeTextOrNull = f: t: mapNullable (pkgs.writeTextDir f) t;
- 
-   dataDir = cfg.dataDir;
-@@ -312,12 +313,14 @@ in {
- 
-       seyrenUrl = mkOption {
-         default = "http://localhost:${toString cfg.seyren.port}/";
-+        defaultText = literalExpression ''"http://localhost:''${toString config.${opt.seyren.port}}/"'';
-         description = "Host where seyren is accessible.";
-         type = types.str;
-       };
- 
-       graphiteUrl = mkOption {
-         default = "http://${cfg.web.listenAddress}:${toString cfg.web.port}";
-+        defaultText = literalExpression ''"http://''${config.${opt.web.listenAddress}}:''${toString config.${opt.web.port}}"'';
-         description = "Host where graphite service runs.";
-         type = types.str;
-       };
-diff --git a/nixos/modules/services/security/privacyidea.nix b/nixos/modules/services/security/privacyidea.nix
-index 05f4995cc416..dacbffec04e0 100644
---- a/nixos/modules/services/security/privacyidea.nix
-+++ b/nixos/modules/services/security/privacyidea.nix
-@@ -1,9 +1,10 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- 
- let
-   cfg = config.services.privacyidea;
-+  opt = options.services.privacyidea;
- 
-   uwsgi = pkgs.uwsgi.override { plugins = [ "python3" ]; };
-   python = uwsgi.python3;
-@@ -112,6 +113,7 @@ in
-       encFile = mkOption {
-         type = types.str;
-         default = "${cfg.stateDir}/enckey";
-+        defaultText = literalExpression ''"''${config.${opt.stateDir}}/enckey"'';
+         default = {};
          description = ''
-           This is used to encrypt the token data and token passwords
-         '';
-@@ -120,6 +122,7 @@ in
-       auditKeyPrivate = mkOption {
-         type = types.str;
-         default = "${cfg.stateDir}/private.pem";
-+        defaultText = literalExpression ''"''${config.${opt.stateDir}}/private.pem"'';
-         description = ''
-           Private Key for signing the audit log.
-         '';
-@@ -128,6 +131,7 @@ in
-       auditKeyPublic = mkOption {
-         type = types.str;
-         default = "${cfg.stateDir}/public.pem";
-+        defaultText = literalExpression ''"''${config.${opt.stateDir}}/public.pem"'';
-         description = ''
-           Public key for checking signatures of the audit log.
-         '';
-diff --git a/nixos/modules/services/torrent/peerflix.nix b/nixos/modules/services/torrent/peerflix.nix
-index 3e5f80960dc7..821c829f6b4a 100644
---- a/nixos/modules/services/torrent/peerflix.nix
-+++ b/nixos/modules/services/torrent/peerflix.nix
-@@ -1,9 +1,10 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, options, pkgs, ... }:
- 
- with lib;
- 
- let
-   cfg = config.services.peerflix;
-+  opt = options.services.peerflix;
- 
-   configFile = pkgs.writeText "peerflix-config.json" ''
-     {
-@@ -32,6 +33,7 @@ in {
-     downloadDir = mkOption {
-       description = "Peerflix temporary download directory.";
-       default = "${cfg.stateDir}/torrents";
-+      defaultText = literalExpression ''"''${config.${opt.stateDir}}/torrents"'';
-       type = types.path;
-     };
-   };
-diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
-index dd7df623c739..759dcfe2e6c5 100644
---- a/nixos/modules/services/torrent/rtorrent.nix
-+++ b/nixos/modules/services/torrent/rtorrent.nix
+diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
+index dbd4b1cefef1..b40e20bcd357 100644
+--- a/nixos/modules/services/x11/picom.nix
++++ b/nixos/modules/services/x11/picom.nix
 @@ -1,10 +1,11 @@
--{ config, pkgs, lib, ... }:
-+{ config, options, pkgs, lib, ... }:
+-{ config, lib, pkgs, ... }:
++{ config, lib, options, pkgs, ... }:
  
  with lib;
  
  let
  
-   cfg = config.services.rtorrent;
-+  opt = options.services.rtorrent;
+   cfg = config.services.picom;
++  opt = options.services.picom;
  
- in {
-   options.services.rtorrent = {
-@@ -21,6 +22,7 @@ in {
-     downloadDir = mkOption {
-       type = types.str;
-       default = "${cfg.dataDir}/download";
-+      defaultText = literalExpression ''"''${config.${opt.dataDir}}/download"'';
+   pairOf = x: with types;
+     addCheck (listOf x) (y: length y == 2)
+@@ -178,7 +179,16 @@ in {
+ 
+     wintypes = mkOption {
+       type = types.attrs;
+-      default = { popup_menu = { opacity = cfg.menuOpacity; }; dropdown_menu = { opacity = cfg.menuOpacity; }; };
++      default = {
++        popup_menu = { opacity = cfg.menuOpacity; };
++        dropdown_menu = { opacity = cfg.menuOpacity; };
++      };
++      defaultText = literalExpression ''
++        {
++          popup_menu = { opacity = config.${opt.menuOpacity}; };
++          dropdown_menu = { opacity = config.${opt.menuOpacity}; };
++        }
++      '';
+       example = {};
        description = ''
-         Where to put downloaded files.
-       '';
-diff --git a/nixos/modules/services/video/unifi-video.nix b/nixos/modules/services/video/unifi-video.nix
-index 17971b23db82..43208a9fe4cf 100644
---- a/nixos/modules/services/video/unifi-video.nix
-+++ b/nixos/modules/services/video/unifi-video.nix
-@@ -1,7 +1,8 @@
--{ config, lib, pkgs, utils, ... }:
-+{ config, lib, options, pkgs, utils, ... }:
- with lib;
+         Rules for specific window types.
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 49901cda848d..3d1fa793eb37 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -6,6 +6,7 @@ with utils;
  let
-   cfg = config.services.unifi-video;
-+  opt = options.services.unifi-video;
-   mainClass = "com.ubnt.airvision.Main";
-   cmd = ''
-     ${pkgs.jsvc}/bin/jsvc \
-@@ -164,6 +165,7 @@ in
-       pidFile = mkOption {
-         type = types.path;
-         default = "${cfg.dataDir}/unifi-video.pid";
-+        defaultText = literalExpression ''"''${config.${opt.dataDir}}/unifi-video.pid"'';
-         description = "Location of unifi-video pid file.";
-       };
  
+   cfg = config.networking;
++  opt = options.networking;
+   interfaces = attrValues cfg.interfaces;
+   hasVirtuals = any (i: i.virtual) interfaces;
+   hasSits = cfg.sits != { };
+@@ -1169,6 +1170,9 @@ in
+ 
+     networking.tempAddresses = mkOption {
+       default = if cfg.enableIPv6 then "default" else "disabled";
++      defaultText = literalExpression ''
++        if ''${config.${opt.enableIPv6}} then "default" else "disabled"
++      '';
+       type = types.enum (lib.attrNames tempaddrValues);
+       description = ''
+         Whether to enable IPv6 Privacy Extensions for interfaces not
