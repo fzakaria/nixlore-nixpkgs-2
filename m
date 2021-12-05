@@ -1,40 +1,52 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc/manual/release-notes/rl-2111: add prometheus-smartctl-exporter
-Date: Sun, 05 Dec 2021 02:10:46 +0000
-Message-ID: <148659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc/manual/release-notes/rl-2111: add prometheus-smartctl-exporter
+Date: Sun, 05 Dec 2021 02:10:47 +0000
+Message-ID: <148659.patch.68dc5484e951@nixpkgs.nixlore.dev>
+In-Reply-To: <148659@nixpkgs.nixlore.dev>
+References: <148659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148659/commits/68dc5484e9515d0e349677a1347fede62418c67b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add release notes entry for #147056.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148659
-base-commit: 0c008f9c0d081036e7237983c1cd91a539fd2ead
+ .../doc/manual/from_md/release-notes/rl-2111.section.xml | 9 +++++++++
+ nixos/doc/manual/release-notes/rl-2111.section.md        | 2 ++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 96cb5187889f..6b706e4aeaa1 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -524,6 +524,15 @@
+           <link linkend="opt-services.ananicy.enable">services.ananicy</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://github.com/prometheus-community/smartctl_exporter">smartctl_exporter</link>,
++          a Prometheus exporter for
++          <link xlink:href="https://en.wikipedia.org/wiki/S.M.A.R.T.">S.M.A.R.T.</link>
++          data. Available as
++          <link xlink:href="options.html#opt-services.prometheus.exporters.smartctl.enable">services.prometheus.exporters.smartctl</link>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-21.11-incompatibilities">
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 584bde952a2a..48adc4ad33cb 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -147,6 +147,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - Auto nice daemons [ananicy](https://github.com/Nefelim4ag/Ananicy) and [ananicy-cpp](https://gitlab.com/ananicy-cpp/ananicy-cpp/). Available as [services.ananicy](#opt-services.ananicy.enable).
+ 
++- [smartctl_exporter](https://github.com/prometheus-community/smartctl_exporter), a Prometheus exporter for [S.M.A.R.T.](https://en.wikipedia.org/wiki/S.M.A.R.T.) data. Available as [services.prometheus.exporters.smartctl](options.html#opt-services.prometheus.exporters.smartctl.enable).
++
+ ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
+ 
+ - The NixOS VM test framework, `pkgs.nixosTest`/`make-test-python.nix`, now requires detaching commands such as `succeed("foo &")` and `succeed("foo | xclip -i")` to close stdout.
