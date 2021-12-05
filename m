@@ -1,66 +1,41 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonixd: init at 0.14.0
-Date: Sun, 05 Dec 2021 14:30:08 +0000
-Message-ID: <148714.patch.b2116b65610d@nixpkgs.nixlore.dev>
-In-Reply-To: <148714@nixpkgs.nixlore.dev>
-References: <148714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-container: add containers.<name>.overlayMounts
+Date: Sun, 05 Dec 2021 14:32:09 +0000
+Message-ID: <148715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148714/commits/b2116b65610d1ca1c53237293305ceec446773ae
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148715
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sonixd/default.nix | 27 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/audio/sonixd/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/sonixd/default.nix b/pkgs/applications/audio/sonixd/default.nix
-new file mode 100644
-index 000000000000..151d3e392e44
---- /dev/null
-+++ b/pkgs/applications/audio/sonixd/default.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, fetchurl
-+, appimageTools
-+}:
-+
-+appimageTools.wrapType2 rec {
-+  pname = "sonixd";
-+  version = "0.14.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/jeffvli/sonixd/releases/download/v${version}/Sonixd-${version}-linux-x86_64.AppImage";
-+    sha256 = "sha256-q+26Ut5wN9gFDBdqirR+he/ppu/b1wiqq23WkcRAQd4=";
-+  };
-+
-+  extraInstallCommands = ''
-+    mv $out/bin/sonixd-${version} $out/bin/sonixd
-+  '';
-+
-+  meta = with lib; {
-+    description = "Full-featured Subsonic/Jellyfin compatible desktop music player";
-+    homepage = "https://github.com/jeffvli/sonixd";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ onny ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d7838db410f1..ec3169447da6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25882,6 +25882,8 @@ with pkgs;
- 
-   singularity = callPackage ../applications/virtualization/singularity { };
- 
-+  sonixd = callPackage ../applications/audio/sonixd { };
-+
-   spectmorph = callPackage ../applications/audio/spectmorph { };
- 
-   smallwm = callPackage ../applications/window-managers/smallwm { };
+Add option for systemd-nspawn [--overlay[-ro]=](https://www.freedesktop.org/software/systemd/man/systemd-nspawn.html#--overlay=).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148715
+base-commit: 639295b1f6dc159631e7dec5a0b926ec2a2fdf9c
