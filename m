@@ -1,169 +1,39 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coreboot-toolchain: refactor the package set structure
-Date: Sun, 05 Dec 2021 04:49:50 +0000
-Message-ID: <148665.patch.6fd68dddc629@nixpkgs.nixlore.dev>
-In-Reply-To: <148665@nixpkgs.nixlore.dev>
-References: <148665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wezterm: 20210814-124438-54e29167 -> 20211204-082213-a66c61ee9
+Date: Sun, 05 Dec 2021 04:53:27 +0000
+Message-ID: <148666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148665/commits/6fd68dddc6292ad1f0547d0450555c2ce811e94d
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148666
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously we were unable to override individual attributes within the
-coreboot-toolchain packageset. By using callPackage on each of the
-attributes individually we retain the ability to call the override
-function to inject custom dependencies into the build.
+###### Motivation for this change
 
-(cherry picked from commit 3cd5413447d006489000dc20d2be7a758f95f363)
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tools/misc/coreboot-toolchain/default.nix | 131 +++++++++---------
- 1 file changed, 68 insertions(+), 63 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-index a9d8ab302ea4..d746a6d1ff33 100644
---- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-+++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-@@ -1,72 +1,77 @@
--{ bison
--, callPackage
--, curl
--, fetchgit
--, flex
--, getopt
--, git
--, gnat11
--, lib
--, perl
--, stdenvNoCC
--, zlib
--}:
--
-+{ lib, callPackage }:
- let
--  common = arch: stdenvNoCC.mkDerivation rec {
--    pname = "coreboot-toolchain-${arch}";
--    version = "4.15";
-+  common = arch: callPackage (
-+    { bison
-+    , callPackage
-+    , curl
-+    , fetchgit
-+    , flex
-+    , getopt
-+    , git
-+    , gnat11
-+    , lib
-+    , perl
-+    , stdenvNoCC
-+    , zlib
-+    }:
- 
--    src = fetchgit {
--      url = "https://review.coreboot.org/coreboot";
--      rev = version;
--      sha256 = "1qsb2ca22h5f0iwc254qsfm7qcn8967ir8aybdxa1pakgmnfsyp9";
--      fetchSubmodules = false;
--      leaveDotGit = true;
--      postFetch = ''
--        patchShebangs $out/util/crossgcc/buildgcc
--        PATH=${lib.makeBinPath [ getopt ]}:$PATH $out/util/crossgcc/buildgcc -W > $out/.crossgcc_version
--        rm -rf $out/.git
--      '';
--    };
-+    stdenvNoCC.mkDerivation rec {
-+      pname = "coreboot-toolchain-${arch}";
-+      version = "4.15";
-+
-+      src = fetchgit {
-+        url = "https://review.coreboot.org/coreboot";
-+        rev = version;
-+        sha256 = "1qsb2ca22h5f0iwc254qsfm7qcn8967ir8aybdxa1pakgmnfsyp9";
-+        fetchSubmodules = false;
-+        leaveDotGit = true;
-+        postFetch = ''
-+          patchShebangs $out/util/crossgcc/buildgcc
-+          PATH=${lib.makeBinPath [ getopt ]}:$PATH $out/util/crossgcc/buildgcc -W > $out/.crossgcc_version
-+          rm -rf $out/.git
-+        '';
-+      };
- 
--    nativeBuildInputs = [ bison curl git perl ];
--    buildInputs = [ flex gnat11 zlib ];
-+      nativeBuildInputs = [ bison curl git perl ];
-+      buildInputs = [ flex gnat11 zlib ];
- 
--    enableParallelBuilding = true;
--    dontConfigure = true;
--    dontInstall = true;
-+      enableParallelBuilding = true;
-+      dontConfigure = true;
-+      dontInstall = true;
- 
--    postPatch = ''
--      mkdir -p util/crossgcc/tarballs
-+      postPatch = ''
-+        mkdir -p util/crossgcc/tarballs
- 
--      ${lib.concatMapStringsSep "\n" (
--        file: "ln -s ${file.archive} util/crossgcc/tarballs/${file.name}"
--        ) (callPackage ./stable.nix { })
--      }
-+        ${lib.concatMapStringsSep "\n" (
-+          file: "ln -s ${file.archive} util/crossgcc/tarballs/${file.name}"
-+          ) (callPackage ./stable.nix { })
-+        }
- 
--      patchShebangs util/genbuild_h/genbuild_h.sh
--    '';
-+        patchShebangs util/genbuild_h/genbuild_h.sh
-+      '';
-+
-+      buildPhase = ''
-+        export CROSSGCC_VERSION=$(cat .crossgcc_version)
-+        make crossgcc-${arch} CPUS=$NIX_BUILD_CORES DEST=$out
-+      '';
- 
--    buildPhase = ''
--      export CROSSGCC_VERSION=$(cat .crossgcc_version)
--      make crossgcc-${arch} CPUS=$NIX_BUILD_CORES DEST=$out
--    '';
-+      meta = with lib; {
-+        homepage = "https://www.coreboot.org";
-+        description = "coreboot toolchain for ${arch} targets";
-+        license = with licenses; [ bsd2 bsd3 gpl2 lgpl2Plus gpl3Plus ];
-+        maintainers = with maintainers; [ felixsinger ];
-+        platforms = platforms.linux;
-+      };
-+    }
-+  );
-+in
- 
--    meta = with lib; {
--      homepage = "https://www.coreboot.org";
--      description = "coreboot toolchain for ${arch} targets";
--      license = with licenses; [ bsd2 bsd3 gpl2 lgpl2Plus gpl3Plus ];
--      maintainers = with maintainers; [ felixsinger ];
--      platforms = platforms.linux;
--    };
--  };
--in {
--  i386 = common "i386";
--  x86_64 = common "x64";
--  arm = common "arm";
--  aarch64 = common "aarch64";
--  riscv = common "riscv";
--  ppc64 = common "ppc64";
--  nds32le = common "nds32le";
--}
-+lib.listToAttrs (map (arch: lib.nameValuePair arch (common arch {})) [
-+  "i386"
-+  "x64"
-+  "arm"
-+  "aarch64"
-+  "riscv"
-+  "ppc64"
-+  "nds32le"
-+])
+GitHub: https://github.com/NixOS/nixpkgs/pull/148666
+base-commit: 6fb4ff8730874116dbf59fba6d9654330b7b2d97
