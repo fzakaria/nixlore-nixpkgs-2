@@ -1,40 +1,28 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.markdown: 3.3.5 -> 3.3.6
-Date: Sun, 05 Dec 2021 18:50:53 +0000
-Message-ID: <148767.patch.bb59b45f6b28@nixpkgs.nixlore.dev>
-In-Reply-To: <148767@nixpkgs.nixlore.dev>
-References: <148767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] zigbee2mqtt: 1.16.2 -> 1.22.1
+Date: Sun, 05 Dec 2021 18:56:05 +0000
+Message-ID: <148752.rc762601291@nixpkgs.nixlore.dev>
+In-Reply-To: <148752.patch.f277b0945ea9@nixpkgs.nixlore.dev>
+References: <148752@nixpkgs.nixlore.dev> <148752.patch.f277b0945ea9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148767/commits/bb59b45f6b28f1d9dfa632fb1e4070ebd4089d39
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148752#discussion_r762601291
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Python-Markdown/markdown/blob/3.3.6/docs/change_log/index.md
----
- pkgs/development/python-modules/markdown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
+> @@ -1,22 +1,24 @@
+> -{ pkgs, stdenv, dataDir ? "/opt/zigbee2mqtt/data", nixosTests }:
+> +{ pkgs, stdenv, nixosTests }:
+>  let
+>    package = (import ./node.nix { inherit pkgs; inherit (stdenv.hostPlatform) system; }).package;
+>  in
+>  package.override rec {
+> -  # don't upgrade! Newer versions cause stack overflows and fail trunk-combined
+> -  # see https://github.com/NixOS/nixpkgs/pull/118400
 
-diff --git a/pkgs/development/python-modules/markdown/default.nix b/pkgs/development/python-modules/markdown/default.nix
-index 83a4f224f2fb..2c91e46d13d1 100644
---- a/pkgs/development/python-modules/markdown/default.nix
-+++ b/pkgs/development/python-modules/markdown/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "markdown";
--  version = "3.3.5";
-+  version = "3.3.6";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     pname = "Markdown";
-     inherit version;
--    sha256 = "sha256-JulUa/vN5fzQcr2PYSycG24md8uKrb32UgZnT0bd4Gk=";
-+    sha256 = "sha256-dt+K4yKU7Dnc+JNAOCiC36Epdfh/RcPtHs2x6M78cAY=";
-   };
- 
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.10") [
+> 1.1M	/nix/store/7nfnhncviphpls8yxix5d2xi2swa9hyi-zigbee2mqtt-1.22.1.drv
+
+down from 4.5M
