@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Tuxedo Control Center
-Date: Sun, 05 Dec 2021 05:39:26 +0000
-Message-ID: <135841.rc762513625@nixpkgs.nixlore.dev>
-In-Reply-To: <135841@nixpkgs.nixlore.dev>
-References: <135841@nixpkgs.nixlore.dev>
+Subject: Re: DNS responses are cached
+Date: Sun, 05 Dec 2021 08:55:31 +0000
+Message-ID: <135888.c986190541@nixpkgs.nixlore.dev>
+In-Reply-To: <135888@nixpkgs.nixlore.dev>
+References: <135888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135841#discussion_r762513625
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135888#issuecomment-986190541
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tuxedo-control-center/README.md b/pkgs/os-specific/linux/tuxedo-control-center/README.md
-> @@ -0,0 +1,6 @@
-> +# How to update
-> +
-> +1. Bump the version of `tuxedo-control-center` in [packages.json](./packages.json) to the latest on [tuxedocomputers/tuxedo-control-center](https://github.com/tuxedocomputers/tuxedo-control-center)
-> +2. Run `generate-dependencies.sh`
-> +3. Set the version in [default.nix](./default.nix). (Version can be found in [tuxedocomputers/tuxedo-control-center/package.json](https://github.com/tuxedocomputers/tuxedo-control-center/blob/master/package.json))
-> +4. Build and test
-
-Maybe move this inline next to version so that reviewer also see it.
+From my perspective (I'm interested in the `negative-time-to-live` case) this looks like it doesn't differentiate between SERVFAIL and NXDOMAIN.
