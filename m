@@ -1,24 +1,27 @@
 From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Tuxedo Control Center
-Date: Sun, 05 Dec 2021 11:02:38 +0000
-Message-ID: <135841.rc762545224@nixpkgs.nixlore.dev>
-In-Reply-To: <135841.rc762513625@nixpkgs.nixlore.dev>
-References: <135841@nixpkgs.nixlore.dev> <135841.rc762513625@nixpkgs.nixlore.dev>
+Date: Sun, 05 Dec 2021 11:02:46 +0000
+Message-ID: <135841.rc762545243@nixpkgs.nixlore.dev>
+In-Reply-To: <135841.rc762513604@nixpkgs.nixlore.dev>
+References: <135841@nixpkgs.nixlore.dev> <135841.rc762513604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135841#discussion_r762545224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135841#discussion_r762545243
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tuxedo-control-center/README.md b/pkgs/os-specific/linux/tuxedo-control-center/README.md
-> @@ -0,0 +1,6 @@
-> +# How to update
+> diff --git a/pkgs/os-specific/linux/tuxedo-control-center/default.nix b/pkgs/os-specific/linux/tuxedo-control-center/default.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +    # Angular prompts for analytics, which in turn fails the build.
+> +    #
+> +    # We can disable analytics using false or empty string
+> +    # (See https://github.com/angular/angular-cli/blob/1a39c5202a6fe159f8d7db85a1c186176240e437/packages/angular/cli/models/analytics.ts#L506)
+> +    NG_CLI_ANALYTICS="false";
+> +  };
 > +
-> +1. Bump the version of `tuxedo-control-center` in [packages.json](./packages.json) to the latest on [tuxedocomputers/tuxedo-control-center](https://github.com/tuxedocomputers/tuxedo-control-center)
-> +2. Run `generate-dependencies.sh`
-> +3. Set the version in [default.nix](./default.nix). (Version can be found in [tuxedocomputers/tuxedo-control-center/package.json](https://github.com/tuxedocomputers/tuxedo-control-center/blob/master/package.json))
-> +4. Build and test
+> +  desktopItem = makeDesktopItem {
 
 Done.
