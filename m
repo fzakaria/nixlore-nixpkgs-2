@@ -1,47 +1,20 @@
-From: "Dmitry Bogatov" <git#v1@kaction.cc>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] util-linux: add withPAM boolean flag
-Date: Sun, 05 Dec 2021 14:41:03 +0000
-Message-ID: <148717.patch.9d10b8a3d531@nixpkgs.nixlore.dev>
-In-Reply-To: <148717@nixpkgs.nixlore.dev>
-References: <148717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] exiv2: 0.27.4 -> 0.27.5
+Date: Sun, 05 Dec 2021 14:53:12 +0000
+Message-ID: <148718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148717/commits/9d10b8a3d531238163c4d4c75091061ee7781dc0
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148718
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it explicit that pam dependency is optional.
----
- pkgs/os-specific/linux/util-linux/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.05`, triggered by a label in #143649.
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index b3536e038f0b..d875423f4346 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -1,10 +1,11 @@
- { lib, stdenv, fetchurl, pkg-config, zlib, shadow, libcap_ng
--, ncurses ? null, pam, systemd ? null
-+, ncurses ? null, pam, withPAM ? true, systemd ? null
- , nlsSupport ? true
- , audit ? null
- }:
- 
--assert stdenv.hostPlatform.isStatic -> audit != null;
-+assert withPAM -> pam != null;
-+assert (withPAM && stdenv.hostPlatform.isStatic) -> audit != null;
- 
- stdenv.mkDerivation rec {
-   pname = "util-linux";
-@@ -59,7 +60,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs =
--    [ zlib pam libcap_ng ]
-+    [ zlib libcap_ng ]
-+    ++ lib.optional withPAM pam
-     ++ lib.filter (p: p != null) [ ncurses systemd ]
-     # not sure how util-linux is linking with linux-pam,
-     # probably just with a simplistic -lpam.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148718
+base-commit: 87cfc98a551a69eafd4bf568f950137b8d2d5876
