@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] air: 1.27.3 -> 1.27.8
-Date: Sun, 05 Dec 2021 19:03:53 +0000
-Message-ID: <148750.merged.1638731033@nixpkgs.nixlore.dev>
-In-Reply-To: <148750@nixpkgs.nixlore.dev>
-References: <148750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: 2.0.0 -> 2.1.0
+Date: Sun, 05 Dec 2021 19:04:21 +0000
+Message-ID: <148746.merged.1638731061@nixpkgs.nixlore.dev>
+In-Reply-To: <148746@nixpkgs.nixlore.dev>
+References: <148746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148746
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d4e664e7430ac0b44c6b7318ee3c17ff84b5b06.
+Merged into master as 8fbf28cbd9618a8ffad86c4b71ab83d0734c6abf.
