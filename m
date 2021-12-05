@@ -1,41 +1,31 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] treewide: more defaultText for options
-Date: Sun, 05 Dec 2021 22:23:54 +0000
-Message-ID: <148785@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] nixos/modules: Allow options to be coerced to a string for convenience
+Date: Sun, 05 Dec 2021 22:23:55 +0000
+Message-ID: <148785.patch.6d80d3c964e7@nixpkgs.nixlore.dev>
+In-Reply-To: <148785@nixpkgs.nixlore.dev>
+References: <148785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785/commits/6d80d3c964e7863a42ed3ce95b4917801ed7e7ea
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-like #147441, but handles the bits that are more complicated than copying an expression and surrounding it with quotes.
-
-just this PR alone seems to speed up the docs build by about 15%, which makes for a ~3% improvement on nixos-rebuild on our machine.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148785
-base-commit: b121d01d2918a51d8a8f8146559f172b812e4ec3
+ lib/modules.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 2468b6fbdd22..cac17a713808 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -587,6 +587,8 @@ rec {
+         definitions = map (def: def.value) res.defsFinal;
+         files = map (def: def.file) res.defsFinal;
+         inherit (res) isDefined;
++        # This allows options to be correctly displayed using `${options.path.to.it}`
++        __toString = _: showOption loc;
+       };
+ 
+   # Merge definitions of a value of a given type.
