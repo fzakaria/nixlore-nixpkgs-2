@@ -1,22 +1,25 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network: add gre virtual interfaces
-Date: Sun, 05 Dec 2021 15:52:11 +0000
-Message-ID: <148637.c986254289@nixpkgs.nixlore.dev>
-In-Reply-To: <148637@nixpkgs.nixlore.dev>
-References: <148637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tcptrack: fix build on ncurses-6.3
+Date: Sun, 05 Dec 2021 15:59:38 +0000
+Message-ID: <148726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148637#issuecomment-986254289
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148726
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this also needs to be added to the networkd backend and tested for both backends
+Without the change the build fails on ncurses-6.3 as:
 
-Added systemd back-end and tested with both.  Some small changes I've made atop of your comments:
+    TextUI.cc: In member function 'void TextUI::drawui()':
+    TextUI.cc:312:34: error: format '%d' expects argument of type 'int',
+     but argument 2 has type 'time_t' {aka 'long int'} [-Werror=format]
+      312 |                         printw("%ds",ic->getIdleSeconds());
+          |                                 ~^   ~~~~~~~~~~~~~~~~~~~~
+          |                                  int                   time_t {aka long int}
+          |                                 %ld
 
- - I've renamed `gretun` to `gre`.  This is consistent with how other tools call this mode and it claens up the code from translating `gretun` -> `gre`.
- - I'm using `hasPrefix "gre"` to check whether the virtual type is GRE.
-
-Still **todo**: Add interface bind option.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148726
+base-commit: 76b2fabd0ab71a474da0733a3d1f31d1a91325ec
