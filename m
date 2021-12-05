@@ -1,47 +1,33 @@
 From: "Simon Weber" <sweber2342@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixos/zigbee2mqtt: no longer pass dataDir to package
-Date: Sun, 05 Dec 2021 18:02:03 +0000
-Message-ID: <148752.patch.200c36255fd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] zigbee2mqtt: remove upgrade warning
+Date: Sun, 05 Dec 2021 18:02:04 +0000
+Message-ID: <148752.patch.f277b0945ea9@nixpkgs.nixlore.dev>
 In-Reply-To: <148752@nixpkgs.nixlore.dev>
 References: <148752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148752/commits/200c36255fd7acbb135e64009adb481c0467520e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148752/commits/f277b0945ea9c7759d222148e360532d253d2d46
 X-GitHub-Login: sweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+the problem, which caused the large derivation size was fixed
+https://github.com/NixOS/nixpkgs/pull/142319
 ---
- nixos/modules/services/misc/zigbee2mqtt.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ pkgs/servers/zigbee2mqtt/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/zigbee2mqtt.nix b/nixos/modules/services/misc/zigbee2mqtt.nix
-index b378d9f362fe..94b68a13beac 100644
---- a/nixos/modules/services/misc/zigbee2mqtt.nix
-+++ b/nixos/modules/services/misc/zigbee2mqtt.nix
-@@ -22,13 +22,9 @@ in
+diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
+index 33c7afb01971..379b5368a642 100644
+--- a/pkgs/servers/zigbee2mqtt/default.nix
++++ b/pkgs/servers/zigbee2mqtt/default.nix
+@@ -3,8 +3,6 @@ let
+   package = (import ./node.nix { inherit pkgs; inherit (stdenv.hostPlatform) system; }).package;
+ in
+ package.override rec {
+-  # don't upgrade! Newer versions cause stack overflows and fail trunk-combined
+-  # see https://github.com/NixOS/nixpkgs/pull/118400
+   version = "1.22.1";
+   reconstructLock = true;
  
-     package = mkOption {
-       description = "Zigbee2mqtt package to use";
--      default = pkgs.zigbee2mqtt.override {
--        dataDir = cfg.dataDir;
--      };
-+      default = pkgs.zigbee2mqtt;
-       defaultText = literalExpression ''
--        pkgs.zigbee2mqtt {
--          dataDir = services.zigbee2mqtt.dataDir
--        }
-+        pkgs.zigbee2mqtt
-       '';
-       type = types.package;
-     };
-@@ -41,7 +37,7 @@ in
- 
-     settings = mkOption {
-       type = format.type;
--      default = {};
-+      default = { };
-       example = literalExpression ''
-         {
-           homeassistant = config.services.home-assistant.enable;
