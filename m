@@ -1,15 +1,16 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A list of packages that grep for "python2"
-Date: Sun, 05 Dec 2021 21:37:22 +0000
-Message-ID: <148779.c986304766@nixpkgs.nixlore.dev>
-In-Reply-To: <148779@nixpkgs.nixlore.dev>
-References: <148779@nixpkgs.nixlore.dev>
+Subject: git-annex broken in master
+Date: Sun, 05 Dec 2021 21:38:03 +0000
+Message-ID: <148780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148779#issuecomment-986304766
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148780
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aaand some more (I'm really sorry if I screw some up, GitHub is so stupid): @leenaars @bendlas @cillianderoiste @zraexy @peterhoeg @jbedo @Twey @KoviRobi @danbst @marsam @ivan @viric @astsmtl @dotlambda @danielfullmer @cpages @periklis @abathur @bluescreen303 @edwtjo @hrdinka @MP2E @thiagokokada @acowley @lovesegfault @sterfield @e-user @illustris @jbedo @Nadrieril @schneefux @TheBrainScrambler @alyssais @benwbooth @oxij @womfoo @chvp @kira-bruneau @magnetophon
+According to https://hydra.nixos.org/job/nixpkgs/trunk/git-annex.x86_64-linux, the build was broken 2 days ago when the test suite started failing. git-annex itself doesn't appear to have changed, so it's probably a side-effect of some other update.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148780
