@@ -1,43 +1,54 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-branchless: 0.3.7 -> 0.3.8
-Date: Sun, 05 Dec 2021 13:17:51 +0000
-Message-ID: <148707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-branchless: 0.3.7 -> 0.3.8
+Date: Sun, 05 Dec 2021 13:17:52 +0000
+Message-ID: <148707.patch.64fbdc2099e7@nixpkgs.nixlore.dev>
+In-Reply-To: <148707@nixpkgs.nixlore.dev>
+References: <148707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148707/commits/64fbdc2099e73b7a905245b1c28207419e0d46ee
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release: https://github.com/arxanas/git-branchless/releases/tag/v0.3.8
-
-There are two tests that are failing when run in the Nix sandbox. This problem is known upstream but since the cause is unknown there is no fix. Relevant disucssion: https://github.com/arxanas/git-branchless/pull/159#issuecomment-957179858
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148707
-base-commit: 5298c14546488f9082747e8210345511481f9ae2
+ .../git-and-tools/git-branchless/default.nix          | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix b/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix
+index 046fcc763411..9a4d3878e8af 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-branchless/default.nix
+@@ -15,16 +15,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "git-branchless";
+-  version = "0.3.7";
++  version = "0.3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "arxanas";
+     repo = "git-branchless";
+     rev = "v${version}";
+-    sha256 = "sha256-knRRjTjnhpedcQTVpJnBsrnaeRbjZ2i3aABeE0LrQ+c=";
++    sha256 = "sha256-eDVC1tvAkCioV0Mi5f/Qkc0MMTNaoFXuvWXpllZ7PgE=";
+   };
+ 
+-  cargoSha256 = "sha256-NyzsY5d4iC3zMSzmh9Qmd211oT6lmhUdvIfQdnzrtok=";
++  cargoSha256 = "sha256-wtG/WTmZ13jxIawI9j9QKQm7jPx5TUs7MjqX+lq/Vf0=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+@@ -42,6 +42,11 @@ rustPlatform.buildRustPackage rec {
+     export PATH_TO_GIT=${git}/bin/git
+     export GIT_EXEC_PATH=$(${git}/bin/git --exec-path)
+   '';
++  # FIXME: these tests deadlock when run in the Nix sandbox
++  checkFlags = [
++    "--skip=test_checkout_pty"
++    "--skip=test_next_ambiguous_interactive"
++  ];
+ 
+   meta = with lib; {
+     description = "A suite of tools to help you visualize, navigate, manipulate, and repair your commit history";
