@@ -1,156 +1,41 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gaia: Remove
-Date: Sun, 05 Dec 2021 22:18:48 +0000
-Message-ID: <148784.patch.3a188316e7ba@nixpkgs.nixlore.dev>
-In-Reply-To: <148784@nixpkgs.nixlore.dev>
-References: <148784@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] treewide: more defaultText for options
+Date: Sun, 05 Dec 2021 22:23:54 +0000
+Message-ID: <148785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148784/commits/3a188316e7ba9248ec9ab2bd7d5e632fb22654f4
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gaia/default.nix | 87 ---------------------
- pkgs/top-level/aliases.nix                  |  1 +
- pkgs/top-level/all-packages.nix             |  2 -
- pkgs/top-level/python2-packages.nix         |  5 --
- 4 files changed, 1 insertion(+), 94 deletions(-)
- delete mode 100644 pkgs/development/libraries/gaia/default.nix
+like #147441, but handles the bits that are more complicated than copying an expression and surrounding it with quotes.
 
-diff --git a/pkgs/development/libraries/gaia/default.nix b/pkgs/development/libraries/gaia/default.nix
-deleted file mode 100644
-index 47926e2ec0be..000000000000
---- a/pkgs/development/libraries/gaia/default.nix
-+++ /dev/null
-@@ -1,87 +0,0 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, libyaml
--, swig
--, eigen
--, pkg-config
--, python2
--, wafHook
--, makeWrapper
--, qt4
--, pythonPackages ? null
--, pythonSupport ? false
--# Default to false since it breaks the build, see https://github.com/MTG/gaia/issues/11
--, stlfacadeSupport ? false
--, assertsSupport ? true
--, cyclopsSupport ? true
--}:
--
--assert pythonSupport -> pythonPackages != null;
--
--stdenv.mkDerivation rec {
--  pname = "gaia";
--  version = "2.4.6";
--
--  src = fetchFromGitHub {
--    owner = "MTG";
--    repo = "gaia";
--    rev = "v${version}";
--    sha256 = "03vmdq7ca4f7zp2f4sxyqa8sdpdma3mn9fz4z7d93qryl0bhi7z3";
--  };
--
--  # Fix installation error when waf tries to put files in /etc/
--  prePatch = "" + lib.optionalString cyclopsSupport ''
--    substituteInPlace src/wscript \
--      --replace "/etc/cyclops" "$out/etc/cyclops" \
--      --replace "/etc/init.d" "$out/etc/init.d"
--  '';
--
--  nativeBuildInputs = [
--    pkg-config
--    python2 # For wafHook
--    swig
--    wafHook
--  ]
--    # The gaiafusion binary inside $out/bin needs a shebangs patch, and
--    # wrapping with the appropriate $PYTHONPATH
--    ++ lib.optionals (pythonSupport) [
--      pythonPackages.wrapPython
--    ]
--  ;
--
--  buildInputs = [
--    libyaml
--    eigen
--    qt4
--  ];
--
--  propagatedBuildInputs = []
--    ++ lib.optionals (pythonSupport) [
--      # This is not exactly specified in upstream's README but it's needed by the
--      # resulting $out/bin/gaiafusion script
--      pythonPackages.pyyaml
--    ]
--  ;
--
--  wafConfigureFlags = []
--    ++ lib.optionals (pythonSupport) [ "--with-python-bindings" ]
--    ++ lib.optionals (stlfacadeSupport) [ "--with-stlfacade" ]
--    ++ lib.optionals (assertsSupport) [ "--with-asserts" ]
--    ++ lib.optionals (cyclopsSupport) [ "--with-cyclops" ]
--  ;
--
--  postFixup = ""
--    + lib.optionalString pythonSupport ''
--      wrapPythonPrograms
--    ''
--  ;
--
--  meta = with lib; {
--    homepage = "https://github.com/MTG/gaia";
--    description = "General library to work with points in a semimetric space";
--    maintainers = with maintainers; [ doronbehar ];
--    platforms = platforms.x86; # upstream assume SSE2 / fails on ARM
--    license = licenses.agpl3;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c78e21192391..d8547b2c20b2 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -279,6 +279,7 @@ mapAliases ({
-   fuseki = apache-jena-fuseki; # added 2018-04-25
-   fwupdate = throw "fwupdate was merged into fwupd"; # added 2020-05-19
-   g4py = python3Packages.geant4; # added 2020-06-06
-+  gaia = throw "gaia has been removed because it seems abandoned upstream and uses no longer supported dependencies"; # added 2020-06-06
-   gdal_1_11 = throw "gdal_1_11 was removed. Use gdal instead."; # added 2021-04-03
-   gdb-multitarget = gdb; # added 2017-11-13
-   gdk_pixbuf = gdk-pixbuf; # added 2019-05-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7674300b4e59..f6d453eda4d4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1715,8 +1715,6 @@ with pkgs;
- 
-   genymotion = callPackage ../development/mobile/genymotion { };
- 
--  gaia = callPackage ../development/libraries/gaia { };
--
-   galene = callPackage ../servers/web-apps/galene {
-     buildGoModule = buildGo115Module;
-   };
-diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index d96d5a4252f7..ace11ce495ff 100644
---- a/pkgs/top-level/python2-packages.nix
-+++ b/pkgs/top-level/python2-packages.nix
-@@ -132,11 +132,6 @@ with self; with super; {
- 
-   gdcm = disabled super.gdcm;
- 
--  gaia = disabledIf (isPyPy || isPy3k) (toPythonModule (pkgs.gaia.override {
--    pythonPackages = self;
--    pythonSupport = true;
--  })); # gaia isn't supported with python3 and it's not available from pypi
--
-   geant4 = disabled super.geant4;
- 
-   geopy = callPackage ../development/python-modules/geopy/2.nix { };
+just this PR alone seems to speed up the docs build by about 15%, which makes for a ~3% improvement on nixos-rebuild on our machine.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148785
+base-commit: b121d01d2918a51d8a8f8146559f172b812e4ec3
