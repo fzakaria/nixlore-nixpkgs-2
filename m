@@ -1,43 +1,48 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spot: 0.2.0 -> 0.2.2
-Date: Sun, 05 Dec 2021 22:35:42 +0000
-Message-ID: <148787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spot: 0.2.0 -> 0.2.2
+Date: Sun, 05 Dec 2021 22:35:43 +0000
+Message-ID: <148787.patch.9b867fe9075e@nixpkgs.nixlore.dev>
+In-Reply-To: <148787@nixpkgs.nixlore.dev>
+References: <148787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148787/commits/9b867fe9075e13b957e3be6ab4a9f03a0ba24f5b
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/xou816/spot/releases/tag/0.2.2
 
 Notably, this fixes https://github.com/xou816/spot/issues/334 which was causing spot to fail to start on NixOS.
-
-###### Things done
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148787
-base-commit: 83c81e104525d215650d784169ff85afa6eaa247
+ pkgs/applications/audio/spot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/spot/default.nix b/pkgs/applications/audio/spot/default.nix
+index aa7a041f40c7..e17e85036949 100644
+--- a/pkgs/applications/audio/spot/default.nix
++++ b/pkgs/applications/audio/spot/default.nix
+@@ -21,19 +21,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "spot";
+-  version = "0.2.0";
++  version = "0.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "xou816";
+     repo = "spot";
+     rev = version;
+-    sha256 = "16pri0in514xzy21bsijyvyyjwa0f6lg4zyizmdcmcdw4glrs11m";
++    hash = "sha256-g0oVhlfez9i+Vv8lt/aNftCVqdgPMDySBBeLyOv7Zl8=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    sha256 = "1fvnidxh4rnkzqg3qjk3zlkp2d41qdamm0bfavk8jrazw8sgih84";
++    hash = "sha256-n10aYzkRqEe1h2WPAfARjH79Npvv+3fdX9jCtxv2a34=";
+   };
+ 
+   nativeBuildInputs = [
