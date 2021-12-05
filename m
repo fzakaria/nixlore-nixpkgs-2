@@ -1,22 +1,27 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "akkesm" <akkesm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] writers.makePythonWriter: disable flake8 checks for Python 2
-Date: Sun, 05 Dec 2021 09:01:09 +0000
-Message-ID: <148403.rc762531527@nixpkgs.nixlore.dev>
-In-Reply-To: <148403.rc762492479@nixpkgs.nixlore.dev>
-References: <148403@nixpkgs.nixlore.dev> <148403.rc762492479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passky-desktop: init at 5.0.0
+Date: Sun, 05 Dec 2021 09:07:15 +0000
+Message-ID: <148161.rc762532227@nixpkgs.nixlore.dev>
+In-Reply-To: <148161.rc762512380@nixpkgs.nixlore.dev>
+References: <148161@nixpkgs.nixlore.dev> <148161.rc762512380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148403#discussion_r762531527
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148161#discussion_r762532227
+X-GitHub-Login: akkesm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flake8/default.nix b/pkgs/development/python-modules/flake8/default.nix
-> @@ -51,6 +52,8 @@ buildPythonPackage rec {
->      pytestCheckHook
->    ];
->  
-> +  disabled = !isPy3k;
+> diff --git a/pkgs/applications/misc/passky-desktop/default.nix b/pkgs/applications/misc/passky-desktop/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +      sha256 = "19sy9y2bcxrf10ifszinh4yn32q3032h3d1qxm046zffzl069807";
+> +    };
+> +    x86_64-darwin = fetchurl {
+> +      url = "https://github.com/Rabbit-Company/Passky-Desktop/releases/download/v${version}/Passky-${version}.dmg";
+> +      sha256 = "sha256-lclJOaYe+2XeKhJb2WcOAzjBMzK3YEmlS4rXuRUJYU0=";
+> +    };
+> +  };
+> +  src = srcs.${stdenv.hostPlatform.system};
 
-Done, thx.
+Fixed.
