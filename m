@@ -1,37 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bitlist: 0.6.0 -> 0.6.1
-Date: Sun, 05 Dec 2021 08:45:27 +0000
-Message-ID: <148680.patch.1557d60eac3d@nixpkgs.nixlore.dev>
-In-Reply-To: <148680@nixpkgs.nixlore.dev>
-References: <148680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorandr: install zsh completions
+Date: Sun, 05 Dec 2021 08:48:38 +0000
+Message-ID: <148678.rc762530078@nixpkgs.nixlore.dev>
+In-Reply-To: <148678.patch.bdda2cca74af@nixpkgs.nixlore.dev>
+References: <148678@nixpkgs.nixlore.dev> <148678.patch.bdda2cca74af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148680/commits/1557d60eac3db1467b948ce3ada267f2a9493faf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148678#discussion_r762530078
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bitlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
+> @@ -23,7 +26,12 @@ stdenv.mkDerivation rec {
+>      runHook preInstall
+>      make install TARGETS='autorandr' PREFIX=$out
+>  
+> -    make install TARGETS='bash_completion' DESTDIR=$out/share/bash-completion/completions
 
-diff --git a/pkgs/development/python-modules/bitlist/default.nix b/pkgs/development/python-modules/bitlist/default.nix
-index f16a0195100e..09f7b43a6e76 100644
---- a/pkgs/development/python-modules/bitlist/default.nix
-+++ b/pkgs/development/python-modules/bitlist/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "bitlist";
--  version = "0.6.0";
-+  version = "0.6.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-LTrn+PCaqob0EGyyv1V1uCBeDQZvIYE1hNPqi4y/zfc=";
-+    sha256 = "sha256-PL1ZT1LJCTtUILwenfA6Xk59/LjFISPaCw3IhXFe72o=";
-   };
- 
-   propagatedBuildInputs = [
+I'm not sure if this is doing what's intended. Looking at the makefile I think this works by generating a path like ~`$out/share/bash-completion/completions//autorandr`
+
+From the makefile https://github.com/phillipberndt/autorandr/blob/1.11/Makefile#L55
+```
+install -D -m 644 contrib/bash_completion/autorandr ${DESTDIR}/${BASH_COMPLETIONS_DIR}/autorandr
+```
