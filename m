@@ -1,43 +1,53 @@
-From: "sjagoe" <sjagoe@users.noreply.github.com>
+From: "Simon Jagoe" <simon@simonjagoe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grin: 1.2.1 -> 1.3.0
-Date: Sun, 05 Dec 2021 22:51:49 +0000
-Message-ID: <148789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grin: 1.2.1 -> 1.3.0
+Date: Sun, 05 Dec 2021 22:51:50 +0000
+Message-ID: <148789.patch.84e6d5bb35be@nixpkgs.nixlore.dev>
+In-Reply-To: <148789@nixpkgs.nixlore.dev>
+References: <148789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148789/commits/84e6d5bb35bec966f556587927691f0026eca97b
 X-GitHub-Login: sjagoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#148779 cc @piegamesde .
-
-###### Motivation for this change
-
-Update `grin` to Python 3 compatible version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Update grin to Python 3 compatible version (#148779)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148789
-base-commit: 83c81e104525d215650d784169ff85afa6eaa247
+ pkgs/tools/text/grin/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/text/grin/default.nix b/pkgs/tools/text/grin/default.nix
+index ceeed3d6f76b..ffa80baf6eac 100644
+--- a/pkgs/tools/text/grin/default.nix
++++ b/pkgs/tools/text/grin/default.nix
+@@ -1,21 +1,21 @@
+-{ lib, fetchFromGitHub, python2Packages }:
++{ lib, fetchFromGitHub, python3Packages }:
+ 
+-python2Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "grin";
+-  version = "1.2.1";
++  version = "1.3.0";
+   namePrefix = "";
+ 
+   src = fetchFromGitHub {
+-    owner = "rkern";
++    owner = "matthew-brett";
+     repo = pname;
+-    rev = "8dd4b5309b3bc04fe9d3e71836420f7d8d4a293f";
+-    sha256 = "0vz2aahwdcy1296g4w3i79dkvmzk9jc2n2zmlcvlg5m3s6h7b6jd";
++    rev = "1.3.0";
++    sha256 = "057d05vzx4sf415vnh3qj2g351xhb3illjxjs9mdl3nsnb5r84kv";
+   };
+ 
+-  buildInputs = with python2Packages; [ nose ];
++  buildInputs = with python3Packages; [ nose ];
+ 
+   meta = {
+-    homepage = "https://github.com/rkern/grin";
++    homepage = "https://github.com/matthew-brett/grin";
+     description = "A grep program configured the way I like it";
+     platforms = lib.platforms.all;
+     maintainers = [ lib.maintainers.sjagoe ];
