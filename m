@@ -1,15 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx: Invalid `SystemCallFilter`
-Date: Sun, 05 Dec 2021 16:03:22 +0000
-Message-ID: <148009.c986256409@nixpkgs.nixlore.dev>
-In-Reply-To: <148009@nixpkgs.nixlore.dev>
-References: <148009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zigbee2mqtt: clean up & update script improvements
+Date: Sun, 05 Dec 2021 16:15:41 +0000
+Message-ID: <147792.c986258475@nixpkgs.nixlore.dev>
+In-Reply-To: <147792@nixpkgs.nixlore.dev>
+References: <147792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148009#issuecomment-986256409
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147792#issuecomment-986258475
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ajs124, what's the reason for prohibiting `mincore`? nginx is the only NixOS service where this syscall is explicitly excluded.
+It does error out like this, but check `git diff`. It does update version and hash.
