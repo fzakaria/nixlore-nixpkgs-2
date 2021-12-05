@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Audio seems to be disabled by default in Tor Browser
-Date: Sun, 21 Nov 2021 18:06:54 +0000
-Message-ID: <93316.closed.1637518014@nixpkgs.nixlore.dev>
-In-Reply-To: <93316@nixpkgs.nixlore.dev>
-References: <93316@nixpkgs.nixlore.dev>
+Subject: Re: RFP: matrix-dimension
+Date: Sun, 05 Dec 2021 22:41:23 +0000
+Message-ID: <93095.c986314290@nixpkgs.nixlore.dev>
+In-Reply-To: <93095@nixpkgs.nixlore.dev>
+References: <93095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93316
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93095#issuecomment-986314290
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We had this packaged for hackint a while ago, but not in a format that is upstreamable.
+
+https://github.com/andir/mirc/
+
+We were primarily interested in the IRC bridging flow, but that didn't pan out due to issues in dimension.
