@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kalendar: init at 0.3.1
-Date: Sun, 05 Dec 2021 01:09:27 +0000
-Message-ID: <148316.merged.1638666567@nixpkgs.nixlore.dev>
-In-Reply-To: <148316@nixpkgs.nixlore.dev>
-References: <148316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apk-tools: 2.12.7 -> 2.12.8
+Date: Sun, 05 Dec 2021 01:13:31 +0000
+Message-ID: <148281.c986146280@nixpkgs.nixlore.dev>
+In-Reply-To: <148281@nixpkgs.nixlore.dev>
+References: <148281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148316
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148281#issuecomment-986146280
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c16fb0784b090ff30af1cb1c2cedca0e1e080e9.
+Successfully created backport PR #148655 for `release-21.05`.
