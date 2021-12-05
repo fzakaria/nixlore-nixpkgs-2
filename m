@@ -1,44 +1,51 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pure-ftpd: 1.0.49 -> 1.0.50
-Date: Sun, 05 Dec 2021 12:54:43 +0000
-Message-ID: <148705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pure-ftpd: 1.0.49 -> 1.0.50
+Date: Sun, 05 Dec 2021 12:54:44 +0000
+Message-ID: <148705.patch.b32487deda66@nixpkgs.nixlore.dev>
+In-Reply-To: <148705@nixpkgs.nixlore.dev>
+References: <148705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148705/commits/b32487deda660d91e00b9fd9911b582fc6161d32
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-40524
-
-Also enable for darwin while we're at it because it's easy enough.
-
-I've got the patch lined up for 21.11 and 21.05, so no backport label.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148705
-base-commit: 5298c14546488f9082747e8210345511481f9ae2
+ pkgs/servers/ftp/pure-ftpd/default.nix | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/servers/ftp/pure-ftpd/default.nix b/pkgs/servers/ftp/pure-ftpd/default.nix
+index b88d926e1db6..d2e04eb372b8 100644
+--- a/pkgs/servers/ftp/pure-ftpd/default.nix
++++ b/pkgs/servers/ftp/pure-ftpd/default.nix
+@@ -2,26 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pure-ftpd";
+-  version = "1.0.49";
++  version = "1.0.50";
+ 
+   src = fetchurl {
+     url = "https://download.pureftpd.org/pub/pure-ftpd/releases/pure-ftpd-${version}.tar.gz";
+-    sha256 = "19cjr262n6h560fi9nm7l1srwf93k34bp8dp1c6gh90bqxcg8yvn";
++    sha256 = "08zas1kg5pnckl28gs7q29952pjfyj8rj59bq96hscqbni7gkqmb";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2020-9274.patch";
+-      url = "https://github.com/jedisct1/pure-ftpd/commit/8d0d42542e2cb7a56d645fbe4d0ef436e38bcefa.patch";
+-      sha256 = "1yd84p6bd4rf21hg3kqpi2a02cac6dz5ag4xx3c2dl5vbzhr5a8k";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2020-9365.patch";
+-      url = "https://github.com/jedisct1/pure-ftpd/commit/bf6fcd4935e95128cf22af5924cdc8fe5c0579da.patch";
+-      sha256 = "003klx7j82qf92qr1dxg32v5r2bhhywplynd3xil1lbcd3s3mqhi";
+-    })
+-  ];
+-
+   buildInputs = [ openssl ];
+ 
+   configureFlags = [ "--with-tls" ];
