@@ -1,40 +1,75 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "Luis-Hebendanz" <luis.nixos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kaitai-struct-compiler: init at 0.9
-Date: Sun, 05 Dec 2021 19:44:26 +0000
-Message-ID: <148774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] katai-struct-compiler: init at 0.9
+Date: Sun, 05 Dec 2021 19:44:27 +0000
+Message-ID: <148774.patch.4e3fcf681696@nixpkgs.nixlore.dev>
+In-Reply-To: <148774@nixpkgs.nixlore.dev>
+References: <148774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148774/commits/4e3fcf6816966e8563731edeb0c53b3a8b6ac383
 X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Packaged the compiler for [kaitai struct ](https://doc.kaitai.io/)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148774
-base-commit: 39f6bdab71a758c0420f0bdcbdea9d66c61f8724
+ .../kaitai-struct-compiler/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/compilers/kaitai-struct-compiler/default.nix
+
+diff --git a/pkgs/development/compilers/kaitai-struct-compiler/default.nix b/pkgs/development/compilers/kaitai-struct-compiler/default.nix
+new file mode 100644
+index 000000000000..8561e7eae77e
+--- /dev/null
++++ b/pkgs/development/compilers/kaitai-struct-compiler/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, stdenv
++, fetchzip
++, openjdk8
++, makeWrapper
++}:
++
++
++stdenv.mkDerivation rec {
++  pname = "kaitai-struct-compiler";
++  version = "0.9";
++
++  src = fetchzip {
++    url = "https://github.com/kaitai-io/kaitai_struct_compiler/releases/download/${version}/kaitai-struct-compiler-${version}.zip";
++    sha256 = "sha256-2HSasigpJDuWNejNVklnpQwaA4MC030S9taF/7YvzgY=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    install -D $src/bin/kaitai-struct-compiler $out/bin/kaitai-struct-compiler
++    ln -s $out/bin/kaitai-struct-compiler $out/bin/ksc
++    cp -R $src/lib $out/lib
++    wrapProgram $out/bin/kaitai-struct-compiler --prefix PATH : ${lib.makeBinPath [ openjdk8 ] }
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/kaitai-io/kaitai_struct_compiler";
++    description =
++      "Compiler to generate binary data parsers in C++ / C# / Go / Java / JavaScript / Lua / Perl / PHP / Python / Ruby ";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ luis ];
++    platforms = platforms.unix;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8a226e7cc346..82f4ebc4333c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22270,6 +22270,8 @@ with pkgs;
+ 
+   lsiutil = callPackage ../os-specific/linux/lsiutil { };
+ 
++  kaitai-struct-compiler = callPackage ../development/compilers/kaitai-struct-compiler { };
++
+   kmod = callPackage ../os-specific/linux/kmod { };
+ 
+   kmod-blacklist-ubuntu = callPackage ../os-specific/linux/kmod-blacklist-ubuntu { };
