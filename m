@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/collectd: add missing group
-Date: Sun, 05 Dec 2021 19:41:56 +0000
-Message-ID: <148735.merged.1638733316@nixpkgs.nixlore.dev>
-In-Reply-To: <148735@nixpkgs.nixlore.dev>
-References: <148735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.meshtastic: 1.2.43 -> 1.2.44
+Date: Sun, 05 Dec 2021 19:42:19 +0000
+Message-ID: <148760.r823425973@nixpkgs.nixlore.dev>
+In-Reply-To: <148760@nixpkgs.nixlore.dev>
+References: <148760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148735
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148760#pullrequestreview-823425973
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 92b09689de2d263770820ee1fd9f99547c8188ef.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
