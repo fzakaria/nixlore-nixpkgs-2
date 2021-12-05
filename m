@@ -1,76 +1,37 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] isl: isl.gforge.inria.fr has been taken offline
-Date: Sun, 05 Dec 2021 16:09:27 +0000
-Message-ID: <148728.patch.195d5816cddc@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] thunderbird: 91.2.1 -> 91.3.0
+Date: Sun, 05 Dec 2021 16:09:28 +0000
+Message-ID: <148728.patch.74071e382db7@nixpkgs.nixlore.dev>
 In-Reply-To: <148728@nixpkgs.nixlore.dev>
 References: <148728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148728/commits/195d5816cddc056e07fd2aa3fe81ee6e3f9d96e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148728/commits/74071e382db7d9e4fa9dd48e67ed9b7d5ac887fe
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://issues.guix.gnu.org/42162
-https://github.com/dockcross/dockcross/issues/606
-https://groups.google.com/g/isl-development/c/JGaMo2VUu_8
-https://giters.com/coq/opam-coq-archive/issues/1298?amp=1
-
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
-(cherry picked from commit 53a60ad361e020275b3f50c68a7f17411e5f8fd2)
 ---
- pkgs/development/libraries/isl/0.14.1.nix | 5 ++++-
- pkgs/development/libraries/isl/0.17.1.nix | 5 ++++-
- pkgs/development/libraries/isl/0.20.0.nix | 6 +++++-
- 3 files changed, 13 insertions(+), 3 deletions(-)
+ .../networking/mailreaders/thunderbird/91/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/isl/0.14.1.nix b/pkgs/development/libraries/isl/0.14.1.nix
-index 8936d6c5f3be..87243def1796 100644
---- a/pkgs/development/libraries/isl/0.14.1.nix
-+++ b/pkgs/development/libraries/isl/0.14.1.nix
-@@ -4,7 +4,10 @@ stdenv.mkDerivation rec {
-   name = "isl-0.14.1";
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix
+index 7fce4562e8ad..4a0935caa684 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix
+@@ -2,12 +2,12 @@
  
+ callPackage (import ../../../browsers/firefox/common.nix rec {
+   pname = "thunderbird";
+-  ffversion = "91.2.1";
++  ffversion = "91.3.0";
+   application = "comm/mail";
+   binaryName = pname;
    src = fetchurl {
--    url = "http://isl.gforge.inria.fr/${name}.tar.xz";
-+    urls = [
-+      "mirror://sourceforge/libisl/${name}.tar.xz"
-+      "https://libisl.sourceforge.io/${name}.tar.xz"
-+    ];
-     sha256 = "0xa6xagah5rywkywn19rzvbvhfvkmylhcxr6z9z7bz29cpiwk0l8";
+     url = "mirror://mozilla/thunderbird/releases/${ffversion}/source/thunderbird-${ffversion}.source.tar.xz";
+-    sha512 = "3152f20ad5f0fd3ce2c1672e91f07ab8921ffb5ecf487e6b0d7d7464445c8d8df106eea0bd8d912ffa84ab0ad403dfcfb19be97f50a015150c9091201a0dff6d";
++    sha512 = "938de817ed2cad90f665559da1dfc266f34b6ca2e688ee364112edfdb1167183a8225132ed50b672ceb14402be933be82fd1ef8b46f103cdf1534a403fb472d9";
    };
- 
-diff --git a/pkgs/development/libraries/isl/0.17.1.nix b/pkgs/development/libraries/isl/0.17.1.nix
-index a823b69fa27b..a066655d4a05 100644
---- a/pkgs/development/libraries/isl/0.17.1.nix
-+++ b/pkgs/development/libraries/isl/0.17.1.nix
-@@ -4,7 +4,10 @@ stdenv.mkDerivation rec {
-   name = "isl-0.17.1";
- 
-   src = fetchurl {
--    url = "http://isl.gforge.inria.fr/${name}.tar.xz";
-+    urls = [
-+      "mirror://sourceforge/libisl/${name}.tar.xz"
-+      "https://libisl.sourceforge.io/${name}.tar.xz"
-+    ];
-     sha256 = "be152e5c816b477594f4c6194b5666d8129f3a27702756ae9ff60346a8731647";
-   };
- 
-diff --git a/pkgs/development/libraries/isl/0.20.0.nix b/pkgs/development/libraries/isl/0.20.0.nix
-index c40b3d7be0b4..d68637ddbcde 100644
---- a/pkgs/development/libraries/isl/0.20.0.nix
-+++ b/pkgs/development/libraries/isl/0.20.0.nix
-@@ -4,7 +4,11 @@ stdenv.mkDerivation rec {
-   name = "isl-0.20";
- 
-   src = fetchurl {
--    url = "http://isl.gforge.inria.fr/${name}.tar.xz";
-+    urls = [
-+      "mirror://sourceforge/libisl/${name}.tar.xz"
-+      "https://libisl.sourceforge.io/${name}.tar.xz"
-+    ];
-+
-     sha256 = "1akpgq0rbqbah5517blg2zlnfvjxfcl9cjrfc75nbcx5p2gnlnd5";
-   };
- 
+   patches = [
+   ];
