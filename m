@@ -1,21 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claws-mail: remove claws-mail-gtk2 version
-Date: Sun, 05 Dec 2021 23:36:28 +0000
-Message-ID: <148783.r823449384@nixpkgs.nixlore.dev>
-In-Reply-To: <148783@nixpkgs.nixlore.dev>
-References: <148783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] nginxModules.pam: 1.5.2 -> 1.5.3
+Date: Sun, 05 Dec 2021 23:37:22 +0000
+Message-ID: <148792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148783#pullrequestreview-823449384
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148792
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.05`, triggered by a label in #148776.
 
-Changes LGTM, but didn't test.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Do you remember why we kept the gtk2 version in the first place?
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148792
+base-commit: 131b8c31f35685385d5da235d14b9eaab6bf57a0
