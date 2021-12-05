@@ -1,77 +1,41 @@
-From: "MasseR" <MasseR@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Invalid syntax in the tt-rss module definition
-Date: Sun, 05 Dec 2021 11:01:31 +0000
-Message-ID: <148694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/nginx: fix mincore filtering
+Date: Sun, 05 Dec 2021 11:04:44 +0000
+Message-ID: <148695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148694
-X-GitHub-Login: MasseR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148695
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Mincore is a syscall, not a group.
 
-The module for tt-rss service creates a PHP configuration file that has a syntax error when you are using a password file:
+###### Motivation for this change
 
-``` php
-putenv('TTRSS_DB_PASS=file_get_contents('/etc/nixos/system/services/ttrss/db'');
-```
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable the ttrss module
-2. Enable the password file
-3. Observe how the ttrss service fails silently with error code 255
-
-``` nix
-services.tt-rss = {
-  enable = true;
-  database = {
-    type = "pgsql";
-    passwordFile = "/path/to/your/password";
-  };
-};
-```
-
-### Expected behavior
-
-The ttrss service start without failures.
-
-### Screenshots
-
-``` php
-putenv('TTRSS_DB_PASS=file_get_contents('/etc/nixos/system/services/ttrss/db'');
-```
-
-### Additional context
-
-
-### Notify maintainers
-
-
-@globin 
-@zohl 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.94, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"nixos-22.05pre335103.6daa4a5c045, home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-- services.tt-rss
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/148694
+GitHub: https://github.com/NixOS/nixpkgs/pull/148695
+base-commit: 4897a1ed6ff89ed98e06df06cf4c6c98723ec568
