@@ -1,25 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] figma: init at 0.8.1
-Date: Sun, 05 Dec 2021 05:13:00 +0000
-Message-ID: <136387.rc762511823@nixpkgs.nixlore.dev>
-In-Reply-To: <136387.patch.2e3b206f123c@nixpkgs.nixlore.dev>
-References: <136387@nixpkgs.nixlore.dev> <136387.patch.2e3b206f123c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] [WIP] Qt 5.15 static build, help needed
+Date: Sun, 05 Dec 2021 10:06:21 +0000
+Message-ID: <136107.rc762539038@nixpkgs.nixlore.dev>
+In-Reply-To: <136107.rc762510726@nixpkgs.nixlore.dev>
+References: <136107@nixpkgs.nixlore.dev> <136107.rc762510726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136387#discussion_r762511823
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136107#discussion_r762539038
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/figma/default.nix b/pkgs/applications/graphics/figma/default.nix
-> @@ -0,0 +1,133 @@
-> +{ pkgs, lib
-> +# Specify any font packages to include
-> +# e.g. figma.override { fonts = [ noto-fonts fira-code ]; }
-> +, fonts ? [ ], ... }:
+> diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+> @@ -21,17 +21,16 @@ stdenv.mkDerivation rec {
+>    # at the same time, libtasn1 in buildInputs provides the libasn1 library
+>    # to link against for the target platform.
+>    # hence, libtasn1 is required in both native and build inputs.
+> -  nativeBuildInputs = [ autoreconfHook pkg-config which libtasn1 ];
+> +  nativeBuildInputs = [ meson ninja pkg-config which libtasn1 ] ++
+> +    lib.optional (stdenv.hostPlatform.isStatic) [ mesonShlibsToStaticHook ];
 
-```suggestion
-, fonts ? [ ]
-}:
-```
+@SuperSandro2000 as said above, this PR isn't meant to be merged any more, I'll make it a draft again and only use it as a reference for smaller PRs like this one https://github.com/NixOS/nixpkgs/pull/147600.
+
+Once Qt5 statically builds on staging, I'll close it.
