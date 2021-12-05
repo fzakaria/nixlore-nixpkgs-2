@@ -1,43 +1,43 @@
-From: "MasseR" <MasseR@users.noreply.github.com>
+From: "Mats Rauhala" <mats.rauhala@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix the syntax error on tt-rss config file
-Date: Sun, 05 Dec 2021 11:06:25 +0000
-Message-ID: <148696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Fix the syntax error on tt-rss config file
+Date: Sun, 05 Dec 2021 11:06:26 +0000
+Message-ID: <148696.patch.de16da59f269@nixpkgs.nixlore.dev>
+In-Reply-To: <148696@nixpkgs.nixlore.dev>
+References: <148696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148696/commits/de16da59f269861f40e35035d917954c31901263
 X-GitHub-Login: MasseR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have used these changes in my server for a few days now, although I have only tested the passwordFile option.
-
-###### Motivation for this change
-
-A fix for https://github.com/NixOS/nixpkgs/issues/148694 fixing the syntax error in the PHP config file.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148696
-base-commit: 4cb43d86d0d40fc46f1eb6a200cb299793747b19
+ nixos/modules/services/web-apps/tt-rss.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
+index 08356cee1dfe..97a6a8d3f6c4 100644
+--- a/nixos/modules/services/web-apps/tt-rss.nix
++++ b/nixos/modules/services/web-apps/tt-rss.nix
+@@ -18,9 +18,9 @@ let
+   tt-rss-config = let
+     password =
+       if (cfg.database.password != null) then
+-        "${(escape ["'" "\\"] cfg.database.password)}"
++        "'${(escape ["'" "\\"] cfg.database.password)}'"
+       else if (cfg.database.passwordFile != null) then
+-        "file_get_contents('${cfg.database.passwordFile}'"
++        "file_get_contents('${cfg.database.passwordFile}')"
+       else
+         ""
+       ;
+@@ -40,7 +40,7 @@ let
+       putenv('TTRSS_DB_HOST=${optionalString (cfg.database.host != null) cfg.database.host}');
+       putenv('TTRSS_DB_USER=${cfg.database.user}');
+       putenv('TTRSS_DB_NAME=${cfg.database.name}');
+-      putenv('TTRSS_DB_PASS=${password}');
++      putenv('TTRSS_DB_PASS=' . ${password});
+       putenv('TTRSS_DB_PORT=${toString dbPort}');
+ 
+       putenv('TTRSS_AUTH_AUTO_CREATE=${boolToString cfg.auth.autoCreate}');
