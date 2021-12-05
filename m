@@ -1,41 +1,79 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "Marcos Benevides" <marcos.schonfinkel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kbst: init at 0.1.5
-Date: Sun, 05 Dec 2021 18:45:39 +0000
-Message-ID: <148764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kbst: init at 0.1.5
+Date: Sun, 05 Dec 2021 18:45:40 +0000
+Message-ID: <148764.patch.839f7a1e9c94@nixpkgs.nixlore.dev>
+In-Reply-To: <148764@nixpkgs.nixlore.dev>
+References: <148764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148764/commits/839f7a1e9c94cf1683685cb76aa39c234c1da211
 X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds kubestack cli ([kbst](https://www.kubestack.com/)) to nixpkgs
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148764
-base-commit: 8509efc354909698d9992d769c2a64f17d69b891
+ .../networking/cluster/kbst/default.nix       | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/kbst/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/kbst/default.nix b/pkgs/applications/networking/cluster/kbst/default.nix
+new file mode 100644
+index 000000000000..3787c3462671
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/kbst/default.nix
+@@ -0,0 +1,40 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "kbst";
++  version = "0.1.5";
++
++  src = fetchFromGitHub{
++    owner = "kbst";
++    repo = "kbst";
++    rev = "v${version}";
++    sha256 = "0cz327fl6cqj9rdi8zw6xrazzigjymhn1hsbjr9xxvfvfnn67xz2";
++  };
++
++  ldflags =
++    let package_url = "github.com/kbst/kbst"; in
++    [
++      "-s" "-w"
++      "-X ${package_url}.version=${version}"
++      "-X ${package_url}.buildDate=unknown"
++      "-X ${package_url}.gitCommit=${src.rev}"
++      "-X ${package_url}.gitTag=v${version}"
++      "-X ${package_url}.gitTreeState=clean"
++    ];
++
++  vendorSha256 = "sha256-DZ47Bj8aFfBnxU9+e1jZiTMF75rCJtcj4yUfZRJWCic=";
++
++  doCheck = false;
++
++  doPostInstallCheck = true;
++  PostInstallCheckPhase = ''
++    $out/bin/kbst help | grep v${version} > /dev/null
++  '';
++
++  meta = with lib; {
++    description = "Kubestack framework CLI";
++    homepage = "https://www.kubestack.com/";
++    license = licenses.apsl20;
++    maintainers = with maintainers; [ mtrsk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7674300b4e59..d3b674018918 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26213,6 +26213,8 @@ with pkgs;
+ 
+   kbibtex = libsForQt5.callPackage ../applications/office/kbibtex { };
+ 
++  kbst = callPackage ../applications/networking/cluster/kbst { };
++
+   kaidan = libsForQt5.callPackage ../applications/networking/instant-messengers/kaidan { };
+ 
+   kde-gruvbox = callPackage ../data/themes/kde-gruvbox { };
