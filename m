@@ -1,15 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.11] Revert "neard: fix build"
-Date: Sun, 05 Dec 2021 02:53:26 +0000
-Message-ID: <148662.merged.1638672806@nixpkgs.nixlore.dev>
-In-Reply-To: <148662@nixpkgs.nixlore.dev>
-References: <148662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: support cross-compilation
+Date: Sun, 05 Dec 2021 02:58:01 +0000
+Message-ID: <148618.rc762503203@nixpkgs.nixlore.dev>
+In-Reply-To: <148618.patch.d97e95e86298@nixpkgs.nixlore.dev>
+References: <148618@nixpkgs.nixlore.dev> <148618.patch.d97e95e86298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148662
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148618#discussion_r762503203
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as 1b9a09cbf6a38915b5f888a7aee01fb4b4dc9feb.
+> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+> @@ -94,6 +101,8 @@ stdenv.mkDerivation rec {
+>      pkg-config
+>      python3
+>      sassc
+> +    wayland-scanner
+
+I think this is problematic because wayland doesn't work on darwin. Should wayland-scanner be used dependent on waylandSupport?
