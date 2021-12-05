@@ -1,15 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nix-direnv_in_the_nixos-21.11_channel_doesn=E2=80=99t_work_?= =?utf-8?q?with_flakes?=
-Date: Sun, 05 Dec 2021 14:14:23 +0000
-Message-ID: <147974.closed.1638713663@nixpkgs.nixlore.dev>
-In-Reply-To: <147974@nixpkgs.nixlore.dev>
-References: <147974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: introduce several new options
+Date: Sun, 05 Dec 2021 14:59:25 +0000
+Message-ID: <147973.c986245474@nixpkgs.nixlore.dev>
+In-Reply-To: <147973@nixpkgs.nixlore.dev>
+References: <147973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147974
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147973#issuecomment-986245474
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This looks really cool! I could take a look that modules like Dokuwiki, Wordpress and Invoiceplane gets updated to support the new options of the Caddy module.
+I guess it would still look like this:
+```
+  services.caddy = {
+    enable = true;
+    virtualHosts."example.com"  {
+        extraConfig = ''
+          root * /var/www
+          file_server
+          php_fastcgi unix/var/run/php-fpm/example.com.socket
+        '';
+```
