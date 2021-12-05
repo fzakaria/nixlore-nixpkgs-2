@@ -1,27 +1,20 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imhex: init at 1.11.1
-Date: Sun, 05 Dec 2021 01:06:34 +0000
-Message-ID: <148646.rc762496437@nixpkgs.nixlore.dev>
-In-Reply-To: <148646.patch.baec7570ba9d@nixpkgs.nixlore.dev>
-References: <148646@nixpkgs.nixlore.dev> <148646.patch.baec7570ba9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] apk-tools: 2.12.7 -> 2.12.8
+Date: Sun, 05 Dec 2021 01:13:30 +0000
+Message-ID: <148655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148646#discussion_r762496437
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148655
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/imhex/default.nix b/pkgs/tools/security/imhex/default.nix
-> @@ -47,13 +46,7 @@ stdenv.mkDerivation rec {
-> [...]
-> -  configurePhase = ''
-> -    cmake -DCMAKE_BUILD_TYPE=Release .
-> -  '';
-> -
-> -  buildPhase = ''
-> -    make -j
-> -  '';
-> +  cmakeFlags = ["-DCMAKE_BUILD_TYPE=Release"];
+Bot-based backport to `release-21.05`, triggered by a label in #148281.
 
-that's the default: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L107
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148655
+base-commit: b86b6bc5e753919ab4d7c902210234f324d0efa4
