@@ -1,15 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3ql: 3.7.3 -> 3.8.0
-Date: Sun, 05 Dec 2021 13:46:49 +0000
-Message-ID: <146135.merged.1638712009@nixpkgs.nixlore.dev>
-In-Reply-To: <146135@nixpkgs.nixlore.dev>
-References: <146135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.anyio: 3.3.2 -> 3.3.4
+Date: Sun, 05 Dec 2021 13:47:59 +0000
+Message-ID: <146367.r823393580@nixpkgs.nixlore.dev>
+In-Reply-To: <146367@nixpkgs.nixlore.dev>
+References: <146367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146135
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146367#pullrequestreview-823393580
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee2b48cbf177bbd8b32513e0c9c6c2c25e28430a.
+Approved.
+
+`nixpkgs-review` reveals no new failures macos 10.15 & nixos x86_64
+
+Package itself builds nixos aarch64 (emulated)
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
