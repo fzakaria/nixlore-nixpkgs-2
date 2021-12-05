@@ -1,37 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] ferdi: 5.6.2 -> 5.6.3
-Date: Sun, 05 Dec 2021 16:08:46 +0000
-Message-ID: <148728.patch.69745bf1170c@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] Merge pull request #145361 from NixOS/backport-145290-to-release-21.05
+Date: Sun, 05 Dec 2021 16:08:47 +0000
+Message-ID: <148728.patch.def713148984@nixpkgs.nixlore.dev>
 In-Reply-To: <148728@nixpkgs.nixlore.dev>
 References: <148728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148728/commits/69745bf1170cd64376a4bd55f2a98e06d14496e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148728/commits/def713148984356e9735e2ae70c70e2eba4fdc33
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/getferdi/ferdi/releases/tag/v5.6.3
-(cherry picked from commit ed5516072847ffd66f640e8d927dd2db17decf83)
----
- .../networking/instant-messengers/ferdi/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/ferdi/default.nix b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-index 05ba66f93703..a1c63cc9837f 100644
---- a/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
-@@ -17,10 +17,10 @@ in
- mkFranzDerivation' rec {
-   pname = "ferdi";
-   name = "Ferdi";
--  version = "5.6.2";
-+  version = "5.6.3";
-   src = fetchurl {
-     url = "https://github.com/getferdi/ferdi/releases/download/v${version}/ferdi_${version}_amd64.deb";
--    sha256 = "sha256-8rB7SnaIaeCXAaKELNO1CnxpV8TyeKRCVamwpATeia4=";
-+    sha256 = "sha256-cfX3x0ZRxT6sxMm20uL8lKhMbrI/yiCHVrBTPKIlDSE=";
-   };
-   extraBuildInputs = [ xorg.libxshmfence ];
-   meta = with lib; {
+[nixlore: commit def713148984356e9735e2ae70c70e2eba4fdc33 is a merge and has no patch of its own.]
