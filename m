@@ -1,35 +1,47 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] nextcloud22: 22.2.0 -> 22.2.1
-Date: Sun, 05 Dec 2021 16:08:51 +0000
-Message-ID: <148728.patch.7e759d38406f@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] vscodium: 1.62.1 -> 1.62.2
+Date: Sun, 05 Dec 2021 16:08:52 +0000
+Message-ID: <148728.patch.9639b9cb9231@nixpkgs.nixlore.dev>
 In-Reply-To: <148728@nixpkgs.nixlore.dev>
 References: <148728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148728/commits/7e759d38406f3f9143a74c95d52b31ccb80f62f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148728/commits/9639b9cb92319f00e7528d0c19a499e5ebf80dea
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://nextcloud.com/changelog/#22-2-1
-(cherry picked from commit 2c00db1ead747f04dacf7db0532f5942e4146ea0)
+(cherry picked from commit 5f0b60a4637c8ec86dd58e83b1e23347acd8a14f)
 ---
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vscode/vscodium.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 39c3afce3fee..7bed7c0b780d 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -65,8 +65,8 @@ in {
-   };
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index cb71744f363c..1d567c879260 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -13,10 +13,10 @@ let
+   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
  
-   nextcloud22 = generic {
--    version = "22.2.0";
--    sha256 = "07ryvynws65k42n6ca20nni1vqr90fsrd2dpx2bvh09mwhyblg97";
-+    version = "22.2.1";
-+    sha256 = "sha256-0BtQt7siUYGiEVGkUYmd0gjfccq4kIhCVaOTR9frvys=";
-   };
-   # tip: get she sha with:
-   # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
+   sha256 = {
+-    x86_64-linux = "1xblrp4xyw2pcifmzjmlbnmk7lhmlj002sfk28kyf1k5wdp54yv9";
+-    x86_64-darwin = "0ivvdxc4hmv9sh8ap0qy8yciz9pjkm1p1j60dh57y4ll6fdzbbrd";
+-    aarch64-linux = "0ssm27i12d7gkq31d1zma4zx5n5mgg0a8pj3sdk9jjjsa68b3pyr";
+-    armv7l-linux = "029shxcwnap28ys6lxml3yiiavw4lhnizf35f0a664vdzy1x5dpv";
++    x86_64-linux = "19r4883qa73b23xw0fz21bnp9vcvsbn1q77n6pcm1achwpxscrg6";
++    x86_64-darwin = "0gv4208vcr75wyp6vji1cg6644f5yfwgkgkiav37218v1wjzb4r0";
++    aarch64-linux = "00jzjapyj96bqqq6pz4mdlihwa5g1izkqcp4lqml7hqvmcqrjyrs";
++    armv7l-linux = "0daji52lfbgz0by11idai55ip0m859s35vbyvgv655s21aakrs50";
+   }.${system};
+ 
+   sourceRoot = {
+@@ -33,7 +33,7 @@ in
+ 
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.62.1";
++    version = "1.62.2";
+     pname = "vscodium";
+ 
+     executableName = "codium";
