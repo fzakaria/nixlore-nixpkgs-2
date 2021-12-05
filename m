@@ -1,41 +1,67 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yabai: 3.3.4 -> 3.3.10
-Date: Sun, 05 Dec 2021 18:18:30 +0000
-Message-ID: <148756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yabai: 3.3.4 -> 3.3.10
+Date: Sun, 05 Dec 2021 18:18:31 +0000
+Message-ID: <148756.patch.7980f52d0c35@nixpkgs.nixlore.dev>
+In-Reply-To: <148756@nixpkgs.nixlore.dev>
+References: <148756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148756/commits/7980f52d0c357338de269ee1b7138f901936942f
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update yabai to latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148756
-base-commit: efcbf0391d61485374caa9a75c98e047661f080c
+ pkgs/os-specific/darwin/yabai/default.nix | 15 +++++++++++----
+ pkgs/top-level/all-packages.nix           |  4 +---
+ 2 files changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+index b371e97d06fc..5a3daed9fff8 100644
+--- a/pkgs/os-specific/darwin/yabai/default.nix
++++ b/pkgs/os-specific/darwin/yabai/default.nix
+@@ -1,17 +1,24 @@
+-{ lib, stdenv, fetchFromGitHub, Carbon, Cocoa, ScriptingBridge, xxd }:
++{ lib, stdenv, fetchFromGitHub, darwin, xxd }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "yabai";
+-  version = "3.3.4";
++  version = "3.3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "koekeishiya";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1pvyjdxgy7yxxz4x87f8an0dlxvxbnmv5kya8hkzw2na453ihvab";
++    sha256 = "sha256-8O6//T894C32Pba3F2Z84Z6VWeCXlwml3xsXoIZGqL0=";
+   };
+ 
+-  buildInputs = [ Carbon Cocoa ScriptingBridge xxd ];
++  nativeBuildInputs = [ xxd ];
++
++  buildInputs = with darwin.apple_sdk.frameworks; [
++    Carbon
++    Cocoa
++    ScriptingBridge
++    SkyLight
++  ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afb7780e6268..c559034c9ef2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33415,9 +33415,7 @@ with pkgs;
+ 
+   xzoom = callPackage ../tools/X11/xzoom {};
+ 
+-  yabai = callPackage ../os-specific/darwin/yabai {
+-    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa ScriptingBridge;
+-  };
++  yabai = callPackage ../os-specific/darwin/yabai { };
+ 
+   yabause = libsForQt5.callPackage ../misc/emulators/yabause {
+     freeglut = null;
