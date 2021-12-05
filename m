@@ -1,37 +1,15 @@
-From: "Robbert Gurdeep Singh" <git@beardhatcode.be>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] nextcloud22: 22.2.1 -> 22.2.2
-Date: Sun, 05 Dec 2021 16:09:02 +0000
-Message-ID: <148728.patch.c1e3c2783b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] Merge pull request #145551 from Ma27/backport-linux-5.15.1
+Date: Sun, 05 Dec 2021 16:09:03 +0000
+Message-ID: <148728.patch.61c309686ce6@nixpkgs.nixlore.dev>
 In-Reply-To: <148728@nixpkgs.nixlore.dev>
 References: <148728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148728/commits/c1e3c2783b16c5d308d33ccfd31da51d485a2611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148728/commits/61c309686ce6ae0c5b7c5d9f3deb91241ddecf84
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This includes a fix for a preformance regression:
-https://github.com/nextcloud/server/pull/29682
-
-(cherry picked from commit 95ca86f925f578d80b2fc6d6ea559456e0ab1bf1)
----
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 7bed7c0b780d..255f21c599f8 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -65,8 +65,8 @@ in {
-   };
- 
-   nextcloud22 = generic {
--    version = "22.2.1";
--    sha256 = "sha256-0BtQt7siUYGiEVGkUYmd0gjfccq4kIhCVaOTR9frvys=";
-+    version = "22.2.2";
-+    sha256 = "sha256-lDvn29N19Lhm3P2YIVM/85vr/U07qR+M8TkF/D/GTfA=";
-   };
-   # tip: get she sha with:
-   # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
+[nixlore: commit 61c309686ce6ae0c5b7c5d9f3deb91241ddecf84 is a merge and has no patch of its own.]
