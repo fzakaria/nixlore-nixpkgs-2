@@ -1,15 +1,20 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [kotatogram-desktop] Out-of-date 1.4.1 -> 1.4.5.
-Date: Sun, 05 Dec 2021 01:25:44 +0000
-Message-ID: <148654.c986147494@nixpkgs.nixlore.dev>
-In-Reply-To: <148654@nixpkgs.nixlore.dev>
-References: <148654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-21.11] prometheus-smartctl-exporter: init at unstable-2020-11-14
+Date: Sun, 05 Dec 2021 02:05:25 +0000
+Message-ID: <148657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148654#issuecomment-986147494
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148657
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I'm currently working on this. I have a package with my own patch in NUR, as soon as I get a working NUR build, I'll work at nixpkgs package update. I also want to try to set platforms.all in the derivation.
+Bot-based backport to `release-21.11`, triggered by a label in #147056.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148657
+base-commit: 6577fea132c875ea353dc2e0edb6bd3247e4dc81
