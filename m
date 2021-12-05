@@ -1,15 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.pam: 1.5.2 -> 1.5.3
+Subject: [PATCH 1/1] nginxModules.pam: 1.5.2 -> 1.5.3
 Date: Sun, 05 Dec 2021 23:37:32 +0000
-Message-ID: <148776.c986324174@nixpkgs.nixlore.dev>
-In-Reply-To: <148776@nixpkgs.nixlore.dev>
-References: <148776@nixpkgs.nixlore.dev>
+Message-ID: <148793.patch.850f725ba9c8@nixpkgs.nixlore.dev>
+In-Reply-To: <148793@nixpkgs.nixlore.dev>
+References: <148793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148776#issuecomment-986324174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148793/commits/850f725ba9c811b830811b887d8d16a0f1d42898
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #148793 for `release-21.11`.
+This fixes deny statements:
+https://github.com/sto/ngx_http_auth_pam_module/issues/25
+
+(cherry picked from commit b9811a5aeb78ff11f146b60c2c4329a7be8eea81)
+---
+ pkgs/servers/http/nginx/modules.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index de65e75ab9da..1d89fd8d9752 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -293,10 +293,10 @@ in
+   pam = {
+     src = fetchFromGitHub {
+       name = "pam";
+-      owner = "stogh";
++      owner = "sto";
+       repo = "ngx_http_auth_pam_module";
+-      rev = "v1.5.2";
+-      sha256 = "06nydxk82rc9yrw4408nakb197flxh4z1yv935crg65fn9706rl7";
++      rev = "v1.5.3";
++      sha256 = "sha256:09lnljdhjg65643bc4535z378lsn4llbq67zcxlln0pizk9y921a";
+     };
+     inputs = [ pkgs.pam ];
+   };
