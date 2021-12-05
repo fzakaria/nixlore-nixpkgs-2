@@ -1,15 +1,19 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn2nix: use yarn lockfile integrity field whenever possible
-Date: Sat, 04 Dec 2021 23:14:24 +0000
-Message-ID: <119522.c986107447@nixpkgs.nixlore.dev>
-In-Reply-To: <119522@nixpkgs.nixlore.dev>
-References: <119522@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak can't access system fonts and icons
+Date: Sun, 05 Dec 2021 03:17:35 +0000
+Message-ID: <119433.c986158837@nixpkgs.nixlore.dev>
+In-Reply-To: <119433@nixpkgs.nixlore.dev>
+References: <119433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119522#issuecomment-986107447
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119433#issuecomment-986158837
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Great that you picked it up. I did forget I had this PR still open :)
+My solution:
+`fonts.fontDir.enable = true;`
+`ln -s /run/current-system/sw/share/X11/fonts ~/.local/share/fonts`
+`flatpak install flatseal`
+then enable the `All system files` option for your application in flatseal.
