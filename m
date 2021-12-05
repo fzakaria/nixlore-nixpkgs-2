@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] Fix shairport-sync module to create and set an explicit group
-Date: Sun, 05 Dec 2021 01:09:09 +0000
-Message-ID: <148449.merged.1638666549@nixpkgs.nixlore.dev>
-In-Reply-To: <148449@nixpkgs.nixlore.dev>
-References: <148449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kalendar: init at 0.3.1
+Date: Sun, 05 Dec 2021 01:09:27 +0000
+Message-ID: <148316.merged.1638666567@nixpkgs.nixlore.dev>
+In-Reply-To: <148316@nixpkgs.nixlore.dev>
+References: <148316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148449
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148316
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 6577fea132c875ea353dc2e0edb6bd3247e4dc81.
+Merged into master as 9c16fb0784b090ff30af1cb1c2cedca0e1e080e9.
