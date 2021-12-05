@@ -1,58 +1,65 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] nixos/system-path: add defaultText for defaultPackages
-Date: Sun, 05 Dec 2021 22:24:08 +0000
-Message-ID: <148785.patch.0eaf46a1dc96@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] nixos/captive-browser: add defaultText for browser
+Date: Sun, 05 Dec 2021 22:24:09 +0000
+Message-ID: <148785.patch.1f960e7571d4@nixpkgs.nixlore.dev>
 In-Reply-To: <148785@nixpkgs.nixlore.dev>
 References: <148785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785/commits/0eaf46a1dc961216016a886818ac2a66c14c74e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785/commits/1f960e7571d46bd13dd4b5865f115467e100ef7d
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+easiest way to do this is to move the default expression out and
+abstract over what is substituted into it, using a dependent value for
+the default and a descriptive value for defaultText
 ---
- nixos/modules/config/system-path.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ nixos/modules/programs/captive-browser.nix | 26 ++++++++++++----------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-index 6ff4ec2921cf..875c4c9c4415 100644
---- a/nixos/modules/config/system-path.nix
-+++ b/nixos/modules/config/system-path.nix
-@@ -41,12 +41,17 @@ let
-       pkgs.zstd
-     ];
- 
--    defaultPackages = map (pkg: setPrio ((pkg.meta.priority or 5) + 3) pkg)
--      [ pkgs.nano
--        pkgs.perl
--        pkgs.rsync
--        pkgs.strace
--      ];
-+  defaultPackageNames =
-+    [ "nano"
-+      "perl"
-+      "rsync"
-+      "strace"
-+    ];
-+  defaultPackages =
-+    map
-+      (n: let pkg = pkgs.${n}; in setPrio ((pkg.meta.priority or 5) + 3) pkg)
-+      defaultPackageNames;
-+  defaultPackagesText = "[ ${concatMapStringsSep " " (n: "pkgs.${n}") defaultPackageNames } ]";
- 
+diff --git a/nixos/modules/programs/captive-browser.nix b/nixos/modules/programs/captive-browser.nix
+index 0f5d087e8d87..dc054504ea48 100644
+--- a/nixos/modules/programs/captive-browser.nix
++++ b/nixos/modules/programs/captive-browser.nix
+@@ -3,6 +3,18 @@
+ with lib;
+ let
+   cfg = config.programs.captive-browser;
++  browserDefault = chromium: concatStringsSep " " [
++    ''env XDG_CONFIG_HOME="$PREV_CONFIG_HOME"''
++    ''${chromium}/bin/chromium''
++    ''--user-data-dir=''${XDG_DATA_HOME:-$HOME/.local/share}/chromium-captive''
++    ''--proxy-server="socks5://$PROXY"''
++    ''--host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE localhost"''
++    ''--no-first-run''
++    ''--new-window''
++    ''--incognito''
++    ''-no-default-browser-check''
++    ''http://cache.nixos.org/''
++  ];
  in
- 
-@@ -73,6 +78,11 @@ in
-       defaultPackages = mkOption {
-         type = types.listOf types.package;
-         default = defaultPackages;
-+        defaultText = literalDocBook ''
-+          these packages, with their <literal>meta.priority</literal> numerically increased
-+          (thus lowering their installation priority):
-+          <programlisting>${defaultPackagesText}</programlisting>
-+        '';
-         example = [];
+ {
+   ###### interface
+@@ -26,18 +38,8 @@ in
+       # the options below are the same as in "captive-browser.toml"
+       browser = mkOption {
+         type = types.str;
+-        default = concatStringsSep " " [
+-          ''env XDG_CONFIG_HOME="$PREV_CONFIG_HOME"''
+-          ''${pkgs.chromium}/bin/chromium''
+-          ''--user-data-dir=''${XDG_DATA_HOME:-$HOME/.local/share}/chromium-captive''
+-          ''--proxy-server="socks5://$PROXY"''
+-          ''--host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE localhost"''
+-          ''--no-first-run''
+-          ''--new-window''
+-          ''--incognito''
+-          ''-no-default-browser-check''
+-          ''http://cache.nixos.org/''
+-        ];
++        default = browserDefault pkgs.chromium;
++        defaultText = literalExpression (browserDefault "\${pkgs.chromium}");
          description = ''
-           Set of default packages that aren't strictly necessary
+           The shell (/bin/sh) command executed once the proxy starts.
+           When browser exits, the proxy exits. An extra env var PROXY is available.
