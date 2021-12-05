@@ -1,42 +1,179 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kotatogram-desktop: 1.4.1 -> 1.4.9 and add Darwin support
-Date: Sun, 05 Dec 2021 05:51:44 +0000
-Message-ID: <148672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kotatogram-desktop: apply nixpkgs-fmt
+Date: Sun, 05 Dec 2021 05:51:45 +0000
+Message-ID: <148672.patch.d5dc6828d5f0@nixpkgs.nixlore.dev>
+In-Reply-To: <148672@nixpkgs.nixlore.dev>
+References: <148672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148672/commits/d5dc6828d5f0bd94ed63d744952cf4dcd6dcb5c0
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#148654
-
-###### Things done
-
-Package updated to the latest upstream version + tried to enabled building on macos since both tdesktop and kotatogram have upstream mac builds
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148672
-base-commit: 0395086d0c2bb189f03985486a23cfedbdf8c940
+ .../telegram/kotatogram-desktop/default.nix   | 84 +++++++++++++++----
+ .../telegram/kotatogram-desktop/tg_owt.nix    | 33 ++++++--
+ 2 files changed, 96 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+index cb4f3e5e5d15..5e8a632cbd44 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+@@ -1,18 +1,49 @@
+-{ mkDerivation, lib, fetchFromGitHub, callPackage
+-, pkg-config, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook
+-, qtbase, qtimageformats, gtk3, libsForQt5, lz4, xxHash
+-, ffmpeg, openalSoft, minizip, libopus, alsa-lib, libpulseaudio, range-v3
+-, tl-expected, hunspell, glibmm, webkitgtk
+-# Transitive dependencies:
+-, pcre, xorg, util-linux, libselinux, libsepol, libepoxy
+-, at-spi2-core, libXtst, libthai, libdatrie
++{ mkDerivation
++, lib
++, fetchFromGitHub
++, callPackage
++, pkg-config
++, cmake
++, ninja
++, python3
++, wrapGAppsHook
++, wrapQtAppsHook
++, qtbase
++, qtimageformats
++, gtk3
++, libsForQt5
++, lz4
++, xxHash
++, ffmpeg
++, openalSoft
++, minizip
++, libopus
++, alsa-lib
++, libpulseaudio
++, range-v3
++, tl-expected
++, hunspell
++, glibmm
++, webkitgtk
++  # Transitive dependencies:
++, pcre
++, xorg
++, util-linux
++, libselinux
++, libsepol
++, libepoxy
++, at-spi2-core
++, libXtst
++, libthai
++, libdatrie
+ }:
+ 
+ with lib;
+ 
+ let
+-  tg_owt = callPackage ./tg_owt.nix {};
+-in mkDerivation rec {
++  tg_owt = callPackage ./tg_owt.nix { };
++in
++mkDerivation rec {
+   pname = "kotatogram-desktop";
+   version = "1.4.1";
+ 
+@@ -36,13 +67,36 @@ in mkDerivation rec {
+   nativeBuildInputs = [ pkg-config cmake ninja python3 wrapGAppsHook wrapQtAppsHook ];
+ 
+   buildInputs = [
+-    qtbase qtimageformats gtk3 libsForQt5.kwayland libsForQt5.libdbusmenu lz4 xxHash
+-    ffmpeg openalSoft minizip libopus alsa-lib libpulseaudio range-v3
+-    tl-expected hunspell glibmm webkitgtk
++    qtbase
++    qtimageformats
++    gtk3
++    libsForQt5.kwayland
++    libsForQt5.libdbusmenu
++    lz4
++    xxHash
++    ffmpeg
++    openalSoft
++    minizip
++    libopus
++    alsa-lib
++    libpulseaudio
++    range-v3
++    tl-expected
++    hunspell
++    glibmm
++    webkitgtk
+     tg_owt
+     # Transitive dependencies:
+-    pcre xorg.libXdmcp util-linux libselinux libsepol libepoxy
+-    at-spi2-core libXtst libthai libdatrie
++    pcre
++    xorg.libXdmcp
++    util-linux
++    libselinux
++    libsepol
++    libepoxy
++    at-spi2-core
++    libXtst
++    libthai
++    libdatrie
+   ];
+ 
+   cmakeFlags = [ "-DTDESKTOP_API_TEST=ON" ];
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix
+index aff74a174b9c..757fda464fee 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix
+@@ -1,13 +1,27 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, ninja, yasm
+-, libjpeg, openssl, libopus, ffmpeg_4, alsa-lib, libpulseaudio, protobuf
+-, xorg, libXtst
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, cmake
++, ninja
++, yasm
++, libjpeg
++, openssl
++, libopus
++, ffmpeg_4
++, alsa-lib
++, libpulseaudio
++, protobuf
++, xorg
++, libXtst
+ }:
+ 
+ let
+   rev = "2d804d2c9c5d05324c8ab22f2e6ff8306521b3c3";
+   sha256 = "0kz0i381iwsgcc3yzsq7njx3gkqja4bb9fsgc24vhg0md540qhyn";
+ 
+-in stdenv.mkDerivation {
++in
++stdenv.mkDerivation {
+   pname = "tg_owt";
+   version = "git-${rev}";
+ 
+@@ -23,8 +37,15 @@ in stdenv.mkDerivation {
+   nativeBuildInputs = [ pkg-config cmake ninja yasm ];
+ 
+   buildInputs = [
+-    libjpeg openssl libopus ffmpeg_4 alsa-lib libpulseaudio protobuf
+-    xorg.libX11 libXtst
++    libjpeg
++    openssl
++    libopus
++    ffmpeg_4
++    alsa-lib
++    libpulseaudio
++    protobuf
++    xorg.libX11
++    libXtst
+   ];
+ 
+   cmakeFlags = [
