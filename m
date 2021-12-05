@@ -1,76 +1,42 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskell.compiler.*: use targetCC for hasGold check
-Date: Sun, 05 Dec 2021 15:12:07 +0000
-Message-ID: <148721.patch.8235a86b38ae@nixpkgs.nixlore.dev>
-In-Reply-To: <148721@nixpkgs.nixlore.dev>
-References: <148721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 2.0.626 -> 2.0.628
+Date: Sun, 05 Dec 2021 15:15:40 +0000
+Message-ID: <148722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148721/commits/8235a86b38ae952f96c3e85b7e77cda10165e37c
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148722
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bit shorter and more consistent with the rest of the file.
+###### Motivation for this change
+Update to latest upstream release 2.0.628
 
-(cherry picked from commit 19fc2292942cfcb7c07dade739989a64545d812f)
+Change log: https://github.com/bridgecrewio/checkov/releases/tag/2.0.628
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/ghc/8.10.7.nix | 2 +-
- pkgs/development/compilers/ghc/8.8.4.nix  | 2 +-
- pkgs/development/compilers/ghc/9.0.1.nix  | 2 +-
- pkgs/development/compilers/ghc/head.nix   | 2 +-
- 4 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index c611297064a3..ec298af5cfa2 100644
---- a/pkgs/development/compilers/ghc/8.10.7.nix
-+++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -132,7 +132,7 @@ let
-   # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-   # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.linker == "gold" ||
--    (targetPlatform.linker == "bfd" && (targetPackages.stdenv.cc.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
-+    (targetPlatform.linker == "bfd" && (targetCC.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
- 
-   runtimeDeps = [
-     targetPackages.stdenv.cc.bintools
-diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
-index 6bf4033edaab..5c32c1dee2f0 100644
---- a/pkgs/development/compilers/ghc/8.8.4.nix
-+++ b/pkgs/development/compilers/ghc/8.8.4.nix
-@@ -140,7 +140,7 @@ let
-   # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-   # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.linker == "gold" ||
--    (targetPlatform.linker == "bfd" && (targetPackages.stdenv.cc.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
-+    (targetPlatform.linker == "bfd" && (targetCC.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
- 
-   runtimeDeps = [
-     targetPackages.stdenv.cc.bintools
-diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
-index 78b437675654..ebe310cf9b7b 100644
---- a/pkgs/development/compilers/ghc/9.0.1.nix
-+++ b/pkgs/development/compilers/ghc/9.0.1.nix
-@@ -127,7 +127,7 @@ let
-   # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-   # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.linker == "gold" ||
--    (targetPlatform.linker == "bfd" && (targetPackages.stdenv.cc.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
-+    (targetPlatform.linker == "bfd" && (targetCC.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
- 
-   runtimeDeps = [
-     targetPackages.stdenv.cc.bintools
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 1e7a64edea84..ca9fbac448c1 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -141,7 +141,7 @@ let
-   # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-   # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.linker == "gold" ||
--    (targetPlatform.linker == "bfd" && (targetPackages.stdenv.cc.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
-+    (targetPlatform.linker == "bfd" && (targetCC.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
- 
-   runtimeDeps = [
-     targetPackages.stdenv.cc.bintools
+GitHub: https://github.com/NixOS/nixpkgs/pull/148722
+base-commit: 3cabe0c3da59f5a78cfe5a19ce695e092c4c3db5
