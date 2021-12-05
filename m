@@ -1,41 +1,45 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/switch-to-configuration: Add small improvements
-Date: Sun, 05 Dec 2021 17:58:47 +0000
-Message-ID: <148751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/switch-to-configuration: Remove unnecessary TODOs
+Date: Sun, 05 Dec 2021 17:58:48 +0000
+Message-ID: <148751.patch.50a0f33c2a8d@nixpkgs.nixlore.dev>
+In-Reply-To: <148751@nixpkgs.nixlore.dev>
+References: <148751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148751/commits/50a0f33c2a8dd896981d43fd7a6a4edbb5ed7d06
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The first one doesn't make any sense because the directory where the
+init binary resides does not contain other tools we need like
+systemd-escape.
 
-These are the smaller changes from the now reverted #141192 where I don't expect a lot of debate, split into tiny commits for easy by-commit reviewing.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests) → switch-test.nix
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The second one doesn't make sense either because the errors are already
+ignored.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148751
-base-commit: 3f47d85f942b9cece1b28c106f60e7ecef7d261d
+ nixos/modules/system/activation/switch-to-configuration.pl | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index 053496441d81..9fdc5c4a13ae 100644
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -11,7 +11,6 @@ use Cwd 'abs_path';
+ 
+ my $out = "@out@";
+ 
+-# FIXME: maybe we should use /proc/1/exe to get the current systemd.
+ my $curSystemd = abs_path("/run/current-system/sw/bin");
+ 
+ # To be robust against interruption, record what units need to be started etc.
+@@ -400,7 +399,7 @@ if (scalar (keys %unitsToStop) > 0) {
+     print STDERR "stopping the following units: ", join(", ", @unitsToStopFiltered), "\n"
+         if scalar @unitsToStopFiltered;
+     # Use current version of systemctl binary before daemon is reexeced.
+-    system("$curSystemd/systemctl", "stop", "--", sort(keys %unitsToStop)); # FIXME: ignore errors?
++    system("$curSystemd/systemctl", "stop", "--", sort(keys %unitsToStop));
+ }
+ 
+ print STDERR "NOT restarting the following changed units: ", join(", ", sort(keys %unitsToSkip)), "\n"
