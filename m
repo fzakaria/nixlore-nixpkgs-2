@@ -1,41 +1,15 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] steam: 1.0.0.72 -> 1.0.0.73
-Date: Sun, 05 Dec 2021 16:09:39 +0000
-Message-ID: <148728.patch.91443a960a26@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Merge pull request #146176 from NixOS/backport-146106-to-release-21.05
+Date: Sun, 05 Dec 2021 16:09:40 +0000
+Message-ID: <148728.patch.c83297105d17@nixpkgs.nixlore.dev>
 In-Reply-To: <148728@nixpkgs.nixlore.dev>
 References: <148728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148728/commits/91443a960a26521ca168cd46e32fefc13b2b5720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148728/commits/c83297105d17cd73d15e3671af2e71f809ad8e76
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e682fd7c83d16c35de979ecd419115c98a260601)
----
- pkgs/games/steam/steam.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/steam/steam.nix b/pkgs/games/steam/steam.nix
-index 74ee8778b393..fdc0058a2eee 100644
---- a/pkgs/games/steam/steam.nix
-+++ b/pkgs/games/steam/steam.nix
-@@ -2,7 +2,7 @@
- 
- let
-   traceLog = "/tmp/steam-trace-dependencies.log";
--  version = "1.0.0.72";
-+  version = "1.0.0.73";
- 
- in stdenv.mkDerivation {
-   pname = "steam-original";
-@@ -10,7 +10,7 @@ in stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://repo.steampowered.com/steam/pool/steam/s/steam/steam_${version}.tar.gz";
--    sha256 = "0l54ljnlnx289i1ssnss78251vyga726dnzsrhgnxwn1p1125m45";
-+    sha256 = "sha256-uVO6D1K8zGlq12lrIs7aTQEVnj1bk1P4wRUtkPWkNZE=";
-   };
- 
-   makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
+[nixlore: commit c83297105d17cd73d15e3671af2e71f809ad8e76 is a merge and has no patch of its own.]
