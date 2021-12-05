@@ -1,15 +1,27 @@
-From: "dmayle" <dmayle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam fails to install on fresh build on nixos 21.05 and on nixos unstable
-Date: Sun, 05 Dec 2021 03:33:14 +0000
-Message-ID: <147075.c986160114@nixpkgs.nixlore.dev>
-In-Reply-To: <147075@nixpkgs.nixlore.dev>
-References: <147075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add flutter support to nixpkgs
+Date: Sun, 05 Dec 2021 04:40:09 +0000
+Message-ID: <147107.rc762509553@nixpkgs.nixlore.dev>
+In-Reply-To: <147107.patch.fd41185d862e@nixpkgs.nixlore.dev>
+References: <147107@nixpkgs.nixlore.dev> <147107.patch.fd41185d862e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147075#issuecomment-986160114
-X-GitHub-Login: dmayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147107#discussion_r762509553
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just installed nixos to bare metal, and steam installs.  On the one hand, I'm relieved that I know where the problem is... On the other, what could be going wrong?
+> diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
+> @@ -0,0 +1,272 @@
+> [...]
+> +      fi
+> +    done
+> +
+> +    runHook postInstall
+> +  '';
+> +})) bla;
+> +in
+> +  bla
+
+Please name this properly.
