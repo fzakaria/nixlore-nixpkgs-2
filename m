@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.56.1 -> 1.57.0
-Date: Sun, 05 Dec 2021 14:13:08 +0000
-Message-ID: <148358.c986237497@nixpkgs.nixlore.dev>
-In-Reply-To: <148358@nixpkgs.nixlore.dev>
-References: <148358@nixpkgs.nixlore.dev>
+Subject: Re: Failed to build gcc9.4 due to signal 11 (Segmentation fault)
+Date: Sun, 05 Dec 2021 15:11:39 +0000
+Message-ID: <148391.c986247283@nixpkgs.nixlore.dev>
+In-Reply-To: <148391@nixpkgs.nixlore.dev>
+References: <148391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148358#issuecomment-986237497
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148391#issuecomment-986247283
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reported it upstream.
+As I already mentioned, I certainly can't rule out such possibilities.
