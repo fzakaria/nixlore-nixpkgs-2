@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaformatter: fix for darwin apple silicon
-Date: Sun, 05 Dec 2021 20:02:36 +0000
-Message-ID: <148772.c986291165@nixpkgs.nixlore.dev>
-In-Reply-To: <148772@nixpkgs.nixlore.dev>
-References: <148772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] act: 0.2.24 -> 0.2.25
+Date: Sun, 05 Dec 2021 20:05:02 +0000
+Message-ID: <148743.c986291536@nixpkgs.nixlore.dev>
+In-Reply-To: <148743@nixpkgs.nixlore.dev>
+References: <148743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148772#issuecomment-986291165
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148743#issuecomment-986291536
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this seems to break x86_64-darwin build
+Tested in a local project of mine here, seems to work fine.
