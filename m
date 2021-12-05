@@ -1,41 +1,41 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.11] qgis: 3.16.13 -> 3.16.14
-Date: Sun, 05 Dec 2021 18:49:54 +0000
-Message-ID: <148766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qgis: 3.16.13 -> 3.16.14
+Date: Sun, 05 Dec 2021 18:49:55 +0000
+Message-ID: <148766.patch.bf76228b7ec5@nixpkgs.nixlore.dev>
+In-Reply-To: <148766@nixpkgs.nixlore.dev>
+References: <148766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148766/commits/bf76228b7ec5fd79af913d18913217c020ec6d7c
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #147262 to the `release-21.11` branch.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit e5adc91d637c8a110a9d8bb37a68bb2984dca1aa)
+Signed-off-by: Lancelot SIX <lsix@lancelotsix.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148766
-base-commit: 3a15a21e576432e5b58d645f2b29e73f2d1b5af3
+ pkgs/applications/gis/qgis/unwrapped.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 4f62ccecbaf5..b602dd4a6ea8 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -56,14 +56,14 @@ let
+     six
+   ];
+ in mkDerivation rec {
+-  version = "3.16.13";
++  version = "3.16.14";
+   pname = "qgis-unwrapped";
+ 
+   src = fetchFromGitHub {
+     owner = "qgis";
+     repo = "QGIS";
+     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    sha256 = "13irzs89lknfxf2y7j931bh0zmqgiwifdbbzvwn8yxxr21gd68ac";
++    sha256 = "sha256-3FUGSBdlhJhhpTPtYuzKOznsC7PJV3kRL9Il2Yryi1Q=";
+   };
+ 
+   passthru = {
