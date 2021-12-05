@@ -1,27 +1,27 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] indicator-sound-switcher: init at 2.3.6
-Date: Sun, 05 Dec 2021 21:51:23 +0000
-Message-ID: <147413.rc762620300@nixpkgs.nixlore.dev>
-In-Reply-To: <147413.rc759564041@nixpkgs.nixlore.dev>
-References: <147413@nixpkgs.nixlore.dev> <147413.rc759564041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos-rebuild: log output to systemd journal
+Date: Sun, 05 Dec 2021 22:06:11 +0000
+Message-ID: <147272.rc762622001@nixpkgs.nixlore.dev>
+In-Reply-To: <147272.rc758836652@nixpkgs.nixlore.dev>
+References: <147272@nixpkgs.nixlore.dev> <147272.rc758836652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147413#discussion_r762620300
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147272#discussion_r762622001
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/indicator-sound-switcher/default.nix b/pkgs/applications/audio/indicator-sound-switcher/default.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -463,15 +485,15 @@ fi
 > [...]
-> +let
-> +  name = "indicator-sound-switcher";
-> +  version = "2.3.6";
-> +in
-> +python3Packages.buildPythonApplication {
-> +#python3Packages.buildPythonPackage {
-> +  pname = name;
-> +  inherit version;
+>          if [[ -z $flake ]]; then
+>              pathToConfig="$(nixBuild '<nixpkgs/nixos>' --no-out-link -A system "${extraBuildFlags[@]}")"
+>          else
+>              pathToConfig="$(nixFlakeBuild "$flake#$flakeAttr.config.system.build.toplevel" "${extraBuildFlags[@]}" "${lockFlags[@]}")"
+>          fi
+>          copyToTarget "$pathToConfig"
+> -        targetHostCmd nix-env -p "$profile" --set "$pathToConfig"
+> +        targetHostCmd nix-env -p "$profile" --set "$pathToConfig" 2>&1 | msgPipe
 
-Do we really need to use `rec`?
+That would work. But at this point maybe an `exec` which redirects stdout and stderr to separate `systemd-cat` commands would be a good way to capture *all* the output rather than only some commands?
