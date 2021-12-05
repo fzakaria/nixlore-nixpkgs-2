@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liboping: fix format arguments for printf()
-Date: Sun, 05 Dec 2021 00:34:29 +0000
-Message-ID: <148623.merged.1638664469@nixpkgs.nixlore.dev>
-In-Reply-To: <148623@nixpkgs.nixlore.dev>
-References: <148623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] wireshark: 3.4.9 -> 3.4.10
+Date: Sun, 05 Dec 2021 00:36:43 +0000
+Message-ID: <148652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148623
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148652
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 840d3da3657c6e6363b556d47f7b9985dbe996bf.
+Bot-based backport to `release-21.11`, triggered by a label in #148625.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148652
+base-commit: 669f4c6440c158abec25f755e92629364c640741
