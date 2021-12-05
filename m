@@ -1,24 +1,27 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seahub: fix webpack loader compatibility
-Date: Sun, 05 Dec 2021 11:00:25 +0000
-Message-ID: <148477.rc762544939@nixpkgs.nixlore.dev>
-In-Reply-To: <148477.rc762162271@nixpkgs.nixlore.dev>
-References: <148477@nixpkgs.nixlore.dev> <148477.rc762162271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] blender: 2.93.5 -> 3.0.0, keep old as blender_2_93, refactor, support wayland
+Date: Sun, 05 Dec 2021 11:07:22 +0000
+Message-ID: <148550.rc762545744@nixpkgs.nixlore.dev>
+In-Reply-To: <148550.patch.26f71bc30665@nixpkgs.nixlore.dev>
+References: <148550@nixpkgs.nixlore.dev> <148550.patch.26f71bc30665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148477#discussion_r762544939
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148550#discussion_r762545744
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/seahub/default.nix b/pkgs/development/python-modules/seahub/default.nix
-> @@ -1,5 +1,8 @@
-> -{ lib, fetchFromGitHub, python3Packages, makeWrapper }:
-> +{ lib, fetchFromGitHub, python3Packages, makeWrapper, fetchPypi }:
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -1,142 +1,136 @@
+> [...]
+> +  numpyPath = "${python3.pkgs.numpy}/${python3.sitePackages}";
+>  in
+>  stdenv.mkDerivation rec {
+>    pname = "blender";
+>    version = "2.93.5";
 >  
-> +let
-> +  django-webpack-loader = import ./django-webpack-loader.nix { inherit lib fetchPypi; buildPythonPackage = python3Packages.buildPythonPackage; };
-> +in
+> -  src = fetchurl {
+> +  src = fetchzip {
 
-Thank you both for your feedback, I've updated the PR to override the input django-webpack-loader.
+The benefit of using `fetchurl` is that it allows for tarballs to be mirrored on tarballs.nixos.org
