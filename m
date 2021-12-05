@@ -1,20 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.empy: init at 3.3.4
-Date: Sun, 05 Dec 2021 07:07:51 +0000
-Message-ID: <148664.c986178675@nixpkgs.nixlore.dev>
-In-Reply-To: <148664@nixpkgs.nixlore.dev>
-References: <148664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtree: init at 2.0.0
+Date: Sun, 05 Dec 2021 07:14:26 +0000
+Message-ID: <148567.r823356634@nixpkgs.nixlore.dev>
+In-Reply-To: <148567@nixpkgs.nixlore.dev>
+References: <148567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148664#issuecomment-986178675
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148567#pullrequestreview-823356634
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 148664` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  2 packages built:
-
-- python38Packages.empy
-- python39Packages.empy
+met.maintainer is missing everywhere.
