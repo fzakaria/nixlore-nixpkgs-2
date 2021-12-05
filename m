@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python39Packages.pyautogui: init at 0.9.53
-Date: Sun, 05 Dec 2021 14:40:21 +0000
-Message-ID: <142698.rc762571436@nixpkgs.nixlore.dev>
-In-Reply-To: <142698.patch.ee9be8a41665@nixpkgs.nixlore.dev>
-References: <142698@nixpkgs.nixlore.dev> <142698.patch.ee9be8a41665@nixpkgs.nixlore.dev>
+Date: Sun, 05 Dec 2021 14:44:29 +0000
+Message-ID: <142698.rc762572059@nixpkgs.nixlore.dev>
+In-Reply-To: <142698.rc762571436@nixpkgs.nixlore.dev>
+References: <142698@nixpkgs.nixlore.dev> <142698.rc762571436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142698#discussion_r762571436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142698#discussion_r762572059
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  propagatedBuildInputs = [
 > +    pyperclip
 
-```suggestion
-    pyperclip
-    pillow
-```
+Context: https://github.com/NixOS/nixpkgs/pull/142698#discussion_r762571281
