@@ -1,22 +1,17 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] open-watcom-v2: init at unstable 2021-11-30
-Date: Sun, 05 Dec 2021 09:48:50 +0000
-Message-ID: <124000.rc762537042@nixpkgs.nixlore.dev>
-In-Reply-To: <124000.rc761768678@nixpkgs.nixlore.dev>
-References: <124000@nixpkgs.nixlore.dev> <124000.rc761768678@nixpkgs.nixlore.dev>
+Date: Sun, 05 Dec 2021 10:52:01 +0000
+Message-ID: <124000.r823376137@nixpkgs.nixlore.dev>
+In-Reply-To: <124000@nixpkgs.nixlore.dev>
+References: <124000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124000#discussion_r762537042
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124000#pullrequestreview-823376137
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/open-watcom/bin.nix b/pkgs/development/compilers/open-watcom/bin.nix
-> @@ -87,6 +87,7 @@ in
->  stdenvNoCC.mkDerivation rec {
->    pname = "open-watcom-bin";
->    version = "1.9";
-> +  name = "${pname}-unwrapped-${version}";
+Approved.
 
-Fair enough. :)
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
