@@ -1,70 +1,46 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Simon Weber" <sweber2342@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] zigbee2mqtt: improve update script
-Date: Sun, 05 Dec 2021 18:01:59 +0000
-Message-ID: <148752.patch.3507c8777462@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] zigbee2mqtt: transpile typescript in post install hook
+Date: Sun, 05 Dec 2021 18:02:00 +0000
+Message-ID: <148752.patch.6d1ca973c733@nixpkgs.nixlore.dev>
 In-Reply-To: <148752@nixpkgs.nixlore.dev>
 References: <148752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148752/commits/3507c8777462d1d7656c8ebb69636b96136abab4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148752/commits/6d1ca973c733c09d9e317136a0e24ebe7172e6bb
 X-GitHub-Login: sweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/zigbee2mqtt/update.sh | 33 +++++++++++++++---------------
- 1 file changed, 17 insertions(+), 16 deletions(-)
+ pkgs/servers/zigbee2mqtt/default.nix | 4 ++++
+ pkgs/servers/zigbee2mqtt/update.sh   | 1 +
+ 2 files changed, 5 insertions(+)
 
+diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
+index 3de413f95019..1a3a31e75cd4 100644
+--- a/pkgs/servers/zigbee2mqtt/default.nix
++++ b/pkgs/servers/zigbee2mqtt/default.nix
+@@ -17,6 +17,10 @@ package.override rec {
+ 
+   passthru.tests.zigbee2mqtt = nixosTests.zigbee2mqtt;
+ 
++  postInstall = ''
++    npm run build
++  '';
++
+   meta = with pkgs.lib; {
+     description = "Zigbee to MQTT bridge using zigbee-shepherd";
+     license = licenses.gpl3;
 diff --git a/pkgs/servers/zigbee2mqtt/update.sh b/pkgs/servers/zigbee2mqtt/update.sh
-index 14c4d93261d1..f1caee633885 100755
+index f1caee633885..df4ca6266631 100755
 --- a/pkgs/servers/zigbee2mqtt/update.sh
 +++ b/pkgs/servers/zigbee2mqtt/update.sh
-@@ -1,30 +1,31 @@
- #!/usr/bin/env nix-shell
--#! nix-shell -i bash -p nodePackages.node2nix nodejs-12_x curl jq nix-update
-+#! nix-shell -I nixpkgs=../../.. -i bash -p nodePackages.node2nix curl jq nix-update common-updater-scripts
- 
--CURRENT_VERSION=$(nix eval --raw '(with import ../../.. {}; zigbee2mqtt.version)')
--TARGET_VERSION=$(curl https://api.github.com/repos/Koenkk/zigbee2mqtt/releases/latest | jq -r ".tag_name")
--ZIGBEE2MQTT=https://github.com/Koenkk/zigbee2mqtt/raw/$TARGET_VERSION
-+set -euo pipefail
-+
-+CURRENT_VERSION=$(nix eval -f ../../.. --raw zigbee2mqtt.version)
-+TARGET_VERSION="$(curl https://api.github.com/repos/Koenkk/zigbee2mqtt/releases/latest | jq -r ".tag_name")"
- 
- if [[ "$CURRENT_VERSION" == "$TARGET_VERSION" ]]; then
-     echo "zigbee2mqtt is up-to-date: ${CURRENT_VERSION}"
-     exit 0
- fi
- 
-+ZIGBEE2MQTT=https://github.com/Koenkk/zigbee2mqtt/raw/$TARGET_VERSION
- curl -LO $ZIGBEE2MQTT/package.json
- curl -LO $ZIGBEE2MQTT/npm-shrinkwrap.json
- 
--node2nix --nodejs-12 \
--  -l npm-shrinkwrap.json \
--  -c node.nix \
--  --bypass-cache \
-+node2nix \
-+  --composition node.nix \
-+  --lock npm-shrinkwrap.json \
+@@ -18,6 +18,7 @@ curl -LO $ZIGBEE2MQTT/npm-shrinkwrap.json
+ node2nix \
+   --composition node.nix \
+   --lock npm-shrinkwrap.json \
++  --development \
    --no-copy-node-env \
--  --node-env ../../development/node-packages/node-env.nix
--rm package.json npm-shrinkwrap.json
-+  --node-env ../../development/node-packages/node-env.nix \
-+  --nodejs-14 \
-+  --output node-packages.nix
- 
--{
--    cd ../../..
--    nix-update --version "$TARGET_VERSION" --build zigbee2mqtt
--}
-+rm package.json npm-shrinkwrap.json
- 
--git add ./default.nix ./node-packages.nix ./node.nix
--git commit -m "zigbee2mqtt: ${CURRENT_VERSION} -> ${TARGET_VERSION}"
-+(
-+    cd ../../../
-+    update-source-version zigbee2mqtt "$TARGET_VERSION"
-+)
+   --node-env ../../development/node-packages/node-env.nix \
+   --nodejs-14 \
