@@ -1,52 +1,50 @@
-From: "toastal" <toastal@posteo.net>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] senpai: unstable-2021-05-27 -> unstable-2021-11-29
-Date: Sun, 05 Dec 2021 05:17:29 +0000
-Message-ID: <148667.patch.8592d8f8661c@nixpkgs.nixlore.dev>
-In-Reply-To: <148667@nixpkgs.nixlore.dev>
-References: <148667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] treewide: pin boost version for problematic dependers
+Date: Sun, 05 Dec 2021 05:22:16 +0000
+Message-ID: <148668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148667/commits/8592d8f8661c9a3de8e37eae51622b9fa1070a4b
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148668
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s been a long while since this package was upgraded. Two of the
-biggest introductions is switching the config from YAML → SCFG[^1]
-and allowing an external password cmd[^2], along with the myriad of
-commits to the project from the last couple of months.
+These packages started failing now that the default boost version has
+been bumped from 1.69 to 1.77. They are now pinned to the highest boost
+version they will build against.
 
-@malvo
+(Some of the larger builds would have taken too long to bisect to the
+latest working boost version, so I just used boost16x for those.)
 
-[^1]: https://todo.sr.ht/~taiite/senpai/66
-[^2]: https://git.sr.ht/~taiite/senpai/commit/36a7d1eead5e8c731dad4d2053595ca8bfcd509a
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/148396
+
+https://hydra.nixos.org/eval/1727858?compare=1727283
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/irc/senpai/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/irc/senpai/default.nix b/pkgs/applications/networking/irc/senpai/default.nix
-index 81a984c84cd9..bd660660e462 100644
---- a/pkgs/applications/networking/irc/senpai/default.nix
-+++ b/pkgs/applications/networking/irc/senpai/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "senpai";
--  version = "unstable-2021-05-27";
-+  version = "unstable-2021-11-29";
- 
-   src = fetchFromSourcehut {
-     owner = "~taiite";
-     repo = "senpai";
--    rev = "6be718329175c6d11e359f1a366ab6ab22b101d2";
--    sha256 = "sha256-hW6DHJlDBYEqK8zj5PvGKU54sbeXjx1tdqwKXPXlKHc=";
-+    rev = "3904c9190d94f273c0ae9937d3161b9fe4adf856";
-+    sha256 = "sha256-4ZhJuAxcoGjRO5xVqzlmaUvipnyiFMuJ1A3n8vlhYxU=";
-   };
- 
--  vendorSha256 = "sha256-OLi5y1hrYK6+l5WB1SX85QU4y3KjFyGaEzgbE6lnW2k=";
-+  vendorSha256 = "sha256-xkJh7k8GZmoZqE0HgbFp2xMJQOVDkPEXOZEl6bJZz1A=";
- 
-   subPackages = [
-     "cmd/senpai"
+GitHub: https://github.com/NixOS/nixpkgs/pull/148668
+base-commit: 5a1288f93bcd61f9eeace5db80a9690b970aea1b
