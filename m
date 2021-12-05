@@ -1,45 +1,41 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/switch-to-configuration: Remove unnecessary TODOs
-Date: Sun, 05 Dec 2021 17:58:48 +0000
-Message-ID: <148751.patch.50a0f33c2a8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/switch-to-configuration: Clean perl code
+Date: Sun, 05 Dec 2021 17:58:49 +0000
+Message-ID: <148751.patch.3693e8b0939d@nixpkgs.nixlore.dev>
 In-Reply-To: <148751@nixpkgs.nixlore.dev>
 References: <148751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148751/commits/50a0f33c2a8dd896981d43fd7a6a4edbb5ed7d06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148751/commits/3693e8b0939d748781581094d766a85774b9f6ec
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first one doesn't make any sense because the directory where the
-init binary resides does not contain other tools we need like
-systemd-escape.
-
-The second one doesn't make sense either because the errors are already
-ignored.
+oct() is recommended by perlcritic and the rest was unused.
 ---
- nixos/modules/system/activation/switch-to-configuration.pl | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/system/activation/switch-to-configuration.pl | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-index 053496441d81..9fdc5c4a13ae 100644
+index 9fdc5c4a13ae..ff63304776bd 100644
 --- a/nixos/modules/system/activation/switch-to-configuration.pl
 +++ b/nixos/modules/system/activation/switch-to-configuration.pl
-@@ -11,7 +11,6 @@ use Cwd 'abs_path';
+@@ -24,7 +24,7 @@ my $reloadByActivationFile = "/run/nixos/activation-reload-list";
+ my $dryRestartByActivationFile = "/run/nixos/dry-activation-restart-list";
+ my $dryReloadByActivationFile = "/run/nixos/dry-activation-reload-list";
  
- my $out = "@out@";
+-make_path("/run/nixos", { mode => 0755 });
++make_path("/run/nixos", { mode => oct(755) });
  
--# FIXME: maybe we should use /proc/1/exe to get the current systemd.
- my $curSystemd = abs_path("/run/current-system/sw/bin");
+ my $action = shift @ARGV;
  
- # To be robust against interruption, record what units need to be started etc.
-@@ -400,7 +399,7 @@ if (scalar (keys %unitsToStop) > 0) {
-     print STDERR "stopping the following units: ", join(", ", @unitsToStopFiltered), "\n"
-         if scalar @unitsToStopFiltered;
-     # Use current version of systemctl binary before daemon is reexeced.
--    system("$curSystemd/systemctl", "stop", "--", sort(keys %unitsToStop)); # FIXME: ignore errors?
-+    system("$curSystemd/systemctl", "stop", "--", sort(keys %unitsToStop));
- }
+@@ -484,7 +484,7 @@ unlink($startListFile);
  
- print STDERR "NOT restarting the following changed units: ", join(", ", sort(keys %unitsToSkip)), "\n"
+ 
+ # Print failed and new units.
+-my (@failed, @new, @restarting);
++my (@failed, @new);
+ my $activeNew = getActiveUnits;
+ while (my ($unit, $state) = each %{$activeNew}) {
+     if ($state->{state} eq "failed") {
