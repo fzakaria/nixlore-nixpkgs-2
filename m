@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.16.2 -> 1.20.0
-Date: Sun, 05 Dec 2021 12:28:51 +0000
-Message-ID: <131623.c986221611@nixpkgs.nixlore.dev>
-In-Reply-To: <131623@nixpkgs.nixlore.dev>
-References: <131623@nixpkgs.nixlore.dev>
+Subject: Re: Heroic Games Launcher init at 1.8.2
+Date: Sun, 05 Dec 2021 18:33:55 +0000
+Message-ID: <131620.c986278716@nixpkgs.nixlore.dev>
+In-Reply-To: <131620@nixpkgs.nixlore.dev>
+References: <131620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131623#issuecomment-986221611
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131620#issuecomment-986278716
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/147792.
+Merged
