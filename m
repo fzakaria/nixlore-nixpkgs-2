@@ -1,15 +1,15 @@
-From: "dmayle" <dmayle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam fails to install on fresh build on nixos 21.05 and on nixos unstable
-Date: Sat, 04 Dec 2021 17:39:42 +0000
-Message-ID: <147075.c986064553@nixpkgs.nixlore.dev>
-In-Reply-To: <147075@nixpkgs.nixlore.dev>
-References: <147075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-smartctl-exporter: init at unstable-2020-11-14
+Date: Sun, 05 Dec 2021 02:00:48 +0000
+Message-ID: <147056.merged.1638669648@nixpkgs.nixlore.dev>
+In-Reply-To: <147056@nixpkgs.nixlore.dev>
+References: <147056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147075#issuecomment-986064553
-X-GitHub-Login: dmayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147056
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mohe2015 It's a proxmox VM.  I'm in the middle of backing up the other VM's on the machine so I can install to bare metal.  I'll come back later tonight when I find out.
+Merged into master as 0c008f9c0d081036e7237983c1cd91a539fd2ead.
