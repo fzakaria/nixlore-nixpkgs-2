@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ytmusicapi: 0.19.4 -> 0.19.5
-Date: Sun, 05 Dec 2021 05:07:54 +0000
-Message-ID: <148651.merged.1638680874@nixpkgs.nixlore.dev>
-In-Reply-To: <148651@nixpkgs.nixlore.dev>
-References: <148651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] coreboot-toolchain: Backport fixes
+Date: Sun, 05 Dec 2021 05:08:07 +0000
+Message-ID: <148665.c986167987@nixpkgs.nixlore.dev>
+In-Reply-To: <148665@nixpkgs.nixlore.dev>
+References: <148665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148651
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148665#issuecomment-986167987
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4a1809dc8774e6514b6bd5f45913261d355966a.
+@GrahamcOfBorg build coreboot-toolchain.i386 coreboot-toolchain.arm coreboot-toolchain.aarch64 coreboot-toolchain.riscv coreboot-toolchain.ppc64 coreboot-toolchain.nds32le coreboot-toolchain.x64
