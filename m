@@ -1,27 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imhex: init at 1.11.1
-Date: Sun, 05 Dec 2021 00:44:46 +0000
-Message-ID: <148646.rc762495142@nixpkgs.nixlore.dev>
-In-Reply-To: <148646.patch.baec7570ba9d@nixpkgs.nixlore.dev>
-References: <148646@nixpkgs.nixlore.dev> <148646.patch.baec7570ba9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdot: needs graphviz in PATH
+Date: Sun, 05 Dec 2021 00:49:02 +0000
+Message-ID: <148607.merged.1638665342@nixpkgs.nixlore.dev>
+In-Reply-To: <148607@nixpkgs.nixlore.dev>
+References: <148607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148646#discussion_r762495142
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148607
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/imhex/default.nix b/pkgs/tools/security/imhex/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake python3 ];
-> +
-> +  buildInputs = [
-> +    mbedtls
-> +    gtk3
-> +    pkg-config
-
-`pkg-config` should be in `nativeBuildInputs`, otherwise cross-compiling breaks
+Merged into master as ebbb79929f0998951c5f7c6e1b7c7c74829f1024.
