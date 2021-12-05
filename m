@@ -1,42 +1,36 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/switch-to-configuration: Move excludes up
-Date: Sun, 05 Dec 2021 17:58:52 +0000
-Message-ID: <148751.patch.6f1e0dc34f72@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/top-level: Check syntax of switch-to-configuration
+Date: Sun, 05 Dec 2021 17:58:53 +0000
+Message-ID: <148751.patch.b30d6193684b@nixpkgs.nixlore.dev>
 In-Reply-To: <148751@nixpkgs.nixlore.dev>
 References: <148751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148751/commits/6f1e0dc34f726dafade492a3db102467fe2032d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148751/commits/b30d6193684bf810ece401085f3442523f368bde
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/system/activation/switch-to-configuration.pl  | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ nixos/modules/system/activation/top-level.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-index 6ba72638b45d..9bf7a5c0d427 100644
---- a/nixos/modules/system/activation/switch-to-configuration.pl
-+++ b/nixos/modules/system/activation/switch-to-configuration.pl
-@@ -218,13 +218,17 @@ while (my ($unit, $state) = each %{$activePrev}) {
-         }
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index b04577aeb83e..8266622e78df 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -78,6 +78,13 @@ let
+       export localeArchive="${config.i18n.glibcLocales}/lib/locale/locale-archive"
+       substituteAll ${./switch-to-configuration.pl} $out/bin/switch-to-configuration
+       chmod +x $out/bin/switch-to-configuration
++      ${optionalString (pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform) ''
++        if ! output=$($perl/bin/perl -c $out/bin/switch-to-configuration 2>&1); then
++          echo "switch-to-configuration syntax is not valid:"
++          echo "$output"
++          exit 1
++        fi
++      ''}
  
-         elsif (fingerprintUnit($prevUnitFile) ne fingerprintUnit($newUnitFile)) {
--            if ($unit eq "sysinit.target" || $unit eq "basic.target" || $unit eq "multi-user.target" || $unit eq "graphical.target") {
-+            if ($unit eq "sysinit.target" || $unit eq "basic.target" || $unit eq "multi-user.target" || $unit eq "graphical.target" || $unit =~ /\.path$/ || $unit =~ /\.slice$/) {
-                 # Do nothing.  These cannot be restarted directly.
-+
-+                # Slices and Paths don't have to be restarted since
-+                # properties (resource limits and inotify watches)
-+                # seem to get applied on daemon-reload.
-             } elsif ($unit =~ /\.mount$/) {
-                 # Reload the changed mount unit to force a remount.
-                 $unitsToReload{$unit} = 1;
-                 recordUnit($reloadListFile, $unit);
--            } elsif ($unit =~ /\.socket$/ || $unit =~ /\.path$/ || $unit =~ /\.slice$/) {
-+            } elsif ($unit =~ /\.socket$/) {
-                 # FIXME: do something?
-             } else {
-                 my $unitInfo = parseUnit($newUnitFile);
+       echo -n "${toString config.system.extraDependencies}" > $out/extra-dependencies
+ 
