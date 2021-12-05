@@ -1,36 +1,19 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sentry-sdk: 1.4.3 -> 1.5.0
-Date: Sun, 05 Dec 2021 09:22:58 +0000
-Message-ID: <146466.r823367564@nixpkgs.nixlore.dev>
-In-Reply-To: <146466@nixpkgs.nixlore.dev>
-References: <146466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.celery: 5.1.2 -> 5.2.0
+Date: Sun, 05 Dec 2021 12:29:53 +0000
+Message-ID: <146249.r823385594@nixpkgs.nixlore.dev>
+In-Reply-To: <146249@nixpkgs.nixlore.dev>
+References: <146249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146466#pullrequestreview-823367564
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146249#pullrequestreview-823385594
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 146466` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64 (emulated)
 
-  1 package marked as broken and skipped:
-
-- octoprint
-
-  1 package failed to build:
-
-- moz-phab
-
-  6 packages built:
-
-- alerta-server
-- moodle-dl
-- python38Packages.django-rq
-- python38Packages.sentry-sdk
-- python39Packages.django-rq
-- python39Packages.sentry-sdk
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
