@@ -1,62 +1,15 @@
-From: "Anund" <anundm@gmail.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autorandr: install zsh completions
-Date: Sun, 05 Dec 2021 08:31:07 +0000
-Message-ID: <148678.patch.bdda2cca74af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorandr: install zsh completions
+Date: Sun, 05 Dec 2021 08:31:55 +0000
+Message-ID: <148678.c986187591@nixpkgs.nixlore.dev>
 In-Reply-To: <148678@nixpkgs.nixlore.dev>
 References: <148678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148678/commits/bdda2cca74af24138fce810216d1f4c91e6eb13e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148678#issuecomment-986187591
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-autorandr includes functional zsh completions upstream they just lack
-a make target to install the relevant file. For some consistency use the
-direct file for both zsh and bash rather than just zsh. Note this
-changes the resulting bash completion filename from just 'autorandr' to
-'autorandr.bash'
-
-See https://github.com/phillipberndt/autorandr/issues/197
----
- pkgs/tools/misc/autorandr/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
-index 793204014541..7b044fd0dd99 100644
---- a/pkgs/tools/misc/autorandr/default.nix
-+++ b/pkgs/tools/misc/autorandr/default.nix
-@@ -2,7 +2,8 @@
- , python3Packages
- , fetchFromGitHub
- , systemd
--, xrandr }:
-+, xrandr
-+, installShellFiles }:
- 
- stdenv.mkDerivation rec {
-   pname = "autorandr";
-@@ -10,6 +11,8 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ python3Packages.python ];
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   # no wrapper, as autorandr --batch does os.environ.clear()
-   buildPhase = ''
-     substituteInPlace autorandr.py \
-@@ -23,7 +26,12 @@ stdenv.mkDerivation rec {
-     runHook preInstall
-     make install TARGETS='autorandr' PREFIX=$out
- 
--    make install TARGETS='bash_completion' DESTDIR=$out/share/bash-completion/completions
-+    # zsh completions exist but currently have no make target, use
-+    # installShellCompletions for both
-+    # see https://github.com/phillipberndt/autorandr/issues/197
-+    installShellCompletion --cmd autorandr \
-+        --bash contrib/bash_completion/autorandr \
-+        --zsh contrib/zsh_completion/_autorandr
- 
-     make install TARGETS='autostart_config' PREFIX=$out DESTDIR=$out
- 
+cc @coroa @globin autorandr maintainers.
