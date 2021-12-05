@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] blender: 2.93.5 -> 3.0.0, keep old as blender_2_93, refactor, support wayland
-Date: Sun, 05 Dec 2021 12:05:13 +0000
-Message-ID: <148550.c986217916@nixpkgs.nixlore.dev>
-In-Reply-To: <148550@nixpkgs.nixlore.dev>
-References: <148550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] haskellPackages: update stackage and hackage
+Date: Sun, 05 Dec 2021 12:20:47 +0000
+Message-ID: <148359.c986220382@nixpkgs.nixlore.dev>
+In-Reply-To: <148359@nixpkgs.nixlore.dev>
+References: <148359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148550#issuecomment-986217916
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148359#issuecomment-986220382
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is it possible to enable wayland support by default? That way, wayland users can install a wayland blender without having to compile it. Alternatively a `blender-wayland` package should be possible?
+@Gabriel439 Thanks, reflected in 5606343aa538da916fa6c6f03837544b218ee624!
