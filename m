@@ -1,27 +1,22 @@
-From: "akkesm" <akkesm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passky-desktop: init at 5.0.0
-Date: Sun, 05 Dec 2021 09:07:15 +0000
-Message-ID: <148161.rc762532227@nixpkgs.nixlore.dev>
-In-Reply-To: <148161.rc762512380@nixpkgs.nixlore.dev>
-References: <148161@nixpkgs.nixlore.dev> <148161.rc762512380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.potentials: 0.3.1 -> 0.3.2
+Date: Sun, 05 Dec 2021 09:10:28 +0000
+Message-ID: <148337.c986192852@nixpkgs.nixlore.dev>
+In-Reply-To: <148337@nixpkgs.nixlore.dev>
+References: <148337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148161#discussion_r762532227
-X-GitHub-Login: akkesm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148337#issuecomment-986192852
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/passky-desktop/default.nix b/pkgs/applications/misc/passky-desktop/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +      sha256 = "19sy9y2bcxrf10ifszinh4yn32q3032h3d1qxm046zffzl069807";
-> +    };
-> +    x86_64-darwin = fetchurl {
-> +      url = "https://github.com/Rabbit-Company/Passky-Desktop/releases/download/v${version}/Passky-${version}.dmg";
-> +      sha256 = "sha256-lclJOaYe+2XeKhJb2WcOAzjBMzK3YEmlS4rXuRUJYU0=";
-> +    };
-> +  };
-> +  src = srcs.${stdenv.hostPlatform.system};
+Result of `nixpkgs-review pr 148337` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed.
+  4 packages built:
+
+- python38Packages.atomman
+- python38Packages.potentials
+- python39Packages.atomman
+- python39Packages.potentials
