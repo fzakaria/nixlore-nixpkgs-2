@@ -1,36 +1,15 @@
-From: "dadada" <dadada@dadada.li>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus-python: fix configure dependency on python3
-Date: Sun, 05 Dec 2021 02:10:56 +0000
-Message-ID: <148660.patch.c7ee4d2a75d3@nixpkgs.nixlore.dev>
-In-Reply-To: <148660@nixpkgs.nixlore.dev>
-References: <148660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yasm: fix cross build
+Date: Sun, 05 Dec 2021 02:16:56 +0000
+Message-ID: <148647.r823343248@nixpkgs.nixlore.dev>
+In-Reply-To: <148647@nixpkgs.nixlore.dev>
+References: <148647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148660/commits/c7ee4d2a75d3ca650fa15fbaa0de1ad8b237a304
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148647#pullrequestreview-823343248
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/144095#pullrequestreview-804181903
-
-(cherry picked from commit 02b507e0dc0509b8934888a31103ad6d5c70c97c)
----
- pkgs/development/python-modules/dbus/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/dbus/default.nix b/pkgs/development/python-modules/dbus/default.nix
-index 23fcf511187e..599c911b9990 100644
---- a/pkgs/development/python-modules/dbus/default.nix
-+++ b/pkgs/development/python-modules/dbus/default.nix
-@@ -23,6 +23,10 @@ buildPythonPackage rec {
-     MACOSX_DEPLOYMENT_TARGET=10.16
-   '' else null;
- 
-+  configureFlags = [
-+    "PYTHON_VERSION=${lib.versions.major python.version}"
-+  ];
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dbus dbus-glib ]
-     # My guess why it's sometimes trying to -lncurses.
+Styling issue as suggested by @SuperSandro2000, otherwise LGTM
