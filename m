@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
-Date: Sun, 05 Dec 2021 00:23:58 +0000
-Message-ID: <148541.rc762493740@nixpkgs.nixlore.dev>
-In-Reply-To: <148541.patch.7d1d2fe2f8c9@nixpkgs.nixlore.dev>
-References: <148541@nixpkgs.nixlore.dev> <148541.patch.7d1d2fe2f8c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] haskellPackages: update stackage and hackage
+Date: Sun, 05 Dec 2021 00:24:16 +0000
+Message-ID: <148359.c986141271@nixpkgs.nixlore.dev>
+In-Reply-To: <148359@nixpkgs.nixlore.dev>
+References: <148359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#discussion_r762493740
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148359#issuecomment-986141271
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
-> @@ -0,0 +1,203 @@
-> [...]
-> +      description = "The Web-UI hosted on 127.0.0.1:1242.";
-> +    };
-> +
-> +    package = mkOption {
-> +      type = types.package;
-> +      default = pkgs.ArchiSteamFarm;
-> +      description =
-> +        "Package to use. Should always be the latest version, for security reasons and since this module uses very new features.";
-
-Another very important reason is that newer versions have potential changes in the Steam API and newer blacklist IDs for new event cards.
+I revised `dhall-nixpkgs-1.0.7` to lower the bound on `base64-bytestring` so it will work against the default version.  Once the revision is picked up then that should fix the `dhall-nixpkgs` build failure
