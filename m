@@ -1,35 +1,49 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] nextcloud22: 22.2.2 -> 22.2.3
-Date: Sun, 05 Dec 2021 16:09:54 +0000
-Message-ID: <148728.patch.e64f4352e566@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] vscode: 1.62.2 -> 1.62.3
+Date: Sun, 05 Dec 2021 16:09:55 +0000
+Message-ID: <148728.patch.e2e500adbd4a@nixpkgs.nixlore.dev>
 In-Reply-To: <148728@nixpkgs.nixlore.dev>
 References: <148728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148728/commits/e64f4352e566fa6d957d06df9194dd304ae556e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148728/commits/e2e500adbd4a066c401e841ece5d0acbb1bfe33f
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://nextcloud.com/changelog/#22-2-3
-(cherry picked from commit 0196fd79b767e4d4b08f8edfed00660c6eef5ed3)
+(cherry picked from commit 669740ba937fb7f821a9528e9b6f5e1a6c5d4ab6)
 ---
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vscode/vscode.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 255f21c599f8..881a1a391c4e 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -65,8 +65,8 @@ in {
-   };
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 7939a7b343cb..3ae4588ed13e 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -14,11 +14,11 @@ let
+   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
  
-   nextcloud22 = generic {
--    version = "22.2.2";
--    sha256 = "sha256-lDvn29N19Lhm3P2YIVM/85vr/U07qR+M8TkF/D/GTfA=";
-+    version = "22.2.3";
-+    sha256 = "sha256-ZqKaakkHOMCr7bZ3y2jHyR+rqz5kGaPJnYtAaJnrlCo=";
-   };
-   # tip: get she sha with:
-   # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
+   sha256 = {
+-    x86_64-linux = "0dwpczbxqy3rsqprdiakmqv6s3jzcg2wqxnf1znarx2qffb4ii9x";
+-    x86_64-darwin = "0si76v80r0vhl76gbdwbykk6acifhifz8sb8wiyiiywkinlxs19w";
+-    aarch64-linux = "0nwgdvvsblh2r72ys2ng5b084wizkdjd00mm73506mgbs8pzcky4";
+-    aarch64-darwin = "0qivq4077g5a4gwkskvvzxaa60w1gpgl67pmdyqn81rina04rdqs";
+-    armv7l-linux = "0myf96s1vdpllnw0vz0rpmyv2pfirv3p8pqgxxnpw860s2c26f2f";
++    x86_64-linux = "0wf8bmzag49n81kjb46kj2nkksimm8f7cf4ihpqcw8k5iwasn3j9";
++    x86_64-darwin = "1s7i5087bvckg66mcb32krv12vxhaw7ii9vm3i6p72wr0sv7dddh";
++    aarch64-linux = "0yzh5javinvas3zz0lliyc77vbcs1jrmxbkr7nic4snscg6wjhcd";
++    aarch64-darwin = "13l6ymz7v18s7ikxbwvkwb0f5ff2j82j5pfj04yy75kq9b5gh0vx";
++    armv7l-linux = "129wffj9cidk9ysjpq3p0ddn6liwkmrkxhxgz7bqzj8sdhwyq8pz";
+   }.${system};
+ in
+   callPackage ./generic.nix rec {
+@@ -27,7 +27,7 @@ in
+ 
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.62.2";
++    version = "1.62.3";
+     pname = "vscode";
+ 
+     executableName = "code" + lib.optionalString isInsiders "-insiders";
