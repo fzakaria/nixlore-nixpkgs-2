@@ -1,38 +1,108 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.django-taggit: 1.5.1 -> 2.0.0
-Date: Mon, 06 Dec 2021 22:19:49 +0000
-Message-ID: <149144.patch.55dc0fc7a4fa@nixpkgs.nixlore.dev>
-In-Reply-To: <149144@nixpkgs.nixlore.dev>
-References: <149144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] retroarch: 1.9.13.2 -> 1.9.14; libretro: unstable-2021-11-22 -> unstable-2021-12-06
+Date: Mon, 06 Dec 2021 22:24:03 +0000
+Message-ID: <149114.c987296786@nixpkgs.nixlore.dev>
+In-Reply-To: <149114@nixpkgs.nixlore.dev>
+References: <149114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149144/commits/55dc0fc7a4fa6d9bcb66a6906c48cd12c87f55e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149114#issuecomment-987296786
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-taggit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 149114` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/django-taggit/default.nix b/pkgs/development/python-modules/django-taggit/default.nix
-index 7f7cfd2b4bcb..61541bbe25a1 100644
---- a/pkgs/development/python-modules/django-taggit/default.nix
-+++ b/pkgs/development/python-modules/django-taggit/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "django-taggit";
--  version = "1.5.1";
-+  version = "2.0.0";
-   format = "setuptools";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e5bb62891f458d55332e36a32e19c08d20142c43f74bc5656c803f8af25c084a";
-+    sha256 = "a23ca776ee2709b455c3a95625be1e4b891ddf1ffb4173153c41806de4038d72";
-   };
- 
-   propagatedBuildInputs = [
+  90 packages built:
+
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-snes9x
+- libretro.atari800
+- libretro.beetle-gba
+- libretro.beetle-lynx
+- libretro.beetle-ngp
+- libretro.beetle-pce-fast
+- libretro.beetle-pcfx
+- libretro.beetle-psx
+- libretro.beetle-psx-hw
+- libretro.beetle-saturn
+- libretro.beetle-snes
+- libretro.beetle-supergrafx
+- libretro.beetle-vb
+- libretro.beetle-wswan
+- libretro.blastem
+- libretro.bluemsx
+- libretro.bsnes
+- libretro.bsnes-hd
+- libretro.bsnes-mercury
+- libretro.bsnes-mercury-balanced
+- libretro.bsnes-mercury-performance
+- libretro.citra
+- libretro.desmume
+- libretro.desmume2015
+- libretro.dolphin
+- libretro.dosbox
+- libretro.eightyone
+- libretro.fbalpha2012
+- libretro.fbneo
+- libretro.fceumm
+- libretro.flycast
+- libretro.fmsx
+- libretro.freeintv
+- libretro.gambatte
+- libretro.genesis-plus-gx
+- libretro.gpsp
+- libretro.gw
+- libretro.handy
+- libretro.hatari
+- libretro.mame
+- libretro.mame2000
+- libretro.mame2003
+- libretro.mame2003-plus
+- libretro.mame2010
+- libretro.mame2015
+- libretro.mame2016
+- libretro.melonds
+- libretro.mesen
+- libretro.mesen-s
+- libretro.meteor
+- libretro.mgba
+- libretro.mupen64plus
+- libretro.neocd
+- libretro.nestopia
+- libretro.np2kai
+- libretro.o2em
+- libretro.opera
+- libretro.parallel-n64
+- libretro.pcsx2
+- libretro.pcsx_rearmed
+- libretro.picodrive
+- libretro.play
+- libretro.ppsspp
+- libretro.prboom
+- libretro.prosystem
+- libretro.quicknes
+- libretro.sameboy
+- libretro.scummvm
+- libretro.smsplus-gx
+- libretro.snes9x
+- libretro.snes9x2002
+- libretro.snes9x2005
+- libretro.snes9x2005-plus
+- libretro.snes9x2010
+- libretro.stella
+- libretro.stella2014
+- libretro.swanstation
+- libretro.tgbdual
+- libretro.thepowdertoy
+- libretro.tic80
+- libretro.vba-m
+- libretro.vba-next
+- libretro.vecx
+- libretro.virtualjaguar
+- libretro.yabause
+- retroarch
+- retroarchBare
+- retroarchFull
