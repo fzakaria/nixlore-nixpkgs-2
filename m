@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] zigbee2mqtt: 1.16.2 -> 1.22.1
-Date: Mon, 06 Dec 2021 18:11:46 +0000
-Message-ID: <148752.rc763253071@nixpkgs.nixlore.dev>
-In-Reply-To: <148752.rc762619935@nixpkgs.nixlore.dev>
-References: <148752@nixpkgs.nixlore.dev> <148752.rc762619935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dogecoin: 1.14.4 -> 1.14.5
+Date: Mon, 06 Dec 2021 18:23:12 +0000
+Message-ID: <149041.c987037462@nixpkgs.nixlore.dev>
+In-Reply-To: <149041@nixpkgs.nixlore.dev>
+References: <149041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148752#discussion_r763253071
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149041#issuecomment-987037462
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/zigbee2mqtt/update.sh b/pkgs/servers/zigbee2mqtt/update.sh
-> @@ -1,30 +1,32 @@
-> [...]
-> +  --composition node.nix \
-> +  --lock npm-shrinkwrap.json \
-> +  --development \
->    --no-copy-node-env \
-> -  --node-env ../../development/node-packages/node-env.nix
-> -rm package.json npm-shrinkwrap.json
-> +  --node-env ../../development/node-packages/node-env.nix \
-> +  --nodejs-14 \
+Per changelog,
 
-I'll take that.
+> 
+    Remote Code Execution in Dogecoin QT (CVE-2021-3401)
+    Sensitive Information Exposure on Unix platforms (CVE-2019-15947)
