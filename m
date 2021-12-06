@@ -1,17 +1,19 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delta: 0.11.0 -> 0.11.1
-Date: Mon, 06 Dec 2021 22:04:59 +0000
-Message-ID: <149130.c987275544@nixpkgs.nixlore.dev>
-In-Reply-To: <149130@nixpkgs.nixlore.dev>
-References: <149130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-21.11] sabnzbd: 3.4.0 -> 3.4.2, add missing dependencies, add a simple test
+Date: Mon, 06 Dec 2021 22:06:10 +0000
+Message-ID: <149116.c987276743@nixpkgs.nixlore.dev>
+In-Reply-To: <149116@nixpkgs.nixlore.dev>
+References: <149116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149130#issuecomment-987275544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149116#issuecomment-987276743
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am going to backport this commit to 21.11 since it seems to fix an issue from the previous release.
+Result of `nixpkgs-review pr 149116` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Forget it, it seems release 21.11 is on 0.10.2, so there shouldn't be any issue.
+  1 package built:
+
+- sabnzbd
