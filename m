@@ -1,30 +1,26 @@
-From: "ajs124" <git@ajs124.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] systemd: reference upstream discussion for 0019-core-handle-lookup-paths-being-symlinks.patch
-Date: Mon, 06 Dec 2021 22:58:01 +0000
-Message-ID: <149153.patch.e2f009e5a2f3@nixpkgs.nixlore.dev>
-In-Reply-To: <149153@nixpkgs.nixlore.dev>
-References: <149153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] retroarch: 1.9.13.2 -> 1.9.14; libretro: unstable-2021-11-22 -> unstable-2021-12-06
+Date: Mon, 06 Dec 2021 23:00:08 +0000
+Message-ID: <149114.rc763473677@nixpkgs.nixlore.dev>
+In-Reply-To: <149114.rc763470274@nixpkgs.nixlore.dev>
+References: <149114@nixpkgs.nixlore.dev> <149114.rc763470274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149153/commits/e2f009e5a2f3d8e059d640c927339e769c6d07f5
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149114#discussion_r763473677
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
+> @@ -403,11 +404,7 @@ in
+>      description = "Port of FBNeo to libretro";
+>      license = "Non-commercial";
+>      makefile = "Makefile";
+> -    postPatch = ''
+> -      sed -i -e 's:-Wall:-Wall -Wno-format-security:g' src/burner/libretro/Makefile
+> -    '';
+>      preBuild = "cd src/burner/libretro";
+> -    makeFlags = [ "USE_EXPERIMENTAL_FLAGS=1" ];
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 425665894be1..5a458cd04ecb 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -165,6 +165,7 @@ stdenv.mkDerivation {
-     # systemd. With the below patch we mitigate that effect by special casing
-     # all our root unit dirs if they are symlinks. This does exactly what we
-     # need (AFAICT).
-+    # See https://github.com/systemd/systemd/pull/20479 for upsteam discussion.
-     ./0019-core-handle-lookup-paths-being-symlinks.patch
-   ] ++ lib.optional stdenv.hostPlatform.isMusl (let
-     oe-core = fetchzip {
+The slow platforms that upstream enable are either a Funkey S or a Classic NES/SNES that should be much slower than any platform we support.
