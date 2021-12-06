@@ -1,43 +1,99 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "Harrison Houghton" <hora.rhino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] driftnet: fix and cleanup
-Date: Mon, 06 Dec 2021 20:29:44 +0000
-Message-ID: <149124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] driftnet: clarify license and remove stale patch
+Date: Mon, 06 Dec 2021 20:29:45 +0000
+Message-ID: <149124.patch.f92935309513@nixpkgs.nixlore.dev>
+In-Reply-To: <149124@nixpkgs.nixlore.dev>
+References: <149124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149124/commits/f929353095135cdd49bc2ecc033fac5050a2f1e7
 X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`driftnet` is currently broken after a `libwebsockets` upgrade (#141090).
-
-This fixes it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149124
-base-commit: 61123a6453c38fe5a279fbfd11a7f5046b3a32bd
+ pkgs/tools/networking/driftnet/default.nix    |  2 +-
+ .../driftnet/fix-darwin-build.patch           | 61 -------------------
+ 2 files changed, 1 insertion(+), 62 deletions(-)
+ delete mode 100644 pkgs/tools/networking/driftnet/fix-darwin-build.patch
+
+diff --git a/pkgs/tools/networking/driftnet/default.nix b/pkgs/tools/networking/driftnet/default.nix
+index 042f29d3ca31..c3d1ed4ae01d 100644
+--- a/pkgs/tools/networking/driftnet/default.nix
++++ b/pkgs/tools/networking/driftnet/default.nix
+@@ -59,6 +59,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/deiv/driftnet";
+     maintainers = with maintainers; [ offline ];
+     platforms = platforms.linux ++ platforms.darwin;
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+   };
+ }
+diff --git a/pkgs/tools/networking/driftnet/fix-darwin-build.patch b/pkgs/tools/networking/driftnet/fix-darwin-build.patch
+deleted file mode 100644
+index d1bde0f2e605..000000000000
+--- a/pkgs/tools/networking/driftnet/fix-darwin-build.patch
++++ /dev/null
+@@ -1,61 +0,0 @@
+-diff --git a/src/compat/compat.h b/src/compat/compat.h
+-index 6add422..ea80406 100644
+---- a/src/compat/compat.h
+-+++ b/src/compat/compat.h
+-@@ -17,7 +17,7 @@
+-     #include <config.h>
+- #endif
+- 
+--#ifdef __FreeBSD__
+-+#if defined(__FreeBSD__) || defined(__APPLE__)
+-     #include <sys/types.h>
+- #endif
+- 
+-diff --git a/src/network/layer2.c b/src/network/layer2.c
+-index 763f0ac..2497b72 100644
+---- a/src/network/layer2.c
+-+++ b/src/network/layer2.c
+-@@ -14,7 +14,7 @@
+- 
+- #include <string.h>
+- 
+--#ifdef __FreeBSD__
+-+#if defined(__FreeBSD__) || defined(__APPLE__)
+- #include <netinet/in_systm.h>
+- #include <netinet/in.h>
+- #else
+-@@ -29,7 +29,7 @@
+- /*
+-  * Freebsd and Cygwin doesn't define 'ethhdr'
+-  */
+--#if defined(__FreeBSD__) || defined(__CYGWIN__)
+-+#if defined(__FreeBSD__) || defined(__CYGWIN__) || defined(__APPLE__)
+- 
+- #define ETH_ALEN	6			/* Octets in one ethernet addr	 */
+- #define ETH_P_IP	0x0800		/* Internet Protocol packet	*/
+-diff --git a/src/network/layer3.c b/src/network/layer3.c
+-index 7864126..aae2041 100644
+---- a/src/network/layer3.c
+-+++ b/src/network/layer3.c
+-@@ -15,7 +15,7 @@
+- #include <string.h>
+- #include <assert.h>
+- 
+--#ifdef __FreeBSD__
+-+#if defined(__FreeBSD__) || defined(__APPLE__)
+- #include <netinet/in_systm.h>
+- #include <netinet/in.h>
+- #include <sys/socket.h>
+-diff --git a/src/pid.c b/src/pid.c
+-index 621834e..94e7dcc 100644
+---- a/src/pid.c
+-+++ b/src/pid.c
+-@@ -14,7 +14,7 @@
+- 
+- #include "compat/compat.h"
+- 
+--#ifdef __FreeBSD__
+-+#if defined(__FreeBSD__) || defined(__APPLE__)
+- #include <sys/stat.h>
+- #endif
+- #include <fcntl.h>
