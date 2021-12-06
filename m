@@ -1,41 +1,39 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] mariadb: Drop stale fix
-Date: Mon, 06 Dec 2021 18:32:25 +0000
-Message-ID: <149096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb: Drop stale LLVM 11 fix
+Date: Mon, 06 Dec 2021 18:32:26 +0000
+Message-ID: <149096.patch.62572ee90976@nixpkgs.nixlore.dev>
+In-Reply-To: <149096@nixpkgs.nixlore.dev>
+References: <149096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149096/commits/62572ee90976a39f148b0b23c6bd5b99925f2103
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The stdenv LLVM bump had an LLVM 11 fix for mariadb that has since been fixed upstream.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream has updated to no longer need the changes messing with the
+`version` file.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149096
-base-commit: ffbac7335b87f0b19177d003f071b8c2c494bdfe
+ pkgs/servers/sql/mariadb/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 7501dab6a1bb..82fdc2a3a38b 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -47,14 +47,6 @@ common = rec { # attributes common to both builds
+ 
+   prePatch = ''
+     sed -i 's,[^"]*/var/log,/var/log,g' storage/mroonga/vendor/groonga/CMakeLists.txt
+-    # libc++abi 11 uses `#include <version>`, include paths often include
+-    # project dirs and that means files with version numbers get included as if
+-    # they were a header. This includes files name `VERSION` on
+-    # case-insensitive file systems.
+-    sed -i 's,/version\>,/version_full,' storage/mroonga/CMakeLists.txt
+-    mv storage/mroonga/version storage/mroonga/version_full
+-    sed -i 's,/VERSION\>,/VERSION_FULL,' cmake/mysql_version.cmake
+-    mv VERSION VERSION_FULL
+   '';
+ 
+   patches = [
