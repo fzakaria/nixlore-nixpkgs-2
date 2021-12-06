@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.black: 21.10b0 -> 21.12b0
-Date: Mon, 06 Dec 2021 21:57:55 +0000
-Message-ID: <148436.r824527579@nixpkgs.nixlore.dev>
-In-Reply-To: <148436@nixpkgs.nixlore.dev>
-References: <148436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyjwt: 2.1.0 -> 2.3.0
+Date: Mon, 06 Dec 2021 21:59:11 +0000
+Message-ID: <148435.c987271265@nixpkgs.nixlore.dev>
+In-Reply-To: <148435@nixpkgs.nixlore.dev>
+References: <148435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148436#pullrequestreview-824527579
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148435#issuecomment-987271265
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
-
-Wait until the checks finishes.
+Changed target branch to `staging`.
