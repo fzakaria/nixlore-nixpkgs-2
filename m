@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.datamodeldict: 0.9.7 -> 0.9.8
-Date: Mon, 06 Dec 2021 22:39:44 +0000
-Message-ID: <148744.merged.1638830384@nixpkgs.nixlore.dev>
-In-Reply-To: <148744@nixpkgs.nixlore.dev>
-References: <148744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sgx-psw: init package and module
+Date: Mon, 06 Dec 2021 22:54:24 +0000
+Message-ID: <148593.c987331526@nixpkgs.nixlore.dev>
+In-Reply-To: <148593@nixpkgs.nixlore.dev>
+References: <148593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148744
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148593#issuecomment-987331526
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2365edc3095a479206cfc6825b23b032d79e785.
+Note for other reviewers: This needs the changes from #147693 to work. It has already been merged, but still sits in staging.
