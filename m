@@ -1,42 +1,33 @@
-From: "Austin Butler" <abutler@riotgames.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.nose-randomly: fix tests on Darwin
-Date: Mon, 06 Dec 2021 20:55:58 +0000
-Message-ID: <149128.patch.65af24a3279f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/development/python-modules/nose-randomly/default.nix
+Date: Mon, 06 Dec 2021 20:55:59 +0000
+Message-ID: <149128.patch.3815f91f8d6b@nixpkgs.nixlore.dev>
 In-Reply-To: <149128@nixpkgs.nixlore.dev>
 References: <149128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149128/commits/65af24a3279f502061c130080567fa61af1b5ef6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149128/commits/3815f91f8d6be78628c916a03d91d0b0a3690718
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nose-randomly/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/nose-randomly/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/nose-randomly/default.nix b/pkgs/development/python-modules/nose-randomly/default.nix
-index eb75a375d770..09e827d53a5f 100644
+index 09e827d53a5f..94f64028d669 100644
 --- a/pkgs/development/python-modules/nose-randomly/default.nix
 +++ b/pkgs/development/python-modules/nose-randomly/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchPypi
- , nose
-@@ -16,9 +17,10 @@ buildPythonPackage rec {
- 
-   checkInputs = [ numpy nose ];
- 
--  checkPhase = ''
--    nosetests
--  '';
-+  checkPhase = if stdenv.isDarwin then ''
-+    # Work around "OSError: AF_UNIX path too long"
-+    TMPDIR="/tmp" nosetests
-+  '' else "nosetests";
+@@ -20,7 +20,9 @@ buildPythonPackage rec {
+   checkPhase = if stdenv.isDarwin then ''
+     # Work around "OSError: AF_UNIX path too long"
+     TMPDIR="/tmp" nosetests
+-  '' else "nosetests";
++  '' else ''
++    nosetests
++  '';
  
    meta = with lib; {
      description = "Nose plugin to randomly order tests and control random.seed";
