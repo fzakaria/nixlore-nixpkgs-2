@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.python-lsp-black: 1.0.0 -> 1.0.1
-Date: Mon, 06 Dec 2021 19:02:09 +0000
-Message-ID: <149105.patch.de34dba33c63@nixpkgs.nixlore.dev>
-In-Reply-To: <149105@nixpkgs.nixlore.dev>
-References: <149105@nixpkgs.nixlore.dev>
+Subject: Re: Midnight Commander Editor syntax highlighting appears to be broken
+Date: Mon, 06 Dec 2021 19:06:55 +0000
+Message-ID: <149099.c987084980@nixpkgs.nixlore.dev>
+In-Reply-To: <149099@nixpkgs.nixlore.dev>
+References: <149099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149105/commits/de34dba33c6388ff247ecedaa94cb1354a74bc43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149099#issuecomment-987084980
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-lsp-black/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Syntax highlighting works for me on `mc-4.8.27`. When in editor if you click `F9->Options->Syntax file` does it show you the syntax file with rules and includes? That's where the list is supposed to come from.
 
-diff --git a/pkgs/development/python-modules/python-lsp-black/default.nix b/pkgs/development/python-modules/python-lsp-black/default.nix
-index 3c18d291e37f..bd557c402ffb 100644
---- a/pkgs/development/python-modules/python-lsp-black/default.nix
-+++ b/pkgs/development/python-modules/python-lsp-black/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-lsp-black";
--  version = "1.0.0";
-+  version = "1.0.1";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "python-lsp";
-     repo = "python-lsp-black";
-     rev = "v${version}";
--    sha256 = "1blxhj70jxb9xfbd4dxqikd262n6dn9dw5qhyml5yvdwxbv0bybc";
-+    sha256 = "03k32m4jfqfzrawj69yxhk9kwzsdcwginip77kxdbra2xwgqfc3w";
-   };
- 
-   checkInputs = [ pytestCheckHook ];
+It should be a `~/.config/mc/mcedit/Syntax`. Make sure it's not empty by accident. It should be safe to move it away it if you want to check a default behaviour.
