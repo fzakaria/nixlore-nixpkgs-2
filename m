@@ -1,39 +1,39 @@
 From: "nkalupahana" <avishkank@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/23] python3Packages.colcon-package-selection: init at 0.2.10
-Date: Mon, 06 Dec 2021 19:46:01 +0000
-Message-ID: <149113.patch.85849c8b9d9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/23] python3Packages.colcon-parallel-executor: init at 0.2.4
+Date: Mon, 06 Dec 2021 19:46:02 +0000
+Message-ID: <149113.patch.5b7dd8fd8787@nixpkgs.nixlore.dev>
 In-Reply-To: <149113@nixpkgs.nixlore.dev>
 References: <149113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/85849c8b9d9b7f8bcc3eff7bbbb2200e45bbabea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/5b7dd8fd87870af5a9ad2d499eb4285b5985ce0e
 X-GitHub-Login: nkalupahana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../colcon-package-selection/default.nix      | 25 +++++++++++++++++++
+ .../colcon-parallel-executor/default.nix      | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/colcon-package-selection/default.nix
+ create mode 100644 pkgs/development/python-modules/colcon-parallel-executor/default.nix
 
-diff --git a/pkgs/development/python-modules/colcon-package-selection/default.nix b/pkgs/development/python-modules/colcon-package-selection/default.nix
+diff --git a/pkgs/development/python-modules/colcon-parallel-executor/default.nix b/pkgs/development/python-modules/colcon-parallel-executor/default.nix
 new file mode 100644
-index 000000000000..32c8a1383126
+index 000000000000..0e20a8ff210c
 --- /dev/null
-+++ b/pkgs/development/python-modules/colcon-package-selection/default.nix
++++ b/pkgs/development/python-modules/colcon-parallel-executor/default.nix
 @@ -0,0 +1,25 @@
 +{ lib, fetchgit, buildPythonPackage, colcon-core }:
 +
 +buildPythonPackage rec {
-+  pname = "colcon-package-selection";
-+  version = "0.2.10";
++  pname = "colcon-parallel-executor";
++  version = "0.2.4";
 +  src = fetchgit {
-+    url = "https://github.com/colcon/colcon-package-selection.git";
++    url = "https://github.com/colcon/colcon-parallel-executor.git";
 +    rev = "refs/tags/${version}";
 +    deepClone = true;
-+    sha256 = "KhvvKs5QUBthc5Zi7IqCcFAb5o1LjtOnYfN7fwj7s5k=";
++    sha256 = "Ou0dEAgaHyzVqRxyPAyvIbG8pLqImbCybtLwNgZyTKs=";
 +  };
 +
 +  propagatedBuildInputs = [ colcon-core ];
@@ -43,21 +43,21 @@ index 000000000000..32c8a1383126
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/colcon/colcon-package-selection";
-+    description = "An extension for colcon-core to select a subset of packages for processing.";
++    homepage = "https://github.com/colcon/colcon-parallel-executor";
++    description = "An extension for colcon-core to process packages in parallel.";
 +    maintainers = with maintainers; [ nkalupahana ];
 +    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f34b49ef2ac6..7953e5510918 100644
+index 7953e5510918..0e8e731a56f7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1695,6 +1695,8 @@ in {
+@@ -1697,6 +1697,8 @@ in {
  
-   colcon-package-information = callPackage ../development/python-modules/colcon-package-information { };
+   colcon-package-selection = callPackage ../development/python-modules/colcon-package-selection { };
  
-+  colcon-package-selection = callPackage ../development/python-modules/colcon-package-selection { };
++  colcon-parallel-executor = callPackage ../development/python-modules/colcon-parallel-executor { };
 +
    collections-extended = callPackage ../development/python-modules/collections-extended { };
  
