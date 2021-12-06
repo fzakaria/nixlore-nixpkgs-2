@@ -1,16 +1,24 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A list of packages that grep for "python2"
-Date: Mon, 06 Dec 2021 07:30:11 +0000
-Message-ID: <148779.c986509208@nixpkgs.nixlore.dev>
-In-Reply-To: <148779@nixpkgs.nixlore.dev>
-References: <148779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.DBDSQLite: 1.66 -> 1.70
+Date: Mon, 06 Dec 2021 07:31:40 +0000
+Message-ID: <148574.rc762757403@nixpkgs.nixlore.dev>
+In-Reply-To: <148574.rc762494938@nixpkgs.nixlore.dev>
+References: <148574@nixpkgs.nixlore.dev> <148574.rc762494938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148779#issuecomment-986509208
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148574#discussion_r762757403
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `escrotum`: upstream already supports python3. PR to update nixpkgs: https://github.com/NixOS/nixpkgs/pull/148910
-- `avro-cpp`: python seems to be a build-only dependency and avro-cpp builds fine with python3. https://github.com/NixOS/nixpkgs/pull/148914
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -6091,6 +6091,13 @@ let
+>      patches = [
+>        # Support building against our own sqlite.
+>        ../development/perl-modules/DBD-SQLite/external-sqlite.patch
+> +
+> +      # Pull upstream fix for test failures against sqlite-3.37.
+> +      (fetchpatch {
+
+The perl updates pull from cpan, not github
