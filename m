@@ -1,27 +1,29 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaformatter: fix for darwin apple silicon
-Date: Mon, 06 Dec 2021 07:01:25 +0000
-Message-ID: <148772.rc762743960@nixpkgs.nixlore.dev>
-In-Reply-To: <148772.patch.5127905e5860@nixpkgs.nixlore.dev>
-References: <148772@nixpkgs.nixlore.dev> <148772.patch.5127905e5860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] perlPackages.DBDSQLite: 1.66 -> 1.70, fix build
+Date: Mon, 06 Dec 2021 07:01:29 +0000
+Message-ID: <148902.c986492230@nixpkgs.nixlore.dev>
+In-Reply-To: <148902@nixpkgs.nixlore.dev>
+References: <148902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148772#discussion_r762743960
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148902#issuecomment-986492230
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14870,7 +14870,7 @@ with pkgs;
->    lttv = callPackage ../development/tools/misc/lttv { };
->  
->    luaformatter = callPackage ../development/tools/luaformatter
-> -    (lib.optionalAttrs stdenv.isDarwin {
-> +    (lib.optionalAttrs (stdenv.hostPlatform.system == "x86_64-darwin") {
+for those that are curious, test output:
 
-```suggestion
-    (lib.optionalAttrs (stdenv.cc.isClang && lib.versionOlder stdenv.cc.version "9") {
 ```
+t/51_table_column_metadata.t .......................... 1/?
+#   Failed test 'data type is correct'
+#   at t/51_table_column_metadata.t line 22.
+#          got: 'INTEGER'
+#     expected: 'integer'
 
-Would this be a little more accurate, as to the reason the compiler needs to be overridden?
+#   Failed test 'data type is correct'
+#   at t/51_table_column_metadata.t line 22.
+#          got: 'INTEGER'
+#     expected: 'integer'
+# Looks like you failed 2 tests of 32.
+```
