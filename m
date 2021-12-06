@@ -1,64 +1,65 @@
 From: "nkalupahana" <avishkank@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] python3Packages.colcon-ros: init at 0.3.21
-Date: Mon, 06 Dec 2021 19:46:12 +0000
-Message-ID: <149113.patch.cfe7aee4df00@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] python3Packages.colcon-common-extensions: init at 0.2.1
+Date: Mon, 06 Dec 2021 19:46:13 +0000
+Message-ID: <149113.patch.5ee464c3f3c6@nixpkgs.nixlore.dev>
 In-Reply-To: <149113@nixpkgs.nixlore.dev>
 References: <149113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/cfe7aee4df00c523434e90e0434673c80ace2a83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/5ee464c3f3c655f6ddfa7d07a6a087d15884bdfc
 X-GitHub-Login: nkalupahana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/colcon-ros/default.nix     | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/colcon-ros/default.nix
+ .../colcon-common-extensions/default.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +++-
+ 2 files changed, 27 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/colcon-common-extensions/default.nix
 
-diff --git a/pkgs/development/python-modules/colcon-ros/default.nix b/pkgs/development/python-modules/colcon-ros/default.nix
+diff --git a/pkgs/development/python-modules/colcon-common-extensions/default.nix b/pkgs/development/python-modules/colcon-common-extensions/default.nix
 new file mode 100644
-index 000000000000..870918584b8b
+index 000000000000..c2ebf340a26b
 --- /dev/null
-+++ b/pkgs/development/python-modules/colcon-ros/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, fetchgit, buildPythonPackage, pytest, colcon-core, colcon-recursive-crawl, catkin_pkg, colcon-pkg-config, colcon-cmake, colcon-python-setup-py }:
++++ b/pkgs/development/python-modules/colcon-common-extensions/default.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchgit, buildPythonPackage, colcon-argcomplete, colcon-bash, colcon-cd, colcon-cmake, colcon-core, colcon-defaults, colcon-devtools, colcon-library-path, colcon-metadata, colcon-notification, colcon-output, colcon-package-information, colcon-package-selection, colcon-parallel-executor, colcon-powershell, colcon-python-setup-py, colcon-recursive-crawl, colcon-ros, colcon-test-result, colcon-zsh }:
 +
 +buildPythonPackage rec {
-+  pname = "colcon-ros";
-+  version = "0.3.21";
++  pname = "colcon-common-extensions";
++  version = "0.2.1";
 +  src = fetchgit {
-+    url = "https://github.com/colcon/colcon-ros.git";
++    url = "https://github.com/colcon/colcon-common-extensions.git";
 +    rev = "refs/tags/${version}";
 +    deepClone = true;
-+    sha256 = "BnlXCO4yTtmyMfvIK8pj/M2NAP1CpGbk77PFsNlwlf0=";
++    sha256 = "IK9vsCa1xor5Ztas2ZH1GU06OLHu7U92R5W4kynJQCc=";
 +  };
 +
-+  propagatedBuildInputs = [ colcon-core colcon-recursive-crawl catkin_pkg colcon-pkg-config colcon-cmake colcon-python-setup-py ];
++  propagatedBuildInputs = [ colcon-argcomplete colcon-bash colcon-cd colcon-cmake colcon-core colcon-defaults colcon-devtools colcon-library-path colcon-metadata colcon-notification colcon-output colcon-package-information colcon-package-selection colcon-parallel-executor colcon-powershell colcon-python-setup-py colcon-recursive-crawl colcon-ros colcon-test-result colcon-zsh ];
 +
-+  # Run only functional test
-+  checkInputs = [ pytest ];
-+  checkPhase = "pytest test/test_dependency_metadata.py";
++  # There are no tests.
++  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/colcon/colcon-ros";
-+    description = "An extension for colcon-core to support ROS packages.";
++    homepage = "https://github.com/colcon/colcon-common-extensions";
++    description = "A meta package aggregating colcon-core as well as a set of common extensions.";
 +    maintainers = with maintainers; [ nkalupahana ];
 +    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 995933ee27cc..631c9b3c6c8f 100644
+index 631c9b3c6c8f..4c64e8c94338 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1713,6 +1713,8 @@ in {
+@@ -1684,7 +1684,9 @@ in {
+   colcon-cd = callPackage ../development/python-modules/colcon-cd { };
  
-   colcon-recursive-crawl = callPackage ../development/python-modules/colcon-recursive-crawl { };
- 
-+  colcon-ros = callPackage ../development/python-modules/colcon-ros { };
+   colcon-cmake = callPackage ../development/python-modules/colcon-cmake { };
+-  
 +
-   colcon-test-result = callPackage ../development/python-modules/colcon-test-result { };
++  colcon-common-extensions = callPackage ../development/python-modules/colcon-common-extensions { };
++
+   colcon-core = callPackage ../development/python-modules/colcon-core { };
  
-   colcon-zsh = callPackage ../development/python-modules/colcon-zsh { };
+   colcon-defaults = callPackage ../development/python-modules/colcon-defaults { };
