@@ -1,15 +1,15 @@
-From: "dasisdormax" <dasisdormax@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astc-encoder: 3.2 -> 3.3
-Date: Mon, 06 Dec 2021 14:56:27 +0000
-Message-ID: <148819.c986851810@nixpkgs.nixlore.dev>
-In-Reply-To: <148819@nixpkgs.nixlore.dev>
-References: <148819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonobuoy: 0.55.0 -> 0.55.1
+Date: Mon, 06 Dec 2021 15:00:21 +0000
+Message-ID: <149027.c986855291@nixpkgs.nixlore.dev>
+In-Reply-To: <149027@nixpkgs.nixlore.dev>
+References: <149027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148819#issuecomment-986851810
-X-GitHub-Login: dasisdormax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149027#issuecomment-986855291
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works fine
+@ofborg build sonobuoy
