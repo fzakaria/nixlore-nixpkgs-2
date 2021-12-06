@@ -1,32 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers/scripts: Lint check-maintainer-github-handles.sh
-Date: Mon, 06 Dec 2021 07:00:24 +0000
-Message-ID: <147424.rc762743532@nixpkgs.nixlore.dev>
-In-Reply-To: <147424.rc762495996@nixpkgs.nixlore.dev>
-References: <147424@nixpkgs.nixlore.dev> <147424.rc762495996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos-rebuild: log output to systemd journal
+Date: Mon, 06 Dec 2021 08:31:15 +0000
+Message-ID: <147272.rc762790746@nixpkgs.nixlore.dev>
+In-Reply-To: <147272.rc758831344@nixpkgs.nixlore.dev>
+References: <147272@nixpkgs.nixlore.dev> <147272.rc758831344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147424#discussion_r762743532
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147272#discussion_r762790746
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/check-maintainer-github-handles.sh b/maintainers/scripts/check-maintainer-github-handles.sh
-> @@ -4,20 +4,19 @@
->  # Example how to work with the `lib.maintainers` attrset.
->  # Can be used to check whether all user handles are still valid.
-> 
-> -set -e
-> -
-> -# nixpkgs='<nixpkgs>'
-> -# if [ -n "$1" ]; then
-> +set -o errexit -o noclobber -o nounset -o pipefail
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -9,6 +9,28 @@ shopt -s inherit_errexit
+> [...]
+> +# tee is used so we still get output to the terminal
+> +# check if systemd-cat exists and if systemctl exits with 0. if it does not
+> +# then systemd isn't running(chroot) and we cannot use systemd-cat.
+> +
+> +# msg something
+> +msg() {
+> +  if command -v systemd-cat &>/dev/null && systemctl &>/dev/null; then
+> +    echo -e "$@" | tee >(systemd-cat -t nixos-rebuild)
 
-> That is so explicit that most people will not know what this means.
-
-That sentence doesn't make sense to me:
-
-- How can something *more explicit* be harder to understand, unless you've only ever seen the abbreviation?
-- Someone with no experience of either is going to find the longer option easier to read than the abbreviation, and might even get an inkling of what it actually means when seeing more than a single character.
-- It is easy to search for the long version using a search engine or `man bash`. The single character abbreviation, not so much.
+Thanks for the info, TIL.
