@@ -1,36 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clingo: 5.5.0 -> 5.5.1
+Subject: [PATCH 1/1] python38Packages.azure-mgmt-datafactory: 2.0.0 -> 2.1.0
 Date: Mon, 06 Dec 2021 09:41:25 +0000
-Message-ID: <148950.patch.d5368e3bdb02@nixpkgs.nixlore.dev>
-In-Reply-To: <148950@nixpkgs.nixlore.dev>
-References: <148950@nixpkgs.nixlore.dev>
+Message-ID: <148951.patch.4279335fed8a@nixpkgs.nixlore.dev>
+In-Reply-To: <148951@nixpkgs.nixlore.dev>
+References: <148951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148950/commits/d5368e3bdb027bd5e5989415a989582a4148cb65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148951/commits/4279335fed8a7ab34c8913ccd98fca20ca7d8f9c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/potassco/clingo.nix | 4 ++--
+ .../python-modules/azure-mgmt-datafactory/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/potassco/clingo.nix b/pkgs/applications/science/logic/potassco/clingo.nix
-index 2e907a2d3a36..3186acf15081 100644
---- a/pkgs/applications/science/logic/potassco/clingo.nix
-+++ b/pkgs/applications/science/logic/potassco/clingo.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix b/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
+index c2c4e6328d5b..cb1d15179b2d 100644
+--- a/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
+@@ -11,12 +11,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "clingo";
--  version = "5.5.0";
-+  version = "5.5.1";
+ buildPythonPackage rec {
+   pname = "azure-mgmt-datafactory";
+-  version = "2.0.0";
++  version = "2.1.0";
  
-   src = fetchzip {
-     url = "https://github.com/potassco/clingo/archive/v${version}.tar.gz";
--    sha256 = "sha256-6xKtNi5IprjaFNadfk8kKjKzuPRanUjycLWCytnk0mU=";
-+    sha256 = "sha256-KBCwGNkz5HqbgXbDxPVcqxMXC8B2+wRI8eZVVXMVpLI=";
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "df14272a1835f743d1889f901e972ed6ec9ea9d6f8966ba2865bf10306a621cc";
++    sha256 = "d2a3cfe844bd9e51499b81bba7510e2c8df4fc3a40a7059e6224ed043d65a786";
    };
  
-   nativeBuildInputs = [ cmake ];
+   propagatedBuildInputs = [
