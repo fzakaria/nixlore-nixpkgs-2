@@ -1,15 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayr: 0.10.0 -> 0.10.1
-Date: Mon, 06 Dec 2021 17:18:25 +0000
-Message-ID: <149068.merged.1638811105@nixpkgs.nixlore.dev>
-In-Reply-To: <149068@nixpkgs.nixlore.dev>
-References: <149068@nixpkgs.nixlore.dev>
+Subject: Packaging request: CoBang
+Date: Mon, 06 Dec 2021 17:19:32 +0000
+Message-ID: <149074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149068
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149074
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 237adfc14ee0dba5b109f898df331254f963141a.
+**Project description**
+CoBang is a native GTK app for scanning and reading QR codes
+
+**Metadata**
+
+* homepage URL: https://github.com/hongquan/CoBang
+* source URL: https://github.com/hongquan/CoBang
+* license: gpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/149074
