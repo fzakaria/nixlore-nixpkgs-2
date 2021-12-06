@@ -1,41 +1,37 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] boinc: 7.14.2 -> 7.18.1
-Date: Mon, 06 Dec 2021 22:56:17 +0000
-Message-ID: <149151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] boinc: add Luflosi as maintainer
+Date: Mon, 06 Dec 2021 22:56:18 +0000
+Message-ID: <149151.patch.a7be4f3840d4@nixpkgs.nixlore.dev>
+In-Reply-To: <149151@nixpkgs.nixlore.dev>
+References: <149151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149151/commits/a7be4f3840d434257ec50f4ba61218ec3a0da180
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New release.
-Also add myself as a maintainer and copy the system unit to the output. This will be useful in the future, when I change the boinc NixOS module.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149151
-base-commit: f2365edc3095a479206cfc6825b23b032d79e785
+ pkgs/applications/science/misc/boinc/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/boinc/default.nix b/pkgs/applications/science/misc/boinc/default.nix
+index 460ea1408eca..92cfe7b1ae7c 100644
+--- a/pkgs/applications/science/misc/boinc/default.nix
++++ b/pkgs/applications/science/misc/boinc/default.nix
+@@ -37,10 +37,11 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [ "--disable-server" ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Free software for distributed and grid computing";
+     homepage = "https://boinc.berkeley.edu/";
+-    license = lib.licenses.lgpl2Plus;
+-    platforms = lib.platforms.linux;  # arbitrary choice
++    license = licenses.lgpl2Plus;
++    platforms = platforms.linux;  # arbitrary choice
++    maintainers = with maintainers; [ Luflosi ];
+   };
+ }
