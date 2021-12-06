@@ -1,47 +1,55 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nodePackages: reformat generate.sh
-Date: Mon, 06 Dec 2021 20:14:08 +0000
-Message-ID: <149120.patch.e6368af3c4d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vscode-extensions.matklad.rust-analyzer: fix build
+Date: Mon, 06 Dec 2021 20:14:09 +0000
+Message-ID: <149120.patch.a6d04cce6790@nixpkgs.nixlore.dev>
 In-Reply-To: <149120@nixpkgs.nixlore.dev>
 References: <149120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149120/commits/e6368af3c4d92d229992b9bac12734d8a69f63ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149120/commits/a6d04cce6790aa9c3500f902070c263bf032c453
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The shell script felt somewhat crammed, with commands and comments on
-every line. Grouping commands and comments and giving them some space
-feels like an improvement to me.
 ---
- pkgs/development/node-packages/generate.sh | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ .../misc/vscode-extensions/rust-analyzer/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/node-packages/generate.sh b/pkgs/development/node-packages/generate.sh
-index e2bc5ef3677e..869303a064b5 100755
---- a/pkgs/development/node-packages/generate.sh
-+++ b/pkgs/development/node-packages/generate.sh
-@@ -1,9 +1,20 @@
- #!/usr/bin/env bash
-+
- set -eu -o pipefail
-+
- cd "$( dirname "${BASH_SOURCE[0]}" )"
-+
- node2nix=$(nix-build ../../.. -A nodePackages.node2nix)
-+
- rm -f ./node-env.nix
--${node2nix}/bin/node2nix -i node-packages.json -o node-packages.nix -c composition.nix --pkg-name nodejs-14_x
-+
-+# Track the latest active nodejs LTS here: https://nodejs.org/en/about/releases/
-+${node2nix}/bin/node2nix \
-+    -i node-packages.json \
-+    -o node-packages.nix \
-+    -c composition.nix \
-+    --pkg-name nodejs-14_x
-+
- # using --no-out-link in nix-build argument would cause the
- # gc to run before the script finishes
- # which would cause a failure
+diff --git a/pkgs/misc/vscode-extensions/rust-analyzer/default.nix b/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
+index 82491389791e..668d87767803 100644
+--- a/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
++++ b/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
+@@ -6,6 +6,8 @@
+ , nodePackages
+ , moreutils
+ , esbuild
++, pkg-config
++, libsecret
+ , setDefaultServerPath ? true
+ }:
+ 
+@@ -22,7 +24,11 @@ let
+ 
+     releaseTag = rust-analyzer.version;
+ 
+-    nativeBuildInputs = [ jq moreutils esbuild ];
++    nativeBuildInputs = [
++      jq moreutils esbuild
++      # Required by `keytar`, which is a dependency of `vsce`.
++      pkg-config libsecret
++    ];
+ 
+     # Follows https://github.com/rust-analyzer/rust-analyzer/blob/41949748a6123fd6061eb984a47f4fe780525e63/xtask/src/dist.rs#L39-L65
+     postInstall = ''
+@@ -34,7 +40,9 @@ let
+       ' package.json | sponge package.json
+ 
+       mkdir -p $vsix
+-      npx vsce package -o $vsix/${pname}.zip
++      # vsce ask for continue due to missing LICENSE.md
++      # Should be removed after https://github.com/rust-analyzer/rust-analyzer/commit/acd5c1f19bf7246107aaae7b6fe3f676a516c6d2
++      echo y | npx vsce package -o $vsix/${pname}.zip
+     '';
+   };
+ 
