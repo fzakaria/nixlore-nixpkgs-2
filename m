@@ -1,15 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nginxModules.pam: 1.5.2 -> 1.5.3
-Date: Mon, 06 Dec 2021 17:02:50 +0000
-Message-ID: <148792.merged.1638810170@nixpkgs.nixlore.dev>
-In-Reply-To: <148792@nixpkgs.nixlore.dev>
-References: <148792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] arduino: use buildFHSUserEnv to support compilation of boards
+Date: Mon, 06 Dec 2021 17:06:27 +0000
+Message-ID: <149054.c986972451@nixpkgs.nixlore.dev>
+In-Reply-To: <149054@nixpkgs.nixlore.dev>
+References: <149054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148792
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149054#issuecomment-986972451
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 0406ec2871101ab4eef08cdf12c25cb45480d5c6.
+Result of `nixpkgs-review pr 149054` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- ino
+
+  5 packages built:
+
+- arduino
+- arduino-core
+- arduino-core-unwrapped
+- octavePackages.arduino
+- teensyduino
