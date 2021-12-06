@@ -1,15 +1,17 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "svavs" <svavs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsclite: Remove the confdir configure option (fix #121088)
-Date: Sun, 05 Dec 2021 01:33:49 +0000
-Message-ID: <121247.c986148436@nixpkgs.nixlore.dev>
-In-Reply-To: <121247@nixpkgs.nixlore.dev>
-References: <121247@nixpkgs.nixlore.dev>
+Subject: Re: Translation missing from certain Cinnamon components
+Date: Mon, 06 Dec 2021 17:57:05 +0000
+Message-ID: <121307.c987016106@nixpkgs.nixlore.dev>
+In-Reply-To: <121307@nixpkgs.nixlore.dev>
+References: <121307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121247#issuecomment-986148436
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121307#issuecomment-987016106
+X-GitHub-Login: svavs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream docs have been updated and they now indicate that `-c` accepts a directory rather than a file (and, I think, the fact that passing a file works is an undocumented feature/coincidence), so I think we should switch to `writeTextFile` with `destination` set instead of `writeText`
+Am I missing something in my configuration? I've just upgrated to 21.11 on the stable channel.
+![Schermata del 2021-12-06 18-47-00](https://user-images.githubusercontent.com/1369198/144897107-198a25bb-52e0-4b32-b2d5-b42791efe876.png)
+.
