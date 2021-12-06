@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.tzlocal: 2.1 -> 4.1
-Date: Mon, 06 Dec 2021 04:54:19 +0000
-Message-ID: <145801.merged.1638766459@nixpkgs.nixlore.dev>
-In-Reply-To: <145801@nixpkgs.nixlore.dev>
-References: <145801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts-cjk: add missing serif font
+Date: Mon, 06 Dec 2021 06:25:24 +0000
+Message-ID: <145767.c986476934@nixpkgs.nixlore.dev>
+In-Reply-To: <145767@nixpkgs.nixlore.dev>
+References: <145767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145801
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145767#issuecomment-986476934
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2aaf7277718841775d6c69d7db86e8e8e1d1f678.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
