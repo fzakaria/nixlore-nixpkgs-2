@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: add 10ms delay to send_key
-Date: Mon, 06 Dec 2021 09:38:00 +0000
-Message-ID: <148491.c986601138@nixpkgs.nixlore.dev>
-In-Reply-To: <148491@nixpkgs.nixlore.dev>
-References: <148491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] KeePass: update to 2.49 and fix error popups
+Date: Mon, 06 Dec 2021 10:13:22 +0000
+Message-ID: <148136.c986629701@nixpkgs.nixlore.dev>
+In-Reply-To: <148136@nixpkgs.nixlore.dev>
+References: <148136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148491#issuecomment-986601138
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148136#issuecomment-986629701
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like its still failing? https://hydra.nixos.org/build/160837335
+> @bjornfor what about the second commit?
+
+Hm? What about it?
