@@ -1,35 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stacks: 2.59 -> 2.60
-Date: Mon, 06 Dec 2021 18:55:55 +0000
-Message-ID: <149101.patch.2490146bb9e3@nixpkgs.nixlore.dev>
-In-Reply-To: <149101@nixpkgs.nixlore.dev>
-References: <149101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dave: init
+Date: Mon, 06 Dec 2021 18:57:35 +0000
+Message-ID: <149102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149101/commits/2490146bb9e32d8ae49a3ac4775139c9d7dac317
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149102
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/stacks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/biology/stacks/default.nix b/pkgs/applications/science/biology/stacks/default.nix
-index 89ac4c49629e..5fcb367ce5cb 100644
---- a/pkgs/applications/science/biology/stacks/default.nix
-+++ b/pkgs/applications/science/biology/stacks/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stacks";
--  version = "2.59";
-+  version = "2.60";
-   src = fetchurl {
-     url = "http://catchenlab.life.illinois.edu/stacks/source/${pname}-${version}.tar.gz";
--    sha256 = "sha256-pVFwb4EPba9wL9kDGN2gi7aeH+sPhDG/XLyHxqG4zd4=";
-+    sha256 = "sha256-ppKG7Z1TyLwUyqRnGYk3QWPJqKeNcW04GMW7myPFSNM=";
-   };
- 
-   buildInputs = [ zlib ];
+WIP module for the dave WebDAV server.
+
+Uses `/run/dave` as a working directory as `dave` requires the config file to be in its working directory. Maybe there is a more appropriate solution?
+
+TODO:
+ - [x] See if there is a better workaround for the `config.yaml` problem (ask upstream for ability to specify config location?)
+ - [x] Harden systemd service
+ - [ ] (Maybe) introduce a high-level option to automatically configure [TLS](https://github.com/micromata/dave#tls)
+ - [x] Add release notes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149102
+base-commit: ce5d933f411e37024a80af69eca8b180daffc73c
