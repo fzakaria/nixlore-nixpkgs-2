@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dm-tree: init at 0.1.6
-Date: Wed, 01 Dec 2021 03:21:58 +0000
-Message-ID: <137339.rc759824943@nixpkgs.nixlore.dev>
-In-Reply-To: <137339.rc706607290@nixpkgs.nixlore.dev>
-References: <137339@nixpkgs.nixlore.dev> <137339.rc706607290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/maddy: Add module for maddy
+Date: Mon, 06 Dec 2021 18:15:21 +0000
+Message-ID: <137260.c987031012@nixpkgs.nixlore.dev>
+In-Reply-To: <137260@nixpkgs.nixlore.dev>
+References: <137260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137339#discussion_r759824943
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137260#issuecomment-987031012
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  pname = "dm-tree";
-> +  version = "0.1.6";
-> +  format = "wheel";
-> +
-> +  # At the time of writing (8/19/21), there are releases for 3.6-3.9. Supporting
-> +  # all of them is a pain, so we focus on 3.9, the current nixpkgs python3
-> +  # version.
-> +  disabled = !isPy39;
-
-All i see is cmake. should be fine.
-
-Along with, `dontUseCmakeConfigure = true;`
+From my side this PR is ready to merge. It includes working tests for sending and receiving mails with the maddy mail server. Would be a good starting point for follow up additions.
