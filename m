@@ -1,72 +1,52 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodePackages: move to nodejs-14_x, regenerate
-Date: Mon, 06 Dec 2021 20:34:54 +0000
-Message-ID: <149120.c987186246@nixpkgs.nixlore.dev>
-In-Reply-To: <149120@nixpkgs.nixlore.dev>
-References: <149120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] retroarch: 1.9.13.2 -> 1.9.14; libretro: unstable-2021-11-22 -> unstable-2021-12-06
+Date: Mon, 06 Dec 2021 20:36:41 +0000
+Message-ID: <149114.c987187483@nixpkgs.nixlore.dev>
+In-Reply-To: <149114@nixpkgs.nixlore.dev>
+References: <149114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149120#issuecomment-987186246
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149114#issuecomment-987187483
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 149120` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- hyperspace-cli
-
-  1 packages failed to build:
-
-- vscode-extensions.matklad.rust-analyzer
-
-  46 packages built:
-
-- antora
-- balanceofsatoshis
-- bat-extras.prettybat
-- commitlint
-- create-cycle-app
-- deltachat-desktop
-- discourse
-- discourseAllPlugins
-- epgstation
-- fast-cli
-- gtop
-- iosevka
-- joplin
-- lumo
-- pm2
-- postcss-cli
-- pyright
-- python38Packages.batchspawner
-- python38Packages.dockerspawner
-- python38Packages.jupyterhub
-- python38Packages.jupyterhub-ldapauthenticator
-- python38Packages.jupyterhub-systemdspawner
-- python38Packages.jupyterhub-tmpauthenticator
-- python39Packages.batchspawner
-- python39Packages.dockerspawner
-- python39Packages.jupyterhub
-- python39Packages.jupyterhub-ldapauthenticator
-- python39Packages.jupyterhub-systemdspawner
-- python39Packages.jupyterhub-tmpauthenticator
-- python38Packages.oauthenticator
-- python39Packages.oauthenticator
-- redoc-cli
-- shepherd
-- sloc
-- teck-programmer
-- thelounge
-- vimPlugins.coc-diagnostic
-- vimPlugins.coc-metals
-- vimPlugins.coc-prettier
-- vimPlugins.coc-pyright
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-vetur
-- vscode-extensions.ms-python.vscode-pylance
-- vscode-extensions.vadimcn.vscode-lldb
-- yaml-language-server
-- zerobin
+Tested:
+- Blastem
+- Desmume
+- Desmume2015
+- Dolphin
+- FBA2012
+- FinalBurnNeo
+- GenesisPlusGX
+- MAME
+- MAME2015
+- MAME2016
+- MelonDS
+- Mesen-S
+- PCSX2
+- ParaLLEI N64
+- PicoDrive
+- SMSPlusGX
+- SwanStation
+- VBA-M
+- VBA-next
+- beetle-pce-fast
+- beetle-snes
+- beetle-wsan
+- bsnes
+- bsnes-hd
+- bsnes-mercury-accuracy
+- bsnes-mercury-balanced
+- bsnes-mercury-performance
+- flycast
+- mGBA
+- mupen64plus-next
+- play
+- ppsspp
+- snes9x
+- snes9x2002
+- snes9x2005
+- snes9x2005-plus
+- snes9x2010
