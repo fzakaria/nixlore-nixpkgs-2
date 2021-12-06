@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sleirsgoevy" <sleirsgoevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bfs: 2.2.1 -> 2.3
-Date: Mon, 06 Dec 2021 05:15:43 +0000
-Message-ID: <148871.patch.bc9b8b7f2518@nixpkgs.nixlore.dev>
-In-Reply-To: <148871@nixpkgs.nixlore.dev>
-References: <148871@nixpkgs.nixlore.dev>
+Subject: xfce4 pulseaudio plugin is terribly broken
+Date: Mon, 06 Dec 2021 05:23:41 +0000
+Message-ID: <148872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148871/commits/bc9b8b7f2518e2afb441ab407fd2aa6ca2216747
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148872
+X-GitHub-Login: sleirsgoevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/bfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/system/bfs/default.nix b/pkgs/tools/system/bfs/default.nix
-index 4b1bcec96a7b..a3397ebe20bd 100644
---- a/pkgs/tools/system/bfs/default.nix
-+++ b/pkgs/tools/system/bfs/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bfs";
--  version = "2.2.1";
-+  version = "2.3";
- 
-   src = fetchFromGitHub {
-     repo = "bfs";
-     owner = "tavianator";
-     rev = version;
--    sha256 = "sha256-3E1EXtI8QvHRDoVSV21K1/Rknp3E+GV1n5iorrv5jNY=";
-+    sha256 = "sha256-ng8/Cgo54MRtrYHRRU9b1v+O1yN5ji/VuV87BWABIMM=";
-   };
- 
-   buildInputs = lib.optionals stdenv.isLinux [ libcap acl ];
+All hotkeys to adjust/mute volume lag by several minutes.
+
+### Steps to reproduce
+
+1. Install xfce from NixOS 21.11 (services.xserver.desktopManager.xfce.enable)
+2. Add PulseAudio plugin to a panel
+3. Try to adjust volume using hotkeys
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.81, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.333896.a640d8394f3"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/148872
