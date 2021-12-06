@@ -1,64 +1,63 @@
 From: "nkalupahana" <avishkank@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] python3Packages.colcon-zsh: init at 0.4.0
-Date: Mon, 06 Dec 2021 19:46:10 +0000
-Message-ID: <149113.patch.7bf3de09185e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/23] python3Packages.colcon-cd: init at 0.1.1
+Date: Mon, 06 Dec 2021 19:46:11 +0000
+Message-ID: <149113.patch.31a6f99ec6cf@nixpkgs.nixlore.dev>
 In-Reply-To: <149113@nixpkgs.nixlore.dev>
 References: <149113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/7bf3de09185ed7704b33fef7b5fbf00f601803b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/31a6f99ec6cf301f042b021e7034a36a2739ff55
 X-GitHub-Login: nkalupahana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/colcon-zsh/default.nix     | 25 +++++++++++++++++++
+ .../python-modules/colcon-cd/default.nix      | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/colcon-zsh/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/colcon-cd/default.nix
 
-diff --git a/pkgs/development/python-modules/colcon-zsh/default.nix b/pkgs/development/python-modules/colcon-zsh/default.nix
+diff --git a/pkgs/development/python-modules/colcon-cd/default.nix b/pkgs/development/python-modules/colcon-cd/default.nix
 new file mode 100644
-index 000000000000..7dd3612ff524
+index 000000000000..26bd7486054a
 --- /dev/null
-+++ b/pkgs/development/python-modules/colcon-zsh/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, fetchgit, buildPythonPackage, colcon-core }:
++++ b/pkgs/development/python-modules/colcon-cd/default.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchgit, buildPythonPackage, colcon-core, colcon-package-information }:
 +
 +buildPythonPackage rec {
-+  pname = "colcon-zsh";
-+  version = "0.4.0";
++  pname = "colcon-cd";
++  version = "0.1.1";
 +  src = fetchgit {
-+    url = "https://github.com/colcon/colcon-zsh.git";
++    url = "https://github.com/colcon/colcon-cd.git";
 +    rev = "refs/tags/${version}";
 +    deepClone = true;
-+    sha256 = "vQJdQMGQGyaLLU6ZctTcxLWFCETi1TiPLGUQPQrVAOk=";
++    sha256 = "pL+PSgHbfLmoGsHiQnPd3y/fW8xjy1DfFJdow5sXgG4=";
 +  };
 +
-+  propagatedBuildInputs = [ colcon-core ];
++  propagatedBuildInputs = [ colcon-core colcon-package-information ];
 +
-+  # Tests are disabled because the only
-+  # tests are flake8 and spellcheck, which aren't functional tests
++  # Run only functional test
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/colcon/colcon-zsh";
-+    description = "An extension for colcon-core to provide Z shell scripts.";
++    homepage = "https://github.com/colcon/colcon-cd";
++    description = "A shell function for colcon-core to change the current working directory.";
 +    maintainers = with maintainers; [ nkalupahana ];
 +    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 10263cf4a8d5..9359a7fcfc32 100644
+index 9359a7fcfc32..995933ee27cc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1713,6 +1713,8 @@ in {
+@@ -1681,6 +1681,8 @@ in {
  
-   colcon-test-result = callPackage ../development/python-modules/colcon-test-result { };
+   colcon-bash = callPackage ../development/python-modules/colcon-bash { };
  
-+  colcon-zsh = callPackage ../development/python-modules/colcon-zsh { };
++  colcon-cd = callPackage ../development/python-modules/colcon-cd { };
 +
-   collections-extended = callPackage ../development/python-modules/collections-extended { };
- 
-   colorama = callPackage ../development/python-modules/colorama { };
+   colcon-cmake = callPackage ../development/python-modules/colcon-cmake { };
+   
+   colcon-core = callPackage ../development/python-modules/colcon-core { };
