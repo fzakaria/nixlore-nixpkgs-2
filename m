@@ -1,33 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pytest-flakes: 4.0.4 -> 4.0.5
-Date: Mon, 06 Dec 2021 22:52:40 +0000
-Message-ID: <149086.r824576871@nixpkgs.nixlore.dev>
-In-Reply-To: <149086@nixpkgs.nixlore.dev>
-References: <149086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] retroarch: 1.9.13.2 -> 1.9.14; libretro: unstable-2021-11-22 -> unstable-2021-12-06
+Date: Mon, 06 Dec 2021 22:52:48 +0000
+Message-ID: <149114.rc763470130@nixpkgs.nixlore.dev>
+In-Reply-To: <149114.patch.50d554c765fd@nixpkgs.nixlore.dev>
+References: <149114@nixpkgs.nixlore.dev> <149114.patch.50d554c765fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149086#pullrequestreview-824576871
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149114#discussion_r763470130
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
+> @@ -403,11 +404,7 @@ in
+>      description = "Port of FBNeo to libretro";
+>      license = "Non-commercial";
+>      makefile = "Makefile";
+> -    postPatch = ''
+> -      sed -i -e 's:-Wall:-Wall -Wno-format-security:g' src/burner/libretro/Makefile
+> -    '';
 
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/149086
-
-5 packages marked as broken and skipped:
-python38Packages.pytest-quickcheck python38Packages.tvdb_api python39Packages.pytest-quickcheck python39Packages.tvdb_api tvnamer
-
-1 package failed to build:
-home-assistant
-
-14 packages built:
-cryptop mnamer python38Packages.allure-pytest python38Packages.ics python38Packages.pysychonaut python38Packages.pytest-flakes python38Packages.requests-cache python38Packages.url-normalize python39Packages.allure-pytest python39Packages.ics python39Packages.pysychonaut python39Packages.pytest-flakes python39Packages.requests-cache python39Packages.url-normalize
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Doesn't seem to be needed anymore, build and works fine without it.
