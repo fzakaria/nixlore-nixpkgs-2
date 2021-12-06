@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsclite: 1.9.4 -> 1.9.5
-Date: Mon, 06 Dec 2021 23:36:53 +0000
-Message-ID: <148601.merged.1638833813@nixpkgs.nixlore.dev>
-In-Reply-To: <148601@nixpkgs.nixlore.dev>
-References: <148601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_13: init at 1.13.0
+Date: Mon, 06 Dec 2021 23:46:07 +0000
+Message-ID: <148619.c987377625@nixpkgs.nixlore.dev>
+In-Reply-To: <148619@nixpkgs.nixlore.dev>
+References: <148619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148601
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148619#issuecomment-987377625
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 80ac2c759d3c4081e3f937f43e1ee2f22b1f58b2.
+Somebody added fixing elixir version for mixRelease, but it's not there yet for buildMix. I can probably have a look this weekend if it's okay. Just to be sure I'm talking about adding the override possibility to buildMix then fixing the elixir version to 1.12
