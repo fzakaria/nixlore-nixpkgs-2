@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] treewide: more defaultText for options
-Date: Mon, 06 Dec 2021 00:48:19 +0000
-Message-ID: <148785.rc762643374@nixpkgs.nixlore.dev>
+Date: Mon, 06 Dec 2021 00:51:12 +0000
+Message-ID: <148785.rc762643867@nixpkgs.nixlore.dev>
 In-Reply-To: <148785.rc762638948@nixpkgs.nixlore.dev>
 References: <148785@nixpkgs.nixlore.dev> <148785.rc762638948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785#discussion_r762643374
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785#discussion_r762643867
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +      defaultPackageNames;
 > +  defaultPackagesText = "[ ${concatMapStringsSep " " (n: "pkgs.${n}") defaultPackageNames } ]";
 
-Sounds good to me, though increasing `meta.priority` actually [lowers the priority](https://nixos.org/manual/nix/stable/command-ref/nix-env.html?highlight=priority#description-1) so it might be confusing as well.
+curse priorities using numerically increasing sort order :/
+
+another suggestion:
+```
+these packages, with their <literal>meta.priority</literal> numerically increased (thus lowering their installation priority):
+<programlisting>${defaultPackagesText}</programlisting>
+```
