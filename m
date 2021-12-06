@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subgit: 3.3.11 -> 3.3.12
-Date: Mon, 06 Dec 2021 17:03:35 +0000
-Message-ID: <149070.patch.6274245368cd@nixpkgs.nixlore.dev>
-In-Reply-To: <149070@nixpkgs.nixlore.dev>
-References: <149070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socat: 1.7.4.1 -> 1.7.4.2
+Date: Mon, 06 Dec 2021 17:05:05 +0000
+Message-ID: <149056.r824222310@nixpkgs.nixlore.dev>
+In-Reply-To: <149056@nixpkgs.nixlore.dev>
+References: <149056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149070/commits/6274245368cd4f24c3cf0bf5fbb1cdfef54cef1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149056#pullrequestreview-824222310
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/subgit/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/subgit/default.nix b/pkgs/applications/version-management/git-and-tools/subgit/default.nix
-index 6d6a3a4f9882..fb3b521c8df9 100644
---- a/pkgs/applications/version-management/git-and-tools/subgit/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/subgit/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "subgit";
--  version = "3.3.11";
-+  version = "3.3.12";
- 
-   meta = {
-     description = "A tool for a smooth, stress-free SVN to Git migration";
-@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://subgit.com/download/subgit-${version}.zip";
--    sha256 = "sha256-ltTpmXPCIGTmVDxKc6oelMEzQWXRbIf0NESzRugaXo0=";
-+    sha256 = "sha256-Mdjm7rkF/iw3HBftCgXrbFCG00g/RowFcF/oeKLyzL0=";
-   };
- }
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
