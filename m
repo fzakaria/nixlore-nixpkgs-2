@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] exiv2: 0.27.4 -> 0.27.5
-Date: Mon, 06 Dec 2021 20:15:59 +0000
-Message-ID: <148718.r824429487@nixpkgs.nixlore.dev>
-In-Reply-To: <148718@nixpkgs.nixlore.dev>
-References: <148718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datefmt: init at 0.2.1
+Date: Mon, 06 Dec 2021 20:16:55 +0000
+Message-ID: <148822.c987162452@nixpkgs.nixlore.dev>
+In-Reply-To: <148822@nixpkgs.nixlore.dev>
+References: <148822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148718#pullrequestreview-824429487
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148822#issuecomment-987162452
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 148822` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64.
+  1 package built:
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+- datefmt
