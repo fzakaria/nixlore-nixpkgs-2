@@ -1,41 +1,51 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc/manual,CONTRIBUTING.md: add treewide change syntax
-Date: Mon, 06 Dec 2021 12:49:41 +0000
-Message-ID: <148996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] CONTRIBUTING.md: add treewide change syntax
+Date: Mon, 06 Dec 2021 12:49:42 +0000
+Message-ID: <148996.patch.d1ce8babd564@nixpkgs.nixlore.dev>
+In-Reply-To: <148996@nixpkgs.nixlore.dev>
+References: <148996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148996/commits/d1ce8babd56425a3806cefb1fc7974843ac447e6
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/147441#issuecomment-986340870
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148996
-base-commit: 54fcdaa6b983f86389bd057e99e6cca920985a46
+ CONTRIBUTING.md | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index e3a18c6e7eb4..092480e62ce1 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -14,7 +14,7 @@ under the terms of [COPYING](COPYING), which is an MIT-like license.
+ * Format the commit messages in the following way:
+ 
+   ```
+-  (pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
++  ((<pkg-name> | treewide) | nixos/(<module> | treewide)): (from -> to | init at version | refactor | etc)
+ 
+   (Motivation for change. Additional information.)
+   ```
+@@ -28,6 +28,8 @@ under the terms of [COPYING](COPYING), which is an MIT-like license.
+   * nixos/hydra: add bazBaz option
+ 
+     Dual baz behavior is needed to do foo.
++  * nixos/treewide: escape pkgs reference in examples and descriptions
++  * treewide: gnome2.gtk -> gtk2
+   * nixos/nginx: refactor config generation
+ 
+     The old config generation system used impure shell scripts and could break in specific circumstances (see #1234).
+@@ -42,6 +44,10 @@ under the terms of [COPYING](COPYING), which is an MIT-like license.
+ 
+ See the nixpkgs manual for more details on [standard meta-attributes](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes) and on how to [submit changes to nixpkgs](https://nixos.org/nixpkgs/manual/#chap-submitting-changes).
+ 
++### Treewide changes
++
++Changes that affect a large portion of the tree should be prefixed with `treewide:` or `nixos/treewide`.
++
+ ## Writing good commit messages
+ 
+ In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
