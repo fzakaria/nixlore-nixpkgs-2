@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datefmt: init at 0.2.1
-Date: Mon, 06 Dec 2021 14:24:06 +0000
-Message-ID: <148822.rc763051816@nixpkgs.nixlore.dev>
-In-Reply-To: <148822.patch.e102ec2c5de2@nixpkgs.nixlore.dev>
-References: <148822@nixpkgs.nixlore.dev> <148822.patch.e102ec2c5de2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vgrep: 2.5.3 -> 2.5.5
+Date: Mon, 06 Dec 2021 14:24:16 +0000
+Message-ID: <148998.merged.1638800656@nixpkgs.nixlore.dev>
+In-Reply-To: <148998@nixpkgs.nixlore.dev>
+References: <148998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148822#discussion_r763051816
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148998
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/datefmt/default.nix b/pkgs/tools/misc/datefmt/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  makeFlags = [ "PREFIX=$(out)" ];
-> +
-> +  meta = {
-> +    homepage = "https://jb55.com/datefmt";
-> +    description = "A tool that formats timestamps in text streams";
-> +    platforms = lib.platforms.all;
-> +    license = lib.licenses.gpl3;
-> +    maintainers = [ lib.maintainers.jb55 ];
-
-```suggestion
-    maintainers = with lib.maintainers; [ jb55 ];
-```
+Merged into master as 407ab3b4b019b293a5f88a531e15158ac4447679.
