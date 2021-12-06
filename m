@@ -1,23 +1,27 @@
-From: "RickyGrassmuck" <RickyGrassmuck@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_2: init at 1.2.2
-Date: Mon, 06 Dec 2021 18:03:23 +0000
-Message-ID: <146565.rc763247227@nixpkgs.nixlore.dev>
-In-Reply-To: <146565.rc762096347@nixpkgs.nixlore.dev>
-References: <146565@nixpkgs.nixlore.dev> <146565.rc762096347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.dbt-core: init at 1.0.0
+Date: Mon, 06 Dec 2021 19:37:55 +0000
+Message-ID: <146767.rc763322013@nixpkgs.nixlore.dev>
+In-Reply-To: <146767.rc762620265@nixpkgs.nixlore.dev>
+References: <146767@nixpkgs.nixlore.dev> <146767.rc762620265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146565#discussion_r763247227
-X-GitHub-Login: RickyGrassmuck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146767#discussion_r763322013
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7935,7 +7935,7 @@ with pkgs;
->  
->    noip = callPackage ../tools/networking/noip { };
->  
-> -  nomad = nomad_1_1;
-> +  nomad = nomad_1_2;
+> diff --git a/pkgs/development/python-modules/dbt-bigquery/default.nix b/pkgs/development/python-modules/dbt-bigquery/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "dbt-bigquery";
+> +  version = "0.21.0";
+> +
+> +  disabled = pythonOlder "3.7";
+> +
+> +  propagatedBuildInputs = [
+> +    autopep8
 
-I tend to agree, though now that i'm looking at it, I don't think the 1.2 point release is like their previous point releases. There are security changes in 1.2 (See 1.2.1 and 1.2.2 (release notes)[https://github.com/hashicorp/nomad/releases] that have not been backported to 1.1.x which makes me think that 1.1 is not gonna get the long term support like we saw with 0.12.
+No, I'm referring to `autopep8`
