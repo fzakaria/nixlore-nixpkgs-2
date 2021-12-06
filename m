@@ -1,107 +1,111 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] ocamlPackages.bin_prot: remove at 112.24.00 & 113.33.03
-Date: Mon, 06 Dec 2021 19:31:12 +0000
-Message-ID: <149111.patch.67f321bd8876@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] ocamlPackages.fieldslib: remove at 109.20.03 & 113.33.03
+Date: Mon, 06 Dec 2021 19:31:13 +0000
+Message-ID: <149111.patch.e55997b82f08@nixpkgs.nixlore.dev>
 In-Reply-To: <149111@nixpkgs.nixlore.dev>
 References: <149111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149111/commits/67f321bd8876f5ee814de1c8c03381416beb2ab1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149111/commits/e55997b82f08d804588b667d11d832e04e4913c2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 397d3302a96cb07d763b1554751baf7644e1af8d)
+(cherry picked from commit 9c434b76119621f75e385df8e65be29f1ae5f489)
 ---
- .../ocaml-modules/bin_prot/default.nix        | 28 -------------------
- .../ocaml-modules/janestreet/bin_prot.nix     | 17 -----------
+ .../ocaml-modules/fieldslib/default.nix       | 30 -------------------
+ .../ocaml-modules/janestreet/fieldslib.nix    | 19 ------------
  pkgs/top-level/ocaml-packages.nix             |  9 ------
- 3 files changed, 54 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/bin_prot/default.nix
- delete mode 100644 pkgs/development/ocaml-modules/janestreet/bin_prot.nix
+ 3 files changed, 58 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/fieldslib/default.nix
+ delete mode 100644 pkgs/development/ocaml-modules/janestreet/fieldslib.nix
 
-diff --git a/pkgs/development/ocaml-modules/bin_prot/default.nix b/pkgs/development/ocaml-modules/bin_prot/default.nix
+diff --git a/pkgs/development/ocaml-modules/fieldslib/default.nix b/pkgs/development/ocaml-modules/fieldslib/default.nix
 deleted file mode 100644
-index 3aa7cf0ec134..000000000000
---- a/pkgs/development/ocaml-modules/bin_prot/default.nix
+index 4d3c369d4327..000000000000
+--- a/pkgs/development/ocaml-modules/fieldslib/default.nix
 +++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, buildOcaml, fetchurl, ocaml, type_conv }:
+@@ -1,30 +0,0 @@
+-{ lib, stdenv, fetchurl, ocaml, findlib, ocamlbuild, type_conv, camlp4 }:
+-
+-assert lib.versionOlder "4.00" (lib.getVersion ocaml);
 -
 -if lib.versionAtLeast ocaml.version "4.06"
--then throw "bin_prot-112.24.00 is not available for OCaml ${ocaml.version}"
+-then throw "fieldslib-109.20.03 is not available for OCaml ${ocaml.version}"
 -else
 -
--buildOcaml rec {
--  pname = "bin_prot";
--  version = "112.24.00";
--
--  minimumSupportedOcamlVersion = "4.00";
+-stdenv.mkDerivation rec {
+-  pname = "ocaml-fieldslib";
+-  version = "109.20.03";
 -
 -  src = fetchurl {
--    url = "https://github.com/janestreet/bin_prot/archive/${version}.tar.gz";
--    sha256 = "dc0c978a825c7c123990af3317637c218f61079e6f35dc878260651084f1adb4";
+-    url = "https://ocaml.janestreet.com/ocaml-core/${lib.versions.majorMinor version}.00/individual/fieldslib-${version}.tar.gz";
+-    sha256 = "1dkzk0wf26rhvji80dz1r56dp6x9zqrnp87wldd4pj56jli94vir";
 -  };
 -
--  propagatedBuildInputs = [ type_conv ];
+-  buildInputs = [ ocaml findlib ocamlbuild ];
+-  propagatedBuildInputs = [ type_conv camlp4 ];
 -
--  hasSharedObjects = true;
+-  createFindlibDestdir = true;
 -
 -  meta = with lib; {
--    homepage = "https://github.com/janestreet/bin_prot";
--    description = "Binary protocol generator ";
+-    homepage = "https://ocaml.janestreet.com/";
+-    description = "OCaml syntax extension to define first class values representing record fields, to get and set record fields, iterate and fold over all fields of a record and create new record values";
 -    license = licenses.asl20;
--    maintainers = [ maintainers.ericbmerritt ];
+-    maintainers = [ maintainers.vbgl ];
+-    platforms = ocaml.meta.platforms or [ ];
 -  };
 -}
-diff --git a/pkgs/development/ocaml-modules/janestreet/bin_prot.nix b/pkgs/development/ocaml-modules/janestreet/bin_prot.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/fieldslib.nix b/pkgs/development/ocaml-modules/janestreet/fieldslib.nix
 deleted file mode 100644
-index d90d91cc229e..000000000000
---- a/pkgs/development/ocaml-modules/janestreet/bin_prot.nix
+index 15dee416b643..000000000000
+--- a/pkgs/development/ocaml-modules/janestreet/fieldslib.nix
 +++ /dev/null
-@@ -1,17 +0,0 @@
--{lib, buildOcamlJane, type_conv}:
+@@ -1,19 +0,0 @@
+-{ lib, type_conv, buildOcamlJane }:
 -
 -buildOcamlJane {
--  pname = "bin_prot";
+-  pname = "fieldslib";
 -  version = "113.33.03";
+-
 -  minimumSupportedOcamlVersion = "4.02";
--  hash = "0jlarpfby755j0kikz6vnl1l6q0ga09b9zrlw6i84r22zchnqdsh";
+-
+-  hash = "0mkbix32f8sq32q81hb10z2q31bw5f431jxv0jafbdrif0vr6xqd";
 -
 -  propagatedBuildInputs = [ type_conv ];
 -
 -  meta = with lib; {
--    homepage = "https://github.com/janestreet/bin_prot";
--    description = "Binary protocol generator ";
+-    homepage = "https://ocaml.janestreet.com/";
+-    description = "OCaml syntax extension to define first class values representing record fields, to get and set record fields, iterate and fold over all fields of a record and create new record values";
 -    license = licenses.asl20;
--    maintainers = [ maintainers.maurer maintainers.ericbmerritt ];
+-    maintainers = [ maintainers.maurer maintainers.vbgl ];
 -  };
 -}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b2d2d2415e24..17884fb614d5 100644
+index 17884fb614d5..54e6585f01a8 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -135,8 +135,6 @@ let
-       then callPackage ../development/ocaml-modules/biniou { }
-       else callPackage ../development/ocaml-modules/biniou/1.0.nix { };
+@@ -389,8 +389,6 @@ let
  
--    bin_prot_p4 = callPackage ../development/ocaml-modules/bin_prot { };
+     fiat-p256 = callPackage ../development/ocaml-modules/fiat-p256 { };
+ 
+-    fieldslib_p4 = callPackage ../development/ocaml-modules/fieldslib { };
 -
-     bisect_ppx = callPackage ../development/ocaml-modules/bisect_ppx { };
+     fileutils = callPackage ../development/ocaml-modules/fileutils { };
  
-     ocaml_cairo = callPackage ../development/ocaml-modules/ocaml-cairo { };
-@@ -1614,13 +1612,6 @@ let
-       then callPackage ../development/ocaml-modules/janestreet/variantslib.nix {}
-       else variantslib_p4;
+     findlib = callPackage ../development/tools/ocaml/findlib { };
+@@ -1591,13 +1589,6 @@ let
+       then callPackage ../development/ocaml-modules/janestreet/typerep.nix {}
+       else typerep_p4;
  
--    bin_prot =
+-    fieldslib =
 -      if lib.versionOlder "4.03" ocaml.version
--      then janeStreet.bin_prot
+-      then janeStreet.fieldslib
 -      else if lib.versionOlder "4.02" ocaml.version
--      then callPackage ../development/ocaml-modules/janestreet/bin_prot.nix {}
--      else bin_prot_p4;
+-      then callPackage ../development/ocaml-modules/janestreet/fieldslib.nix {}
+-      else fieldslib_p4;
 -
-     core_bench =
+     sexplib =
        if lib.versionOlder "4.03" ocaml.version
-       then janeStreet.core_bench else
+       then janeStreet.sexplib
