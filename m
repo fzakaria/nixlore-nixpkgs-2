@@ -1,15 +1,17 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] KeePass: update to 2.49 and fix error popups
-Date: Mon, 06 Dec 2021 11:26:16 +0000
-Message-ID: <148136.c986687129@nixpkgs.nixlore.dev>
-In-Reply-To: <148136@nixpkgs.nixlore.dev>
-References: <148136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtetnsions.ddterm: fix gjs requirement
+Date: Mon, 06 Dec 2021 12:50:11 +0000
+Message-ID: <148283.r823912233@nixpkgs.nixlore.dev>
+In-Reply-To: <148283@nixpkgs.nixlore.dev>
+References: <148283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148136#issuecomment-986687129
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148283#pullrequestreview-823912233
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nevermind, GH showed that just a single commit was merged, thanks
+Changes requested.
+
+Stupid GitHub won't let me comment on unmodified lines, but look a bit above, there is already a patch section for ddterm, introduced in #148591.
