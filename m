@@ -1,63 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.16.3 -> 1.16.4
-Date: Mon, 06 Dec 2021 03:01:44 +0000
-Message-ID: <148833.patch.1c4fa520d6e7@nixpkgs.nixlore.dev>
-In-Reply-To: <148833@nixpkgs.nixlore.dev>
-References: <148833@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/rl-2205: mention autorestic update
+Date: Mon, 06 Dec 2021 03:01:45 +0000
+Message-ID: <148832.patch.8bc21bca0358@nixpkgs.nixlore.dev>
+In-Reply-To: <148832@nixpkgs.nixlore.dev>
+References: <148832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148833/commits/1c4fa520d6e7e8e97a98e3c78ae8e4a3a38fa090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148832/commits/8bc21bca035840371b63b4c28e331b7e015c9cfd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/deno/default.nix     |  6 +++---
- pkgs/development/web/deno/librusty_v8.nix | 10 +++++-----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ .../doc/manual/from_md/release-notes/rl-2205.section.xml | 9 +++++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md        | 2 ++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 9882f95f5283..0a2a07770172 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -17,15 +17,15 @@
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index ae6ff9d434ae..df8b5fcb0e97 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -122,6 +122,15 @@
+           <literal>virtualisation.docker.daemon.settings</literal>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The <literal>autorestic</literal> package has been upgraded
++          from 1.3.0 to 1.5.0 which introduces breaking changes in
++          config file, check
++          <link xlink:href="https://autorestic.vercel.app/migration/1.4_1.5">their
++          migration guide</link> for more details.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-22.05-notable-changes">
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 3e7f8d451b26..a654e7712faf 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -45,6 +45,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.16.3";
-+  version = "1.16.4";
+ - If you previously used `/etc/docker/daemon.json`, you need to incorporate the changes into the new option `virtualisation.docker.daemon.settings`.
  
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-9qfBreviTcWgkvZCD7bSvCaC40G+u1v4geGissJ4jE4=";
-+    sha256 = "sha256-lEUEA8TAUCzTViGTSPz3Iw17BIIHr+oQXA0ldWe2T3w=";
-   };
--  cargoSha256 = "sha256-20o3JgpL4tHVDoH/l3yM7kCZyXu/vciA8ACubzRvPKA=";
-+  cargoSha256 = "sha256-Y/eN15B3aiIrvhuGykB9sQRGRajEC7t84JQ2U0dHAzo=";
++- The `autorestic` package has been upgraded from 1.3.0 to 1.5.0 which introduces breaking changes in config file, check [their migration guide](https://autorestic.vercel.app/migration/1.4_1.5) for more details.
++
+ ## Other Notable Changes {#sec-release-22.05-notable-changes}
  
-   # Install completions post-install
-   nativeBuildInputs = [ installShellFiles ];
-diff --git a/pkgs/development/web/deno/librusty_v8.nix b/pkgs/development/web/deno/librusty_v8.nix
-index 73dcd7593d8f..2e62e5bfe7ab 100644
---- a/pkgs/development/web/deno/librusty_v8.nix
-+++ b/pkgs/development/web/deno/librusty_v8.nix
-@@ -11,11 +11,11 @@ let
-   };
- in
- fetch_librusty_v8 {
--  version = "0.35.0";
-+  version = "0.36.0";
-   shas = {
--    x86_64-linux = "sha256-vMqLxARbR39G7YSACvqxp+3WLDcfivDgMkvkAEtJ758=";
--    aarch64-linux = "sha256-8rU4Z+eOt4RduiYM97uPiVLAspPkvmf7oeTVuVfBjII=";
--    x86_64-darwin = "sha256-SIXXfK72FfwGv44Z+Qu+a5YAtUaqo/qEpMJZdpOdr3A=";
--    aarch64-darwin = "sha256-FAzwPlST02O5b/T9cz+uKNp6GFhFrgQnmabrAjMfmWc=";
-+    x86_64-linux = "sha256-Ala3aT5oXrY+xwzXfB+pLr6gxfoSHcMen9elCbdS9mU=";
-+    aarch64-linux = "sha256-BQn/gsNnnuzEzmUzEvGZ8twP0QElgOiTgHe++o4OVCI=";
-+    x86_64-darwin = "sha256-YNgGgkrMdiVMe960LHz7BOB+mb/tIXBwGTveT7zrRMs=";
-+    aarch64-darwin = "sha256-g2bpxeBVVlsT87jR5VWBArM7yQ/F/MDLeiKHt4u5C5M=";
-   };
- }
+ - The option [services.redis.servers](#opt-services.redis.servers) was added
