@@ -1,38 +1,38 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] fcitx5-gtk: 5.0.7 -> 5.0.10
-Date: Mon, 06 Dec 2021 01:26:57 +0000
-Message-ID: <148803.patch.22952268ff8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] fcitx5-configtool: 5.0.5 -> 5.0.9
+Date: Mon, 06 Dec 2021 01:26:58 +0000
+Message-ID: <148803.patch.5690cf2e77d1@nixpkgs.nixlore.dev>
 In-Reply-To: <148803@nixpkgs.nixlore.dev>
 References: <148803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148803/commits/22952268ff8ff9c8c26f1d29943b4971013de136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148803/commits/5690cf2e77d17efc5c53a690aa5351d9e9608a49
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
-index 723624e96abc..43224553753d 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
-@@ -26,13 +26,13 @@
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
+index 584a1b932f48..7a7801b35270 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
+@@ -19,13 +19,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "fcitx5-gtk";
--  version = "5.0.7";
-+  version = "5.0.10";
+ mkDerivation rec {
+   pname = "fcitx5-configtool";
+-  version = "5.0.5";
++  version = "5.0.9";
  
    src = fetchFromGitHub {
      owner = "fcitx";
      repo = pname;
      rev = version;
--    sha256 = "0vcikqrxv1xxcdaiz3axgm7rpab4w8aciw838sbpa9l20dp8cnyq";
-+    sha256 = "sha256-QR2ZHP6dP7XcOCJw2BE1ak+mnRL0njV2T1+iBeMA+do=";
+-    sha256 = "0w6cgg57ldk02j3fs7mm8pn5inblcjyr20d3xl5qbyawwccjsn2m";
++    sha256 = "sha256-QPRaATx6TaysfZrFCR/Itc+4hx3sx7kLbahacQGrccE=";
    };
  
    cmakeFlags = [
