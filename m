@@ -1,15 +1,15 @@
-From: "Hentioe" <Hentioe@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop 2.8.11 has some bugs in KDE
-Date: Sun, 21 Nov 2021 02:21:26 +0000
-Message-ID: <131022.closed.1637461286@nixpkgs.nixlore.dev>
-In-Reply-To: <131022@nixpkgs.nixlore.dev>
-References: <131022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-pkcs11: 1.5.0 -> 1.6.0
+Date: Mon, 06 Dec 2021 12:11:03 +0000
+Message-ID: <130568.c986717992@nixpkgs.nixlore.dev>
+In-Reply-To: <130568@nixpkgs.nixlore.dev>
+References: <130568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131022
-X-GitHub-Login: Hentioe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130568#issuecomment-986717992
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This update was done in #143350.
