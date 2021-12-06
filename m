@@ -1,24 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager: init at 0.5.0
-Date: Mon, 06 Dec 2021 17:30:31 +0000
-Message-ID: <136693.rc763220906@nixpkgs.nixlore.dev>
-In-Reply-To: <136693.rc748447849@nixpkgs.nixlore.dev>
-References: <136693@nixpkgs.nixlore.dev> <136693.rc748447849@nixpkgs.nixlore.dev>
+Subject: Re: python39Packages.pylint fails to build on Darwin
+Date: Mon, 06 Dec 2021 21:29:58 +0000
+Message-ID: <137017.c987243410@nixpkgs.nixlore.dev>
+In-Reply-To: <137017@nixpkgs.nixlore.dev>
+References: <137017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136693#discussion_r763220906
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137017#issuecomment-987243410
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/matrix-alertmanager/update.nix b/pkgs/servers/monitoring/matrix-alertmanager/update.nix
-> @@ -0,0 +1,35 @@
-> +{ lib, writeShellScript
-> +, coreutils, jq, common-updater-scripts
-> +, curl, wget, gnugrep, yarn, prefetch-yarn-deps
-> +}:
-> +
-> +writeShellScript "update-matrix-alertmanager" ''
-
-Why _would_ we use a shell script with nix-shell shebang?
+Works now!
