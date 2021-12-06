@@ -1,39 +1,39 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wpa_supplicant: fix withDbus=false build
-Date: Mon, 06 Dec 2021 01:50:27 +0000
-Message-ID: <148811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wpa_supplicant: fix withDbus=false build
+Date: Mon, 06 Dec 2021 01:50:28 +0000
+Message-ID: <148811.patch.e357ea6b01b5@nixpkgs.nixlore.dev>
+In-Reply-To: <148811@nixpkgs.nixlore.dev>
+References: <148811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148811/commits/e357ea6b01b509a48f1e67643ff74c1d8d4e8a08
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148811
-base-commit: 18ffaef65d1aaac8ad4d8293f78930cd86214ceb
+ pkgs/os-specific/linux/wpa_supplicant/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+index 656fa477768a..d1821e4a2ae4 100644
+--- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
++++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+@@ -98,6 +98,16 @@ stdenv.mkDerivation rec {
+     CONFIG_CTRL_IFACE_DBUS=y
+     CONFIG_CTRL_IFACE_DBUS_NEW=y
+     CONFIG_CTRL_IFACE_DBUS_INTRO=y
++  ''
++    # Upstream uses conditionals based on ifdef, so opposite of =y is
++    # not =n, as one may expect, but undefine. People, why don't you
++    # just use KBuild and stop reinventing the wheel?
++    #
++    # This config is sourced into makefile.
++    + optionalString (!withDbus) ''
++    undefine CONFIG_CTRL_IFACE_DBUS
++    undefine CONFIG_CTRL_IFACE_DBUS_NEW
++    undefine CONFIG_CTRL_IFACE_DBUS_INTRO
+   '' + (if withReadline then ''
+     CONFIG_READLINE=y
+   '' else ''
