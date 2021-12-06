@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: 2.70.1 -> 2.70.2
+Subject: [PATCH 1/1] bazel-remote: 2.2.0 -> 2.3.0
 Date: Mon, 06 Dec 2021 04:41:02 +0000
-Message-ID: <148858.patch.ed1f3059977f@nixpkgs.nixlore.dev>
-In-Reply-To: <148858@nixpkgs.nixlore.dev>
-References: <148858@nixpkgs.nixlore.dev>
+Message-ID: <148859.patch.7366bbb3c55c@nixpkgs.nixlore.dev>
+In-Reply-To: <148859@nixpkgs.nixlore.dev>
+References: <148859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148858/commits/ed1f3059977fd5820bcafee53e9db210b7d2ce94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148859/commits/7366bbb3c55cd41d1a92c7849cfdfc627ebe613b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/build-managers/bazel/bazel-remote/default.nix     | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index d41bfd2f413b..9f39776be282 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -45,11 +45,11 @@ in
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
+index db3c3d053da0..7211543c22af 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
+@@ -5,16 +5,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.70.1";
-+  version = "2.70.2";
+ buildGoModule rec {
+   pname = "bazel-remote";
+-  version = "2.2.0";
++  version = "2.3.0";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "+be85/UXU6H0OFO7ysqL8J4V6ZQmjinP16dvZWNiY8A=";
-+    sha256 = "BVFFnIXNPaPVjdyQFv0ovlr1A/XhYVpxultRKslFgG8=";
+   src = fetchFromGitHub {
+     owner = "buchgr";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-zRZlpZWGZpBHc5DtqxeVc4xmJDKTem54/Fx/41i57c4=";
++    sha256 = "sha256-ILD7uGVzRgFugHYkhvxy0rbWarXgGZXi/SLRSQb8nl4=";
    };
  
-   patches = optionals stdenv.isDarwin [
+-  vendorSha256 = "sha256-N0UfC/M6EBbnpBpOTNkGgFEJpTA3VQ2jg9M7kxQQQc8=";
++  vendorSha256 = "sha256-XBsYSA0i0q/mp8sQh9h//pjs+TbEDc7UIdNU24/Qemo=";
+ 
+   doCheck = false;
+ 
