@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper: unstable-2021-11-10 -> unstable-2021-12-02
-Date: Mon, 06 Dec 2021 08:00:31 +0000
-Message-ID: <148920.patch.f72fe70e5838@nixpkgs.nixlore.dev>
-In-Reply-To: <148920@nixpkgs.nixlore.dev>
-References: <148920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alertmanager-irc-relay: 0.4.2 -> 0.4.3
+Date: Mon, 06 Dec 2021 08:02:14 +0000
+Message-ID: <148754.c986526012@nixpkgs.nixlore.dev>
+In-Reply-To: <148754@nixpkgs.nixlore.dev>
+References: <148754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148920/commits/f72fe70e583811976d27372d8c14f09c9105982a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148754#issuecomment-986526012
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/klipper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 148754` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index ebd8d26de125..88671f6e916b 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "klipper";
--  version = "unstable-2021-11-10";
-+  version = "unstable-2021-12-02";
- 
-   src = fetchFromGitHub {
-     owner = "KevinOConnor";
-     repo = "klipper";
--    rev = "c179db3d4331db9d85c7acfdaa1e96e295d277ba";
--    sha256 = "sha256-/fFbhKiSQq9E9iucinTgUTyOtfDKCMgvzebHjfOaJ+M=";
-+    rev = "051133f81c9b9b9fff6df6716038f8c0b7105c69";
-+    sha256 = "sha256-Exc8Q+D/2OQkan/qY10jxiH+tVSWW6biN9auejWpsGk=";
-   };
- 
-   sourceRoot = "source/klippy";
+  1 package built:
+
+- alertmanager-irc-relay
