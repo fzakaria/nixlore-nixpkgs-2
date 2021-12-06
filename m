@@ -1,17 +1,23 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "x80486" <x80486@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] discourse: 2.7.9 -> 2.8.0.beta9
-Date: Mon, 06 Dec 2021 13:54:21 +0000
-Message-ID: <147506.c986797418@nixpkgs.nixlore.dev>
-In-Reply-To: <147506@nixpkgs.nixlore.dev>
-References: <147506@nixpkgs.nixlore.dev>
+Subject: Re: Package docker-compose not working anymore under Linux
+Date: Mon, 06 Dec 2021 14:08:15 +0000
+Message-ID: <147450.c986808951@nixpkgs.nixlore.dev>
+In-Reply-To: <147450@nixpkgs.nixlore.dev>
+References: <147450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147506#issuecomment-986797418
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147450#issuecomment-986808951
+X-GitHub-Login: x80486
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added a fix for the `/public` path issue from #142528 that I think is better than the current patch.
+Somehow, it's not available to `Docker`:
 
-I recently noticed that backup downloads don't work and it turned out that the root cause was the same issue (a mismatch between how nginx and Discourse refer to the same path in sendfile requests). There may be more places we haven't encountered yet, and even more could crop up in the future, so I've fixed the issue by updating the nginx configuration instead.
+```shell
+$ docker compose 
+docker: 'compose' is not a docker command.
+See 'docker --help'
+```
+
+If I run `docker --help` I can't see it either. I have `Docker` installed via the (usual) package manager, and `Docker Compose` installed with `Nix`.
