@@ -1,54 +1,19 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "mikepurvis" <mikepurvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `pkgs.formats.json` alters integers in options due to use of `jq`
-Date: Mon, 06 Dec 2021 02:25:00 +0000
-Message-ID: <148824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildBazelPackage: Pass --curses=no for terse logs
+Date: Mon, 06 Dec 2021 02:25:18 +0000
+Message-ID: <148605.c986381236@nixpkgs.nixlore.dev>
+In-Reply-To: <148605@nixpkgs.nixlore.dev>
+References: <148605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148824
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148605#issuecomment-986381236
+X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-$ nix-build -E '((import <nixpkgs> {}).formats.json {}).generate "file.json" 165998239273844736'
-/nix/store/c4qchpr6bi0yk168gaj1k1fv9lkqx3p6-file.json
+If we're contemplating a rebuild of all Bazel packages anyway, would there be any appetite for adding an `overrideBazelAttrs` as well, similar to what is available for Python and others:
 
-$ cat /nix/store/c4qchpr6bi0yk168gaj1k1fv9lkqx3p6-file.json
-165998239273844740
-```
-### Expected behavior
+https://github.com/NixOS/nixpkgs/blob/b86b6bc5e753919ab4d7c902210234f324d0efa4/pkgs/top-level/python-packages.nix#L30-L44
 
-I expected the file to contain the integer given as input.
-
-### Additional context
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/pkgs-lib/formats.nix#L46
-```
-$ jq . <<< "165998239273844736"
-165998239273844740
-```
-https://github.com/stedolan/jq/issues/369
-
-### Notify maintainers
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.14.21, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: formats.json
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/148824
+We're having to do a fair bit of customizing on our Tensorflow (patching in TensorRT, using the non-system grpc, etc), and it's certainly doable with just `override` and `overrideAttrs`, but it would be a lot more straightforward and obvious if the attributes to `buildBazelPackage` could be themselves directly overridden. If people are interested, I can put together a separate PR for it and then the two could go in together.
