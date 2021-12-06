@@ -1,41 +1,86 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python38Packages.deep-translator: init at 1.5.5
-Date: Mon, 06 Dec 2021 01:03:56 +0000
-Message-ID: <148799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python38Packages.deep-translator: init at 1.5.5
+Date: Mon, 06 Dec 2021 01:03:57 +0000
+Message-ID: <148799.patch.670dbce7c87f@nixpkgs.nixlore.dev>
+In-Reply-To: <148799@nixpkgs.nixlore.dev>
+References: <148799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148799/commits/670dbce7c87f8fb1ebe9f9395eba06d7a0ba72c1
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#148572. On the issue comments, it specifies that we cannot neither verify the import nor test as initializing an instance of `deep_translator` requires connecting to an API, and it fails on the process. But the binary works as intended.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/148799
-base-commit: 437c59043212720db6fdb6afc68a2316df6810e8
+ .../deep-translator/default.nix               | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deep-translator/default.nix
+
+diff --git a/pkgs/development/python-modules/deep-translator/default.nix b/pkgs/development/python-modules/deep-translator/default.nix
+new file mode 100644
+index 000000000000..a91c02a2bf3e
+--- /dev/null
++++ b/pkgs/development/python-modules/deep-translator/default.nix
+@@ -0,0 +1,33 @@
++{ lib, buildPythonPackage, fetchPypi, beautifulsoup4, requests, click }:
++
++buildPythonPackage rec {
++  pname = "deep-translator";
++  version = "1.5.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-XARhzRsquvKcdhPcooGIEmhGN7QJOCubcvOrZB0nhxU=";
++  };
++
++  propagatedBuildInputs = [
++    beautifulsoup4
++    requests
++    click
++  ];
++
++  # Initializing it during build won't work as it needs connection with
++  # APIs and the build environment is isolated (#148572 for details).
++  # After built, it works as intended.
++  #pythonImportsCheck = [ "deep_translator" ];
++
++  # Again, initializing an instance needs network connection.
++  # Tests will fail.
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Flexible, free and unlimited Python tool to translate between different languages in a simple way using multiple translators";
++    homepage = "https://deep-translator.readthedocs.io";
++    license = licenses.mit;
++    maintainers = with maintainers; [ wolfangaukang ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afb7780e6268..1bc561bd29c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31182,6 +31182,8 @@ with pkgs;
+ 
+   deeptools = callPackage ../applications/science/biology/deeptools { python = python3; };
+ 
++  deep-translator = with python3Packages; toPythonApplication deep-translator;
++
+   delly = callPackage ../applications/science/biology/delly { };
+ 
+   diamond = callPackage ../applications/science/biology/diamond { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b05183e99425..d813d4e5185a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2006,6 +2006,8 @@ in {
+ 
+   deeptoolsintervals = callPackage ../development/python-modules/deeptoolsintervals { };
+ 
++  deep-translator = callPackage ../development/python-modules/deep-translator { };
++
+   deezer-py = callPackage ../development/python-modules/deezer-py { };
+ 
+   deezer-python = callPackage ../development/python-modules/deezer-python { };
