@@ -1,25 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wineUnstable: fix wine-mono version 6.4.0 -> 7.0.0
-Date: Mon, 06 Dec 2021 21:11:44 +0000
-Message-ID: <148986.c987218278@nixpkgs.nixlore.dev>
-In-Reply-To: <148986@nixpkgs.nixlore.dev>
-References: <148986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-expand: 1.0.9 -> 1.0.10
+Date: Mon, 06 Dec 2021 21:16:47 +0000
+Message-ID: <148907.merged.1638825407@nixpkgs.nixlore.dev>
+In-Reply-To: <148907@nixpkgs.nixlore.dev>
+References: <148907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148986#issuecomment-987218278
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148907
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 148986` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- pipelight
-- wine-staging (winePackages.stagingFull)
-- wine64Packages.stagingFull
-- wine64Packages.unstableFull
-- winePackages.unstableFull
-- wineWowPackages.stagingFull
-- wineWowPackages.unstableFull
+Merged into master as c03b0d92cd09a473ba4c55bc37e5bafbf699b384.
