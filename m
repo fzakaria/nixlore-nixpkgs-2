@@ -1,86 +1,109 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_ocamlPackages.ocsigen=5Fderiving:_0.8.1_=E2=86=92_0?= =?utf-8?q?.8.2?=
-Date: Mon, 06 Dec 2021 13:00:56 +0000
-Message-ID: <149001.patch.2e539bdbd164@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.optcomp: remove broken
+Date: Mon, 06 Dec 2021 13:00:57 +0000
+Message-ID: <149001.patch.b28769cb3b71@nixpkgs.nixlore.dev>
 In-Reply-To: <149001@nixpkgs.nixlore.dev>
 References: <149001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149001/commits/2e539bdbd1646ed9762ce7f876cc8926fd00d92c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149001/commits/b28769cb3b71d4a21e7a7fcf727123bd41e8ee55
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c5f62582ed16866e78b211c3d3a38f6702d320a6)
+(cherry picked from commit 1e4148203674f0342f1883e6d87c6e15d843e640)
 ---
- .../ocsigen-deriving/default.nix              | 47 +++++++++----------
- 1 file changed, 23 insertions(+), 24 deletions(-)
+ pkgs/development/ocaml-modules/optcomp/META   | 12 -----
+ .../ocaml-modules/optcomp/default.nix         | 49 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 -
+ 3 files changed, 63 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/optcomp/META
+ delete mode 100644 pkgs/development/ocaml-modules/optcomp/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/ocsigen-deriving/default.nix b/pkgs/development/ocaml-modules/ocsigen-deriving/default.nix
-index 1feb3ecae714..61a7ada6ac55 100644
---- a/pkgs/development/ocaml-modules/ocsigen-deriving/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-deriving/default.nix
-@@ -1,39 +1,38 @@
--{ stdenv, lib, fetchzip, ocaml, findlib, ocamlbuild, oasis, ocaml_optcomp, camlp4
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, ocaml
-+, findlib
-+, ocamlbuild
-+, oasis
-+, camlp4
- , num
- }:
- 
--let param =
--  if lib.versionAtLeast ocaml.version "4.03"
--  then {
--    version = "0.8.1";
--    sha256 = "03vzrybdpjydbpil97zmir71kpsn2yxkjnzysma7fvybk8ll4zh9";
--    buildInputs = [ num ];
--  } else {
--    version = "0.7.1";
--    sha256 = "0gg3nr3iic4rwqrcc0qvfm9x0x57zclvdsnpy0z8rv2fl5isbzms";
--  };
--in
-+if !lib.versionAtLeast ocaml.version "4.03"
-+then throw "ocsigen-deriving is not available of OCaml ${ocaml.version}"
-+else
- 
--let inherit (param) version; in
-+stdenv.mkDerivation rec {
-+  pname = "ocaml${ocaml.version}-ocsigen-deriving";
-+  version = "0.8.2";
- 
--stdenv.mkDerivation {
--  pname = "ocsigen-deriving";
--  inherit version;
--  src = fetchzip {
--    url = "https://github.com/ocsigen/deriving/archive/${version}.tar.gz";
--    inherit (param) sha256;
-+  src = fetchFromGitHub {
-+    owner = "ocsigen";
-+    repo = "deriving";
-+    rev = version;
-+    sha256 = "sha256:09rp9mrr551na0nmclpxddlrkb6l2d7763xv14xfx467kff3z0wf";
-   };
- 
--  buildInputs = [ ocaml findlib ocamlbuild oasis ocaml_optcomp camlp4 ]
--  ++ (param.buildInputs or []);
+diff --git a/pkgs/development/ocaml-modules/optcomp/META b/pkgs/development/ocaml-modules/optcomp/META
+deleted file mode 100644
+index 8a942288f752..000000000000
+--- a/pkgs/development/ocaml-modules/optcomp/META
++++ /dev/null
+@@ -1,12 +0,0 @@
+-# OASIS_START
+-# DO NOT EDIT (digest: ec844fa3189acb2a866b89a69d111ba4)
+-version = "1.6"
+-description = "Optional compilation with cpp-like directives"
+-requires = "camlp4"
+-archive(syntax, preprocessor) = "optcomp.cma"
+-archive(syntax, toploop) = "optcomp.cma"
+-archive(syntax, preprocessor, native) = "optcomp.cmxa"
+-archive(syntax, preprocessor, native, plugin) = "optcomp.cmxs"
+-exists_if = "optcomp.cma"
+-# OASIS_STOP
 -
-   createFindlibDestdir = true;
+diff --git a/pkgs/development/ocaml-modules/optcomp/default.nix b/pkgs/development/ocaml-modules/optcomp/default.nix
+deleted file mode 100644
+index 55ee0b419c7b..000000000000
+--- a/pkgs/development/ocaml-modules/optcomp/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ stdenv, lib, fetchurl, fetchpatch, ocaml, findlib, ocamlbuild, camlp4 }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "ocaml-optcomp";
+-  version = "1.6";
+-
+-  src = fetchurl {
+-    url = "https://github.com/diml/optcomp/archive/${version}.tar.gz";
+-    sha256 = "0hhhb2gisah1h22zlg5iszbgqxdd7x85cwd57bd4mfkx9l7dh8jh";
+-  };
+-
+-  patches =
+-    let inherit (lib) optional versionAtLeast; in
+-    optional (versionAtLeast ocaml.version "4.02") (fetchpatch {
+-      url = "https://github.com/diml/optcomp/commit/b7f809360c9794b383a4bc0492f6df381276b429.patch";
+-      sha256 = "1n095lk94jq1rwi0l24g2wbgms7249wdd31n0ji895dr6755s93y";
+-    })
+-  ;
+-
+-  createFindlibDestdir = true;
+-
+-  buildInputs = [ ocaml findlib ocamlbuild camlp4 ];
+-
+-  configurePhase = ''
+-    cp ${./META} META
+-  '';
+-
+-  buildPhase = ''
+-    ocamlbuild src/optcomp.cmxs src/optcomp.cma src/optcomp_o.native src/optcomp_r.native
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp _build/src/optcomp_o.native $out/bin/optcomp-o
+-    cp _build/src/optcomp_r.native $out/bin/optcomp-r
+-    ocamlfind install optcomp META _build/src/optcomp.{a,cma,cmxa,cmxs} _build/src/pa_optcomp.{cmi,cmx,mli}
+-  '';
+-
+-  meta = {
+-    homepage = "https://github.com/diml/optcomp";
+-    description = "Optional compilation for OCaml with cpp-like directives";
+-    license = lib.licenses.bsd3;
+-    platforms = ocaml.meta.platforms or [ ];
+-    maintainers = [
+-      lib.maintainers.gal_bolle
+-    ];
+-  };
+-
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index b2d2d2415e24..be9c1232e4cd 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -912,8 +912,6 @@ let
  
--  meta =  {
-+  buildInputs = [ ocaml findlib ocamlbuild oasis camlp4 num ];
-+
-+  meta = {
-     homepage = "https://github.com/ocsigen/deriving";
-     description = "Extension to OCaml for deriving functions from type declarations";
-     license = lib.licenses.mit;
--    platforms = ocaml.meta.platforms or [];
-+    inherit (ocaml.meta) platforms;
-     maintainers = with lib.maintainers; [
-       gal_bolle vbgl
-     ];
+     ocaml_oasis = callPackage ../development/tools/ocaml/oasis { };
+ 
+-    ocaml_optcomp = callPackage ../development/ocaml-modules/optcomp { };
+-
+     ocaml_pcre = callPackage ../development/ocaml-modules/pcre {};
+ 
+     ocaml-print-intf = callPackage ../development/ocaml-modules/ocaml-print-intf { };
