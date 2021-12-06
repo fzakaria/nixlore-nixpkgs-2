@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages: remove a few legacy packages
-Date: Mon, 06 Dec 2021 19:31:13 +0000
-Message-ID: <147996.c987114770@nixpkgs.nixlore.dev>
-In-Reply-To: <147996@nixpkgs.nixlore.dev>
-References: <147996@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 108: libressl-3.2.7: 1 advisory [5.5]
+Date: Mon, 06 Dec 2021 20:18:07 +0000
+Message-ID: <147888.c987164350@nixpkgs.nixlore.dev>
+In-Reply-To: <147888@nixpkgs.nixlore.dev>
+References: <147888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147996#issuecomment-987114770
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147888#issuecomment-987164350
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #149111 for `release-21.11`.
+`wasm-pack` is the only remaining user of 3.2.
