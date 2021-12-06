@@ -1,17 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodePackages: move to nodejs-14_x, regenerate
-Date: Mon, 06 Dec 2021 21:57:04 +0000
-Message-ID: <149120.c987269793@nixpkgs.nixlore.dev>
-In-Reply-To: <149120@nixpkgs.nixlore.dev>
-References: <149120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delta: 0.11.0 -> 0.11.1
+Date: Mon, 06 Dec 2021 22:00:32 +0000
+Message-ID: <149130.c987272212@nixpkgs.nixlore.dev>
+In-Reply-To: <149130@nixpkgs.nixlore.dev>
+References: <149130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149120#issuecomment-987269793
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149130#issuecomment-987272212
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After 6-7 nixpkgs-review runs I got rid of all flaky build errors. Just wow.
+Result of `nixpkgs-review pr 149130` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Anyway, rust-analyzer is already broken on master, so not a blocker for this PR.
+  2 packages built:
+
+- bat-extras.batdiff
+- delta
