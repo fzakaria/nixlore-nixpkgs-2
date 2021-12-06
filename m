@@ -1,43 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hyshka" <hyshka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spruce: 1.28.0 -> 1.29.0
-Date: Mon, 06 Dec 2021 18:31:00 +0000
-Message-ID: <149094.patch.a9ad2408f21c@nixpkgs.nixlore.dev>
-In-Reply-To: <149094@nixpkgs.nixlore.dev>
-References: <149094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add hyshka
+Date: Mon, 06 Dec 2021 18:31:03 +0000
+Message-ID: <149095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149094/commits/a9ad2408f21cd0f5e0fabcbc79bafc3d26850817
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149095
+X-GitHub-Login: hyshka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/spruce/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/spruce/default.nix b/pkgs/development/tools/misc/spruce/default.nix
-index ff95242681bb..16fd6cde043d 100644
---- a/pkgs/development/tools/misc/spruce/default.nix
-+++ b/pkgs/development/tools/misc/spruce/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "spruce";
--  version = "1.28.0";
-+  version = "1.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "geofffranks";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-cNO+6rMQPO1e4Hen8vcFU1FRnnCv2+fDYtXXbuR2UCU=";
-+    sha256 = "sha256-HjJWiBYd1YFDZ+XOFcU2Df6bmKFBwVQ6YbiZv1IVN3A=";
-   };
- 
-   deleteVendor = true;
--  vendorSha256 = "sha256-5EM4Z9AN1Mjy7DayII0Iu+XrjM9lyUqrScMT/fe43dw=";
-+  vendorSha256 = "sha256-67PGSW3wV8i3mAt3rCuWbFmeOe+QhHXn2rTUmeN6YMA=";
- 
-   meta = with lib; {
-     description = "A BOSH template merge tool";
+I want to add myself as a maintainer for the [psitransfer package](https://github.com/NixOS/nixpkgs/pull/148054).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149095
+base-commit: 75ef7d62b0ca2253d72f4dccefe71660c30ba6b4
