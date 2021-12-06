@@ -1,17 +1,22 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkgmap: 4813 -> 4827
-Date: Mon, 06 Dec 2021 11:06:34 +0000
-Message-ID: <148962.r823816610@nixpkgs.nixlore.dev>
-In-Reply-To: <148962@nixpkgs.nixlore.dev>
-References: <148962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-control-center: 41.1 -> 41.2
+Date: Mon, 06 Dec 2021 11:08:25 +0000
+Message-ID: <148873.r823818326@nixpkgs.nixlore.dev>
+In-Reply-To: <148873@nixpkgs.nixlore.dev>
+References: <148873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148962#pullrequestreview-823816610
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148873#pullrequestreview-823818326
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/blob/gnome-41/NEWS
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/41.1...41.2
+
+translations updates only!
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
