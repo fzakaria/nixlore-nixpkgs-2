@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zigbee2mqtt: clean up & update script improvements
-Date: Mon, 06 Dec 2021 21:54:51 +0000
-Message-ID: <147792.merged.1638827691@nixpkgs.nixlore.dev>
-In-Reply-To: <147792@nixpkgs.nixlore.dev>
-References: <147792@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 108: libxls-1.6.2: 1 advisory [6.5]
+Date: Mon, 06 Dec 2021 22:08:43 +0000
+Message-ID: <147889.c987279418@nixpkgs.nixlore.dev>
+In-Reply-To: <147889@nixpkgs.nixlore.dev>
+References: <147889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147792
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147889#issuecomment-987279418
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3507c8777462d1d7656c8ebb69636b96136abab4.
+Hmm. That's a "vulnerability" in a test.
