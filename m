@@ -1,64 +1,61 @@
 From: "nkalupahana" <avishkank@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] python3Packages.colcon-pkg-config: init at 0.1.0
-Date: Mon, 06 Dec 2021 19:46:06 +0000
-Message-ID: <149113.patch.82cf623a1e3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] python3Packages.catkin_pkg: init at 0.4.24
+Date: Mon, 06 Dec 2021 19:46:07 +0000
+Message-ID: <149113.patch.2f759a949146@nixpkgs.nixlore.dev>
 In-Reply-To: <149113@nixpkgs.nixlore.dev>
 References: <149113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/82cf623a1e3e0d096d66a0341fe1f95cc2dbb2c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/2f759a94914680147361f425bd575a692bf96fbb
 X-GitHub-Login: nkalupahana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../colcon-pkg-config/default.nix             | 25 +++++++++++++++++++
+ .../python-modules/catkin_pkg/default.nix     | 22 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/colcon-pkg-config/default.nix
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/catkin_pkg/default.nix
 
-diff --git a/pkgs/development/python-modules/colcon-pkg-config/default.nix b/pkgs/development/python-modules/colcon-pkg-config/default.nix
+diff --git a/pkgs/development/python-modules/catkin_pkg/default.nix b/pkgs/development/python-modules/catkin_pkg/default.nix
 new file mode 100644
-index 000000000000..e3144ebc89b9
+index 000000000000..8cb3387872b5
 --- /dev/null
-+++ b/pkgs/development/python-modules/colcon-pkg-config/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, fetchgit, buildPythonPackage, colcon-core }:
++++ b/pkgs/development/python-modules/catkin_pkg/default.nix
+@@ -0,0 +1,22 @@
++{ lib, fetchgit, buildPythonPackage, docutils, python-dateutil, pyparsing, mock, flake8 }:
 +
 +buildPythonPackage rec {
-+  pname = "colcon-pkg-config";
-+  version = "0.1.0";
++  pname = "catkin_pkg";
++  version = "0.4.24";
 +  src = fetchgit {
-+    url = "https://github.com/colcon/colcon-pkg-config.git";
++    url = "https://github.com/ros-infrastructure/catkin_pkg.git";
 +    rev = "refs/tags/${version}";
 +    deepClone = true;
-+    sha256 = "I+ttyGs9cfI6fuLsrlhmPWagU5DxamAAyGbfdfCH5d4=";
++    sha256 = "+M3lZbpVIsHilPxBvf5g1F+FK4XOs3paqQht99Q899k=";
 +  };
 +
-+  propagatedBuildInputs = [ colcon-core ];
-+
-+  # Tests are disabled because the only
-+  # tests are flake8 and spellcheck, which aren't functional tests
-+  doCheck = false;
++  propagatedBuildInputs = [ docutils python-dateutil pyparsing ];
++  checkInputs = [ mock flake8 ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/colcon/colcon-pkg-config";
-+    description = "An extension for colcon-core to set an environment variable to find pkg-config files.";
++    homepage = "https://github.com/ros-infrastructure/catkin_pkg";
++    description = "Standalone Python library for the Catkin package system.";
 +    maintainers = with maintainers; [ nkalupahana ];
-+    license = licenses.asl20;
++    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6ed5a6c625c3..2dfe44388a33 100644
+index 2dfe44388a33..4af9917ef6d9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1699,6 +1699,8 @@ in {
+@@ -1417,6 +1417,8 @@ in {
  
-   colcon-parallel-executor = callPackage ../development/python-modules/colcon-parallel-executor { };
+   catboost = callPackage ../development/python-modules/catboost { };
  
-+  colcon-pkg-config = callPackage ../development/python-modules/colcon-pkg-config { };
++  catkin_pkg = callPackage ../development/python-modules/catkin_pkg { };
 +
-   colcon-powershell = callPackage ../development/python-modules/colcon-powershell { };
+   cattrs = callPackage ../development/python-modules/cattrs { };
  
-   colcon-python-setup-py = callPackage ../development/python-modules/colcon-python-setup-py { };
+   cbeams = callPackage ../misc/cbeams { };
