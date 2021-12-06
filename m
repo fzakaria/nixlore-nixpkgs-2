@@ -1,27 +1,20 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "DiCaius" <DiCaius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
-Date: Mon, 06 Dec 2021 04:17:48 +0000
-Message-ID: <148541.rc762692137@nixpkgs.nixlore.dev>
-In-Reply-To: <148541.rc762430559@nixpkgs.nixlore.dev>
-References: <148541@nixpkgs.nixlore.dev> <148541.rc762430559@nixpkgs.nixlore.dev>
+Subject: Re: `No such file or directory` during postInstall hook of a derivation
+Date: Mon, 06 Dec 2021 05:10:58 +0000
+Message-ID: <148383.c986443913@nixpkgs.nixlore.dev>
+In-Reply-To: <148383@nixpkgs.nixlore.dev>
+References: <148383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#discussion_r762692137
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148383#issuecomment-986443913
+X-GitHub-Login: DiCaius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +
-> +    users = {
-> +      users.asf = {
-> +        home = cfg.dataDir;
-> +        createHome = true;
+The problem appears to be coming from the `gnome-shell` derivation
 
-I really dislike this, what's the purpose of a declarative configuration if you have to create an directory on your own... But you're right, there's no other way. Pushed your changes.
+```bash
+$ nix why-depends nixpkgs#gnome.gnome-shell nixpkgs#glibc
+error: getting status of '/nix/store/22si406d5jr6vhmhybh7qvhgd3xpf7vb-texlive-mptopdf-57347': No such file or directory
+```
