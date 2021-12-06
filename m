@@ -1,13 +1,13 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlife: 6.7.5 -> 6.7.6
-Date: Sun, 05 Dec 2021 19:35:06 +0000
-Message-ID: <143290.closed.1638732906@nixpkgs.nixlore.dev>
-In-Reply-To: <143290@nixpkgs.nixlore.dev>
-References: <143290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vintagestory: 1.15.5 -> 1.15.7
+Date: Mon, 06 Dec 2021 17:24:11 +0000
+Message-ID: <143312.closed.1638811451@nixpkgs.nixlore.dev>
+In-Reply-To: <143312@nixpkgs.nixlore.dev>
+References: <143312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143290
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143312
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
