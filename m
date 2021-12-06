@@ -1,24 +1,15 @@
 From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kbst: init at 0.1.5
-Date: Mon, 06 Dec 2021 02:58:30 +0000
-Message-ID: <148764.rc762672934@nixpkgs.nixlore.dev>
-In-Reply-To: <148764.patch.839f7a1e9c94@nixpkgs.nixlore.dev>
-References: <148764@nixpkgs.nixlore.dev> <148764.patch.839f7a1e9c94@nixpkgs.nixlore.dev>
+Date: Mon, 06 Dec 2021 02:58:39 +0000
+Message-ID: <148764.r823496942@nixpkgs.nixlore.dev>
+In-Reply-To: <148764@nixpkgs.nixlore.dev>
+References: <148764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148764#discussion_r762672934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148764#pullrequestreview-823496942
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kbst/default.nix b/pkgs/applications/networking/cluster/kbst/default.nix
-> @@ -0,0 +1,40 @@
-> +{ lib, buildGoModule, fetchFromGitHub }:
-> +
-> +buildGoModule rec {
-> +  name = "kbst";
-
-```suggestion
-  pname = "kbst";
-```
+my bad
