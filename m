@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] nixops: fix dependencies
-Date: Mon, 06 Dec 2021 18:40:57 +0000
-Message-ID: <148255.c987052966@nixpkgs.nixlore.dev>
-In-Reply-To: <148255@nixpkgs.nixlore.dev>
-References: <148255@nixpkgs.nixlore.dev>
+Subject: Re: Support both latest version and LTS version of QGis
+Date: Mon, 06 Dec 2021 18:42:53 +0000
+Message-ID: <148213.c987055395@nixpkgs.nixlore.dev>
+In-Reply-To: <148213@nixpkgs.nixlore.dev>
+References: <148213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148255#issuecomment-987052966
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148213#issuecomment-987055395
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Yes please. 
 
-https://discourse.nixos.org/t/error-when-upgrading-to-nixos-21-11/16442/5
+QGIS 3.18 adds support for viewing point cloud data, that was released in February.
+
+There are also two shortcomings with the QGIS as packaged that I know about.
+
+1. grass is not enabled, which severally limits the processing algorithms you can use. I know I fixed this at some point so it's a shame that this support has regressed.
+2. The 3D viewer doesn't work.
