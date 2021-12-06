@@ -1,30 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aprslib: 0.6.47 -> 0.7.0
-Date: Mon, 06 Dec 2021 06:22:53 +0000
-Message-ID: <148675.r823572185@nixpkgs.nixlore.dev>
-In-Reply-To: <148675@nixpkgs.nixlore.dev>
-References: <148675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaformatter: fix for darwin apple silicon
+Date: Mon, 06 Dec 2021 06:23:44 +0000
+Message-ID: <148772.rc762730009@nixpkgs.nixlore.dev>
+In-Reply-To: <148772.rc762659802@nixpkgs.nixlore.dev>
+References: <148772@nixpkgs.nixlore.dev> <148772.rc762659802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148675#pullrequestreview-823572185
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148772#discussion_r762730009
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14870,7 +14870,7 @@ with pkgs;
+>    lttv = callPackage ../development/tools/misc/lttv { };
+>  
+>    luaformatter = callPackage ../development/tools/luaformatter
+> -    (lib.optionalAttrs stdenv.isDarwin {
+> +    (lib.optionalAttrs (stdenv.targetPlatform.system == "x86_64-darwin") {
 
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/148675
-
-1 package failed to build:
-home-assistant
-
-2 packages built:
-python38Packages.aprslib python39Packages.aprslib
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Thanks. I updated the PR accoringly.
