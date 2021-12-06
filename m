@@ -1,24 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.papis-python-rofi: 1.0.2 -> 1.0.3
-Date: Mon, 06 Dec 2021 06:20:09 +0000
-Message-ID: <148869.r823570894@nixpkgs.nixlore.dev>
-In-Reply-To: <148869@nixpkgs.nixlore.dev>
-References: <148869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] whatsapp-for-linux: 1.3.0 -> 1.3.1
+Date: Mon, 06 Dec 2021 06:20:55 +0000
+Message-ID: <148891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148869#pullrequestreview-823570894
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148891
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #148862.
 
-LGTM
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Result of nixpkgs-review pr 148869 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.papis-python-rofi
-- python39Packages.papis-python-rofi
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/148891
+base-commit: 0f98576790327ace1823b5e511b0d514834bf244
