@@ -1,47 +1,37 @@
 From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] systemd: move systemd-tmpfiles-setup-dev.service back to early boot
-Date: Mon, 06 Dec 2021 22:57:58 +0000
-Message-ID: <149153.patch.d4e4d27dff47@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/systemd: remove local-fs.target, swap.target from multi-user.target
+Date: Mon, 06 Dec 2021 22:57:59 +0000
+Message-ID: <149153.patch.b4d7911263af@nixpkgs.nixlore.dev>
 In-Reply-To: <149153@nixpkgs.nixlore.dev>
 References: <149153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149153/commits/d4e4d27dff47a5acab91e7c31cb74c8893926257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149153/commits/b4d7911263af4c22ace4a67d50e657fb0cea639d
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was originally moved because of nixops autoLuks feature which
-has been unsupported for a while.
+Since https://github.com/NixOS/nixpkgs/pull/56184/files  local-fs.target
+is already pulled in by sysinit.target
 
-See:
-* https://github.com/NixOS/nixpkgs/issues/62211
-* https://github.com/NixOS/nixops/pull/1156#issuecomment-605339705
-
-systemd-tmpfiles-setup-dev.service needs to run very  early (even before
-udev runs) because udev rules assume static device nodes already exist
-even before udev is started. If these static device nodes do not exist;
-systemd might have trouble mounting filesystems that require static
-device nodes (like loopfs and btrfs).
+swap.target has always already been pulled in by sysinit.target
 ---
- pkgs/os-specific/linux/systemd/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ nixos/modules/system/boot/systemd-lib.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index f0a3c6e65fec..425665894be1 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -575,12 +575,6 @@ stdenv.mkDerivation {
-   '';
+diff --git a/nixos/modules/system/boot/systemd-lib.nix b/nixos/modules/system/boot/systemd-lib.nix
+index 6c4d27018eed..6e3f9e681881 100644
+--- a/nixos/modules/system/boot/systemd-lib.nix
++++ b/nixos/modules/system/boot/systemd-lib.nix
+@@ -228,8 +228,8 @@ in rec {
+         mkdir -p $out/getty.target.wants/
+         ln -s ../autovt@tty1.service $out/getty.target.wants/
  
-   postInstall = ''
--    # sysinit.target: Don't depend on
--    # systemd-tmpfiles-setup.service. This interferes with NixOps's
--    # send-keys feature (since sshd.service depends indirectly on
--    # sysinit.target).
--    mv $out/lib/systemd/system/sysinit.target.wants/systemd-tmpfiles-setup-dev.service $out/lib/systemd/system/multi-user.target.wants/
--
-     mkdir -p $out/example/systemd
-     mv $out/lib/{modules-load.d,binfmt.d,sysctl.d,tmpfiles.d} $out/example
-     mv $out/lib/systemd/{system,user} $out/example/systemd
+-        ln -s ../local-fs.target ../remote-fs.target \
+-        ../nss-lookup.target ../nss-user-lookup.target ../swap.target \
++        ln -s ../remote-fs.target \
++        ../nss-lookup.target ../nss-user-lookup.target \
+         $out/multi-user.target.wants/
+       ''}
+     ''; # */
