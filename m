@@ -1,63 +1,63 @@
 From: "nkalupahana" <avishkank@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] python3Packages.colcon-argcomplete: init at 0.3.3
-Date: Mon, 06 Dec 2021 19:45:52 +0000
-Message-ID: <149113.patch.297d5227274a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] python3Packages.colcon-bash: init at 0.4.2
+Date: Mon, 06 Dec 2021 19:45:53 +0000
+Message-ID: <149113.patch.d07c51656514@nixpkgs.nixlore.dev>
 In-Reply-To: <149113@nixpkgs.nixlore.dev>
 References: <149113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/297d5227274ace0abd7bc2fd6025cb669a39721d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/d07c5165651430462f362b68a56be0907c5d2e20
 X-GitHub-Login: nkalupahana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../colcon-argcomplete/default.nix            | 25 +++++++++++++++++++
+ .../python-modules/colcon-bash/default.nix    | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/colcon-argcomplete/default.nix
+ create mode 100644 pkgs/development/python-modules/colcon-bash/default.nix
 
-diff --git a/pkgs/development/python-modules/colcon-argcomplete/default.nix b/pkgs/development/python-modules/colcon-argcomplete/default.nix
+diff --git a/pkgs/development/python-modules/colcon-bash/default.nix b/pkgs/development/python-modules/colcon-bash/default.nix
 new file mode 100644
-index 000000000000..d2f51df8c598
+index 000000000000..4521bb6bc23c
 --- /dev/null
-+++ b/pkgs/development/python-modules/colcon-argcomplete/default.nix
++++ b/pkgs/development/python-modules/colcon-bash/default.nix
 @@ -0,0 +1,25 @@
-+{ lib, fetchgit, buildPythonPackage, argcomplete, colcon-core }:
++{ lib, fetchgit, buildPythonPackage, colcon-core }:
 +
 +buildPythonPackage rec {
-+  pname = "colcon-argcomplete";
-+  version = "0.3.3";
++  pname = "colcon-bash";
++  version = "0.4.2";
 +  src = fetchgit {
-+    url = "https://github.com/colcon/colcon-argcomplete.git";
++    url = "https://github.com/colcon/colcon-bash.git";
 +    rev = "refs/tags/${version}";
 +    deepClone = true;
-+    sha256 = "3I/4ykJzcYXVatwjuDa8JyqWFbcVim7xp14S4UScRtA=";
++    sha256 = "2VLwcEPuuLYd9WwdrPV7qQYOjTV6hBHdS4PRj/G/CYA=";
 +  };
 +
-+  propagatedBuildInputs = [ argcomplete colcon-core ];
++  propagatedBuildInputs = [ colcon-core ];
 +
 +  # Tests are disabled because the only
 +  # tests are flake8 and spellcheck, which aren't functional tests
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/colcon/colcon-argcomplete";
-+    description = "An extension for colcon-core to provide command line completion using argcomplete.";
++    homepage = "https://github.com/colcon/colcon-bash";
++    description = "An extension for colcon-core to provide Bash scripts.";
 +    maintainers = with maintainers; [ nkalupahana ];
 +    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7bad0171c00b..22566b9b3e06 100644
+index 22566b9b3e06..56bd0e6f261d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1675,6 +1675,8 @@ in {
+@@ -1677,6 +1677,8 @@ in {
  
-   colander = callPackage ../development/python-modules/colander { };
+   colcon-argcomplete = callPackage ../development/python-modules/colcon-argcomplete { };
  
-+  colcon-argcomplete = callPackage ../development/python-modules/colcon-argcomplete { };
++  colcon-bash = callPackage ../development/python-modules/colcon-bash { };
 +
    colcon-core = callPackage ../development/python-modules/colcon-core { };
  
