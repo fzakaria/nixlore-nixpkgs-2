@@ -1,39 +1,39 @@
 From: "nkalupahana" <avishkank@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] python3Packages.colcon-output: init at 0.2.12
-Date: Mon, 06 Dec 2021 19:45:59 +0000
-Message-ID: <149113.patch.f6bb36fe952a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] python3Packages.colcon-package-information: init at 0.3.3
+Date: Mon, 06 Dec 2021 19:46:00 +0000
+Message-ID: <149113.patch.e665008200ae@nixpkgs.nixlore.dev>
 In-Reply-To: <149113@nixpkgs.nixlore.dev>
 References: <149113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/f6bb36fe952a6cb3878b8b8f1da7d1b50cf64def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/e665008200aed9289a0a3f6bcec61fd5444f42c1
 X-GitHub-Login: nkalupahana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/colcon-output/default.nix  | 25 +++++++++++++++++++
+ .../colcon-package-information/default.nix    | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/colcon-output/default.nix
+ create mode 100644 pkgs/development/python-modules/colcon-package-information/default.nix
 
-diff --git a/pkgs/development/python-modules/colcon-output/default.nix b/pkgs/development/python-modules/colcon-output/default.nix
+diff --git a/pkgs/development/python-modules/colcon-package-information/default.nix b/pkgs/development/python-modules/colcon-package-information/default.nix
 new file mode 100644
-index 000000000000..3058943e6f27
+index 000000000000..ab862e5acc07
 --- /dev/null
-+++ b/pkgs/development/python-modules/colcon-output/default.nix
++++ b/pkgs/development/python-modules/colcon-package-information/default.nix
 @@ -0,0 +1,25 @@
 +{ lib, fetchgit, buildPythonPackage, colcon-core }:
 +
 +buildPythonPackage rec {
-+  pname = "colcon-output";
-+  version = "0.2.12";
++  pname = "colcon-package-information";
++  version = "0.3.3";
 +  src = fetchgit {
-+    url = "https://github.com/colcon/colcon-output.git";
++    url = "https://github.com/colcon/colcon-package-information.git";
 +    rev = "refs/tags/${version}";
 +    deepClone = true;
-+    sha256 = "FkykRkYgem7x7ey3NFOmlnX6sAPflqpVeYSbbYkbn7I=";
++    sha256 = "f3MHXS2B1gM6CUpC6C6uPoJx+FPWznClJ4HoTM1ch1k=";
 +  };
 +
 +  propagatedBuildInputs = [ colcon-core ];
@@ -43,21 +43,21 @@ index 000000000000..3058943e6f27
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/colcon/colcon-output";
-+    description = "An extension for colcon-core to customize the output in various ways.";
++    homepage = "https://github.com/colcon/colcon-package-information";
++    description = "An extension for colcon-core to provide information about the packages.";
 +    maintainers = with maintainers; [ nkalupahana ];
 +    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 832c8ddcbeb0..0f00eed416a2 100644
+index 0f00eed416a2..f34b49ef2ac6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1691,6 +1691,8 @@ in {
+@@ -1693,6 +1693,8 @@ in {
  
-   colcon-notification = callPackage ../development/python-modules/colcon-notification { };
+   colcon-output = callPackage ../development/python-modules/colcon-output { };
  
-+  colcon-output = callPackage ../development/python-modules/colcon-output { };
++  colcon-package-information = callPackage ../development/python-modules/colcon-package-information { };
 +
    collections-extended = callPackage ../development/python-modules/collections-extended { };
  
