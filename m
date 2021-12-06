@@ -1,67 +1,64 @@
 From: "nkalupahana" <avishkank@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] python3Packages.colcon-core: init at 0.6.1
-Date: Mon, 06 Dec 2021 19:45:51 +0000
-Message-ID: <149113.patch.27e5f8eef713@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] python3Packages.colcon-argcomplete: init at 0.3.3
+Date: Mon, 06 Dec 2021 19:45:52 +0000
+Message-ID: <149113.patch.297d5227274a@nixpkgs.nixlore.dev>
 In-Reply-To: <149113@nixpkgs.nixlore.dev>
 References: <149113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/27e5f8eef7134674fc063e4bca7ede48727a1e23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149113/commits/297d5227274ace0abd7bc2fd6025cb669a39721d
 X-GitHub-Login: nkalupahana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/colcon-core/default.nix    | 28 +++++++++++++++++++
+ .../colcon-argcomplete/default.nix            | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/colcon-core/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/colcon-argcomplete/default.nix
 
-diff --git a/pkgs/development/python-modules/colcon-core/default.nix b/pkgs/development/python-modules/colcon-core/default.nix
+diff --git a/pkgs/development/python-modules/colcon-argcomplete/default.nix b/pkgs/development/python-modules/colcon-argcomplete/default.nix
 new file mode 100644
-index 000000000000..3c84a6fc08fd
+index 000000000000..d2f51df8c598
 --- /dev/null
-+++ b/pkgs/development/python-modules/colcon-core/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, fetchgit, buildPythonPackage, coloredlogs, empy, pytest, pytest-cov, pytest-repeat, pytest-rerunfailures, distlib, mock, flake8, pydocstyle }:
++++ b/pkgs/development/python-modules/colcon-argcomplete/default.nix
+@@ -0,0 +1,25 @@
++{ lib, fetchgit, buildPythonPackage, argcomplete, colcon-core }:
 +
 +buildPythonPackage rec {
-+  pname = "colcon-core";
-+  version = "0.6.1";
++  pname = "colcon-argcomplete";
++  version = "0.3.3";
 +  src = fetchgit {
-+    url = "https://github.com/colcon/colcon-core.git";
++    url = "https://github.com/colcon/colcon-argcomplete.git";
 +    rev = "refs/tags/${version}";
 +    deepClone = true;
-+    sha256 = "/T4wm/GAscYNoCeDWM/Fg1cznzk0bb0c2saIA4HTIbQ=";
++    sha256 = "3I/4ykJzcYXVatwjuDa8JyqWFbcVim7xp14S4UScRtA=";
 +  };
-+  propagatedBuildInputs = [ coloredlogs empy distlib pytest pytest-repeat pytest-cov pytest-rerunfailures pydocstyle ];
 +
-+  postPatch = ''
-+    # Remove test that relies on esoteric spell checker
-+    # that isn't important for testing code functionality
-+    rm test/test_spell_check.py;
-+  '';
++  propagatedBuildInputs = [ argcomplete colcon-core ];
 +
-+  checkInputs = [ pytest mock flake8 ];
-+  checkPhase = "pytest test";
++  # Tests are disabled because the only
++  # tests are flake8 and spellcheck, which aren't functional tests
++  doCheck = false;
++
 +  meta = with lib; {
-+    homepage = "https://github.com/colcon/colcon-core";
-+    description = "Command line tool to build sets of software packages.";
++    homepage = "https://github.com/colcon/colcon-argcomplete";
++    description = "An extension for colcon-core to provide command line completion using argcomplete.";
 +    maintainers = with maintainers; [ nkalupahana ];
 +    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b05183e99425..7bad0171c00b 100644
+index 7bad0171c00b..22566b9b3e06 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -1675,6 +1675,8 @@ in {
  
    colander = callPackage ../development/python-modules/colander { };
  
-+  colcon-core = callPackage ../development/python-modules/colcon-core { };
++  colcon-argcomplete = callPackage ../development/python-modules/colcon-argcomplete { };
 +
-   collections-extended = callPackage ../development/python-modules/collections-extended { };
+   colcon-core = callPackage ../development/python-modules/colcon-core { };
  
-   colorama = callPackage ../development/python-modules/colorama { };
+   collections-extended = callPackage ../development/python-modules/collections-extended { };
