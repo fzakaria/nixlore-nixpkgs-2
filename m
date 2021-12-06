@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calamares: 3.2.44.3 -> 3.2.48
-Date: Mon, 06 Dec 2021 07:00:46 +0000
-Message-ID: <148904.patch.6f69f7b9063a@nixpkgs.nixlore.dev>
-In-Reply-To: <148904@nixpkgs.nixlore.dev>
-References: <148904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaformatter: fix for darwin apple silicon
+Date: Mon, 06 Dec 2021 07:01:25 +0000
+Message-ID: <148772.rc762743960@nixpkgs.nixlore.dev>
+In-Reply-To: <148772.patch.5127905e5860@nixpkgs.nixlore.dev>
+References: <148772@nixpkgs.nixlore.dev> <148772.patch.5127905e5860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148904/commits/6f69f7b9063a970005622b816387eee8b49c4289
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148772#discussion_r762743960
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/calamares/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14870,7 +14870,7 @@ with pkgs;
+>    lttv = callPackage ../development/tools/misc/lttv { };
+>  
+>    luaformatter = callPackage ../development/tools/luaformatter
+> -    (lib.optionalAttrs stdenv.isDarwin {
+> +    (lib.optionalAttrs (stdenv.hostPlatform.system == "x86_64-darwin") {
 
-diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
-index 2c7c2282b41e..a67b590f520e 100644
---- a/pkgs/tools/misc/calamares/default.nix
-+++ b/pkgs/tools/misc/calamares/default.nix
-@@ -6,12 +6,12 @@
- 
- mkDerivation rec {
-   pname = "calamares";
--  version = "3.2.44.3";
-+  version = "3.2.48";
- 
-   # release including submodule
-   src = fetchurl {
-     url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-p3ctULrzXPt9dNs8Ckb7cqdOBpp4qOmEwu0dEVq8lEw=";
-+    sha256 = "sha256-XGaK1UXwO7xVzdgiTEdwkCKrsFyOmRubIJCEae/1uTc=";
-   };
- 
-   nativeBuildInputs = [ cmake extra-cmake-modules ];
+```suggestion
+    (lib.optionalAttrs (stdenv.cc.isClang && lib.versionOlder stdenv.cc.version "9") {
+```
+
+Would this be a little more accurate, as to the reason the compiler needs to be overridden?
