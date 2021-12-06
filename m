@@ -1,30 +1,16 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osticket: add module
-Date: Mon, 06 Dec 2021 16:02:41 +0000
-Message-ID: <148959.rc763145093@nixpkgs.nixlore.dev>
-In-Reply-To: <148959.patch.41de34e73cc2@nixpkgs.nixlore.dev>
-References: <148959@nixpkgs.nixlore.dev> <148959.patch.41de34e73cc2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: 0.18.0 -> 0.18.1
+Date: Mon, 06 Dec 2021 16:05:18 +0000
+Message-ID: <149019.c986916615@nixpkgs.nixlore.dev>
+In-Reply-To: <149019@nixpkgs.nixlore.dev>
+References: <149019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148959#discussion_r763145093
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149019#issuecomment-986916615
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/osticket/default.nix b/nixos/modules/services/misc/osticket/default.nix
-> @@ -0,0 +1,282 @@
-> [...]
-> +        '';
-> +      };
-> +
-> +      favicon = mkOption {
-> +        type = with types; nullOr path;
-> +        default = null;
-> +        description = ''
-> +          Path to custom favicon PNG image. This will be added to the page <HEAD> sections.
-
-```suggestion
-          Path to custom favicon PNG image. This will be added to the page &lt;HEAD&gt; sections.
-```
-that's probably the source of your manual troubles
+Changelog has almost nothing. I was just lazy to update myself since it doesn't bring much new things.
+I don't think this needs deep discussion, just going to go forward and merge (hydra is passing).
