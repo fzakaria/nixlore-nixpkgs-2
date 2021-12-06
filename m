@@ -1,26 +1,20 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dogecoin: 1.14.4 -> 1.14.5
-Date: Mon, 06 Dec 2021 20:46:47 +0000
-Message-ID: <149041.r824457843@nixpkgs.nixlore.dev>
-In-Reply-To: <149041@nixpkgs.nixlore.dev>
-References: <149041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix the syntax error on tt-rss config file
+Date: Mon, 06 Dec 2021 20:47:01 +0000
+Message-ID: <148696.r824458037@nixpkgs.nixlore.dev>
+In-Reply-To: <148696@nixpkgs.nixlore.dev>
+References: <148696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149041#pullrequestreview-824457843
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148696#pullrequestreview-824458037
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Such good boy wow, stay much safe!
-
-Result of `nixpkgs-review pr 149041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- dogecoin
-- dogecoind
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+When using unix authentication this generates invalid php:
+```
+putenv('TTRSS_DB_PASS=' . );                                                                                                                                                            
+```
