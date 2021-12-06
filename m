@@ -1,15 +1,21 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-16 -> 7.1.0-17
-Date: Mon, 06 Dec 2021 10:43:59 +0000
-Message-ID: <148850.merged.1638787439@nixpkgs.nixlore.dev>
-In-Reply-To: <148850@nixpkgs.nixlore.dev>
-References: <148850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maestral-gui: 1.5.1 -> 1.5.2
+Date: Mon, 06 Dec 2021 10:46:56 +0000
+Message-ID: <148967.c986656715@nixpkgs.nixlore.dev>
+In-Reply-To: <148967@nixpkgs.nixlore.dev>
+References: <148967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148850
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148967#issuecomment-986656715
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 93a707704d0ba1316cd01a205c3163e764f05fad.
+Result of `nixpkgs-review pr 148967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- maestral (python39Packages.maestral)
+- maestral-gui
+- python38Packages.maestral
