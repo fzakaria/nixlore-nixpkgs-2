@@ -1,110 +1,106 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] ocamlPackages.fieldslib: remove at 109.20.03 & 113.33.03
-Date: Mon, 06 Dec 2021 19:31:13 +0000
-Message-ID: <149111.patch.e55997b82f08@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] ocamlPackages.typerep: remove at 112.24.00 & 113.33.03
+Date: Mon, 06 Dec 2021 19:31:14 +0000
+Message-ID: <149111.patch.b3c2099c30fc@nixpkgs.nixlore.dev>
 In-Reply-To: <149111@nixpkgs.nixlore.dev>
 References: <149111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149111/commits/e55997b82f08d804588b667d11d832e04e4913c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149111/commits/b3c2099c30fc6d0e163ede440a8706d5be482640
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9c434b76119621f75e385df8e65be29f1ae5f489)
+(cherry picked from commit f982e669db56728faec8b7986fe5b42605872a86)
 ---
- .../ocaml-modules/fieldslib/default.nix       | 30 -------------------
- .../ocaml-modules/janestreet/fieldslib.nix    | 19 ------------
- pkgs/top-level/ocaml-packages.nix             |  9 ------
- 3 files changed, 58 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/fieldslib/default.nix
- delete mode 100644 pkgs/development/ocaml-modules/janestreet/fieldslib.nix
+ .../ocaml-modules/janestreet/typerep.nix      | 20 ---------------
+ .../ocaml-modules/typerep/default.nix         | 25 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  9 -------
+ 3 files changed, 54 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/janestreet/typerep.nix
+ delete mode 100644 pkgs/development/ocaml-modules/typerep/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/fieldslib/default.nix b/pkgs/development/ocaml-modules/fieldslib/default.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/typerep.nix b/pkgs/development/ocaml-modules/janestreet/typerep.nix
 deleted file mode 100644
-index 4d3c369d4327..000000000000
---- a/pkgs/development/ocaml-modules/fieldslib/default.nix
+index 692c2d2286fb..000000000000
+--- a/pkgs/development/ocaml-modules/janestreet/typerep.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ lib, stdenv, fetchurl, ocaml, findlib, ocamlbuild, type_conv, camlp4 }:
--
--assert lib.versionOlder "4.00" (lib.getVersion ocaml);
--
--if lib.versionAtLeast ocaml.version "4.06"
--then throw "fieldslib-109.20.03 is not available for OCaml ${ocaml.version}"
--else
--
--stdenv.mkDerivation rec {
--  pname = "ocaml-fieldslib";
--  version = "109.20.03";
--
--  src = fetchurl {
--    url = "https://ocaml.janestreet.com/ocaml-core/${lib.versions.majorMinor version}.00/individual/fieldslib-${version}.tar.gz";
--    sha256 = "1dkzk0wf26rhvji80dz1r56dp6x9zqrnp87wldd4pj56jli94vir";
--  };
--
--  buildInputs = [ ocaml findlib ocamlbuild ];
--  propagatedBuildInputs = [ type_conv camlp4 ];
--
--  createFindlibDestdir = true;
--
--  meta = with lib; {
--    homepage = "https://ocaml.janestreet.com/";
--    description = "OCaml syntax extension to define first class values representing record fields, to get and set record fields, iterate and fold over all fields of a record and create new record values";
--    license = licenses.asl20;
--    maintainers = [ maintainers.vbgl ];
--    platforms = ocaml.meta.platforms or [ ];
--  };
--}
-diff --git a/pkgs/development/ocaml-modules/janestreet/fieldslib.nix b/pkgs/development/ocaml-modules/janestreet/fieldslib.nix
-deleted file mode 100644
-index 15dee416b643..000000000000
---- a/pkgs/development/ocaml-modules/janestreet/fieldslib.nix
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{ lib, type_conv, buildOcamlJane }:
+@@ -1,20 +0,0 @@
+-{lib, buildOcamlJane, type_conv}:
 -
 -buildOcamlJane {
--  pname = "fieldslib";
+-  pname = "typerep";
 -  version = "113.33.03";
 -
--  minimumSupportedOcamlVersion = "4.02";
+-  minimumSupportedOcamlVersion = "4.00";
 -
--  hash = "0mkbix32f8sq32q81hb10z2q31bw5f431jxv0jafbdrif0vr6xqd";
+-  hash = "1ss34nq20vfgx8hwi5sswpmn3my9lvrpdy5dkng746xchwi33ar7";
 -
 -  propagatedBuildInputs = [ type_conv ];
 -
 -  meta = with lib; {
--    homepage = "https://ocaml.janestreet.com/";
--    description = "OCaml syntax extension to define first class values representing record fields, to get and set record fields, iterate and fold over all fields of a record and create new record values";
+-    homepage = "https://github.com/janestreet/typerep";
+-    description = "Runtime types for OCaml (beta version)";
 -    license = licenses.asl20;
--    maintainers = [ maintainers.maurer maintainers.vbgl ];
+-    maintainers = [ maintainers.maurer maintainers.ericbmerritt ];
 -  };
+-
+-}
+diff --git a/pkgs/development/ocaml-modules/typerep/default.nix b/pkgs/development/ocaml-modules/typerep/default.nix
+deleted file mode 100644
+index c51d28f9e19b..000000000000
+--- a/pkgs/development/ocaml-modules/typerep/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, buildOcaml, fetchFromGitHub, type_conv }:
+-
+-buildOcaml rec {
+-  pname = "typerep";
+-  version = "112.24.00";
+-
+-  minimumSupportedOcamlVersion = "4.00";
+-
+-  src = fetchFromGitHub {
+-    owner = "janestreet";
+-    repo = "typerep";
+-    rev = version;
+-    sha256 = "sha256-XCdUZp9Buwmo6qPYAoPD2P/gUgyWHTR7boyecBPKlho=";
+-  };
+-
+-  propagatedBuildInputs = [ type_conv ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/janestreet/typerep";
+-    description = "Runtime types for OCaml (beta version)";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.ericbmerritt ];
+-  };
+-
 -}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 17884fb614d5..54e6585f01a8 100644
+index 54e6585f01a8..7e31cd0464a3 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -389,8 +389,6 @@ let
+@@ -1349,8 +1349,6 @@ let
  
-     fiat-p256 = callPackage ../development/ocaml-modules/fiat-p256 { };
+     twt = callPackage ../development/ocaml-modules/twt { };
  
--    fieldslib_p4 = callPackage ../development/ocaml-modules/fieldslib { };
+-    typerep_p4 = callPackage ../development/ocaml-modules/typerep { };
 -
-     fileutils = callPackage ../development/ocaml-modules/fileutils { };
+     uchar = callPackage ../development/ocaml-modules/uchar { };
  
-     findlib = callPackage ../development/tools/ocaml/findlib { };
-@@ -1591,13 +1589,6 @@ let
-       then callPackage ../development/ocaml-modules/janestreet/typerep.nix {}
-       else typerep_p4;
+     uecc = callPackage ../development/ocaml-modules/uecc { };
+@@ -1582,13 +1580,6 @@ let
  
--    fieldslib =
+ 
+     # Core sublibs
+-    typerep =
 -      if lib.versionOlder "4.03" ocaml.version
--      then janeStreet.fieldslib
+-      then janeStreet.typerep
 -      else if lib.versionOlder "4.02" ocaml.version
--      then callPackage ../development/ocaml-modules/janestreet/fieldslib.nix {}
--      else fieldslib_p4;
+-      then callPackage ../development/ocaml-modules/janestreet/typerep.nix {}
+-      else typerep_p4;
 -
      sexplib =
        if lib.versionOlder "4.03" ocaml.version
