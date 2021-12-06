@@ -1,17 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fioctl: 0.20 -> 0.22
-Date: Mon, 06 Dec 2021 22:52:09 +0000
-Message-ID: <149139.r824576529@nixpkgs.nixlore.dev>
-In-Reply-To: <149139@nixpkgs.nixlore.dev>
-References: <149139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages: move to nodejs-14_x, regenerate
+Date: Mon, 06 Dec 2021 22:52:29 +0000
+Message-ID: <149120.c987330641@nixpkgs.nixlore.dev>
+In-Reply-To: <149120@nixpkgs.nixlore.dev>
+References: <149120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149139#pullrequestreview-824576529
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149120#issuecomment-987330641
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
+#142915 (currently in staging) moved `nodejs` to Node 16, but had to [override `nodePackages` to use 14](https://github.com/NixOS/nixpkgs/pull/142915/commits/471e8174d81f10b7be4132db2769b03252b2eea1), since node2nix output is broken with 16 right now. Setting the default to Node 16 might be less useful than 14, at least while #132456 is unresolved.
