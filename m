@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f3d: 1.1.1 -> 1.2.0
-Date: Mon, 06 Dec 2021 22:00:47 +0000
-Message-ID: <149109.merged.1638828047@nixpkgs.nixlore.dev>
-In-Reply-To: <149109@nixpkgs.nixlore.dev>
-References: <149109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delta: 0.11.0 -> 0.11.1
+Date: Mon, 06 Dec 2021 22:02:45 +0000
+Message-ID: <149130.c987273849@nixpkgs.nixlore.dev>
+In-Reply-To: <149130@nixpkgs.nixlore.dev>
+References: <149130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149109
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149130#issuecomment-987273849
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea304d93b43116671e6342301c4a6b8edaca48cc.
+I am going to backport this commit to 21.11 since it seems to fix an issue from the previous release.
