@@ -1,17 +1,19 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: CoBang
-Date: Tue, 07 Dec 2021 13:25:54 +0000
-Message-ID: <149074.c987924388@nixpkgs.nixlore.dev>
-In-Reply-To: <149074@nixpkgs.nixlore.dev>
-References: <149074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: Restart systemd when system.conf is changed
+Date: Tue, 07 Dec 2021 13:29:35 +0000
+Message-ID: <149342.r825274810@nixpkgs.nixlore.dev>
+In-Reply-To: <149342@nixpkgs.nixlore.dev>
+References: <149342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149074#issuecomment-987924388
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149342#pullrequestreview-825274810
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so it is not possible to build it from meson as it just wraps the flatpak to generate, so it is not the preferred approach.
+Approved.
 
-I was able to package `single-version` and `kiss-headers`. But, now the issue is with the `zbar` library for Python. This is something I haven't been able to build as it requires some C knowledge to understand the issue.
+![LGTM](https://i.imgur.com/xq6hfqN.gif)
+
+Reviewed-by: wmertens <wmertens@users.noreply.github.com>
