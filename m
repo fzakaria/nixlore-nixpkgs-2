@@ -1,18 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] nixos/luksroot: Add `askForPin` option
-Date: Tue, 07 Dec 2021 21:56:19 +0000
-Message-ID: <149241.c988290196@nixpkgs.nixlore.dev>
-In-Reply-To: <149241@nixpkgs.nixlore.dev>
-References: <149241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Bibata cursors update at 2021-12-07
+Date: Tue, 07 Dec 2021 21:58:13 +0000
+Message-ID: <149456.rc764393200@nixpkgs.nixlore.dev>
+In-Reply-To: <149456.patch.0a0749e8e76c@nixpkgs.nixlore.dev>
+References: <149456@nixpkgs.nixlore.dev> <149456.patch.0a0749e8e76c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149241#issuecomment-988290196
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149456#discussion_r764393200
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-found an existing issue for this https://github.com/NixOS/nixpkgs/issues/141824
+> diff --git a/pkgs/development/python-modules/clickgen/default.nix b/pkgs/development/python-modules/clickgen/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  # Tests fail with ${bitmap_error}.
+> +  # Application works normally if tests are disabled
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/ful1e5/clickgen";
+> +    description = "The hassle-free cursor building toolbox 🧰";
 
-and a existing pr https://github.com/NixOS/nixpkgs/pull/143981
-please take a look and discuss and decide which one of the approaches is better
+Remove the emoji.
