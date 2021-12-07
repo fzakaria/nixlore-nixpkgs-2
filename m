@@ -1,22 +1,22 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos: Type some more options
-Date: Tue, 07 Dec 2021 19:31:31 +0000
-Message-ID: <149415.rc764302078@nixpkgs.nixlore.dev>
-In-Reply-To: <149415.patch.9cdda88bb513@nixpkgs.nixlore.dev>
-References: <149415@nixpkgs.nixlore.dev> <149415.patch.9cdda88bb513@nixpkgs.nixlore.dev>
+Date: Tue, 07 Dec 2021 19:34:18 +0000
+Message-ID: <149415.rc764303870@nixpkgs.nixlore.dev>
+In-Reply-To: <149415@nixpkgs.nixlore.dev>
+References: <149415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149415#discussion_r764302078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149415#discussion_r764303870
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/pcmcia.nix b/nixos/modules/hardware/pcmcia.nix
-> @@ -35,6 +35,7 @@ in
+> diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
+> @@ -247,6 +247,7 @@ let
 >  
->        config = mkOption {
->          default = null;
-> +        type = types.path;
+>        children = mkOption {
+>          default = {};
+> +        type = types.attrsOf types.unspecified;
 
-default being null maybe `nullOr path` is more appropriate
+this one is unnecesssary, L206 sets the type to something meaningful
