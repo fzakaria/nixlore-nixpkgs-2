@@ -1,36 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.google-cloud-testutils: 1.2.0 -> 1.3.0
-Date: Tue, 07 Dec 2021 09:00:54 +0000
-Message-ID: <149301.patch.284188d804fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.gradient: 1.8.13 -> 1.9.0
+Date: Tue, 07 Dec 2021 09:00:55 +0000
+Message-ID: <149301.patch.a6c41c62b8bf@nixpkgs.nixlore.dev>
 In-Reply-To: <149301@nixpkgs.nixlore.dev>
 References: <149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/284188d804fb929739b6fd9c5a8bfc4b1e6add8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/a6c41c62b8bfcfcc6e1863c67555842c6aea1fc7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-testutils/default.nix         | 4 ++--
+ pkgs/development/python-modules/gradient/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-testutils/default.nix b/pkgs/development/python-modules/google-cloud-testutils/default.nix
-index 24775464a120..54af78da3eb5 100644
---- a/pkgs/development/python-modules/google-cloud-testutils/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-testutils/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/gradient/default.nix b/pkgs/development/python-modules/gradient/default.nix
+index 735dc03b6df7..ccde1a38eccb 100644
+--- a/pkgs/development/python-modules/gradient/default.nix
++++ b/pkgs/development/python-modules/gradient/default.nix
+@@ -22,11 +22,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-testutils";
--  version = "1.2.0";
-+  version = "1.3.0";
+   pname = "gradient";
+-  version = "1.8.13";
++  version = "1.9.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9c60ea86b28998935875b5aea0b89b0a3aac5e433e0039236f633c5d0ff5f8b8";
-+    sha256 = "7a755c1247e32e92bd6df4fa2240dab185b29da9777ab3b946c3b3d9f1abf5d3";
+-    sha256 = "0fa4a0553c28839e364d3aac27ec7292d26c1df27b8c54701d57eb7eda0b14f2";
++    sha256 = "47be02511d7ea66a13559598851cb435d435fb3f7676f6de17292d06daad8947";
    };
  
-   propagatedBuildInputs = [ click google-auth six ];
+   postPatch = ''
