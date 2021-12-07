@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 96.0.4664.45 -> 96.0.4664.93
-Date: Tue, 07 Dec 2021 20:45:52 +0000
-Message-ID: <149438.c988251788@nixpkgs.nixlore.dev>
-In-Reply-To: <149438@nixpkgs.nixlore.dev>
-References: <149438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] grafana: 8.2.5 -> 8.2.7
+Date: Tue, 07 Dec 2021 20:48:21 +0000
+Message-ID: <149434.r825760368@nixpkgs.nixlore.dev>
+In-Reply-To: <149434@nixpkgs.nixlore.dev>
+References: <149434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149438#issuecomment-988251788
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149434#pullrequestreview-825760368
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #149452 for `release-21.11`.
+Approved.
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
