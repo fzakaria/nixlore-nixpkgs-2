@@ -1,40 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnstwist: 20201228 -> 20211204
-Date: Tue, 07 Dec 2021 16:19:29 +0000
-Message-ID: <149391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnstwist: 20201228 -> 20211204
+Date: Tue, 07 Dec 2021 16:19:30 +0000
+Message-ID: <149391.patch.48dc356d6d26@nixpkgs.nixlore.dev>
+In-Reply-To: <149391@nixpkgs.nixlore.dev>
+References: <149391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149391/commits/48dc356d6d26445d4fa095a5722e9cfaf1874902
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 20211204
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149391
-base-commit: 7383c704e28f54c36d3e76a2d52dd33206fcd72d
+ pkgs/tools/networking/dnstwist/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/dnstwist/default.nix b/pkgs/tools/networking/dnstwist/default.nix
+index e19b4dabd78b..034b69d2ecd7 100644
+--- a/pkgs/tools/networking/dnstwist/default.nix
++++ b/pkgs/tools/networking/dnstwist/default.nix
+@@ -5,14 +5,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dnstwist";
+-  version = "20201228";
+-  disabled = python3.pythonOlder "3.6";
++  version = "20211204";
+ 
+   src = fetchFromGitHub {
+     owner = "elceef";
+     repo = pname;
+     rev = version;
+-    sha256 = "0bxshi1p0va2f449v6vsm8bav5caa3r3pyknj3zf4n5rvk6say70";
++    sha256 = "sha256-D7qesxkJMx/N0oyaw3ev007SLCm4RKhZSNW22CNgKPw=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -26,7 +25,10 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   # Project has no tests
+   doCheck = false;
+-  pythonImportsCheck = [ "dnstwist" ];
++
++  pythonImportsCheck = [
++    "dnstwist"
++  ];
+ 
+   meta = with lib; {
+     description = "Domain name permutation engine for detecting homograph phishing attacks";
