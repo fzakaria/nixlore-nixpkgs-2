@@ -1,45 +1,15 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "michzappa" <michzappa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] nixos/vmware-guest: add display-manager to after and add ConditionVirtualization
-Date: Tue, 07 Dec 2021 03:18:05 +0000
-Message-ID: <149217.patch.4781b4aeb3c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] Merge pull request #147654 from NixOS/backport-147323-to-release-21.11
+Date: Tue, 07 Dec 2021 03:18:06 +0000
+Message-ID: <149217.patch.cf7b7d404e4f@nixpkgs.nixlore.dev>
 In-Reply-To: <149217@nixpkgs.nixlore.dev>
 References: <149217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/4781b4aeb3c55a00e167db181d6211d5f7ae10b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/cf7b7d404e4f5c5d8fe0cd50c3dea33dc5ef844e
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and remove unneeded before and wants which are not in the upstream
-package, the wantedBy should be enough
-
-(cherry picked from commit 21585dc6836ce68fe181a90f9eff5d77fb79fc3f)
----
- nixos/modules/virtualisation/vmware-guest.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-index 09b26eeb33a9..481dedf84054 100644
---- a/nixos/modules/virtualisation/vmware-guest.nix
-+++ b/nixos/modules/virtualisation/vmware-guest.nix
-@@ -34,6 +34,8 @@ in
-     systemd.services.vmware =
-       { description = "VMWare Guest Service";
-         wantedBy = [ "multi-user.target" ];
-+        after = [ "display-manager.service" ];
-+        unitConfig.ConditionVirtualization = "vmware";
-         serviceConfig.ExecStart = "${open-vm-tools}/bin/vmtoolsd";
-       };
- 
-@@ -42,8 +44,7 @@ in
-       {
-         description = "VMware vmblock fuse mount";
-         documentation = [ "https://github.com/vmware/open-vm-tools/blob/master/open-vm-tools/vmblock-fuse/design.txt" ];
--        before = [ "vmware.service" ];
--        wants = [ "vmware.service" ];
-+        unitConfig.ConditionVirtualization = "vmware";
-         what = "${open-vm-tools}/bin/vmware-vmblock-fuse";
-         where = "/run/vmblock-fuse";
-         type = "fuse";
+[nixlore: commit cf7b7d404e4f5c5d8fe0cd50c3dea33dc5ef844e is a merge and has no patch of its own.]
