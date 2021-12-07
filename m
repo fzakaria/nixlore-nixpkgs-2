@@ -1,30 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.markdownify: init at 0.10.1
-Date: Tue, 07 Dec 2021 17:33:32 +0000
-Message-ID: <149376.rc764220589@nixpkgs.nixlore.dev>
-In-Reply-To: <149376.patch.bd18b7894382@nixpkgs.nixlore.dev>
-References: <149376@nixpkgs.nixlore.dev> <149376.patch.bd18b7894382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] all-packages: rename unused bindings to _
+Date: Tue, 07 Dec 2021 17:33:33 +0000
+Message-ID: <149414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149376#discussion_r764220589
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149414
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/markdownify/default.nix b/pkgs/development/python-modules/markdownify/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    repo = "python-markdownify";
-> +    rev = version;
-> +    sha256 = "rvYqcGZqOvWa0SqDUtG49oZ9tR+TK7wcmBWeTCZh7dU=";
-> +  };
-> +
-> +  propagatedBuildInputs = [ beautifulsoup4 six ];
-> +
-> +  nativeBuildInputs =  [ flake8 ];
+###### Motivation for this change
+Found them by using [deadnix](https://github.com/astro/deadnix).
 
-looks like it doesn't like the flake version
-```
-> distutils.errors.DistutilsError: Command '['/nix/store/dgmp76d54xxb3bka1fph17yz7n8rfkai-python3-3.8.12/bin/python3.8', '-m', 'pip', '--disable-pip-version-check', 'wheel', '--no-deps', '-w', '/build/tmpf10gjdi7', '--quiet', 'flake8<4,>=3.8']' returned non-zero exit status 1.
-```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149414
+base-commit: 490d46f044d3c82b4948626fa2fca5be7903434e
