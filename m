@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] Merge remote-tracking branch 'origin/master' into haskell-updates
-Date: Tue, 07 Dec 2021 20:21:13 +0000
-Message-ID: <149446.patch.49eba103728b@nixpkgs.nixlore.dev>
-In-Reply-To: <149446@nixpkgs.nixlore.dev>
-References: <149446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] grafana: 8.2.5 -> 8.2.7
+Date: Tue, 07 Dec 2021 20:22:57 +0000
+Message-ID: <149434.c988238774@nixpkgs.nixlore.dev>
+In-Reply-To: <149434@nixpkgs.nixlore.dev>
+References: <149434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149446/commits/49eba103728befda5afc2c5019014c2bad107872
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149434#issuecomment-988238774
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 49eba103728befda5afc2c5019014c2bad107872 is a merge and has no patch of its own.]
+8.2.7 is out and it's likely a better fit. I'm preparing that update now.
