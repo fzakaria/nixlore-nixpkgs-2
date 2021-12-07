@@ -1,24 +1,25 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ng: unable to consume documents
-Date: Tue, 07 Dec 2021 17:58:48 +0000
-Message-ID: <148644.c988149763@nixpkgs.nixlore.dev>
-In-Reply-To: <148644@nixpkgs.nixlore.dev>
-References: <148644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: support cross-compilation
+Date: Tue, 07 Dec 2021 18:14:38 +0000
+Message-ID: <148618.c988159931@nixpkgs.nixlore.dev>
+In-Reply-To: <148618@nixpkgs.nixlore.dev>
+References: <148618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148644#issuecomment-988149763
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148618#issuecomment-988159931
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried the NixOS test, which also shows the error about creating a thumbnail in its logs, but successfully consumes the documents.
+I'm in favor of making gobject-introspection work. I'm not in favor of emulation. If you want to emulate you can already use qemu-user to emulate a different target. That works already if you like to go that route.
 
-```
-machine # [   91.866503] paperless-ng[1365]: convert: FailedToExecuteCommand `'gs' -sstdout=%stderr -dQUIET -dSAFER -dBATCH -dNOPAUSE -dNOPROMPT -dMaxBitmap=500000000 -dAlignToPixels=0 -dGridFitTT=2 '-sDEVICE=pngalpha' -dTextAlphaBits=4 -dGraphicsAlphaBits=4 '-r300x300' -dPrinted=false -dFirstPage=1 -dLastPage=1 '-sOutputFile=/tmp/magick-8hexJUDj3yCg5aNJXw6t4vv_mWLF0ZpO%d' '-f/tmp/magick-ixGlfAl4EaOdhZBYNfNnwM3FDtNPe7Ox' '-f/tmp/magick-_UjB47SMtGub7ajs0AZd5knrXIqeWmtq'' (32512) @ error/ghostscript-private.h/ExecuteGhostscriptCommand/74.
-machine # [   91.877319] paperless-ng[1365]: convert: no images defined `/tmp/paperless/paperless-sx2yye1z/convert.png' @ error/convert.c/ConvertImageCommand/3322.
-machine # [   91.916058] paperless-ng[1299]: [2021-12-07 17:57:04,838] [WARNING] [paperless.parsing] Thumbnail generation with ImageMagick failed, falling back to ghostscript. Check your /etc/ImageMagick-x/policy.xml!
-machine # [   93.621342] paperless-ng[1299]: [2021-12-07 17:57:06,545] [INFO] [paperless.consumer] Document 2005-10-16 webdoc consumption finished
-```
+I'm also not a big fan of disabling introspection everywhere, but I don't really know where to start on dissecting gobject-introspection to make this work _properly_. Disabling introspection is a way to get further without blocking everything on gobject-introspection, so that's what I'm doing.
 
-I am not sure why it is not working on my machine then.
+Of course, some projects have a hard dependency on gobject-introspection, so there will be a point where it's inevitable to get that working.
+
+I'm mainly trying to get as far as possible while avoiding the biggest / hardest blockers, since to me it makes more sense for me to push forward than to block for months on one thing. I like to tackle the small issues more than to tackle the large issues.
+
+We could take that patch downstream, but we do need someone taking responsibility of maintenance, even if it's 'not that big'. I may look into it one day, but I'm not (yet) up for the challenge of getting that to work. Note that just having that patch does not make it magically work, it also needs work in nixpkgs to work properly, have correct setup hooks where needed etc.
+
+However, I'm open for a discussion. It's probably best to have that at 88222.
