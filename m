@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: Add patch to fix incorrect permissions on samba >= 2.0.5
-Date: Mon, 06 Dec 2021 18:26:26 +0000
-Message-ID: <145573.c987039945@nixpkgs.nixlore.dev>
-In-Reply-To: <145573@nixpkgs.nixlore.dev>
-References: <145573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts-cjk: add missing serif font
+Date: Tue, 07 Dec 2021 03:34:26 +0000
+Message-ID: <145767.c987537781@nixpkgs.nixlore.dev>
+In-Reply-To: <145767@nixpkgs.nixlore.dev>
+References: <145767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145573#issuecomment-987039945
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145767#issuecomment-987537781
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now would be a good time to resend it
-
-I have sent another comment/request in there. Unfortunately https://mail.gnu.org/archive/html/qemu-devel/2021-04/msg06741.html doesn't seem to be anything close to realtime, so I cannot link it.
+/status needs_reviewer
