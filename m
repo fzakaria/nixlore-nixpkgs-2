@@ -1,36 +1,43 @@
-From: "Tom Bereknyei" <tomberek@gmail.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] Revert "nix-fallback-paths.nix: Update to 2.4"
-Date: Tue, 07 Dec 2021 03:17:53 +0000
-Message-ID: <149217.patch.ec75887fafc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] janus-gateway: fix build
+Date: Tue, 07 Dec 2021 03:17:54 +0000
+Message-ID: <149217.patch.7d5450fa3fb1@nixpkgs.nixlore.dev>
 In-Reply-To: <149217@nixpkgs.nixlore.dev>
 References: <149217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/ec75887fafc3a88fe6975d0642dd19801a30a436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/7d5450fa3fb1339e96979369c02aa0b613a85666
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 58a9cca8cdc8072634e42895c360bb0a49da79ca.
+(cherry picked from commit 84730c9f5de7a14ff0a951541e4ec84233df393b)
 ---
- nixos/modules/installer/tools/nix-fallback-paths.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/janus-gateway/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
-index 065cea470fbb..cb509b7340bd 100644
---- a/nixos/modules/installer/tools/nix-fallback-paths.nix
-+++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
-@@ -1,7 +1,7 @@
- {
--  x86_64-linux = "/nix/store/hapw7q1fkjxvprnkcgw9ppczavg4daj2-nix-2.4";
--  i686-linux = "/nix/store/8qlvh8pp5j8wgrzj3is2jlbhgrwgsiy9-nix-2.4";
--  aarch64-linux = "/nix/store/h48lkygcqj4hdibbdnpl67q7ks6vkrd6-nix-2.4";
--  x86_64-darwin = "/nix/store/c3mvzszvyzakvcp9spnjvsb8m2bpjk7m-nix-2.4";
--  aarch64-darwin = "/nix/store/hbfqs62r0hga2yr4zi5kc7fzhf71bq9n-nix-2.4";
-+  x86_64-linux = "/nix/store/nzp4m3cmm7wawk031byh8jg4cdzjq212-nix-2.3.16";
-+  i686-linux = "/nix/store/zsaza9pwim617ak15fsc31lv65b9w3in-nix-2.3.16";
-+  aarch64-linux = "/nix/store/7f6z40gyd405yd50qkyzwilnqw106bx8-nix-2.3.16";
-+  x86_64-darwin = "/nix/store/c43kyri67ia8mibs0id5ara7gqwlkybf-nix-2.3.16";
-+  aarch64-darwin = "/nix/store/6jwhak3cvsgnbqs540n27g8pxnk427fr-nix-2.3.16";
- }
+diff --git a/pkgs/servers/janus-gateway/default.nix b/pkgs/servers/janus-gateway/default.nix
+index 6c6d6759f329..0842b72f67f1 100644
+--- a/pkgs/servers/janus-gateway/default.nix
++++ b/pkgs/servers/janus-gateway/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   configureFlags = [
+-    "--enable-boringssl=${boringssl}"
++    "--enable-boringssl=${lib.getDev boringssl}"
+     "--enable-libsrtp2"
+     "--enable-turn-rest-api"
+     "--enable-json-logger"
+@@ -42,6 +42,10 @@ stdenv.mkDerivation rec {
+     "--enable-post-processing"
+   ];
+ 
++  makeFlagsArray = [
++    "BORINGSSL_LIBS=-L${lib.getLib boringssl}/lib"
++  ];
++
+   outputs = [ "out" "dev" "doc" "man" ];
+ 
+   postInstall = ''
