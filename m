@@ -1,19 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 8.3.0 -> 8.3.1
-Date: Tue, 07 Dec 2021 18:55:26 +0000
-Message-ID: <149417.r825665611@nixpkgs.nixlore.dev>
-In-Reply-To: <149417@nixpkgs.nixlore.dev>
-References: <149417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] bpytop: unbreak on aarch64-darwin
+Date: Tue, 07 Dec 2021 19:02:23 +0000
+Message-ID: <149430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149417#pullrequestreview-825665611
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149430
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #149420.
 
-Upstream diff is small enough and CI succeeds except for aarch64-darwin which is probably not an issue?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149430
+base-commit: a6ffb58af517871729f6a2568260f2cc11ceeeec
