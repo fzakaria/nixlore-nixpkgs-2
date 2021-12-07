@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqalculate: 3.21.0 -> 3.22.0
-Date: Tue, 07 Dec 2021 11:23:30 +0000
-Message-ID: <149339.patch.e65dfd41718c@nixpkgs.nixlore.dev>
-In-Reply-To: <149339@nixpkgs.nixlore.dev>
-References: <149339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htop: 3.1.1 -> 3.1.2
+Date: Tue, 07 Dec 2021 11:25:08 +0000
+Message-ID: <149230.r825141329@nixpkgs.nixlore.dev>
+In-Reply-To: <149230@nixpkgs.nixlore.dev>
+References: <149230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149339/commits/e65dfd41718c75e7259f5b981ba70586e1513174
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149230#pullrequestreview-825141329
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libqalculate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
-index a148807b80c6..0f7757007005 100644
---- a/pkgs/development/libraries/libqalculate/default.nix
-+++ b/pkgs/development/libraries/libqalculate/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libqalculate";
--  version = "3.21.0";
-+  version = "3.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "libqalculate";
-     rev = "v${version}";
--    sha256 = "sha256-aKNoLkqpnC+jOvqs7S7SYBu+5VZ+hHHzBkwccg+kYMQ=";
-+    sha256 = "sha256-yj6adBP9nZLXZVg62bYenfuiMeyULEql25KbDen9ljA=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ];
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/149230#issuecomment-987833541)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-149230]$ ./results/htop/bin/htop -h
+htop 3.1.2
+(C) 2004-2019 Hisham Muhammad. (C) 2020-2021 htop dev team.
+Released under the GNU GPLv2+.
+
+-C --no-color                   Use a monochrome color scheme
+
+[...]
+```
+
+Change looks good to me. TUI works.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
