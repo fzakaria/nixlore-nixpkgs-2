@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lethe: 0.6.0 -> 0.6.1
-Date: Tue, 07 Dec 2021 09:50:46 +0000
-Message-ID: <149314.patch.969cb864c919@nixpkgs.nixlore.dev>
-In-Reply-To: <149314@nixpkgs.nixlore.dev>
-References: <149314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] gitlab: 14.5.1 -> 14.5.2
+Date: Tue, 07 Dec 2021 09:54:51 +0000
+Message-ID: <149315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149314/commits/969cb864c919acffd15e17bf94a458392d040202
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149315
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/lethe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #149305.
 
-diff --git a/pkgs/tools/security/lethe/default.nix b/pkgs/tools/security/lethe/default.nix
-index 4f9e65b49b8b..502757262787 100644
---- a/pkgs/tools/security/lethe/default.nix
-+++ b/pkgs/tools/security/lethe/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lethe";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "kostassoid";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-WYDO44S2cBPe14vv/4i51tgtnoR+6FN2GyAbjJ7AYy8=";
-+    sha256 = "sha256-0UYUzef7ja8nc2zs7eWqqXQfVVbEJEH9/NRRHVkvkYk=";
-   };
- 
--  cargoSha256 = "sha256-5fWclZgt5EuWrsYRheTX9otNiGbJ41Q/fTYdKMWRMHc=";
-+  cargoSha256 = "sha256-suE8USKTZECVlTX4Wpz3vapo/Wmn7qaC3eyAJ3gmzqk=";
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149315
+base-commit: 826c4bf7f96e22740d90d9ecd5c1608c62aac6f5
