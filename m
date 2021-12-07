@@ -1,15 +1,15 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hasura: 2.0.7 -> 2.0.9
-Date: Thu, 02 Dec 2021 19:32:41 +0000
-Message-ID: <139621.c984938239@nixpkgs.nixlore.dev>
-In-Reply-To: <139621@nixpkgs.nixlore.dev>
-References: <139621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow paths in fastcgiParams
+Date: Tue, 07 Dec 2021 19:08:37 +0000
+Message-ID: <139815.c988194531@nixpkgs.nixlore.dev>
+In-Reply-To: <139815@nixpkgs.nixlore.dev>
+References: <139815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139621#issuecomment-984938239
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139815#issuecomment-988194531
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/148321
+@ofborg eval
