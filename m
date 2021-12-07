@@ -1,38 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.pebble: 4.6.0 -> 4.6.3
-Date: Tue, 07 Dec 2021 09:01:14 +0000
-Message-ID: <149301.patch.ba5300eece1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.pint: 0.14 -> 0.18
+Date: Tue, 07 Dec 2021 09:01:15 +0000
+Message-ID: <149301.patch.10f572f5c872@nixpkgs.nixlore.dev>
 In-Reply-To: <149301@nixpkgs.nixlore.dev>
 References: <149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/ba5300eece1d90f617daa9024d9ead32fda3581f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/10f572f5c872d8965adcaeebf60eb4075ddfb927
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pebble/default.nix | 4 ++--
+ pkgs/development/python-modules/pint/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pebble/default.nix b/pkgs/development/python-modules/pebble/default.nix
-index 68aa1ba97075..3136ade04b2f 100644
---- a/pkgs/development/python-modules/pebble/default.nix
-+++ b/pkgs/development/python-modules/pebble/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pint/default.nix b/pkgs/development/python-modules/pint/default.nix
+index f39caef6e59d..a69d9002038e 100644
+--- a/pkgs/development/python-modules/pint/default.nix
++++ b/pkgs/development/python-modules/pint/default.nix
+@@ -14,12 +14,12 @@
  
  buildPythonPackage rec {
-   pname = "pebble";
--  version = "4.6.0";
-+  version = "4.6.3";
-   disabled = isPy27;
+   pname = "pint";
+-  version = "0.14";
++  version = "0.18";
  
    src = fetchPypi {
-     pname = "Pebble";
      inherit version;
--    sha256 = "0a595f7mrf89xlck9b2x83bqybc9zd9jxkl0sa5cf19vax18rg8h";
-+    sha256 = "694e1105db888f3576b8f00662f90b057cf3780e6f8b7f57955a568008d0f497";
+     pname = "Pint";
+-    sha256 = "0wkzb7g20wzpqr3xaqpq96dlfv6irw202icsz81ys8npp7mm194s";
++    sha256 = "8c4bce884c269051feb7abc69dbfd18403c0c764abc83da132e8a7222f8ba801";
    };
  
-   checkInputs = [
+   disabled = pythonOlder "3.6";
