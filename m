@@ -1,15 +1,19 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Kernels 2021-12-01
-Date: Tue, 07 Dec 2021 15:15:23 +0000
-Message-ID: <147446.c988020197@nixpkgs.nixlore.dev>
-In-Reply-To: <147446@nixpkgs.nixlore.dev>
-References: <147446@nixpkgs.nixlore.dev>
+Subject: Re: [staging] python3Packages.sphinx: fails to build on staging
+Date: Tue, 07 Dec 2021 15:19:30 +0000
+Message-ID: <147547.c988024051@nixpkgs.nixlore.dev>
+In-Reply-To: <147547@nixpkgs.nixlore.dev>
+References: <147547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147446#issuecomment-988020197
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147547#issuecomment-988024051
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please go ahead and merge this if you have the time.
+That's not really a solution for all the people who're running a macOS install that has been upgraded a couple times from when HFS+ was still the default though.
+
+I think modifying the source with extraPostFetch and patching everything that depends on the file names is the most thorough solution.
+
+Looks like it's [not a problem on staging-next anymore though](https://hydra.nixos.org/build/160483601), can't reproduce it locally either.
