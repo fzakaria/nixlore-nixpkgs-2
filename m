@@ -1,95 +1,106 @@
 From: "Adson Cicilioti" <eu@adsonagencia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] clickgen: init at 1.1.9
-Date: Tue, 07 Dec 2021 21:00:15 +0000
-Message-ID: <149456.patch.1d20eff508a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] bibata-cursors: 0.4.2 -> 1.1.2
+Date: Tue, 07 Dec 2021 21:00:16 +0000
+Message-ID: <149456.patch.bb96c395dd02@nixpkgs.nixlore.dev>
 In-Reply-To: <149456@nixpkgs.nixlore.dev>
 References: <149456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149456/commits/1d20eff508a91ca215897314928f14311407cb3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149456/commits/bb96c395dd027905e7c8cebacf3a9572a0110b66
 X-GitHub-Login: AdsonCicilioti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/clickgen/default.nix       | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/clickgen/default.nix
+ pkgs/data/icons/bibata-cursors/default.nix | 61 ++++++++++++----------
+ 1 file changed, 32 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/python-modules/clickgen/default.nix b/pkgs/development/python-modules/clickgen/default.nix
-new file mode 100644
-index 000000000000..9fed97b4d665
---- /dev/null
-+++ b/pkgs/development/python-modules/clickgen/default.nix
-@@ -0,0 +1,46 @@
+diff --git a/pkgs/data/icons/bibata-cursors/default.nix b/pkgs/data/icons/bibata-cursors/default.nix
+index 04fb6281f253..15905bec3a97 100644
+--- a/pkgs/data/icons/bibata-cursors/default.nix
++++ b/pkgs/data/icons/bibata-cursors/default.nix
+@@ -1,51 +1,54 @@
+-{ lib, stdenvNoCC, fetchFromGitHub, gnome-themes-extra, inkscape, xcursorgen, python3 }:
+-
+-let
+-  py = python3.withPackages(ps: [ ps.pillow ]);
+-in stdenvNoCC.mkDerivation rec {
 +{ lib
-+, buildPythonPackage
++, stdenv
 +, fetchFromGitHub
-+, pillow
-+, libX11
-+, libXcursor
-+, libpng
-+, python
++, fetchurl
++, clickgen
++, unzip
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "clickgen";
-+  version = "1.1.9";
-+
-+  src = fetchFromGitHub {
++stdenv.mkDerivation rec {
+   pname = "bibata-cursors";
+-  version = "0.4.2";
++  version = "1.1.2";
+ 
+   src = fetchFromGitHub {
+-    owner = "KaizIqbal";
 +    owner = "ful1e5";
-+    repo = "clickgen";
-+    rev = "v${version}";
-+    sha256 = "108f3sbramd3hhs4d84s3i3lbwllfrkvjakjq4gdmbw6xpilvm0l";
-+  };
-+
-+  buildInputs = [ libXcursor libX11 libpng ];
-+
-+  propagatedBuildInputs = [ pillow ];
-+
-+  pythonImportsCheck = [ "clickgen" ];
-+
-+  postInstall = ''
-+    cp clickgen/xcursorgen.so $out/${python.sitePackages}/clickgen/xcursorgen.so
-+  '';
-+
-+  # Tests fail with ${bitmap_error}.
-+  # Application works normally if tests are disabled
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ful1e5/clickgen";
-+    description = "The hassle-free cursor building toolbox 🧰";
-+    longDescription = ''
-+      clickgen is API for building X11 and Windows Cursors from
-+      .png files. clickgen is using anicursorgen and xcursorgen under the hood.
-+    '';
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ AdsonCicilioti ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d7838db410f1..df6c9a9afe85 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33859,4 +33859,6 @@ with pkgs;
+     repo = "Bibata_Cursor";
+     rev = "v${version}";
+-    sha256 = "1f7i5jkl21fvrr45zpcj40avkc7camjb1ddrrdlaabbplgz5mcgn";
++    sha256 = "1q2wdbrmdnr9mwiilm5cc9im3zwbl7yaj1zpy5wwn44ypq3hcngy";
    };
  
-   zthrottle = callPackage ../tools/misc/zthrottle { };
-+
-+  clickgen = with python3Packages; toPythonApplication clickgen;
- }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b05183e99425..848bb7340068 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10426,4 +10426,6 @@ in {
-   zwave-js-server-python = callPackage ../development/python-modules/zwave-js-server-python { };
+-  postPatch = ''
+-    patchShebangs .
+-    substituteInPlace build.sh --replace "sudo" ""
++  bitmaps = fetchurl {
++    url = "https://github.com/ful1e5/Bibata_Cursor/releases/download/v${version}/bitmaps.zip";
++    sha256 = "1pcn6par0f0syyhzpzmqr3c6b9ri4lprkdd2ncwzdas01p2d9v1i";
++  };
  
-   zxcvbn = callPackage ../development/python-modules/zxcvbn { };
+-    # Don't generate windows cursors,
+-    # they aren't used and aren't installed
+-    # by the project's install script anyway.
+-    echo "exit 0" > w32-make.sh
+-  '';
++  nativeBuildInputs = [ unzip ];
+ 
+-  nativeBuildInputs  = [
+-    gnome-themes-extra
+-    inkscape
+-    xcursorgen
+-    py
+-  ];
++  buildInputs = [ clickgen ];
+ 
+   buildPhase = ''
+-    HOME="$NIX_BUILD_ROOT" ./build.sh
++    mkdir bitmaps
++    unzip $bitmaps -d bitmaps
++    rm -rf themes
++    cd builder && make build_unix
+   '';
+ 
+   installPhase = ''
+     install -dm 0755 $out/share/icons
+-    for x in Bibata_*; do
+-      cp -pr $x/out/X11/$x $out/share/icons/
+-    done
++    cd ../
++    cp -rf themes/* $out/share/icons/
++  '';
 +
-+  clickgen = callPackage ../development/python-modules/clickgen { };
++  postPatch = ''
++    substituteInPlace "builder/Makefile" \
++      --replace "/bin/bash" "bash"
+   '';
+ 
+   meta = with lib; {
+-    description = "Material Based Cursor";
+-    homepage = "https://github.com/KaizIqbal/Bibata_Cursor";
++    description = "Material Based Cursor Theme";
++    homepage = "https://github.com/ful1e5/Bibata_Cursor";
+     license = licenses.gpl3;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ rawkode ];
++    maintainers = with maintainers; [ rawkode AdsonCicilioti ];
+   };
  }
