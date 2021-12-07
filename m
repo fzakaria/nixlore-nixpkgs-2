@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kvark" <kvark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camlp4: add new versions
-Date: Tue, 07 Dec 2021 16:33:36 +0000
-Message-ID: <147452.c988087404@nixpkgs.nixlore.dev>
-In-Reply-To: <147452@nixpkgs.nixlore.dev>
-References: <147452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marp: update to 1.4.2
+Date: Tue, 07 Dec 2021 18:45:39 +0000
+Message-ID: <147311.c988179744@nixpkgs.nixlore.dev>
+In-Reply-To: <147311@nixpkgs.nixlore.dev>
+References: <147311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147452#issuecomment-988087404
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147311#issuecomment-988179744
+X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Needs to be redone based on https://github.com/Homebrew/homebrew-core/pull/77702
