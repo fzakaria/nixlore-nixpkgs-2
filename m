@@ -1,20 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.11]_ocamlPackages.lablgtk-extr?= =?utf-8?q?as:_disable_for_OCaml_=E2=89=A5_4.13?=
-Date: Tue, 07 Dec 2021 07:54:01 +0000
-Message-ID: <149279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.aiohue: 2.6.3 -> 3.0.2
+Date: Tue, 07 Dec 2021 07:54:02 +0000
+Message-ID: <149225.r824894193@nixpkgs.nixlore.dev>
+In-Reply-To: <149225@nixpkgs.nixlore.dev>
+References: <149225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149279
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149225#pullrequestreview-824894193
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #148053.
+Approved.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+LGTM
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/149279
-base-commit: 28d078b0236b1a0e7217cefde978aa052adb3121
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/149225
+
+1 package failed to build:
+home-assistant
+
+2 packages built:
+python38Packages.aiohue python39Packages.aiohue
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
