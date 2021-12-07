@@ -1,39 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.requests-kerberos: 0.13.0 -> 0.14.0
-Date: Tue, 07 Dec 2021 09:01:40 +0000
-Message-ID: <149301.patch.4056110c1d0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.rich: 10.14.0 -> 10.15.2
+Date: Tue, 07 Dec 2021 09:01:41 +0000
+Message-ID: <149301.patch.ae67aaf7c338@nixpkgs.nixlore.dev>
 In-Reply-To: <149301@nixpkgs.nixlore.dev>
 References: <149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/4056110c1d0ad894a6248158cc0a0c1a64b03d00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/ae67aaf7c338da18541952ffd0b8ba08aa194820
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/requests-kerberos/default.nix | 4 ++--
+ pkgs/development/python-modules/rich/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-kerberos/default.nix b/pkgs/development/python-modules/requests-kerberos/default.nix
-index 17a8191455ae..40bbb1aa6cb1 100644
---- a/pkgs/development/python-modules/requests-kerberos/default.nix
-+++ b/pkgs/development/python-modules/requests-kerberos/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
+index 98c26c7a7ff3..396dcf9b87d6 100644
+--- a/pkgs/development/python-modules/rich/default.nix
++++ b/pkgs/development/python-modules/rich/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "requests-kerberos";
--  version = "0.13.0";
-+  version = "0.14.0";
+   pname = "rich";
+-  version = "10.14.0";
++  version = "10.15.2";
+   format = "pyproject";
+   disabled = pythonOlder "3.6";
  
-   # tests are not present in the PyPI version
-   src = fetchFromGitHub {
-     owner = "requests";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "willmcgugan";
      repo = pname;
      rev = "v${version}";
--    sha256 = "0yvfg2cj3d10l8fd8kyal4hmpd7fd1c3bca13cj9ril5l573in76";
-+    sha256 = "0s30pcnlir3j2jmf7yh065f294cf3x0x5i3ldskn8mm0a3657mv3";
+-    sha256 = "1j1m1064gmy07ah4crds5sd0k7dcwvf2b1z6rvjfvq4v9fx962qv";
++    sha256 = "0439fnzcqm2ixigica1fn5g6d3sdji9r699dsh3npwr4z44p2jkk";
    };
  
-   # avoid needing to package krb5
+   nativeBuildInputs = [ poetry-core ];
