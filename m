@@ -1,36 +1,17 @@
-From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micromamba: fix libyamlcpp dependency
-Date: Tue, 07 Dec 2021 23:36:40 +0000
-Message-ID: <149478.patch.8c595361d1b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micromamba: fix libyamlcpp dependency
+Date: Tue, 07 Dec 2021 23:36:58 +0000
+Message-ID: <149478.c988342824@nixpkgs.nixlore.dev>
 In-Reply-To: <149478@nixpkgs.nixlore.dev>
 References: <149478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149478/commits/8c595361d1b8ea6ccf738b7cf377723df5d8fe5d
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149478#issuecomment-988342824
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/micromamba/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/tools/package-management/micromamba/default.nix b/pkgs/tools/package-management/micromamba/default.nix
-index ad325cd4f41a..9f5fbac787df 100644
---- a/pkgs/tools/package-management/micromamba/default.nix
-+++ b/pkgs/tools/package-management/micromamba/default.nix
-@@ -38,6 +38,13 @@ let
-       rev = "yaml-cpp-${version}";
-       sha256 = "0ykkxzxcwwiv8l8r697gyqh1nl582krpvi7m7l6b40ijnk4pw30s";
-     };
-+
-+    patches = [
-+      (fetchpatch {
-+        url = "https://github.com/jbeder/yaml-cpp/commit/4f48727b365962e31451cd91027bd797bc7d2ee7.patch";
-+        sha256 = "sha256-jarZAh7NgwL3xXzxijDiAQmC/EC2WYfNMkYHEIQBPhM=";
-+      })
-+    ];
-   });
- in
- stdenv.mkDerivation rec {
+https://discourse.nixos.org/t/fix-broken-micromamba-fhs-environment/16460/5
