@@ -1,13 +1,13 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] f1viewer: init at 2.4.0
-Date: Tue, 07 Dec 2021 20:57:28 +0000
-Message-ID: <148349.rc764356232@nixpkgs.nixlore.dev>
+Date: Tue, 07 Dec 2021 21:06:31 +0000
+Message-ID: <148349.rc764361768@nixpkgs.nixlore.dev>
 In-Reply-To: <148349.rc761954132@nixpkgs.nixlore.dev>
 References: <148349@nixpkgs.nixlore.dev> <148349.rc761954132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148349#discussion_r764356232
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148349#discussion_r764361768
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/SoMuchForSubtlety/f1viewer";
 > +    license = licenses.gpl3;
 
-Line 637:
->  This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
+That's just a recommendation inside the license, but the author of f1viewer didn't put such a specification anywhere.
