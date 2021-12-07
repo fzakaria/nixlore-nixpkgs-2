@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] replace mkYarnModules with yarnSetupHook
-Date: Tue, 07 Dec 2021 09:11:49 +0000
-Message-ID: <145004.closed.1638868309@nixpkgs.nixlore.dev>
-In-Reply-To: <145004@nixpkgs.nixlore.dev>
-References: <145004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Endless sky: 0.9.12 -> 0.9.14
+Date: Tue, 07 Dec 2021 11:38:12 +0000
+Message-ID: <145044.merged.1638877092@nixpkgs.nixlore.dev>
+In-Reply-To: <145044@nixpkgs.nixlore.dev>
+References: <145044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145004
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145044
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 066044811030412d5d1df6736096c9ff160214e1.
