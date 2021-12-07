@@ -1,38 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 2.0.628 -> 2.0.632
-Date: Tue, 07 Dec 2021 11:05:46 +0000
-Message-ID: <149335.patch.8547b9ee9947@nixpkgs.nixlore.dev>
-In-Reply-To: <149335@nixpkgs.nixlore.dev>
-References: <149335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages: move to nodejs-14_x, regenerate
+Date: Tue, 07 Dec 2021 11:06:18 +0000
+Message-ID: <149120.c987820101@nixpkgs.nixlore.dev>
+In-Reply-To: <149120@nixpkgs.nixlore.dev>
+References: <149120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149335/commits/8547b9ee9947bf35ac76325c0e7e857f65119c8b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149120#issuecomment-987820101
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> #142915 (currently in staging) moved `nodejs` to Node 16, but had to [override `nodePackages` to use 14](https://github.com/NixOS/nixpkgs/pull/142915/commits/471e8174d81f10b7be4132db2769b03252b2eea1), since node2nix output is broken with 16 right now. Setting the default to Node 16 might be less useful than 14, at least while #132456 is unresolved.
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index d28de00af089..071843772708 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -46,13 +46,13 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.0.628";
-+  version = "2.0.632";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-/plAzSkvcQ1pEd62/ZyFMew1c81FTIyCTynxVAPjqAE=";
-+    sha256 = "sha256-SDMp+QOZy2Ml5V8RHLvmTl/3/KB8iYaW0muakE8PnhA=";
-   };
- 
-   nativeBuildInputs = with py.pkgs; [
+Hmm, `nodePackages.svgo` doesn't build when I regenerate nodePackages with nodejs-14 either. What's the relationship here?
