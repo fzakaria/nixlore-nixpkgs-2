@@ -1,37 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.pylast: 4.3.0 -> 4.4.0
-Date: Tue, 07 Dec 2021 09:01:22 +0000
-Message-ID: <149301.patch.ba2d3a52f10b@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.pymavlink: 2.4.18 -> 2.4.19
+Date: Tue, 07 Dec 2021 09:01:23 +0000
+Message-ID: <149301.patch.068c00c6a5f8@nixpkgs.nixlore.dev>
 In-Reply-To: <149301@nixpkgs.nixlore.dev>
 References: <149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/ba2d3a52f10b1ad36ca0d2d0437c73a6357f0665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/068c00c6a5f8dc151adf1c679211855a33113355
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylast/default.nix | 4 ++--
+ pkgs/development/python-modules/pymavlink/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
-index 0306008aa785..97a4577174cc 100644
---- a/pkgs/development/python-modules/pylast/default.nix
-+++ b/pkgs/development/python-modules/pylast/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/pymavlink/default.nix b/pkgs/development/python-modules/pymavlink/default.nix
+index 66eb934a2a9d..4bb3cabac384 100644
+--- a/pkgs/development/python-modules/pymavlink/default.nix
++++ b/pkgs/development/python-modules/pymavlink/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pylast";
--  version = "4.3.0";
-+  version = "4.4.0";
-   disabled = pythonOlder "3.6";
+   pname = "pymavlink";
+-  version = "2.4.18";
++  version = "2.4.19";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "71fd876e3753009bd10ea55b3f8f7c5d68591ee18a4127d257fc4a418010aa5c";
-+    sha256 = "da6ebea506019af571941c35c8b4802abde4679592d52d13675650dc447e6c29";
+-    sha256 = "ee40af9fad9c054237800cc835df5c0975504de13e5c29001be496893083fa83";
++    sha256 = "8518f71c221c263770322355d0745da2fffc48238d04eb48bcf3ef6c35e5f722";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   propagatedBuildInputs = [ future lxml ];
