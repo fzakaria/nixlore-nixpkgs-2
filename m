@@ -1,38 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.pyomo: 5.6.1 -> 5.7.3
-Date: Tue, 07 Dec 2021 09:01:27 +0000
-Message-ID: <149301.patch.1a89362a3fbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.pyopengl: 3.1.4 -> 3.1.5
+Date: Tue, 07 Dec 2021 09:01:28 +0000
+Message-ID: <149301.patch.11cc5481280a@nixpkgs.nixlore.dev>
 In-Reply-To: <149301@nixpkgs.nixlore.dev>
 References: <149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/1a89362a3fbdae24df8ce31a19bd755eb4a8d458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/11cc5481280a837323e14484242dee933aa1be0d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyomo/default.nix | 4 ++--
+ pkgs/development/python-modules/pyopengl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyomo/default.nix b/pkgs/development/python-modules/pyomo/default.nix
-index 99f002b9317b..e4bb1a9633ef 100644
---- a/pkgs/development/python-modules/pyomo/default.nix
-+++ b/pkgs/development/python-modules/pyomo/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/pyopengl/default.nix b/pkgs/development/python-modules/pyopengl/default.nix
+index b2d62e3730d1..72d6ae332583 100644
+--- a/pkgs/development/python-modules/pyopengl/default.nix
++++ b/pkgs/development/python-modules/pyopengl/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "pyomo";
--  version = "5.6.1";
-+  version = "5.7.3";
-   disabled = isPy27; # unable to import pyutilib.th
+   pname = "pyopengl";
+-  version = "3.1.4";
++  version = "3.1.5";
  
    src = fetchPypi {
-     pname = "Pyomo";
+     pname = "PyOpenGL";
      inherit version;
--    sha256 = "449be9a4c9b3caee7c89dbe5f0e4e5ad0eaeef8be110a860641cd249986e362c";
-+    sha256 = "2c4697107477a1b9cc9dad534d8f9c2dc6ee397c47ad44113e257732b83cfc8f";
+-    sha256 = "0bdf5ed600df30c8830455702338902528717c0af85ac5914f1dc5aa0bfa6eee";
++    sha256 = "4107ba0d0390da5766a08c242cf0cf3404c377ed293c5f6d701e457c57ba3424";
    };
  
-   checkInputs = [ nose ];
+   propagatedBuildInputs = [ pillow ];
