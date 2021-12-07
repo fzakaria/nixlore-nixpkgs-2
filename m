@@ -1,72 +1,40 @@
-From: "tilcreator" <tilcreator@tc-j.de>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] netdata: 1.31.0 -> 1.32.0
-Date: Tue, 07 Dec 2021 15:44:23 +0000
-Message-ID: <149385.patch.dae7709e88f9@nixpkgs.nixlore.dev>
-In-Reply-To: <149385@nixpkgs.nixlore.dev>
-References: <149385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2021-12-04 -> 2021-12-07
+Date: Tue, 07 Dec 2021 15:48:22 +0000
+Message-ID: <149386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149385/commits/dae7709e88f92c77631b862cdd51bb446de4f372
-X-GitHub-Login: TilCreator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149386
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/netdata/default.nix                   | 4 ++--
- pkgs/tools/system/netdata/no-files-in-etc-and-var.patch | 8 ++++++--
- 2 files changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
+update to 2021-12-07
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 3c025247377d..a9e9017a7ce7 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -16,14 +16,14 @@ with lib;
- let
-   go-d-plugin = callPackage ./go.d.plugin.nix {};
- in stdenv.mkDerivation rec {
--  version = "1.31.0";
-+  version = "1.32.0";
-   pname = "netdata";
- 
-   src = fetchFromGitHub {
-     owner = "netdata";
-     repo = "netdata";
-     rev = "v${version}";
--    sha256 = "0735cxmljrp8zlkcq7hcxizy4j4xiv7vf782zkz5chn06n38mcik";
-+    sha256 = "sha256-U6h61U6/d+X/LfwptlXDofdtRvsrDhtjFwrd7unpZ5s=";
-     fetchSubmodules = true;
-   };
- 
-diff --git a/pkgs/tools/system/netdata/no-files-in-etc-and-var.patch b/pkgs/tools/system/netdata/no-files-in-etc-and-var.patch
-index 1d0c5cfba582..dfb3c29e6a1c 100644
---- a/pkgs/tools/system/netdata/no-files-in-etc-and-var.patch
-+++ b/pkgs/tools/system/netdata/no-files-in-etc-and-var.patch
-@@ -28,7 +28,7 @@ diff --git a/collectors/ebpf.plugin/Makefile.am b/collectors/ebpf.plugin/Makefil
- index 18b1fc6c8..b4b0c7852 100644
- --- a/collectors/ebpf.plugin/Makefile.am
- +++ b/collectors/ebpf.plugin/Makefile.am
--@@ -13,7 +13,7 @@ SUFFIXES = .in
-+@@ -9,7 +9,7 @@ SUFFIXES = .in
-  userebpfconfigdir=$(configdir)/ebpf.d
-  
-  # Explicitly install directories to avoid permission issues due to umask
-@@ -91,13 +91,17 @@ diff --git a/system/Makefile.am b/system/Makefile.am
- index 5323738c9..06e1b6a73 100644
- --- a/system/Makefile.am
- +++ b/system/Makefile.am
--@@ -20,11 +20,10 @@ include $(top_srcdir)/build/subst.inc
-+@@ -19,11 +19,9 @@ include $(top_srcdir)/build/subst.inc
-  SUFFIXES = .in
-  
-  dist_config_SCRIPTS = \
- -    edit-config \
-      $(NULL)
-  
-+ dist_config_DATA = \
-+-    .install-type \
-+     $(NULL)
-+ 
-  # Explicitly install directories to avoid permission issues due to umask
- -install-exec-local:
- +no-install-exec-local:
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149386
+base-commit: ce45c6cf42fa13a1afa99b3fdfe566c38832027e
