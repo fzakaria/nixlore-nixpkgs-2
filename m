@@ -1,37 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.pyopengl: 3.1.4 -> 3.1.5
-Date: Tue, 07 Dec 2021 09:01:28 +0000
-Message-ID: <149301.patch.11cc5481280a@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.pyqt-builder: 1.10.1 -> 1.12.2
+Date: Tue, 07 Dec 2021 09:01:29 +0000
+Message-ID: <149301.patch.319cdeb7d60a@nixpkgs.nixlore.dev>
 In-Reply-To: <149301@nixpkgs.nixlore.dev>
 References: <149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/11cc5481280a837323e14484242dee933aa1be0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/319cdeb7d60afbfe2b2a91527abff2b5c5493a02
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyopengl/default.nix | 4 ++--
+ pkgs/development/python-modules/pyqt-builder/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyopengl/default.nix b/pkgs/development/python-modules/pyopengl/default.nix
-index b2d62e3730d1..72d6ae332583 100644
---- a/pkgs/development/python-modules/pyopengl/default.nix
-+++ b/pkgs/development/python-modules/pyopengl/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/pyqt-builder/default.nix b/pkgs/development/python-modules/pyqt-builder/default.nix
+index 08eb002ec31f..fd88e0fe4fe2 100644
+--- a/pkgs/development/python-modules/pyqt-builder/default.nix
++++ b/pkgs/development/python-modules/pyqt-builder/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "pyopengl";
--  version = "3.1.4";
-+  version = "3.1.5";
+   pname = "pyqt-builder";
+-  version = "1.10.1";
++  version = "1.12.2";
  
    src = fetchPypi {
-     pname = "PyOpenGL";
+     pname = "PyQt-builder";
      inherit version;
--    sha256 = "0bdf5ed600df30c8830455702338902528717c0af85ac5914f1dc5aa0bfa6eee";
-+    sha256 = "4107ba0d0390da5766a08c242cf0cf3404c377ed293c5f6d701e457c57ba3424";
+-    sha256 = "05vyckg4pq95s3b23drhd24sjwzic1k36nwckxz5jc83mixhqywn";
++    sha256 = "f62bb688d70e0afd88c413a8d994bda824e6cebd12b612902d1945c5a67edcd7";
    };
  
-   propagatedBuildInputs = [ pillow ];
+   propagatedBuildInputs = [ packaging sip ];
