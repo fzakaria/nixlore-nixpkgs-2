@@ -1,27 +1,15 @@
 From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Tuxedo Control Center
-Date: Tue, 07 Dec 2021 20:23:44 +0000
-Message-ID: <135841.rc764335388@nixpkgs.nixlore.dev>
-In-Reply-To: <135841.rc764288571@nixpkgs.nixlore.dev>
-References: <135841@nixpkgs.nixlore.dev> <135841.rc764288571@nixpkgs.nixlore.dev>
+Date: Tue, 07 Dec 2021 20:24:27 +0000
+Message-ID: <135841.c988239692@nixpkgs.nixlore.dev>
+In-Reply-To: <135841@nixpkgs.nixlore.dev>
+References: <135841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135841#discussion_r764335388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135841#issuecomment-988239692
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tuxedo-control-center/default.nix b/pkgs/os-specific/linux/tuxedo-control-center/default.nix
-> @@ -0,0 +1,179 @@
-> [...]
-> +
-> +  python3, udev,
-> +
-> +  makeWrapper, nodejs, electron_11, fetchFromGitHub
-> +}:
-> +
-> +let
-> +  baseName = "tuxedo-control-center";
-
-Fixed.
+@SuperSandro2000 I've resolved the issues. Please have another look. :)
