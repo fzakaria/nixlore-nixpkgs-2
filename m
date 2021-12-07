@@ -1,85 +1,83 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] buildGraalvmNativeImage: default executable to pname
-Date: Tue, 07 Dec 2021 03:17:24 +0000
-Message-ID: <149217.patch.a997c18accb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] zprint: use buildGraalvmNativeImage
+Date: Tue, 07 Dec 2021 03:17:25 +0000
+Message-ID: <149217.patch.2abebee8b224@nixpkgs.nixlore.dev>
 In-Reply-To: <149217@nixpkgs.nixlore.dev>
 References: <149217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/a997c18accb0e81abfa5a20860f26b090386528b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/2abebee8b224295684bc67f4d804b190374e0182
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d352856ea2148e4ec1de2b5769dfcf79c1356d99)
+(cherry picked from commit e9766a85bdf15c525bdcb5b16040608ff7b9233f)
 ---
- pkgs/build-support/build-graalvm-native-image/default.nix | 2 +-
- pkgs/development/tools/clj-kondo/default.nix              | 2 --
- pkgs/development/tools/jet/default.nix                    | 2 --
- pkgs/development/tools/misc/clojure-lsp/default.nix       | 6 ++----
- 4 files changed, 3 insertions(+), 9 deletions(-)
+ pkgs/development/tools/zprint/default.nix | 41 ++++++-----------------
+ 1 file changed, 11 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
-index d6c07f0d69d7..082787498e49 100644
---- a/pkgs/build-support/build-graalvm-native-image/default.nix
-+++ b/pkgs/build-support/build-graalvm-native-image/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/tools/zprint/default.nix b/pkgs/development/tools/zprint/default.nix
+index f00d9c29a482..f69c2b223a92 100644
+--- a/pkgs/development/tools/zprint/default.nix
++++ b/pkgs/development/tools/zprint/default.nix
+@@ -1,40 +1,22 @@
+-{ stdenv, lib, fetchurl, graalvm11-ce, glibcLocales }:
++{ lib, buildGraalvmNativeImage, fetchurl  }:
  
- { name ? "${args.pname}-${args.version}"
-   # Final executable name
--, executable
-+, executable ? args.pname
-   # JAR used as input for GraalVM derivation, defaults to src
- , jar ? args.src
- , dontUnpack ? (jar == args.src)
-diff --git a/pkgs/development/tools/clj-kondo/default.nix b/pkgs/development/tools/clj-kondo/default.nix
-index efb97513a300..22a4582c5bb7 100644
---- a/pkgs/development/tools/clj-kondo/default.nix
-+++ b/pkgs/development/tools/clj-kondo/default.nix
-@@ -9,8 +9,6 @@ buildGraalvmNativeImage rec {
-     sha256 = "sha256-i0OeQPZfQPUeXC/Bs84I91IahBKK6W1mFix97s8/lVA=";
+-stdenv.mkDerivation rec {
++buildGraalvmNativeImage rec {
+   pname = "zprint";
+   version = "1.1.2";
+ 
+   src = fetchurl {
+-    url =
+-      "https://github.com/kkinnear/${pname}/releases/download/${version}/${pname}-filter-${version}";
++    url = "https://github.com/kkinnear/${pname}/releases/download/${version}/${pname}-filter-${version}";
+     sha256 = "1wh8jyj7alfa6h0cycfwffki83wqb5d5x0p7kvgdkhl7jx7isrwj";
    };
  
--  executable = "clj-kondo";
+-  dontUnpack = true;
 -
-   extraNativeImageBuildArgs = [
-     "-H:+ReportExceptionStackTraces"
-     "--verbose"
-diff --git a/pkgs/development/tools/jet/default.nix b/pkgs/development/tools/jet/default.nix
-index 07855f8eabe5..9713a736cd3c 100644
---- a/pkgs/development/tools/jet/default.nix
-+++ b/pkgs/development/tools/jet/default.nix
-@@ -14,8 +14,6 @@ buildGraalvmNativeImage rec {
-     sha256 = "sha256-mOUiKEM5tYhtpBpm7KtslyPYFsJ+Wr+4ul6Zi4aS09Q=";
+-  LC_ALL = "en_US.UTF-8";
+-  nativeBuildInputs = [ graalvm11-ce glibcLocales ];
+-
+-  buildPhase = ''
+-    native-image \
+-    --no-server \
+-    -J-Xmx7G \
+-    -J-Xms4G \
+-    -jar ${src} \
+-    -H:Name=${pname} \
+-    -H:EnableURLProtocols=https,http \
+-    -H:+ReportExceptionStackTraces \
+-    -H:CLibraryPath=${graalvm11-ce.lib}/lib \
+-    ${lib.optionalString stdenv.isDarwin ''-H:-CheckToolchain''} \
+-    --report-unsupported-elements-at-runtime \
+-    --initialize-at-build-time \
+-    --no-fallback
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    install ${pname} $out/bin
+-  '';
++  extraNativeImageBuildArgs = [
++    "--no-server"
++    "-H:EnableURLProtocols=https,http"
++    "-H:+ReportExceptionStackTraces"
++    "--report-unsupported-elements-at-runtime"
++    "--initialize-at-build-time"
++    "--no-fallback"
++  ];
+ 
+   meta = with lib; {
+     description = "Clojure/EDN source code formatter and pretty printer";
+@@ -45,7 +27,6 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://github.com/kkinnear/zprint";
+     license = licenses.mit;
+-    platforms = graalvm11-ce.meta.platforms;
+     maintainers = with maintainers; [ stelcodes ];
    };
- 
--  executable = "jet";
--
-   extraNativeImageBuildArgs = [
-     "-H:+ReportExceptionStackTraces"
-     "-J-Dclojure.spec.skip-macros=true"
-diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-index c36f1695702d..5dd0f4a9e290 100644
---- a/pkgs/development/tools/misc/clojure-lsp/default.nix
-+++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
-@@ -16,8 +16,6 @@ buildGraalvmNativeImage rec {
-     sha256 = "sha256-k0mzibcLAspklCPE6f2qsUm9bwSvcJRgWecMBq7mpF0=";
-   };
- 
--  executable = "clojure-lsp";
--
-   # https://github.com/clojure-lsp/clojure-lsp/blob/2021.11.02-15.24.47/graalvm/native-unix-compile.sh#L18-L27
-   DTLV_LIB_EXTRACT_DIR = "/tmp";
- 
-@@ -33,8 +31,8 @@ buildGraalvmNativeImage rec {
-     runHook preCheck
- 
-     export HOME="$(mktemp -d)"
--    ./${executable} --version | fgrep -q '${version}'
--    ${babashka}/bin/bb integration-test ./${executable}
-+    ./${pname} --version | fgrep -q '${version}'
-+    ${babashka}/bin/bb integration-test ./${pname}
- 
-     runHook postCheck
-   '';
+ }
