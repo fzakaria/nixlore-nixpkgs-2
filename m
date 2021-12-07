@@ -1,96 +1,64 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] babashka: use buildGraalvmNativeImage
-Date: Tue, 07 Dec 2021 03:17:20 +0000
-Message-ID: <149217.patch.d31aaf3c3a86@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] clojure-lsp: use buildGraalvmNativeImage
+Date: Tue, 07 Dec 2021 03:17:21 +0000
+Message-ID: <149217.patch.70d023db4938@nixpkgs.nixlore.dev>
 In-Reply-To: <149217@nixpkgs.nixlore.dev>
 References: <149217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/d31aaf3c3a86a36897aa9718f7c874d1763962ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/70d023db49382aac768d992b5d432f274a2de2c5
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 052fb6a228ea1c573aec957b95a804ba70e41527)
+(cherry picked from commit 7c632551c1f5e6430779f03e45ce0d0296e54442)
 ---
- .../interpreters/clojure/babashka.nix         | 53 ++++---------------
- 1 file changed, 9 insertions(+), 44 deletions(-)
+ .../tools/misc/clojure-lsp/default.nix        | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
-index 85daec0d2ac9..acd7eccaadfd 100644
---- a/pkgs/development/interpreters/clojure/babashka.nix
-+++ b/pkgs/development/interpreters/clojure/babashka.nix
-@@ -1,6 +1,6 @@
--{ lib, stdenv, fetchurl, graalvm11-ce, glibcLocales, writeScript }:
-+{ lib, buildGraalvmNativeImage, fetchurl, writeScript }:
+diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
+index 66166e469a80..c36f1695702d 100644
+--- a/pkgs/development/tools/misc/clojure-lsp/default.nix
++++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildGraalvmNativeImage, graalvm11-ce, babashka, fetchurl, fetchFromGitHub, clojure, writeScript }:
++{ lib, stdenv, buildGraalvmNativeImage, babashka, fetchurl, fetchFromGitHub, clojure, writeScript }:
  
--stdenv.mkDerivation rec {
-+buildGraalvmNativeImage rec {
-   pname = "babashka";
-   version = "0.6.5";
- 
-@@ -9,48 +9,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-72D/HzDIxkGD4zTPE9gHf/uFtboLbNnT7CTslSlAqjc=";
+ buildGraalvmNativeImage rec {
+   pname = "clojure-lsp";
+@@ -16,26 +16,25 @@ buildGraalvmNativeImage rec {
+     sha256 = "sha256-k0mzibcLAspklCPE6f2qsUm9bwSvcJRgWecMBq7mpF0=";
    };
  
--  dontUnpack = true;
-+  executable = "bb";
++  executable = "clojure-lsp";
++
++  # https://github.com/clojure-lsp/clojure-lsp/blob/2021.11.02-15.24.47/graalvm/native-unix-compile.sh#L18-L27
++  DTLV_LIB_EXTRACT_DIR = "/tmp";
++
+   extraNativeImageBuildArgs = [
+-    "-H:CLibraryPath=$DTLV_LIB_EXTRACT_DIR"
++    "-H:CLibraryPath=${DTLV_LIB_EXTRACT_DIR}"
+     "--verbose"
+     "--no-fallback"
+     "--native-image-info"
+   ];
  
--  nativeBuildInputs = [ graalvm11-ce glibcLocales ];
--
--  LC_ALL = "en_US.UTF-8";
--  BABASHKA_JAR = src;
--  BABASHKA_BINARY = "bb";
--  BABASHKA_XMX = "-J-Xmx4500m";
--
--  buildPhase = ''
--    runHook preBuild
--
--    # https://github.com/babashka/babashka/blob/v0.6.2/script/compile#L41-L52
--    args=("-jar" "$BABASHKA_JAR"
--          "-H:CLibraryPath=${graalvm11-ce.lib}/lib"
--          # Required to build babashka on darwin. Do not remove.
--          "${lib.optionalString stdenv.isDarwin "-H:-CheckToolchain"}"
--          "-H:Name=$BABASHKA_BINARY"
--          "-H:+ReportExceptionStackTraces"
--          # "-H:+PrintAnalysisCallTree"
--          # "-H:+DashboardAll"
--          # "-H:DashboardDump=reports/dump"
--          # "-H:+DashboardPretty"
--          # "-H:+DashboardJson"
--          "--verbose"
--          "--no-fallback"
--          "--native-image-info"
--          "$BABASHKA_XMX")
--
--     native-image ''${args[@]}
--
--     runHook postBuild
+-  preBuild = ''
+-    # https://github.com/clojure-lsp/clojure-lsp/blob/2021.11.02-15.24.47/graalvm/native-unix-compile.sh#L18-L27
+-    DTLV_LIB_EXTRACT_DIR=$(mktemp -d)
+-    export DTLV_LIB_EXTRACT_DIR=$DTLV_LIB_EXTRACT_DIR
 -  '';
 -
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin
--    cp bb $out/bin/bb
--
--    runHook postInstall
--  '';
-+  extraNativeImageBuildArgs = [
-+    "-H:+ReportExceptionStackTraces"
-+    "--verbose"
-+    "--no-fallback"
-+    "--native-image-info"
-+  ];
+   doCheck = true;
+   checkPhase = ''
+     runHook preCheck
  
-   installCheckPhase = ''
-     $out/bin/bb --version | grep '${version}'
-@@ -102,7 +68,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/babashka/babashka";
-     changelog = "https://github.com/babashka/babashka/blob/v${version}/CHANGELOG.md";
-     license = licenses.epl10;
--    platforms = graalvm11-ce.meta.platforms;
-     maintainers = with maintainers; [
-       bandresen
-       bhougland
+     export HOME="$(mktemp -d)"
+-    ./clojure-lsp --version | fgrep -q '${version}'
+-    ${babashka}/bin/bb integration-test ./clojure-lsp
++    ./${executable} --version | fgrep -q '${version}'
++    ${babashka}/bin/bb integration-test ./${executable}
+ 
+     runHook postCheck
+   '';
