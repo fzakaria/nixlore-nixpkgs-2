@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: add RoutingPolicyRule Type option
-Date: Tue, 07 Dec 2021 09:18:24 +0000
-Message-ID: <146168.c987724142@nixpkgs.nixlore.dev>
-In-Reply-To: <146168@nixpkgs.nixlore.dev>
-References: <146168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tumpa: wrapQtAppsHook
+Date: Tue, 07 Dec 2021 11:38:30 +0000
+Message-ID: <146437.merged.1638877110@nixpkgs.nixlore.dev>
+In-Reply-To: <146437@nixpkgs.nixlore.dev>
+References: <146437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146168#issuecomment-987724142
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146437
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Merged into master as 08586ff5921e9511a5eef8259ac334063d718ce7.
