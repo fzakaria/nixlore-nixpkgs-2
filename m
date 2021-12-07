@@ -1,41 +1,65 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.{pa_bench,pa_ounit}: remove at 113.00.00
-Date: Tue, 07 Dec 2021 07:57:36 +0000
-Message-ID: <149282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.pa_bench: remove at 113.00.00
+Date: Tue, 07 Dec 2021 07:57:37 +0000
+Message-ID: <149282.patch.0a63a4bb8787@nixpkgs.nixlore.dev>
+In-Reply-To: <149282@nixpkgs.nixlore.dev>
+References: <149282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149282/commits/0a63a4bb878759f928a4495a26fc5eebedeb8790
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Cleaning.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is a legacy package for OCaml ≤ 4.02
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149282
-base-commit: dabc9af4f0c49a160e7dcda0d9e1a6052bd39804
+ .../ocaml-modules/pa_bench/default.nix        | 25 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 --
+ 2 files changed, 27 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/pa_bench/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/pa_bench/default.nix b/pkgs/development/ocaml-modules/pa_bench/default.nix
+deleted file mode 100644
+index 61f118ce1d0b..000000000000
+--- a/pkgs/development/ocaml-modules/pa_bench/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, buildOcaml, fetchFromGitHub, type_conv, pa_ounit }:
+-
+-buildOcaml rec {
+-  pname = "pa_bench";
+-  version = "113.00.00";
+-
+-  minimumSupportedOcamlVersion = "4.00";
+-
+-  src = fetchFromGitHub {
+-    owner = "janestreet";
+-    repo = "pa_bench";
+-    rev = version;
+-    sha256 = "sha256-WaXB3lgNPHy/z6D7uHxfD5W4HYuTZ+ieRbxxHlPao7c=";
+-  };
+-
+-  buildInputs = [ pa_ounit ];
+-  propagatedBuildInputs = [ type_conv ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/janestreet/pa_bench";
+-    description = "Syntax extension for inline benchmarks";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.ericbmerritt ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 5e89d1d03ecd..4821a18d6eee 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1132,8 +1132,6 @@ let
+ 
+     pa_ounit = callPackage ../development/ocaml-modules/pa_ounit { };
+ 
+-    pa_bench = callPackage ../development/ocaml-modules/pa_bench { };
+-
+     parany = callPackage ../development/ocaml-modules/parany { };
+ 
+     pipebang = callPackage ../development/ocaml-modules/pipebang { };
