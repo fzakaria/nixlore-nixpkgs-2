@@ -1,43 +1,39 @@
-From: "Vikram Narayanan" <vikram186@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] janus-gateway: fix build
-Date: Tue, 07 Dec 2021 03:17:54 +0000
-Message-ID: <149217.patch.7d5450fa3fb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] btop: 1.1.0 -> 1.1.2
+Date: Tue, 07 Dec 2021 03:17:55 +0000
+Message-ID: <149217.patch.14b02837dfeb@nixpkgs.nixlore.dev>
 In-Reply-To: <149217@nixpkgs.nixlore.dev>
 References: <149217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/7d5450fa3fb1339e96979369c02aa0b613a85666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/14b02837dfeb91410abb4935f1d7e59a21945831
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 84730c9f5de7a14ff0a951541e4ec84233df393b)
+(cherry picked from commit 609ab2cdc478bf1147cf90ba49b2c20108342139)
 ---
- pkgs/servers/janus-gateway/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/tools/system/btop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/janus-gateway/default.nix b/pkgs/servers/janus-gateway/default.nix
-index 6c6d6759f329..0842b72f67f1 100644
---- a/pkgs/servers/janus-gateway/default.nix
-+++ b/pkgs/servers/janus-gateway/default.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
+index 131b5a8af106..4e093bdc2d85 100644
+--- a/pkgs/tools/system/btop/default.nix
++++ b/pkgs/tools/system/btop/default.nix
+@@ -5,13 +5,13 @@
  
-   configureFlags = [
--    "--enable-boringssl=${boringssl}"
-+    "--enable-boringssl=${lib.getDev boringssl}"
-     "--enable-libsrtp2"
-     "--enable-turn-rest-api"
-     "--enable-json-logger"
-@@ -42,6 +42,10 @@ stdenv.mkDerivation rec {
-     "--enable-post-processing"
-   ];
+ stdenv.mkDerivation rec {
+   pname = "btop";
+-  version = "1.1.0";
++  version = "1.1.2";
  
-+  makeFlagsArray = [
-+    "BORINGSSL_LIBS=-L${lib.getLib boringssl}/lib"
-+  ];
-+
-   outputs = [ "out" "dev" "doc" "man" ];
+   src = fetchFromGitHub {
+     owner = "aristocratos";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-VA5n2gIFRUUsp4jBG1j5dqH5/tP5VAChm5kqexdD24k=";
++    sha256 = "sha256-+z6bWX2mgvH6nW7SamDzAexeCn/i3+RaPF8RfoikR2k=";
+   };
  
-   postInstall = ''
+   installFlags = [ "PREFIX=$(out)" ];
