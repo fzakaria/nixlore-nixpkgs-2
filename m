@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imgproxy: 2.17.0 -> 3.0.0
-Date: Tue, 07 Dec 2021 05:34:43 +0000
-Message-ID: <149256.patch.980281f42359@nixpkgs.nixlore.dev>
-In-Reply-To: <149256@nixpkgs.nixlore.dev>
-References: <149256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.labgrid: 0.4.0 -> 0.4.1
+Date: Tue, 07 Dec 2021 05:37:17 +0000
+Message-ID: <149155.merged.1638855437@nixpkgs.nixlore.dev>
+In-Reply-To: <149155@nixpkgs.nixlore.dev>
+References: <149155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149256/commits/980281f4235959b09c77e7c2e01b5964e646c444
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149155
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/imgproxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/imgproxy/default.nix b/pkgs/servers/imgproxy/default.nix
-index b71592e8f0f6..3c5e901dfb89 100644
---- a/pkgs/servers/imgproxy/default.nix
-+++ b/pkgs/servers/imgproxy/default.nix
-@@ -3,16 +3,16 @@
- 
- buildGoModule rec {
-   pname = "imgproxy";
--  version = "2.17.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    sha256 = "sha256-afprMKFyuo1Doi5K5EtzdiQY+fbx2LtEh3xxnPr+yjk=";
-+    sha256 = "sha256-r9nT4nAzD6xBTB9jfmPfE7vKs4tgrdGPWOptRpqh5TM=";
-     rev = "v${version}";
-   };
- 
--  vendorSha256 = "sha256-aV+A2duS13Zi9IPa7bd/tBe5NzmUhKYsXzvluuIFc+I=";
-+  vendorSha256 = "sha256-7LRxR6ISV+A30NSztlAlfjMjgnXZpHq3aMAKGoHJtNY=";
- 
-   doCheck = false;
- 
+Merged into master as 094f81bb59711c4f7f8b92e37d6f58a18e579375.
