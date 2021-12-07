@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zram: modprobe: ERROR: could not insert 'zram': Invalid argument
-Date: Tue, 07 Dec 2021 04:32:56 +0000
-Message-ID: <146383.c987560129@nixpkgs.nixlore.dev>
-In-Reply-To: <146383@nixpkgs.nixlore.dev>
-References: <146383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: add RoutingPolicyRule Type option
+Date: Tue, 07 Dec 2021 09:13:23 +0000
+Message-ID: <146168.merged.1638868403@nixpkgs.nixlore.dev>
+In-Reply-To: <146168@nixpkgs.nixlore.dev>
+References: <146168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146383#issuecomment-987560129
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146168
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i got this same issue and before rebooting i tested changing the path order in kmod expr and it worked https://github.com/NixOS/nixpkgs/pull/149244
+Merged into master as ce54a4f6580f644c8280d9f9ad303c0d9778b510.
