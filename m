@@ -1,28 +1,15 @@
-From: "dustinlacewell" <dustinlacewell@users.noreply.github.com>
+From: "dwagenk" <dwagenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VCVRack 2.0.2
-Date: Tue, 07 Dec 2021 18:46:38 +0000
-Message-ID: <149427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llmv/13/compiler-rt: fix cross for armv7l
+Date: Tue, 07 Dec 2021 18:47:20 +0000
+Message-ID: <149246.c988180707@nixpkgs.nixlore.dev>
+In-Reply-To: <149246@nixpkgs.nixlore.dev>
+References: <149246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149427
-X-GitHub-Login: dustinlacewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149246#issuecomment-988180707
+X-GitHub-Login: dwagenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-The 2.0 series of VCVRack has been released. 
-
-I tried to simply update the git revision, but it seems some details of the build process has changed. 
-
-Pinging @Moredread @nathyong @AndersonTorres  
-
-**Metadata**
-
-* homepage URL: https://vcvrack.com/
-* source URL: https://github.com/VCVRack/Rack
-* license: GPL3
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/149427
+There's also https://github.com/NixOS/nixpkgs/pull/148602 . Looks like this patch is missing one of the fixes (`+set(armv7l_SOURCES ${arm_SOURCES})`).
