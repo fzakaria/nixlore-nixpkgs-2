@@ -1,12 +1,12 @@
 From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Tuxedo Control Center
-Date: Tue, 07 Dec 2021 20:23:34 +0000
-Message-ID: <135841.rc764335295@nixpkgs.nixlore.dev>
-In-Reply-To: <135841.rc764289352@nixpkgs.nixlore.dev>
-References: <135841@nixpkgs.nixlore.dev> <135841.rc764289352@nixpkgs.nixlore.dev>
+Date: Tue, 07 Dec 2021 20:23:44 +0000
+Message-ID: <135841.rc764335388@nixpkgs.nixlore.dev>
+In-Reply-To: <135841.rc764288571@nixpkgs.nixlore.dev>
+References: <135841@nixpkgs.nixlore.dev> <135841.rc764288571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135841#discussion_r764335295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135841#discussion_r764335388
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/linux/tuxedo-control-center/default.nix b/pkgs/os-specific/linux/tuxedo-control-center/default.nix
 > @@ -0,0 +1,179 @@
 > [...]
-> +    # (See https://github.com/angular/angular-cli/blob/1a39c5202a6fe159f8d7db85a1c186176240e437/packages/angular/cli/models/analytics.ts#L506)
-> +    NG_CLI_ANALYTICS="false";
-> +  };
 > +
-> +in
+> +  python3, udev,
 > +
-> +stdenv.mkDerivation rec {
-> +  name = "${baseName}-${version}";
+> +  makeWrapper, nodejs, electron_11, fetchFromGitHub
+> +}:
+> +
+> +let
+> +  baseName = "tuxedo-control-center";
 
 Fixed.
