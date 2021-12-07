@@ -1,50 +1,39 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] haskellPackages.ghcup: reflect streamly hackage update
-Date: Tue, 07 Dec 2021 20:21:10 +0000
-Message-ID: <149446.patch.124a9ddaf788@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] haskell.packages.ghc921.validity: use proper patch for 0.12.0.0
+Date: Tue, 07 Dec 2021 20:21:11 +0000
+Message-ID: <149446.patch.cf33a63733c2@nixpkgs.nixlore.dev>
 In-Reply-To: <149446@nixpkgs.nixlore.dev>
 References: <149446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149446/commits/124a9ddaf788d18a9bac51f1ff2f9df6ad16805f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149446/commits/cf33a63733c24c86865b66be4a52b3fdf4f020bc
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- pkgs/development/haskell-modules/configuration-darwin.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .../haskell-modules/configuration-ghc-9.2.x.nix            | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7002896eae69..7e76382a7d8b 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2003,7 +2003,7 @@ EOT
-   ghcup = doJailbreak (super.ghcup.overrideScope (self: super: {
-     hspec-golden-aeson = self.hspec-golden-aeson_0_9_0_0;
-     optics = self.optics_0_4;
--    streamly = self.streamly_0_8_1;
-+    streamly = self.streamly_0_8_1_1;
-     Cabal = self.Cabal_3_6_2_0;
-     libyaml-streamly = markUnbroken super.libyaml-streamly;
-   }));
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 590a6609ff6a..5248523e0cd1 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -250,11 +250,11 @@ self: super: ({
-   c2hsc = addTestToolDepends [ pkgs.gcc ] super.c2hsc;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index 637a0519563e..fab62efb46f6 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -155,14 +155,11 @@ self: super: {
+   validity = pkgs.lib.pipe super.validity_0_12_0_0 [
+     # head.hackage patch
+     (appendPatch (pkgs.fetchpatch {
+-      url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/master/patches/validity-0.11.0.1.patch";
+-      sha256 = "0qs6g1naqvcvklk78cadnpsfqnff1yflryi2ms6im203w75f2fsc";
++      url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/9110e6972b5daf085e19cad41f97920d3ddac499/patches/validity-0.12.0.0.patch";
++      sha256 = "0hzns596dxvyn8irgi7aflx76wak1qi13chkkvl0055pkgykm08f";
+     }))
+     # head.hackage ignores test suite
+     dontCheck
+-    # 0.12.0.0 disabled CPP in fetched file, breaks haddock
+-    (appendConfigureFlag "--ghc-option=-XCPP")
+-    dontHaddock
+   ];
  
-   # streamly depends on Cocoa starting with 0.8.0
--  streamly_0_8_1 = overrideCabal (drv: {
-+  streamly_0_8_1_1 = overrideCabal (drv: {
-     libraryFrameworkDepends = [
-       darwin.apple_sdk.frameworks.Cocoa
-     ] ++ (drv.libraryFrameworkDepends or []);
--  }) super.streamly_0_8_1;
-+  }) super.streamly_0_8_1_1;
- 
- } // lib.optionalAttrs pkgs.stdenv.isAarch64 {  # aarch64-darwin
- 
+   # lens >= 5.1 supports 9.2.1
