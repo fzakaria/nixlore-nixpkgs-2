@@ -1,39 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] btop: 1.1.0 -> 1.1.2
-Date: Tue, 07 Dec 2021 03:17:55 +0000
-Message-ID: <149217.patch.14b02837dfeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] octopus: 11.2 -> 11.3
+Date: Tue, 07 Dec 2021 03:17:56 +0000
+Message-ID: <149217.patch.751cc3082795@nixpkgs.nixlore.dev>
 In-Reply-To: <149217@nixpkgs.nixlore.dev>
 References: <149217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/14b02837dfeb91410abb4935f1d7e59a21945831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/751cc308279512f6e1528fc71985ffc9b0d4b211
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 609ab2cdc478bf1147cf90ba49b2c20108342139)
+(cherry picked from commit 8fb36866b8be4ebad0c160845774008a1d3f851d)
 ---
- pkgs/tools/system/btop/default.nix | 4 ++--
+ pkgs/applications/science/chemistry/octopus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
-index 131b5a8af106..4e093bdc2d85 100644
---- a/pkgs/tools/system/btop/default.nix
-+++ b/pkgs/tools/system/btop/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/applications/science/chemistry/octopus/default.nix b/pkgs/applications/science/chemistry/octopus/default.nix
+index 0434bfe120c8..86addd5bd696 100644
+--- a/pkgs/applications/science/chemistry/octopus/default.nix
++++ b/pkgs/applications/science/chemistry/octopus/default.nix
+@@ -11,13 +11,13 @@ assert (!blas.isILP64) && (!lapack.isILP64);
  
  stdenv.mkDerivation rec {
-   pname = "btop";
--  version = "1.1.0";
-+  version = "1.1.2";
+   pname = "octopus";
+-  version = "11.2";
++  version = "11.3";
  
-   src = fetchFromGitHub {
-     owner = "aristocratos";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-VA5n2gIFRUUsp4jBG1j5dqH5/tP5VAChm5kqexdD24k=";
-+    sha256 = "sha256-+z6bWX2mgvH6nW7SamDzAexeCn/i3+RaPF8RfoikR2k=";
+   src = fetchFromGitLab {
+     owner = "octopus-code";
+     repo = "octopus";
+     rev = version;
+-    sha256 = "sha256-leEcUSjpiP13l65K9WKN2GXTtTa8vvK/MFxR2zH6Xno=";
++    sha256 = "0n04yvnc0rg3lvnkkdpbwkfl6zg544260p3s65vwkc5dflrhk34r";
    };
  
-   installFlags = [ "PREFIX=$(out)" ];
+   nativeBuildInputs = [
