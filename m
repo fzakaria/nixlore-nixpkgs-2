@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dave: init
-Date: Tue, 07 Dec 2021 22:16:21 +0000
-Message-ID: <149102.c988300923@nixpkgs.nixlore.dev>
-In-Reply-To: <149102@nixpkgs.nixlore.dev>
-References: <149102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 0.13.0 -> 0.14.0
+Date: Tue, 07 Dec 2021 22:17:13 +0000
+Message-ID: <149403.merged.1638915433@nixpkgs.nixlore.dev>
+In-Reply-To: <149403@nixpkgs.nixlore.dev>
+References: <149403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149102#issuecomment-988300923
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149403
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem at all, was just mentioning in case you found it interesting 😄
+Merged into master as 6d1493f819287c37ed697e93fcf0e1f7d803229f.
