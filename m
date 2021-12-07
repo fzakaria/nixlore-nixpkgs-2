@@ -1,15 +1,23 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDEnlive segfault on 20.09, linked with QtQuick?
-Date: Tue, 07 Dec 2021 11:43:05 +0000
-Message-ID: <104397.c987848824@nixpkgs.nixlore.dev>
-In-Reply-To: <104397@nixpkgs.nixlore.dev>
-References: <104397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update public-inbox to 1.8.0 and add systemd services
+Date: Tue, 07 Dec 2021 18:49:45 +0000
+Message-ID: <104457.c988182511@nixpkgs.nixlore.dev>
+In-Reply-To: <104457@nixpkgs.nixlore.dev>
+References: <104457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104397#issuecomment-987848824
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457#issuecomment-988182511
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can probably be closed cosidering that nixos 20.09 is EOL, and kdenlive doesn't segfault for me.
+In this PR, `public-inbox` fails to build, this definitely needs to be fixed first.
+
+I'm suspecting you have some impure local overrides/config that changes the behavior. You can enforce purity with
+```
+nix-build -A public-inbox --arg config '{}' --arg overlays '[]'
+```
+
+If this does reproduce the failure, then you should have a fix for the problem in a file referenced in
+https://github.com/NixOS/nixpkgs/blob/8eb814e964bb89e7f996258803626d5d1aa54726/pkgs/top-level/impure.nix#L28-L30 or https://github.com/NixOS/nixpkgs/blob/8eb814e964bb89e7f996258803626d5d1aa54726/pkgs/top-level/impure.nix#L42-L44
