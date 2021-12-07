@@ -1,34 +1,31 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/29] rPackages.V8: fix build on aarch64-linux
-Date: Tue, 07 Dec 2021 07:56:24 +0000
-Message-ID: <149281.patch.ef010a832e92@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/29] rPackages.RandomFieldsUtils: x86 only
+Date: Tue, 07 Dec 2021 07:56:25 +0000
+Message-ID: <149281.patch.8541b1178cc1@nixpkgs.nixlore.dev>
 In-Reply-To: <149281@nixpkgs.nixlore.dev>
 References: <149281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149281/commits/ef010a832e921dcf551fd011349214a024792066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149281/commits/8541b1178cc1d4bd9f131100585688e1871f2f7f
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/r-modules/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 60d69c002bb9..18f94da96699 100644
+index 18f94da96699..21a2772d66df 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -1108,6 +1108,11 @@ let
-         export LIB_DIR=${pkgs.v8}/lib
-         patchShebangs configure
-       '';
-+
-+      R_MAKEVARS_SITE = lib.optionalString (pkgs.system == "aarch64-linux")
-+        (pkgs.writeText "Makevars" ''
-+          CXX14PICFLAGS = -fPIC
-+        '');
+@@ -1290,6 +1290,8 @@ let
      });
  
-     acs = old.acs.overrideDerivation (attrs: {
+     Rrdrand = old.Rrdrand.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
++    
++    RandomFieldsUtils = old.RandomFieldsUtils.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
+   };
+ in
+   self
