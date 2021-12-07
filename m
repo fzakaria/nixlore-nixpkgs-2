@@ -1,92 +1,104 @@
 From: "Tom Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] nixStable: 2.4 -> 2.3.16
-Date: Tue, 07 Dec 2021 03:17:50 +0000
-Message-ID: <149217.patch.e3b7448f2301@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] Revert "lib/tests/modules.sh: update to Nix 2.4 syntax"
+Date: Tue, 07 Dec 2021 03:17:51 +0000
+Message-ID: <149217.patch.89d47cf2a069@nixpkgs.nixlore.dev>
 In-Reply-To: <149217@nixpkgs.nixlore.dev>
 References: <149217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/e3b7448f2301459365d3e6833b9321a6dbf1ae73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/89d47cf2a0696a827daef3ae42c5f7facf0b2101
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert due to regressions. This is meant to be only for the 21.11
-release. See
-https://discourse.nixos.org/t/nix-2-4-and-what-s-next/16257 for
-additional information.
+This reverts commit fd4390146e2ccb043bbb0a07c1cd89fe01ee1315.
 ---
- .../from_md/release-notes/rl-2111.section.xml    | 16 ++++++++++++----
- .../doc/manual/release-notes/rl-2111.section.md  |  2 +-
- pkgs/tools/package-management/nix/default.nix    |  2 +-
- pkgs/top-level/aliases.nix                       |  2 +-
- 4 files changed, 15 insertions(+), 7 deletions(-)
+ lib/tests/modules.sh | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index eb620a3e3edc..d9ae0ac94818 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -17,11 +17,19 @@
-     <itemizedlist>
-       <listitem>
-         <para>
--          Nix has been updated to version 2.4, reference its
-+          The default Nix version remains at 2.3.16. Nix has not been
-+          updated to version 2.4 due to regressions in non-experimental
-+          behavior. To upgrade to 2.4, use the
-+          <literal>nixos-unstable</literal> branch or set the
-+          <literal>nix.package</literal> option to either of
-+          <literal>nixFlakes</literal> or <literal>nix_2_4</literal>
-+          packages. The <literal>nixUnstable</literal> attribute is a
-+          pre-release of Nix 2.5. Read the
-           <link xlink:href="https://discourse.nixos.org/t/nix-2-4-released/15822">release
--          notes</link> for more information on what has changed. The
--          previous version of Nix, 2.3.16, remains available for the
--          time being in the <literal>nix_2_3</literal> package.
-+          notes</link> for more information on upcoming changes. Please
-+          help us improve Nix by providing any
-+          <link xlink:href="https://github.com/NixOS/nix/issues">breakage
-+          reports</link>.
-         </para>
-       </listitem>
-       <listitem>
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index c01514799038..ceac3c60e8d9 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -6,7 +6,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 2f36d6107ca4..1814f565f37c 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -62,17 +62,17 @@ checkConfigError() {
  
- ## Highlights {#sec-release-21.11-highlights}
+ # Check boolean option.
+ checkConfigOutput "false" config.enable ./declare-enable.nix
+-checkConfigError 'The option .* does not exist. Definition values:\n\s*- In .*: true' config.enable ./define-enable.nix
++checkConfigError 'The option .* does not exist. Definition values:\n- In .*: true' config.enable ./define-enable.nix
  
--- Nix has been updated to version 2.4, reference its [release notes](https://discourse.nixos.org/t/nix-2-4-released/15822) for more information on what has changed. The previous version of Nix, 2.3.16, remains available for the time being in the `nix_2_3` package.
-+- The default Nix version remains at 2.3.16. Nix has not been updated to version 2.4 due to regressions in non-experimental behavior. To upgrade to 2.4, use the `nixos-unstable` branch or set the `nix.package` option to either of `nixFlakes` or `nix_2_4` packages. The `nixUnstable` attribute is a pre-release of Nix 2.5. Read the [release notes](https://discourse.nixos.org/t/nix-2-4-released/15822) for more information on upcoming changes. Please help us improve Nix by providing any [breakage reports](https://github.com/NixOS/nix/issues).
+ # Check integer types.
+ # unsigned
+ checkConfigOutput "42" config.value ./declare-int-unsigned-value.nix ./define-value-int-positive.nix
+-checkConfigError 'A definition for option .* is not of type.*unsigned integer.*. Definition values:\n\s*- In .*: -23' config.value ./declare-int-unsigned-value.nix ./define-value-int-negative.nix
++checkConfigError 'A definition for option .* is not of type.*unsigned integer.*. Definition values:\n- In .*: -23' config.value ./declare-int-unsigned-value.nix ./define-value-int-negative.nix
+ # positive
+-checkConfigError 'A definition for option .* is not of type.*positive integer.*. Definition values:\n\s*- In .*: 0' config.value ./declare-int-positive-value.nix ./define-value-int-zero.nix
++checkConfigError 'A definition for option .* is not of type.*positive integer.*. Definition values:\n- In .*: 0' config.value ./declare-int-positive-value.nix ./define-value-int-zero.nix
+ # between
+ checkConfigOutput "42" config.value ./declare-int-between-value.nix ./define-value-int-positive.nix
+-checkConfigError 'A definition for option .* is not of type.*between.*-21 and 43.*inclusive.*. Definition values:\n\s*- In .*: -23' config.value ./declare-int-between-value.nix ./define-value-int-negative.nix
++checkConfigError 'A definition for option .* is not of type.*between.*-21 and 43.*inclusive.*. Definition values:\n- In .*: -23' config.value ./declare-int-between-value.nix ./define-value-int-negative.nix
  
- - `iptables` now uses `nf_tables` backend.
+ # Check either types
+ # types.either
+@@ -125,7 +125,7 @@ checkConfigOutput 'true' "$@" ./define-enable.nix ./define-attrsOfSub-foo-enable
+ set -- config.enable ./define-enable.nix ./declare-enable.nix
+ checkConfigOutput "true" "$@"
+ checkConfigOutput "false" "$@" ./disable-define-enable.nix
+-checkConfigError "The option .*enable.* does not exist. Definition values:\n\s*- In .*: true" "$@" ./disable-declare-enable.nix
++checkConfigError "The option .*enable.* does not exist. Definition values:\n- In .*: true" "$@" ./disable-declare-enable.nix
+ checkConfigError "attribute .*enable.* in selection path .*config.enable.* not found" "$@" ./disable-define-enable.nix ./disable-declare-enable.nix
+ checkConfigError "attribute .*enable.* in selection path .*config.enable.* not found" "$@" ./disable-enable-modules.nix
  
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index f365348607aa..463ebe49f3dc 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -220,7 +220,7 @@ in rec {
+@@ -142,18 +142,18 @@ checkConfigError 'infinite recursion encountered' "$@"
  
-   nix = nixStable;
+ # Check _module.check.
+ set -- config.enable ./declare-enable.nix ./define-enable.nix ./define-attrsOfSub-foo.nix
+-checkConfigError 'The option .* does not exist. Definition values:\n\s*- In .*' "$@"
++checkConfigError 'The option .* does not exist. Definition values:\n- In .*' "$@"
+ checkConfigOutput "true" "$@" ./define-module-check.nix
  
--  nixStable = nix_2_4;
-+  nixStable = nix_2_3;
+ # Check coerced value.
+ checkConfigOutput "\"42\"" config.value ./declare-coerced-value.nix
+ checkConfigOutput "\"24\"" config.value ./declare-coerced-value.nix ./define-value-string.nix
+-checkConfigError 'A definition for option .* is not.*string or signed integer convertible to it.*. Definition values:\n\s*- In .*: \[ \]' config.value ./declare-coerced-value.nix ./define-value-list.nix
++checkConfigError 'A definition for option .* is not.*string or signed integer convertible to it.*. Definition values:\n- In .*: \[ \]' config.value ./declare-coerced-value.nix ./define-value-list.nix
  
-   nix_2_3 = callPackage common (rec {
-     pname = "nix";
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5eed4b2023c6..1df00dbf2fa5 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -600,7 +600,7 @@ mapAliases ({
-   nilfs_utils = nilfs-utils; # added 2018-04-25
-   nix-direnv-flakes = nix-direnv;
-   nix-review = nixpkgs-review; # added 2019-12-22
--  nixFlakes = nixStable; # added 2021-05-21
-+  nixFlakes = nix_2_4; # added 2021-05-21
-   nmap_graphical = nmap-graphical;  # added 2017-01-19
-   nmap-unfree = nmap; # added 2021-04-06
-   nologin = shadow; # added 2018-04-25
+ # Check coerced value with unsound coercion
+ checkConfigOutput "12" config.value ./declare-coerced-value-unsound.nix
+-checkConfigError 'A definition for option .* is not of type .*. Definition values:\n\s*- In .*: "1000"' config.value ./declare-coerced-value-unsound.nix ./define-value-string-bigint.nix
+-checkConfigError 'json.exception.parse_error' config.value ./declare-coerced-value-unsound.nix ./define-value-string-arbitrary.nix
++checkConfigError 'A definition for option .* is not of type .*. Definition values:\n- In .*: "1000"' config.value ./declare-coerced-value-unsound.nix ./define-value-string-bigint.nix
++checkConfigError 'unrecognised JSON value' config.value ./declare-coerced-value-unsound.nix ./define-value-string-arbitrary.nix
+ 
+ # Check mkAliasOptionModule.
+ checkConfigOutput "true" config.enable ./alias-with-priority.nix
+@@ -169,7 +169,7 @@ checkConfigOutput "foo" config.submodule.foo ./declare-submoduleWith-special.nix
+ ## shorthandOnlyDefines config behaves as expected
+ checkConfigOutput "true" config.submodule.config ./declare-submoduleWith-shorthand.nix ./define-submoduleWith-shorthand.nix
+ checkConfigError 'is not of type `boolean' config.submodule.config ./declare-submoduleWith-shorthand.nix ./define-submoduleWith-noshorthand.nix
+-checkConfigError "You're trying to declare a value of type \`bool'\n\s*rather than an attribute-set for the option" config.submodule.config ./declare-submoduleWith-noshorthand.nix ./define-submoduleWith-shorthand.nix
++checkConfigError "You're trying to declare a value of type \`bool'\nrather than an attribute-set for the option" config.submodule.config ./declare-submoduleWith-noshorthand.nix ./define-submoduleWith-shorthand.nix
+ checkConfigOutput "true" config.submodule.config ./declare-submoduleWith-noshorthand.nix ./define-submoduleWith-noshorthand.nix
+ 
+ ## submoduleWith should merge all modules in one swoop
+@@ -193,7 +193,7 @@ checkConfigOutput "true" config.submodule.enable ./declare-submoduleWith-path.ni
+ checkConfigOutput "true" config.enable ./disable-recursive/main.nix
+ checkConfigOutput "true" config.enable ./disable-recursive/{main.nix,disable-foo.nix}
+ checkConfigOutput "true" config.enable ./disable-recursive/{main.nix,disable-bar.nix}
+-checkConfigError 'The option .* does not exist. Definition values:\n\s*- In .*: true' config.enable ./disable-recursive/{main.nix,disable-foo.nix,disable-bar.nix}
++checkConfigError 'The option .* does not exist. Definition values:\n- In .*: true' config.enable ./disable-recursive/{main.nix,disable-foo.nix,disable-bar.nix}
+ 
+ # Check that imports can depend on derivations
+ checkConfigOutput "true" config.enable ./import-from-store.nix
+@@ -277,7 +277,7 @@ checkConfigOutput baz config.value.nested.bar.baz ./types-anything/mk-mods.nix
+ ## types.functionTo
+ checkConfigOutput "input is input" config.result ./functionTo/trivial.nix
+ checkConfigOutput "a b" config.result ./functionTo/merging-list.nix
+-checkConfigError 'A definition for option .fun.\[function body\]. is not of type .string.. Definition values:\n\s*- In .*wrong-type.nix' config.result ./functionTo/wrong-type.nix
++checkConfigError 'A definition for option .fun.\[function body\]. is not of type .string.. Definition values:\n- In .*wrong-type.nix' config.result ./functionTo/wrong-type.nix
+ checkConfigOutput "b a" config.result ./functionTo/list-order.nix
+ checkConfigOutput "a c" config.result ./functionTo/merging-attrs.nix
+ 
