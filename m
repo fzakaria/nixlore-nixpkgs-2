@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] otpclient: 2.4.4 -> 2.4.7
-Date: Tue, 07 Dec 2021 23:16:39 +0000
-Message-ID: <149474.patch.7a4c308c6cd9@nixpkgs.nixlore.dev>
-In-Reply-To: <149474@nixpkgs.nixlore.dev>
-References: <149474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] grafana: 8.2.5 -> 8.2.7
+Date: Tue, 07 Dec 2021 23:20:38 +0000
+Message-ID: <149434.c988334383@nixpkgs.nixlore.dev>
+In-Reply-To: <149434@nixpkgs.nixlore.dev>
+References: <149434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149474/commits/7a4c308c6cd976211eb3c9202e64464f38828eaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149434#issuecomment-988334383
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/otpclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/otpclient/default.nix b/pkgs/applications/misc/otpclient/default.nix
-index b15eb1a78b42..364bb6c80deb 100644
---- a/pkgs/applications/misc/otpclient/default.nix
-+++ b/pkgs/applications/misc/otpclient/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "otpclient";
--  version = "2.4.4";
-+  version = "2.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "paolostivanin";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0zjvhcx9q8nsf97zikddxriky0kghi4j4i7312s94pl8c7kb4abr";
-+    sha256 = "sha256-UR7h+btmOSnpjkrQMiABcM1tOFjOhNVWuKYDF9qXfFo=";
-   };
- 
-   buildInputs = [ gtk3 jansson libgcrypt libzip libpng libcotp zbar ];
+Why jump to 8.3 when 8.2.7 was created with the specific purpose of allowing people to get the fix without moving from 8.2?
