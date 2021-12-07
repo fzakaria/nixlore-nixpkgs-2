@@ -1,24 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.telethon: 1.23.0 -> 1.24.0
-Date: Tue, 07 Dec 2021 07:48:22 +0000
-Message-ID: <149261.r824889668@nixpkgs.nixlore.dev>
-In-Reply-To: <149261@nixpkgs.nixlore.dev>
-References: <149261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.discordpy: patch ffmpeg usage
+Date: Tue, 07 Dec 2021 07:49:34 +0000
+Message-ID: <149212.rc763716855@nixpkgs.nixlore.dev>
+In-Reply-To: <149212.patch.ea03d4b8d958@nixpkgs.nixlore.dev>
+References: <149212@nixpkgs.nixlore.dev> <149212.patch.ea03d4b8d958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149261#pullrequestreview-824889668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149212#discussion_r763716855
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
+> @@ -24,16 +25,20 @@ buildPythonPackage rec {
+>  
+>    propagatedBuildInputs = [
+>      aiohttp
+> -  ] ++ lib.optionalString withVoice [
+> +  ] ++ lib.optional withVoice [
 
-LGTM
-
-Result of nixpkgs-review pr 149261 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.telethon
-- python39Packages.telethon
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```suggestion
+  ] ++ lib.optionals withVoice [
+```
