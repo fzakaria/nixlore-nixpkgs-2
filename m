@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/meta: add getLicenseFromSpdxId function (resumed)
-Date: Tue, 07 Dec 2021 17:37:14 +0000
-Message-ID: <141856.merged.1638898634@nixpkgs.nixlore.dev>
-In-Reply-To: <141856@nixpkgs.nixlore.dev>
-References: <141856@nixpkgs.nixlore.dev>
+Subject: Re: (luksroot.nix) Add an option to request a pin when unlocking FIDO2 authenticator
+Date: Tue, 07 Dec 2021 22:12:16 +0000
+Message-ID: <141824.c988298832@nixpkgs.nixlore.dev>
+In-Reply-To: <141824@nixpkgs.nixlore.dev>
+References: <141824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141856
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141824#issuecomment-988298832
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2c50190b7cb0a2ff8aaaf78995c6884ee283752.
+PR #149241 solves this same problem, however in #149241, the device PIN is stored under `/crypt-ramfs/passphrase`, which can then be reused by other luks devices if `boot.initrd.luks.reusePassphrases` is true.
