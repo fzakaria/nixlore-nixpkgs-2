@@ -1,15 +1,19 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fontconfig broken in NixOS 21.11
-Date: Tue, 07 Dec 2021 23:00:14 +0000
-Message-ID: <149462.c988322810@nixpkgs.nixlore.dev>
-In-Reply-To: <149462@nixpkgs.nixlore.dev>
-References: <149462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-hunter: init at 0.6.3
+Date: Tue, 07 Dec 2021 23:02:54 +0000
+Message-ID: <149469.c988324377@nixpkgs.nixlore.dev>
+In-Reply-To: <149469@nixpkgs.nixlore.dev>
+References: <149469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149462#issuecomment-988322810
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149469#issuecomment-988324377
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverting to `2.13.93` will cause even more problems (e.g. https://github.com/NixOS/nixpkgs/issues/129733), so if we really need to revert we should probably use `2.13.92` (although other stuff might get broken anyway 🤷). I no longer remember the details but I think [this](https://gitlab.freedesktop.org/fontconfig/fontconfig/-/issues/277) is the reason `2.13.93` broke a lot of things.
+Result of `nixpkgs-review pr 149469` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kube-hunter
