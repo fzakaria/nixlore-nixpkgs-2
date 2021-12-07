@@ -1,15 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.markdownify: init at 0.10.1
-Date: Tue, 07 Dec 2021 17:02:28 +0000
-Message-ID: <149376.c988109894@nixpkgs.nixlore.dev>
-In-Reply-To: <149376@nixpkgs.nixlore.dev>
-References: <149376@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: CoBang
+Date: Tue, 07 Dec 2021 17:06:44 +0000
+Message-ID: <149074.c988113176@nixpkgs.nixlore.dev>
+In-Reply-To: <149074@nixpkgs.nixlore.dev>
+References: <149074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149376#issuecomment-988109894
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149074#issuecomment-988113176
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff thanks for your review : )
+Sounds really difficult but at least you got some dependencies packaged :) Maybe I could give it a try too
