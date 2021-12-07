@@ -1,41 +1,35 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] why3.withProvers: add dontUnpack
-Date: Tue, 07 Dec 2021 21:09:53 +0000
-Message-ID: <149459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] why3.withProvers: add dontUnpack
+Date: Tue, 07 Dec 2021 21:09:54 +0000
+Message-ID: <149459.patch.6e0bc1f97682@nixpkgs.nixlore.dev>
+In-Reply-To: <149459@nixpkgs.nixlore.dev>
+References: <149459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149459/commits/6e0bc1f976829203e37cd35205b9ff58341c619d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#149402
-I might forgot to add the `donotUnpack = true;` while removing phases. Sorry
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149459
-base-commit: 4a8f9970e29aa8aa32f157194397c8db8b47d821
+ pkgs/applications/science/logic/why3/with-provers.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/logic/why3/with-provers.nix b/pkgs/applications/science/logic/why3/with-provers.nix
+index fc08f5d7c85e..826473b38e9f 100644
+--- a/pkgs/applications/science/logic/why3/with-provers.nix
++++ b/pkgs/applications/science/logic/why3/with-provers.nix
+@@ -17,9 +17,11 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ why3 ] ++ provers;
+ 
++  dontUnpack = true;
++
+   buildPhase = ''
+     mkdir -p $out/share/why3/
+-    why3 config --detect-provers -C $out/share/why3/why3.conf
++    why3 config detect -C $out/share/why3/why3.conf
+     awk -i inplace -f ${configAwkScript} $out/share/why3/why3.conf
+   '';
+ 
