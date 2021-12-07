@@ -1,40 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3Packages.rich: 10.14.0 -> 10.15.2
-Date: Tue, 07 Dec 2021 09:01:41 +0000
-Message-ID: <149301.patch.ae67aaf7c338@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python3Packages.ruamel-yaml: 0.17.16 -> 0.17.17
+Date: Tue, 07 Dec 2021 09:01:42 +0000
+Message-ID: <149301.patch.692f3e5a70c9@nixpkgs.nixlore.dev>
 In-Reply-To: <149301@nixpkgs.nixlore.dev>
 References: <149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/ae67aaf7c338da18541952ffd0b8ba08aa194820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/692f3e5a70c98c585a0d96b8443b9c1aa443a759
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rich/default.nix | 4 ++--
+ pkgs/development/python-modules/ruamel-yaml/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-index 98c26c7a7ff3..396dcf9b87d6 100644
---- a/pkgs/development/python-modules/rich/default.nix
-+++ b/pkgs/development/python-modules/rich/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/ruamel-yaml/default.nix b/pkgs/development/python-modules/ruamel-yaml/default.nix
+index 2a30bd95f968..4b6774a4f9fa 100644
+--- a/pkgs/development/python-modules/ruamel-yaml/default.nix
++++ b/pkgs/development/python-modules/ruamel-yaml/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "rich";
--  version = "10.14.0";
-+  version = "10.15.2";
-   format = "pyproject";
-   disabled = pythonOlder "3.6";
+   pname = "ruamel-yaml";
+-  version = "0.17.16";
++  version = "0.17.17";
  
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "willmcgugan";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1j1m1064gmy07ah4crds5sd0k7dcwvf2b1z6rvjfvq4v9fx962qv";
-+    sha256 = "0439fnzcqm2ixigica1fn5g6d3sdji9r699dsh3npwr4z44p2jkk";
+   src = fetchPypi {
+     pname = "ruamel.yaml";
+     inherit version;
+-    sha256 = "1a771fc92d3823682b7f0893ad56cb5a5c87c48e62b5399d6f42c8759a583b33";
++    sha256 = "9751de4cbb57d4bfbf8fc394e125ed4a2f170fbff3dc3d78abf50be85924f8be";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+   # Tests use relative paths
