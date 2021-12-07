@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] mariadb: fix build
-Date: Tue, 07 Dec 2021 19:08:36 +0000
-Message-ID: <148691.closed.1638904116@nixpkgs.nixlore.dev>
-In-Reply-To: <148691@nixpkgs.nixlore.dev>
-References: <148691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network: add gre virtual interfaces
+Date: Tue, 07 Dec 2021 19:42:13 +0000
+Message-ID: <148637.r825706272@nixpkgs.nixlore.dev>
+In-Reply-To: <148637@nixpkgs.nixlore.dev>
+References: <148637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148691
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148637#pullrequestreview-825706272
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: pennae <pennae@users.noreply.github.com>
