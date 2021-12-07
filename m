@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.zigpy-znp: 0.6.1 -> 0.6.4
-Date: Tue, 07 Dec 2021 23:47:04 +0000
-Message-ID: <149480.patch.5276b51d6395@nixpkgs.nixlore.dev>
-In-Reply-To: <149480@nixpkgs.nixlore.dev>
-References: <149480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] qemu: Add patch for socket_sockaddr_to_address_unix assertion errors
+Date: Tue, 07 Dec 2021 23:58:31 +0000
+Message-ID: <149481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149480/commits/5276b51d639540337e06ba20b43b76c0a4772833
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149481
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zigpy-znp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #148524.
 
-diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
-index 74295782a4a6..8a3bd0e41fd2 100644
---- a/pkgs/development/python-modules/zigpy-znp/default.nix
-+++ b/pkgs/development/python-modules/zigpy-znp/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "zigpy-znp";
--  version = "0.6.1";
-+  version = "0.6.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Dj8gduDyE3JpcNwzXmDjZLbX0QmUQmptuAKRBQJkdaA=";
-+    sha256 = "0hz483wqzpdaap96gbjasisxd4wy8f4lslnspcvzqcf4dy1mxln6";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149481
+base-commit: edee910cc9707bbe646724c76fd5e6878ecd5d54
