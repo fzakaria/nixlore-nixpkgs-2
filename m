@@ -1,19 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octant: 0.24.0 -> 0.25.0
-Date: Tue, 07 Dec 2021 20:17:47 +0000
-Message-ID: <149009.r825736020@nixpkgs.nixlore.dev>
-In-Reply-To: <149009@nixpkgs.nixlore.dev>
-References: <149009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tut: 0.0.41 -> 0.0.42
+Date: Tue, 07 Dec 2021 20:25:55 +0000
+Message-ID: <148982.r825742465@nixpkgs.nixlore.dev>
+In-Reply-To: <148982@nixpkgs.nixlore.dev>
+References: <148982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149009#pullrequestreview-825736020
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148982#pullrequestreview-825742465
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+LGTM!
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Reviewed-by: equirosa <equirosa@users.noreply.github.com>
