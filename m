@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.11] Haskell related backports
-Date: Tue, 07 Dec 2021 08:24:34 +0000
-Message-ID: <148721.c987681436@nixpkgs.nixlore.dev>
-In-Reply-To: <148721@nixpkgs.nixlore.dev>
-References: <148721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Backport 147924 to release 21.11
+Date: Tue, 07 Dec 2021 08:38:02 +0000
+Message-ID: <149001.merged.1638866282@nixpkgs.nixlore.dev>
+In-Reply-To: <149001@nixpkgs.nixlore.dev>
+References: <149001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148721#issuecomment-987681436
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149001
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These changes are not observable in usual cases.
+Merged into release-21.11 as 826c4bf7f96e22740d90d9ecd5c1608c62aac6f5.
