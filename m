@@ -1,41 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chekoopa" <chekoopa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] konstraint: 0.15.0 -> 0.15.1
-Date: Tue, 07 Dec 2021 08:14:27 +0000
-Message-ID: <149288.patch.2bfff26e8db6@nixpkgs.nixlore.dev>
-In-Reply-To: <149288@nixpkgs.nixlore.dev>
-References: <149288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mycorrhiza: 1.5.0 -> 1.7.0
+Date: Tue, 07 Dec 2021 08:15:15 +0000
+Message-ID: <149289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149288/commits/2bfff26e8db68d63665b48af851bb2563ddac7f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149289
+X-GitHub-Login: chekoopa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/konstraint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/konstraint/default.nix b/pkgs/development/tools/konstraint/default.nix
-index a59b452b0a4a..341df436e294 100644
---- a/pkgs/development/tools/konstraint/default.nix
-+++ b/pkgs/development/tools/konstraint/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "konstraint";
--  version = "0.15.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "plexsystems";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-lnbci3SUVp/vyArrfRF1dgv0KnqcmGIalhsZjDOhpSg=";
-+    sha256 = "sha256-vt8/hYsThBoAxMglF8pjdVphmkbHXsuzaHFJhnGXdU4=";
-   };
--  vendorSha256 = "sha256-hfnpZgGIEpfHjM5J93D/aljN6j5XHGknpYXWeRV4Y4Q=";
-+  vendorSha256 = "sha256-3m+mN90Edb/yMgVmkokRQrDM2EdB7cb2opL0QZJ8L+U=";
- 
-   # Exclude go within .github folder
-   excludedPackages = ".github";
+Updates `mycorrhiza` package to the latest 1.7.0 version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+- [x] Tested compilation of all packages that depend on this change.
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149289
+base-commit: 29d5f6e41b1ce16764549277c968b953d0a26cac
