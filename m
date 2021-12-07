@@ -1,39 +1,32 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] imagemagick: 7.1.0-15 -> 7.1.0-16
-Date: Tue, 07 Dec 2021 03:17:10 +0000
-Message-ID: <149217.patch.da25fe99c98f@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] nodePackages.teck-programmer: fix build
+Date: Tue, 07 Dec 2021 03:17:11 +0000
+Message-ID: <149217.patch.94ebde0d0ef4@nixpkgs.nixlore.dev>
 In-Reply-To: <149217@nixpkgs.nixlore.dev>
 References: <149217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/da25fe99c98f753b08ff26568521d331be2524bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/94ebde0d0ef4b5feac3729e67e5857724c954185
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63ea61bcf0be615562d7d8f982c005d6c52d6118)
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+(cherry picked from commit 7be91b05bb9b01115e07c91fe610f3b1874050c3)
 ---
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/node-packages/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index 9ca6fa912fe6..c78f9fb8dddf 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -18,13 +18,13 @@ in
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index 9738d16353d4..7b8583b6db31 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -392,6 +392,7 @@ let
+     };
  
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.1.0-15";
-+  version = "7.1.0-16";
+     teck-programmer = super.teck-programmer.override {
++      nativeBuildInputs = [ self.node-gyp-build ];
+       buildInputs = [ pkgs.libusb1 ];
+     };
  
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    sha256 = "sha256-M5BhCb5caknohwk0oncJBCBJs32p0EdNs4dNqRfDRYc=";
-+    sha256 = "sha256-souH5Fop4ss1ysaYylHcykoeB0HvMtqU51xggKoRFDM=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
