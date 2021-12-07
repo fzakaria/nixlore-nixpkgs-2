@@ -1,18 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soft-serve: init at 0.1.0
-Date: Tue, 07 Dec 2021 14:11:14 +0000
-Message-ID: <149365.c987961341@nixpkgs.nixlore.dev>
-In-Reply-To: <149365@nixpkgs.nixlore.dev>
-References: <149365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmate-ssh-server: mark as insecure
+Date: Tue, 07 Dec 2021 14:13:47 +0000
+Message-ID: <149318.merged.1638886427@nixpkgs.nixlore.dev>
+In-Reply-To: <149318@nixpkgs.nixlore.dev>
+References: <149318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149365#issuecomment-987961341
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149318
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @legendofmiracles Thanks for the suggestions 💪 !
-
-
-No problem, really awesome tool! Can you squash the commit made by my changes into your other commit?
+Merged into master as 7bda4740aa287998aab123992fdf6e286fe982b1.
