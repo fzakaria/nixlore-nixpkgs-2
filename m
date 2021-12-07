@@ -1,41 +1,107 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pam: Type all limit options
-Date: Tue, 07 Dec 2021 17:27:42 +0000
-Message-ID: <149412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pam: Type all limit options
+Date: Tue, 07 Dec 2021 17:27:43 +0000
+Message-ID: <149412.patch.7b5fb05a0d43@nixpkgs.nixlore.dev>
+In-Reply-To: <149412@nixpkgs.nixlore.dev>
+References: <149412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149412/commits/7b5fb05a0d436a20bc25d820f4ee659ad329c035
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#76184
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149412
-base-commit: 8dacfbe41ef10ab7a3968e9556e0b7ba83a41471
+ nixos/modules/security/pam.nix | 54 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 53 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 8ed7a721a3ef..0944b36c6d19 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -295,9 +295,14 @@ let
+       };
+ 
+       limits = mkOption {
++        default = [];
++        type = limitsType;
+         description = ''
+           Attribute set describing resource limits.  Defaults to the
+           value of <option>security.pam.loginLimits</option>.
++          The meaning of the values is explained in <citerefentry>
++          <refentrytitle>limits.conf</refentrytitle><manvolnum>5</manvolnum>
++          </citerefentry>.
+         '';
+       };
+ 
+@@ -648,6 +653,51 @@ let
+          "${domain} ${type} ${item} ${toString value}\n")
+          limits);
+ 
++  limitsType = with lib.types; listOf (submodule ({ ... }: {
++    options = {
++      domain = mkOption {
++        description = "Username, groupname, or wildcard this limit applies to";
++        example = "@wheel";
++        type = str;
++      };
++
++      type = mkOption {
++        description = "Type of this limit";
++        type = enum [ "-" "hard" "soft" ];
++        default = "-";
++      };
++
++      item = mkOption {
++        description = "Item this limit applies to";
++        type = enum [
++          "core"
++          "data"
++          "fsize"
++          "memlock"
++          "nofile"
++          "rss"
++          "stack"
++          "cpu"
++          "nproc"
++          "as"
++          "maxlogins"
++          "maxsyslogins"
++          "priority"
++          "locks"
++          "sigpending"
++          "msgqueue"
++          "nice"
++          "rtprio"
++        ];
++      };
++
++      value = mkOption {
++        description = "Value of this limit";
++        type = oneOf [ str int ];
++      };
++    };
++  }));
++
+   motd = pkgs.writeText "motd" config.users.motd;
+ 
+   makePAMService = name: service:
+@@ -669,6 +719,7 @@ in
+ 
+     security.pam.loginLimits = mkOption {
+       default = [];
++      type = limitsType;
+       example =
+         [ { domain = "ftp";
+             type   = "hard";
+@@ -688,7 +739,8 @@ in
+           <varname>domain</varname>, <varname>type</varname>,
+           <varname>item</varname>, and <varname>value</varname>
+           attribute.  The syntax and semantics of these attributes
+-          must be that described in the limits.conf(5) man page.
++          must be that described in <citerefentry><refentrytitle>limits.conf</refentrytitle>
++          <manvolnum>5</manvolnum></citerefentry>.
+ 
+           Note that these limits do not apply to systemd services,
+           whose limits can be changed via <option>systemd.extraConfig</option>
