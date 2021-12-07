@@ -1,24 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.sphinxcontrib-actdiag: 2.0.0 -> 3.0.0
-Date: Tue, 07 Dec 2021 07:45:35 +0000
-Message-ID: <149255.r824887498@nixpkgs.nixlore.dev>
-In-Reply-To: <149255@nixpkgs.nixlore.dev>
-References: <149255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.25.7 -> 0.25.8
+Date: Tue, 07 Dec 2021 07:46:54 +0000
+Message-ID: <149276.r824888544@nixpkgs.nixlore.dev>
+In-Reply-To: <149276@nixpkgs.nixlore.dev>
+References: <149276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149255#pullrequestreview-824887498
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149276#pullrequestreview-824888544
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Quick test OK.
 
-Result of nixpkgs-review pr 149255 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Thanks bot, LGTM!
 
-- python38Packages.sphinxcontrib-actdiag
-- python39Packages.sphinxcontrib-actdiag
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
