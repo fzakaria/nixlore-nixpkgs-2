@@ -1,37 +1,35 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] openmpi: 4.1.1 -> 4.1.2
-Date: Tue, 07 Dec 2021 03:17:33 +0000
-Message-ID: <149217.patch.b294ab366a58@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] modules/nix-daemon: Add missing mk(Rename|Removed)OptionModule
+Date: Tue, 07 Dec 2021 03:17:34 +0000
+Message-ID: <149217.patch.ba2f392d5528@nixpkgs.nixlore.dev>
 In-Reply-To: <149217@nixpkgs.nixlore.dev>
 References: <149217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/b294ab366a5897f8dabbd192355572a79827fa0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/ba2f392d552876a7feb211edd96d5a7dd86703ed
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7287bf05aa441bba567cb2a98dc1987f2b8e79e0)
----
- pkgs/development/libraries/openmpi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Commit 3a92a1a replaced the nix.daemonNiceLevel and nix.daemonIONiceLevel
+options. This commit adds appropriate mk(Rename|Removed)OptionModule.
 
-diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index d3323b1fa9e0..aac11dc83bda 100644
---- a/pkgs/development/libraries/openmpi/default.nix
-+++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -27,11 +27,11 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "openmpi";
--  version = "4.1.1";
-+  version = "4.1.2";
+(cherry picked from commit 257e92258e0da135e560d1c36f366e9ceb932378)
+---
+ nixos/modules/services/misc/nix-daemon.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index a3e0f3e0d120..fb643e7a66e1 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -74,6 +74,8 @@ in
+   imports = [
+     (mkRenamedOptionModule [ "nix" "useChroot" ] [ "nix" "useSandbox" ])
+     (mkRenamedOptionModule [ "nix" "chrootDirs" ] [ "nix" "sandboxPaths" ])
++    (mkRenamedOptionModule [ "nix" "daemonIONiceLevel" ] [ "nix" "daemonIOSchedPriority" ])
++    (mkRemovedOptionModule [ "nix" "daemonNiceLevel" ] "Consider nix.daemonCPUSchedPolicy instead.")
+   ];
  
-   src = with lib.versions; fetchurl {
-     url = "https://www.open-mpi.org/software/ompi/v${major version}.${minor version}/downloads/${pname}-${version}.tar.bz2";
--    sha256 = "1nkwq123vvmggcay48snm9qqmrh0bdzpln0l1jnp26niidvplkz2";
-+    sha256 = "09xmlr4mfs02kwcf5cmdgkcdjj81fjwjmpa3rz2k28f3gz7wfy4v";
-   };
- 
-   postPatch = ''
+   ###### interface
