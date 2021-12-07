@@ -1,19 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: 1.23.2 -> 1.24.0
+Subject: Re: [PATCH 0/1] bpytop: unbreak on aarch64-darwin
 Date: Tue, 07 Dec 2021 18:50:43 +0000
-Message-ID: <149378.r825661196@nixpkgs.nixlore.dev>
-In-Reply-To: <149378@nixpkgs.nixlore.dev>
-References: <149378@nixpkgs.nixlore.dev>
+Message-ID: <149420.merged.1638903043@nixpkgs.nixlore.dev>
+In-Reply-To: <149420@nixpkgs.nixlore.dev>
+References: <149420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149378#pullrequestreview-825661196
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149420
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM 🐯
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Merged into master as f4e3e704eb9b86bbf3e3ff286c7a5cf79809e8f9.
