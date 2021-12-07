@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqb: 2.0.3 -> 2.0.4
-Date: Tue, 07 Dec 2021 11:29:03 +0000
-Message-ID: <149340.patch.d758d7a47440@nixpkgs.nixlore.dev>
-In-Reply-To: <149340@nixpkgs.nixlore.dev>
-References: <149340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-alertmanager: fix homepage url and update script
+Date: Tue, 07 Dec 2021 11:31:25 +0000
+Message-ID: <149327.c987839482@nixpkgs.nixlore.dev>
+In-Reply-To: <149327@nixpkgs.nixlore.dev>
+References: <149327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149340/commits/d758d7a4744007a40bb114696f6992c8ef60638d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149327#issuecomment-987839482
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libqb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/libraries/libqb/default.nix b/pkgs/development/libraries/libqb/default.nix
-index bb3f568b1cf8..fa448fa09695 100644
---- a/pkgs/development/libraries/libqb/default.nix
-+++ b/pkgs/development/libraries/libqb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libqb";
--  version = "2.0.3";
-+  version = "2.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "ClusterLabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-a9CnqfrQUL0DdPPOJjfh9tQ0O8iRHPP3iBmy3MKvt/0=";
-+    sha256 = "sha256-s6b2/bCVNzr3IBqiSAjiJ/DHCqkRwR1aA+J4uBP5mO4=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-149327-to-release-21.11 origin/release-21.11
+cd .worktree/backport-149327-to-release-21.11
+git checkout -b backport-149327-to-release-21.11
+ancref=$(git merge-base ebb7f07eec7dc57fc14acdc0b8206b4d4fe1da07 a7a662bf3dd0848d878415a5882b8aef9bb967d9)
+git cherry-pick -x $ancref..a7a662bf3dd0848d878415a5882b8aef9bb967d9
+```
