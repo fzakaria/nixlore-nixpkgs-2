@@ -1,46 +1,1228 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/31] nixos/luksroot: Add `askForPin` option
-Date: Tue, 07 Dec 2021 04:25:02 +0000
-Message-ID: <149241@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/31] Add --pin for testing with fido2luks
+Date: Tue, 07 Dec 2021 04:25:03 +0000
+Message-ID: <149241.patch.9ce48d2d29af@nixpkgs.nixlore.dev>
+In-Reply-To: <149241@nixpkgs.nixlore.dev>
+References: <149241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149241/commits/9ce48d2d29af0217998c2a6a13371f704fd06323
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://discourse.nixos.org/t/using-fido2-luks-with-yubikey-pin/15484
-With a Yubikey configured to require a PIN for Fido2, the current fido2luks setup does not work without using the `--pin` and `--pin-source` flags.
-
-###### Things done
-
-Added shell code to (if option enabled) request user for device PIN. Write that PIN to /crypt-ramfs/passphrase. Use the PIN with `fido2luks`. Then remove /crypt-ramfs/passphrase. Also add relevant nixos module option under `boot.initrd.luks.devices.<name>.fido2.askForPin`.
-
-Tested on my personal machine :)
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149241
-base-commit: 96ff5b58ec922f626d039406914ae4b5caef530f
+ nixos/modules/system/boot/luksroot.nix | 1109 ++++++++++++------------
+ 1 file changed, 563 insertions(+), 546 deletions(-)
+
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index f0d3170dc5ac..556ba36bc163 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -141,317 +141,318 @@ let
+   '';
+ 
+   openCommand = name: dev: assert name == dev.name;
+-  let
+-    csopen = "cryptsetup luksOpen ${dev.device} ${dev.name}"
+-           + optionalString dev.allowDiscards " --allow-discards"
+-           + optionalString dev.bypassWorkqueues " --perf-no_read_workqueue --perf-no_write_workqueue"
+-           + optionalString (dev.header != null) " --header=${dev.header}";
+-    cschange = "cryptsetup luksChangeKey ${dev.device} ${optionalString (dev.header != null) "--header=${dev.header}"}";
+-  in ''
+-    # Wait for luksRoot (and optionally keyFile and/or header) to appear, e.g.
+-    # if on a USB drive.
+-    wait_target "device" ${dev.device} || die "${dev.device} is unavailable"
+-
+-    ${optionalString (dev.header != null) ''
+-      wait_target "header" ${dev.header} || die "${dev.header} is unavailable"
+-    ''}
+-
+-    do_open_passphrase() {
+-        local passphrase
+-
+-        while true; do
+-            echo -n "Passphrase for ${dev.device}: "
+-            passphrase=
+-            while true; do
+-                if [ -e /crypt-ramfs/passphrase ]; then
+-                    echo "reused"
+-                    passphrase=$(cat /crypt-ramfs/passphrase)
+-                    break
+-                else
+-                    # ask cryptsetup-askpass
+-                    echo -n "${dev.device}" > /crypt-ramfs/device
+-
+-                    # and try reading it from /dev/console with a timeout
+-                    IFS= read -t 1 -r passphrase
+-                    if [ -n "$passphrase" ]; then
+-                       ${if luks.reusePassphrases then ''
+-                         # remember it for the next device
+-                         echo -n "$passphrase" > /crypt-ramfs/passphrase
+-                       '' else ''
+-                         # Don't save it to ramfs. We are very paranoid
+-                       ''}
+-                       echo
+-                       break
+-                    fi
+-                fi
+-            done
+-            echo -n "Verifying passphrase for ${dev.device}..."
+-            echo -n "$passphrase" | ${csopen} --key-file=-
+-            if [ $? == 0 ]; then
+-                echo " - success"
+-                ${if luks.reusePassphrases then ''
+-                  # we don't rm here because we might reuse it for the next device
+-                '' else ''
+-                  rm -f /crypt-ramfs/passphrase
+-                ''}
+-                break
+-            else
+-                echo " - failure"
+-                # ask for a different one
+-                rm -f /crypt-ramfs/passphrase
+-            fi
+-        done
+-    }
+-
+-    # LUKS
+-    open_normally() {
+-        ${if (dev.keyFile != null) then ''
+-        if wait_target "key file" ${dev.keyFile}; then
+-            ${csopen} --key-file=${dev.keyFile} \
+-              ${optionalString (dev.keyFileSize != null) "--keyfile-size=${toString dev.keyFileSize}"} \
+-              ${optionalString (dev.keyFileOffset != null) "--keyfile-offset=${toString dev.keyFileOffset}"}
+-        else
+-            ${if dev.fallbackToPassword then "echo" else "die"} "${dev.keyFile} is unavailable"
+-            echo " - failing back to interactive password prompt"
+-            do_open_passphrase
+-        fi
+-        '' else ''
+-        do_open_passphrase
+-        ''}
+-    }
+-
+-    ${optionalString (luks.yubikeySupport && (dev.yubikey != null)) ''
+-    # YubiKey
+-    rbtohex() {
+-        ( od -An -vtx1 | tr -d ' \n' )
+-    }
+-
+-    hextorb() {
+-        ( tr '[:lower:]' '[:upper:]' | sed -e 's/\([0-9A-F]\{2\}\)/\\\\\\x\1/gI' | xargs printf )
+-    }
+-
+-    do_open_yubikey() {
+-        # Make all of these local to this function
+-        # to prevent their values being leaked
+-        local salt
+-        local iterations
+-        local k_user
+-        local challenge
+-        local response
+-        local k_luks
+-        local opened
+-        local new_salt
+-        local new_iterations
+-        local new_challenge
+-        local new_response
+-        local new_k_luks
+-
+-        mount -t ${dev.yubikey.storage.fsType} ${dev.yubikey.storage.device} /crypt-storage || \
+-          die "Failed to mount YubiKey salt storage device"
+-
+-        salt="$(cat /crypt-storage${dev.yubikey.storage.path} | sed -n 1p | tr -d '\n')"
+-        iterations="$(cat /crypt-storage${dev.yubikey.storage.path} | sed -n 2p | tr -d '\n')"
+-        challenge="$(echo -n $salt | openssl-wrap dgst -binary -sha512 | rbtohex)"
+-        response="$(ykchalresp -${toString dev.yubikey.slot} -x $challenge 2>/dev/null)"
+-
+-        for try in $(seq 3); do
+-            ${optionalString dev.yubikey.twoFactor ''
+-            echo -n "Enter two-factor passphrase: "
+-            k_user=
+-            while true; do
+-                if [ -e /crypt-ramfs/passphrase ]; then
+-                    echo "reused"
+-                    k_user=$(cat /crypt-ramfs/passphrase)
+-                    break
+-                else
+-                    # Try reading it from /dev/console with a timeout
+-                    IFS= read -t 1 -r k_user
+-                    if [ -n "$k_user" ]; then
+-                       ${if luks.reusePassphrases then ''
+-                         # Remember it for the next device
+-                         echo -n "$k_user" > /crypt-ramfs/passphrase
+-                       '' else ''
+-                         # Don't save it to ramfs. We are very paranoid
+-                       ''}
+-                       echo
+-                       break
+-                    fi
+-                fi
+-            done
+-            ''}
+-
+-            if [ ! -z "$k_user" ]; then
+-                k_luks="$(echo -n $k_user | pbkdf2-sha512 ${toString dev.yubikey.keyLength} $iterations $response | rbtohex)"
+-            else
+-                k_luks="$(echo | pbkdf2-sha512 ${toString dev.yubikey.keyLength} $iterations $response | rbtohex)"
+-            fi
+-
+-            echo -n "$k_luks" | hextorb | ${csopen} --key-file=-
++    let
++      csopen = "cryptsetup luksOpen ${dev.device} ${dev.name}"
++        + optionalString dev.allowDiscards " --allow-discards"
++        + optionalString dev.bypassWorkqueues " --perf-no_read_workqueue --perf-no_write_workqueue"
++        + optionalString (dev.header != null) " --header=${dev.header}";
++      cschange = "cryptsetup luksChangeKey ${dev.device} ${optionalString (dev.header != null) "--header=${dev.header}"}";
++    in
++    ''
++      # Wait for luksRoot (and optionally keyFile and/or header) to appear, e.g.
++      # if on a USB drive.
++      wait_target "device" ${dev.device} || die "${dev.device} is unavailable"
++
++      ${optionalString (dev.header != null) ''
++        wait_target "header" ${dev.header} || die "${dev.header} is unavailable"
++      ''}
+ 
+-            if [ $? == 0 ]; then
+-                opened=true
+-                ${if luks.reusePassphrases then ''
+-                  # We don't rm here because we might reuse it for the next device
+-                '' else ''
++      do_open_passphrase() {
++          local passphrase
++
++          while true; do
++              echo -n "Passphrase for ${dev.device}: "
++              passphrase=
++              while true; do
++                  if [ -e /crypt-ramfs/passphrase ]; then
++                      echo "reused"
++                      passphrase=$(cat /crypt-ramfs/passphrase)
++                      break
++                  else
++                      # ask cryptsetup-askpass
++                      echo -n "${dev.device}" > /crypt-ramfs/device
++
++                      # and try reading it from /dev/console with a timeout
++                      IFS= read -t 1 -r passphrase
++                      if [ -n "$passphrase" ]; then
++                         ${if luks.reusePassphrases then ''
++                           # remember it for the next device
++                           echo -n "$passphrase" > /crypt-ramfs/passphrase
++                         '' else ''
++                           # Don't save it to ramfs. We are very paranoid
++                         ''}
++                         echo
++                         break
++                      fi
++                  fi
++              done
++              echo -n "Verifying passphrase for ${dev.device}..."
++              echo -n "$passphrase" | ${csopen} --key-file=-
++              if [ $? == 0 ]; then
++                  echo " - success"
++                  ${if luks.reusePassphrases then ''
++                    # we don't rm here because we might reuse it for the next device
++                  '' else ''
++                    rm -f /crypt-ramfs/passphrase
++                  ''}
++                  break
++              else
++                  echo " - failure"
++                  # ask for a different one
+                   rm -f /crypt-ramfs/passphrase
+-                ''}
+-                break
+-            else
+-                opened=false
+-                echo "Authentication failed!"
+-            fi
+-        done
+-
+-        [ "$opened" == false ] && die "Maximum authentication errors reached"
+-
+-        echo -n "Gathering entropy for new salt (please enter random keys to generate entropy if this blocks for long)..."
+-        for i in $(seq ${toString dev.yubikey.saltLength}); do
+-            byte="$(dd if=/dev/random bs=1 count=1 2>/dev/null | rbtohex)";
+-            new_salt="$new_salt$byte";
+-            echo -n .
+-        done;
+-        echo "ok"
+-
+-        new_iterations="$iterations"
+-        ${optionalString (dev.yubikey.iterationStep > 0) ''
+-        new_iterations="$(($new_iterations + ${toString dev.yubikey.iterationStep}))"
+-        ''}
+-
+-        new_challenge="$(echo -n $new_salt | openssl-wrap dgst -binary -sha512 | rbtohex)"
+-
+-        new_response="$(ykchalresp -${toString dev.yubikey.slot} -x $new_challenge 2>/dev/null)"
+-
+-        if [ ! -z "$k_user" ]; then
+-            new_k_luks="$(echo -n $k_user | pbkdf2-sha512 ${toString dev.yubikey.keyLength} $new_iterations $new_response | rbtohex)"
+-        else
+-            new_k_luks="$(echo | pbkdf2-sha512 ${toString dev.yubikey.keyLength} $new_iterations $new_response | rbtohex)"
+-        fi
+-
+-        echo -n "$new_k_luks" | hextorb > /crypt-ramfs/new_key
+-        echo -n "$k_luks" | hextorb | ${cschange} --key-file=- /crypt-ramfs/new_key
+-
+-        if [ $? == 0 ]; then
+-            echo -ne "$new_salt\n$new_iterations" > /crypt-storage${dev.yubikey.storage.path}
+-            sync /crypt-storage${dev.yubikey.storage.path}
+-        else
+-            echo "Warning: Could not update LUKS key, current challenge persists!"
+-        fi
+-
+-        rm -f /crypt-ramfs/new_key
+-        umount /crypt-storage
+-    }
+-
+-    open_with_hardware() {
+-        if wait_yubikey ${toString dev.yubikey.gracePeriod}; then
+-            do_open_yubikey
+-        else
+-            echo "No YubiKey found, falling back to non-YubiKey open procedure"
+-            open_normally
+-        fi
+-    }
+-    ''}
+-
+-    ${optionalString (luks.gpgSupport && (dev.gpgCard != null)) ''
+-
+-    do_open_gpg_card() {
+-        # Make all of these local to this function
+-        # to prevent their values being leaked
+-        local pin
+-        local opened
+-
+-        gpg --import /gpg-keys/${dev.device}/pubkey.asc > /dev/null 2> /dev/null
+-
+-        gpg --card-status > /dev/null 2> /dev/null
++              fi
++          done
++      }
++
++      # LUKS
++      open_normally() {
++          ${if (dev.keyFile != null) then ''
++          if wait_target "key file" ${dev.keyFile}; then
++              ${csopen} --key-file=${dev.keyFile} \
++                ${optionalString (dev.keyFileSize != null) "--keyfile-size=${toString dev.keyFileSize}"} \
++                ${optionalString (dev.keyFileOffset != null) "--keyfile-offset=${toString dev.keyFileOffset}"}
++          else
++              ${if dev.fallbackToPassword then "echo" else "die"} "${dev.keyFile} is unavailable"
++              echo " - failing back to interactive password prompt"
++              do_open_passphrase
++          fi
++          '' else ''
++          do_open_passphrase
++          ''}
++      }
++
++      ${optionalString (luks.yubikeySupport && (dev.yubikey != null)) ''
++      # YubiKey
++      rbtohex() {
++          ( od -An -vtx1 | tr -d ' \n' )
++      }
++
++      hextorb() {
++          ( tr '[:lower:]' '[:upper:]' | sed -e 's/\([0-9A-F]\{2\}\)/\\\\\\x\1/gI' | xargs printf )
++      }
++
++      do_open_yubikey() {
++          # Make all of these local to this function
++          # to prevent their values being leaked
++          local salt
++          local iterations
++          local k_user
++          local challenge
++          local response
++          local k_luks
++          local opened
++          local new_salt
++          local new_iterations
++          local new_challenge
++          local new_response
++          local new_k_luks
++
++          mount -t ${dev.yubikey.storage.fsType} ${dev.yubikey.storage.device} /crypt-storage || \
++            die "Failed to mount YubiKey salt storage device"
++
++          salt="$(cat /crypt-storage${dev.yubikey.storage.path} | sed -n 1p | tr -d '\n')"
++          iterations="$(cat /crypt-storage${dev.yubikey.storage.path} | sed -n 2p | tr -d '\n')"
++          challenge="$(echo -n $salt | openssl-wrap dgst -binary -sha512 | rbtohex)"
++          response="$(ykchalresp -${toString dev.yubikey.slot} -x $challenge 2>/dev/null)"
++
++          for try in $(seq 3); do
++              ${optionalString dev.yubikey.twoFactor ''
++              echo -n "Enter two-factor passphrase: "
++              k_user=
++              while true; do
++                  if [ -e /crypt-ramfs/passphrase ]; then
++                      echo "reused"
++                      k_user=$(cat /crypt-ramfs/passphrase)
++                      break
++                  else
++                      # Try reading it from /dev/console with a timeout
++                      IFS= read -t 1 -r k_user
++                      if [ -n "$k_user" ]; then
++                         ${if luks.reusePassphrases then ''
++                           # Remember it for the next device
++                           echo -n "$k_user" > /crypt-ramfs/passphrase
++                         '' else ''
++                           # Don't save it to ramfs. We are very paranoid
++                         ''}
++                         echo
++                         break
++                      fi
++                  fi
++              done
++              ''}
++
++              if [ ! -z "$k_user" ]; then
++                  k_luks="$(echo -n $k_user | pbkdf2-sha512 ${toString dev.yubikey.keyLength} $iterations $response | rbtohex)"
++              else
++                  k_luks="$(echo | pbkdf2-sha512 ${toString dev.yubikey.keyLength} $iterations $response | rbtohex)"
++              fi
++
++              echo -n "$k_luks" | hextorb | ${csopen} --key-file=-
++
++              if [ $? == 0 ]; then
++                  opened=true
++                  ${if luks.reusePassphrases then ''
++                    # We don't rm here because we might reuse it for the next device
++                  '' else ''
++                    rm -f /crypt-ramfs/passphrase
++                  ''}
++                  break
++              else
++                  opened=false
++                  echo "Authentication failed!"
++              fi
++          done
++
++          [ "$opened" == false ] && die "Maximum authentication errors reached"
++
++          echo -n "Gathering entropy for new salt (please enter random keys to generate entropy if this blocks for long)..."
++          for i in $(seq ${toString dev.yubikey.saltLength}); do
++              byte="$(dd if=/dev/random bs=1 count=1 2>/dev/null | rbtohex)";
++              new_salt="$new_salt$byte";
++              echo -n .
++          done;
++          echo "ok"
++
++          new_iterations="$iterations"
++          ${optionalString (dev.yubikey.iterationStep > 0) ''
++          new_iterations="$(($new_iterations + ${toString dev.yubikey.iterationStep}))"
++          ''}
++
++          new_challenge="$(echo -n $new_salt | openssl-wrap dgst -binary -sha512 | rbtohex)"
++
++          new_response="$(ykchalresp -${toString dev.yubikey.slot} -x $new_challenge 2>/dev/null)"
++
++          if [ ! -z "$k_user" ]; then
++              new_k_luks="$(echo -n $k_user | pbkdf2-sha512 ${toString dev.yubikey.keyLength} $new_iterations $new_response | rbtohex)"
++          else
++              new_k_luks="$(echo | pbkdf2-sha512 ${toString dev.yubikey.keyLength} $new_iterations $new_response | rbtohex)"
++          fi
++
++          echo -n "$new_k_luks" | hextorb > /crypt-ramfs/new_key
++          echo -n "$k_luks" | hextorb | ${cschange} --key-file=- /crypt-ramfs/new_key
++
++          if [ $? == 0 ]; then
++              echo -ne "$new_salt\n$new_iterations" > /crypt-storage${dev.yubikey.storage.path}
++              sync /crypt-storage${dev.yubikey.storage.path}
++          else
++              echo "Warning: Could not update LUKS key, current challenge persists!"
++          fi
++
++          rm -f /crypt-ramfs/new_key
++          umount /crypt-storage
++      }
++
++      open_with_hardware() {
++          if wait_yubikey ${toString dev.yubikey.gracePeriod}; then
++              do_open_yubikey
++          else
++              echo "No YubiKey found, falling back to non-YubiKey open procedure"
++              open_normally
++          fi
++      }
++      ''}
+ 
+-        for try in $(seq 3); do
+-            echo -n "PIN for GPG Card associated with device ${dev.device}: "
+-            pin=
+-            while true; do
+-                if [ -e /crypt-ramfs/passphrase ]; then
+-                    echo "reused"
+-                    pin=$(cat /crypt-ramfs/passphrase)
+-                    break
+-                else
+-                    # and try reading it from /dev/console with a timeout
+-                    IFS= read -t 1 -r pin
+-                    if [ -n "$pin" ]; then
+-                       ${if luks.reusePassphrases then ''
+-                         # remember it for the next device
+-                         echo -n "$pin" > /crypt-ramfs/passphrase
+-                       '' else ''
+-                         # Don't save it to ramfs. We are very paranoid
+-                       ''}
+-                       echo
+-                       break
+-                    fi
+-                fi
+-            done
+-            echo -n "Verifying passphrase for ${dev.device}..."
+-            echo -n "$pin" | gpg -q --batch --passphrase-fd 0 --pinentry-mode loopback -d /gpg-keys/${dev.device}/cryptkey.gpg 2> /dev/null | ${csopen} --key-file=- > /dev/null 2> /dev/null
+-            if [ $? == 0 ]; then
+-                echo " - success"
+-                ${if luks.reusePassphrases then ''
+-                  # we don't rm here because we might reuse it for the next device
+-                '' else ''
++      ${optionalString (luks.gpgSupport && (dev.gpgCard != null)) ''
++
++      do_open_gpg_card() {
++          # Make all of these local to this function
++          # to prevent their values being leaked
++          local pin
++          local opened
++
++          gpg --import /gpg-keys/${dev.device}/pubkey.asc > /dev/null 2> /dev/null
++
++          gpg --card-status > /dev/null 2> /dev/null
++
++          for try in $(seq 3); do
++              echo -n "PIN for GPG Card associated with device ${dev.device}: "
++              pin=
++              while true; do
++                  if [ -e /crypt-ramfs/passphrase ]; then
++                      echo "reused"
++                      pin=$(cat /crypt-ramfs/passphrase)
++                      break
++                  else
++                      # and try reading it from /dev/console with a timeout
++                      IFS= read -t 1 -r pin
++                      if [ -n "$pin" ]; then
++                         ${if luks.reusePassphrases then ''
++                           # remember it for the next device
++                           echo -n "$pin" > /crypt-ramfs/passphrase
++                         '' else ''
++                           # Don't save it to ramfs. We are very paranoid
++                         ''}
++                         echo
++                         break
++                      fi
++                  fi
++              done
++              echo -n "Verifying passphrase for ${dev.device}..."
++              echo -n "$pin" | gpg -q --batch --passphrase-fd 0 --pinentry-mode loopback -d /gpg-keys/${dev.device}/cryptkey.gpg 2> /dev/null | ${csopen} --key-file=- > /dev/null 2> /dev/null
++              if [ $? == 0 ]; then
++                  echo " - success"
++                  ${if luks.reusePassphrases then ''
++                    # we don't rm here because we might reuse it for the next device
++                  '' else ''
++                    rm -f /crypt-ramfs/passphrase
++                  ''}
++                  break
++              else
++                  echo " - failure"
++                  # ask for a different one
+                   rm -f /crypt-ramfs/passphrase
+-                ''}
+-                break
+-            else
+-                echo " - failure"
+-                # ask for a different one
+-                rm -f /crypt-ramfs/passphrase
+-            fi
+-        done
+-
+-        [ "$opened" == false ] && die "Maximum authentication errors reached"
+-    }
++              fi
++          done
++
++          [ "$opened" == false ] && die "Maximum authentication errors reached"
++      }
++
++      open_with_hardware() {
++          if wait_gpgcard ${toString dev.gpgCard.gracePeriod}; then
++              do_open_gpg_card
++          else
++              echo "No GPG Card found, falling back to normal open procedure"
++              open_normally
++          fi
++      }
++      ''}
+ 
+-    open_with_hardware() {
+-        if wait_gpgcard ${toString dev.gpgCard.gracePeriod}; then
+-            do_open_gpg_card
+-        else
+-            echo "No GPG Card found, falling back to normal open procedure"
++      ${optionalString (luks.fido2Support && (dev.fido2.credential != null)) ''
++
++      open_with_hardware() {
++        local passsphrase
++
++          ${if dev.fido2.passwordLess then ''
++            export passphrase=""
++          '' else ''
++            read -rsp "FIDO2 salt for ${dev.device}: " passphrase
++            echo
++          ''}
++          ${optionalString (lib.versionOlder kernelPackages.kernel.version "5.4") ''
++            echo "On systems with Linux Kernel < 5.4, it might take a while to initialize the CRNG, you might want to use linuxPackages_latest."
++            echo "Please move your mouse to create needed randomness."
++          ''}
++            echo "Waiting for your FIDO2 device..."
++            fido2luks open --pin ${dev.device} ${dev.name} ${dev.fido2.credential} --await-dev ${toString dev.fido2.gracePeriod} --salt string:$passphrase
++          if [ $? -ne 0 ]; then
++            echo "No FIDO2 key found, falling back to normal open procedure"
+             open_normally
+-        fi
+-    }
+-    ''}
+-
+-    ${optionalString (luks.fido2Support && (dev.fido2.credential != null)) ''
+-
+-    open_with_hardware() {
+-      local passsphrase
+-
+-        ${if dev.fido2.passwordLess then ''
+-          export passphrase=""
+-        '' else ''
+-          read -rsp "FIDO2 salt for ${dev.device}: " passphrase
+-          echo
+-        ''}
+-        ${optionalString (lib.versionOlder kernelPackages.kernel.version "5.4") ''
+-          echo "On systems with Linux Kernel < 5.4, it might take a while to initialize the CRNG, you might want to use linuxPackages_latest."
+-          echo "Please move your mouse to create needed randomness."
+-        ''}
+-          echo "Waiting for your FIDO2 device..."
+-          fido2luks open ${dev.device} ${dev.name} ${dev.fido2.credential} --await-dev ${toString dev.fido2.gracePeriod} --salt string:$passphrase
+-        if [ $? -ne 0 ]; then
+-          echo "No FIDO2 key found, falling back to normal open procedure"
+-          open_normally
+-        fi
+-    }
+-    ''}
++          fi
++      }
++      ''}
+ 
+-    # commands to run right before we mount our device
+-    ${dev.preOpenCommands}
++      # commands to run right before we mount our device
++      ${dev.preOpenCommands}
+ 
+-    ${if (luks.yubikeySupport && (dev.yubikey != null)) || (luks.gpgSupport && (dev.gpgCard != null)) || (luks.fido2Support && (dev.fido2.credential != null)) then ''
+-    open_with_hardware
+-    '' else ''
+-    open_normally
+-    ''}
++      ${if (luks.yubikeySupport && (dev.yubikey != null)) || (luks.gpgSupport && (dev.gpgCard != null)) || (luks.fido2Support && (dev.fido2.credential != null)) then ''
++      open_with_hardware
++      '' else ''
++      open_normally
++      ''}
+ 
+-    # commands to run right after we mounted our device
+-    ${dev.postOpenCommands}
+-  '';
++      # commands to run right after we mounted our device
++      ${dev.postOpenCommands}
++    '';
+ 
+   askPass = pkgs.writeScriptBin "cryptsetup-askpass" ''
+     #!/bin/sh
+@@ -498,9 +499,20 @@ in
+     boot.initrd.luks.cryptoModules = mkOption {
+       type = types.listOf types.str;
+       default =
+-        [ "aes" "aes_generic" "blowfish" "twofish"
+-          "serpent" "cbc" "xts" "lrw" "sha1" "sha256" "sha512"
+-          "af_alg" "algif_skcipher"
++        [
++          "aes"
++          "aes_generic"
++          "blowfish"
++          "twofish"
++          "serpent"
++          "cbc"
++          "xts"
++          "lrw"
++          "sha1"
++          "sha256"
++          "sha512"
++          "af_alg"
++          "algif_skcipher"
+         ];
+       description = ''
+         A list of cryptographic kernel modules needed to decrypt the root device(s).
+@@ -545,265 +557,267 @@ in
+       '';
+ 
+       type = with types; attrsOf (submodule (
+-        { name, ... }: { options = {
+-
+-          name = mkOption {
+-            visible = false;
+-            default = name;
+-            example = "luksroot";
+-            type = types.str;
+-            description = "Name of the unencrypted device in <filename>/dev/mapper</filename>.";
+-          };
+-
+-          device = mkOption {
+-            example = "/dev/disk/by-uuid/430e9eff-d852-4f68-aa3b-2fa3599ebe08";
+-            type = types.str;
+-            description = "Path of the underlying encrypted block device.";
+-          };
+-
+-          header = mkOption {
+-            default = null;
+-            example = "/root/header.img";
+-            type = types.nullOr types.str;
+-            description = ''
+-              The name of the file or block device that
+-              should be used as header for the encrypted device.
+-            '';
+-          };
+-
+-          keyFile = mkOption {
+-            default = null;
+-            example = "/dev/sdb1";
+-            type = types.nullOr types.str;
+-            description = ''
+-              The name of the file (can be a raw device or a partition) that
+-              should be used as the decryption key for the encrypted device. If
+-              not specified, you will be prompted for a passphrase instead.
+-            '';
+-          };
+-
+-          keyFileSize = mkOption {
+-            default = null;
+-            example = 4096;
+-            type = types.nullOr types.int;
+-            description = ''
+-              The size of the key file. Use this if only the beginning of the
+-              key file should be used as a key (often the case if a raw device
+-              or partition is used as key file). If not specified, the whole
+-              <literal>keyFile</literal> will be used decryption, instead of just
+-              the first <literal>keyFileSize</literal> bytes.
+-            '';
+-          };
+-
+-          keyFileOffset = mkOption {
+-            default = null;
+-            example = 4096;
+-            type = types.nullOr types.int;
+-            description = ''
+-              The offset of the key file. Use this in combination with
+-              <literal>keyFileSize</literal> to use part of a file as key file
+-              (often the case if a raw device or partition is used as a key file).
+-              If not specified, the key begins at the first byte of
+-              <literal>keyFile</literal>.
+-            '';
+-          };
+-
+-          # FIXME: get rid of this option.
+-          preLVM = mkOption {
+-            default = true;
+-            type = types.bool;
+-            description = "Whether the luksOpen will be attempted before LVM scan or after it.";
+-          };
+-
+-          allowDiscards = mkOption {
+-            default = false;
+-            type = types.bool;
+-            description = ''
+-              Whether to allow TRIM requests to the underlying device. This option
+-              has security implications; please read the LUKS documentation before
+-              activating it.
+-              This option is incompatible with authenticated encryption (dm-crypt
+-              stacked over dm-integrity).
+-            '';
+-          };
+-
+-          bypassWorkqueues = mkOption {
+-            default = false;
+-            type = types.bool;
+-            description = ''
+-              Whether to bypass dm-crypt's internal read and write workqueues.
+-              Enabling this should improve performance on SSDs; see
+-              <link xlink:href="https://wiki.archlinux.org/index.php/Dm-crypt/Specialties#Disable_workqueue_for_increased_solid_state_drive_(SSD)_performance">here</link>
+-              for more information. Needs Linux 5.9 or later.
+-            '';
+-          };
++        { name, ... }: {
++          options = {
++
++            name = mkOption {
++              visible = false;
++              default = name;
++              example = "luksroot";
++              type = types.str;
++              description = "Name of the unencrypted device in <filename>/dev/mapper</filename>.";
++            };
+ 
+-          fallbackToPassword = mkOption {
+-            default = false;
+-            type = types.bool;
+-            description = ''
+-              Whether to fallback to interactive passphrase prompt if the keyfile
+-              cannot be found. This will prevent unattended boot should the keyfile
+-              go missing.
+-            '';
+-          };
++            device = mkOption {
++              example = "/dev/disk/by-uuid/430e9eff-d852-4f68-aa3b-2fa3599ebe08";
++              type = types.str;
++              description = "Path of the underlying encrypted block device.";
++            };
+ 
+-          gpgCard = mkOption {
+-            default = null;
+-            description = ''
+-              The option to use this LUKS device with a GPG encrypted luks password by the GPG Smartcard.
+-              If null (the default), GPG-Smartcard will be disabled for this device.
+-            '';
+-
+-            type = with types; nullOr (submodule {
+-              options = {
+-                gracePeriod = mkOption {
+-                  default = 10;
+-                  type = types.int;
+-                  description = "Time in seconds to wait for the GPG Smartcard.";
+-                };
++            header = mkOption {
++              default = null;
++              example = "/root/header.img";
++              type = types.nullOr types.str;
++              description = ''
++                The name of the file or block device that
++                should be used as header for the encrypted device.
++              '';
++            };
+ 
+-                encryptedPass = mkOption {
+-                  type = types.path;
+-                  description = "Path to the GPG encrypted passphrase.";
+-                };
++            keyFile = mkOption {
++              default = null;
++              example = "/dev/sdb1";
++              type = types.nullOr types.str;
++              description = ''
++                The name of the file (can be a raw device or a partition) that
++                should be used as the decryption key for the encrypted device. If
++                not specified, you will be prompted for a passphrase instead.
++              '';
++            };
+ 
+-                publicKey = mkOption {
+-                  type = types.path;
+-                  description = "Path to the Public Key.";
+-                };
+-              };
+-            });
+-          };
++            keyFileSize = mkOption {
++              default = null;
++              example = 4096;
++              type = types.nullOr types.int;
++              description = ''
++                The size of the key file. Use this if only the beginning of the
++                key file should be used as a key (often the case if a raw device
++                or partition is used as key file). If not specified, the whole
++                <literal>keyFile</literal> will be used decryption, instead of just
++                the first <literal>keyFileSize</literal> bytes.
++              '';
++            };
+ 
+-          fido2 = {
+-            credential = mkOption {
++            keyFileOffset = mkOption {
+               default = null;
+-              example = "f1d00200d8dc783f7fb1e10ace8da27f8312d72692abfca2f7e4960a73f48e82e1f7571f6ebfcee9fb434f9886ccc8fcc52a6614d8d2";
+-              type = types.nullOr types.str;
+-              description = "The FIDO2 credential ID.";
++              example = 4096;
++              type = types.nullOr types.int;
++              description = ''
++                The offset of the key file. Use this in combination with
++                <literal>keyFileSize</literal> to use part of a file as key file
++                (often the case if a raw device or partition is used as a key file).
++                If not specified, the key begins at the first byte of
++                <literal>keyFile</literal>.
++              '';
+             };
+ 
+-            gracePeriod = mkOption {
+-              default = 10;
+-              type = types.int;
+-              description = "Time in seconds to wait for the FIDO2 key.";
++            # FIXME: get rid of this option.
++            preLVM = mkOption {
++              default = true;
++              type = types.bool;
++              description = "Whether the luksOpen will be attempted before LVM scan or after it.";
+             };
+ 
+-            passwordLess = mkOption {
++            allowDiscards = mkOption {
+               default = false;
+               type = types.bool;
+               description = ''
+-                Defines whatever to use an empty string as a default salt.
++                Whether to allow TRIM requests to the underlying device. This option
++                has security implications; please read the LUKS documentation before
++                activating it.
++                This option is incompatible with authenticated encryption (dm-crypt
++                stacked over dm-integrity).
++              '';
++            };
+ 
+-                Enable only when your device is PIN protected, such as <link xlink:href="https://trezor.io/">Trezor</link>.
++            bypassWorkqueues = mkOption {
++              default = false;
++              type = types.bool;
++              description = ''
++                Whether to bypass dm-crypt's internal read and write workqueues.
++                Enabling this should improve performance on SSDs; see
++                <link xlink:href="https://wiki.archlinux.org/index.php/Dm-crypt/Specialties#Disable_workqueue_for_increased_solid_state_drive_(SSD)_performance">here</link>
++                for more information. Needs Linux 5.9 or later.
+               '';
+             };
+-          };
+ 
+-          yubikey = mkOption {
+-            default = null;
+-            description = ''
+-              The options to use for this LUKS device in YubiKey-PBA.
+-              If null (the default), YubiKey-PBA will be disabled for this device.
+-            '';
+-
+-            type = with types; nullOr (submodule {
+-              options = {
+-                twoFactor = mkOption {
+-                  default = true;
+-                  type = types.bool;
+-                  description = "Whether to use a passphrase and a YubiKey (true), or only a YubiKey (false).";
+-                };
++            fallbackToPassword = mkOption {
++              default = false;
++              type = types.bool;
++              description = ''
++                Whether to fallback to interactive passphrase prompt if the keyfile
++                cannot be found. This will prevent unattended boot should the keyfile
++                go missing.
++              '';
++            };
+ 
+-                slot = mkOption {
+-                  default = 2;
+-                  type = types.int;
+-                  description = "Which slot on the YubiKey to challenge.";
+-                };
++            gpgCard = mkOption {
++              default = null;
++              description = ''
++                The option to use this LUKS device with a GPG encrypted luks password by the GPG Smartcard.
++                If null (the default), GPG-Smartcard will be disabled for this device.
++              '';
+ 
+-                saltLength = mkOption {
+-                  default = 16;
+-                  type = types.int;
+-                  description = "Length of the new salt in byte (64 is the effective maximum).";
+-                };
++              type = with types; nullOr (submodule {
++                options = {
++                  gracePeriod = mkOption {
++                    default = 10;
++                    type = types.int;
++                    description = "Time in seconds to wait for the GPG Smartcard.";
++                  };
+ 
+-                keyLength = mkOption {
+-                  default = 64;
+-                  type = types.int;
+-                  description = "Length of the LUKS slot key derived with PBKDF2 in byte.";
+-                };
++                  encryptedPass = mkOption {
++                    type = types.path;
++                    description = "Path to the GPG encrypted passphrase.";
++                  };
+ 
+-                iterationStep = mkOption {
+-                  default = 0;
+-                  type = types.int;
+-                  description = "How much the iteration count for PBKDF2 is increased at each successful authentication.";
++                  publicKey = mkOption {
++                    type = types.path;
++                    description = "Path to the Public Key.";
++                  };
+                 };
++              });
++            };
+ 
+-                gracePeriod = mkOption {
+-                  default = 10;
+-                  type = types.int;
+-                  description = "Time in seconds to wait for the YubiKey.";
+-                };
++            fido2 = {
++              credential = mkOption {
++                default = null;
++                example = "f1d00200d8dc783f7fb1e10ace8da27f8312d72692abfca2f7e4960a73f48e82e1f7571f6ebfcee9fb434f9886ccc8fcc52a6614d8d2";
++                type = types.nullOr types.str;
++                description = "The FIDO2 credential ID.";
++              };
++
++              gracePeriod = mkOption {
++                default = 10;
++                type = types.int;
++                description = "Time in seconds to wait for the FIDO2 key.";
++              };
+ 
+-                /* TODO: Add to the documentation of the current module:
++              passwordLess = mkOption {
++                default = false;
++                type = types.bool;
++                description = ''
++                  Defines whatever to use an empty string as a default salt.
+ 
+-                   Options related to the storing the salt.
+-                */
+-                storage = {
+-                  device = mkOption {
+-                    default = "/dev/sda1";
+-                    type = types.path;
+-                    description = ''
+-                      An unencrypted device that will temporarily be mounted in stage-1.
+-                      Must contain the current salt to create the challenge for this LUKS device.
+-                    '';
++                  Enable only when your device is PIN protected, such as <link xlink:href="https://trezor.io/">Trezor</link>.
++                '';
++              };
++            };
++
++            yubikey = mkOption {
++              default = null;
++              description = ''
++                The options to use for this LUKS device in YubiKey-PBA.
++                If null (the default), YubiKey-PBA will be disabled for this device.
++              '';
++
++              type = with types; nullOr (submodule {
++                options = {
++                  twoFactor = mkOption {
++                    default = true;
++                    type = types.bool;
++                    description = "Whether to use a passphrase and a YubiKey (true), or only a YubiKey (false).";
++                  };
++
++                  slot = mkOption {
++                    default = 2;
++                    type = types.int;
++                    description = "Which slot on the YubiKey to challenge.";
+                   };
+ 
+-                  fsType = mkOption {
+-                    default = "vfat";
+-                    type = types.str;
+-                    description = "The filesystem of the unencrypted device.";
++                  saltLength = mkOption {
++                    default = 16;
++                    type = types.int;
++                    description = "Length of the new salt in byte (64 is the effective maximum).";
+                   };
+ 
+-                  path = mkOption {
+-                    default = "/crypt-storage/default";
+-                    type = types.str;
+-                    description = ''
+-                      Absolute path of the salt on the unencrypted device with
+-                      that device's root directory as "/".
+-                    '';
++                  keyLength = mkOption {
++                    default = 64;
++                    type = types.int;
++                    description = "Length of the LUKS slot key derived with PBKDF2 in byte.";
++                  };
++
++                  iterationStep = mkOption {
++                    default = 0;
++                    type = types.int;
++                    description = "How much the iteration count for PBKDF2 is increased at each successful authentication.";
++                  };
++
++                  gracePeriod = mkOption {
++                    default = 10;
++                    type = types.int;
++                    description = "Time in seconds to wait for the YubiKey.";
++                  };
++
++                  /* TODO: Add to the documentation of the current module:
++
++                    Options related to the storing the salt.
++                  */
++                  storage = {
++                    device = mkOption {
++                      default = "/dev/sda1";
++                      type = types.path;
++                      description = ''
++                        An unencrypted device that will temporarily be mounted in stage-1.
++                        Must contain the current salt to create the challenge for this LUKS device.
++                      '';
++                    };
++
++                    fsType = mkOption {
++                      default = "vfat";
++                      type = types.str;
++                      description = "The filesystem of the unencrypted device.";
++                    };
++
++                    path = mkOption {
++                      default = "/crypt-storage/default";
++                      type = types.str;
++                      description = ''
++                        Absolute path of the salt on the unencrypted device with
++                        that device's root directory as "/".
++                      '';
++                    };
+                   };
+                 };
+-              };
+-            });
+-          };
++              });
++            };
+ 
+-          preOpenCommands = mkOption {
+-            type = types.lines;
+-            default = "";
+-            example = ''
+-              mkdir -p /tmp/persistent
+-              mount -t zfs rpool/safe/persistent /tmp/persistent
+-            '';
+-            description = ''
+-              Commands that should be run right before we try to mount our LUKS device.
+-              This can be useful, if the keys needed to open the drive is on another partion.
+-            '';
+-          };
++            preOpenCommands = mkOption {
++              type = types.lines;
++              default = "";
++              example = ''
++                mkdir -p /tmp/persistent
++                mount -t zfs rpool/safe/persistent /tmp/persistent
++              '';
++              description = ''
++                Commands that should be run right before we try to mount our LUKS device.
++                This can be useful, if the keys needed to open the drive is on another partion.
++              '';
++            };
+ 
+-          postOpenCommands = mkOption {
+-            type = types.lines;
+-            default = "";
+-            example = ''
+-              umount /tmp/persistent
+-            '';
+-            description = ''
+-              Commands that should be run right after we have mounted our LUKS device.
+-            '';
++            postOpenCommands = mkOption {
++              type = types.lines;
++              default = "";
++              example = ''
++                umount /tmp/persistent
++              '';
++              description = ''
++                Commands that should be run right after we have mounted our LUKS device.
++              '';
++            };
+           };
+-        };
+-      }));
++        }
++      ));
+     };
+ 
+     boot.initrd.luks.gpgSupport = mkOption {
+@@ -818,10 +832,10 @@ in
+       default = false;
+       type = types.bool;
+       description = ''
+-            Enables support for authenticating with a YubiKey on LUKS devices.
+-            See the NixOS wiki for information on how to properly setup a LUKS device
+-            and a YubiKey to work with this feature.
+-          '';
++        Enables support for authenticating with a YubiKey on LUKS devices.
++        See the NixOS wiki for information on how to properly setup a LUKS device
++        and a YubiKey to work with this feature.
++      '';
+     };
+ 
+     boot.initrd.luks.fido2Support = mkOption {
+@@ -834,37 +848,40 @@ in
+ 
+   };
+ 
+-  config = mkIf (luks.devices != {} || luks.forceLuksSupportInInitrd) {
++  config = mkIf (luks.devices != { } || luks.forceLuksSupportInInitrd) {
+ 
+     assertions =
+-      [ { assertion = !(luks.gpgSupport && luks.yubikeySupport);
+-          message = "YubiKey and GPG Card may not be used at the same time.";
+-        }
++      [{
++        assertion = !(luks.gpgSupport && luks.yubikeySupport);
++        message = "YubiKey and GPG Card may not be used at the same time.";
++      }
+ 
+-        { assertion = !(luks.gpgSupport && luks.fido2Support);
++        {
++          assertion = !(luks.gpgSupport && luks.fido2Support);
+           message = "FIDO2 and GPG Card may not be used at the same time.";
+         }
+ 
+-        { assertion = !(luks.fido2Support && luks.yubikeySupport);
++        {
++          assertion = !(luks.fido2Support && luks.yubikeySupport);
+           message = "FIDO2 and YubiKey may not be used at the same time.";
+         }
+ 
+-        { assertion = any (dev: dev.bypassWorkqueues) (attrValues luks.devices)
+-                      -> versionAtLeast kernelPackages.kernel.version "5.9";
++        {
++          assertion = any (dev: dev.bypassWorkqueues) (attrValues luks.devices)
++            -> versionAtLeast kernelPackages.kernel.version "5.9";
+           message = "boot.initrd.luks.devices.<name>.bypassWorkqueues is not supported for kernels older than 5.9";
+-        }
+-      ];
++        }];
+ 
+     # actually, sbp2 driver is the one enabling the DMA attack, but this needs to be tested
+     boot.blacklistedKernelModules = optionals luks.mitigateDMAAttacks
+-      ["firewire_ohci" "firewire_core" "firewire_sbp2"];
++      [ "firewire_ohci" "firewire_core" "firewire_sbp2" ];
+ 
+     # Some modules that may be needed for mounting anything ciphered
+     boot.initrd.availableKernelModules = [ "dm_mod" "dm_crypt" "cryptd" "input_leds" ]
+       ++ luks.cryptoModules
+       # workaround until https://marc.info/?l=linux-crypto-vger&m=148783562211457&w=4 is merged
+       # remove once 'modprobe --show-depends xts' shows ecb as a dependency
+-      ++ (if builtins.elem "xts" luks.cryptoModules then ["ecb"] else []);
++      ++ (if builtins.elem "xts" luks.cryptoModules then [ "ecb" ] else [ ]);
+ 
+     # copy the cryptsetup binary and it's dependencies
+     boot.initrd.extraUtilsCommands = ''
