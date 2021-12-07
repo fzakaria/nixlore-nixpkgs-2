@@ -1,39 +1,36 @@
-From: =?utf-8?b?TmV0aXggKEVzcGluZXQgRnJhbmPMp29pcyk=?= <dev.espinetfrancois@gmail.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeradius: fix radius user
-Date: Tue, 07 Dec 2021 07:55:46 +0000
-Message-ID: <149280.patch.9d7ce57da572@nixpkgs.nixlore.dev>
-In-Reply-To: <149280@nixpkgs.nixlore.dev>
-References: <149280@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/29] rPackages: CRAN and BioC update
+Date: Tue, 07 Dec 2021 07:56:02 +0000
+Message-ID: <149281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149280/commits/9d7ce57da5729ca67d5b3778706b37bb70a88ff8
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149281
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We now must choose either system or normal user when creating a user
----
- nixos/modules/services/networking/freeradius.nix | 2 ++
- 1 file changed, 2 insertions(+)
+CRAN & BioC update, lots of fixes. 
 
-diff --git a/nixos/modules/services/networking/freeradius.nix b/nixos/modules/services/networking/freeradius.nix
-index f3fdd576b65c..7fa3a8fa17fa 100644
---- a/nixos/modules/services/networking/freeradius.nix
-+++ b/nixos/modules/services/networking/freeradius.nix
-@@ -28,6 +28,7 @@ let
-         ProtectHome = "on";
-         Restart = "on-failure";
-         RestartSec = 2;
-+        LogsDirectory = "radius";
-     };
-   };
- 
-@@ -73,6 +74,7 @@ in
-       users.radius = {
-         /*uid = config.ids.uids.radius;*/
-         description = "Radius daemon user";
-+        isSystemUser = true;
-       };
-     };
- 
+1.3% failure rate: https://hydra.nixos.org/jobset/nixpkgs/r-updates
+
+Notable commits:
+
+- rPackages.buildRPackage: set built-timestamp to epoch
+
+This makes builds deterministic.
+
+- rPackages: disable hydra on annotations/experiments
+
+These sets of packages just fetch data: these are unlikely to fail
+and increase cache size significantly. Disabling to reduce resource
+usage on hydra.
+
+- rPackages: allow overriding of platforms
+
+As we're now building on aarch64 in addition to x86, we need a way
+to disable packages that do not work on aarch64.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149281
+base-commit: dabc9af4f0c49a160e7dcda0d9e1a6052bd39804
