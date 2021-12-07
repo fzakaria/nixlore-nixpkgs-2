@@ -1,42 +1,47 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fakeroute: change upstream
-Date: Tue, 07 Dec 2021 16:35:29 +0000
-Message-ID: <149396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fakeroute: change upstream
+Date: Tue, 07 Dec 2021 16:35:30 +0000
+Message-ID: <149396.patch.cab9136841e2@nixpkgs.nixlore.dev>
+In-Reply-To: <149396@nixpkgs.nixlore.dev>
+References: <149396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149396/commits/cab9136841e230e7d1415236ad62a31aee3ecb7e
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Original upstream has been purged, switch to a mirror.
 See https://github.com/NixOS/nixpkgs/issues/149201 for details.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149396
-base-commit: 673ad7eb36ddbc2e2e150aae1d3b7d7778090e92
+ pkgs/tools/networking/fakeroute/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/fakeroute/default.nix b/pkgs/tools/networking/fakeroute/default.nix
+index 025eef72332f..6e5fbdb13d28 100644
+--- a/pkgs/tools/networking/fakeroute/default.nix
++++ b/pkgs/tools/networking/fakeroute/default.nix
+@@ -1,14 +1,18 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fakeroute";
+   version = "0.3";
+ 
+-  src = fetchurl {
+-    url = "https://moxie.org/software/fakeroute/${pname}-${version}.tar.gz";
+-    sha256 = "1sp342rxgm1gz4mvi5vvz1knz7kn9px9s39ii3jdjp4ks7lr5c8f";
++  src = fetchFromGitHub {
++    owner = "museoa";
++    repo = "fakeroute";
++    rev = "f8cb9c0ae3abb4c0662d9e1fcac67eefeeac3963";
++    sha256 = "12dhahwlpjzv79wpdpryjihamfbh4d8cfzfw4wi1jkl0dv2d41jg";
+   };
+ 
++  sourceRoot = "source/fakeroute-0.3";
++
+   meta = with lib; {
+     description = ''
+       Makes your machine appear to be anywhere on the internet
