@@ -1,17 +1,31 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mob: 2.0.0 -> 2.1.0
-Date: Tue, 07 Dec 2021 15:58:37 +0000
-Message-ID: <149388.r825477971@nixpkgs.nixlore.dev>
-In-Reply-To: <149388@nixpkgs.nixlore.dev>
-References: <149388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.markdownify: init at 0.10.1
+Date: Tue, 07 Dec 2021 15:59:15 +0000
+Message-ID: <149376.rc764138711@nixpkgs.nixlore.dev>
+In-Reply-To: <149376.patch.bd18b7894382@nixpkgs.nixlore.dev>
+References: <149376@nixpkgs.nixlore.dev> <149376.patch.bd18b7894382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149388#pullrequestreview-825477971
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149376#discussion_r764138711
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/markdownify/default.nix b/pkgs/development/python-modules/markdownify/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    sha256 = "rvYqcGZqOvWa0SqDUtG49oZ9tR+TK7wcmBWeTCZh7dU=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ beautifulsoup4 ];
+> +
+> +  nativeBuildInputs =  [ flake8 ];
+> +
+> +  checkInputs = [ pytest ];
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+Could you please check if `pytestCheckHook` works?
+
+```suggestion
+  checkInputs = [ pytestCheckHook ];
+```
