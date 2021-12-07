@@ -1,40 +1,36 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dovecot: 2.3.17 -> 2.3.17.1
-Date: Tue, 07 Dec 2021 11:21:12 +0000
-Message-ID: <149338.patch.d0913cf400c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dovecot_pigeonhole: 0.5.17 -> 0.5.17.1
+Date: Tue, 07 Dec 2021 11:21:13 +0000
+Message-ID: <149338.patch.0475ca4a3a4f@nixpkgs.nixlore.dev>
 In-Reply-To: <149338@nixpkgs.nixlore.dev>
 References: <149338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149338/commits/d0913cf400c80d2e4b503bf27a1b5cdcfe2f4263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149338/commits/0475ca4a3a4fd8b02f742c7c247f2486936ae425
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/dovecot/default.nix | 4 ++--
+ pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index 1fe61eb6bb67..45300a8073f9 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dovecot";
--  version = "2.3.17";
-+  version = "2.3.17.1";
- 
-   nativeBuildInputs = [ perl pkg-config ];
-   buildInputs =
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
+index 6665abe96934..e209487a502c 100644
+--- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
++++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
+@@ -3,11 +3,11 @@ let
+   dovecotMajorMinor = lib.versions.majorMinor dovecot.version;
+ in stdenv.mkDerivation rec {
+   pname = "dovecot-pigeonhole";
+-  version = "0.5.17";
++  version = "0.5.17.1";
  
    src = fetchurl {
-     url = "https://dovecot.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.gz";
--    sha256 = "1y9dpn4jgzrfjibp5zrc11bdk0q843d998kxhpxkyfm2fz6i4i12";
-+    sha256 = "1f525bvpjvi4rnwqjsqaqrbdii08sqmc1v8xq03m19w1vk6cqrqw";
+     url = "https://pigeonhole.dovecot.org/releases/${dovecotMajorMinor}/dovecot-${dovecotMajorMinor}-pigeonhole-${version}.tar.gz";
+-    sha256 = "0j6ng173hh5iiqxdkxfb5v9djpn39gxdrv5ki7i22cf5cqwq47h3";
++    sha256 = "04j5z3y8yyci4ni9j9i7cy0zg1qj2sm9zfarmjcvs9vydpga7i1w";
    };
  
-   enableParallelBuilding = true;
+   buildInputs = [ dovecot openssl ];
