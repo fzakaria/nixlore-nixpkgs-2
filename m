@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rebuild issues, grub
-Date: Tue, 07 Dec 2021 04:36:42 +0000
-Message-ID: <145249.c987561560@nixpkgs.nixlore.dev>
-In-Reply-To: <145249@nixpkgs.nixlore.dev>
-References: <145249@nixpkgs.nixlore.dev>
+Subject: Re: A call for Darwin maintainers
+Date: Tue, 07 Dec 2021 11:01:21 +0000
+Message-ID: <145230.c987816105@nixpkgs.nixlore.dev>
+In-Reply-To: <145230@nixpkgs.nixlore.dev>
+References: <145230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145249#issuecomment-987561560
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-987816105
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/149244 *may* fix this because i saw similar errors in journalctl when i got  https://github.com/NixOS/nixpkgs/issues/146383
+Invited @cideM, @Steven0351, @CorbanR and @ixnij
