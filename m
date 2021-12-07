@@ -1,15 +1,24 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fnm: 1.28.1 -> 1.28.2
-Date: Tue, 07 Dec 2021 01:30:21 +0000
-Message-ID: <149156.merged.1638840621@nixpkgs.nixlore.dev>
-In-Reply-To: <149156@nixpkgs.nixlore.dev>
-References: <149156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.future-fstrings: 1.0.0 -> 1.2.0
+Date: Tue, 07 Dec 2021 01:32:21 +0000
+Message-ID: <149182.r824683781@nixpkgs.nixlore.dev>
+In-Reply-To: <149182@nixpkgs.nixlore.dev>
+References: <149182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149156
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149182#pullrequestreview-824683781
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4035066763b17c78725eed41b7a7e5bf47cefe44.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 149182 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.future-fstrings
+- python39Packages.future-fstrings
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
