@@ -1,64 +1,77 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] clojure-lsp: use buildGraalvmNativeImage
-Date: Tue, 07 Dec 2021 03:17:21 +0000
-Message-ID: <149217.patch.70d023db4938@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] clj-kondo: use buildGraalvmNativeImage
+Date: Tue, 07 Dec 2021 03:17:22 +0000
+Message-ID: <149217.patch.e9c5e523dac1@nixpkgs.nixlore.dev>
 In-Reply-To: <149217@nixpkgs.nixlore.dev>
 References: <149217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/70d023db49382aac768d992b5d432f274a2de2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/e9c5e523dac1778164bf4ddd30c742ed0bb34444
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7c632551c1f5e6430779f03e45ce0d0296e54442)
+(cherry picked from commit a277e9d457925d917f1288d3cef16665d423320e)
 ---
- .../tools/misc/clojure-lsp/default.nix        | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/development/tools/clj-kondo/default.nix | 36 +++++---------------
+ 1 file changed, 8 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-index 66166e469a80..c36f1695702d 100644
---- a/pkgs/development/tools/misc/clojure-lsp/default.nix
-+++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildGraalvmNativeImage, graalvm11-ce, babashka, fetchurl, fetchFromGitHub, clojure, writeScript }:
-+{ lib, stdenv, buildGraalvmNativeImage, babashka, fetchurl, fetchFromGitHub, clojure, writeScript }:
+diff --git a/pkgs/development/tools/clj-kondo/default.nix b/pkgs/development/tools/clj-kondo/default.nix
+index 97f41b0c8a7e..efb97513a300 100644
+--- a/pkgs/development/tools/clj-kondo/default.nix
++++ b/pkgs/development/tools/clj-kondo/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, lib, graalvm11-ce, fetchurl }:
++{ lib, buildGraalvmNativeImage, fetchurl }:
  
- buildGraalvmNativeImage rec {
-   pname = "clojure-lsp";
-@@ -16,26 +16,25 @@ buildGraalvmNativeImage rec {
-     sha256 = "sha256-k0mzibcLAspklCPE6f2qsUm9bwSvcJRgWecMBq7mpF0=";
+-stdenv.mkDerivation rec {
++buildGraalvmNativeImage rec {
+   pname = "clj-kondo";
+   version = "2021.10.19";
+ 
+@@ -9,38 +9,18 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-i0OeQPZfQPUeXC/Bs84I91IahBKK6W1mFix97s8/lVA=";
    };
  
-+  executable = "clojure-lsp";
-+
-+  # https://github.com/clojure-lsp/clojure-lsp/blob/2021.11.02-15.24.47/graalvm/native-unix-compile.sh#L18-L27
-+  DTLV_LIB_EXTRACT_DIR = "/tmp";
-+
-   extraNativeImageBuildArgs = [
--    "-H:CLibraryPath=$DTLV_LIB_EXTRACT_DIR"
-+    "-H:CLibraryPath=${DTLV_LIB_EXTRACT_DIR}"
-     "--verbose"
-     "--no-fallback"
-     "--native-image-info"
-   ];
+-  dontUnpack = true;
++  executable = "clj-kondo";
  
--  preBuild = ''
--    # https://github.com/clojure-lsp/clojure-lsp/blob/2021.11.02-15.24.47/graalvm/native-unix-compile.sh#L18-L27
--    DTLV_LIB_EXTRACT_DIR=$(mktemp -d)
--    export DTLV_LIB_EXTRACT_DIR=$DTLV_LIB_EXTRACT_DIR
+-  buildInputs = [ graalvm11-ce ];
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    # https://github.com/clj-kondo/clj-kondo/blob/v2021.10.19/script/compile#L17-L21
+-    args=("-jar" "$src"
+-          "-H:CLibraryPath=${graalvm11-ce.lib}/lib"
+-          # Required to build babashka on darwin. Do not remove.
+-          "${lib.optionalString stdenv.isDarwin "-H:-CheckToolchain"}"
+-          "-H:+ReportExceptionStackTraces"
+-          "--verbose"
+-          "--no-fallback"
+-          "-J-Xmx3g")
+-
+-     native-image ''${args[@]}
+-
+-     runHook postBuild
 -  '';
 -
-   doCheck = true;
-   checkPhase = ''
-     runHook preCheck
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp clj-kondo $out/bin/clj-kondo
+-  '';
++  extraNativeImageBuildArgs = [
++    "-H:+ReportExceptionStackTraces"
++    "--verbose"
++    "--no-fallback"
++  ];
  
-     export HOME="$(mktemp -d)"
--    ./clojure-lsp --version | fgrep -q '${version}'
--    ${babashka}/bin/bb integration-test ./clojure-lsp
-+    ./${executable} --version | fgrep -q '${version}'
-+    ${babashka}/bin/bb integration-test ./${executable}
- 
-     runHook postCheck
-   '';
+   meta = with lib; {
+     description = "A linter for Clojure code that sparks joy";
+     homepage = "https://github.com/clj-kondo/clj-kondo";
+     license = licenses.epl10;
+-    platforms = graalvm11-ce.meta.platforms;
+     maintainers = with maintainers; [ jlesquembre bandresen thiagokokada ];
+   };
+ }
