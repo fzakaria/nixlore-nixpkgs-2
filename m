@@ -1,36 +1,30 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/29] rPackages: CRAN and BioC update
-Date: Tue, 07 Dec 2021 07:56:02 +0000
-Message-ID: <149281@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/29] rPackages.HDF5Array: remove duplicate zlib dependency
+Date: Tue, 07 Dec 2021 07:56:03 +0000
+Message-ID: <149281.patch.e2c1e04a75fd@nixpkgs.nixlore.dev>
+In-Reply-To: <149281@nixpkgs.nixlore.dev>
+References: <149281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149281/commits/e2c1e04a75fd81d20b2c08686d9483b126e3a4ea
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CRAN & BioC update, lots of fixes. 
-
-1.3% failure rate: https://hydra.nixos.org/jobset/nixpkgs/r-updates
-
-Notable commits:
-
-- rPackages.buildRPackage: set built-timestamp to epoch
-
-This makes builds deterministic.
-
-- rPackages: disable hydra on annotations/experiments
-
-These sets of packages just fetch data: these are unlikely to fail
-and increase cache size significantly. Disabling to reduce resource
-usage on hydra.
-
-- rPackages: allow overriding of platforms
-
-As we're now building on aarch64 in addition to x86, we need a way
-to disable packages that do not work on aarch64.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149281
-base-commit: dabc9af4f0c49a160e7dcda0d9e1a6052bd39804
+ pkgs/development/r-modules/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index f48d41e25f2b..c697384707ed 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -309,7 +309,6 @@ let
+     gert = [ pkgs.libgit2 ];
+     haven = with pkgs; [ libiconv zlib.dev ];
+     h5vc = [ pkgs.zlib.dev ];
+-    HDF5Array = [ pkgs.zlib.dev ];
+     HiCseg = [ pkgs.gsl ];
+     imager = [ pkgs.x11 ];
+     iBMQ = [ pkgs.gsl ];
