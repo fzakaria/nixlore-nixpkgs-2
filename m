@@ -1,43 +1,37 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/switch-to-configuration: Restart systemd when system.conf is changed
-Date: Tue, 07 Dec 2021 11:46:37 +0000
-Message-ID: <149342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/switch-to-configuration: Restart systemd when system.conf is changed
+Date: Tue, 07 Dec 2021 11:46:38 +0000
+Message-ID: <149342.patch.1f41365cdacf@nixpkgs.nixlore.dev>
+In-Reply-To: <149342@nixpkgs.nixlore.dev>
+References: <149342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149342/commits/1f41365cdacf9d101e4b2a54b7f74ad637ce3f72
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-systemd doesn't apply some changes from system.conf when it's just reloaded and not restarted.
-This replaces #35036 with slightly nicer Perl and no conflicts.
-Closes #35036
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149342
-base-commit: 437c59043212720db6fdb6afc68a2316df6810e8
+ nixos/modules/system/activation/switch-to-configuration.pl | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index 9bf7a5c0d427..d3e9a97c2120 100644
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -351,8 +351,14 @@ foreach my $device (keys %$prevSwaps) {
+ 
+ # Should we have systemd re-exec itself?
+ my $prevSystemd = abs_path("/proc/1/exe") // "/unknown";
++my $prevSystemdSystemConfig = abs_path("/etc/systemd/system.conf") // "/unknown";
+ my $newSystemd = abs_path("@systemd@/lib/systemd/systemd") or die;
++my $newSystemdSystemConfig = abs_path("$out/etc/systemd/system.conf") // "/unknown";
++
+ my $restartSystemd = $prevSystemd ne $newSystemd;
++if ($prevSystemdSystemConfig ne $newSystemdSystemConfig) {
++    $restartSystemd = 1;
++}
+ 
+ 
+ sub filterUnits {
