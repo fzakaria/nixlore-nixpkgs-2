@@ -1,36 +1,21 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.paramiko: 2.8.0 -> 2.8.1
-Date: Tue, 07 Dec 2021 09:01:13 +0000
-Message-ID: <149301.patch.e3f82d660323@nixpkgs.nixlore.dev>
-In-Reply-To: <149301@nixpkgs.nixlore.dev>
-References: <149301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] systemd: 249.5 -> 249.7 & various fixes
+Date: Tue, 07 Dec 2021 09:01:14 +0000
+Message-ID: <149153.rc763774899@nixpkgs.nixlore.dev>
+In-Reply-To: <149153.patch.e2f009e5a2f3@nixpkgs.nixlore.dev>
+References: <149153@nixpkgs.nixlore.dev> <149153.patch.e2f009e5a2f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/e3f82d6603234ad9bc648be85eea6cc93db9490d
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149153#discussion_r763774899
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/paramiko/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -166,14 +166,6 @@ stdenv.mkDerivation {
+>      # all our root unit dirs if they are symlinks. This does exactly what we
+>      # need (AFAICT).
+>      ./0019-core-handle-lookup-paths-being-symlinks.patch
 
-diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
-index 86cdb73b2607..86154554b692 100644
---- a/pkgs/development/python-modules/paramiko/default.nix
-+++ b/pkgs/development/python-modules/paramiko/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage rec {
-   pname = "paramiko";
--  version = "2.8.0";
-+  version = "2.8.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e673b10ee0f1c80d46182d3af7751d033d9b573dd7054d2d0aa46be186c3c1d2";
-+    sha256 = "85b1245054e5d7592b9088cc6d08da22445417912d3a3e48138675c7a8616438";
-   };
- 
-   propagatedBuildInputs = [ bcrypt cryptography pynacl pyasn1 ];
+Minor nit: We should add a link to https://github.com/systemd/systemd/pull/20479 here, so the PR sent upstream can be found easier.
