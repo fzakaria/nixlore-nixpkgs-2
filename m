@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/ddclient: fix permission for ddclient.conf (#148179)"
-Date: Tue, 07 Dec 2021 18:48:45 +0000
-Message-ID: <149306.c988181901@nixpkgs.nixlore.dev>
-In-Reply-To: <149306@nixpkgs.nixlore.dev>
-References: <149306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.spacy-transformers: 1.1.2 -> 1.1.3
+Date: Tue, 07 Dec 2021 18:50:29 +0000
+Message-ID: <149421.merged.1638903029@nixpkgs.nixlore.dev>
+In-Reply-To: <149421@nixpkgs.nixlore.dev>
+References: <149421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149306#issuecomment-988181901
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149421
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #149428 for `release-21.11`.
+Merged into master as 9fd27b73b223ee89e393a37725351bf621a2fc51.
