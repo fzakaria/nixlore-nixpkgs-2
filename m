@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lablgl:_1.05_=E2=86=92_1.06?=
-Date: Tue, 07 Dec 2021 06:39:02 +0000
-Message-ID: <148033.c987616573@nixpkgs.nixlore.dev>
-In-Reply-To: <148033@nixpkgs.nixlore.dev>
-References: <148033@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lablgtk-extras:_disable_for_OCaml?= =?utf-8?q?_=E2=89=A5_4.13?=
+Date: Tue, 07 Dec 2021 07:49:30 +0000
+Message-ID: <148053.merged.1638863370@nixpkgs.nixlore.dev>
+In-Reply-To: <148053@nixpkgs.nixlore.dev>
+References: <148053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148033#issuecomment-987616573
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148053
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #149263 for `release-21.11`.
+Merged into master as 391ee795d0e5d6d92757c532f749bfb6d37eef6c.
