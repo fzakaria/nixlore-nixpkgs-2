@@ -1,40 +1,80 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "Mrinal Purohit" <github@mrinalpurohit.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-cloud-sdk: 365.0.1 -> 367.0.0
-Date: Tue, 07 Dec 2021 20:49:20 +0000
-Message-ID: <149453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-cloud-sdk: 365.0.1 -> 367.0.0
+Date: Tue, 07 Dec 2021 20:49:21 +0000
+Message-ID: <149453.patch.7c477094efb6@nixpkgs.nixlore.dev>
+In-Reply-To: <149453@nixpkgs.nixlore.dev>
+References: <149453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149453/commits/7c477094efb6b9a3accdc2b23ff0e99943bebbe6
 X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update. [Changelog: v367.0.0](https://cloud.google.com/sdk/docs/release-notes#36700_2021-12-14)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149453
-base-commit: aa4b242fc098feaf65553af6d8b311713ab13260
+ pkgs/tools/admin/google-cloud-sdk/data.nix  | 22 ++++++++++-----------
+ pkgs/tools/admin/google-cloud-sdk/update.sh |  2 +-
+ 2 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/admin/google-cloud-sdk/data.nix b/pkgs/tools/admin/google-cloud-sdk/data.nix
+index 0ac9e752d8ca..4c546b0631e2 100644
+--- a/pkgs/tools/admin/google-cloud-sdk/data.nix
++++ b/pkgs/tools/admin/google-cloud-sdk/data.nix
+@@ -1,32 +1,32 @@
+ # DO NOT EDIT! This file is generated automatically by update.sh
+ { }:
+ {
+-  version = "365.0.1";
++  version = "367.0.0";
+   googleCloudSdkPkgs = {
+     x86_64-linux =
+       {
+-        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-365.0.1-linux-x86_64.tar.gz";
+-        sha256 = "1c0gwc446y2r8hq8gyx9nwrma5y61nkfy5mc30jqr1kslvdkq00p";
++        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-367.0.0-linux-x86_64.tar.gz";
++        sha256 = "1zhymqk0ax8qjywwa9w3dvhia8khwkq9xaza5vnbg8arcnf8ncll";
+       };
+     x86_64-darwin =
+       {
+-        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-365.0.1-darwin-x86_64.tar.gz";
+-        sha256 = "00nrwklm2cxyzrsqa9hidljqcd5w2gbyxwhyfsjzrdmr9qks7s2a";
++        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-367.0.0-darwin-x86_64.tar.gz";
++        sha256 = "0cq22jgmsclp6gaylbh53fbwvl8hi4zswknb6kwqmadhd35a6347";
+       };
+     aarch64-linux =
+       {
+-        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-365.0.1-linux-arm.tar.gz";
+-        sha256 = "0sr8cp3pjz6i7yf2zb178r160hc2krk6qn37plhsqj16bqw8vs7v";
++        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-367.0.0-linux-arm.tar.gz";
++        sha256 = "1vmg5665m0hwy8kd4snc1hq7qk81pdmyk94ryg8zpjliwmna65iy";
+       };
+     aarch64-darwin =
+       {
+-        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-365.0.1-darwin-arm.tar.gz";
+-        sha256 = "0pkdvhlab1rsja6jz68pnkw3w4rbiv3wh3si3w0lj1kkjzjr2rb3";
++        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-367.0.0-darwin-arm.tar.gz";
++        sha256 = "00p0ww72sn4l9cjcjcml43hj0hlbmcnc1razg99fx1s88h0v928n";
+       };
+     i686-linux =
+       {
+-        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-365.0.1-linux-x86.tar.gz";
+-        sha256 = "1kqn15akwlqxybrhy4drkfsz5nj3grvmyifv8ffmv4wjc53m9www";
++        url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-367.0.0-linux-x86.tar.gz";
++        sha256 = "1pyjb53imjrfn2izyl60kasysi11virybvnsr2sn1c5d97lx1aah";
+       };
+   };
+ }
+diff --git a/pkgs/tools/admin/google-cloud-sdk/update.sh b/pkgs/tools/admin/google-cloud-sdk/update.sh
+index 07148e4e8de7..ac6bee4dfe64 100755
+--- a/pkgs/tools/admin/google-cloud-sdk/update.sh
++++ b/pkgs/tools/admin/google-cloud-sdk/update.sh
+@@ -5,7 +5,7 @@ BASE_URL="https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-clou
+ 
+ # Version of Google Cloud SDK from
+ # https://cloud.google.com/sdk/docs/release-notes
+-VERSION="365.0.1"
++VERSION="367.0.0"
+ 
+ function genMainSrc() {
+     local url="${BASE_URL}-${VERSION}-${1}-${2}.tar.gz"
