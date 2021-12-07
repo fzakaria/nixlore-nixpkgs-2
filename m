@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "d-johnston-fugro" <d-johnston-fugro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seaweedfs: 2.71 -> 2.80
-Date: Tue, 07 Dec 2021 02:55:29 +0000
-Message-ID: <149213.patch.6b01add9d616@nixpkgs.nixlore.dev>
-In-Reply-To: <149213@nixpkgs.nixlore.dev>
-References: <149213@nixpkgs.nixlore.dev>
+Subject: Re: Packing Request: grcov
+Date: Tue, 07 Dec 2021 02:56:05 +0000
+Message-ID: <149209.c987520972@nixpkgs.nixlore.dev>
+In-Reply-To: <149209@nixpkgs.nixlore.dev>
+References: <149209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149213/commits/6b01add9d6167ca32ce6ba95b2ba9a3222be2bd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149209#issuecomment-987520972
+X-GitHub-Login: d-johnston-fugro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/seaweedfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I've got it building with 
 
-diff --git a/pkgs/applications/networking/seaweedfs/default.nix b/pkgs/applications/networking/seaweedfs/default.nix
-index ed8a86bc9d3f..3d1588ea68e6 100644
---- a/pkgs/applications/networking/seaweedfs/default.nix
-+++ b/pkgs/applications/networking/seaweedfs/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "seaweedfs";
--  version = "2.71";
-+  version = "2.80";
- 
-   src = fetchFromGitHub {
-     owner = "chrislusf";
-     repo = "seaweedfs";
-     rev = version;
--    sha256 = "sha256-d4Vl+HixZy7fJ8YU1fy3b2B+F/76mm0NQmFC/PDl4SY=";
-+    sha256 = "sha256-g3Jrh4sbw1Lh3wmx3gmfzFNHQSzfQrJ4PsrYvYdDpeQ=";
-   };
- 
--  vendorSha256 = "sha256-oxrOjiRxgcJ5yzQYQvLXFPHlOHMB88FThw4OCVxFOwQ=";
-+  vendorSha256 = "sha256-QlIxkY29KzYPGGQw7NEwPRnKEPY3q32DCL1OBQNQXMY=";
- 
-   subPackages = [ "weed" ];
- 
+```nix
+# flake.nix
+{
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-21.11";
+  inputs.flake-utils.url = "github:numtide/flake-utils";
+
+  outputs = { self, flake-utils, nixpkgs }: flake-utils.lib.eachDefaultSystem (system:
+    let pkgs = nixpkgs.legacyPackages.${system}; in
+    {
+      defaultPackage = pkgs.callPackage ./package.nix { };
+    });
+}
+```
+```nix
+# package.nix
+{ lib, fetchFromGitHub, rustPlatform }: rustPlatform.buildRustPackage rec {
+  pname = "grcov";
+  version = "v0.8.2";
+  
+  doCheck = false;
+
+  src = fetchFromGitHub {
+    owner = "mozilla";
+    repo = pname;
+    rev = version;
+    sha256 = "t1Gj5u4MmXPbQ5jmO9Sstn7aXJ6Ge+AnsmmG2GiAGKE=";
+  };
+
+  cargoSha256 = "DRAUeDzNUMg0AGrqU1TdrqBZJw4A2o3YJB0MdwwzefQ=";
+
+  meta = with lib; {
+    description = "grcov collects and aggregates code coverage information for multiple source files.";
+    homepage = "https://github.com/mozilla/grcov";
+    license = licenses.mpl20;
+  };
+}
+```
+I had to disable running the tests as there's a mix of unit and integration tests, you can run the unit tests with `cargo test --lib` but I'm unsure how to override the test command in the derivation.
