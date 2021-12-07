@@ -1,34 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.linkify-it-py: 1.0.1 -> 1.0.2
-Date: Tue, 07 Dec 2021 00:53:19 +0000
-Message-ID: <149172.r824659652@nixpkgs.nixlore.dev>
-In-Reply-To: <149172@nixpkgs.nixlore.dev>
-References: <149172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] retroarch: 1.9.13.2 -> 1.9.14; libretro: unstable-2021-11-22 -> unstable-2021-12-06
+Date: Tue, 07 Dec 2021 00:53:45 +0000
+Message-ID: <149114.r824660114@nixpkgs.nixlore.dev>
+In-Reply-To: <149114@nixpkgs.nixlore.dev>
+References: <149114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149172#pullrequestreview-824659652
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149114#pullrequestreview-824660114
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+LGTM :+1:
 
-Result of nixpkgs-review pr 149172 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
-
-- python38Packages.jupytext
-- python38Packages.linkify-it-py
-- python38Packages.markdown-it-py
-- python38Packages.mdformat
-- python38Packages.mdit-py-plugins
-- python38Packages.mypy-boto3-builder
-- python39Packages.jupytext
-- python39Packages.linkify-it-py
-- python39Packages.markdown-it-py
-- python39Packages.mdformat
-- python39Packages.mdit-py-plugins
-- python39Packages.mypy-boto3-builder
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
