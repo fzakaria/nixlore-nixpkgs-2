@@ -1,39 +1,42 @@
-From: "penguwin" <penguwin@users.noreply.github.com>
+From: "Nicolas M" <penguwin@penguwin.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] charm: 0.8.6 -> 0.9.0
-Date: Tue, 07 Dec 2021 13:11:24 +0000
-Message-ID: <149361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] charm: 0.8.6 -> 0.9.0
+Date: Tue, 07 Dec 2021 13:11:25 +0000
+Message-ID: <149361.patch.d28a5d5abd16@nixpkgs.nixlore.dev>
+In-Reply-To: <149361@nixpkgs.nixlore.dev>
+References: <149361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149361/commits/d28a5d5abd16e8dfaf9dc99a32625ba1ed55a7ae
 X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149361
-base-commit: 437c59043212720db6fdb6afc68a2316df6810e8
+ pkgs/applications/misc/charm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/charm/default.nix b/pkgs/applications/misc/charm/default.nix
+index 224336dffabf..581c86b6ade1 100644
+--- a/pkgs/applications/misc/charm/default.nix
++++ b/pkgs/applications/misc/charm/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "charm";
+-  version = "0.8.6";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "charmbracelet";
+     repo = "charm";
+     rev = "v${version}";
+-    sha256 = "0mjq0yy60czsw40h5n515qmi6bbvhrddll4sn5r2q1nf9pvviqr6";
++    sha256 = "1q5c2qka4srqj82f50iwmcj2j0yw2msz5dmrx2avqppp3fyi9jz3";
+   };
+ 
+-  vendorSha256 = "1spzawnk2fslc1m14dp8lx4vpnxwz7xgm1hxbpz4bqlqz1hfd6ax";
++  vendorSha256 = "1xycgzx706kyz37z3517p98129iy7py7zdizz34k38fvfpila5q5";
+ 
+   doCheck = false;
+ 
