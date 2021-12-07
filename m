@@ -1,39 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbqn, dbqn-native: unstable-2021-10-08 -> 0.2.1
-Date: Tue, 07 Dec 2021 19:54:36 +0000
-Message-ID: <149442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbqn, dbqn-native: unstable-2021-10-08 -> 0.2.1
+Date: Tue, 07 Dec 2021 19:54:37 +0000
+Message-ID: <149442.patch.a5412446965b@nixpkgs.nixlore.dev>
+In-Reply-To: <149442@nixpkgs.nixlore.dev>
+References: <149442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149442/commits/a5412446965b99f55c2827966eb9d08114839070
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149442
-base-commit: 8c8a1a2e9f7cfe4eab6a8ab75f678f05ed9da1ff
+ pkgs/development/interpreters/bqn/dzaima-bqn/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/bqn/dzaima-bqn/default.nix b/pkgs/development/interpreters/bqn/dzaima-bqn/default.nix
+index e9b6bdf83c78..a32757fcb335 100644
+--- a/pkgs/development/interpreters/bqn/dzaima-bqn/default.nix
++++ b/pkgs/development/interpreters/bqn/dzaima-bqn/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dbqn" + lib.optionalString buildNativeImage "-native";
+-  version = "0.pre+date=2021-10-08";
++  version = "0.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dzaima";
+     repo = "BQN";
+-    rev = "0001109a1c5a420421b368c79d34b1e93bfe606e";
+-    hash = "sha256-riHHclTLkrVbtzmcz9ungAIc7kaoFHS77+SNatsfNhc=";
++    rev = "v${version}";
++    sha256 = "1kxzxz2hrd1871281s4rsi569qk314aqfmng9pkqn8gv9nqhmph0";
+   };
+ 
+   nativeBuildInputs = [
