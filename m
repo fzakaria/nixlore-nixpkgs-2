@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "d-johnston-fugro" <d-johnston-fugro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pykrakenapi: 0.2.2 -> 0.2.3
+Subject: Packing Request: grcov
 Date: Tue, 07 Dec 2021 02:40:06 +0000
-Message-ID: <149208.patch.6630b5d7a2a8@nixpkgs.nixlore.dev>
-In-Reply-To: <149208@nixpkgs.nixlore.dev>
-References: <149208@nixpkgs.nixlore.dev>
+Message-ID: <149209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149208/commits/6630b5d7a2a83f49f3e4f9d4215f718548b11e26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149209
+X-GitHub-Login: d-johnston-fugro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pykrakenapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+grcov collects and aggregates code coverage information for multiple source files. grcov processes .profraw and .gcda files which can be generated from llvm/clang or gcc. grcov also processes lcov files (for JS coverage) and JaCoCo files (for Java coverage). Linux, macOS and Windows are supported.
 
-diff --git a/pkgs/development/python-modules/pykrakenapi/default.nix b/pkgs/development/python-modules/pykrakenapi/default.nix
-index 2a569eadd82c..6c91b0c95dc0 100644
---- a/pkgs/development/python-modules/pykrakenapi/default.nix
-+++ b/pkgs/development/python-modules/pykrakenapi/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "pykrakenapi";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "dominiktraxl";
-     repo = "pykrakenapi";
-     rev = "v${version}";
--    sha256 = "047v0pkkwsd219lwc3hamdaz1nngxr2nbb7hh8n4xkyicm2axha6";
-+    sha256 = "0yvhgk5wyklwqd67hfajnd7ims79h4h89pp65xb3x5mcmdcfz4ss";
-   };
- 
-   propagatedBuildInputs = [
+This is a project initiated by Mozilla to gather code coverage results on Firefox.
+
+**Metadata**
+
+* homepage URL: https://github.com/mozilla/grcov
+* source URL: https://github.com/mozilla/grcov
+* license: MPL2
+* platforms: unix, linux, darwin,
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/149209
