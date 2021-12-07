@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libressl: add 3.3.x and remove 3.1.x
-Date: Tue, 07 Dec 2021 16:09:03 +0000
-Message-ID: <121644.closed.1638893343@nixpkgs.nixlore.dev>
-In-Reply-To: <121644@nixpkgs.nixlore.dev>
-References: <121644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dogecoin: 1.14.2 -> 1.14.3
+Date: Tue, 07 Dec 2021 18:41:41 +0000
+Message-ID: <121941.c988177149@nixpkgs.nixlore.dev>
+In-Reply-To: <121941@nixpkgs.nixlore.dev>
+References: <121941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121644
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121941#issuecomment-988177149
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This has conflicts + we're on a newer version already. Can we close this?
