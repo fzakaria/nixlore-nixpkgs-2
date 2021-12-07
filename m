@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad-autoscaler: 0.3.3 -> 0.3.4
-Date: Tue, 07 Dec 2021 19:57:22 +0000
-Message-ID: <149422.c988223748@nixpkgs.nixlore.dev>
-In-Reply-To: <149422@nixpkgs.nixlore.dev>
-References: <149422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma-mode: init at 2021-12-07
+Date: Tue, 07 Dec 2021 19:58:06 +0000
+Message-ID: <149440.c988224178@nixpkgs.nixlore.dev>
+In-Reply-To: <149440@nixpkgs.nixlore.dev>
+References: <149440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149422#issuecomment-988223748
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149440#issuecomment-988224178
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #149443 for `release-21.11`.
+oh no :(
+
+installed this from my fork already, so works... hopefully the tests don't break!
