@@ -1,15 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/acme: Disable bash tracing
-Date: Tue, 07 Dec 2021 13:19:42 +0000
-Message-ID: <147498.c987919346@nixpkgs.nixlore.dev>
+Date: Tue, 07 Dec 2021 13:33:13 +0000
+Message-ID: <147498.c987930258@nixpkgs.nixlore.dev>
 In-Reply-To: <147498@nixpkgs.nixlore.dev>
 References: <147498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147498#issuecomment-987919346
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147498#issuecomment-987930258
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good now!
+@GrahamcOfBorg test acme
