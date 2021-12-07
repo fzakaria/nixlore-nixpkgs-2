@@ -1,100 +1,78 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] libretro.mesen-s: init at unstable-2021-11-22
-Date: Tue, 07 Dec 2021 03:16:48 +0000
-Message-ID: <149217.patch.83b3c244b425@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] libretro.bsnes: init at unstable-2021-11-22
+Date: Tue, 07 Dec 2021 03:16:49 +0000
+Message-ID: <149217.patch.163b02910f42@nixpkgs.nixlore.dev>
 In-Reply-To: <149217@nixpkgs.nixlore.dev>
 References: <149217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/83b3c244b425321e2ef46b14bdcce8b64954c352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/163b02910f42f59d2bd3913f02b19ebe87e4004f
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d204860bf5e8efd81b6c7f1328a5ee633fb04cf0)
+(cherry picked from commit 2fe3827806ff9e4b9878ee01c891565aea38bf35)
 ---
- pkgs/misc/emulators/retroarch/cores.nix   | 28 +++++++++++++++++++----
- pkgs/misc/emulators/retroarch/hashes.json |  7 ++++++
+ pkgs/misc/emulators/retroarch/cores.nix   | 16 ++++++++++++++++
+ pkgs/misc/emulators/retroarch/hashes.json |  7 +++++++
  pkgs/misc/emulators/retroarch/update.py   |  1 +
- 3 files changed, 32 insertions(+), 4 deletions(-)
+ 3 files changed, 24 insertions(+)
 
 diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index 84a24e543e68..916ca1687075 100644
+index 916ca1687075..afebebbf3c06 100644
 --- a/pkgs/misc/emulators/retroarch/cores.nix
 +++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -83,13 +83,18 @@ let
-           }.${stdenv.hostPlatform.parsed.cpu.name} or stdenv.hostPlatform.parsed.cpu.name}"
-         ] ++ (args.makeFlags or [ ]);
- 
-+        coreDir = "${placeholder "out"}/lib/retroarch/cores";
-+
-         installPhase = ''
--          COREDIR="$out/lib/retroarch/cores"
-+          runHook preInstall
-+
-           mkdir -p $out/bin
--          mkdir -p $COREDIR
--          mv ${d2u args.core}_libretro${stdenv.hostPlatform.extensions.sharedLibrary} $COREDIR
-+          mkdir -p $coreDir
-+          mv ${d2u args.core}_libretro${stdenv.hostPlatform.extensions.sharedLibrary} $coreDir
-           makeWrapper ${retroarch}/bin/retroarch $out/bin/retroarch-${core} \
--            --add-flags "-L $COREDIR/${d2u core}_libretro${stdenv.hostPlatform.extensions.sharedLibrary} $@"
-+            --add-flags "-L $coreDir/${d2u core}_libretro${stdenv.hostPlatform.extensions.sharedLibrary} $@"
-+
-+          runHook postInstall
-         '';
- 
-         enableParallelBuilding = true;
-@@ -530,6 +535,21 @@ in
-     preBuild = "cd Libretro";
+@@ -230,6 +230,22 @@ in
+     license = lib.licenses.gpl2Only;
    };
  
-+  mesen-s = mkLibRetroCore {
-+    core = "mesens";
-+    src = getCoreSrc "mesen-s";
++  bsnes = mkLibRetroCore {
++    core = "bsnes";
 +    version = "unstable-2021-11-22";
-+    description = "Port of Mesen-S to libretro";
++    description = "Port of bsnes to libretro";
 +    license = lib.licenses.gpl3Only;
 +    makefile = "Makefile";
-+    preBuild = "cd Libretro";
-+    postInstall = ''
-+      # fix library name to match libretro-core-info
-+      mv $coreDir/mesens_libretro${stdenv.hostPlatform.extensions.sharedLibrary} \
-+        $coreDir/mesen-s_libretro${stdenv.hostPlatform.extensions.sharedLibrary}
-+    '';
++    # https://github.com/libretro/bsnes-libretro/issues/10
++    patches = [
++      (fetchpatch {
++        name = "added-missing-GB_VERSION-define.patch";
++        url = "https://github.com/nE0sIghT/bsnes-libretro/commit/97fd8b486f9a9046277a580b238b6673a98f7f72.patch";
++        sha256 = "sha256-gCiy6sqc9sixT6Appr5ZCfHyBE2jYhPb0KvI63nfmEc=";
++      })
++    ];
 +  };
 +
-   meteor = mkLibRetroCore {
-     core = "meteor";
-     description = "Port of Meteor to libretro";
+   bsnes-mercury = mkLibRetroCore {
+     core = "bsnes-mercury-accuracy";
+     src = getCoreSrc "bsnes-mercury";
 diff --git a/pkgs/misc/emulators/retroarch/hashes.json b/pkgs/misc/emulators/retroarch/hashes.json
-index 6269cbd01aa3..57e97c394142 100644
+index 57e97c394142..3c19ffb0603c 100644
 --- a/pkgs/misc/emulators/retroarch/hashes.json
 +++ b/pkgs/misc/emulators/retroarch/hashes.json
-@@ -286,6 +286,13 @@
-         "sha256": "9+AqZRv8lugNNa+ZZzIPJNO87J1aBUEiOggL8aYno1M=",
+@@ -90,6 +90,13 @@
+         "sha256": "ix/AyYNer1R73ZJW1reXyj7geBr3ThrqXf5Ki5yrz9A=",
          "fetchSubmodules": false
      },
-+    "mesen-s": {
++    "bsnes": {
 +        "owner": "libretro",
-+        "repo": "mesen-s",
-+        "rev": "42eb0e8ad346608dae86feb8a04833d16ad21541",
-+        "sha256": "q6zeoNiZtFy8ZYls9/E+O7o9BYTcVcmYjbJA48qiraU=",
++        "repo": "bsnes-libretro",
++        "rev": "44d97b17d06a10ae17d97a91a48e5acd10ec6db4",
++        "sha256": "VNSeTRryrX2/V38GGXTRLuDEQqDUmX2DUOHAKLxJezU=",
 +        "fetchSubmodules": false
 +    },
-     "meteor": {
+     "bsnes-mercury": {
          "owner": "libretro",
-         "repo": "meteor-libretro",
+         "repo": "bsnes-mercury",
 diff --git a/pkgs/misc/emulators/retroarch/update.py b/pkgs/misc/emulators/retroarch/update.py
-index 844a8e545955..96f6d9f1f615 100755
+index 96f6d9f1f615..062ff44c8008 100755
 --- a/pkgs/misc/emulators/retroarch/update.py
 +++ b/pkgs/misc/emulators/retroarch/update.py
-@@ -51,6 +51,7 @@ CORES = {
-     "mame2016": {"repo": "mame2016-libretro"},
-     "melonds": {"repo": "melonds"},
-     "mesen": {"repo": "mesen"},
-+    "mesen-s": {"repo": "mesen-s"},
-     "meteor": {"repo": "meteor-libretro"},
-     "mgba": {"repo": "mgba"},
-     "mupen64plus": {"repo": "mupen64plus-libretro-nx"},
+@@ -23,6 +23,7 @@ CORES = {
+     "beetle-vb": {"repo": "beetle-vb-libretro"},
+     "beetle-wswan": {"repo": "beetle-wswan-libretro"},
+     "bluemsx": {"repo": "bluemsx-libretro"},
++    "bsnes": {"repo": "bsnes-libretro"},
+     "bsnes-mercury": {"repo": "bsnes-mercury"},
+     "citra": {"repo": "citra", "fetch_submodules": True},
+     "desmume": {"repo": "desmume"},
