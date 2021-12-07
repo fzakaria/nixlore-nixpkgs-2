@@ -1,27 +1,24 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sgx-psw: init package and module
-Date: Tue, 07 Dec 2021 00:22:44 +0000
-Message-ID: <148593.rc763523914@nixpkgs.nixlore.dev>
-In-Reply-To: <148593.rc763158881@nixpkgs.nixlore.dev>
-References: <148593@nixpkgs.nixlore.dev> <148593.rc763158881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaformatter: fix for darwin apple silicon
+Date: Tue, 07 Dec 2021 01:02:21 +0000
+Message-ID: <148772.rc763545804@nixpkgs.nixlore.dev>
+In-Reply-To: <148772.rc762744571@nixpkgs.nixlore.dev>
+References: <148772@nixpkgs.nixlore.dev> <148772.rc762744571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148593#discussion_r763523914
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148772#discussion_r763545804
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/aesmd.nix b/nixos/modules/services/security/aesmd.nix
-> @@ -0,0 +1,250 @@
-> [...]
-> +    assertions = [{
-> +      assertion = !(config.boot.specialFileSystems."/dev".options ? "noexec");
-> +      message = "SGX requires exec permission for /dev";
-> +    }];
-> +
-> +    users.groups = {
-> +      "${cfg.group}" = { };
-> +      "sgx_prv" = { };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14870,7 +14870,7 @@ with pkgs;
+>    lttv = callPackage ../development/tools/misc/lttv { };
+>  
+>    luaformatter = callPackage ../development/tools/luaformatter
+> -    (lib.optionalAttrs stdenv.isDarwin {
+> +    (lib.optionalAttrs (stdenv.hostPlatform.system == "x86_64-darwin") {
+>        stdenv = overrideCC stdenv llvmPackages_9.clang;
 
-What is the right module in which to create the sgx group? I keep bringing this up because the existence or nonexistence of this group caused some problems in systemd startup in stage2 when there were differing bios settings.
+Oops, looks like that is an alias. Sorry for the noise.
