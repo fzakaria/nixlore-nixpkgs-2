@@ -1,36 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.pyTelegramBotAPI: 4.2.0 -> 4.2.1
-Date: Tue, 07 Dec 2021 09:01:31 +0000
-Message-ID: <149301.patch.9bcbde29ec15@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.pytest-check: 1.0.1 -> 1.0.4
+Date: Tue, 07 Dec 2021 09:01:32 +0000
+Message-ID: <149301.patch.37b4c7852a2f@nixpkgs.nixlore.dev>
 In-Reply-To: <149301@nixpkgs.nixlore.dev>
 References: <149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/9bcbde29ec1578b00b2005cdcad25d595be2030b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/37b4c7852a2fd806cc398c31b39d518ab661d0fc
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyTelegramBotAPI/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-check/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-index 4c1723edd8ef..996315234788 100644
---- a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-+++ b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pytest-check/default.nix b/pkgs/development/python-modules/pytest-check/default.nix
+index a77295458733..a3d86fa5e59b 100644
+--- a/pkgs/development/python-modules/pytest-check/default.nix
++++ b/pkgs/development/python-modules/pytest-check/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "pyTelegramBotAPI";
--  version = "4.2.0";
-+  version = "4.2.1";
+   pname = "pytest-check";
+-  version = "1.0.1";
++  version = "1.0.4";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "05f85dacbcf0bdf2459698bab4325f3a699d1c04bc61581627d76d075c3d5488";
-+    sha256 = "9a407fd58a406a53ae44ae8ff5f2edb4396be67bca3436523f791642d8561de3";
+     pname = "pytest_check";
+     inherit version;
+-    sha256 = "1i01i5ab06ic11na13gcacrlcs2ab6rmaii0yz0x06z5ynnljn6s";
++    sha256 = "c93eee5a98bcd28634a4ec657ab62c46d25fa384300811e5a925d9c4d98b9540";
    };
  
-   propagatedBuildInputs = [ requests ];
+   buildInputs = [ pytest ];
