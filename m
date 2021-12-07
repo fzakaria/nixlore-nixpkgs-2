@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] f1viewer: init at 2.4.0
-Date: Tue, 07 Dec 2021 21:06:31 +0000
-Message-ID: <148349.rc764361768@nixpkgs.nixlore.dev>
-In-Reply-To: <148349.rc761954132@nixpkgs.nixlore.dev>
-References: <148349@nixpkgs.nixlore.dev> <148349.rc761954132@nixpkgs.nixlore.dev>
+Subject: Re: Support both latest version and LTS version of QGis
+Date: Tue, 07 Dec 2021 21:26:39 +0000
+Message-ID: <148213.c988274258@nixpkgs.nixlore.dev>
+In-Reply-To: <148213@nixpkgs.nixlore.dev>
+References: <148213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148349#discussion_r764361768
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148213#issuecomment-988274258
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/f1viewer/default.nix b/pkgs/applications/video/f1viewer/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  };
-> +
-> +  vendorSha256 = "4pQ8NT0mh3w7naHEHh2w6Csop0uitlWClZ95VlYaPW0=";
-> +
-> +  meta = with lib; {
-> +    description = "TUI for F1TV.";
-> +    homepage = "https://github.com/SoMuchForSubtlety/f1viewer";
-> +    license = licenses.gpl3;
+@lsix I packaged qgis-3.22.1 and introduced the other fixes I described on this thread.
 
-That's just a recommendation inside the license, but the author of f1viewer didn't put such a specification anywhere.
+https://github.com/mpickering/nixpkgs/tree/wip/grass
