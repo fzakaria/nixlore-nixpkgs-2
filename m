@@ -1,40 +1,47 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Finn Behrens" <me@kloenk.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pleroma: create cookie if not existing
-Date: Tue, 07 Dec 2021 13:55:48 +0000
-Message-ID: <149368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pleroma: create cookie if not existing
+Date: Tue, 07 Dec 2021 13:55:49 +0000
+Message-ID: <149368.patch.b9cfbcafdf0c@nixpkgs.nixlore.dev>
+In-Reply-To: <149368@nixpkgs.nixlore.dev>
+References: <149368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149368/commits/b9cfbcafdf0ca9573de1cdc06137c020e70e44a8
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Elixir does not start without a cookie anymore. This creates a new cookie, so it's starts.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149368
-base-commit: 437c59043212720db6fdb6afc68a2316df6810e8
+ nixos/modules/services/networking/pleroma.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/pleroma.nix b/nixos/modules/services/networking/pleroma.nix
+index 2f32faf387ca..9b8382392c0a 100644
+--- a/nixos/modules/services/networking/pleroma.nix
++++ b/nixos/modules/services/networking/pleroma.nix
+@@ -100,6 +100,7 @@ in {
+       after = [ "network-online.target" "postgresql.service" ];
+       wantedBy = [ "multi-user.target" ];
+       restartTriggers = [ config.environment.etc."/pleroma/config.exs".source ];
++      environment.RELEASE_COOKIE = "/var/lib/pleroma/.cookie";
+       serviceConfig = {
+         User = cfg.user;
+         Group = cfg.group;
+@@ -116,8 +117,14 @@ in {
+         # has not been updated. But the no-op process is pretty fast.
+         # Better be safe than sorry migration-wise.
+         ExecStartPre =
+-          let preScript = pkgs.writers.writeBashBin "pleromaStartPre"
+-            "${cfg.package}/bin/pleroma_ctl migrate";
++          let preScript = pkgs.writers.writeBashBin "pleromaStartPre" ''
++            if [ ! -f /var/lib/pleroma/.cookie ]
++            then
++              echo "Creating cookie file"
++              dd if=/dev/urandom bs=1 count=16 | hexdump -e '16/1 "%02x"' > /var/lib/pleroma/.cookie
++            fi
++            ${cfg.package}/bin/pleroma_ctl migrate
++          '';
+           in "${preScript}/bin/pleromaStartPre";
+ 
+         ExecStart = "${cfg.package}/bin/pleroma start";
