@@ -1,21 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpeditor: init at 6.10.1
-Date: Tue, 07 Dec 2021 14:15:58 +0000
-Message-ID: <148304.r825335514@nixpkgs.nixlore.dev>
-In-Reply-To: <148304@nixpkgs.nixlore.dev>
-References: <148304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcv-rack: 1.1.6 -> 2.0.6
+Date: Tue, 07 Dec 2021 16:23:49 +0000
+Message-ID: <148479.rc764161362@nixpkgs.nixlore.dev>
+In-Reply-To: <148479.rc763460320@nixpkgs.nixlore.dev>
+References: <148479@nixpkgs.nixlore.dev> <148479.rc763460320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148304#pullrequestreview-825335514
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148479#discussion_r764161362
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+> @@ -56,34 +75,40 @@ with lib; stdenv.mkDerivation rec {
+> [...]
+>    '';
+> 
+>    enableParallelBuilding = true;
+> 
+> -  nativeBuildInputs = [ makeWrapper pkg-config ];
+> -  buildInputs = [ alsa-lib curl glew glfw gtk2-x11 jansson libjack2 libsamplerate libzip rtaudio rtmidi speex ];
+> +  nativeBuildInputs = [ makeWrapper pkg-config wrapGAppsHook ];
+> +  buildInputs = [ alsa-lib curl ghc_filesystem glew glfw gtk3-x11 jansson jq libarchive libjack2 libpulseaudio libsamplerate rtaudio rtmidi speex zstd ];
 
-Basic functionality looks good to me.
-
-https://user-images.githubusercontent.com/20080233/145044893-c1b7b226-2a20-4f0e-87ab-818e4638a04c.png
-
-Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
+I moved jq to nativeBuildInputs, good point.
