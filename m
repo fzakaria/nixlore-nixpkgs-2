@@ -1,41 +1,68 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pcsx2: 2021-10-28 -> 1.7.2105 & wayland support
-Date: Tue, 07 Dec 2021 20:16:00 +0000
-Message-ID: <149445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pcsx2: 2021-10-28 -> 1.7.2105
+Date: Tue, 07 Dec 2021 20:16:01 +0000
+Message-ID: <149445.patch.c84ac918fc8b@nixpkgs.nixlore.dev>
+In-Reply-To: <149445@nixpkgs.nixlore.dev>
+References: <149445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149445/commits/c84ac918fc8b712ad98fec017f7b36fd09cb8f7b
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-FIx PCSX2 crashing when run in a Wayland session.
-
-###### Things done
-Tested on KDE Wayland.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149445
-base-commit: 00a904f61bd9880bc388edf4ef1aa13b02767256
+ pkgs/misc/emulators/pcsx2/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/misc/emulators/pcsx2/default.nix b/pkgs/misc/emulators/pcsx2/default.nix
+index 4246240463ee..a71ae784c18c 100644
+--- a/pkgs/misc/emulators/pcsx2/default.nix
++++ b/pkgs/misc/emulators/pcsx2/default.nix
+@@ -6,6 +6,7 @@
+ , glib
+ , gtk3
+ , harfbuzz
++, lib
+ , libaio
+ , libpcap
+ , libpng
+@@ -17,23 +18,23 @@
+ , portaudio
+ , SDL2
+ , soundtouch
+-, lib, stdenv
++, stdenv
+ , udev
+ , wrapGAppsHook
+ , wxGTK
+ , zlib
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "pcsx2";
+-  version = "unstable-2021-10-28";
++  version = "1.7.2105";
+ 
+   src = fetchFromGitHub {
+     owner = "PCSX2";
+     repo = "pcsx2";
+     fetchSubmodules = true;
+-    rev = "52eab493591137d830b45337e04c75ff525a31f9";
+-    sha256 = "RhAo5Fob8G16jzb9MOAS43vwTkFzf5XupymN0dzeGJU=";
++    rev = "v${version}";
++    hash = "sha256-/A8u7oDIVs0Zmne0ebaXxOeIQbM9pr62KEH6FJR2umk=";
+   };
+ 
+   cmakeFlags = [
+@@ -68,7 +69,7 @@ stdenv.mkDerivation {
+ 
+   meta = with lib; {
+     description = "Playstation 2 emulator";
+-    longDescription= ''
++    longDescription = ''
+       PCSX2 is an open-source PlayStation 2 (AKA PS2) emulator. Its purpose
+       is to emulate the PS2 hardware, using a combination of MIPS CPU
+       Interpreters, Recompilers and a Virtual Machine which manages hardware
