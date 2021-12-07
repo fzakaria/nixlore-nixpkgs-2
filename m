@@ -1,19 +1,21 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "MasseR" <MasseR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaformatter: fix for darwin apple silicon
-Date: Tue, 07 Dec 2021 07:05:11 +0000
-Message-ID: <148772.r824849047@nixpkgs.nixlore.dev>
-In-Reply-To: <148772@nixpkgs.nixlore.dev>
-References: <148772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix the syntax error on tt-rss config file
+Date: Tue, 07 Dec 2021 07:13:13 +0000
+Message-ID: <148696.c987633533@nixpkgs.nixlore.dev>
+In-Reply-To: <148696@nixpkgs.nixlore.dev>
+References: <148696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148772#pullrequestreview-824849047
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148696#issuecomment-987633533
+X-GitHub-Login: MasseR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> When using unix authentication this generates invalid php:
+> 
+> ```
+> putenv('TTRSS_DB_PASS=' . );                                                                                                                                                            
+> ```
 
-Works for me on x86_64-darwin, and ofborg is happy on aarch64
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+How are you configuring tt-rss to get that output? Omitting the password entirely?
