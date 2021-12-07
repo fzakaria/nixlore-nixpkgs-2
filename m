@@ -1,19 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.22.3 -> 1.22.4
-Date: Tue, 07 Dec 2021 09:48:43 +0000
-Message-ID: <149303.r825030801@nixpkgs.nixlore.dev>
-In-Reply-To: <149303@nixpkgs.nixlore.dev>
-References: <149303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 14.5.1 -> 14.5.2
+Date: Tue, 07 Dec 2021 09:49:28 +0000
+Message-ID: <149305.c987749963@nixpkgs.nixlore.dev>
+In-Reply-To: <149305@nixpkgs.nixlore.dev>
+References: <149305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149303#pullrequestreview-825030801
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149305#issuecomment-987749963
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Builds, VM test passes on x86_64-linux
