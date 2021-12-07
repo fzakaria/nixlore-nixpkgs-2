@@ -1,15 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Tue, 07 Dec 2021 12:39:05 +0000
-Message-ID: <124556.c987888215@nixpkgs.nixlore.dev>
+Date: Tue, 07 Dec 2021 12:40:52 +0000
+Message-ID: <124556.c987889550@nixpkgs.nixlore.dev>
 In-Reply-To: <124556@nixpkgs.nixlore.dev>
 References: <124556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#issuecomment-987888215
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#issuecomment-987889550
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can we also directly aim towards being able to substitute `makeWrapper`? i would really like to be able to have an overlay like `final: prev: { makeWrapper = prev.makeBinaryWrapper; }` and build my systems like that.
+~@tfc `makeWrapper` is part of stdenv, so that's a big change that has to go into staging. It's more efficient to complete this work on `master` first and then create a new PR for stdenv targeting `staging`.~
+
+I was wrong.
