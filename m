@@ -1,30 +1,31 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/29] rPackages.x13binary: remove double occurance in broken list
-Date: Tue, 07 Dec 2021 07:56:29 +0000
-Message-ID: <149281.patch.bd49665b8f54@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/29] rPackages.flowClust: x86 only
+Date: Tue, 07 Dec 2021 07:56:30 +0000
+Message-ID: <149281.patch.03df8c8b88a6@nixpkgs.nixlore.dev>
 In-Reply-To: <149281@nixpkgs.nixlore.dev>
 References: <149281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149281/commits/bd49665b8f540c3db914af61c492de49e61fbeab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149281/commits/03df8c8b88a6c56dccff813ba3d52c607902c238
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/r-modules/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 32ee4eba25a6..c5b470a0f27b 100644
+index c5b470a0f27b..e1a4855f9714 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -898,7 +898,6 @@ let
-   brokenPackages = [
-     "av"
-     "NetLogoR"
--    "x13binary"
-     "valse"
-     "HierO"
-     "HIBAG"
+@@ -1295,6 +1295,8 @@ let
+     Rrdrand = old.Rrdrand.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
+     
+     RandomFieldsUtils = old.RandomFieldsUtils.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
++    
++    flowClust = old.flowClust.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
+   };
+ in
+   self
