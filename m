@@ -1,36 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.cx_Freeze: 6.8.3 -> 6.8.4
-Date: Tue, 07 Dec 2021 09:00:45 +0000
-Message-ID: <149301.patch.af4419ef5b0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.diff-cover: 5.4.0 -> 5.5.0
+Date: Tue, 07 Dec 2021 09:00:46 +0000
+Message-ID: <149301.patch.c4628d135857@nixpkgs.nixlore.dev>
 In-Reply-To: <149301@nixpkgs.nixlore.dev>
 References: <149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/af4419ef5b0e1fe38c48124338a8ac72d6aca357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/c4628d135857b1beec6354280b71d7923fc50f18
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cx_freeze/default.nix | 4 ++--
+ pkgs/development/python-modules/diff-cover/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cx_freeze/default.nix b/pkgs/development/python-modules/cx_freeze/default.nix
-index 514b53b873a9..c0ae04358719 100644
---- a/pkgs/development/python-modules/cx_freeze/default.nix
-+++ b/pkgs/development/python-modules/cx_freeze/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/diff-cover/default.nix b/pkgs/development/python-modules/diff-cover/default.nix
+index 7a9e1205979a..1751271a2221 100644
+--- a/pkgs/development/python-modules/diff-cover/default.nix
++++ b/pkgs/development/python-modules/diff-cover/default.nix
+@@ -16,13 +16,13 @@
  
  buildPythonPackage rec {
-   pname = "cx_Freeze";
--  version = "6.8.3";
-+  version = "6.8.4";
+   pname = "diff-cover";
+-  version = "5.4.0";
++  version = "5.5.0";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "05e7a2b099d4eb36e74116311b693dcc3103763aee92ef32079be0b6d4832fa0";
-+    sha256 = "aec66432bc207b699b252f9468e8cc6d61efda72269cab3a3231d6f95c0328f9";
+     pname = "diff_cover";
+     inherit version;
+-    sha256 = "sha256-4iQ9/QcXh/lW8HE6wFZWc6Y57xhAEWu2TQnIUZJNAMs=";
++    sha256 = "e2d36131c13f571d9f5c4109b9e08b71ed00757eabec0156de74e33f6ef5627f";
    };
  
-   disabled = pythonOlder "3.5";
+   propagatedBuildInputs = [
