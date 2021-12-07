@@ -1,37 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.pytest-check: 1.0.1 -> 1.0.4
-Date: Tue, 07 Dec 2021 09:01:32 +0000
-Message-ID: <149301.patch.37b4c7852a2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.pytest-django: 4.4.0 -> 4.5.1
+Date: Tue, 07 Dec 2021 09:01:33 +0000
+Message-ID: <149301.patch.d9fdc76c4e72@nixpkgs.nixlore.dev>
 In-Reply-To: <149301@nixpkgs.nixlore.dev>
 References: <149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/37b4c7852a2fd806cc398c31b39d518ab661d0fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/d9fdc76c4e72110fc1422fcf409f79052de7aa9a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-check/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-django/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-check/default.nix b/pkgs/development/python-modules/pytest-check/default.nix
-index a77295458733..a3d86fa5e59b 100644
---- a/pkgs/development/python-modules/pytest-check/default.nix
-+++ b/pkgs/development/python-modules/pytest-check/default.nix
-@@ -7,12 +7,12 @@
- 
+diff --git a/pkgs/development/python-modules/pytest-django/default.nix b/pkgs/development/python-modules/pytest-django/default.nix
+index 47cc882f548e..d3b2bc66aae4 100644
+--- a/pkgs/development/python-modules/pytest-django/default.nix
++++ b/pkgs/development/python-modules/pytest-django/default.nix
+@@ -10,11 +10,11 @@
+ }:
  buildPythonPackage rec {
-   pname = "pytest-check";
--  version = "1.0.1";
-+  version = "1.0.4";
+   pname = "pytest-django";
+-  version = "4.4.0";
++  version = "4.5.1";
  
    src = fetchPypi {
-     pname = "pytest_check";
-     inherit version;
--    sha256 = "1i01i5ab06ic11na13gcacrlcs2ab6rmaii0yz0x06z5ynnljn6s";
-+    sha256 = "c93eee5a98bcd28634a4ec657ab62c46d25fa384300811e5a925d9c4d98b9540";
+     inherit pname version;
+-    sha256 = "b5171e3798bf7e3fc5ea7072fe87324db67a4dd9f1192b037fed4cc3c1b7f455";
++    sha256 = "01fe1242e706375d7c942d206a30826bd9c0dffde99bfac627050cdc91f0d792";
    };
  
-   buildInputs = [ pytest ];
+   nativeBuildInputs = [ pytest setuptools-scm ];
