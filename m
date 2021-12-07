@@ -1,17 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "dwagenk" <dwagenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network: add gre virtual interfaces
-Date: Tue, 07 Dec 2021 19:42:13 +0000
-Message-ID: <148637.r825706272@nixpkgs.nixlore.dev>
-In-Reply-To: <148637@nixpkgs.nixlore.dev>
-References: <148637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_13.compiler-rt: fix aarch32 patch
+Date: Tue, 07 Dec 2021 19:51:07 +0000
+Message-ID: <148602.c988219820@nixpkgs.nixlore.dev>
+In-Reply-To: <148602@nixpkgs.nixlore.dev>
+References: <148602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148637#pullrequestreview-825706272
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148602#issuecomment-988219820
+X-GitHub-Login: dwagenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This solved problems I had when cross compiling a nixos config for `armv7l-hf-multiplatform`.
 
-Reviewed-by: pennae <pennae@users.noreply.github.com>
+Build runs through, I haven't tested anything on hardware though.
