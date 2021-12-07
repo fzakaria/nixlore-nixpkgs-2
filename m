@@ -1,12 +1,12 @@
 From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize: 4.4.0 -> 4.4.1
-Date: Tue, 07 Dec 2021 09:48:32 +0000
-Message-ID: <149311.r825030599@nixpkgs.nixlore.dev>
-In-Reply-To: <149311@nixpkgs.nixlore.dev>
-References: <149311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.22.3 -> 1.22.4
+Date: Tue, 07 Dec 2021 09:48:43 +0000
+Message-ID: <149303.r825030801@nixpkgs.nixlore.dev>
+In-Reply-To: <149303@nixpkgs.nixlore.dev>
+References: <149303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149311#pullrequestreview-825030599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149303#pullrequestreview-825030801
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
