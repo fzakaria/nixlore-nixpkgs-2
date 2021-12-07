@@ -1,68 +1,46 @@
 From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pcsx2: 2021-10-28 -> 1.7.2105
-Date: Tue, 07 Dec 2021 20:16:01 +0000
-Message-ID: <149445.patch.c84ac918fc8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pcsx2: build with wayland support
+Date: Tue, 07 Dec 2021 20:16:02 +0000
+Message-ID: <149445.patch.2dd0edd99ac9@nixpkgs.nixlore.dev>
 In-Reply-To: <149445@nixpkgs.nixlore.dev>
 References: <149445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149445/commits/c84ac918fc8b712ad98fec017f7b36fd09cb8f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149445/commits/2dd0edd99ac9220c4ad82e3e87a24ae354877704
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/pcsx2/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/misc/emulators/pcsx2/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/misc/emulators/pcsx2/default.nix b/pkgs/misc/emulators/pcsx2/default.nix
-index 4246240463ee..a71ae784c18c 100644
+index a71ae784c18c..2e22e7d9053a 100644
 --- a/pkgs/misc/emulators/pcsx2/default.nix
 +++ b/pkgs/misc/emulators/pcsx2/default.nix
-@@ -6,6 +6,7 @@
- , glib
- , gtk3
- , harfbuzz
-+, lib
- , libaio
- , libpcap
- , libpng
-@@ -17,23 +18,23 @@
- , portaudio
- , SDL2
- , soundtouch
--, lib, stdenv
-+, stdenv
- , udev
+@@ -23,6 +23,7 @@
  , wrapGAppsHook
  , wxGTK
  , zlib
++, wayland
  }:
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "pcsx2";
--  version = "unstable-2021-10-28";
-+  version = "1.7.2105";
+ stdenv.mkDerivation rec {
+@@ -41,6 +42,7 @@ stdenv.mkDerivation rec {
+     "-DDISABLE_ADVANCE_SIMD=TRUE"
+     "-DDISABLE_PCSX2_WRAPPER=TRUE"
+     "-DPACKAGE_MODE=TRUE"
++    "-DWAYLAND_API=TRUE"
+     "-DXDG_STD=TRUE"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "PCSX2";
-     repo = "pcsx2";
-     fetchSubmodules = true;
--    rev = "52eab493591137d830b45337e04c75ff525a31f9";
--    sha256 = "RhAo5Fob8G16jzb9MOAS43vwTkFzf5XupymN0dzeGJU=";
-+    rev = "v${version}";
-+    hash = "sha256-/A8u7oDIVs0Zmne0ebaXxOeIQbM9pr62KEH6FJR2umk=";
-   };
- 
-   cmakeFlags = [
-@@ -68,7 +69,7 @@ stdenv.mkDerivation {
- 
-   meta = with lib; {
-     description = "Playstation 2 emulator";
--    longDescription= ''
-+    longDescription = ''
-       PCSX2 is an open-source PlayStation 2 (AKA PS2) emulator. Its purpose
-       is to emulate the PS2 hardware, using a combination of MIPS CPU
-       Interpreters, Recompilers and a Virtual Machine which manages hardware
+@@ -63,6 +65,7 @@ stdenv.mkDerivation rec {
+     SDL2
+     soundtouch
+     udev
++    wayland
+     wxGTK
+     zlib
+   ];
