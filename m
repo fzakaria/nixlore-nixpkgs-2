@@ -1,17 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Mon, 06 Dec 2021 21:43:04 +0000
-Message-ID: <124556.c987260063@nixpkgs.nixlore.dev>
+Date: Tue, 07 Dec 2021 12:39:05 +0000
+Message-ID: <124556.c987888215@nixpkgs.nixlore.dev>
 In-Reply-To: <124556@nixpkgs.nixlore.dev>
 References: <124556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#issuecomment-987260063
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#issuecomment-987888215
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How would we verify that the wrapper didn't modify some unexpected environment variable?
-
-the test can start the wrapper in an empty environment, eg `env -i`
+can we also directly aim towards being able to substitute `makeWrapper`? i would really like to be able to have an overlay like `final: prev: { makeWrapper = prev.makeBinaryWrapper; }` and build my systems like that.
