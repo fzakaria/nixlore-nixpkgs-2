@@ -1,66 +1,50 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] haskellPackages: reflect hspec hackage updates
-Date: Tue, 07 Dec 2021 20:21:09 +0000
-Message-ID: <149446.patch.504c30b124d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] haskellPackages.ghcup: reflect streamly hackage update
+Date: Tue, 07 Dec 2021 20:21:10 +0000
+Message-ID: <149446.patch.124a9ddaf788@nixpkgs.nixlore.dev>
 In-Reply-To: <149446@nixpkgs.nixlore.dev>
 References: <149446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149446/commits/504c30b124d37ea7c88c14408431e4b83e4dd446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149446/commits/124a9ddaf788d18a9bac51f1ff2f9df6ad16805f
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ pkgs/development/haskell-modules/configuration-darwin.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 3a4cba643725..7002896eae69 100644
+index 7002896eae69..7e76382a7d8b 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1349,21 +1349,21 @@ self: super: {
-     resource-pool = self.hasura-resource-pool;
-     ekg-core = self.hasura-ekg-core;
-     ekg-json = self.hasura-ekg-json;
--    hspec = dontCheck self.hspec_2_9_2;
--    hspec-core = dontCheck self.hspec-core_2_9_2;
--    hspec-discover = dontCheck super.hspec-discover_2_9_2;
-+    hspec = dontCheck self.hspec_2_9_3;
-+    hspec-core = dontCheck self.hspec-core_2_9_3;
-+    hspec-discover = dontCheck super.hspec-discover_2_9_3;
-     tasty-hspec = self.tasty-hspec_1_2;
+@@ -2003,7 +2003,7 @@ EOT
+   ghcup = doJailbreak (super.ghcup.overrideScope (self: super: {
+     hspec-golden-aeson = self.hspec-golden-aeson_0_9_0_0;
+     optics = self.optics_0_4;
+-    streamly = self.streamly_0_8_1;
++    streamly = self.streamly_0_8_1_1;
+     Cabal = self.Cabal_3_6_2_0;
+     libyaml-streamly = markUnbroken super.libyaml-streamly;
    }));
-   hasura-ekg-core = doJailbreak (super.hasura-ekg-core.overrideScope (self: super: {
--    hspec = dontCheck self.hspec_2_9_2;
--    hspec-core = dontCheck self.hspec-core_2_9_2;
--    hspec-discover = dontCheck super.hspec-discover_2_9_2;
-+    hspec = dontCheck self.hspec_2_9_3;
-+    hspec-core = dontCheck self.hspec-core_2_9_3;
-+    hspec-discover = dontCheck super.hspec-discover_2_9_3;
-   }));
-   hasura-ekg-json = super.hasura-ekg-json.overrideScope (self: super: {
-     ekg-core = self.hasura-ekg-core;
--    hspec = dontCheck self.hspec_2_9_2;
--    hspec-core = dontCheck self.hspec-core_2_9_2;
--    hspec-discover = dontCheck super.hspec-discover_2_9_2;
-+    hspec = dontCheck self.hspec_2_9_3;
-+    hspec-core = dontCheck self.hspec-core_2_9_3;
-+    hspec-discover = dontCheck super.hspec-discover_2_9_3;
-   });
-   pg-client = overrideCabal (drv: {
-     librarySystemDepends = with pkgs; [ postgresql krb5.dev openssl.dev ];
-@@ -2095,9 +2095,9 @@ EOT
-   # Jailbreak isn't sufficient, but this is ok as it's a leaf package.
-   hadolint = super.hadolint.overrideScope (self: super: {
-     language-docker = self.language-docker_10_4_0;
--    hspec = dontCheck self.hspec_2_9_2;
--    hspec-core = dontCheck self.hspec-core_2_9_2;
--    hspec-discover = dontCheck self.hspec-discover_2_9_2;
-+    hspec = dontCheck self.hspec_2_9_3;
-+    hspec-core = dontCheck self.hspec-core_2_9_3;
-+    hspec-discover = dontCheck self.hspec-discover_2_9_3;
-     colourista = doJailbreak super.colourista;
-   });
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 590a6609ff6a..5248523e0cd1 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -250,11 +250,11 @@ self: super: ({
+   c2hsc = addTestToolDepends [ pkgs.gcc ] super.c2hsc;
+ 
+   # streamly depends on Cocoa starting with 0.8.0
+-  streamly_0_8_1 = overrideCabal (drv: {
++  streamly_0_8_1_1 = overrideCabal (drv: {
+     libraryFrameworkDepends = [
+       darwin.apple_sdk.frameworks.Cocoa
+     ] ++ (drv.libraryFrameworkDepends or []);
+-  }) super.streamly_0_8_1;
++  }) super.streamly_0_8_1_1;
+ 
+ } // lib.optionalAttrs pkgs.stdenv.isAarch64 {  # aarch64-darwin
  
