@@ -1,26 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.rq: 1.10 -> 1.10.1
-Date: Tue, 07 Dec 2021 17:25:28 +0000
-Message-ID: <149398.r825579856@nixpkgs.nixlore.dev>
-In-Reply-To: <149398@nixpkgs.nixlore.dev>
-References: <149398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] nixos/test-driver: more context when step finishes, give more functions nested labels
+Date: Tue, 07 Dec 2021 17:26:13 +0000
+Message-ID: <149410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149398#pullrequestreview-825579856
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149410
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #146512.
 
-LGTM
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Result of nixpkgs-review pr 149398 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- python38Packages.django-rq
-- python38Packages.rq
-- python39Packages.django-rq
-- python39Packages.rq
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149410
+base-commit: a6ffb58af517871729f6a2568260f2cc11ceeeec
