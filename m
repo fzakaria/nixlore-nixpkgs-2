@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] f1viewer: init at 2.4.0
-Date: Tue, 07 Dec 2021 23:08:27 +0000
-Message-ID: <148349.rc764429173@nixpkgs.nixlore.dev>
-In-Reply-To: <148349.rc761954132@nixpkgs.nixlore.dev>
-References: <148349@nixpkgs.nixlore.dev> <148349.rc761954132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mahotas: 1.4.11 -> 1.4.12, fix freeimage support
+Date: Tue, 07 Dec 2021 23:14:26 +0000
+Message-ID: <148496.c988331046@nixpkgs.nixlore.dev>
+In-Reply-To: <148496@nixpkgs.nixlore.dev>
+References: <148496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148349#discussion_r764429173
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148496#issuecomment-988331046
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/f1viewer/default.nix b/pkgs/applications/video/f1viewer/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  };
-> +
-> +  vendorSha256 = "4pQ8NT0mh3w7naHEHh2w6Csop0uitlWClZ95VlYaPW0=";
-> +
-> +  meta = with lib; {
-> +    description = "TUI for F1TV.";
-> +    homepage = "https://github.com/SoMuchForSubtlety/f1viewer";
-> +    license = licenses.gpl3;
+LGTM.
 
-Exactly.
+Note that https://github.com/luispedro/mahotas/issues/129 is fixed on dev upstream, but this is not part of a release yet.
