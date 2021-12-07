@@ -1,15 +1,15 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Expand support for and document systemd-cryptenroll
-Date: Sun, 05 Dec 2021 08:32:20 +0000
-Message-ID: <139433.c986187633@nixpkgs.nixlore.dev>
-In-Reply-To: <139433@nixpkgs.nixlore.dev>
-References: <139433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.django-filter: 2.4.0 -> 21.1
+Date: Tue, 07 Dec 2021 22:14:27 +0000
+Message-ID: <139380.closed.1638915267@nixpkgs.nixlore.dev>
+In-Reply-To: <139380@nixpkgs.nixlore.dev>
+References: <139380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139433#issuecomment-986187633
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139380
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, got it.
+Closed without merging.
