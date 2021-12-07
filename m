@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Cole Helbling" <cole.helbling@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-21.11] nixos/test-driver: more context when step finishes, give more functions nested labels
-Date: Tue, 07 Dec 2021 17:26:13 +0000
-Message-ID: <149410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/test-driver: more context when step finishes
+Date: Tue, 07 Dec 2021 17:26:14 +0000
+Message-ID: <149410.patch.8077f934390b@nixpkgs.nixlore.dev>
+In-Reply-To: <149410@nixpkgs.nixlore.dev>
+References: <149410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149410/commits/8077f934390b0aaeac268f75f61a6d71093c2aca
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #146512.
+When displaying the amount of time some step took, with no other
+context, it becomes nigh impossible (especially in longer tests) to see
+when specific steps finished.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit c6ee63259a744b204ef2283a931de9f4e246f238)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149410
-base-commit: a6ffb58af517871729f6a2568260f2cc11ceeeec
+ nixos/lib/test-driver/test-driver.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index adacca47abe6..75f85ab597bc 100755
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -171,7 +171,7 @@ class Logger:
+         yield
+         self.drain_log_queue()
+         toc = time.time()
+-        self.log("({:.2f} seconds)".format(toc - tic))
++        self.log("(finished: {}, in {:.2f} seconds)".format(message, toc - tic))
+ 
+         self.xml.endElement("nest")
+ 
