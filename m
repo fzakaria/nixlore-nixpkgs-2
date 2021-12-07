@@ -1,41 +1,30 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bpytop: unbreak on aarch64-darwin
-Date: Tue, 07 Dec 2021 18:15:36 +0000
-Message-ID: <149420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bpytop: unbreak on aarch64-darwin
+Date: Tue, 07 Dec 2021 18:15:37 +0000
+Message-ID: <149420.patch.46a774d37648@nixpkgs.nixlore.dev>
+In-Reply-To: <149420@nixpkgs.nixlore.dev>
+References: <149420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149420/commits/46a774d3764843ccee0ca5b1f93088ce12ecad6c
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- package is not broken on aarch64-darwin, only on x86_64-darwin
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149420
-base-commit: 97ef966bc45fa37b50dbc942419fe50896fb3666
+ pkgs/tools/system/bpytop/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/system/bpytop/default.nix b/pkgs/tools/system/bpytop/default.nix
+index f552ede91b5e..1c24537b0221 100644
+--- a/pkgs/tools/system/bpytop/default.nix
++++ b/pkgs/tools/system/bpytop/default.nix
+@@ -47,6 +47,6 @@ stdenv.mkDerivation rec {
+     platforms = with platforms; linux ++ freebsd ++ darwin;
+ 
+     # https://github.com/NixOS/nixpkgs/pull/94625#issuecomment-668509399
+-    broken = stdenv.isDarwin;
++    broken = stdenv.isDarwin && stdenv.isx86_64;
+   };
+ }
