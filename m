@@ -1,17 +1,15 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodePackages: move to nodejs-14_x, regenerate
-Date: Tue, 07 Dec 2021 22:59:49 +0000
-Message-ID: <149120.c988322592@nixpkgs.nixlore.dev>
-In-Reply-To: <149120@nixpkgs.nixlore.dev>
-References: <149120@nixpkgs.nixlore.dev>
+Subject: Re: Fontconfig broken in NixOS 21.11
+Date: Tue, 07 Dec 2021 23:00:14 +0000
+Message-ID: <149462.c988322810@nixpkgs.nixlore.dev>
+In-Reply-To: <149462@nixpkgs.nixlore.dev>
+References: <149462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149120#issuecomment-988322592
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149462#issuecomment-988322810
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, `nodePackages.svgo` doesn't build when I regenerate nodePackages with nodejs-14 either. What's the relationship here?
-
-It seems that changes to node2nix are ultimately needed so that it outputs package lock files in the format expected by Node 16. Right now it outputs the older format, so packages can only be built with 14.
+Reverting to `2.13.93` will cause even more problems (e.g. https://github.com/NixOS/nixpkgs/issues/129733), so if we really need to revert we should probably use `2.13.92` (although other stuff might get broken anyway 🤷). I no longer remember the details but I think [this](https://gitlab.freedesktop.org/fontconfig/fontconfig/-/issues/277) is the reason `2.13.93` broke a lot of things.
