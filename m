@@ -1,16 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update public-inbox to 1.8.0 and add systemd services
-Date: Thu, 02 Dec 2021 20:18:38 +0000
-Message-ID: <104457.c984969600@nixpkgs.nixlore.dev>
-In-Reply-To: <104457@nixpkgs.nixlore.dev>
-References: <104457@nixpkgs.nixlore.dev>
+Subject: Re: KDEnlive segfault on 20.09, linked with QtQuick?
+Date: Tue, 07 Dec 2021 11:43:05 +0000
+Message-ID: <104397.c987848824@nixpkgs.nixlore.dev>
+In-Reply-To: <104397@nixpkgs.nixlore.dev>
+References: <104397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457#issuecomment-984969600
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104397#issuecomment-987848824
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil, do you have a clue about why I cannot reproduce? I'm using `sandbox = true` and `sandbox-fallback = false`, am I missing something obvious?
-Aside from getting to understand the problem, do you recommend disabling that test?
+This can probably be closed cosidering that nixos 20.09 is EOL, and kdenlive doesn't segfault for me.
