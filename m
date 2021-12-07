@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "chekoopa" <chekoopa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dhallPackages.dhallDirectoryToNix: add function to turn a directory of Dhall files into Nix
-Date: Tue, 07 Dec 2021 05:25:33 +0000
-Message-ID: <144076.merged.1638854733@nixpkgs.nixlore.dev>
-In-Reply-To: <144076@nixpkgs.nixlore.dev>
-References: <144076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mycorrhiza: 1.5.0 -> 1.6.0
+Date: Tue, 07 Dec 2021 08:15:41 +0000
+Message-ID: <144476.c987674240@nixpkgs.nixlore.dev>
+In-Reply-To: <144476@nixpkgs.nixlore.dev>
+References: <144476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144076
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144476#issuecomment-987674240
+X-GitHub-Login: chekoopa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcfed07a3d30470143a2cae4c55ab952495ffe2f.
+#149289
