@@ -1,19 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchis-theme: 2021-06-25 -> 2021-12-13
-Date: Wed, 01 Dec 2021 15:22:31 +0000
-Message-ID: <141992.r820405293@nixpkgs.nixlore.dev>
-In-Reply-To: <141992@nixpkgs.nixlore.dev>
-References: <141992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix pkgsMusl.rustc build
+Date: Tue, 07 Dec 2021 09:11:58 +0000
+Message-ID: <141972.closed.1638868318@nixpkgs.nixlore.dev>
+In-Reply-To: <141972@nixpkgs.nixlore.dev>
+References: <141972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141992#pullrequestreview-820405293
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141972
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Closed without merging.
