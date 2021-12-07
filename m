@@ -1,18 +1,22 @@
-From: "matthiasdv" <matthiasdv@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jellyfin: NVENC ffmpeg fails when called by jellyfin but works as user
-Date: Mon, 06 Dec 2021 22:06:02 +0000
-Message-ID: <141298.c987276594@nixpkgs.nixlore.dev>
-In-Reply-To: <141298@nixpkgs.nixlore.dev>
-References: <141298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.idea: add m2_home and m2 variable
+Date: Tue, 07 Dec 2021 19:09:32 +0000
+Message-ID: <141142.rc764287826@nixpkgs.nixlore.dev>
+In-Reply-To: <141142.patch.cc733c14dd34@nixpkgs.nixlore.dev>
+References: <141142@nixpkgs.nixlore.dev> <141142.patch.cc733c14dd34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141298#issuecomment-987276594
-X-GitHub-Login: matthiasdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141142#discussion_r764287826
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran into this issue on my Intel Coffee Lake machine too. Can confirm the options work on Intel / VAAPI. I created an upstream issue and PR to get some eyes on this: 
+> diff --git a/pkgs/applications/editors/jetbrains/common.nix b/pkgs/applications/editors/jetbrains/common.nix
+> @@ -81,6 +81,7 @@ with stdenv; lib.makeOverridable mkDerivation rec {
+>          stdenv.cc.cc.lib libsecret e2fsprogs
+>          libnotify
+>        ] ++ extraLdPath)}" \
+> +      ${lib.concatStringsSep " " extraWrapperArgs} \
 
-https://github.com/jellyfin/jellyfin/issues/6952
-https://github.com/jellyfin/jellyfin/pull/6953
+Would you expect that those args could override PATH and LD_LIBRARY_PATH but not JDK_HOME, etc?
