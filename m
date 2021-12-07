@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpytop: unbreak on aarch64-darwin
-Date: Tue, 07 Dec 2021 19:02:25 +0000
-Message-ID: <149420.c988190609@nixpkgs.nixlore.dev>
-In-Reply-To: <149420@nixpkgs.nixlore.dev>
-References: <149420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: 1.23.2 -> 1.24.0
+Date: Tue, 07 Dec 2021 19:03:02 +0000
+Message-ID: <149378.merged.1638903782@nixpkgs.nixlore.dev>
+In-Reply-To: <149378@nixpkgs.nixlore.dev>
+References: <149378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149420#issuecomment-988190609
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149378
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #149430 for `release-21.11`.
+Merged into master as a2b52b35cbc0f47929975cebbd9ecc6d6ecc882a.
