@@ -1,165 +1,96 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] buildGraalvmNativeImage: init
-Date: Tue, 07 Dec 2021 03:17:19 +0000
-Message-ID: <149217.patch.b412d2e769fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] babashka: use buildGraalvmNativeImage
+Date: Tue, 07 Dec 2021 03:17:20 +0000
+Message-ID: <149217.patch.d31aaf3c3a86@nixpkgs.nixlore.dev>
 In-Reply-To: <149217@nixpkgs.nixlore.dev>
 References: <149217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/b412d2e769fa24cc3f29580ffe38636cacfe9612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149217/commits/d31aaf3c3a86a36897aa9718f7c874d1763962ed
 X-GitHub-Login: michzappa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now it only takes care of the single Jar <-> single Executable case.
-This will take care of the majority (all?) use cases we have in nixpkgs
-currently.
-
-(cherry picked from commit 1415e30830e9fae776cbd08a4934a4cdc66e1a02)
+(cherry picked from commit 052fb6a228ea1c573aec957b95a804ba70e41527)
 ---
- .../build-graalvm-native-image/default.nix    | 53 +++++++++++++++++++
- .../tools/misc/clojure-lsp/default.nix        | 41 ++++----------
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 63 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/build-support/build-graalvm-native-image/default.nix
+ .../interpreters/clojure/babashka.nix         | 53 ++++---------------
+ 1 file changed, 9 insertions(+), 44 deletions(-)
 
-diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
-new file mode 100644
-index 000000000000..d6c07f0d69d7
---- /dev/null
-+++ b/pkgs/build-support/build-graalvm-native-image/default.nix
-@@ -0,0 +1,53 @@
-+{ lib, stdenv, graalvmCEPackages, glibcLocales }:
-+
-+{ name ? "${args.pname}-${args.version}"
-+  # Final executable name
-+, executable
-+  # JAR used as input for GraalVM derivation, defaults to src
-+, jar ? args.src
-+, dontUnpack ? (jar == args.src)
-+  # Extra arguments to be passed to the native-image
-+, extraNativeImageBuildArgs ? [ ]
-+  # XMX size of GraalVM during build
-+, graalvmXmx ? "-J-Xmx6g"
-+  # The GraalVM to use
-+, graalvm ? graalvmCEPackages.graalvm11-ce
-+, ...
-+} @ args:
-+
-+stdenv.mkDerivation (args // {
-+  inherit dontUnpack;
-+
-+  nativeBuildInputs = (args.nativeBuildInputs or [ ]) ++ [ graalvm glibcLocales ];
-+
-+  nativeImageBuildArgs = lib.flatten ([
-+    "-jar"
-+    jar
-+    "-H:CLibraryPath=${lib.getLib graalvm}/lib"
-+    "${lib.optionalString stdenv.isDarwin "-H:-CheckToolchain"}"
-+    "-H:Name=${executable}"
-+    extraNativeImageBuildArgs
-+    graalvmXmx
-+  ]);
-+
-+  buildPhase = args.buildPhase or ''
-+    runHook preBuild
-+
-+    native-image ''${nativeImageBuildArgs[@]}
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = args.installPhase or ''
-+    runHook preInstall
-+
-+    install -Dm755 ${executable} -t $out/bin
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    platforms = lib.attrByPath [ "meta" "platforms" ] graalvm.meta.platforms args;
-+    mainProgram = lib.attrByPath [ "meta" "mainProgram" ] executable args;
-+  };
-+})
-diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-index 9128b3f190e1..66166e469a80 100644
---- a/pkgs/development/tools/misc/clojure-lsp/default.nix
-+++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
+diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
+index 85daec0d2ac9..acd7eccaadfd 100644
+--- a/pkgs/development/interpreters/clojure/babashka.nix
++++ b/pkgs/development/interpreters/clojure/babashka.nix
 @@ -1,6 +1,6 @@
--{ lib, stdenv, graalvm11-ce, babashka, fetchurl, fetchFromGitHub, clojure, writeScript }:
-+{ lib, stdenv, buildGraalvmNativeImage, graalvm11-ce, babashka, fetchurl, fetchFromGitHub, clojure, writeScript }:
+-{ lib, stdenv, fetchurl, graalvm11-ce, glibcLocales, writeScript }:
++{ lib, buildGraalvmNativeImage, fetchurl, writeScript }:
  
 -stdenv.mkDerivation rec {
 +buildGraalvmNativeImage rec {
-   pname = "clojure-lsp";
-   version = "2021.11.02-15.24.47";
+   pname = "babashka";
+   version = "0.6.5";
  
-@@ -16,39 +16,17 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-k0mzibcLAspklCPE6f2qsUm9bwSvcJRgWecMBq7mpF0=";
+@@ -9,48 +9,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-72D/HzDIxkGD4zTPE9gHf/uFtboLbNnT7CTslSlAqjc=";
    };
  
--  GRAALVM_HOME = graalvm11-ce;
--  CLOJURE_LSP_JAR = jar;
--  CLOJURE_LSP_XMX = "-J-Xmx6g";
--
--  buildInputs = [ graalvm11-ce clojure ];
--
--  buildPhase = with lib; ''
--    runHook preBuild
-+  extraNativeImageBuildArgs = [
-+    "-H:CLibraryPath=$DTLV_LIB_EXTRACT_DIR"
-+    "--verbose"
-+    "--no-fallback"
-+    "--native-image-info"
-+  ];
+-  dontUnpack = true;
++  executable = "bb";
  
-+  preBuild = ''
-     # https://github.com/clojure-lsp/clojure-lsp/blob/2021.11.02-15.24.47/graalvm/native-unix-compile.sh#L18-L27
-     DTLV_LIB_EXTRACT_DIR=$(mktemp -d)
-     export DTLV_LIB_EXTRACT_DIR=$DTLV_LIB_EXTRACT_DIR
+-  nativeBuildInputs = [ graalvm11-ce glibcLocales ];
 -
--    args=("-jar" "$CLOJURE_LSP_JAR"
--          "-H:+ReportExceptionStackTraces"
+-  LC_ALL = "en_US.UTF-8";
+-  BABASHKA_JAR = src;
+-  BABASHKA_BINARY = "bb";
+-  BABASHKA_XMX = "-J-Xmx4500m";
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    # https://github.com/babashka/babashka/blob/v0.6.2/script/compile#L41-L52
+-    args=("-jar" "$BABASHKA_JAR"
 -          "-H:CLibraryPath=${graalvm11-ce.lib}/lib"
--          "-H:CLibraryPath=$DTLV_LIB_EXTRACT_DIR"
+-          # Required to build babashka on darwin. Do not remove.
+-          "${lib.optionalString stdenv.isDarwin "-H:-CheckToolchain"}"
+-          "-H:Name=$BABASHKA_BINARY"
+-          "-H:+ReportExceptionStackTraces"
+-          # "-H:+PrintAnalysisCallTree"
+-          # "-H:+DashboardAll"
+-          # "-H:DashboardDump=reports/dump"
+-          # "-H:+DashboardPretty"
+-          # "-H:+DashboardJson"
 -          "--verbose"
 -          "--no-fallback"
 -          "--native-image-info"
--          "$CLOJURE_LSP_XMX")
+-          "$BABASHKA_XMX")
 -
--    native-image ''${args[@]}
+-     native-image ''${args[@]}
 -
--    runHook postBuild
+-     runHook postBuild
 -  '';
 -
 -  installPhase = ''
 -    runHook preInstall
 -
--    install -Dm755 ./clojure-lsp $out/bin/clojure-lsp
+-    mkdir -p $out/bin
+-    cp bb $out/bin/bb
 -
 -    runHook postInstall
-   '';
+-  '';
++  extraNativeImageBuildArgs = [
++    "-H:+ReportExceptionStackTraces"
++    "--verbose"
++    "--no-fallback"
++    "--native-image-info"
++  ];
  
-   doCheck = true;
-@@ -88,7 +66,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/clojure-lsp/clojure-lsp";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ericdallo babariviere ];
+   installCheckPhase = ''
+     $out/bin/bb --version | grep '${version}'
+@@ -102,7 +68,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/babashka/babashka";
+     changelog = "https://github.com/babashka/babashka/blob/v${version}/CHANGELOG.md";
+     license = licenses.epl10;
 -    platforms = graalvm11-ce.meta.platforms;
-     # Depends on datalevin that is x86_64 only
-     # https://github.com/juji-io/datalevin/blob/bb7d9328f4739cddea5d272b5cd6d6dcb5345da6/native/src/java/datalevin/ni/Lib.java#L86-L102
-     broken = !stdenv.isx86_64;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ff9459127f5..f46ffa4edb0c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12322,6 +12322,7 @@ with pkgs;
-     });
-   graalvm11-ce = graalvmCEPackages.graalvm11-ce;
-   graalvm17-ce = graalvmCEPackages.graalvm17-ce;
-+  buildGraalvmNativeImage = callPackage ../build-support/build-graalvm-native-image { };
- 
-   inherit (callPackages ../development/compilers/graalvm/enterprise-edition.nix { })
-     graalvm8-ee
+     maintainers = with maintainers; [
+       bandresen
+       bhougland
