@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mubeng: 0.5.2 -> 0.8.0
-Date: Tue, 07 Dec 2021 16:17:05 +0000
-Message-ID: <149390.patch.705438c3f578@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mubeng: add ldflags for correct version
+Date: Tue, 07 Dec 2021 16:17:06 +0000
+Message-ID: <149390.patch.ec1bbf4bd95a@nixpkgs.nixlore.dev>
 In-Reply-To: <149390@nixpkgs.nixlore.dev>
 References: <149390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149390/commits/705438c3f578e3267d7c2f29891b64a26bdb10d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149390/commits/ec1bbf4bd95a0384a9a8fe92fcdb7d2d97ef1aa1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/mubeng/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/mubeng/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/tools/networking/mubeng/default.nix b/pkgs/tools/networking/mubeng/default.nix
-index 2c560cffb07b..bede1036a1be 100644
+index bede1036a1be..750461b708e8 100644
 --- a/pkgs/tools/networking/mubeng/default.nix
 +++ b/pkgs/tools/networking/mubeng/default.nix
-@@ -5,16 +5,16 @@
+@@ -16,6 +16,8 @@ buildGoModule rec {
  
- buildGoModule rec {
-   pname = "mubeng";
--  version = "0.5.2";
-+  version = "0.8.0";
+   vendorSha256 = "sha256-sAcDyGNOSm+BnsYyrR2x1vkGo6ZEykhkF7L9lzPrD+o=";
  
-   src = fetchFromGitHub {
-     owner = "kitabisa";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-jwBDa/TfXrD+f0q4nyQkpi52Jwl1XWZrMd3fPowNzgA=";
-+    sha256 = "sha256-ckTIHtS7lUUP1Ozt+6O0CAyl3JrcXFqiBC6c+Uc7lwA=";
-   };
- 
--  vendorSha256 = "sha256-/K1kBuxGEDUCBC7PiSpQRv1NEvTKwN+vNg2rz7pg838=";
-+  vendorSha256 = "sha256-sAcDyGNOSm+BnsYyrR2x1vkGo6ZEykhkF7L9lzPrD+o=";
- 
++  ldflags = [ "-s" "-w" "-X ktbs.dev/mubeng/common.Version=${version}" ];
++
    meta = with lib; {
      description = "Proxy checker and IP rotator";
+     homepage = "https://github.com/kitabisa/mubeng";
