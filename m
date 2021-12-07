@@ -1,17 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.pynetbox: 6.2.0 -> 6.3.0
-Date: Tue, 07 Dec 2021 14:42:20 +0000
-Message-ID: <149324.c987989505@nixpkgs.nixlore.dev>
-In-Reply-To: <149324@nixpkgs.nixlore.dev>
-References: <149324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libunwind: cross-fixes
+Date: Tue, 07 Dec 2021 14:45:16 +0000
+Message-ID: <149100.rc764064177@nixpkgs.nixlore.dev>
+In-Reply-To: <149100.rc763696519@nixpkgs.nixlore.dev>
+References: <149100@nixpkgs.nixlore.dev> <149100.rc763696519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149324#issuecomment-987989505
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149100#discussion_r764064177
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/148942.
+> diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
+> @@ -19,7 +19,9 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> -  postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
+> +  postPatch = if stdenv.cc.isClang then ''
 
-cc @ryantm
+Seems though: https://clang.llvm.org/docs/Toolchain.html#libunwind-nongnu-org
