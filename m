@@ -1,36 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.metakernel: 0.28.1 -> 0.28.2
-Date: Tue, 07 Dec 2021 09:01:06 +0000
-Message-ID: <149301.patch.632434af780c@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.mlflow: 1.21.0 -> 1.22.0
+Date: Tue, 07 Dec 2021 09:01:07 +0000
+Message-ID: <149301.patch.e01dff9bd9f6@nixpkgs.nixlore.dev>
 In-Reply-To: <149301@nixpkgs.nixlore.dev>
 References: <149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/632434af780cd585b90f8849b75e99811ffa8ae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/e01dff9bd9f6be86622ae0abbf207468ad35e43e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/metakernel/default.nix | 4 ++--
+ pkgs/development/python-modules/mlflow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/metakernel/default.nix b/pkgs/development/python-modules/metakernel/default.nix
-index b07f68401e25..f94ddb12ac5d 100644
---- a/pkgs/development/python-modules/metakernel/default.nix
-+++ b/pkgs/development/python-modules/metakernel/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+index 255c9039ae97..8039bdb1547b 100644
+--- a/pkgs/development/python-modules/mlflow/default.nix
++++ b/pkgs/development/python-modules/mlflow/default.nix
+@@ -24,12 +24,12 @@
  
  buildPythonPackage rec {
-   pname = "metakernel";
--  version = "0.28.1";
-+  version = "0.28.2";
+   pname = "mlflow";
+-  version = "1.21.0";
++  version = "1.22.0";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3b57eb7b3b332614dcba1fa53c8cc1253dbccf962b111517ea16cbecce9a11d5";
-+    sha256 = "8811a4497444495639ef000902f4c6e8a7e2c57da1d47a8a24bcc9083548b389";
+-    sha256 = "5524a371f19c66a18e7ebe9b1085a77f63a6ae514271e487428f28187d79fc8f";
++    sha256 = "f680390715e436ae38cf7056ec91030fc9eb67cc631226f28ff9504fbe395add";
    };
  
-   propagatedBuildInputs = [ ipykernel ];
+   # run into https://stackoverflow.com/questions/51203641/attributeerror-module-alembic-context-has-no-attribute-config
