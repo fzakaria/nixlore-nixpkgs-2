@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.flask-appbuilder: 3.3.3 -> 3.4.0
-Date: Tue, 07 Dec 2021 00:53:12 +0000
-Message-ID: <149171.r824659600@nixpkgs.nixlore.dev>
-In-Reply-To: <149171@nixpkgs.nixlore.dev>
-References: <149171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.linkify-it-py: 1.0.1 -> 1.0.2
+Date: Tue, 07 Dec 2021 00:53:19 +0000
+Message-ID: <149172.r824659652@nixpkgs.nixlore.dev>
+In-Reply-To: <149172@nixpkgs.nixlore.dev>
+References: <149172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149171#pullrequestreview-824659600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149172#pullrequestreview-824659652
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,19 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 149171 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+Result of nixpkgs-review pr 149172 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
 
-- apache-airflow (python39Packages.apache-airflow)
-- python38Packages.apache-airflow
-- python38Packages.flask-appbuilder
-- python39Packages.flask-appbuilder
+- python38Packages.jupytext
+- python38Packages.linkify-it-py
+- python38Packages.markdown-it-py
+- python38Packages.mdformat
+- python38Packages.mdit-py-plugins
+- python38Packages.mypy-boto3-builder
+- python39Packages.jupytext
+- python39Packages.linkify-it-py
+- python39Packages.markdown-it-py
+- python39Packages.mdformat
+- python39Packages.mdit-py-plugins
+- python39Packages.mypy-boto3-builder
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
