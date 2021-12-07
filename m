@@ -1,22 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "j0xaf" <j0xaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: Type some more options
-Date: Tue, 07 Dec 2021 19:34:18 +0000
-Message-ID: <149415.rc764303870@nixpkgs.nixlore.dev>
-In-Reply-To: <149415@nixpkgs.nixlore.dev>
-References: <149415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fits-cloudctl: 0.10.3 -> 0.10.4
+Date: Tue, 07 Dec 2021 19:35:09 +0000
+Message-ID: <149142.r825700077@nixpkgs.nixlore.dev>
+In-Reply-To: <149142@nixpkgs.nixlore.dev>
+References: <149142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149415#discussion_r764303870
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149142#pullrequestreview-825700077
+X-GitHub-Login: j0xaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
-> @@ -247,6 +247,7 @@ let
->  
->        children = mkOption {
->          default = {};
-> +        type = types.attrsOf types.unspecified;
+Approved.
 
-this one is unnecesssary, L206 sets the type to something meaningful
+Reviewed-by: j0xaf <j0xaf@users.noreply.github.com>
