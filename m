@@ -1,39 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.pkuseg: disable for python39
-Date: Tue, 07 Dec 2021 09:02:09 +0000
-Message-ID: <149301.patch.2afc6ef0503b@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Packages.pytelegrambotapi: add implicit dependency
+Date: Tue, 07 Dec 2021 09:02:10 +0000
+Message-ID: <149301.patch.bca377b4e57b@nixpkgs.nixlore.dev>
 In-Reply-To: <149301@nixpkgs.nixlore.dev>
 References: <149301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/2afc6ef0503b3993937a2cdf48401d39502cefbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301/commits/bca377b4e57bb4556dcc9d19b3f8a846ff5cf8f4
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pkuseg/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pyTelegramBotAPI/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pkuseg/default.nix b/pkgs/development/python-modules/pkuseg/default.nix
-index d59fe56203aa..474d66dafc63 100644
---- a/pkgs/development/python-modules/pkuseg/default.nix
-+++ b/pkgs/development/python-modules/pkuseg/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , isPy3k
-+, pythonAtLeast
- , cython
- , numpy
- }:
-@@ -10,7 +11,7 @@ buildPythonPackage rec {
-   pname = "pkuseg";
-   version = "0.0.25";
+diff --git a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
+index 996315234788..38077ec3e028 100644
+--- a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
++++ b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, requests }:
++{ lib, buildPythonPackage, fetchPypi, aiohttp, requests }:
  
--  disabled = !isPy3k;
-+  disabled = !isPy3k || pythonAtLeast "3.9";
+ buildPythonPackage rec {
+   pname = "pyTelegramBotAPI";
+@@ -9,7 +9,7 @@ buildPythonPackage rec {
+     sha256 = "9a407fd58a406a53ae44ae8ff5f2edb4396be67bca3436523f791642d8561de3";
+   };
  
-   src = fetchPypi {
-     inherit pname version;
+-  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [ aiohttp requests ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/eternnoir/pyTelegramBotAPI";
