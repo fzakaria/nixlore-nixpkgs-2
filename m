@@ -1,27 +1,17 @@
-From: "jpagex" <jpagex@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elm-test-rs: init at 2.0
-Date: Wed, 08 Dec 2021 10:46:44 +0000
-Message-ID: <149586.rc764750954@nixpkgs.nixlore.dev>
-In-Reply-To: <149586.rc764741098@nixpkgs.nixlore.dev>
-References: <149586@nixpkgs.nixlore.dev> <149586.rc764741098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: enable nested virtualization
+Date: Wed, 08 Dec 2021 10:48:18 +0000
+Message-ID: <149594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149586#discussion_r764750954
-X-GitHub-Login: jpagex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149594
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/elm-test-rs.nix b/pkgs/development/compilers/elm/packages/elm-test-rs.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  version = "2.0";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/mpizenberg/elm-test-rs/archive/v${version}.tar.gz";
-> +    sha256 = "sha256:1manr42w613r9vyji7pxx5gb08jcgkdxv29qqylrqlwxa8d5dcid";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config ];
+cc @zupo @mschwaig
 
-I removed it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149594
+base-commit: 2a512fa1be4516cf4131ec392ec5ac3d84e80dbf
