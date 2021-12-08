@@ -1,22 +1,29 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: 2.6.2 -> 2.6.2.1
-Date: Wed, 08 Dec 2021 16:29:02 +0000
-Message-ID: <149653.c988970267@nixpkgs.nixlore.dev>
-In-Reply-To: <149653@nixpkgs.nixlore.dev>
-References: <149653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: 94.0.2 -> 95.0
+Date: Wed, 08 Dec 2021 16:29:09 +0000
+Message-ID: <149590.rc765026702@nixpkgs.nixlore.dev>
+In-Reply-To: <149590.rc764757250@nixpkgs.nixlore.dev>
+References: <149590@nixpkgs.nixlore.dev> <149590.rc764757250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149653#issuecomment-988970267
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149590#discussion_r765026702
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For the record, Agda fails with segfault during linking on m1 Mac. I suppose it always failed this way, and this PR wasn't intended to change that.
-> 
-> ```
->        > Linking dist/build/agda/agda ...
->        > /nix/store/bp55vzlmcyqcx9n08pkzslvks10zybwc-clang-wrapper-11.1.0/bin/ld: line 256: 58415 Segmentation fault: 11  /nix/store/3fl5z9yfnz08kjb4cnhw2w8a2zsm5qim-cctools-binutils-darwin-949.0.1/bin/ld ${extraBefore+"${extraBefore[@]}"} ${params+"${params[@]}"} ${extraAfter+"${extraAfter[@]}"}
-> ```
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -297,6 +292,7 @@ buildStdenv.mkDerivation ({
+>    ++ lib.optionals enableDebugSymbols [ "--disable-strip" "--disable-install-strip" ]
+>  
+>    ++ lib.optional enableOfficialBranding "--enable-official-branding"
+> +  ++ lib.optional (lib.versionAtLeast version "95") "--without-wasm-sandboxed-libraries"
 
-That sounds bad :( do we know this already? I can't find an issue related to this.
+I tried updating it and building it using `llvmPackages_13.stdenv` but then  I got 
+
+```
+clang-13: error: invalid thread model 'single' in '-mthread-model single' for this target
+clang-13: error: invalid thread model 'single' in '-mthread-model single' for this target
+clang-13: error: invalid thread model 'single' in '-mthread-model single' for this target
+make: *** [Makefile:440: startup_files] Error 1
+```
