@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] profile-cleaner: 2.42 -> 2.44
-Date: Wed, 08 Dec 2021 04:19:54 +0000
-Message-ID: <149512.patch.92eb421af04c@nixpkgs.nixlore.dev>
-In-Reply-To: <149512@nixpkgs.nixlore.dev>
-References: <149512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtutilities: 6.5.1 -> 6.5.2
+Date: Wed, 08 Dec 2021 04:27:10 +0000
+Message-ID: <149259.merged.1638937630@nixpkgs.nixlore.dev>
+In-Reply-To: <149259@nixpkgs.nixlore.dev>
+References: <149259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149512/commits/92eb421af04c7a8d1220b43ba86ea0494f7f7412
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149259
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/profile-cleaner/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/profile-cleaner/default.nix b/pkgs/tools/misc/profile-cleaner/default.nix
-index 0a50ff49f653..6680fbde2ad0 100644
---- a/pkgs/tools/misc/profile-cleaner/default.nix
-+++ b/pkgs/tools/misc/profile-cleaner/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, makeWrapper, parallel, sqlite, bc, file }:
- 
- stdenv.mkDerivation rec {
--  version = "2.42";
-+  version = "2.44";
-   pname = "profile-cleaner";
- 
-   src = fetchFromGitHub {
-     owner = "graysky2";
-     repo = "profile-cleaner";
-     rev = "v${version}";
--    sha256 = "1d94lp91i4y896vyc7fc3ysha700cwzsdjmmmwlm6h2zp652c73y";
-+    sha256 = "sha256-OkrZb8skglczJEjwJSZINELeStdsILQO4GfZ1uLSnQY=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Merged into master as 6165c7c4de61f59c9cd13487ef12e29ee29c0098.
