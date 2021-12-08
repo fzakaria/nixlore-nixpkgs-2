@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ddclient.service no longer accepts configFile
-Date: Wed, 08 Dec 2021 21:17:26 +0000
-Message-ID: <149519.c989203110@nixpkgs.nixlore.dev>
-In-Reply-To: <149519@nixpkgs.nixlore.dev>
-References: <149519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ocrmypdf: 13.0.0 -> 13.1.0
+Date: Wed, 08 Dec 2021 21:29:05 +0000
+Message-ID: <149436.merged.1638998945@nixpkgs.nixlore.dev>
+In-Reply-To: <149436@nixpkgs.nixlore.dev>
+References: <149436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149519#issuecomment-989203110
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149436
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `configFile` has been copied to `/run` and used from there since ages ago: https://github.com/NixOS/nixpkgs/commit/642c8a8d8dae5047d5020578d36558a3dea465ce
+Merged into master as 7ff4406f493c1b5c9062663ebe0d213d8f57f9d1.
