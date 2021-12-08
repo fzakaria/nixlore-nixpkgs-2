@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostree: 2021.4 -> 2021.6
-Date: Wed, 08 Dec 2021 21:46:36 +0000
-Message-ID: <149473.merged.1638999996@nixpkgs.nixlore.dev>
-In-Reply-To: <149473@nixpkgs.nixlore.dev>
-References: <149473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dave: init
+Date: Wed, 08 Dec 2021 21:47:01 +0000
+Message-ID: <149102.c989222245@nixpkgs.nixlore.dev>
+In-Reply-To: <149102@nixpkgs.nixlore.dev>
+References: <149102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149473
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149102#issuecomment-989222245
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f8e90094f15cdabf33b5b393ffbfeea79caec70.
+Opened an issue re:`syslog.target` at #149721
