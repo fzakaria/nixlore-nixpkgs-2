@@ -1,17 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: Type all limit options
-Date: Wed, 08 Dec 2021 22:59:20 +0000
-Message-ID: <149412.r827041432@nixpkgs.nixlore.dev>
-In-Reply-To: <149412@nixpkgs.nixlore.dev>
-References: <149412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.0.250 -> 0.0.260
+Date: Wed, 08 Dec 2021 23:08:16 +0000
+Message-ID: <149154.r827048176@nixpkgs.nixlore.dev>
+In-Reply-To: <149154@nixpkgs.nixlore.dev>
+References: <149154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149412#pullrequestreview-827041432
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149154#pullrequestreview-827048176
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs a bit more docs, or pointers to upstream documentation. I don't really understand much from just reading the descriptions.
+Approved.
 
-Also, I'm a bit worried about all the `enums` - are we sure that list is static enough?
+Seems to still work, and the diff LGTM!
+
+Reviewed-by: aaronjanse <aaronjanse@users.noreply.github.com>
