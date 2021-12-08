@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfsec: 0.61.3 -> 0.63.1
-Date: Wed, 08 Dec 2021 06:10:57 +0000
-Message-ID: <149472.merged.1638943857@nixpkgs.nixlore.dev>
-In-Reply-To: <149472@nixpkgs.nixlore.dev>
-References: <149472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages: move to nodejs-14_x, regenerate
+Date: Wed, 08 Dec 2021 06:11:09 +0000
+Message-ID: <149120.c988529312@nixpkgs.nixlore.dev>
+In-Reply-To: <149120@nixpkgs.nixlore.dev>
+References: <149120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149472
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149120#issuecomment-988529312
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8e5ed92e587e837ec7548d61e01d2fa163584c5.
+> > Please cherry-pick into this PR.
+> 
+> The build is already broken on master, so it would be better to create a separate PR.
+
+Does it? I checked 5753b8915228b2e09e41743fe12a942c7ccce70f and `vscode-extensions.matklad.rust-analyzer` is even available from cache.
