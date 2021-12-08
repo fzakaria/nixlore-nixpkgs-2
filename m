@@ -1,15 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 5.31.1 -> 5.33.2
-Date: Wed, 08 Dec 2021 19:23:58 +0000
-Message-ID: <148795.merged.1638991438@nixpkgs.nixlore.dev>
-In-Reply-To: <148795@nixpkgs.nixlore.dev>
-References: <148795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] treewide: more defaultText for options
+Date: Wed, 08 Dec 2021 20:16:11 +0000
+Message-ID: <148785.rc765214205@nixpkgs.nixlore.dev>
+In-Reply-To: <148785.patch.1060fefae3a3@nixpkgs.nixlore.dev>
+References: <148785@nixpkgs.nixlore.dev> <148785.patch.1060fefae3a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148795
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785#discussion_r765214205
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2694a1cb37f9d040674c9d5a8b9091e8a33d25e2.
+> diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+> @@ -493,6 +498,7 @@ in {
+>            revokedDir = mkOption {
+>              type = types.path;
+>              default = "${config.baseDirectory}/revoked";
+> +            defaultText = literalExpression ''"''${baseDirectory}/revoked"'';
+
+The above patch would e.g. allow this:
+```suggestion
+            defaultText = literalExpression ''"''${${options.baseDirectory}}/revoked"'';
+```
+This will then show as
+```
+"${services.neo4j.ssl.policies.<name>.baseDirectory}/revoked"
+```
