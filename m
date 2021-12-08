@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.elasticsearch: 7.15.2 -> 7.16.0
-Date: Wed, 08 Dec 2021 08:59:09 +0000
-Message-ID: <149567.patch.9f941faeb94f@nixpkgs.nixlore.dev>
-In-Reply-To: <149567@nixpkgs.nixlore.dev>
-References: <149567@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/72] staging-next: 21.11 iteration 3 - 2021-12-08
+Date: Wed, 08 Dec 2021 09:01:37 +0000
+Message-ID: <149568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149567/commits/9f941faeb94f68ac6577c6ab3143661ed98ab4d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elasticsearch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Documentation here: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch
 
-diff --git a/pkgs/development/python-modules/elasticsearch/default.nix b/pkgs/development/python-modules/elasticsearch/default.nix
-index ae5d14aa4883..678c2ce6329e 100644
---- a/pkgs/development/python-modules/elasticsearch/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch/default.nix
-@@ -12,11 +12,11 @@ buildPythonPackage (rec {
-   # there's a clear path forward. See
-   # https://github.com/elastic/elasticsearch-py/issues/1639 for more
-   # info.
--  version = "7.15.2";
-+  version = "7.16.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "436f871848a5020bf9b47495812b229b59bd0c5d7e40adbd5e3c89896b311704";
-+    sha256 = "d7f8665715ad80e3e99e42388bcc49c1b06162f72acfa1f8febe2baf5570b0ed";
-   };
- 
-   # Check is disabled because running them destroy the content of the local cluster!
+https://hydra.nixos.org/job/nixpkgs/staging-next-21.11/unstable#tabs-constituents
+
+Previous staging-next PR: https://github.com/NixOS/nixpkgs/pull/146259
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149568
+base-commit: b5f75cbc8d586606c1a10f82acf2457529c559e7
