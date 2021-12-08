@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jpagex" <jpagex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php74Packages.composer: 2.1.9 -> 2.1.14
-Date: Wed, 08 Dec 2021 11:04:26 +0000
-Message-ID: <149599.patch.0782984c0593@nixpkgs.nixlore.dev>
-In-Reply-To: <149599@nixpkgs.nixlore.dev>
-References: <149599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elm-test-rs: init at 2.0
+Date: Wed, 08 Dec 2021 11:05:55 +0000
+Message-ID: <149586.c988714787@nixpkgs.nixlore.dev>
+In-Reply-To: <149586@nixpkgs.nixlore.dev>
+References: <149586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149599/commits/0782984c0593939330fe14c6fd1f70105742ddfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149586#issuecomment-988714787
+X-GitHub-Login: jpagex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/composer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index 2ae6ec055476..c2e88bd20303 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -1,14 +1,14 @@
- { mkDerivation, fetchurl, makeWrapper, unzip, lib, php }:
- let
-   pname = "composer";
--  version = "2.1.9";
-+  version = "2.1.14";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://getcomposer.org/download/${version}/composer.phar";
--    sha256 = "1fj8sq21qdsdidj5zh8s3c12pmf9nkmj36igmmixc5vc2h7bf02d";
-+    sha256 = "sha256-1EqQRSD5qqdm6LSwXS2admrZpvA/oaSFGCJKrXAwYaQ=";
-   };
- 
-   dontUnpack = true;
+
+
+
+> @jpagex can you please split this PR into two separate commits as:
+> 
+>     * first commit adding you to the maintainer list
+> 
+>     * second commit `elm-test-rs: init at 2.0`
+> 
+> 
+> this will be required for committers to accept the PR. Other than that I don't have further comments. The binary builds correctly on my system (nixos x86_64).
+
+Yes, I'll do that!
