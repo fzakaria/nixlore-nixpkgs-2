@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsidplayfp: 2.3.0 -> 2.3.1
-Date: Wed, 08 Dec 2021 11:28:15 +0000
-Message-ID: <149604.patch.4e0f65ce17ed@nixpkgs.nixlore.dev>
-In-Reply-To: <149604@nixpkgs.nixlore.dev>
-References: <149604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php74Packages.composer: 2.1.9 -> 2.1.14
+Date: Wed, 08 Dec 2021 11:30:10 +0000
+Message-ID: <149599.merged.1638963010@nixpkgs.nixlore.dev>
+In-Reply-To: <149599@nixpkgs.nixlore.dev>
+References: <149599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149604/commits/4e0f65ce17edfdb7bd506793156063483448d704
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149599
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libsidplayfp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libsidplayfp/default.nix b/pkgs/development/libraries/libsidplayfp/default.nix
-index fe902bfdd306..6e1319dda24f 100644
---- a/pkgs/development/libraries/libsidplayfp/default.nix
-+++ b/pkgs/development/libraries/libsidplayfp/default.nix
-@@ -16,14 +16,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libsidplayfp";
--  version = "2.3.0";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "libsidplayfp";
-     repo = "libsidplayfp";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-NtT6NaNs43gp8sgPNkRj85PBbpaG7hdUctDF564nZIk=";
-+    sha256 = "sha256-Cu5mZzsqAO4X4Y8QAn851zIFPVPwxj5pB+jvA62L108=";
-   };
- 
-   postPatch = ''
+Merged into master as 21795dfef15aa1b241f803501e77dea89768423a.
