@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.potentials: 0.3.1 -> 0.3.2
-Date: Wed, 08 Dec 2021 07:38:33 +0000
-Message-ID: <148337.r826093637@nixpkgs.nixlore.dev>
-In-Reply-To: <148337@nixpkgs.nixlore.dev>
-References: <148337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.luxor: init at 0.0.1
+Date: Wed, 08 Dec 2021 08:48:32 +0000
+Message-ID: <148517.merged.1638953312@nixpkgs.nixlore.dev>
+In-Reply-To: <148517@nixpkgs.nixlore.dev>
+References: <148517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148337#pullrequestreview-826093637
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148517
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 148337 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- python38Packages.atomman
-- python38Packages.potentials
-- python39Packages.atomman
-- python39Packages.potentials
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as c1a478d075d1253f83c27a03aa2868259c407b1e.
