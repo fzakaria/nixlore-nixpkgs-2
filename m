@@ -1,17 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mednaffe: 0.9.1 -> 0.9.2
-Date: Wed, 08 Dec 2021 00:57:29 +0000
-Message-ID: <149374.c988392669@nixpkgs.nixlore.dev>
-In-Reply-To: <149374@nixpkgs.nixlore.dev>
-References: <149374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nixUnstable: 2.5pre20211126 -> 2.5pre20211206
+Date: Wed, 08 Dec 2021 00:57:56 +0000
+Message-ID: <149498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149374#issuecomment-988392669
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149498
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![](https://user-images.githubusercontent.com/20080233/145129359-7b3399d5-27e4-4032-9079-27f16721f0f5.png)
+Bot-based backport to `release-21.11`, triggered by a label in #149072.
 
-Launches for me.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149498
+base-commit: 87bf98f55114ec541b1e09b60e8588ac4924b99a
