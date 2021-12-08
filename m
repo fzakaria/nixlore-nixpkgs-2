@@ -1,40 +1,108 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] firefox: 94.0.2 -> 95.0; firefox-esr-91: 91.3.0-esr -> 91.4.0-esr
-Date: Wed, 08 Dec 2021 17:11:15 +0000
-Message-ID: <149674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox: 94.0.2 -> 95.0
+Date: Wed, 08 Dec 2021 17:11:16 +0000
+Message-ID: <149674.patch.fc837143acc9@nixpkgs.nixlore.dev>
+In-Reply-To: <149674@nixpkgs.nixlore.dev>
+References: <149674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149674/commits/fc837143acc9b19a72921ca1625ad0ea4d30c0c1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport #149590 #149544
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 340ede9984c2e38890d1be5201efb581f1abe938)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149674
-base-commit: fe56507bd3063a30f3a741a45bf3ba74a91cfac2
+ .../networking/browsers/firefox/common.nix    | 11 +++-----
+ .../firefox/no-buildconfig-ffx95.patch        | 27 +++++++++++++++++++
+ .../networking/browsers/firefox/packages.nix  |  4 +--
+ 3 files changed, 32 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/applications/networking/browsers/firefox/no-buildconfig-ffx95.patch
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 5e2745fbcdad..2bc5ea0af1f8 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -147,7 +147,8 @@ buildStdenv.mkDerivation ({
+   lib.optional (lib.versionOlder ffversion "86") ./env_var_for_system_dir-ff85.patch ++
+   lib.optional (lib.versionAtLeast ffversion "86") ./env_var_for_system_dir-ff86.patch ++
+   lib.optional (lib.versionOlder ffversion "83") ./no-buildconfig-ffx76.patch ++
+-  lib.optional (lib.versionAtLeast ffversion "90") ./no-buildconfig-ffx90.patch ++
++  lib.optional (lib.versionAtLeast ffversion "90" && lib.versionOlder ffversion "95") ./no-buildconfig-ffx90.patch ++
++  lib.optional (lib.versionAtLeast ffversion "95") ./no-buildconfig-ffx95.patch ++
+   lib.optional (ltoSupport && lib.versionOlder ffversion "84") ./lto-dependentlibs-generation-ffx83.patch ++
+   lib.optional (ltoSupport && lib.versionAtLeast ffversion "84" && lib.versionOlder ffversion "86")
+     (fetchpatch {
+@@ -163,13 +164,6 @@ buildStdenv.mkDerivation ({
+       sha256 = "0qc62di5823r7ly2lxkclzj9rhg2z7ms81igz44nv0fzv3dszdab";
+     })
+ 
+-  # This fixes a race condition causing deadlock.
+-  # https://phabricator.services.mozilla.com/D128657
+-  ++ lib.optional (lib.versionAtLeast ffversion "94") (fetchpatch {
+-    url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/9c7f25d45bb1dd6b1a865780bc249cdaa619aa83/trunk/0002-Bug-1735905-Upgrade-cubeb-pulse-to-fix-a-race-condit.patch";
+-    sha256 = "l4bMK/YDXcDpIjPy9DPuUSFyDpzVQca201A4h9eav5g=";
+-  })
+-
+   ++ patches;
+ 
+   # Ignore trivial whitespace changes in patches, this fixes compatibility of
+@@ -336,6 +330,7 @@ buildStdenv.mkDerivation ({
+                            "--enable-optimize"
+                            "--enable-strip" ] ++ releaseFlags))
+   ++ lib.optional enableOfficialBranding "--enable-official-branding"
++  ++ lib.optional (lib.versionAtLeast ffversion "95") "--without-wasm-sandboxed-libraries"
+   ++ extraConfigureFlags;
+ 
+   postConfigure = ''
+diff --git a/pkgs/applications/networking/browsers/firefox/no-buildconfig-ffx95.patch b/pkgs/applications/networking/browsers/firefox/no-buildconfig-ffx95.patch
+new file mode 100644
+index 000000000000..238c32ee45b1
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/firefox/no-buildconfig-ffx95.patch
+@@ -0,0 +1,27 @@
++diff --git a/docshell/base/nsAboutRedirector.cpp b/docshell/base/nsAboutRedirector.cpp
++index 038136a..1709f1f 100644
++--- a/docshell/base/nsAboutRedirector.cpp
+++++ b/docshell/base/nsAboutRedirector.cpp
++@@ -66,9 +66,6 @@ static const RedirEntry kRedirMap[] = {
++     {"about", "chrome://global/content/aboutAbout.html", 0},
++     {"addons", "chrome://mozapps/content/extensions/aboutaddons.html",
++      nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},
++-    {"buildconfig", "chrome://global/content/buildconfig.html",
++-     nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT |
++-         nsIAboutModule::IS_SECURE_CHROME_UI},
++     {"checkerboard", "chrome://global/content/aboutCheckerboard.html",
++      nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT |
++          nsIAboutModule::ALLOW_SCRIPT},
++diff --git a/toolkit/content/jar.mn b/toolkit/content/jar.mn
++index 9ac4305..916b4ad 100644
++--- a/toolkit/content/jar.mn
+++++ b/toolkit/content/jar.mn
++@@ -39,8 +39,6 @@ toolkit.jar:
++    content/global/plugins.html
++    content/global/plugins.css
++    content/global/plugins.js
++-*   content/global/buildconfig.html
++-   content/global/buildconfig.css
++    content/global/contentAreaUtils.js
++    content/global/datepicker.xhtml
++ #ifndef MOZ_FENNEC
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index c5c47f2aaf7a..f780fc65ea95 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "94.0.2";
++    ffversion = "95.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "00ce4f6be711e1f309828e030163e61bbd9fe3364a8e852e644177c93832078877dea1a516719b106a52c0d8462193ed52c1d3cc7ae34ea021eb1dd0f5b685e2";
++      sha512 = "350672a2cd99195c67dafc0e71c6eaf1e23e85a5fe92775697119a054f17c34a736035e23d7f2bb404b544f0f144efef3843cfc293596a6e61d1ea36efc3a724";
+     };
+ 
+     meta = {
