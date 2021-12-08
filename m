@@ -1,22 +1,27 @@
 From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ChowCentaur: init at 1.4.0
-Date: Wed, 08 Dec 2021 12:27:59 +0000
-Message-ID: <136761.rc764821164@nixpkgs.nixlore.dev>
-In-Reply-To: <136761.rc712445140@nixpkgs.nixlore.dev>
-References: <136761@nixpkgs.nixlore.dev> <136761.rc712445140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Chowtapemodel: unstable-2020-12-12 -> 2.10.0
+Date: Wed, 08 Dec 2021 12:30:46 +0000
+Message-ID: <136762.rc764822961@nixpkgs.nixlore.dev>
+In-Reply-To: <136762.rc706410624@nixpkgs.nixlore.dev>
+References: <136762@nixpkgs.nixlore.dev> <136762.rc706410624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136761#discussion_r764821164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136762#discussion_r764822961
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ChowCentaur/default.nix b/pkgs/applications/audio/ChowCentaur/default.nix
-> @@ -0,0 +1,41 @@
-> +{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, cairo, libxkbcommon, xcbutilcursor, xcbutilkeysyms, xcbutil, libXrandr, libXinerama, libXcursor, alsa-lib, libjack2 ,lv2, gcc-unwrapped
-> +}:
+> diff --git a/pkgs/applications/audio/CHOWTapeModel/default.nix b/pkgs/applications/audio/CHOWTapeModel/default.nix
+> @@ -1,62 +1,106 @@
+> [...]
+> +    gcc-unwrapped
+>    ];
+>  
+> -  buildPhase = ''
+> -    cd Plugin/
+> -    ./build_linux.sh
+> -  '';
+> +  cmakeFlags = [ "-DCMAKE_AR=${gcc-unwrapped}/bin/gcc-ar"
 
-I ran nixfmt on my PR and it changed the buildInputs to this format (one line per input), but it didn't change the above lines.
-Should I change it anyway?
-If yes, can nixfmt be improved so it does this?
+More detailed info [here](https://github.com/NixOS/nixpkgs/pull/136761#discussion_r764816618).
