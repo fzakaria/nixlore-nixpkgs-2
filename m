@@ -1,39 +1,86 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages: Make sure we can attempt to cross-compile the tools
-Date: Wed, 08 Dec 2021 05:12:12 +0000
-Message-ID: <149523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages: Make sure we can attempt to cross-compile the tools
+Date: Wed, 08 Dec 2021 05:12:13 +0000
+Message-ID: <149523.patch.0c9716ad3c53@nixpkgs.nixlore.dev>
+In-Reply-To: <149523@nixpkgs.nixlore.dev>
+References: <149523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149523/commits/0c9716ad3c531ec0537dc0c97e75775e647ef95c
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149523
-base-commit: f2274cc4c007c5f6a6a998ae39ea6fdbcbe15f7b
+ pkgs/top-level/all-packages.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d032db17d97..5a2a34d67270 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12513,31 +12513,31 @@ with pkgs;
+   llvmPackages_5 = recurseIntoAttrs (callPackage ../development/compilers/llvm/5 {
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_5.tools;
+-    targetLlvmLibraries = targetPackages.llvmPackages_5.libraries;
++    targetLlvmLibraries = targetPackages.llvmPackages_5.libraries or llvmPackages_5.libraries;
+   });
+ 
+   llvmPackages_6 = recurseIntoAttrs (callPackage ../development/compilers/llvm/6 {
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_6.tools;
+-    targetLlvmLibraries = targetPackages.llvmPackages_6.libraries;
++    targetLlvmLibraries = targetPackages.llvmPackages_6.libraries or llvmPackages_6.libraries;
+   });
+ 
+   llvmPackages_7 = recurseIntoAttrs (callPackage ../development/compilers/llvm/7 {
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_7.tools;
+-    targetLlvmLibraries = targetPackages.llvmPackages_7.libraries;
++    targetLlvmLibraries = targetPackages.llvmPackages_7.libraries or llvmPackages_7.libraries;
+   });
+ 
+   llvmPackages_8 = recurseIntoAttrs (callPackage ../development/compilers/llvm/8 {
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_8.tools;
+-    targetLlvmLibraries = targetPackages.llvmPackages_8.libraries;
++    targetLlvmLibraries = targetPackages.llvmPackages_8.libraries or llvmPackages_8.libraries;
+   });
+ 
+   llvmPackages_9 = recurseIntoAttrs (callPackage ../development/compilers/llvm/9 {
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_9.tools;
+-    targetLlvmLibraries = targetPackages.llvmPackages_9.libraries;
++    targetLlvmLibraries = targetPackages.llvmPackages_9.libraries or llvmPackages_9.libraries;
+   });
+ 
+   llvmPackages_10 = recurseIntoAttrs (callPackage ../development/compilers/llvm/10 {
+@@ -12549,7 +12549,7 @@ with pkgs;
+   llvmPackages_11 = recurseIntoAttrs (callPackage ../development/compilers/llvm/11 ({
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_11.tools;
+-    targetLlvmLibraries = targetPackages.llvmPackages_11.libraries;
++    targetLlvmLibraries = targetPackages.llvmPackages_11.libraries or llvmPackages_11.libraries;
+   } // lib.optionalAttrs (stdenv.hostPlatform.isi686 && buildPackages.stdenv.cc.isGNU) {
+     stdenv = gcc7Stdenv;
+   }));
+@@ -12557,7 +12557,7 @@ with pkgs;
+   llvmPackages_12 = recurseIntoAttrs (callPackage ../development/compilers/llvm/12 ({
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_12.tools;
+-    targetLlvmLibraries = targetPackages.llvmPackages_12.libraries;
++    targetLlvmLibraries = targetPackages.llvmPackages_12.libraries or llvmPackages_12.libraries;
+   } // lib.optionalAttrs (stdenv.hostPlatform.isi686 && buildPackages.stdenv.cc.isGNU) {
+     stdenv = gcc7Stdenv;
+   }));
+@@ -12565,7 +12565,7 @@ with pkgs;
+   llvmPackages_13 = recurseIntoAttrs (callPackage ../development/compilers/llvm/13 ({
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_13.tools;
+-    targetLlvmLibraries = targetPackages.llvmPackages_13.libraries;
++    targetLlvmLibraries = targetPackages.llvmPackages_13.libraries or llvmPackages_13.libraries;
+   } // lib.optionalAttrs (stdenv.hostPlatform.isi686 && buildPackages.stdenv.cc.isGNU) {
+     stdenv = gcc7Stdenv;
+   }));
