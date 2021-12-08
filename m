@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matt Christ" <matt@christ.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] qbe: unstable-2021-11-10 -> unstable-2021-11-22
-Date: Wed, 08 Dec 2021 15:14:39 +0000
-Message-ID: <149649.patch.d124987587a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] brscan5: fix nixos test
+Date: Wed, 08 Dec 2021 15:14:40 +0000
+Message-ID: <149649.patch.7b1d8bd18273@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/d124987587a6d0688f74c62a76a351c257df6beb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/7b1d8bd18273ba25564a52a2b144ddf41f226ec3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+import 're' so we can do regex stuff in this test
 ---
- pkgs/development/compilers/qbe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/brscan5.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/qbe/default.nix b/pkgs/development/compilers/qbe/default.nix
-index fd6dea1cb1d5..1751da3e8f30 100644
---- a/pkgs/development/compilers/qbe/default.nix
-+++ b/pkgs/development/compilers/qbe/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/nixos/tests/brscan5.nix b/nixos/tests/brscan5.nix
+index 715191b383cb..9aed742f6de7 100644
+--- a/nixos/tests/brscan5.nix
++++ b/nixos/tests/brscan5.nix
+@@ -23,6 +23,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+     };
  
- stdenv.mkDerivation rec {
-   pname = "qbe";
--  version = "unstable-2021-11-10";
-+  version = "unstable-2021-11-22";
- 
-   src = fetchgit {
-     url = "git://c9x.me/qbe.git";
--    rev = "b0f16dad64d14f36ffe235b2e9cca96aa3ce35ba";
--    sha256 = "sha256-oPgr8PDxGNqIWxWsvVr9B8oN0Io/pUuzgIkZfY/qD+o=";
-+    rev = "bf153b359e9ce3ebef9bca899eb7ed5bd9045c11";
-+    sha256 = "sha256-13Mvq4VWZxlye/kncJibCnfSECx4PeHMYLuX0xMkN3A=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+   testScript = ''
++    import re
+     # sane loads libsane-brother5.so.1 successfully, and scanimage doesn't die
+     strace = machine.succeed('strace scanimage -L 2>&1').split("\n")
+     regexp = 'openat\(.*libsane-brother5.so.1", O_RDONLY|O_CLOEXEC\) = \d\d*$'
