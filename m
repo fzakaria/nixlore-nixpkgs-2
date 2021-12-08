@@ -1,39 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.angrop: 9.0.10689 -> 9.0.10730
-Date: Wed, 08 Dec 2021 15:15:07 +0000
-Message-ID: <149649.patch.5e35c9d4bfef@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] nixos/pcmcia: Type the last option
+Date: Wed, 08 Dec 2021 15:15:08 +0000
+Message-ID: <149649.patch.9cdda88bb513@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/5e35c9d4bfef9525663b5a9ef6d3010fd42e8a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/9cdda88bb513a97ab9aad553660f2be1c5da791d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/angrop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/hardware/pcmcia.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/angrop/default.nix b/pkgs/development/python-modules/angrop/default.nix
-index 8cf1acc783eb..8355e737dca9 100644
---- a/pkgs/development/python-modules/angrop/default.nix
-+++ b/pkgs/development/python-modules/angrop/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/nixos/modules/hardware/pcmcia.nix b/nixos/modules/hardware/pcmcia.nix
+index d7d002ae6c8a..aef35a28e54d 100644
+--- a/nixos/modules/hardware/pcmcia.nix
++++ b/nixos/modules/hardware/pcmcia.nix
+@@ -35,6 +35,7 @@ in
  
- buildPythonPackage rec {
-   pname = "angrop";
--  version = "9.0.10689";
-+  version = "9.0.10730";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "angr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ZWu9Kk/d6Qz9IEDUkuaB0f5cZV0HnZAaEDnYSoiKMDI=";
-+    sha256 = "sha256-AfnX7MmxdQWYC86T37A383s+56aCYRitbGYmET+jeTE=";
-   };
- 
-   propagatedBuildInputs = [
+       config = mkOption {
+         default = null;
++        type = types.nullOr types.path;
+         description = ''
+           Path to the configuration file which maps the memory, IRQs
+           and ports used by the PCMCIA hardware.
