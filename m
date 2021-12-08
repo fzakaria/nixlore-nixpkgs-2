@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] emplace: 1.4.1 -> 1.4.2
-Date: Wed, 08 Dec 2021 15:13:52 +0000
-Message-ID: <149649.patch.c0f143fd0f74@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] subgit: 3.3.11 -> 3.3.12
+Date: Wed, 08 Dec 2021 15:13:53 +0000
+Message-ID: <149649.patch.6274245368cd@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/c0f143fd0f745a27c178c2df842cf39ba05b771e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/6274245368cd4f24c3cf0bf5fbb1cdfef54cef1a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/emplace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../version-management/git-and-tools/subgit/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/package-management/emplace/default.nix b/pkgs/tools/package-management/emplace/default.nix
-index 6b7f51d3ab69..07f17343cb7b 100644
---- a/pkgs/tools/package-management/emplace/default.nix
-+++ b/pkgs/tools/package-management/emplace/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/version-management/git-and-tools/subgit/default.nix b/pkgs/applications/version-management/git-and-tools/subgit/default.nix
+index 6d6a3a4f9882..fb3b521c8df9 100644
+--- a/pkgs/applications/version-management/git-and-tools/subgit/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/subgit/default.nix
+@@ -2,7 +2,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "emplace";
--  version = "1.4.1";
-+  version = "1.4.2";
+ stdenv.mkDerivation rec {
+   pname = "subgit";
+-  version = "3.3.11";
++  version = "3.3.12";
  
-   src = fetchFromGitHub {
-     owner = "tversteeg";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-lBCGSeEVxlXrn1RHqMEYSXLOehJw/DiL+33nx4+rV2Y=";
-+    sha256 = "sha256-5PuSIOXns0FVLgyIw1mk8hZ/tYhikMV860BHTDlji78=";
+   meta = {
+     description = "A tool for a smooth, stress-free SVN to Git migration";
+@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://subgit.com/download/subgit-${version}.zip";
+-    sha256 = "sha256-ltTpmXPCIGTmVDxKc6oelMEzQWXRbIf0NESzRugaXo0=";
++    sha256 = "sha256-Mdjm7rkF/iw3HBftCgXrbFCG00g/RowFcF/oeKLyzL0=";
    };
- 
--  cargoSha256 = "sha256-7LpUaOeBTIpi6A3cTRQAc1QostRgJp6bOf+AXy3mjyE=";
-+  cargoSha256 = "sha256-UbbVjT5JQuVSCgbcelEVaAql4CUnCtO99zHp3Ei31Gs=";
- 
-   meta = with lib; {
-     description = "Mirror installed software on multiple machines";
+ }
