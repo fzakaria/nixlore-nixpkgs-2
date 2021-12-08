@@ -1,19 +1,27 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Tue, 07 Dec 2021 16:14:19 +0000
-Message-ID: <124556.c988072573@nixpkgs.nixlore.dev>
-In-Reply-To: <124556@nixpkgs.nixlore.dev>
-References: <124556@nixpkgs.nixlore.dev>
+Date: Wed, 08 Dec 2021 11:00:12 +0000
+Message-ID: <124556.rc764761522@nixpkgs.nixlore.dev>
+In-Reply-To: <124556.patch.ceffea674d8d@nixpkgs.nixlore.dev>
+References: <124556@nixpkgs.nixlore.dev> <124556.patch.ceffea674d8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#issuecomment-988072573
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r764761522
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In terms of feature parity with makeWrapper (to allow substitution), there are a few things which will not work/be the same:
-- `--run "..."`-commands which changes directory, or accesses/changes the environment/sources a bash script
-- `--argv0 '$0'` -> Commands which take advantage of how the bash runtime will expand expressions like environment variables.
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -863,9 +871,15 @@ someVar=$(stripHash $name)
+> [...]
+>  ### `wrapProgram` \<executable\> \<makeWrapperArgs\> {#fun-wrapProgram}
+> 
+> -Convenience function for `makeWrapper` that automatically creates a sane wrapper file. It takes all the same arguments as `makeWrapper`, except for `--argv0`.
+> +Convenience function for `makeWrapper` that replaces `<\executable\>` with a wrapper that executes the original program. It takes all the same arguments as `makeWrapper`, except for `--argv0`.
+> +
+> +If you will apply it multiple times, it will overwrite the wrapper file and you will end up with double wrapping, which should be avoided.
+> +
+> +### `wrapProgramBinary` \<executable\> \<makeBinaryWrapperArgs\> {#fun-wrapProgramBinary}
 
-In general, anything which relies on the inner workings of bash/makeWrapper, rather than strictly on the makeWrapper interface will be hard (and possibly not desirable) to port over.
+nit: This sounds like it wraps a program binary, which I find a pretty confusing name. What about `binaryWrapProgram`?
