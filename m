@@ -1,13 +1,13 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnuradioPackages.grnet: init for gr 3.8, 3.9
-Date: Wed, 08 Dec 2021 05:00:10 +0000
-Message-ID: <147847.rc764549714@nixpkgs.nixlore.dev>
+Date: Wed, 08 Dec 2021 05:07:03 +0000
+Message-ID: <147847.rc764551819@nixpkgs.nixlore.dev>
 In-Reply-To: <147847.rc764542594@nixpkgs.nixlore.dev>
 References: <147847@nixpkgs.nixlore.dev> <147847.rc764542594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147847#discussion_r764549714
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147847#discussion_r764551819
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "gr-grnet";
 > +  inherit version src;
 
-Maybe `version = version.name;`?
+> Maybe `version = version.name;`
+
+Correct, my bad :).
