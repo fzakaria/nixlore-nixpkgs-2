@@ -1,15 +1,20 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psftools: 1.1.0 -> 1.1.1
-Date: Wed, 08 Dec 2021 14:44:59 +0000
-Message-ID: <149616.merged.1638974699@nixpkgs.nixlore.dev>
-In-Reply-To: <149616@nixpkgs.nixlore.dev>
-References: <149616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] linuxKernel.packages.linux_5_15.system76-power: 1.1.18 -> 1.1.20
+Date: Wed, 08 Dec 2021 14:45:02 +0000
+Message-ID: <149643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149616
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149643
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8719df5e0fbf31a6d6688de1f1468680f2fd52f.
+Bot-based backport to `release-21.11`, triggered by a label in #149075.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149643
+base-commit: d61b48982ebd772f5056f52c483ad6a73c059d0c
