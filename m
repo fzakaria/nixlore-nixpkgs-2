@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] systemd: 249.5 -> 249.7 & various fixes
-Date: Wed, 08 Dec 2021 21:34:20 +0000
-Message-ID: <149153.c989214465@nixpkgs.nixlore.dev>
-In-Reply-To: <149153@nixpkgs.nixlore.dev>
-References: <149153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostree: 2021.4 -> 2021.6
+Date: Wed, 08 Dec 2021 21:46:36 +0000
+Message-ID: <149473.merged.1638999996@nixpkgs.nixlore.dev>
+In-Reply-To: <149473@nixpkgs.nixlore.dev>
+References: <149473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149153#issuecomment-989214465
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149473
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #149719 for `staging-21.11`.
+Merged into master as 2f8e90094f15cdabf33b5b393ffbfeea79caec70.
