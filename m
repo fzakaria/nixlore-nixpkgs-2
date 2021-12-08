@@ -1,40 +1,56 @@
-From: "maxhbr" <maxhbr@users.noreply.github.com>
+From: "Maximilian Huber" <gh@maxhbr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mindustry: 126.1 -> 126.2
-Date: Wed, 08 Dec 2021 14:40:04 +0000
-Message-ID: <149639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mindustry: 126.1 -> 126.2
+Date: Wed, 08 Dec 2021 14:40:05 +0000
+Message-ID: <149639.patch.18914a93553f@nixpkgs.nixlore.dev>
+In-Reply-To: <149639@nixpkgs.nixlore.dev>
+References: <149639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149639/commits/18914a93553f357e0cf987f557678c58f022dd4c
 X-GitHub-Login: maxhbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-There is a newer patch version https://github.com/Anuken/Mindustry/releases/tag/v126.2, this just does that minor update
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Maximilian Huber <gh@maxhbr.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149639
-base-commit: 3172cc26f445e1fe4c7feb0448a76177aac7a2ba
+ pkgs/games/mindustry/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+index 09507954670d..d28f2b1d1e7f 100644
+--- a/pkgs/games/mindustry/default.nix
++++ b/pkgs/games/mindustry/default.nix
+@@ -29,20 +29,20 @@ let
+   # Note: when raising the version, ensure that all SNAPSHOT versions in
+   # build.gradle are replaced by a fixed version
+   # (the current one at the time of release) (see postPatch).
+-  version = "126.1";
++  version = "126.2";
+   buildVersion = makeBuildVersion version;
+ 
+   Mindustry = fetchFromGitHub {
+     owner = "Anuken";
+     repo = "Mindustry";
+     rev = "v${version}";
+-    sha256 = "cyg4TofSSFLv8pM3zzvc0FxXMiTm+OIchBJF9PDQrkg=";
++    sha256 = "URmjmfzQAVVl6erbh3+FVFdN7vGTNwYKPtcrwtt9vkg=";
+   };
+   Arc = fetchFromGitHub {
+     owner = "Anuken";
+     repo = "Arc";
+     rev = "v${version}";
+-    sha256 = "uBIm82mt1etBB/HrNY6XGa7mmBfwd1E3RtqN8Rk5qeY=";
++    sha256 = "pUUak5P9t4RmSdT+/oH/8oo6l7rjIN08XDJ06TcUn8I=";
+   };
+   soloud = fetchFromGitHub {
+     owner = "Anuken";
+@@ -113,7 +113,7 @@ let
+     '';
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "Mw8LZ1iW6vn4RkBBs8SWHp6mo2Bhj7tMZjLbyuJUqSI=";
++    outputHash = "+7vSwQT6LwHgKE9DubISznq4G4DgvlnD7WaF1KywBzU=";
+   };
+ 
+ in
