@@ -1,20 +1,25 @@
-From: "soulomoon" <soulomoon@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsMacport: build fails on aarch64-darwin
-Date: Sun, 28 Nov 2021 04:41:05 +0000
-Message-ID: <127902.c980839154@nixpkgs.nixlore.dev>
-In-Reply-To: <127902@nixpkgs.nixlore.dev>
-References: <127902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] poppler: 21.05.0 -> 21.06.01
+Date: Wed, 08 Dec 2021 09:24:40 +0000
+Message-ID: <127832.c988639837@nixpkgs.nixlore.dev>
+In-Reply-To: <127832@nixpkgs.nixlore.dev>
+References: <127832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127902#issuecomment-980839154
-X-GitHub-Login: soulomoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127832#issuecomment-988639837
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Why is it compiled with ugly old llvm6?
-> 
-> I get this exact error with compiler-rt-libc-9.0.1. [srid/haskell-template#1 (comment)](https://github.com/srid/haskell-template/issues/1#issuecomment-979513860)
+Backport failed for `staging-21.05`, because it was unable to cherry-pick the commit(s).
 
-compiler-rt{5,6,7,8,9,10} are marked broken in  aarch64-darwin, 
-[broken](https://github.com/NixOS/nixpkgs/commit/91578ff6f8ce06f5213c48885517c8d1fc6dc489#diff-e39f2184a9619484269f6c4e83cad564d956e26513dc3bebfca1c9aed2a3ccbd)
+Please cherry-pick the changes locally.
+```bash
+git fetch origin staging-21.05
+git worktree add -d .worktree/backport-127832-to-staging-21.05 origin/staging-21.05
+cd .worktree/backport-127832-to-staging-21.05
+git checkout -b backport-127832-to-staging-21.05
+ancref=$(git merge-base 35aa6b0fd8b551bc4f1d5e5ae25f3087fcea51af 004970b1524ab59f791137e0954b43c2b65615bb)
+git cherry-pick -x $ancref..004970b1524ab59f791137e0954b43c2b65615bb
+```
