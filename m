@@ -1,52 +1,31 @@
 From: "Guillaume Maudoux" <guillaume.maudoux@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/25] autoPatchelfHook: Handle runtimeDependencies as the bare string it is
-Date: Wed, 08 Dec 2021 22:09:43 +0000
-Message-ID: <149731.patch.abf667e9a11c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/25] autoPatchelfHook: add bintools dependency
+Date: Wed, 08 Dec 2021 22:09:44 +0000
+Message-ID: <149731.patch.9418ae992b8a@nixpkgs.nixlore.dev>
 In-Reply-To: <149731@nixpkgs.nixlore.dev>
 References: <149731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731/commits/abf667e9a11c22881ed591c12cb5a11244cf072a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731/commits/9418ae992b8ac44cf0e54d2cf5f2d2ed35a0cdef
 X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+For the very rare cases where it is not included by default.
 ---
- .../setup-hooks/auto-patchelf-py.sh              | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/build-support/setup-hooks/auto-patchelf-py.sh b/pkgs/build-support/setup-hooks/auto-patchelf-py.sh
-index ac5ab341613e..c18cd5d703e3 100644
---- a/pkgs/build-support/setup-hooks/auto-patchelf-py.sh
-+++ b/pkgs/build-support/setup-hooks/auto-patchelf-py.sh
-@@ -38,7 +38,6 @@ addAutoPatchelfSearchPath() {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0a5025712e43..e7727bf2891f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -149,6 +149,7 @@ with pkgs;
  
- autoPatchelf() {
-     local norecurse
--
-     while [ $# -gt 0 ]; do
-         case "$1" in
-             --) shift; break;;
-@@ -51,13 +50,14 @@ autoPatchelf() {
-         esac
-     done
- 
--    @pythonInterpreter@ @py_script@                                 \
--        ${norecurse:+--no-recurse}                                  \
--        ${autoPatchelfIgnoreMissingDeps:+--ignore-missing}          \
--        --paths "$@"                                                \
--        --libs "${autoPatchelfLibs[@]}"                             \
--               "${extraAutoPatchelfLibs[@]}"                        \
--        --runtime-dependencies "${runtimeDependencies[@]/%//lib}"
-+    local runtimeDependenciesArray=($runtimeDependencies)
-+    @pythonInterpreter@ @py_script@                                     \
-+        ${norecurse:+--no-recurse}                                      \
-+        ${autoPatchelfIgnoreMissingDeps:+--ignore-missing}              \
-+        --paths "$@"                                                    \
-+        --libs "${autoPatchelfLibs[@]}"                                 \
-+               "${extraAutoPatchelfLibs[@]}"                            \
-+        --runtime-dependencies "${runtimeDependenciesArray[@]/%//lib}"
- 
-     # clear the extra set for the next invocation
-     extraAutoPatchelfLibs=()
+   autoPatchelfHook = makeSetupHook
+     { name = "auto-patchelf-py-hook";
++      deps = [ bintools ];
+       substitutions = {
+         pythonInterpreter = "${python3.withPackages (ps: [ ps.pyelftools ])}/bin/python";
+         py_script = ../build-support/setup-hooks/auto-patchelf.py;
