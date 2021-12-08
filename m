@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Merge remote-tracking branch 'origin/master' into haskell-updates
-Date: Wed, 08 Dec 2021 22:07:49 +0000
-Message-ID: <149730.patch.33ccff58133a@nixpkgs.nixlore.dev>
-In-Reply-To: <149730@nixpkgs.nixlore.dev>
-References: <149730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.pix: 2.6.5 -> 2.8.0
+Date: Wed, 08 Dec 2021 22:08:01 +0000
+Message-ID: <149618.merged.1639001281@nixpkgs.nixlore.dev>
+In-Reply-To: <149618@nixpkgs.nixlore.dev>
+References: <149618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149730/commits/33ccff58133af2a73ccaec089992102ebadf0e05
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149618
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 33ccff58133af2a73ccaec089992102ebadf0e05 is a merge and has no patch of its own.]
+Merged into master as 476ccc48b2503447958d04e30592fdcac2e7e8a9.
