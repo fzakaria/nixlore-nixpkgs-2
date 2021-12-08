@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dconf2nix: 0.0.8 -> 0.0.10
-Date: Wed, 08 Dec 2021 05:34:10 +0000
-Message-ID: <149526.patch.f7cbc57cd9f8@nixpkgs.nixlore.dev>
-In-Reply-To: <149526@nixpkgs.nixlore.dev>
-References: <149526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] llvmPackages: Make sure we can attempt to cross-compile the tools
+Date: Wed, 08 Dec 2021 05:36:50 +0000
+Message-ID: <149527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149526/commits/f7cbc57cd9f83eecc8bda7b7a6e0ffe432d42a09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149527
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.05`, triggered by a label in #149523.
 
-diff --git a/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix b/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
-index 3ebbc9b03396..890ea6cef616 100644
---- a/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
-+++ b/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
-@@ -3,11 +3,11 @@
- }:
- mkDerivation {
-   pname = "dconf2nix";
--  version = "0.0.8";
-+  version = "0.0.10";
-   src = fetchgit {
-     url = "https://github.com/gvolpe/dconf2nix.git";
--    sha256 = "19jk3p0ys3lbqk21lm37a7alkg2vhnmkvcffjqfxrw8p4737hxid";
--    rev = "6bf3d7d4ca9f553a9e1ba4a70a65640114d230b2";
-+    sha256 = "0ddjgd97nhcbdkry3668mnjb0kbkklzab7zr12km3p8fv99xzva4";
-+    rev = "629faff2deb6a1131c67e241b688000f859dac48";
-     fetchSubmodules = true;
-   };
-   isLibrary = true;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149527
+base-commit: fe56507bd3063a30f3a741a45bf3ba74a91cfac2
