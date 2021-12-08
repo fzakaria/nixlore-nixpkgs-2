@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM failing to start on boot: white screen, "Please contact a system administrator"
-Date: Wed, 08 Dec 2021 18:48:43 +0000
-Message-ID: <149539.c989095199@nixpkgs.nixlore.dev>
-In-Reply-To: <149539@nixpkgs.nixlore.dev>
-References: <149539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.discordpy: patch ffmpeg usage
+Date: Wed, 08 Dec 2021 18:50:56 +0000
+Message-ID: <149212.c989098893@nixpkgs.nixlore.dev>
+In-Reply-To: <149212@nixpkgs.nixlore.dev>
+References: <149212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149539#issuecomment-989095199
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149212#issuecomment-989098893
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell this issue was introduced with abfcb79abf3ba32eb4719c48915a143370093fb7
+@jonringer sorry I just clicked the easy "commit suggestion" button on github and assumed you'd squash and merge. I went and cleaned it up. BTW, your link to CONTRIBUTING.md is broken which might confuse new users.
