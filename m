@@ -1,21 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ksysguard throw message is not helpful
-Date: Wed, 08 Dec 2021 00:10:52 +0000
-Message-ID: <148452.c988363081@nixpkgs.nixlore.dev>
-In-Reply-To: <148452@nixpkgs.nixlore.dev>
-References: <148452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.11] python39: backport patch to accomodate system library changes in Big Sur
+Date: Wed, 08 Dec 2021 00:16:18 +0000
+Message-ID: <148368.merged.1638922578@nixpkgs.nixlore.dev>
+In-Reply-To: <148368@nixpkgs.nixlore.dev>
+References: <148368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148452#issuecomment-988363081
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148368
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually, this is more confusing than I thought at first because i don't disable `allowAliases` anywhere and yet it still throws.
-
-The throw isn't supposed to happen with allowAliases = false, it's
-supposed to (and does, AFAIK) happen with allowAliases = true.  It's a
-bit confusing, but is how removal messages in Nixpkgs work.  If you have
-aliases enabled, you get an error message, otherwise the attribute just
-doesn't exist.
+Merged into staging-21.11 as 7a196411f74eca5ea19b63e1a3fbdabbb701c1ce.
