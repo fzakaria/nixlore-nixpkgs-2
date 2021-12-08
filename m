@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Polari does not work
-Date: Wed, 08 Dec 2021 19:07:10 +0000
-Message-ID: <149685.c989112233@nixpkgs.nixlore.dev>
-In-Reply-To: <149685@nixpkgs.nixlore.dev>
-References: <149685@nixpkgs.nixlore.dev>
+Subject: Re: cctools ld segfaults when linking haskellPackages.Agda (2.6.2 only?)
+Date: Wed, 08 Dec 2021 19:07:31 +0000
+Message-ID: <149692.c989112926@nixpkgs.nixlore.dev>
+In-Reply-To: <149692@nixpkgs.nixlore.dev>
+References: <149692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149685#issuecomment-989112233
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692#issuecomment-989112926
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think Polari requires some D-Bus services, e.g. `services.telepathy.enable = true;`
-
-Also GNOME IRC is accessible over Matrix: https://matrix.to/#/#sysadmin:gnome.org
+Would help to post a crash dump from Other -> Console -> User Reports
