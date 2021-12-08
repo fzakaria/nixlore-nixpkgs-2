@@ -1,47 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] py-spy: 0.3.10 -> 0.3.11
-Date: Wed, 08 Dec 2021 15:14:41 +0000
-Message-ID: <149649.patch.a0a41b405eaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] profile-cleaner: 2.42 -> 2.44
+Date: Wed, 08 Dec 2021 15:14:42 +0000
+Message-ID: <149649.patch.92eb421af04c@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/a0a41b405eaf806aa0bfc6033d80a3d9855f9b7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/92eb421af04c7a8d1220b43ba86ea0494f7f7412
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/py-spy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/profile-cleaner/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/py-spy/default.nix b/pkgs/development/tools/py-spy/default.nix
-index ed1f7aa0f795..c6bc51b4f844 100644
---- a/pkgs/development/tools/py-spy/default.nix
-+++ b/pkgs/development/tools/py-spy/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/misc/profile-cleaner/default.nix b/pkgs/tools/misc/profile-cleaner/default.nix
+index 0a50ff49f653..6680fbde2ad0 100644
+--- a/pkgs/tools/misc/profile-cleaner/default.nix
++++ b/pkgs/tools/misc/profile-cleaner/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, makeWrapper, parallel, sqlite, bc, file }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "py-spy";
--  version = "0.3.10";
-+  version = "0.3.11";
+ stdenv.mkDerivation rec {
+-  version = "2.42";
++  version = "2.44";
+   pname = "profile-cleaner";
  
    src = fetchFromGitHub {
-     owner = "benfred";
-     repo = "py-spy";
+     owner = "graysky2";
+     repo = "profile-cleaner";
      rev = "v${version}";
--    sha256 = "sha256-OiYYWLbdDrte0+YeJklt5pX2u2f4PnWJ4dyGWJBiTmQ=";
-+    sha256 = "sha256-4Zp4IGd4lKBC0ye2/7Tfpz8vJzm0VnkKqx/2k3mCj3A=";
+-    sha256 = "1d94lp91i4y896vyc7fc3ysha700cwzsdjmmmwlm6h2zp652c73y";
++    sha256 = "sha256-OkrZb8skglczJEjwJSZINELeStdsILQO4GfZ1uLSnQY=";
    };
  
-   NIX_CFLAGS_COMPILE = "-L${libunwind}/lib";
-@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
- 
-   checkInputs = [ python3 ];
- 
--  cargoSha256 = "sha256-Dn+1C+RRjxu8onejeKB9WsVGtthTy3Uit9jm2JtyN1w=";
-+  cargoSha256 = "sha256-LEtmzCoT8esBYh9PkCGpzUU7miaWd3Ao0z/LzxhP39A=";
- 
-   meta = with lib; {
-     description = "Sampling profiler for Python programs";
+   nativeBuildInputs = [ makeWrapper ];
