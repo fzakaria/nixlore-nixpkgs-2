@@ -1,46 +1,32 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 96.0.4664.45 -> 96.0.4664.93
-Date: Wed, 08 Dec 2021 18:32:59 +0000
-Message-ID: <149691.patch.a5782a2b53e2@nixpkgs.nixlore.dev>
-In-Reply-To: <149691@nixpkgs.nixlore.dev>
-References: <149691@nixpkgs.nixlore.dev>
+Subject: cctools ld segfaults when linking haskellPackages.Agda (2.6.2 only?)
+Date: Wed, 08 Dec 2021 18:41:50 +0000
+Message-ID: <149692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149691/commits/a5782a2b53e2bb77d1cb7cb9aa1242b2b296f247
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+[Example Log](https://hydra.nixos.org/build/160900296/nixlog/1):
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 25f012f231eb..033b0b3e586d 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -44,9 +44,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "96.0.4664.45",
--    "sha256": "01q4fsf2cbx6g9nnaihvc5jj3ap8jq2gf16pnhf7ixzbhgcnm328",
--    "sha256bin64": "0546i4yd1jahv088hjxpq0jc393pscvl5ap3s2qw5jrybliyfd2g",
-+    "version": "96.0.4664.93",
-+    "sha256": "14rlm91pzpdll6x2r1sxdswiv19h1ykxcq0csi9k9g0a9s71yyvw",
-+    "sha256bin64": "15233njj6ln7q3c112ssfh9s4m3shhp920zw8648z9dr7k8512qb",
-     "deps": {
-       "gn": {
-         "version": "2021-09-24",
-@@ -55,8 +55,8 @@
-         "sha256": "0y4414h8jqsbz5af6pn91c0vkfp4s281s85g992xfyl785c5zbsi"
-       },
-       "ungoogled-patches": {
--        "rev": "96.0.4664.45-1",
--        "sha256": "1k0kf5ika1sz489bcbn485kmdq1xp7ssa80gbqrpd60xihkhnrm3"
-+        "rev": "96.0.4664.93-1",
-+        "sha256": "0r8cwriaxbmzy9sxa6mx71h8n1a0x7pdx3kmqc1sg97b2qwmg15r"
-       }
-     }
-   }
+```
+Building executable 'agda' for Agda-2.6.2..
+[1 of 1] Compiling Main             ( src/main/Main.hs, dist/build/agda/agda-tmp/Main.o )
+Linking dist/build/agda/agda ...
+/nix/store/bp55vzlmcyqcx9n08pkzslvks10zybwc-clang-wrapper-11.1.0/bin/ld: line 256: 79105 Segmentation fault: 11  /nix/store/3fl5z9yfnz08kjb4cnhw2w8a2zsm5qim-cctools-binutils-darwin-949.0.1/bin/ld ${extraBefore+"${extraBefore[@]}"} ${params+"${params[@]}"} ${extraAfter+"${extraAfter[@]}"}
+clang-11: error: linker command failed with exit code 139 (use -v to see invocation)
+`cc' failed in phase `Linker'. (Exit code: 139)
+builder for '/nix/store/fyzdyk7a79jqfh4r2gvjc65d9f7w22wd-Agda-2.6.2.drv' failed with exit code 1
+```
+
+### Steps To Reproduce
+
+`nix-build -A haskellPackages.Agda` on `aarch64-darwin`
+
+cc @NixOS/darwin-maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/149692
