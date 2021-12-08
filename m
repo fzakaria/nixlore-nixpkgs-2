@@ -1,41 +1,47 @@
-From: "luizribeiro" <luizribeiro@users.noreply.github.com>
+From: "Luiz Ribeiro" <luizribeiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] telegraf: 1.20.3 -> 1.20.4
-Date: Wed, 08 Dec 2021 04:19:19 +0000
-Message-ID: <149511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telegraf: 1.20.3 -> 1.20.4
+Date: Wed, 08 Dec 2021 04:19:20 +0000
+Message-ID: <149511.patch.8ac241805db8@nixpkgs.nixlore.dev>
+In-Reply-To: <149511@nixpkgs.nixlore.dev>
+References: <149511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149511/commits/8ac241805db8046b61fb9278fdc80c85bd911908
 X-GitHub-Login: luizribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version 1.20.4 fixes a few important bugs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149511
-base-commit: f2274cc4c007c5f6a6a998ae39ea6fdbcbe15f7b
+ pkgs/servers/monitoring/telegraf/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+index d640d956bd38..12b124b78415 100644
+--- a/pkgs/servers/monitoring/telegraf/default.nix
++++ b/pkgs/servers/monitoring/telegraf/default.nix
+@@ -1,8 +1,8 @@
+-{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
++{ lib, buildGo117Module, fetchFromGitHub, nixosTests }:
+ 
+-buildGoModule rec {
++buildGo117Module rec {
+   pname = "telegraf";
+-  version = "1.20.3";
++  version = "1.20.4";
+ 
+   excludedPackages = "test";
+ 
+@@ -12,10 +12,10 @@ buildGoModule rec {
+     owner = "influxdata";
+     repo = "telegraf";
+     rev = "v${version}";
+-    sha256 = "sha256-KziXTuj1J3pXJIACiF09En3rRt1BYixj/jAadyaz4ns=";
++    sha256 = "sha256-AK2KCbwFHeryqdK7iYtKEaP8JYINdX1i42/EHCAGkFk=";
+   };
+ 
+-  vendorSha256 = "sha256-4L65JT+5GRS7KszuwKdveOlJIrOptPomDuyQ/r434cc=";
++  vendorSha256 = "sha256-35jcieU/EdJ3d4WfYhwXpDNZRrS+DQsWZYp2EoxpKU4";
+   proxyVendor = true;
+ 
+   ldflags = [
