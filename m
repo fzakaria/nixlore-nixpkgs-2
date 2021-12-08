@@ -1,17 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM failing to start on boot: white screen, "Please contact a system administrator"
-Date: Wed, 08 Dec 2021 22:13:38 +0000
-Message-ID: <149539.c989269980@nixpkgs.nixlore.dev>
-In-Reply-To: <149539@nixpkgs.nixlore.dev>
-References: <149539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: Restart systemd when system.conf is changed
+Date: Wed, 08 Dec 2021 22:23:01 +0000
+Message-ID: <149342.c989275608@nixpkgs.nixlore.dev>
+In-Reply-To: <149342@nixpkgs.nixlore.dev>
+References: <149342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149539#issuecomment-989269980
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149342#issuecomment-989275608
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the diagnosis @jtojnar and @andir.
-
-I can confirm this fixed my issue too.
+Let's cook this a bit in unstable :-)
