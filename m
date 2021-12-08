@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] treewide: more defaultText for options
-Date: Wed, 08 Dec 2021 20:27:43 +0000
-Message-ID: <148785.rc765221419@nixpkgs.nixlore.dev>
+Date: Wed, 08 Dec 2021 20:28:47 +0000
+Message-ID: <148785.rc765222042@nixpkgs.nixlore.dev>
 In-Reply-To: <148785.rc765214205@nixpkgs.nixlore.dev>
 References: <148785@nixpkgs.nixlore.dev> <148785.rc765214205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785#discussion_r765221419
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785#discussion_r765222042
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >              default = "${config.baseDirectory}/revoked";
 > +            defaultText = literalExpression ''"''${baseDirectory}/revoked"'';
 
-at this point we should note that #147441 should also be redone for consistency, so we'd rather do it all in another PR than change this one.
+I think it's very worthwhile indeed! For this PR it's kind of optional but still nice, however for https://github.com/NixOS/nixpkgs/pull/97023 it will be essential to have.
