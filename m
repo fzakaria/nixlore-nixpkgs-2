@@ -1,38 +1,58 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "Bruno Inec" <binec@scaleway.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddcci-driver: 4.1 -> 4.2
-Date: Wed, 08 Dec 2021 09:43:04 +0000
-Message-ID: <149580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddcci-driver: 4.1 -> 4.2
+Date: Wed, 08 Dec 2021 09:43:05 +0000
+Message-ID: <149580.patch.8e27806b0654@nixpkgs.nixlore.dev>
+In-Reply-To: <149580@nixpkgs.nixlore.dev>
+References: <149580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149580/commits/8e27806b0654b6fdac365ba0f555b3c995291474
 X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-ddcci-driver 4.2 was released a week ago. This PR removes the patch and put the version to 4.2.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149580
-base-commit: 9467f1d8639ff6a1d0ec5f6602807e9e87c564ae
+ pkgs/os-specific/linux/ddcci/default.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/ddcci/default.nix b/pkgs/os-specific/linux/ddcci/default.nix
+index 086373f1ab5a..fe16d283ffc8 100644
+--- a/pkgs/os-specific/linux/ddcci/default.nix
++++ b/pkgs/os-specific/linux/ddcci/default.nix
+@@ -1,18 +1,15 @@
+-{ lib, stdenv, fetchpatch, fetchFromGitLab, kernel }:
++{ lib, stdenv, fetchFromGitLab, kernel }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddcci-driver";
+-  # XXX: We apply a patch for the upcoming version to the source of version 0.4.1
+-  # XXX: When 0.4.2 is actually released, don't forget to remove this comment,
+-  # XXX: fix the rev in fetchFromGitLab, and remove the patch.
+   version = "0.4.2";
+   name = "${pname}-${kernel.version}-${version}";
+ 
+   src = fetchFromGitLab {
+     owner = "${pname}-linux";
+     repo = "${pname}-linux";
+-    rev = "v0.4.1";
+-    sha256 = "1qhsm0ccwfmwn0r6sbc6ms4lf4a3iqfcgqmbs6afr6hhxkqll3fg";
++    rev = "v${version}";
++    sha256 = "sSmL8PqxqHHQiume62si/Kc9El58/b4wkB93iG0dnNM=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
+@@ -28,13 +25,6 @@ stdenv.mkDerivation rec {
+       --replace depmod \#
+   '';
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux/-/commit/bf9d79852cbd0aa5c2e288ce51b8280f74a1f5d2.patch";
+-      sha256 = "sha256-ShqVzkoRnlX4Y5ARY11YVYatFI1K7bAtLulP3/8/nwg=";
+-    })
+-  ];
+-
+   makeFlags = kernel.makeFlags ++ [
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     "KVER=${kernel.modDirVersion}"
