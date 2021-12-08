@@ -1,38 +1,159 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/72] haskell.compiler.ghc921: check if ld.gold is available in useLdGold
-Date: Wed, 08 Dec 2021 09:02:38 +0000
-Message-ID: <149568.patch.2717ee493cc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/72] haskell.compiler.*: assert that host->target == build->target tools
+Date: Wed, 08 Dec 2021 09:02:39 +0000
+Message-ID: <149568.patch.b2a6f701830d@nixpkgs.nixlore.dev>
 In-Reply-To: <149568@nixpkgs.nixlore.dev>
 References: <149568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/2717ee493cc799b27a0984c6422c19bd3513fe5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/b2a6f701830d44ccd983312d216091d962764999
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 4c75874560d114032e3d3ee0e6ffe9dd880a3859 it is possible to
-introspect if ld.gold is contained in the used bintools, so we can also
-check if it is available before deciding to use it as done in the other
-GHC derivations in 0908812372ad7f983645530de1d32e1563adacd3.
+CC, CXX, LD, AR, …, LLC, OPT and CLANG will be invoked by GHC's build
+system at build time in the build->target role. However, since we are
+passing absolute paths, they will get saved in GHC's settings file and
+later invoked at runtime, when they should be host->target. This means
+that the build->target and host->target tools need to be the same for
+our built GHC to work properly which is what we guard using these new
+asserts.
 
-(cherry picked from commit b2e47081059a37d6edbd7f1d89066cb7f640297e)
+Being able to drop these asserts would be a step towards cross-compiling
+GHC (as opposed to building a GHC cross-compiler which still works).
+
+(cherry picked from commit c23e14e33f207dd38b6cc50401493d640a4745db)
 ---
- pkgs/development/compilers/ghc/9.2.1.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/ghc/8.10.7.nix | 10 +++++++++-
+ pkgs/development/compilers/ghc/8.8.4.nix  | 10 +++++++++-
+ pkgs/development/compilers/ghc/9.0.1.nix  | 10 +++++++++-
+ pkgs/development/compilers/ghc/9.2.1.nix  | 10 +++++++++-
+ pkgs/development/compilers/ghc/head.nix   | 10 +++++++++-
+ 5 files changed, 45 insertions(+), 5 deletions(-)
 
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index 95c9f735c2c3..c611297064a3 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, pkgsBuildTarget, targetPackages
++{ lib, stdenv, pkgsBuildTarget, pkgsHostTarget, targetPackages
+ 
+ # build-tools
+ , bootPkgs
+@@ -150,6 +150,14 @@ let
+   ];
+ 
+ in
++
++# C compiler, bintools and LLVM are used at build time, but will also leak into
++# the resulting GHC's settings file and used at runtime. This means that we are
++# currently only able to build GHC if hostPlatform == buildPlatform.
++assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
++assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
++assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
++
+ stdenv.mkDerivation (rec {
+   version = "8.10.7";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index 9c06273fb357..6bf4033edaab 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, pkgsBuildTarget, targetPackages
++{ lib, stdenv, pkgsBuildTarget, pkgsHostTarget, targetPackages
+ 
+ # build-tools
+ , bootPkgs
+@@ -158,6 +158,14 @@ let
+   ];
+ 
+ in
++
++# C compiler, bintools and LLVM are used at build time, but will also leak into
++# the resulting GHC's settings file and used at runtime. This means that we are
++# currently only able to build GHC if hostPlatform == buildPlatform.
++assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
++assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
++assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
++
+ stdenv.mkDerivation (rec {
+   version = "8.8.4";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
+index c4e425ca94d3..78b437675654 100644
+--- a/pkgs/development/compilers/ghc/9.0.1.nix
++++ b/pkgs/development/compilers/ghc/9.0.1.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, pkgsBuildTarget, targetPackages
++{ lib, stdenv, pkgsBuildTarget, pkgsHostTarget, targetPackages
+ 
+ # build-tools
+ , bootPkgs
+@@ -145,6 +145,14 @@ let
+   ];
+ 
+ in
++
++# C compiler, bintools and LLVM are used at build time, but will also leak into
++# the resulting GHC's settings file and used at runtime. This means that we are
++# currently only able to build GHC if hostPlatform == buildPlatform.
++assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
++assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
++assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
++
+ stdenv.mkDerivation (rec {
+   version = "9.0.1";
+   pname = "${targetPrefix}ghc${variantSuffix}";
 diff --git a/pkgs/development/compilers/ghc/9.2.1.nix b/pkgs/development/compilers/ghc/9.2.1.nix
-index 923dc7957d08..7217b6711e16 100644
+index 7217b6711e16..800114eb6b93 100644
 --- a/pkgs/development/compilers/ghc/9.2.1.nix
 +++ b/pkgs/development/compilers/ghc/9.2.1.nix
-@@ -127,7 +127,8 @@ let
-   # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
-   # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-   # see #84670 and #49071 for more background.
--  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl);
-+  useLdGold = targetPlatform.linker == "gold" ||
-+    (targetPlatform.linker == "bfd" && (targetCC.bintools.bintools.hasGold or false) && !targetPlatform.isMusl);
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, pkgsBuildTarget, targetPackages
++{ lib, stdenv, pkgsBuildTarget, pkgsHostTarget, targetPackages
  
-   runtimeDeps = [
-     targetPackages.stdenv.cc.bintools
+ # build-tools
+ , bootPkgs
+@@ -146,6 +146,14 @@ let
+   ];
+ 
+ in
++
++# C compiler, bintools and LLVM are used at build time, but will also leak into
++# the resulting GHC's settings file and used at runtime. This means that we are
++# currently only able to build GHC if hostPlatform == buildPlatform.
++assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
++assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
++assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
++
+ stdenv.mkDerivation (rec {
+   version = "9.2.1";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 16e2efde12b7..1e7a64edea84 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, pkgsBuildTarget, targetPackages
++{ lib, stdenv, pkgsBuildTarget, pkgsHostTarget, targetPackages
+ 
+ # build-tools
+ , bootPkgs
+@@ -159,6 +159,14 @@ let
+   ];
+ 
+ in
++
++# C compiler, bintools and LLVM are used at build time, but will also leak into
++# the resulting GHC's settings file and used at runtime. This means that we are
++# currently only able to build GHC if hostPlatform == buildPlatform.
++assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
++assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
++assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
++
+ stdenv.mkDerivation (rec {
+   inherit version;
+   inherit (src) rev;
