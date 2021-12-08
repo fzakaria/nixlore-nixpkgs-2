@@ -1,62 +1,36 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libepoxy: fix build on darwin
-Date: Wed, 08 Dec 2021 09:01:48 +0000
-Message-ID: <149569.patch.66e56ea3eb4f@nixpkgs.nixlore.dev>
-In-Reply-To: <149569@nixpkgs.nixlore.dev>
-References: <149569@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/72] postgresql_13: 13.4 -> 13.5
+Date: Wed, 08 Dec 2021 09:01:49 +0000
+Message-ID: <149568.patch.94dce4f2bfca@nixpkgs.nixlore.dev>
+In-Reply-To: <149568@nixpkgs.nixlore.dev>
+References: <149568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149569/commits/66e56ea3eb4fb929faa0d16c215c1f3e46ab0c5c
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/94dce4f2bfca625fd8e043a181d272f613cf5995
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.postgresql.org/docs/release/13.5/
+(cherry picked from commit 67abda7877aaf6af6f04be25fdff424302486d2f)
 ---
- pkgs/development/libraries/libepoxy/default.nix | 10 +++++++++-
- pkgs/top-level/all-packages.nix                 |  4 +++-
- 2 files changed, 12 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libepoxy/default.nix b/pkgs/development/libraries/libepoxy/default.nix
-index bd9520da1c4f..86f6843bfb5a 100644
---- a/pkgs/development/libraries/libepoxy/default.nix
-+++ b/pkgs/development/libraries/libepoxy/default.nix
-@@ -8,6 +8,8 @@
- , python3
- , libGL
- , libX11
-+, Carbon
-+, OpenGL
- }:
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 4428e069ae3f..fb514765858d 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -238,9 +238,9 @@ in self: {
+   };
  
- let
-@@ -38,7 +40,13 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ meson ninja pkg-config utilmacros python3 ];
- 
--  buildInputs = [ libGL libX11 ];
-+  buildInputs = [
-+    libGL
-+    libX11
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    Carbon
-+    OpenGL
-+  ];
- 
-   mesonFlags = [
-     "-Dtests=${if doCheck then "true" else "false"}"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0b65783f114f..ff8d86c27548 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16142,7 +16142,9 @@ with pkgs;
- 
-   entt = callPackage ../development/libraries/entt { };
- 
--  libepoxy = callPackage ../development/libraries/libepoxy {};
-+  libepoxy = callPackage ../development/libraries/libepoxy {
-+    inherit (darwin.apple_sdk.frameworks) Carbon OpenGL;
-+  };
- 
-   libesmtp = callPackage ../development/libraries/libesmtp { };
- 
+   postgresql_13 = self.callPackage generic {
+-    version = "13.4";
++    version = "13.5";
+     psqlSchema = "13";
+-    sha256 = "1kf0gcsrl5n25rjlvkh87aywmn28kbwvakm5c7j1qpr4j01y34za";
++    sha256 = "sha256-m4EGelXtuqvEGKrO9FfdhHdkKCdJlWCwBhWm6mwT9rM=";
+     this = self.postgresql_13;
+     thisAttr = "postgresql_13";
+     inherit self;
