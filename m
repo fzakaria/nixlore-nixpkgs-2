@@ -1,40 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.cle: 9.0.10689 -> 9.0.10730
-Date: Wed, 08 Dec 2021 09:50:21 +0000
-Message-ID: <149582.patch.7eda7a7f5a54@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.angr: 9.0.10689 -> 9.0.10730
+Date: Wed, 08 Dec 2021 09:50:22 +0000
+Message-ID: <149582.patch.ace501f6215b@nixpkgs.nixlore.dev>
 In-Reply-To: <149582@nixpkgs.nixlore.dev>
 References: <149582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149582/commits/7eda7a7f5a5438f9727deeccafad910f28877fbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149582/commits/ace501f6215be3128f0d0e20cbf633e27649443a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cle/default.nix | 4 ++--
+ pkgs/development/python-modules/angr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index df3bd33e9961..f69236ecde73 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 0fb339507448..0c4814eae1dc 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -44,14 +44,14 @@ in
  
- let
-   # The binaries are following the argr projects release cycle
+ buildPythonPackage rec {
+   pname = "angr";
 -  version = "9.0.10689";
 +  version = "9.0.10730";
+   disabled = pythonOlder "3.6";
  
-   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
-   binaries = fetchFromGitHub {
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "angr";
+   src = fetchFromGitHub {
+     owner = pname;
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-sZVdDEs+9UqPHWiCxrZpHp3UiB1hX8dTZxR3TXrIsTQ=";
-+    sha256 = "sha256-Q5T5HNUE6WLDjz+qu5hMM6lIZp9WoK7+Sqs+ohlBgzc=";
+-    sha256 = "sha256-UMPJZUtfcUTiL0Ha+p1M09yhLwaCuBLpam4KUgtYvnw=";
++    sha256 = "sha256-vH5TL3l4KQh48iBXQDCH+SsB9z6fFKzHLZbtMds6JV0=";
    };
  
    propagatedBuildInputs = [
