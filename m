@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] imgproxy: 2.17.0 -> 3.0.0
-Date: Wed, 08 Dec 2021 15:14:07 +0000
-Message-ID: <149649.patch.980281f42359@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] intel-cmt-cat: 4.2.0 -> 4.3.0
+Date: Wed, 08 Dec 2021 15:14:08 +0000
+Message-ID: <149649.patch.0ec9da17847a@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/980281f4235959b09c77e7c2e01b5964e646c444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/0ec9da17847af17077e6c1ea84c6f896c4911bcc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/imgproxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/intel-cmt-cat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/imgproxy/default.nix b/pkgs/servers/imgproxy/default.nix
-index b71592e8f0f6..3c5e901dfb89 100644
---- a/pkgs/servers/imgproxy/default.nix
-+++ b/pkgs/servers/imgproxy/default.nix
-@@ -3,16 +3,16 @@
+diff --git a/pkgs/os-specific/linux/intel-cmt-cat/default.nix b/pkgs/os-specific/linux/intel-cmt-cat/default.nix
+index 748ae5b52670..af194d9dc1ca 100644
+--- a/pkgs/os-specific/linux/intel-cmt-cat/default.nix
++++ b/pkgs/os-specific/linux/intel-cmt-cat/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub }:
  
- buildGoModule rec {
-   pname = "imgproxy";
--  version = "2.17.0";
-+  version = "3.0.0";
+ stdenv.mkDerivation rec {
+-  version = "4.2.0";
++  version = "4.3.0";
+   pname = "intel-cmt-cat";
  
    src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    sha256 = "sha256-afprMKFyuo1Doi5K5EtzdiQY+fbx2LtEh3xxnPr+yjk=";
-+    sha256 = "sha256-r9nT4nAzD6xBTB9jfmPfE7vKs4tgrdGPWOptRpqh5TM=";
+     owner = "intel";
+     repo = "intel-cmt-cat";
      rev = "v${version}";
+-    sha256 = "sha256-k66FZI76d9HcWEMwEgOlObdPmRhuK5h2GKXOzUY0BKQ=";
++    sha256 = "sha256-9XZuSHWcAFN5otBfG8xE4gTIDixw7mYnHT/CTjyOvwo=";
    };
  
--  vendorSha256 = "sha256-aV+A2duS13Zi9IPa7bd/tBe5NzmUhKYsXzvluuIFc+I=";
-+  vendorSha256 = "sha256-7LRxR6ISV+A30NSztlAlfjMjgnXZpHq3aMAKGoHJtNY=";
- 
-   doCheck = false;
- 
+   enableParallelBuilding = true;
