@@ -1,60 +1,37 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] ocamlPackages.estring: remove broken
-Date: Wed, 08 Dec 2021 15:15:13 +0000
-Message-ID: <149649.patch.ea2f45793d53@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python38Packages.deezer-py: 1.2.5 -> 1.2.7
+Date: Wed, 08 Dec 2021 15:15:14 +0000
+Message-ID: <149649.patch.447e371cf8b6@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/ea2f45793d53cb5703bb94c52818203c1900ebfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/447e371cf8b6ea508d1dd429fbf9803e1aaffac7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/estring/default.nix         | 21 -------------------
- pkgs/top-level/ocaml-packages.nix             |  2 --
- 2 files changed, 23 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/estring/default.nix
+ pkgs/development/python-modules/deezer-py/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/estring/default.nix b/pkgs/development/ocaml-modules/estring/default.nix
-deleted file mode 100644
-index c0cc3398763c..000000000000
---- a/pkgs/development/ocaml-modules/estring/default.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{ lib, buildOcaml, ocaml, fetchurl }:
--
--if lib.versionAtLeast ocaml.version "4.06"
--then throw "estring is not available for OCaml ${ocaml.version}"
--else
--
--buildOcaml rec {
--  pname = "estring";
--  version = "1.3";
--
--  src = fetchurl {
--    url = "https://forge.ocamlcore.org/frs/download.php/1012/estring-${version}.tar.gz";
--    sha256 = "0b6znz5igm8pp28w4b7sgy82rpd9m5aw6ss933rfbw1mrh05gvcg";
--  };
--
--  meta = with lib; {
--    homepage = "http://estring.forge.ocamlcore.org/";
--    description = "Extension for string literals";
--    license = licenses.bsd3;
--  };
--}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 4967bc82cb3a..39fd58dcd778 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -359,8 +359,6 @@ let
+diff --git a/pkgs/development/python-modules/deezer-py/default.nix b/pkgs/development/python-modules/deezer-py/default.nix
+index ce2242a625eb..a3662e711e78 100644
+--- a/pkgs/development/python-modules/deezer-py/default.nix
++++ b/pkgs/development/python-modules/deezer-py/default.nix
+@@ -7,12 +7,12 @@
  
-     erm_xmpp = callPackage ../development/ocaml-modules/erm_xmpp { };
+ buildPythonPackage rec {
+   pname = "deezer-py";
+-  version = "1.2.5";
++  version = "1.2.7";
+   disabled = pythonOlder "3.6";
  
--    estring = callPackage ../development/ocaml-modules/estring { };
--
-     ethernet = callPackage ../development/ocaml-modules/ethernet { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-JceyMBQFLD3fRPb9nJlGOSN7iACuJG8dmlFfOhhsYKc=";
++    sha256 = "20a99337fc22b7406f5bb9b4687535b91a61dc31998c0369c4efc76dffeb9a2c";
+   };
  
-     ezjsonm = callPackage ../development/ocaml-modules/ezjsonm { };
+   propagatedBuildInputs = [ requests ];
