@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.quantum-gateway: init at 0.0.6
-Date: Wed, 08 Dec 2021 10:11:09 +0000
-Message-ID: <148506.rc764723480@nixpkgs.nixlore.dev>
-In-Reply-To: <148506.rc762248898@nixpkgs.nixlore.dev>
-References: <148506@nixpkgs.nixlore.dev> <148506.rc762248898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] more vim plugins
+Date: Wed, 08 Dec 2021 12:52:17 +0000
+Message-ID: <148534.c988789089@nixpkgs.nixlore.dev>
+In-Reply-To: <148534@nixpkgs.nixlore.dev>
+References: <148534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148506#discussion_r764723480
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148534#issuecomment-988789089
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/esprima/default.nix b/pkgs/development/python-modules/esprima/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  checkInputs = [
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pytestFlagsArray = [
-> +    "test/__main__.py::TestEsprima"
-> +  ];
-
-The issue is that upstream is using their own approach to gather the tests after the checks are invoked. At first glance it's not possible to disable failing tests.
+Looks like CI did not re-run some tests after I rebased to staging. Anything I can do about it?
