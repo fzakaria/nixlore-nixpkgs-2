@@ -1,38 +1,30 @@
-From: "Vonfry" <mail@vonfry.name>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] fcitx5-table-other: 5.0.5 -> 5.0.6
-Date: Wed, 08 Dec 2021 15:14:25 +0000
-Message-ID: <149649.patch.6ce45d6fb474@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] nixos/hoogle: Type the last option
+Date: Wed, 08 Dec 2021 15:14:26 +0000
+Message-ID: <149649.patch.4cba5de30372@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/6ce45d6fb474192d05a4ee19995a487f7a13aa97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/4cba5de303728803089b67c4b423dbf7c64983ac
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-table-other.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/development/hoogle.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-table-other.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-table-other.nix
-index 00e13bc756fa..b6ba9bfd1632 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-table-other.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-table-other.nix
-@@ -10,13 +10,13 @@
+diff --git a/nixos/modules/services/development/hoogle.nix b/nixos/modules/services/development/hoogle.nix
+index 7c635f7a5b8d..7c2a1c8e1624 100644
+--- a/nixos/modules/services/development/hoogle.nix
++++ b/nixos/modules/services/development/hoogle.nix
+@@ -40,6 +40,7 @@ in {
  
- stdenv.mkDerivation rec {
-   pname = "fcitx5-table-other";
--  version = "5.0.5";
-+  version = "5.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = pname;
-     rev = version;
--    sha256 = "0z34y05sbb2qavpa6banv7xvlsmpymmm828265r8bf7r995wx8lz";
-+    sha256 = "sha256-NePb2tDy8mSR+cPxhOF4xBnxFRjLKdNs8YNGlvfFKmg=";
-   };
- 
-   nativeBuildInputs = [
+     haskellPackages = mkOption {
+       description = "Which haskell package set to use.";
++      type = types.attrs;
+       default = pkgs.haskellPackages;
+       defaultText = literalExpression "pkgs.haskellPackages";
+     };
