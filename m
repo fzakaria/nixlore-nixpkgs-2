@@ -1,103 +1,64 @@
 From: "Adson Cicilioti" <eu@adsonagencia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] bibata-extra-cursors: 0.3 -> 1.0.1
-Date: Wed, 08 Dec 2021 00:43:17 +0000
-Message-ID: <149496.patch.408ecd60d43a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] bibata-cursors-translucent: unstable-2019-09-13 -> 1.1.1
+Date: Wed, 08 Dec 2021 00:43:18 +0000
+Message-ID: <149496.patch.15e4cefbea5e@nixpkgs.nixlore.dev>
 In-Reply-To: <149496@nixpkgs.nixlore.dev>
 References: <149496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149496/commits/408ecd60d43ad0985a65e7b0c3ec6d2e5d18ab1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149496/commits/15e4cefbea5ead252b4b0145e2b8751a75aa37a5
 X-GitHub-Login: AdsonCicilioti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/bibata-cursors/extra.nix | 61 +++++++++++++-----------
- 1 file changed, 32 insertions(+), 29 deletions(-)
+ .../data/icons/bibata-cursors/translucent.nix | 27 +++++--------------
+ 1 file changed, 6 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/data/icons/bibata-cursors/extra.nix b/pkgs/data/icons/bibata-cursors/extra.nix
-index f59b12ec76a9..a6fdaca84277 100644
---- a/pkgs/data/icons/bibata-cursors/extra.nix
-+++ b/pkgs/data/icons/bibata-cursors/extra.nix
-@@ -1,51 +1,54 @@
--{ lib, stdenvNoCC, fetchFromGitHub, gnome-themes-extra, inkscape, xcursorgen, python3 }:
--
--let
--  py = python3.withPackages(ps: [ ps.pillow ]);
--in stdenvNoCC.mkDerivation rec {
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchurl
-+, clickgen
-+, unzip
-+}:
-+
+diff --git a/pkgs/data/icons/bibata-cursors/translucent.nix b/pkgs/data/icons/bibata-cursors/translucent.nix
+index d1e2814a8aa3..74d7c4d7c3f9 100644
+--- a/pkgs/data/icons/bibata-cursors/translucent.nix
++++ b/pkgs/data/icons/bibata-cursors/translucent.nix
+@@ -1,31 +1,16 @@
+-{ lib, stdenvNoCC, fetchFromGitHub, gnome-themes-extra, inkscape, xcursorgen }:
++{ lib, stdenv, fetchFromGitHub }:
+ 
+-stdenvNoCC.mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "bibata-extra-cursors";
--  version = "0.3";
-+  version = "1.0.1";
+   pname = "bibata-cursors-translucent";
+-  version = "unstable-2019-09-13";
++  version = "1.1.1";
  
    src = fetchFromGitHub {
--    owner = "KaizIqbal";
-+    owner = "ful1e5";
-     repo = "Bibata_Extra_Cursor";
-     rev = "v${version}";
--    sha256 = "1bh945hvakbh985jkr6g6x0myw3k49pvn24m1clvqdv35v65nfxk";
-+    sha256 = "0wndl4c547k99y0gq922hn7z1mwdgxvvyjfm6757g6shfbcmkz7m";
+     owner = "Silicasandwhich";
+     repo = "Bibata_Cursor_Translucent";
+-    rev = "2eed979d817148817ea6bca15c594809aa9c2cb9";
+-    sha256 = "1s688v40xx9jbvfncb4kgfnnxkmknji7igqx7c4q1ly9s7imbd1f";
++    rev = "v${version}";
++    sha256 = "1ddnwqkxricnd731blckcxvksbgql8k4pfiz65591p81n5095k8y";
    };
  
 -  postPatch = ''
 -    patchShebangs .
--    substituteInPlace build.sh --replace "sudo" ""
-+  bitmaps = fetchurl {
-+    url = "https://github.com/ful1e5/Bibata_Extra_Cursor/releases/download/v${version}/bitmaps.zip";
-+    sha256 = "0vf14ln53wigaq3dkqdk5avarqplsq751nlv72da04ms6gqjfhdl";
-+  };
- 
--    # Don't generate windows cursors,
--    # they aren't used and aren't installed
--    # by the project's install script anyway.
--    echo "exit 0" > w32-make.sh
+-    substituteInPlace build.sh --replace "gksu " ""
 -  '';
-+  nativeBuildInputs = [ unzip ];
- 
+-
 -  nativeBuildInputs  = [
 -    gnome-themes-extra
 -    inkscape
 -    xcursorgen
--    py
 -  ];
-+  buildInputs = [ clickgen ];
- 
-   buildPhase = ''
+-
+-  buildPhase = ''
 -    HOME="$NIX_BUILD_ROOT" ./build.sh
-+    mkdir bitmaps
-+    unzip $bitmaps -d bitmaps
-+    rm -rf themes
-+    cd builder && make build_unix
-   '';
- 
+-  '';
+-
    installPhase = ''
      install -dm 0755 $out/share/icons
--    for x in Bibata_*; do
--      cp -pr $x/out/X11/$x $out/share/icons/
--    done
-+    cd ../
-+    cp -rf themes/* $out/share/icons/
-+  '';
-+
-+  postPatch = ''
-+    substituteInPlace "builder/Makefile" \
-+      --replace "/bin/bash" "bash"
-   '';
- 
-   meta = with lib; {
--    description = "Cursors Based on Bibata";
--    homepage = "https://github.com/KaizIqbal/Bibata_Extra_Cursor";
-+    description = "Material Based Cursor Theme";
-+    homepage = "https://github.com/ful1e5/Bibata_Extra_Cursor";
+     cp -pr Bibata_* $out/share/icons/
+@@ -36,6 +21,6 @@ stdenvNoCC.mkDerivation rec {
+     homepage = "https://github.com/Silicasandwhich/Bibata_Cursor_Translucent";
      license = licenses.gpl3;
      platforms = platforms.linux;
 -    maintainers = with maintainers; [ dtzWill ];
