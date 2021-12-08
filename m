@@ -1,36 +1,66 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] haskellPackages.dhall-nixpkgs: drop now unnecessary override
-Date: Wed, 08 Dec 2021 15:14:55 +0000
-Message-ID: <149649.patch.953b83cf54e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] haskellPackages: reflect hspec hackage updates
+Date: Wed, 08 Dec 2021 15:14:56 +0000
+Message-ID: <149649.patch.504c30b124d3@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/953b83cf54e9149f67b49c9082f4ce8e65cc6a85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/504c30b124d37ea7c88c14408431e4b83e4dd446
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 799aec615488..3a4cba643725 100644
+index 3a4cba643725..7002896eae69 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -946,12 +946,7 @@ self: super: {
-   dhall-json = generateOptparseApplicativeCompletions ["dhall-to-json" "dhall-to-yaml"] (dontCheck super.dhall-json);
-   dhall-nix = generateOptparseApplicativeCompletion "dhall-to-nix" super.dhall-nix;
-   dhall-yaml = generateOptparseApplicativeCompletions ["dhall-to-yaml-ng" "yaml-to-dhall"] super.dhall-yaml;
--  # Too strict lower bound on base64-bytestring
--  # https://github.com/dhall-lang/dhall-haskell/issues/2346
--  dhall-nixpkgs = overrideCabal (drv: {
--    revision = assert !(drv ? revision); "1";
--    editedCabalFile = "0ld4z4d3gw9mxyhm5g2hgw4w68izjnwrcqd6j7yhwhrblhdmqrr4";
--  }) (generateOptparseApplicativeCompletion "dhall-to-nixpkgs" super.dhall-nixpkgs);
-+  dhall-nixpkgs = generateOptparseApplicativeCompletion "dhall-to-nixpkgs" super.dhall-nixpkgs;
+@@ -1349,21 +1349,21 @@ self: super: {
+     resource-pool = self.hasura-resource-pool;
+     ekg-core = self.hasura-ekg-core;
+     ekg-json = self.hasura-ekg-json;
+-    hspec = dontCheck self.hspec_2_9_2;
+-    hspec-core = dontCheck self.hspec-core_2_9_2;
+-    hspec-discover = dontCheck super.hspec-discover_2_9_2;
++    hspec = dontCheck self.hspec_2_9_3;
++    hspec-core = dontCheck self.hspec-core_2_9_3;
++    hspec-discover = dontCheck super.hspec-discover_2_9_3;
+     tasty-hspec = self.tasty-hspec_1_2;
+   }));
+   hasura-ekg-core = doJailbreak (super.hasura-ekg-core.overrideScope (self: super: {
+-    hspec = dontCheck self.hspec_2_9_2;
+-    hspec-core = dontCheck self.hspec-core_2_9_2;
+-    hspec-discover = dontCheck super.hspec-discover_2_9_2;
++    hspec = dontCheck self.hspec_2_9_3;
++    hspec-core = dontCheck self.hspec-core_2_9_3;
++    hspec-discover = dontCheck super.hspec-discover_2_9_3;
+   }));
+   hasura-ekg-json = super.hasura-ekg-json.overrideScope (self: super: {
+     ekg-core = self.hasura-ekg-core;
+-    hspec = dontCheck self.hspec_2_9_2;
+-    hspec-core = dontCheck self.hspec-core_2_9_2;
+-    hspec-discover = dontCheck super.hspec-discover_2_9_2;
++    hspec = dontCheck self.hspec_2_9_3;
++    hspec-core = dontCheck self.hspec-core_2_9_3;
++    hspec-discover = dontCheck super.hspec-discover_2_9_3;
+   });
+   pg-client = overrideCabal (drv: {
+     librarySystemDepends = with pkgs; [ postgresql krb5.dev openssl.dev ];
+@@ -2095,9 +2095,9 @@ EOT
+   # Jailbreak isn't sufficient, but this is ok as it's a leaf package.
+   hadolint = super.hadolint.overrideScope (self: super: {
+     language-docker = self.language-docker_10_4_0;
+-    hspec = dontCheck self.hspec_2_9_2;
+-    hspec-core = dontCheck self.hspec-core_2_9_2;
+-    hspec-discover = dontCheck self.hspec-discover_2_9_2;
++    hspec = dontCheck self.hspec_2_9_3;
++    hspec-core = dontCheck self.hspec-core_2_9_3;
++    hspec-discover = dontCheck self.hspec-discover_2_9_3;
+     colourista = doJailbreak super.colourista;
+   });
  
-   # https://github.com/haskell-hvr/netrc/pull/2#issuecomment-469526558
-   netrc = doJailbreak super.netrc;
