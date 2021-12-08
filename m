@@ -1,39 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.ailment: 9.0.10689 -> 9.0.10730
-Date: Wed, 08 Dec 2021 09:50:18 +0000
-Message-ID: <149582.patch.62679ee8af7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.pyvex: 9.0.10689 -> 9.0.10730
+Date: Wed, 08 Dec 2021 09:50:19 +0000
+Message-ID: <149582.patch.de977fbdf459@nixpkgs.nixlore.dev>
 In-Reply-To: <149582@nixpkgs.nixlore.dev>
 References: <149582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149582/commits/62679ee8af7ca641ab573f03de98a0948ac95751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149582/commits/de977fbdf4596dd19c8b9c5104f33f8476486c0d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ailment/default.nix | 4 ++--
+ pkgs/development/python-modules/pyvex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
-index 9797d8ebe76b..d1e47682e149 100644
---- a/pkgs/development/python-modules/ailment/default.nix
-+++ b/pkgs/development/python-modules/ailment/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+index 388611595a6d..cca37f1ba777 100644
+--- a/pkgs/development/python-modules/pyvex/default.nix
++++ b/pkgs/development/python-modules/pyvex/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "ailment";
+   pname = "pyvex";
 -  version = "9.0.10689";
 +  version = "9.0.10730";
-   disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "angr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-U+2R/TlMwRj+FEuO1aOox7dt3RXlDjazjoG7IfN8um8=";
-+    sha256 = "sha256-lmtxCl9QiVVd6cQ8jFMDpJg7rC99Htac0q5VFp7LVyk=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-BP0yRsp0I6QNN6lCpF6MwBw/BXTXCsNbmzfpKNMS0fQ=";
++    sha256 = "sha256-2cXbdPqWasGlXulxy6zGKQk3ent4dRwQWRGzKj3v6Ns=";
    };
  
-   propagatedBuildInputs = [ pyvex ];
+   postPatch = lib.optionalString stdenv.isDarwin ''
