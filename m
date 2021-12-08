@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel: 20210722 -> 20211122
-Date: Wed, 08 Dec 2021 16:24:42 +0000
-Message-ID: <149662.patch.7d3a65c54e03@nixpkgs.nixlore.dev>
-In-Reply-To: <149662@nixpkgs.nixlore.dev>
-References: <149662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda: 2.6.2 -> 2.6.2.1
+Date: Wed, 08 Dec 2021 16:26:54 +0000
+Message-ID: <149653.c988968341@nixpkgs.nixlore.dev>
+In-Reply-To: <149653@nixpkgs.nixlore.dev>
+References: <149653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149662/commits/7d3a65c54e03d35307ffcf4f368a5c64e791a112
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149653#issuecomment-988968341
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/parallel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
-index 519d928c6952..94a921bc1360 100644
---- a/pkgs/tools/misc/parallel/default.nix
-+++ b/pkgs/tools/misc/parallel/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "parallel";
--  version = "20210722";
-+  version = "20211122";
- 
-   src = fetchurl {
-     url = "mirror://gnu/parallel/${pname}-${version}.tar.bz2";
--    sha256 = "0jaa5137sjw2szvmnnslkqv1n3gg2rkkgr71j7hpp5a3q15hjf9j";
-+    sha256 = "sha256-SLJWMixWpMsaeBj+CJT93lddqw4PklxqIolRe2vYli4=";
-   };
- 
-   outputs = [ "out" "man" "doc" ];
+For the record, Agda fails with segfault during linking on m1 Mac. I suppose it always failed this way, and this PR wasn't intended to change that.
+```
+       > Linking dist/build/agda/agda ...
+       > /nix/store/bp55vzlmcyqcx9n08pkzslvks10zybwc-clang-wrapper-11.1.0/bin/ld: line 256: 58415 Segmentation fault: 11  /nix/store/3fl5z9yfnz08kjb4cnhw2w8a2zsm5qim-cctools-binutils-darwin-949.0.1/bin/ld ${extraBefore+"${extraBefore[@]}"} ${params+"${params[@]}"} ${extraAfter+"${extraAfter[@]}"}
+```
+https://user-images.githubusercontent.com/3998/145245359-7d9768d2-4ef8-48cc-8ef9-49fcd8ecec3c.png
