@@ -1,42 +1,25 @@
-From: "Yannick Markus" <ym@ymarkus.dev>
+From: "JamesGuthrie" <JamesGuthrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: ruby-section: add workaround for platform-specific gems
-Date: Wed, 08 Dec 2021 13:30:47 +0000
-Message-ID: <149625.patch.b8a221262b7a@nixpkgs.nixlore.dev>
-In-Reply-To: <149625@nixpkgs.nixlore.dev>
-References: <149625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] promscale: 0.6.2 -> 0.7.1
+Date: Wed, 08 Dec 2021 13:39:51 +0000
+Message-ID: <149609.rc764874348@nixpkgs.nixlore.dev>
+In-Reply-To: <149609.rc764845674@nixpkgs.nixlore.dev>
+References: <149609@nixpkgs.nixlore.dev> <149609.rc764845674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149625/commits/b8a221262b7a16bb6be806d0f909cd582a61bcb7
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149609#discussion_r764874348
+X-GitHub-Login: JamesGuthrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/ruby.section.md | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+> diff --git a/pkgs/servers/monitoring/prometheus/promscale/default.nix b/pkgs/servers/monitoring/prometheus/promscale/default.nix
+> @@ -29,6 +29,10 @@ buildGoModule rec {
+>      fi
+>    '';
+>  
+> +  patches = [
+> +    ./0001-remove-jaeger-test-dep.patch
+> +  ];
+> +
 
-diff --git a/doc/languages-frameworks/ruby.section.md b/doc/languages-frameworks/ruby.section.md
-index 5e2f72ed61ec..e29f97c566c1 100644
---- a/doc/languages-frameworks/ruby.section.md
-+++ b/doc/languages-frameworks/ruby.section.md
-@@ -201,6 +201,19 @@ $ nix-shell --run 'ruby -rpg -e "puts PG.library_version"'
- 
- Of course for this use-case one could also use overlays since the configuration for `pg` depends on the `postgresql` alias, but for demonstration purposes this has to suffice.
- 
-+### Platform-specific gems
-+
-+Right now, bundix has some issues with pre-built, platform-specific gems: [bundix PR #68](https://github.com/nix-community/bundix/pull/68).
-+Until this is solved, you can tell bundler to not use platform-specific gems and instead build them from source each time:
-+- globally (will be set in `~/.config/.bundle/config`):
-+```shell
-+$ bundle config set force_ruby_platform true
-+```
-+- locally (will be set in `<project-root>/.bundle/config`):
-+```shell
-+$ bundle config set --local force_ruby_platform true
-+```
-+
- ### Adding a gem to the default gemset {#adding-a-gem-to-the-default-gemset}
- 
- Now that you know how to get a working Ruby environment with Nix, it's time to go forward and start actually developing with Ruby. We will first have a look at how Ruby gems are packaged on Nix. Then, we will look at how you can use development mode with your code.
+I'm sorry, I don't understand this suggestion.
