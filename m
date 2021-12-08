@@ -1,44 +1,98 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] update modsecurity packages
-Date: Wed, 08 Dec 2021 10:29:14 +0000
-Message-ID: <149591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libmodsecurity: 3.0.4 -> 3.0.6
+Date: Wed, 08 Dec 2021 10:29:15 +0000
+Message-ID: <149591.patch.3240410ac08d@nixpkgs.nixlore.dev>
+In-Reply-To: <149591@nixpkgs.nixlore.dev>
+References: <149591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149591/commits/3240410ac08dde3d4c183460866145c68ab9ea0b
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update libmodsecurity to 3.0.6
-Update nginx modsecurity module to 1.0.2
-Add OWASP ModSecurity Core Rule Set
-
-cc @ajs124 @dasJ @Mic92
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149591
-base-commit: 090efcc4736b930a49e3c811455edbf4ffd88f4f
+ .../tools/security/libmodsecurity/default.nix | 44 ++++++++++++++-----
+ 1 file changed, 33 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/security/libmodsecurity/default.nix b/pkgs/tools/security/libmodsecurity/default.nix
+index 03aed8c50e06..65512eb8be67 100644
+--- a/pkgs/tools/security/libmodsecurity/default.nix
++++ b/pkgs/tools/security/libmodsecurity/default.nix
+@@ -1,34 +1,57 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config
+-, doxygen, perl, valgrind
+-, curl, geoip, libxml2, lmdb, lua, pcre, yajl }:
++{ lib, stdenv, fetchFromGitHub
++, autoreconfHook, bison, flex, pkg-config
++, curl, geoip, libmaxminddb, libxml2, lmdb, lua, pcre
++, ssdeep, valgrind, yajl
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libmodsecurity";
+-  version = "3.0.4";
++  version = "3.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "SpiderLabs";
+     repo = "ModSecurity";
+-    fetchSubmodules = true;
+     rev = "v${version}";
+-    sha256 = "07vry10cdll94sp652hwapn0ppjv3mb7n2s781yhy7hssap6f2vp";
++    sha256 = "sha256-V+NBT2YN8qO3Px8zEzSA2ZsjSf1pv8+VlLxYlrpqfGg=";
++    fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config doxygen ];
++  nativeBuildInputs = [ autoreconfHook bison flex pkg-config ];
++  buildInputs = [ curl geoip libmaxminddb libxml2 lmdb lua pcre ssdeep valgrind yajl ];
+ 
+-  buildInputs = [ perl valgrind curl geoip libxml2 lmdb lua pcre yajl ];
++  outputs = [ "out" "dev" ];
+ 
+   configureFlags = [
+-    "--enable-static"
++    "--enable-parser-generation"
+     "--with-curl=${curl.dev}"
+     "--with-libxml=${libxml2.dev}"
++    "--with-lmdb=${lmdb.out}"
++    "--with-maxmind=${libmaxminddb}"
+     "--with-pcre=${pcre.dev}"
+-    "--with-yajl=${yajl}"
++    "--with-ssdeep=${ssdeep}"
+   ];
+ 
++  postPatch = ''
++    substituteInPlace build/lmdb.m4 \
++      --replace "\''${path}/include/lmdb.h" "${lmdb.dev}/include/lmdb.h" \
++      --replace "lmdb_inc_path=\"\''${path}/include\"" "lmdb_inc_path=\"${lmdb.dev}/include\""
++    substituteInPlace build/ssdeep.m4 \
++      --replace "/usr/local/libfuzzy" "${ssdeep}/lib" \
++      --replace "\''${path}/include/fuzzy.h" "${ssdeep}/include/fuzzy.h" \
++      --replace "ssdeep_inc_path=\"\''${path}/include\"" "ssdeep_inc_path=\"${ssdeep}/include\""
++    substituteInPlace modsecurity.conf-recommended \
++      --replace "SecUnicodeMapFile unicode.mapping 20127" "SecUnicodeMapFile $out/share/modsecurity/unicode.mapping 20127"
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/modsecurity
++    cp ${src}/{AUTHORS,CHANGES,LICENSE,README.md,modsecurity.conf-recommended,unicode.mapping} $out/share/modsecurity
++  '';
++
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
++    homepage = "https://github.com/SpiderLabs/ModSecurity";
+     description = ''
+       ModSecurity v3 library component.
+     '';
+@@ -40,7 +63,6 @@ stdenv.mkDerivation rec {
+       the ModSecurity SecRules format and apply them to HTTP content provided
+       by your application via Connectors.
+     '';
+-    homepage = "https://modsecurity.org/";
+     license = licenses.asl20;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ izorkin ];
