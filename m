@@ -1,41 +1,31 @@
-From: "pingiun" <pingiun@users.noreply.github.com>
+From: "Jelle Besseling" <jelle@pingiun.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eternal-terminal: remove syslog.target from service
-Date: Wed, 08 Dec 2021 21:48:50 +0000
-Message-ID: <149723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eternal-terminal: remove syslog.target from service
+Date: Wed, 08 Dec 2021 21:48:51 +0000
+Message-ID: <149723.patch.f226901f7fbc@nixpkgs.nixlore.dev>
+In-Reply-To: <149723@nixpkgs.nixlore.dev>
+References: <149723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149723/commits/f226901f7fbc54db9d25755c49a214e7d6b0efb4
 X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-syslog.target has been removed from systemd, see #149721
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149723
-base-commit: 02e5efef82c09222a7c459541e5d8c8ff9d766f8
+ nixos/modules/services/networking/eternal-terminal.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/eternal-terminal.nix b/nixos/modules/services/networking/eternal-terminal.nix
+index a2e5b30dc0f0..88b4cd90540f 100644
+--- a/nixos/modules/services/networking/eternal-terminal.nix
++++ b/nixos/modules/services/networking/eternal-terminal.nix
+@@ -67,7 +67,7 @@ in
+       eternal-terminal = {
+         description = "Eternal Terminal server.";
+         wantedBy = [ "multi-user.target" ];
+-        after = [ "syslog.target" "network.target" ];
++        after = [ "network.target" ];
+         serviceConfig = {
+           Type = "forking";
+           ExecStart = "${pkgs.eternal-terminal}/bin/etserver --daemon --cfgfile=${pkgs.writeText "et.cfg" ''
