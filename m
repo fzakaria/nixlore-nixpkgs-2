@@ -1,36 +1,45 @@
-From: "dadada" <dadada@dadada.li>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/72] dbus-python: fix configure dependency on python3
-Date: Wed, 08 Dec 2021 09:02:29 +0000
-Message-ID: <149568.patch.c7ee4d2a75d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/72] Revert "neard: fix build"
+Date: Wed, 08 Dec 2021 09:02:30 +0000
+Message-ID: <149568.patch.95a93404d2bb@nixpkgs.nixlore.dev>
 In-Reply-To: <149568@nixpkgs.nixlore.dev>
 References: <149568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/c7ee4d2a75d3ca650fa15fbaa0de1ad8b237a304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/95a93404d2bbaa841876ee7cd9a96b122579452f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/144095#pullrequestreview-804181903
+It breaks at runtime since it still depends on PyGTK.
 
-(cherry picked from commit 02b507e0dc0509b8934888a31103ad6d5c70c97c)
+https://github.com/NixOS/nixpkgs/pull/148193 is the proper fix.
+(cherry picked from commit 341032407f6371857490da6ced6b88930f335a8a)
 ---
- pkgs/development/python-modules/dbus/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/servers/neard/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus/default.nix b/pkgs/development/python-modules/dbus/default.nix
-index 23fcf511187e..599c911b9990 100644
---- a/pkgs/development/python-modules/dbus/default.nix
-+++ b/pkgs/development/python-modules/dbus/default.nix
-@@ -23,6 +23,10 @@ buildPythonPackage rec {
-     MACOSX_DEPLOYMENT_TARGET=10.16
-   '' else null;
+diff --git a/pkgs/servers/neard/default.nix b/pkgs/servers/neard/default.nix
+index 9e9ccb9700ee..77c6f8839f71 100644
+--- a/pkgs/servers/neard/default.nix
++++ b/pkgs/servers/neard/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, systemd, glib, dbus, libnl, python3Packages }:
++{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, systemd, glib, dbus, libnl, python2Packages }:
  
-+  configureFlags = [
-+    "PYTHON_VERSION=${lib.versions.major python.version}"
-+  ];
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dbus dbus-glib ]
-     # My guess why it's sometimes trying to -lncurses.
+ stdenv.mkDerivation rec {
+   pname = "neard";
+@@ -9,9 +9,9 @@ stdenv.mkDerivation rec {
+     sha256 = "0bpdmyxvd3z54p95apz4bjb5jp8hbc04sicjapcryjwa8mh6pbil";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config python3Packages.wrapPython ];
+-  buildInputs = [ systemd glib dbus libnl ] ++ (with python3Packages; [ python ]);
+-  pythonPath = with python3Packages; [ pygobject3 dbus-python ];
++  nativeBuildInputs = [ autoreconfHook pkg-config python2Packages.wrapPython ];
++  buildInputs = [ systemd glib dbus libnl ] ++ (with python2Packages; [ python ]);
++  pythonPath = with python2Packages; [ pygobject2 dbus-python pygtk ];
+ 
+   strictDeps = true;
+ 
