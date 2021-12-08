@@ -1,16 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: CoBang
-Date: Wed, 08 Dec 2021 07:39:08 +0000
-Message-ID: <149074.c988570953@nixpkgs.nixlore.dev>
-In-Reply-To: <149074@nixpkgs.nixlore.dev>
-References: <149074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php74Extensions.maxminddb: 1.10.1 -> 1.11.0
+Date: Wed, 08 Dec 2021 07:39:49 +0000
+Message-ID: <149543.merged.1638949189@nixpkgs.nixlore.dev>
+In-Reply-To: <149543@nixpkgs.nixlore.dev>
+References: <149543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149074#issuecomment-988570953
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149543
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your work, looks really promising. Could we merge the dependencies already?
-The gtksink probably needs more debugging. Maybe environment variables needs to be passed with a wrapper script?
+Merged into master as 4a6aa6acfd02066f7bf600c3c732bd1b0af96e07.
