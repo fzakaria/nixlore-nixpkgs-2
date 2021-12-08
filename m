@@ -1,19 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "AdsonCicilioti" <AdsonCicilioti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netease-music-tui: 0.1.3 -> 0.1.4
-Date: Wed, 08 Dec 2021 00:18:16 +0000
-Message-ID: <149405.r825893870@nixpkgs.nixlore.dev>
-In-Reply-To: <149405@nixpkgs.nixlore.dev>
-References: <149405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Bibata cursors update at 2021-12-07
+Date: Wed, 08 Dec 2021 00:18:57 +0000
+Message-ID: <149456.closed.1638922737@nixpkgs.nixlore.dev>
+In-Reply-To: <149456@nixpkgs.nixlore.dev>
+References: <149456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149405#pullrequestreview-825893870
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149456
+X-GitHub-Login: AdsonCicilioti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Binary is tested.
-
-Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
+Closed without merging.
