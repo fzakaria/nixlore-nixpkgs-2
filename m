@@ -1,24 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.eggdeps: 0.4 -> 1.0
-Date: Wed, 08 Dec 2021 07:38:30 +0000
-Message-ID: <149157.r826093597@nixpkgs.nixlore.dev>
-In-Reply-To: <149157@nixpkgs.nixlore.dev>
-References: <149157@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: CoBang
+Date: Wed, 08 Dec 2021 07:39:08 +0000
+Message-ID: <149074.c988570953@nixpkgs.nixlore.dev>
+In-Reply-To: <149074@nixpkgs.nixlore.dev>
+References: <149074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149157#pullrequestreview-826093597
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149074#issuecomment-988570953
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 149157 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.eggdeps
-- python39Packages.eggdeps
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Thank you for your work, looks really promising. Could we merge the dependencies already?
+The gtksink probably needs more debugging. Maybe environment variables needs to be passed with a wrapper script?
