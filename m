@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "x80486" <x80486@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] discourse: 2.7.9 -> 2.8.0.beta9
-Date: Wed, 08 Dec 2021 17:20:07 +0000
-Message-ID: <147506.c989013402@nixpkgs.nixlore.dev>
-In-Reply-To: <147506@nixpkgs.nixlore.dev>
-References: <147506@nixpkgs.nixlore.dev>
+Subject: Re: Package docker-compose not working anymore under Linux
+Date: Wed, 08 Dec 2021 18:19:25 +0000
+Message-ID: <147450.c989058856@nixpkgs.nixlore.dev>
+In-Reply-To: <147450@nixpkgs.nixlore.dev>
+References: <147450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147506#issuecomment-989013402
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147450#issuecomment-989058856
+X-GitHub-Login: x80486
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #149677 for `release-21.11`.
+Indeed, very weird. I can confirm that the same `Docker` version in macOS has the `compose` (management) command, so it probably is a problem with the package in Arch Linux as well.
+
+Besides that, shouldn't be an issue with the `docker-compose` NixOS package as well? — at least when installed in Linux (besides NixOS),
