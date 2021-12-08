@@ -1,53 +1,34 @@
-From: "Alexandre Esteves" <alexandre.fmp.esteves@gmail.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/72] ghcHEAD: fix mingw build
-Date: Wed, 08 Dec 2021 09:02:08 +0000
-Message-ID: <149568.patch.facbbb48eb82@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/72] ghcWithPackages: check targetPlatform to decide if NCG is available
+Date: Wed, 08 Dec 2021 09:02:09 +0000
+Message-ID: <149568.patch.940a0e2c663c@nixpkgs.nixlore.dev>
 In-Reply-To: <149568@nixpkgs.nixlore.dev>
 References: <149568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/facbbb48eb822d013e788354d3af66c61f69f540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/940a0e2c663cce99b6d7a5938cb30e2807bf98ac
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8c17cc993b8b3d374944f7c6f04663e2047b6128)
----
- pkgs/development/compilers/ghc/head.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+The availability of native codegen (which allows us to disable the LLVM
+backend by default) hinges on the target platform of the compiler (that
+is GHC), not on the platform it runs on (the host platform).
 
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index cb56087fe1b2..1010d460b030 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -38,9 +38,6 @@
-   # platform). Static libs are always built.
-   enableShared ? !stdenv.targetPlatform.isWindows && !stdenv.targetPlatform.useiOSPrebuilt
- 
--, # Whether to build terminfo.
--  enableTerminfo ? !stdenv.targetPlatform.isWindows
--
- , version ? "9.3.20211111"
- , # What flavour to build. An empty string indicates no
-   # specific flavour and falls back to ghc default values.
-@@ -116,11 +113,17 @@ let
-     GhcRtsHcOpts += -fPIC
-   '' + lib.optionalString targetPlatform.useAndroidPrebuilt ''
-     EXTRA_CC_OPTS += -std=gnu99
-+  ''
-+  # While split sections are now enabled by default in ghc 8.8 for windows,
-+  # they seem to lead to `too many sections` errors when building base for
-+  # profiling.
-+  + lib.optionalString targetPlatform.isWindows ''
-+    SplitSections = NO
-   '';
- 
-   # Splicer will pull out correct variations
--  libDeps = platform: lib.optional enableTerminfo ncurses
--    ++ [libffi]
-+  libDeps = platform:
-+       [libffi ncurses]
-     ++ lib.optional (!enableNativeBignum) gmp
-     ++ lib.optional (platform.libc != "glibc" && !targetPlatform.isWindows) libiconv
-     ++ lib.optional enableDwarf elfutils;
+(cherry picked from commit cfdc073da4cf663327bd708a81e87ed326d2b878)
+---
+ pkgs/development/haskell-modules/with-packages-wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+index fdcd40fc99b0..464590fde38c 100644
+--- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
++++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, ghc, llvmPackages, packages, symlinkJoin, makeWrapper
+-, withLLVM ? !(stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isPowerPC)
++, withLLVM ? !(stdenv.targetPlatform.isx86_64 || stdenv.targetPlatform.isPowerPC)
+ , postBuild ? ""
+ , ghcLibdir ? null # only used by ghcjs, when resolving plugins
+ }:
