@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] ostree: 2021.4 -> 2021.6
-Date: Wed, 08 Dec 2021 15:14:36 +0000
-Message-ID: <149649.patch.9630fb4ef3da@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] otpclient: 2.4.4 -> 2.4.7
+Date: Wed, 08 Dec 2021 15:14:37 +0000
+Message-ID: <149649.patch.7a4c308c6cd9@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/9630fb4ef3da72a71a1b32941ba385c81870baf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/7a4c308c6cd976211eb3c9202e64464f38828eaa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ostree/default.nix | 4 ++--
+ pkgs/applications/misc/otpclient/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/ostree/default.nix b/pkgs/tools/misc/ostree/default.nix
-index 82851e8aad97..b5b23ee6a2ad 100644
---- a/pkgs/tools/misc/ostree/default.nix
-+++ b/pkgs/tools/misc/ostree/default.nix
-@@ -41,13 +41,13 @@ let
-   ]));
- in stdenv.mkDerivation rec {
-   pname = "ostree";
--  version = "2021.4";
-+  version = "2021.6";
+diff --git a/pkgs/applications/misc/otpclient/default.nix b/pkgs/applications/misc/otpclient/default.nix
+index b15eb1a78b42..364bb6c80deb 100644
+--- a/pkgs/applications/misc/otpclient/default.nix
++++ b/pkgs/applications/misc/otpclient/default.nix
+@@ -15,13 +15,13 @@
  
-   outputs = [ "out" "dev" "man" "installedTests" ];
+ stdenv.mkDerivation rec {
+   pname = "otpclient";
+-  version = "2.4.4";
++  version = "2.4.7";
  
-   src = fetchurl {
-     url = "https://github.com/ostreedev/ostree/releases/download/v${version}/libostree-${version}.tar.xz";
--    sha256 = "sha256-21zgGhYGrzRm7HcjZwD1OmPOIOSYSlSdDquj9mo9k2E=";
-+    sha256 = "sha256-6AYxyxNj1HNP6dDJH2mmi+OEgWbW4EgdsZzkSpy09TE=";
+   src = fetchFromGitHub {
+     owner = "paolostivanin";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0zjvhcx9q8nsf97zikddxriky0kghi4j4i7312s94pl8c7kb4abr";
++    sha256 = "sha256-UR7h+btmOSnpjkrQMiABcM1tOFjOhNVWuKYDF9qXfFo=";
    };
  
-   patches = [
+   buildInputs = [ gtk3 jansson libgcrypt libzip libpng libcotp zbar ];
