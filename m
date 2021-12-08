@@ -1,40 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.mathcomp-bigenough:_1.0.0_=E2=86=92_1.0?= =?utf-8?q?.1?=
-Date: Wed, 08 Dec 2021 14:15:05 +0000
-Message-ID: <149633.patch.f5ca72dcf3fe@nixpkgs.nixlore.dev>
-In-Reply-To: <149633@nixpkgs.nixlore.dev>
-References: <149633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elm-test-rs: init at 2.0
+Date: Wed, 08 Dec 2021 14:15:32 +0000
+Message-ID: <149586.c988851551@nixpkgs.nixlore.dev>
+In-Reply-To: <149586@nixpkgs.nixlore.dev>
+References: <149586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149633/commits/f5ca72dcf3fed01728dbf62f3506eec9365faf08
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149586#issuecomment-988851551
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../coq-modules/mathcomp-bigenough/default.nix         | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/coq-modules/mathcomp-bigenough/default.nix b/pkgs/development/coq-modules/mathcomp-bigenough/default.nix
-index 296bd738928f..2283d5ef1733 100644
---- a/pkgs/development/coq-modules/mathcomp-bigenough/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp-bigenough/default.nix
-@@ -6,9 +6,15 @@ with lib; mkCoqDerivation {
-   pname = "bigenough";
-   owner = "math-comp";
- 
--  release = { "1.0.0".sha256 = "10g0gp3hk7wri7lijkrqna263346wwf6a3hbd4qr9gn8hmsx70wg"; };
-+  release = {
-+    "1.0.0".sha256 = "10g0gp3hk7wri7lijkrqna263346wwf6a3hbd4qr9gn8hmsx70wg";
-+    "1.0.1".sha256 = "sha256:02f4dv4rz72liciwxb2k7acwx6lgqz4381mqyq5854p3nbyn06aw";
-+  };
-   inherit version;
--  defaultVersion = "1.0.0";
-+  defaultVersion = with versions; switch coq.version [
-+    { case = range "8.10" "8.15"; out = "1.0.1"; }
-+    { case = range "8.5"  "8.14"; out = "1.0.0"; }
-+  ] null;
- 
-   propagatedBuildInputs = [ mathcomp.ssreflect ];
- 
+it seems I've just been nominated for committer so I will be able to merge this PR. Before I do that I would like to test just few more things that just came to my mind. I'll try to do that and merge this ASAP.
