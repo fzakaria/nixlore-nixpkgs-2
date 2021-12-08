@@ -1,31 +1,23 @@
-From: "figsoda" <figsoda@pm.me>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] your-editor: update changelog
-Date: Wed, 08 Dec 2021 17:15:21 +0000
-Message-ID: <149675.patch.c8f0e7f79f35@nixpkgs.nixlore.dev>
-In-Reply-To: <149675@nixpkgs.nixlore.dev>
-References: <149675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-17_x: fix darwin build by backporting an upstream patch
+Date: Wed, 08 Dec 2021 17:15:38 +0000
+Message-ID: <149556.c989009726@nixpkgs.nixlore.dev>
+In-Reply-To: <149556@nixpkgs.nixlore.dev>
+References: <149556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149675/commits/c8f0e7f79f357f240e6b66ea95902ee589bb1ddc
-X-GitHub-Login: uniquepointer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149556#issuecomment-989009726
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/your-editor/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/nodejs/build/issues/2769 seems related to x86_64-darwin issues. Nixpkgs targets macOS 10.12, while nodejs 17 does not guarantee it will work:
 
-diff --git a/pkgs/applications/editors/your-editor/default.nix b/pkgs/applications/editors/your-editor/default.nix
-index a867ece7e786..4fd6ca0ad864 100644
---- a/pkgs/applications/editors/your-editor/default.nix
-+++ b/pkgs/applications/editors/your-editor/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Your-editor (yed) is a small and simple terminal editor core that is meant to be extended through a powerful plugin architecture";
-     homepage = "https://your-editor.org/";
--    changelog = "https://github.com/your-editor/yed/blob/1303/CHANGELOG.md";
-+    changelog = "https://github.com/your-editor/yed/blob/${version}/CHANGELOG.md";
-     license = with licenses; [ mit ];
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ uniquepointer ];
+```
+[^7]: Our macOS x64 Binaries are compiled with 10.13 as a target.
+    However there is no guarantee compiling on 10.13 will work as Xcode11 is
+    required to compile.
+```
+
+* https://github.com/nodejs/node/commit/4d60ee8d1cbd6a74f690cbc65b87736374d635ac
