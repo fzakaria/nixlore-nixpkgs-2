@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] petsc: 3.14.3 -> 3.16.1
-Date: Wed, 08 Dec 2021 07:57:10 +0000
-Message-ID: <149554.patch.f6e3fb9e9df2@nixpkgs.nixlore.dev>
-In-Reply-To: <149554@nixpkgs.nixlore.dev>
-References: <149554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbe: unstable-2021-11-10 -> unstable-2021-11-22
+Date: Wed, 08 Dec 2021 08:01:40 +0000
+Message-ID: <149485.r826111125@nixpkgs.nixlore.dev>
+In-Reply-To: <149485@nixpkgs.nixlore.dev>
+References: <149485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149554/commits/f6e3fb9e9df2e13dd744e2664066867e14e004df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149485#pullrequestreview-826111125
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/petsc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
-index 1bffb41806c5..4ac72013eb37 100644
---- a/pkgs/development/libraries/science/math/petsc/default.nix
-+++ b/pkgs/development/libraries/science/math/petsc/default.nix
-@@ -18,11 +18,11 @@ assert petsc-withp4est -> p4est.mpiSupport;
- 
- stdenv.mkDerivation rec {
-   pname = "petsc";
--  version = "3.14.3";
-+  version = "3.16.1";
- 
-   src = fetchurl {
-     url = "http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-${version}.tar.gz";
--    sha256 = "sha256-1rdyLNSH8jMkmIg88uHMN3ZXqTHAtzU1adybJEZzJ9M=";
-+    sha256 = "sha256-kJz3vOe2oN2yWAoayVAqoBYx7EEFxxZZTBgE8O4eoGo=";
-   };
- 
-   mpiSupport = !withp4est || p4est.mpiSupport;
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
