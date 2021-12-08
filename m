@@ -1,24 +1,19 @@
-From: "PlumpMath" <PlumpMath@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RustPython
-Date: Wed, 08 Dec 2021 21:58:18 +0000
-Message-ID: <149728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Draft: nixos/jellyfin: use upstream jellyfin unit
+Date: Wed, 08 Dec 2021 22:01:15 +0000
+Message-ID: <149715.r826994582@nixpkgs.nixlore.dev>
+In-Reply-To: <149715@nixpkgs.nixlore.dev>
+References: <149715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149728
-X-GitHub-Login: PlumpMath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149715#pullrequestreview-826994582
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A Python-3 (CPython >= 3.9.0) Interpreter written in Rust 
+Changes requested.
 
-**Metadata**
+You will also want to override upstream's `EnvironmentFile=` option, which tries to read `/etc/default/jellyfin`, by setting `EnvironmentFile = ""` in `serviceConfig`.
 
-* homepage URL: https://rustpython.github.io
-* source URL: https://github.com/RustPython/RustPython
-* license: mit 
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/149728
+With these changes, the test passes without issues :tada:
