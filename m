@@ -1,39 +1,45 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] subgit: 3.3.11 -> 3.3.12
-Date: Wed, 08 Dec 2021 15:13:53 +0000
-Message-ID: <149649.patch.6274245368cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] linuxKernel.packages.linux_5_15.system76-power: 1.1.18 -> 1.1.20
+Date: Wed, 08 Dec 2021 15:13:54 +0000
+Message-ID: <149649.patch.e2fcc2e69cb8@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/6274245368cd4f24c3cf0bf5fbb1cdfef54cef1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/e2fcc2e69cb86dfc01c13e756ed6a512290ec756
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-and-tools/subgit/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/system76-power/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/subgit/default.nix b/pkgs/applications/version-management/git-and-tools/subgit/default.nix
-index 6d6a3a4f9882..fb3b521c8df9 100644
---- a/pkgs/applications/version-management/git-and-tools/subgit/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/subgit/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/os-specific/linux/system76-power/default.nix b/pkgs/os-specific/linux/system76-power/default.nix
+index 8ef0e40312f5..edaf2b5c8144 100644
+--- a/pkgs/os-specific/linux/system76-power/default.nix
++++ b/pkgs/os-specific/linux/system76-power/default.nix
+@@ -2,19 +2,19 @@
  
- stdenv.mkDerivation rec {
-   pname = "subgit";
--  version = "3.3.11";
-+  version = "3.3.12";
+ rustPlatform.buildRustPackage rec {
+   pname = "system76-power";
+-  version = "1.1.18";
++  version = "1.1.20";
  
-   meta = {
-     description = "A tool for a smooth, stress-free SVN to Git migration";
-@@ -22,6 +22,6 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://subgit.com/download/subgit-${version}.zip";
--    sha256 = "sha256-ltTpmXPCIGTmVDxKc6oelMEzQWXRbIf0NESzRugaXo0=";
-+    sha256 = "sha256-Mdjm7rkF/iw3HBftCgXrbFCG00g/RowFcF/oeKLyzL0=";
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "system76-power";
+     rev = version;
+-    sha256 = "1zm06ywc3siwh2fpb8p7lp3xqjy4c08j8c8lipd6dyy3bakjh4r1";
++    sha256 = "sha256-Qk9zHqwFlUTWE+YRt2GASIekbDoBCHPAUUN3+0wpvfw=";
    };
- }
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ dbus libusb1 ];
+ 
+-  cargoSha256 = "0hda8cxa1pjz90bg215qmx5x2scz9mawq7irxbsw6zmcm7wahlii";
++  cargoSha256 = "sha256-iG7M9ICFRTFVkbC89DyfR+Iyi7jaT9WmG3PSdBOF7YI=";
+ 
+   postInstall = ''
+     install -D -m 0644 data/system76-power.conf $out/etc/dbus-1/system.d/system76-power.conf
