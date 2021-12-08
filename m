@@ -1,27 +1,15 @@
-From: "jpagex" <jpagex@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elm-test-rs: init at 2.0
-Date: Wed, 08 Dec 2021 16:40:52 +0000
-Message-ID: <149586.rc765036617@nixpkgs.nixlore.dev>
-In-Reply-To: <149586.rc765019904@nixpkgs.nixlore.dev>
-References: <149586@nixpkgs.nixlore.dev> <149586.rc765019904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [21.05] python3Packages.django_2: 2.2.24 -> 2.2.25; python3Packages.django_3: 3.2.5 -> 3.2.10
+Date: Wed, 08 Dec 2021 16:45:35 +0000
+Message-ID: <149571.merged.1638981935@nixpkgs.nixlore.dev>
+In-Reply-To: <149571@nixpkgs.nixlore.dev>
+References: <149571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149586#discussion_r765036617
-X-GitHub-Login: jpagex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149571
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/elm-test-rs.nix b/pkgs/development/compilers/elm/packages/elm-test-rs.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +  version = "2.0";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/mpizenberg/elm-test-rs/archive/v${version}.tar.gz";
-> +    sha256 = "sha256:1manr42w613r9vyji7pxx5gb08jcgkdxv29qqylrqlwxa8d5dcid";
-> +  };
-> +
-> +  buildInputs = [ curl openssl ] ++ lib.optionals stdenv.isDarwin [ Security darwin.apple_sdk.frameworks.CoreServices ];
-
-I just force-pushed the version without `curl`.
+Merged into staging-21.05 as 2531be91f1f38c79281bc195dcc0c58ec0627388.
