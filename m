@@ -1,35 +1,36 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gmp: add patch for CVE-2021-43618
-Date: Wed, 08 Dec 2021 00:21:28 +0000
-Message-ID: <149488.patch.d35c79a419f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gmp5: add patch for CVE-2021-43618
+Date: Wed, 08 Dec 2021 00:21:29 +0000
+Message-ID: <149488.patch.7ba37884e2c5@nixpkgs.nixlore.dev>
 In-Reply-To: <149488@nixpkgs.nixlore.dev>
 References: <149488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149488/commits/d35c79a419f49277fd4b7e55e69c16607b7a8a65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149488/commits/7ba37884e2c504686d465de5cbd500d23072f971
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gmp/6.2.1-CVE-2021-43618.patch  | 19 +++++++++++++++++++
- pkgs/development/libraries/gmp/6.x.nix        |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/libraries/gmp/6.2.1-CVE-2021-43618.patch
+ .../libraries/gmp/5.1.3-CVE-2021-43618.patch  | 20 +++++++++++++++++++
+ pkgs/development/libraries/gmp/5.1.x.nix      |  6 +++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/gmp/5.1.3-CVE-2021-43618.patch
 
-diff --git a/pkgs/development/libraries/gmp/6.2.1-CVE-2021-43618.patch b/pkgs/development/libraries/gmp/6.2.1-CVE-2021-43618.patch
+diff --git a/pkgs/development/libraries/gmp/5.1.3-CVE-2021-43618.patch b/pkgs/development/libraries/gmp/5.1.3-CVE-2021-43618.patch
 new file mode 100644
-index 000000000000..eec8206dba05
+index 000000000000..13b9bc5f58cd
 --- /dev/null
-+++ b/pkgs/development/libraries/gmp/6.2.1-CVE-2021-43618.patch
-@@ -0,0 +1,19 @@
-+https://gmplib.org/repo/gmp-6.2/raw-rev/561a9c25298e
++++ b/pkgs/development/libraries/gmp/5.1.3-CVE-2021-43618.patch
+@@ -0,0 +1,20 @@
++Based on https://gmplib.org/repo/gmp-6.2/raw-rev/561a9c25298e,
++adapted for 5.x by ris
 +
 +diff -r e1fd9db13b47 -r 561a9c25298e mpz/inp_raw.c
 +--- a/mpz/inp_raw.c	Tue Dec 22 23:49:51 2020 +0100
 ++++ b/mpz/inp_raw.c	Thu Oct 21 19:06:49 2021 +0200
-+@@ -88,8 +88,11 @@
++@@ -81,8 +81,11 @@
 + 
 +   abs_csize = ABS (csize);
 + 
@@ -37,22 +38,26 @@ index 000000000000..eec8206dba05
 ++    return 0; /* Bit size overflows */
 ++
 +   /* round up to a multiple of limbs */
-+-  abs_xsize = BITS_TO_LIMBS (abs_csize*8);
-++  abs_xsize = BITS_TO_LIMBS ((mp_bitcnt_t) abs_csize * 8);
++-  abs_xsize = (abs_csize*8 + GMP_NUMB_BITS-1) / GMP_NUMB_BITS;
+++  abs_xsize = ((mp_bitcnt_t)abs_csize*8 + GMP_NUMB_BITS-1) / GMP_NUMB_BITS;
 + 
 +   if (abs_xsize != 0)
 +     {
 +
-diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
-index 59bc98aa559f..9093073cecff 100644
---- a/pkgs/development/libraries/gmp/6.x.nix
-+++ b/pkgs/development/libraries/gmp/6.x.nix
-@@ -20,6 +20,8 @@ let self = stdenv.mkDerivation rec {
-     sha256 = "0z2ddfiwgi0xbf65z4fg4hqqzlhv0cc6hdcswf3c6n21xdmk5sga";
-   };
+diff --git a/pkgs/development/libraries/gmp/5.1.x.nix b/pkgs/development/libraries/gmp/5.1.x.nix
+index aa3704eb0b58..c83a4785ebea 100644
+--- a/pkgs/development/libraries/gmp/5.1.x.nix
++++ b/pkgs/development/libraries/gmp/5.1.x.nix
+@@ -22,7 +22,11 @@ let self = stdenv.mkDerivation rec {
  
-+  patches = [ ./6.2.1-CVE-2021-43618.patch ];
-+
-   #outputs TODO: split $cxx due to libstdc++ dependency
-   # maybe let ghc use a version with *.so shared with rest of nixpkgs and *.a added
-   # - see #5855 for related discussion
+   nativeBuildInputs = [ m4 ];
+ 
+-  patches = if stdenv.isDarwin then [ ./need-size-t.patch ] else null;
++  patches = [
++    ./5.1.3-CVE-2021-43618.patch
++  ] ++ lib.optionals stdenv.isDarwin [
++    ./need-size-t.patch
++  ];
+ 
+   configureFlags = [
+     "--with-pic"
