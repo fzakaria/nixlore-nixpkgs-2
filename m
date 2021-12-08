@@ -1,37 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?J=C3=A9r=C3=A9my_Pag=C3=A9?= <contact@jeremypage.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python38Packages.deezer-py: 1.2.5 -> 1.2.7
-Date: Wed, 08 Dec 2021 15:15:14 +0000
-Message-ID: <149649.patch.447e371cf8b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] maintainers: add jpagex
+Date: Wed, 08 Dec 2021 15:15:15 +0000
+Message-ID: <149649.patch.7a12bd327980@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/447e371cf8b6ea508d1dd429fbf9803e1aaffac7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/7a12bd32798008fb8da95da5d5f70ebae14de9be
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deezer-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/deezer-py/default.nix b/pkgs/development/python-modules/deezer-py/default.nix
-index ce2242a625eb..a3662e711e78 100644
---- a/pkgs/development/python-modules/deezer-py/default.nix
-+++ b/pkgs/development/python-modules/deezer-py/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "deezer-py";
--  version = "1.2.5";
-+  version = "1.2.7";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-JceyMBQFLD3fRPb9nJlGOSN7iACuJG8dmlFfOhhsYKc=";
-+    sha256 = "20a99337fc22b7406f5bb9b4687535b91a61dc31998c0369c4efc76dffeb9a2c";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e098cf76fd5d..a90651883e7d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13389,4 +13389,10 @@
+     github = "vdot0x23";
+     githubId = 40716069;
    };
- 
-   propagatedBuildInputs = [ requests ];
++  jpagex = {
++    name = "Jérémy Pagé";
++    email = "contact@jeremypage.me";
++    github = "jpagex";
++    githubId = 635768;
++  };
+ }
