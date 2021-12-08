@@ -1,68 +1,60 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] ocamlPackages.faillib: remove at 111.17.00
-Date: Wed, 08 Dec 2021 15:15:12 +0000
-Message-ID: <149649.patch.7aa74d9a137e@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] ocamlPackages.estring: remove broken
+Date: Wed, 08 Dec 2021 15:15:13 +0000
+Message-ID: <149649.patch.ea2f45793d53@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/7aa74d9a137eb7afc281734382c5bade645e08f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/ea2f45793d53cb5703bb94c52818203c1900ebfb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a legacy library for OCaml < 4.06
 ---
- .../ocaml-modules/faillib/default.nix         | 28 -------------------
+ .../ocaml-modules/estring/default.nix         | 21 -------------------
  pkgs/top-level/ocaml-packages.nix             |  2 --
- 2 files changed, 30 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/faillib/default.nix
+ 2 files changed, 23 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/estring/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/faillib/default.nix b/pkgs/development/ocaml-modules/faillib/default.nix
+diff --git a/pkgs/development/ocaml-modules/estring/default.nix b/pkgs/development/ocaml-modules/estring/default.nix
 deleted file mode 100644
-index e2d90e06bdb5..000000000000
---- a/pkgs/development/ocaml-modules/faillib/default.nix
+index c0cc3398763c..000000000000
+--- a/pkgs/development/ocaml-modules/estring/default.nix
 +++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, buildOcaml, fetchurl, ocaml, herelib, camlp4 }:
+@@ -1,21 +0,0 @@
+-{ lib, buildOcaml, ocaml, fetchurl }:
 -
 -if lib.versionAtLeast ocaml.version "4.06"
--then throw "faillib-111.17.00 is not available for OCaml ${ocaml.version}"
+-then throw "estring is not available for OCaml ${ocaml.version}"
 -else
 -
 -buildOcaml rec {
--  minimumSupportedOcamlVersion = "4.00";
--  pname = "faillib";
--  version = "111.17.00";
+-  pname = "estring";
+-  version = "1.3";
 -
 -  src = fetchurl {
--    url = "https://github.com/janestreet/faillib/archive/${version}.tar.gz";
--    sha256 = "12dvaxkmgf7yzzvbadcyk1n17llgh6p8qr33867d21npaljy7l9v";
+-    url = "https://forge.ocamlcore.org/frs/download.php/1012/estring-${version}.tar.gz";
+-    sha256 = "0b6znz5igm8pp28w4b7sgy82rpd9m5aw6ss933rfbw1mrh05gvcg";
 -  };
 -
--  propagatedBuildInputs = [ camlp4 herelib ];
--
--  doCheck = true;
--  checkPhase = "make test";
--
 -  meta = with lib; {
--    homepage = "https://ocaml.janestreet.com/";
--    description = "Library for dealing with failure in OCaml";
--    license = licenses.asl20;
--    maintainers = [ maintainers.maurer ];
+-    homepage = "http://estring.forge.ocamlcore.org/";
+-    description = "Extension for string literals";
+-    license = licenses.bsd3;
 -  };
 -}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5e89d1d03ecd..4967bc82cb3a 100644
+index 4967bc82cb3a..39fd58dcd778 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -369,8 +369,6 @@ let
+@@ -359,8 +359,6 @@ let
  
-     facile = callPackage ../development/ocaml-modules/facile { };
+     erm_xmpp = callPackage ../development/ocaml-modules/erm_xmpp { };
  
--    faillib = callPackage ../development/ocaml-modules/faillib { };
+-    estring = callPackage ../development/ocaml-modules/estring { };
 -
-     faraday = callPackage ../development/ocaml-modules/faraday { };
+     ethernet = callPackage ../development/ocaml-modules/ethernet { };
  
-     faraday-async = callPackage ../development/ocaml-modules/faraday/async.nix { };
+     ezjsonm = callPackage ../development/ocaml-modules/ezjsonm { };
