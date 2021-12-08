@@ -1,15 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64ex: unstable-2020-10-09 -> unstable-2021-11-30
-Date: Wed, 08 Dec 2021 23:22:27 +0000
-Message-ID: <149505.merged.1639005747@nixpkgs.nixlore.dev>
-In-Reply-To: <149505@nixpkgs.nixlore.dev>
-References: <149505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dave: init
+Date: Wed, 08 Dec 2021 23:34:11 +0000
+Message-ID: <149102.rc765324234@nixpkgs.nixlore.dev>
+In-Reply-To: <149102.rc765317859@nixpkgs.nixlore.dev>
+References: <149102@nixpkgs.nixlore.dev> <149102.rc765317859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149505
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149102#discussion_r765324234
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39258474a14beaca55e4de725153a3c65143ac71.
+> diff --git a/nixos/modules/services/network-filesystems/dave.nix b/nixos/modules/services/network-filesystems/dave.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +          ensuring the user exists before the dave service starts.
+> +        </para></note>
+> +      '';
+> +    };
+> +
+> +    openFirewall = mkOption {
+> +      type = types.bool;
+> +      default = true;
+
+No problem. FYI the snapserver, avahi, and hadoop modules  violate this policy. I'm about to head to bed, but I can open an issue about it tomorrow.
