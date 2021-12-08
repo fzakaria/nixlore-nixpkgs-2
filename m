@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] libpkgconf: 1.7.4 -> 1.8.0
-Date: Wed, 08 Dec 2021 15:15:17 +0000
-Message-ID: <149649.patch.88842a90fa57@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] haskellPackages.ghcup: reflect streamly hackage update
+Date: Wed, 08 Dec 2021 15:15:18 +0000
+Message-ID: <149649.patch.124a9ddaf788@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/88842a90fa57735976c7c5424dc710532a8d6216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/124a9ddaf788d18a9bac51f1ff2f9df6ad16805f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/pkgconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ pkgs/development/haskell-modules/configuration-darwin.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/pkgconf/default.nix b/pkgs/development/tools/misc/pkgconf/default.nix
-index 2c55a6f03a7f..e3e0de4e7f16 100644
---- a/pkgs/development/tools/misc/pkgconf/default.nix
-+++ b/pkgs/development/tools/misc/pkgconf/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 7002896eae69..7e76382a7d8b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2003,7 +2003,7 @@ EOT
+   ghcup = doJailbreak (super.ghcup.overrideScope (self: super: {
+     hspec-golden-aeson = self.hspec-golden-aeson_0_9_0_0;
+     optics = self.optics_0_4;
+-    streamly = self.streamly_0_8_1;
++    streamly = self.streamly_0_8_1_1;
+     Cabal = self.Cabal_3_6_2_0;
+     libyaml-streamly = markUnbroken super.libyaml-streamly;
+   }));
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 590a6609ff6a..5248523e0cd1 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -250,11 +250,11 @@ self: super: ({
+   c2hsc = addTestToolDepends [ pkgs.gcc ] super.c2hsc;
  
- stdenv.mkDerivation rec {
-   pname = "pkgconf";
--  version = "1.7.4";
-+  version = "1.8.0";
+   # streamly depends on Cocoa starting with 0.8.0
+-  streamly_0_8_1 = overrideCabal (drv: {
++  streamly_0_8_1_1 = overrideCabal (drv: {
+     libraryFrameworkDepends = [
+       darwin.apple_sdk.frameworks.Cocoa
+     ] ++ (drv.libraryFrameworkDepends or []);
+-  }) super.streamly_0_8_1;
++  }) super.streamly_0_8_1_1;
  
-   nativeBuildInputs = [ removeReferencesTo ];
+ } // lib.optionalAttrs pkgs.stdenv.isAarch64 {  # aarch64-darwin
  
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://distfiles.dereferenced.org/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-1z8ywkikWRE5prF3d8gNTeq2tBTsKz0h0KJL40jEdqs=";
-+    sha256 = "sha256-75x+YYIrfLg1bm6eHcpY2VVvMgDXisqzXkNH6dTCu68=";
-   };
- 
-   # Debian has outputs like these too:
