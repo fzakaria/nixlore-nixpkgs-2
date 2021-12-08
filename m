@@ -1,19 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM failing to start on boot: white screen, "Please contact a system administrator"
-Date: Wed, 08 Dec 2021 07:20:24 +0000
-Message-ID: <149539.c988561161@nixpkgs.nixlore.dev>
-In-Reply-To: <149539@nixpkgs.nixlore.dev>
-References: <149539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php74Extensions.ast: 1.0.12 -> 1.0.16
+Date: Wed, 08 Dec 2021 07:21:22 +0000
+Message-ID: <149510.merged.1638948082@nixpkgs.nixlore.dev>
+In-Reply-To: <149510@nixpkgs.nixlore.dev>
+References: <149510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149539#issuecomment-988561161
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149510
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, do you by chance know what commit of Nixpkgs the previous working derivation was?
-
-Yes: 09a54b14cd1abb87c7f9e5357cd0030f9d8aefda.
-
-I will try with `services.xserver.desktopManager.gnome3.debug = true;`.
+Merged into master as 31315f4d5a9b105bc576fb120cb3b3b37f5f2ac5.
