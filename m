@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango: 1.48.10 -> 1.50.0
-Date: Wed, 08 Dec 2021 16:16:03 +0000
-Message-ID: <149629.merged.1638980163@nixpkgs.nixlore.dev>
-In-Reply-To: <149629@nixpkgs.nixlore.dev>
-References: <149629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncloud-client: 2.9.1.5500 -> 2.9.2.6206
+Date: Wed, 08 Dec 2021 16:20:32 +0000
+Message-ID: <149635.c988962589@nixpkgs.nixlore.dev>
+In-Reply-To: <149635@nixpkgs.nixlore.dev>
+References: <149635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149629
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149635#issuecomment-988962589
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b8276258cb59309b18b99bd59427e35bcd58ffd3.
+@OfBorg eval
