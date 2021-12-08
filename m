@@ -1,38 +1,15 @@
-From: =?utf-8?q?J=C3=B6rn_Gersdorf?= <j0xaf@j0xaf.de>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-shell: 0.21 -> 0.22
-Date: Wed, 08 Dec 2021 19:30:11 +0000
-Message-ID: <149698.patch.67f6fbd53107@nixpkgs.nixlore.dev>
-In-Reply-To: <149698@nixpkgs.nixlore.dev>
-References: <149698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumDev: 98.0.4736.0 -> 98.0.4750.0
+Date: Wed, 08 Dec 2021 19:31:41 +0000
+Message-ID: <149690.merged.1638991901@nixpkgs.nixlore.dev>
+In-Reply-To: <149690@nixpkgs.nixlore.dev>
+References: <149690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149698/commits/67f6fbd5310795e7432e691bbc63e9025e04a14e
-X-GitHub-Login: j0xaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149690
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/nixos-shell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/virtualization/nixos-shell/default.nix b/pkgs/tools/virtualization/nixos-shell/default.nix
-index 9f34fb99c754..4e54a8db6bf4 100644
---- a/pkgs/tools/virtualization/nixos-shell/default.nix
-+++ b/pkgs/tools/virtualization/nixos-shell/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nixos-shell";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "nixos-shell";
-     rev = version;
--    sha256 = "sha256-HoY2diusDHXwR0BjYwKR3svLz5LrviE03yxyjWG9oPQ=";
-+    sha256 = "sha256-a3NJJv7MscAXhIdr07gEAQDYX0Qgb6ax5E8zSdCIgE8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Merged into master as 961ca7877e56703b625c6392e1e8fd7a4de7ff7c.
