@@ -1,80 +1,36 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/72] haskell.compiler.*: upgrade to latest supported LLVM version
-Date: Wed, 08 Dec 2021 09:02:16 +0000
-Message-ID: <149568.patch.ce6827cd2ebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/72] haskell.compiler.ghc865Binary: remove aarch64-linux from platforms
+Date: Wed, 08 Dec 2021 09:02:17 +0000
+Message-ID: <149568.patch.0c6f4e99e886@nixpkgs.nixlore.dev>
 In-Reply-To: <149568@nixpkgs.nixlore.dev>
 References: <149568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/ce6827cd2ebcf125bc8c050c5fcfeddf8b13a76c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/0c6f4e99e8868ec6f71e004dfb748b2602c3d346
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Source:
+GHC 8.6.5 will always segfault on aarch64-linux and at this point
+it's not realistic we'll ever fix this.
 
-* (8.6.5: https://www.haskell.org/ghc/download_ghc_8_6_5.html)
-* (8.8.4: https://www.haskell.org/ghc/download_ghc_8_8_4.html)
-* (8.10.2: https://www.haskell.org/ghc/download_ghc_8_10_2.html)
-* 8.10.7: https://www.haskell.org/ghc/download_ghc_8_10_7.html
-* (9.0.1: https://www.haskell.org/ghc/download_ghc_9_0_1.html)
-* 9.2.1: https://www.haskell.org/ghc/download_ghc_9_2_1.html
-* HEAD: https://gitlab.haskell.org/ghc/ghc/-/blob/3ab3631f41efe9a1ae32a5b1f709152228edb09a/configure.ac#L674
-
-(cherry picked from commit 9e1f438a7656b5ab2247eca914902525207f12cc)
+(cherry picked from commit b9f15821064edcb61d9c5e06285fbbde775edeb9)
 ---
- pkgs/top-level/haskell-packages.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/compilers/ghc/8.6.5-binary.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index c96c166d5eaf..87a2778fdf85 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -64,11 +64,11 @@ in {
-     };
+diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+index 5b52f0e4cdd9..e8ae6761be8d 100644
+--- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
++++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+@@ -189,8 +189,7 @@ stdenv.mkDerivation rec {
  
-     ghc8107Binary = callPackage ../development/compilers/ghc/8.10.7-binary.nix {
--      llvmPackages = pkgs.llvmPackages_11;
-+      llvmPackages = pkgs.llvmPackages_12;
-     };
- 
-     ghc8107BinaryMinimal = callPackage ../development/compilers/ghc/8.10.7-binary.nix {
--      llvmPackages = pkgs.llvmPackages_11;
-+      llvmPackages = pkgs.llvmPackages_12;
-       minimal = true;
-     };
- 
-@@ -98,8 +98,8 @@ in {
-       # https://github.com/xattr/xattr/issues/44 and
-       # https://github.com/xattr/xattr/issues/55 are solved.
-       inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
--      buildLlvmPackages = buildPackages.llvmPackages_9;
--      llvmPackages = pkgs.llvmPackages_9;
-+      buildLlvmPackages = buildPackages.llvmPackages_12;
-+      llvmPackages = pkgs.llvmPackages_12;
-     };
-     ghc901 = callPackage ../development/compilers/ghc/9.0.1.nix {
-       bootPkgs =
-@@ -126,8 +126,8 @@ in {
-       # https://github.com/xattr/xattr/issues/44 and
-       # https://github.com/xattr/xattr/issues/55 are solved.
-       inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
--      buildLlvmPackages = buildPackages.llvmPackages_10;
--      llvmPackages = pkgs.llvmPackages_10;
-+      buildLlvmPackages = buildPackages.llvmPackages_12;
-+      llvmPackages = pkgs.llvmPackages_12;
-     };
-     ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
-       bootPkgs = packages.ghc8107Binary;
-@@ -136,8 +136,8 @@ in {
-       # https://github.com/xattr/xattr/issues/44 and
-       # https://github.com/xattr/xattr/issues/55 are solved.
-       inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
--      buildLlvmPackages = buildPackages.llvmPackages_10;
--      llvmPackages = pkgs.llvmPackages_10;
-+      buildLlvmPackages = buildPackages.llvmPackages_12;
-+      llvmPackages = pkgs.llvmPackages_12;
-       libffi = pkgs.libffi;
-     };
- 
+   meta = rec {
+     license = lib.licenses.bsd3;
+-    platforms = ["x86_64-linux" "aarch64-linux" "i686-linux" "x86_64-darwin"];
+-    hydraPlatforms = builtins.filter (p: p != "aarch64-linux") platforms;
++    platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin"];
+     # build segfaults, use ghc8102Binary which has proper musl support instead
+     broken = stdenv.hostPlatform.isMusl;
+     maintainers = with lib.maintainers; [
