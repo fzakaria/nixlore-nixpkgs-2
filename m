@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dario Bertini" <berdario@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python38Packages.elasticsearch: 7.15.2 -> 7.16.0
-Date: Wed, 08 Dec 2021 15:14:57 +0000
-Message-ID: <149649.patch.9f941faeb94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] agg: Fix darwin build
+Date: Wed, 08 Dec 2021 15:14:58 +0000
+Message-ID: <149649.patch.2e7a03213975@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/9f941faeb94f68ac6577c6ab3143661ed98ab4d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/2e7a03213975e42231392794883ef4e472334f92
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This had been broken with #136095
 ---
- pkgs/development/python-modules/elasticsearch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/agg/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elasticsearch/default.nix b/pkgs/development/python-modules/elasticsearch/default.nix
-index ae5d14aa4883..678c2ce6329e 100644
---- a/pkgs/development/python-modules/elasticsearch/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch/default.nix
-@@ -12,11 +12,11 @@ buildPythonPackage (rec {
-   # there's a clear path forward. See
-   # https://github.com/elastic/elasticsearch-py/issues/1639 for more
-   # info.
--  version = "7.15.2";
-+  version = "7.16.0";
+diff --git a/pkgs/development/libraries/agg/default.nix b/pkgs/development/libraries/agg/default.nix
+index e5ce7537f250..bfa7449b04c6 100644
+--- a/pkgs/development/libraries/agg/default.nix
++++ b/pkgs/development/libraries/agg/default.nix
+@@ -32,10 +32,12 @@ stdenv.mkDerivation rec {
+     sh autogen.sh
+   '';
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "436f871848a5020bf9b47495812b229b59bd0c5d7e40adbd5e3c89896b311704";
-+    sha256 = "d7f8665715ad80e3e99e42388bcc49c1b06162f72acfa1f8febe2baf5570b0ed";
-   };
+-  configureFlags = lib.optionals stdenv.isLinux [
++  configureFlags = [
++    (lib.strings.enableFeature stdenv.isLinux "platform")
++    "--enable-examples=no"
++  ] ++ lib.optionals stdenv.isLinux [
+     "--x-includes=${lib.getDev libX11}/include"
+     "--x-libraries=${lib.getLib libX11}/lib"
+-    "--enable-examples=no"
+   ];
  
-   # Check is disabled because running them destroy the content of the local cluster!
+   # libtool --tag=CXX --mode=link g++ -g -O2 libexamples.la ../src/platform/X11/libaggplatformX11.la ../src/libagg.la -o alpha_mask2 alpha_mask2.o
