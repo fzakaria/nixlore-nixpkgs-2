@@ -1,43 +1,47 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nemo: add gvfs dependency to display Trash
-Date: Wed, 08 Dec 2021 21:49:17 +0000
-Message-ID: <149724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nemo: add gvfs dependency to display Trash
+Date: Wed, 08 Dec 2021 21:49:18 +0000
+Message-ID: <149724.patch.75b60b30dbcb@nixpkgs.nixlore.dev>
+In-Reply-To: <149724@nixpkgs.nixlore.dev>
+References: <149724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149724/commits/75b60b30dbcb3428dd8211c4b02b86a8df2449bb
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The Trash and network locations do not work otherwise.
 
-The Trash and network locations do not work otherwise on my Sway system (even with `GTK_USE_PORTAL=1`).
-
-Note that `gvfsd` needs to run in order to interact with the trash (`trash:///`).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note that `gvfsd` needs to run in order to interact with the
+trash (`trash:///`).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149724
-base-commit: 5c96dface89cc4fd9b462fb637974c9d5a7b3d29
+ pkgs/desktops/cinnamon/nemo/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
+index 8baadab496e2..9a0e054fd81e 100644
+--- a/pkgs/desktops/cinnamon/nemo/default.nix
++++ b/pkgs/desktops/cinnamon/nemo/default.nix
+@@ -11,6 +11,7 @@
+ , libxml2
+ , gtk3
+ , libnotify
++, gvfs
+ , cinnamon-desktop
+ , xapps
+ , libexif
+@@ -45,6 +46,7 @@ stdenv.mkDerivation rec {
+     xapps
+     libexif
+     exempi
++    gvfs
+     gobject-introspection
+     libgsf
+   ];
+@@ -73,3 +75,4 @@ stdenv.mkDerivation rec {
+     maintainers = teams.cinnamon.members;
+   };
+ }
++
