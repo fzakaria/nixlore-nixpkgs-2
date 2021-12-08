@@ -1,47 +1,26 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "olebedev" <olebedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ntk: 1.3.1000 -> 1.3.1001
-Date: Wed, 08 Dec 2021 23:17:39 +0000
-Message-ID: <149744.patch.c27e7861b01c@nixpkgs.nixlore.dev>
-In-Reply-To: <149744@nixpkgs.nixlore.dev>
-References: <149744@nixpkgs.nixlore.dev>
+Subject: Re: cctools ld segfaults when linking haskellPackages.Agda (2.6.2 only?)
+Date: Wed, 08 Dec 2021 23:18:23 +0000
+Message-ID: <149692.c989305641@nixpkgs.nixlore.dev>
+In-Reply-To: <149692@nixpkgs.nixlore.dev>
+References: <149692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149744/commits/c27e7861b01c3b4a2162949d80e2f96816609279
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692#issuecomment-989305641
+X-GitHub-Login: olebedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-switch from python2 to python3
----
- pkgs/development/libraries/audio/ntk/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Getting:
 
-diff --git a/pkgs/development/libraries/audio/ntk/default.nix b/pkgs/development/libraries/audio/ntk/default.nix
-index ecb0215a2287..d101e2a960c6 100644
---- a/pkgs/development/libraries/audio/ntk/default.nix
-+++ b/pkgs/development/libraries/audio/ntk/default.nix
-@@ -1,18 +1,18 @@
--{ lib, stdenv, fetchFromGitHub, cairo, libjpeg, libXft, pkg-config, python2, wafHook }:
-+{ lib, stdenv, fetchFromGitHub, cairo, libjpeg, libXft, pkg-config, python3, wafHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "ntk";
--  version = "1.3.1000";
-+  version = "1.3.1001";
-   src = fetchFromGitHub {
--    owner = "original-male";
-+    owner = "linuxaudio";
-     repo = "ntk";
-     rev = "v${version}";
--    sha256 = "0j38mhnfqy6swcrnc5zxcwlqi8b1pgklyghxk6qs1lf4japv2zc0";
-+    sha256 = "sha256-NyEdg6e+9CI9V+TIgdpPyH1ei+Vq8pUxD3wPzWY5fEU=";
-   };
- 
-   nativeBuildInputs = [ pkg-config wafHook ];
-   buildInputs = [
--    cairo libjpeg libXft python2
-+    cairo libjpeg libXft python3
-   ];
- 
-   meta = {
+```
+Linking dist/build/agda/agda ...
+/nix/store/bp55vzlmcyqcx9n08pkzslvks10zybwc-clang-wrapper-11.1.0/bin/ld: line 256: 36953 Segmentation fault: 11  /nix/store/3fl5z9yfnz08kjb4cnhw2w8a2zsm5qim-cctools-binutils-darwin-949.0.1/bin/ld ${extraBefore+"${extraBefore[@]}"} ${params+"${params[@]}"} ${extraAfter+"${extraAfter[@]}"}
+clang-11: error: linker command failed with exit code 139 (use -v to see invocation)
+`cc' failed in phase `Linker'. (Exit code: 139)
+builder for '/nix/store/fyzdyk7a79jqfh4r2gvjc65d9f7w22wd-Agda-2.6.2.drv' failed with exit code 1
+error: build of '/nix/store/fyzdyk7a79jqfh4r2gvjc65d9f7w22wd-Agda-2.6.2.drv' failed
+```
+
+on 7370b263d797848f9aa391fc94999eece396f35d
