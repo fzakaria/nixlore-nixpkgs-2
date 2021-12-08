@@ -1,17 +1,21 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spruce: 1.28.0 -> 1.29.0
-Date: Wed, 08 Dec 2021 18:57:16 +0000
-Message-ID: <149094.r826836852@nixpkgs.nixlore.dev>
-In-Reply-To: <149094@nixpkgs.nixlore.dev>
-References: <149094@nixpkgs.nixlore.dev>
+Subject: Re: GDM failing to start on boot: white screen, "Please contact a system administrator"
+Date: Wed, 08 Dec 2021 18:59:02 +0000
+Message-ID: <149539.c989104705@nixpkgs.nixlore.dev>
+In-Reply-To: <149539@nixpkgs.nixlore.dev>
+References: <149539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149094#pullrequestreview-826836852
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149539#issuecomment-989104705
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks. I can also confirm that, reverted for now.
 
-Reviewed-by: rissson <rissson@users.noreply.github.com>
+That the tests cannot reproduce it is weird. And also since `environment.sessionVariables` should be merged into `environment.variables`:
+
+https://github.com/NixOS/nixpkgs/blob/bcb4b714bdddec94d88ff974f242cdb3f3308dac/nixos/modules/config/shells-environment.nix#L172
+
+cc @ncfavier
