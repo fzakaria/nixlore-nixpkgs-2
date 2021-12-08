@@ -1,36 +1,19 @@
-From: "ycd" <ycd@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dstp: 0.3.0 -> 0.4.0
-Date: Wed, 08 Dec 2021 20:15:16 +0000
-Message-ID: <149707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opera: 76.0.4017.94 -> 82.0.4227.23
+Date: Wed, 08 Dec 2021 20:15:43 +0000
+Message-ID: <149686.c989162398@nixpkgs.nixlore.dev>
+In-Reply-To: <149686@nixpkgs.nixlore.dev>
+References: <149686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149707
-X-GitHub-Login: ycd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149686#issuecomment-989162398
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Segfaults at the start:
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: dstp
-
-current version: 0.3.0
-desired version: 0.4.0
-
-###### Notify maintainers
-
-maintainers: @jlesquembre
-
-###### Note for maintainers
-
-I'd love to update the package myself without annoying you :)
-
-If there is a documentation about how to upgrade packages, i'd love to learn it and try my best next time, thanks in advance!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/149707
+```
+Illegal instruction (core dumped)
+```
