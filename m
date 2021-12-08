@@ -1,41 +1,68 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.{faillib, estring}: remove
-Date: Wed, 08 Dec 2021 10:50:31 +0000
-Message-ID: <149595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.faillib: remove at 111.17.00
+Date: Wed, 08 Dec 2021 10:50:32 +0000
+Message-ID: <149595.patch.7aa74d9a137e@nixpkgs.nixlore.dev>
+In-Reply-To: <149595@nixpkgs.nixlore.dev>
+References: <149595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149595/commits/7aa74d9a137eb7afc281734382c5bade645e08f4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Cleaning.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is a legacy library for OCaml < 4.06
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149595
-base-commit: 2a512fa1be4516cf4131ec392ec5ac3d84e80dbf
+ .../ocaml-modules/faillib/default.nix         | 28 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 --
+ 2 files changed, 30 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/faillib/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/faillib/default.nix b/pkgs/development/ocaml-modules/faillib/default.nix
+deleted file mode 100644
+index e2d90e06bdb5..000000000000
+--- a/pkgs/development/ocaml-modules/faillib/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib, buildOcaml, fetchurl, ocaml, herelib, camlp4 }:
+-
+-if lib.versionAtLeast ocaml.version "4.06"
+-then throw "faillib-111.17.00 is not available for OCaml ${ocaml.version}"
+-else
+-
+-buildOcaml rec {
+-  minimumSupportedOcamlVersion = "4.00";
+-  pname = "faillib";
+-  version = "111.17.00";
+-
+-  src = fetchurl {
+-    url = "https://github.com/janestreet/faillib/archive/${version}.tar.gz";
+-    sha256 = "12dvaxkmgf7yzzvbadcyk1n17llgh6p8qr33867d21npaljy7l9v";
+-  };
+-
+-  propagatedBuildInputs = [ camlp4 herelib ];
+-
+-  doCheck = true;
+-  checkPhase = "make test";
+-
+-  meta = with lib; {
+-    homepage = "https://ocaml.janestreet.com/";
+-    description = "Library for dealing with failure in OCaml";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.maurer ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 5e89d1d03ecd..4967bc82cb3a 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -369,8 +369,6 @@ let
+ 
+     facile = callPackage ../development/ocaml-modules/facile { };
+ 
+-    faillib = callPackage ../development/ocaml-modules/faillib { };
+-
+     faraday = callPackage ../development/ocaml-modules/faraday { };
+ 
+     faraday-async = callPackage ../development/ocaml-modules/faraday/async.nix { };
