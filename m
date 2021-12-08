@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitRepo: 2.18 -> 2.19
-Date: Wed, 08 Dec 2021 07:36:14 +0000
-Message-ID: <149550.patch.ce7e5f36325c@nixpkgs.nixlore.dev>
-In-Reply-To: <149550@nixpkgs.nixlore.dev>
-References: <149550@nixpkgs.nixlore.dev>
+Subject: Re: GDM failing to start on boot: white screen, "Please contact a system administrator"
+Date: Wed, 08 Dec 2021 07:36:47 +0000
+Message-ID: <149539.c988569722@nixpkgs.nixlore.dev>
+In-Reply-To: <149539@nixpkgs.nixlore.dev>
+References: <149539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149550/commits/ce7e5f36325cee8f2294b556048654bd537b7020
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149539#issuecomment-988569722
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/git-repo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For comparison, here are the same logs for a working boot (on 09a54b14cd1abb87c7f9e5357cd0030f9d8aefda), with no debug logging..:
 
-diff --git a/pkgs/applications/version-management/git-repo/default.nix b/pkgs/applications/version-management/git-repo/default.nix
-index 276ce92f40e1..bc496cbbaaee 100644
---- a/pkgs/applications/version-management/git-repo/default.nix
-+++ b/pkgs/applications/version-management/git-repo/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "git-repo";
--  version = "2.18";
-+  version = "2.19";
- 
-   src = fetchFromGitHub {
-     owner = "android";
-     repo = "tools_repo";
-     rev = "v${version}";
--    sha256 = "sha256-eW+FjTsTWzHxyNlsP5dvV3TFtEz4cLWwyF4bmqsDW2k=";
-+    sha256 = "sha256-aJnerKeZobgw3e4s7D7de7/nP6vwymLpeKnrLmPzDow=";
-   };
- 
-   # Fix 'NameError: name 'ssl' is not defined'
+display-manager.service: https://pastebin.com/tAKuDJsy
+session-c1.scope: https://pastebin.com/DgHYD09m
