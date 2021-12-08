@@ -1,26 +1,26 @@
 From: "Adson Cicilioti" <eu@adsonagencia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] bibata-cursors: 0.4.2 -> 1.1.2
-Date: Wed, 08 Dec 2021 02:39:14 +0000
-Message-ID: <149503.patch.8a9b5bf5bf87@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] bibata-extra-cursors: 0.3 -> 1.0.1
+Date: Wed, 08 Dec 2021 02:39:15 +0000
+Message-ID: <149503.patch.1b97c07a8612@nixpkgs.nixlore.dev>
 In-Reply-To: <149503@nixpkgs.nixlore.dev>
 References: <149503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149503/commits/8a9b5bf5bf871a37458dfb10378c1a9630cb921b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149503/commits/1b97c07a86121a57490c933f52d60c78476c04f0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b8fbdc8852549db892853c2fa3a1b7549d35493f)
+(cherry picked from commit 408ecd60d43ad0985a65e7b0c3ec6d2e5d18ab1a)
 ---
- pkgs/data/icons/bibata-cursors/default.nix | 61 ++++++++++++----------
+ pkgs/data/icons/bibata-cursors/extra.nix | 61 +++++++++++++-----------
  1 file changed, 32 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/data/icons/bibata-cursors/default.nix b/pkgs/data/icons/bibata-cursors/default.nix
-index 04fb6281f253..15905bec3a97 100644
---- a/pkgs/data/icons/bibata-cursors/default.nix
-+++ b/pkgs/data/icons/bibata-cursors/default.nix
+diff --git a/pkgs/data/icons/bibata-cursors/extra.nix b/pkgs/data/icons/bibata-cursors/extra.nix
+index f59b12ec76a9..a6fdaca84277 100644
+--- a/pkgs/data/icons/bibata-cursors/extra.nix
++++ b/pkgs/data/icons/bibata-cursors/extra.nix
 @@ -1,51 +1,54 @@
 -{ lib, stdenvNoCC, fetchFromGitHub, gnome-themes-extra, inkscape, xcursorgen, python3 }:
 -
@@ -36,25 +36,25 @@ index 04fb6281f253..15905bec3a97 100644
 +}:
 +
 +stdenv.mkDerivation rec {
-   pname = "bibata-cursors";
--  version = "0.4.2";
-+  version = "1.1.2";
+   pname = "bibata-extra-cursors";
+-  version = "0.3";
++  version = "1.0.1";
  
    src = fetchFromGitHub {
 -    owner = "KaizIqbal";
 +    owner = "ful1e5";
-     repo = "Bibata_Cursor";
+     repo = "Bibata_Extra_Cursor";
      rev = "v${version}";
--    sha256 = "1f7i5jkl21fvrr45zpcj40avkc7camjb1ddrrdlaabbplgz5mcgn";
-+    sha256 = "1q2wdbrmdnr9mwiilm5cc9im3zwbl7yaj1zpy5wwn44ypq3hcngy";
+-    sha256 = "1bh945hvakbh985jkr6g6x0myw3k49pvn24m1clvqdv35v65nfxk";
++    sha256 = "0wndl4c547k99y0gq922hn7z1mwdgxvvyjfm6757g6shfbcmkz7m";
    };
  
 -  postPatch = ''
 -    patchShebangs .
 -    substituteInPlace build.sh --replace "sudo" ""
 +  bitmaps = fetchurl {
-+    url = "https://github.com/ful1e5/Bibata_Cursor/releases/download/v${version}/bitmaps.zip";
-+    sha256 = "1pcn6par0f0syyhzpzmqr3c6b9ri4lprkdd2ncwzdas01p2d9v1i";
++    url = "https://github.com/ful1e5/Bibata_Extra_Cursor/releases/download/v${version}/bitmaps.zip";
++    sha256 = "0vf14ln53wigaq3dkqdk5avarqplsq751nlv72da04ms6gqjfhdl";
 +  };
  
 -    # Don't generate windows cursors,
@@ -95,13 +95,13 @@ index 04fb6281f253..15905bec3a97 100644
    '';
  
    meta = with lib; {
--    description = "Material Based Cursor";
--    homepage = "https://github.com/KaizIqbal/Bibata_Cursor";
+-    description = "Cursors Based on Bibata";
+-    homepage = "https://github.com/KaizIqbal/Bibata_Extra_Cursor";
 +    description = "Material Based Cursor Theme";
-+    homepage = "https://github.com/ful1e5/Bibata_Cursor";
++    homepage = "https://github.com/ful1e5/Bibata_Extra_Cursor";
      license = licenses.gpl3;
      platforms = platforms.linux;
--    maintainers = with maintainers; [ rawkode ];
-+    maintainers = with maintainers; [ rawkode AdsonCicilioti ];
+-    maintainers = with maintainers; [ dtzWill ];
++    maintainers = with maintainers; [ dtzWill AdsonCicilioti ];
    };
  }
