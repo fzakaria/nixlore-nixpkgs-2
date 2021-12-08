@@ -1,41 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2021-12-02 -> 2021-12-07
-Date: Wed, 08 Dec 2021 12:58:17 +0000
-Message-ID: <149615.patch.25f9a5f84332@nixpkgs.nixlore.dev>
-In-Reply-To: <149615@nixpkgs.nixlore.dev>
-References: <149615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] promscale: 0.6.2 -> 0.7.1
+Date: Wed, 08 Dec 2021 13:00:30 +0000
+Message-ID: <149609.rc764843772@nixpkgs.nixlore.dev>
+In-Reply-To: <149609.patch.1f8a8bd75abe@nixpkgs.nixlore.dev>
+References: <149609@nixpkgs.nixlore.dev> <149609.patch.1f8a8bd75abe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149615/commits/25f9a5f843328deb36e8616e084e6f76859f6ee6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149609#discussion_r764843772
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/monitoring/prometheus/promscale/default.nix b/pkgs/servers/monitoring/prometheus/promscale/default.nix
+> @@ -29,6 +29,10 @@ buildGoModule rec {
+>      fi
+>    '';
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index 131d9cc38851..ddf89b38d5de 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -5,15 +5,15 @@
- , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert }:
- 
- stdenv.mkDerivation rec {
--  version = "2021-12-02";
-+  version = "2021-12-07";
-   pname = "oh-my-zsh";
--  rev = "841f3cb0bb7663fa1062ffc59acb7b4581dc1d0f";
-+  rev = "5b987e59d0fce1a74bcfd51750c6f52d7c29c647";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    sha256 = "Cn67FahvJAaAnO0MC1bBkVpIYByFR3EtrLoXs0beYHQ=";
-+    sha256 = "JNAuWsD03F8fbhHwwDnDh+2pPjJsyFnT/oboZIhk3rc=";
-   };
- 
-   installPhase = ''
+Would be nice to also remove `doInstallCheck` and `installCheckPhase` and move to `testVersion` in this update:
+```diff
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, promscale
++, testVersion
+ }:
+
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    if [[ "$("$out/bin/${pname}" -version)" == "${version}" ]]; then
+-      echo '${pname} smoke check passed'
+-    else
+-      echo '${pname} smoke check failed'
+-      exit 1
+-    fi
+-  '';
+
++  passthru.tests.version = {
++    package = promscale;
++    command = "promscale -version";
++  };
+
+```
