@@ -1,31 +1,53 @@
 From: "Guillaume Maudoux" <guillaume.maudoux@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/25] fixup! autoPatchelfHook: Untangle the executable detection logic
-Date: Wed, 08 Dec 2021 22:09:41 +0000
-Message-ID: <149731.patch.811e1a0901d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/25] autoPatchelfHook: Fix invalid borrow issue
+Date: Wed, 08 Dec 2021 22:09:42 +0000
+Message-ID: <149731.patch.aa4524fdaa61@nixpkgs.nixlore.dev>
 In-Reply-To: <149731@nixpkgs.nixlore.dev>
 References: <149731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731/commits/811e1a0901d163a4326f0bd8dcad95f1b437dc4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731/commits/aa4524fdaa61402bdcaa4f86276622257381403c
 X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/setup-hooks/auto-patchelf.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/setup-hooks/auto-patchelf.py | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
-index 93fcdd898098..c4ca56471461 100644
+index c4ca56471461..6aaac53db90c 100644
 --- a/pkgs/build-support/setup-hooks/auto-patchelf.py
 +++ b/pkgs/build-support/setup-hooks/auto-patchelf.py
-@@ -175,7 +175,7 @@ def autoPatchelfFile(path, runtime_deps):
-                 return
+@@ -37,15 +37,17 @@ def is_dynamic_executable(elf):
  
-             file_osabi = get_osabi(elf)
--            if osabi_are_compatible(interpreter_osabi, file_osabi):
-+            if not osabi_are_compatible(interpreter_osabi, file_osabi):
-                 print(f"skipping {path} because its OS ABI ({file_osabi}) is"
-                       f" not compatible with target ({interpreter_osabi})")
-                 return
+ 
+ def get_dependencies(elf):
++    dependencies = []
+     # This convoluted code is here on purpose. For some reason, using
+     # elf.get_section_by_name(".dynamic") does not always return an
+     # instance of DynamicSection, but that is required to call iter_tags
+     for section in elf.iter_sections():
+         if isinstance(section, DynamicSection):
+             for tag in section.iter_tags('DT_NEEDED'):
+-                yield tag.needed
+-            # There is only one dynamic section
+-            break
++                dependencies.append(tag.needed)
++            break # There is only one dynamic section
++
++    return dependencies
+ 
+ 
+ def get_rpath(elf):
+@@ -60,8 +62,7 @@ def get_rpath(elf):
+             for tag in section.iter_tags('DT_RPATH'):
+                 return tag.rpath.split(':')
+ 
+-            # There is only one dynamic section
+-            break
++            break # There is only one dynamic section
+ 
+     return []
+ 
