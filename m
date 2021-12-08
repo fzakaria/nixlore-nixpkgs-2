@@ -1,21 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] promscale: 0.6.2 -> 0.7.1
-Date: Wed, 08 Dec 2021 13:06:33 +0000
-Message-ID: <149609.r826406474@nixpkgs.nixlore.dev>
-In-Reply-To: <149609@nixpkgs.nixlore.dev>
-References: <149609@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage cannot cross-compile anymore
+Date: Wed, 08 Dec 2021 13:07:24 +0000
+Message-ID: <149593.c988799600@nixpkgs.nixlore.dev>
+In-Reply-To: <149593@nixpkgs.nixlore.dev>
+References: <149593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149609#pullrequestreview-826406474
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149593#issuecomment-988799600
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for your fixes!
-
-You may incorporate my suggestions, otherwise LGTM.
-
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+It fails during the check phase and it seems 85c63a515d21c8fa27a561a9b8a1db5b18118e39 is what broke it. @risicle
