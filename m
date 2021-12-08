@@ -1,163 +1,160 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] nixos/make-options-doc: turn relatedPackages into links
-Date: Wed, 08 Dec 2021 05:56:46 +0000
-Message-ID: <149532.patch.1301bdb185c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nixos/make-options-doc: treat missing descriptions as errors by default
+Date: Wed, 08 Dec 2021 05:56:47 +0000
+Message-ID: <149532.patch.50954ad1c584@nixpkgs.nixlore.dev>
 In-Reply-To: <149532@nixpkgs.nixlore.dev>
 References: <149532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532/commits/1301bdb185c4d0d7c30d0400d76eae8669b5b64d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149532/commits/50954ad1c5847e04fe78fa155fed97ee52dcb9f6
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-link to search.nixos.org instead of pulling package metadata out of pkgs. this
-lets us cache docs of a few more modules and provides easier access to package
-info from the HTML manual, but makes the manpage slightly less useful since
-package description are no longer rendered.
+this partially solves the problem of "missing description" warnings of the
+options doc build being lost by nix build, at the cost of failing builds that
+previously ran. an option to disable this behaviour is provided.
 ---
- nixos/lib/make-options-doc/default.nix        | 31 +++++++++++--------
- nixos/modules/config/qt5.nix                  |  3 --
- nixos/modules/programs/dmrconfig.nix          |  2 --
- nixos/modules/programs/tmux.nix               |  3 --
- nixos/modules/services/hardware/thinkfan.nix  |  3 --
- nixos/modules/services/networking/searx.nix   |  2 --
- nixos/modules/services/web-apps/nextcloud.nix |  2 --
- nixos/modules/virtualisation/xen-dom0.nix     |  4 ---
- 8 files changed, 18 insertions(+), 32 deletions(-)
+ nixos/doc/manual/default.nix            | 13 +++++++++++--
+ nixos/lib/make-options-doc/default.nix  |  4 ++++
+ nixos/lib/make-options-doc/mergeJSON.py | 20 ++++++++++++++++----
+ nixos/modules/misc/documentation.nix    | 14 ++++++++++++--
+ 4 files changed, 43 insertions(+), 8 deletions(-)
 
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index 9bc63686fa3a..52d500c64d33 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -1,4 +1,13 @@
+-{ pkgs, options, config, version, revision, extraSources ? [], baseOptionsJSON ? null, prefix ? ../../.. }:
++{ pkgs
++, options
++, config
++, version
++, revision
++, extraSources ? []
++, baseOptionsJSON ? null
++, warningsAreErrors ? true
++, prefix ? ../../..
++}:
+ 
+ with pkgs;
+ 
+@@ -15,7 +24,7 @@ let
+   stripAnyPrefixes = lib.flip (lib.foldr lib.removePrefix) prefixesToStrip;
+ 
+   optionsDoc = buildPackages.nixosOptionsDoc {
+-    inherit options revision baseOptionsJSON;
++    inherit options revision baseOptionsJSON warningsAreErrors;
+     transformOptions = opt: opt // {
+       # Clean up declaration sites to not refer to the NixOS source tree.
+       declarations = map stripAnyPrefixes opt.declarations;
 diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-index 4b40af34b185..cc4ddd55d026 100644
+index cc4ddd55d026..57652dd5db1e 100644
 --- a/nixos/lib/make-options-doc/default.nix
 +++ b/nixos/lib/make-options-doc/default.nix
-@@ -55,10 +55,15 @@ let
-   # ../../../lib/options.nix influences.
-   #
-   # Each element of `relatedPackages` can be either
--  # - a string:  that will be interpreted as an attribute name from `pkgs`,
--  # - a list:    that will be interpreted as an attribute path from `pkgs`,
--  # - an attrset: that can specify `name`, `path`, `package`, `comment`
-+  # - a string:  that will be interpreted as an attribute name from `pkgs` and turned into a link
-+  #              to search.nixos.org,
-+  # - a list:    that will be interpreted as an attribute path from `pkgs` and turned into a link
-+  #              to search.nixos.org,
-+  # - an attrset: that can specify `name`, `path`, `comment`
-   #   (either of `name`, `path` is required, the rest are optional).
-+  #
-+  # NOTE: No checks against `pkgs` are made to ensure that the referenced package actually exists.
-+  # Such checks are not compatible with option docs caching.
-   genRelatedPackages = packages: optName:
-     let
-       unpack = p: if lib.isString p then { name = p; }
-@@ -68,16 +73,16 @@ let
-         let
-           title = args.title or null;
-           name = args.name or (lib.concatStringsSep "." args.path);
--          path = args.path or [ args.name ];
--          package = args.package or (lib.attrByPath path (throw "Invalid package attribute path `${toString path}' found while evaluating `relatedPackages' of option `${optName}'") pkgs);
--        in "<listitem>"
--        + "<para><literal>${lib.optionalString (title != null) "${title} aka "}pkgs.${name} (${package.meta.name})</literal>"
--        + lib.optionalString (!package.meta.available) " <emphasis>[UNAVAILABLE]</emphasis>"
--        + ": ${package.meta.description or "???"}.</para>"
--        + lib.optionalString (args ? comment) "\n<para>${args.comment}</para>"
--        # Lots of `longDescription's break DocBook, so we just wrap them into <programlisting>
--        + lib.optionalString (package.meta ? longDescription) "\n<programlisting>${package.meta.longDescription}</programlisting>"
--        + "</listitem>";
-+        in ''
-+          <listitem>
-+            <para>
-+              <link xlink:href="https://search.nixos.org/packages?show=${name}&amp;sort=relevance&amp;query=${name}">
-+                <literal>${lib.optionalString (title != null) "${title} aka "}pkgs.${name}</literal>
-+              </link>
-+            </para>
-+            ${lib.optionalString (args ? comment) "<para>${args.comment}</para>"}
-+          </listitem>
+@@ -25,6 +25,9 @@
+ # used to split the options doc build into a static part (nixos/modules) and a dynamic part
+ # (non-nixos modules imported via configuration.nix, other module sources).
+ , baseOptionsJSON ? null
++# instead of printing warnings for eg options with missing descriptions (which may be lost
++# by nix build unless -L is given), emit errors instead and fail the build
++, warningsAreErrors ? true
+ }:
+ 
+ let
+@@ -121,6 +124,7 @@ in rec {
+           then "cp $options $dst/options.json"
+           else ''
+             ${pkgs.python3Minimal}/bin/python ${./mergeJSON.py} \
++              ${lib.optionalString warningsAreErrors "--warnings-are-errors"} \
+               ${baseOptionsJSON} $options \
+               > $dst/options.json
+           ''
+diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
+index b7dfe2b88e7a..029787a31586 100644
+--- a/nixos/lib/make-options-doc/mergeJSON.py
++++ b/nixos/lib/make-options-doc/mergeJSON.py
+@@ -41,8 +41,10 @@ def unpivot(options: Dict[Key, Option]) -> Dict[str, JSON]:
+         result[opt.name] = opt.value
+     return result
+ 
+-options = pivot(json.load(open(sys.argv[1], 'r')))
+-overrides = pivot(json.load(open(sys.argv[2], 'r')))
++warningsAreErrors = sys.argv[1] == "--warnings-are-errors"
++optOffset = 1 if warningsAreErrors else 0
++options = pivot(json.load(open(sys.argv[1 + optOffset], 'r')))
++overrides = pivot(json.load(open(sys.argv[2 + optOffset], 'r')))
+ 
+ # fix up declaration paths in lazy options, since we don't eval them from a full nixpkgs dir
+ for (k, v) in options.items():
+@@ -65,10 +67,20 @@ for (k, v) in overrides.items():
+             cur[ok] = ov
+ 
+ # check that every option has a description
+-# TODO: nixos-rebuild with flakes may hide the warning, maybe turn on -L by default for those?
++hasWarnings = False
+ for (k, v) in options.items():
+     if v.value.get('description', None) is None:
+-        print(f"\x1b[1;31mwarning: option {v.name} has no description\x1b[0m", file=sys.stderr)
++        severity = "error" if warningsAreErrors else "warning"
++        hasWarnings = True
++        print(f"\x1b[1;31m{severity}: option {v.name} has no description\x1b[0m", file=sys.stderr)
+         v.value['description'] = "This option has no description."
++if hasWarnings and warningsAreErrors:
++    print(
++        "\x1b[1;31m" +
++        "Treating warnings as errors. Set documentation.nixos.options.warningsAreErrors " +
++        "to false to ignore these warnings." +
++        "\x1b[0m",
++        file=sys.stderr)
++    sys.exit(1)
+ 
+ json.dump(unpivot(options), fp=sys.stdout)
+diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+index f868e4b709a6..4451f3026f85 100644
+--- a/nixos/modules/misc/documentation.nix
++++ b/nixos/modules/misc/documentation.nix
+@@ -15,7 +15,7 @@ let
+       f = import m;
+       instance = f (mapAttrs (n: _: abort "evaluating ${n} for `meta` failed") (functionArgs f));
+     in
+-      cfg.nixos.splitOptionDocBuild
++      cfg.nixos.options.splitBuild
+         && builtins.isPath m
+         && isFunction f
+         && instance ? options
+@@ -101,6 +101,7 @@ let
+               exit 1
+             } >&2
+         '';
++    inherit (cfg.nixos.options) warningsAreErrors;
+   };
+ 
+ 
+@@ -256,7 +257,7 @@ in
+         '';
+       };
+ 
+-      nixos.splitOptionDocBuild = mkOption {
++      nixos.options.splitBuild = mkOption {
+         type = types.bool;
+         default = true;
+         description = ''
+@@ -266,6 +267,15 @@ in
+         '';
+       };
+ 
++      nixos.options.warningsAreErrors = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Treat warning emitted during the option documentation build (eg for missing option
++          descriptions) as errors.
 +        '';
-     in "<itemizedlist>${lib.concatStringsSep "\n" (map (p: describe (unpack p)) packages)}</itemizedlist>";
- 
-   # Remove invisible and internal options.
-diff --git a/nixos/modules/config/qt5.nix b/nixos/modules/config/qt5.nix
-index 24b2a6f9f4a4..eabba9ad95f0 100644
---- a/nixos/modules/config/qt5.nix
-+++ b/nixos/modules/config/qt5.nix
-@@ -101,7 +101,4 @@ in
-     environment.systemPackages = packages;
- 
-   };
--
--  # uses relatedPackages
--  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/programs/dmrconfig.nix b/nixos/modules/programs/dmrconfig.nix
-index 73e1b529da9f..d2a5117c48ef 100644
---- a/nixos/modules/programs/dmrconfig.nix
-+++ b/nixos/modules/programs/dmrconfig.nix
-@@ -7,8 +7,6 @@ let
- 
- in {
-   meta.maintainers = [ maintainers.etu ];
--  # uses relatedPackages
--  meta.buildDocsInSandbox = false;
- 
-   ###### interface
-   options = {
-diff --git a/nixos/modules/programs/tmux.nix b/nixos/modules/programs/tmux.nix
-index 54c32a463e52..c39908751d29 100644
---- a/nixos/modules/programs/tmux.nix
-+++ b/nixos/modules/programs/tmux.nix
-@@ -185,7 +185,4 @@ in {
-   imports = [
-     (lib.mkRenamedOptionModule [ "programs" "tmux" "extraTmuxConf" ] [ "programs" "tmux" "extraConfig" ])
-   ];
--
--  # uses relatedPackages
--  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/services/hardware/thinkfan.nix b/nixos/modules/services/hardware/thinkfan.nix
-index 1c5b428d5d65..4ea829e496e8 100644
---- a/nixos/modules/services/hardware/thinkfan.nix
-+++ b/nixos/modules/services/hardware/thinkfan.nix
-@@ -221,7 +221,4 @@ in {
-     boot.extraModprobeConfig = "options thinkpad_acpi experimental=1 fan_control=1";
- 
-   };
--
--  # uses relatedPackages
--  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
-index 6fd81521e7fb..b73f255eb9dd 100644
---- a/nixos/modules/services/networking/searx.nix
-+++ b/nixos/modules/services/networking/searx.nix
-@@ -228,6 +228,4 @@ in
-   };
- 
-   meta.maintainers = with maintainers; [ rnhmjoj ];
--  # uses relatedPackages
--  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index e04b30a7d62d..6692d67081c5 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -932,6 +932,4 @@ in {
-   ]);
- 
-   meta.doc = ./nextcloud.xml;
--  # uses relatedPackages
--  meta.buildDocsInSandbox = false;
- }
-diff --git a/nixos/modules/virtualisation/xen-dom0.nix b/nixos/modules/virtualisation/xen-dom0.nix
-index fc640bd947b8..975eed10cd26 100644
---- a/nixos/modules/virtualisation/xen-dom0.nix
-+++ b/nixos/modules/virtualisation/xen-dom0.nix
-@@ -450,8 +450,4 @@ in
-     };
- 
-   };
--
--
--  # uses relatedPackages
--  meta.buildDocsInSandbox = false;
- }
++      };
++
+       nixos.includeAllModules = mkOption {
+         type = types.bool;
+         default = false;
