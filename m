@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.typeguard: 2.12.1 -> 2.13.0
-Date: Wed, 08 Dec 2021 09:39:21 +0000
-Message-ID: <146705.closed.1638956361@nixpkgs.nixlore.dev>
-In-Reply-To: <146705@nixpkgs.nixlore.dev>
-References: <146705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gd: 2.3.2 -> 2.3.3
+Date: Wed, 08 Dec 2021 11:37:03 +0000
+Message-ID: <146992.c988736215@nixpkgs.nixlore.dev>
+In-Reply-To: <146992@nixpkgs.nixlore.dev>
+References: <146992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146705
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146992#issuecomment-988736215
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This broke php: https://hydra.nixos.org/build/160578914
+/cc staging-next #148396
