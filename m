@@ -1,21 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cloudsplaining: 0.4.8 -> 0.4.9
-Date: Wed, 08 Dec 2021 21:38:27 +0000
-Message-ID: <149717.c989216995@nixpkgs.nixlore.dev>
-In-Reply-To: <149717@nixpkgs.nixlore.dev>
-References: <149717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opera: 76.0.4017.94 -> 82.0.4227.23
+Date: Wed, 08 Dec 2021 21:40:17 +0000
+Message-ID: <149686.c989218102@nixpkgs.nixlore.dev>
+In-Reply-To: <149686@nixpkgs.nixlore.dev>
+References: <149686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149717#issuecomment-989216995
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149686#issuecomment-989218102
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 149717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I got sucked in.
 
-  3 packages built:
-
-- checkov
-- python38Packages.cloudsplaining
-- python39Packages.cloudsplaining
+If somebody else wants to take a look there appear to be (at least) three issues:
+1. Opera cannot find `libgtk-3.so.0` or `libgtk-4.so.1`. This can be fixed by adding `gtk3` and `gtk4` as runtime dependencies
+2. Opera cannot find its own `libGLESv2.so`. Fixed by removing the `mv $out/lib/*/opera/*.so $out/lib/` line in `installPhase`
+3. Opera now crashes with
+```
+Crashing due to FD ownership violation:
+[1161367:1161367:1208/213856.684818:ERROR:sandbox_linux.cc(376)] InitializeSandbox() called with multiple threads in process gpu-process.
+```
+This is as far as I have got. A cursory google suggests this may be wayland-related.
