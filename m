@@ -1,38 +1,17 @@
-From: "Dario Bertini" <berdario@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agg: Fix darwin build
-Date: Wed, 08 Dec 2021 11:32:47 +0000
-Message-ID: <149605.patch.2e7a03213975@nixpkgs.nixlore.dev>
-In-Reply-To: <149605@nixpkgs.nixlore.dev>
-References: <149605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lagrange: 1.9.1 -> 1.9.2
+Date: Wed, 08 Dec 2021 11:33:36 +0000
+Message-ID: <149600.r826326031@nixpkgs.nixlore.dev>
+In-Reply-To: <149600@nixpkgs.nixlore.dev>
+References: <149600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149605/commits/2e7a03213975e42231392794883ef4e472334f92
-X-GitHub-Login: berdario
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149600#pullrequestreview-826326031
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This had been broken with #136095
----
- pkgs/development/libraries/agg/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/agg/default.nix b/pkgs/development/libraries/agg/default.nix
-index e5ce7537f250..bfa7449b04c6 100644
---- a/pkgs/development/libraries/agg/default.nix
-+++ b/pkgs/development/libraries/agg/default.nix
-@@ -32,10 +32,12 @@ stdenv.mkDerivation rec {
-     sh autogen.sh
-   '';
- 
--  configureFlags = lib.optionals stdenv.isLinux [
-+  configureFlags = [
-+    (lib.strings.enableFeature stdenv.isLinux "platform")
-+    "--enable-examples=no"
-+  ] ++ lib.optionals stdenv.isLinux [
-     "--x-includes=${lib.getDev libX11}/include"
-     "--x-libraries=${lib.getLib libX11}/lib"
--    "--enable-examples=no"
-   ];
- 
-   # libtool --tag=CXX --mode=link g++ -g -O2 libexamples.la ../src/platform/X11/libaggplatformX11.la ../src/libagg.la -o alpha_mask2 alpha_mask2.o
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
