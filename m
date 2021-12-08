@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-esr-91-unwrapped: 91.3.0esr -> 91.4.0esr
-Date: Wed, 08 Dec 2021 07:07:36 +0000
-Message-ID: <149544.patch.8474bbde7480@nixpkgs.nixlore.dev>
-In-Reply-To: <149544@nixpkgs.nixlore.dev>
-References: <149544@nixpkgs.nixlore.dev>
+Subject: Re: GDM failing to start on boot: white screen, "Please contact a system administrator"
+Date: Wed, 08 Dec 2021 07:13:36 +0000
+Message-ID: <149539.c988557650@nixpkgs.nixlore.dev>
+In-Reply-To: <149539@nixpkgs.nixlore.dev>
+References: <149539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149544/commits/8474bbde7480d3e284f6c7c39004610ea6370566
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149539#issuecomment-988557650
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 5923a967e720..c9a6a992cda6 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -32,10 +32,10 @@ rec {
- 
-   firefox-esr-91 = common rec {
-     pname = "firefox-esr";
--    version = "91.3.0esr";
-+    version = "91.4.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "7cf6efd165acc134bf576715580c103a2fc10ab928ede4c18f69908c62a04eb0f60affa8ceafd5883b393c31b85cae6821d0ae063c9e78117456d475947deaa9";
-+      sha512 = "781bf62a0e1215cad7d90de7c822978997bfeaf71bde4e7124a732921d130762c6654417c708a299726039d1603ff5e0796106118ad4b2ddef4e9dac84887765";
-     };
- 
-     meta = {
+Also, do you by chance know what commit of Nixpkgs the previous working derivation was?
