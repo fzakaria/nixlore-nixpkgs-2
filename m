@@ -1,17 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: 2.6.2 -> 2.6.2.1
-Date: Wed, 08 Dec 2021 15:28:47 +0000
-Message-ID: <149653.c988915015@nixpkgs.nixlore.dev>
-In-Reply-To: <149653@nixpkgs.nixlore.dev>
-References: <149653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pngquant: 2.16.0 -> 2.17.0
+Date: Wed, 08 Dec 2021 15:29:23 +0000
+Message-ID: <149614.c988915559@nixpkgs.nixlore.dev>
+In-Reply-To: <149614@nixpkgs.nixlore.dev>
+References: <149614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149653#issuecomment-988915015
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149614#issuecomment-988915559
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build agda.passthru.tests.allPackages
-
-I'm not familiar with the current haskell packages setup, so I can't comment on the advantages & disadvantages of pinning this extra version.
+cc @erikarvstedt @Flakebi regarding paperless-ng
