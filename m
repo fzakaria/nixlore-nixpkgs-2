@@ -1,51 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] gnome-passwordsafe: 5.0 -> 5.1
-Date: Wed, 08 Dec 2021 15:14:35 +0000
-Message-ID: <149649.patch.98faa6e57471@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] ostree: 2021.4 -> 2021.6
+Date: Wed, 08 Dec 2021 15:14:36 +0000
+Message-ID: <149649.patch.9630fb4ef3da@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/98faa6e57471e2309ac3e2731fce1afd7a168258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/9630fb4ef3da72a71a1b32941ba385c81870baf3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gnome-passwordsafe/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/ostree/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/gnome-passwordsafe/default.nix b/pkgs/applications/misc/gnome-passwordsafe/default.nix
-index 34f4aa71a38a..e7a413e63b46 100644
---- a/pkgs/applications/misc/gnome-passwordsafe/default.nix
-+++ b/pkgs/applications/misc/gnome-passwordsafe/default.nix
-@@ -17,16 +17,16 @@
+diff --git a/pkgs/tools/misc/ostree/default.nix b/pkgs/tools/misc/ostree/default.nix
+index 82851e8aad97..b5b23ee6a2ad 100644
+--- a/pkgs/tools/misc/ostree/default.nix
++++ b/pkgs/tools/misc/ostree/default.nix
+@@ -41,13 +41,13 @@ let
+   ]));
+ in stdenv.mkDerivation rec {
+   pname = "ostree";
+-  version = "2021.4";
++  version = "2021.6";
  
- python3Packages.buildPythonApplication rec {
-   pname = "gnome-passwordsafe";
--  version = "5.0";
-+  version = "5.1";
-   format = "other";
-   strictDeps = false; # https://github.com/NixOS/nixpkgs/issues/56943
+   outputs = [ "out" "dev" "man" "installedTests" ];
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
--    repo = "PasswordSafe";
-+    repo = "secrets";
-     rev = version;
--    sha256 = "8EFKLNK7rZlYL2g/7FmaC5r5hcdblsnod/aB8NYiBvY=";
-+    sha256 = "sha256-RgpkLoqhwCdaPZxC1Qe0MpLtYLevNCOxbvwEEI0cpE0=";
+   src = fetchurl {
+     url = "https://github.com/ostreedev/ostree/releases/download/v${version}/libostree-${version}.tar.xz";
+-    sha256 = "sha256-21zgGhYGrzRm7HcjZwD1OmPOIOSYSlSdDquj9mo9k2E=";
++    sha256 = "sha256-6AYxyxNj1HNP6dDJH2mmi+OEgWbW4EgdsZzkSpy09TE=";
    };
  
-   nativeBuildInputs = [
-@@ -58,7 +58,7 @@ python3Packages.buildPythonApplication rec {
-   meta = with lib; {
-     broken = stdenv.hostPlatform.isStatic; # libpwquality doesn't provide bindings when static
-     description = "Password manager for GNOME which makes use of the KeePass v.4 format";
--    homepage = "https://gitlab.gnome.org/World/PasswordSafe";
-+    homepage = "https://gitlab.gnome.org/World/secrets";
-     license = licenses.gpl3Only;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ mvnetbiz ];
+   patches = [
