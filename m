@@ -1,46 +1,50 @@
-From: "snkgak" <snkgak@users.noreply.github.com>
+From: "ScottK" <snk@cherry.lhar.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brscan5: 1.2.6-0 -> 1.2.7-0
-Date: Wed, 08 Dec 2021 00:55:30 +0000
-Message-ID: <149497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upd version, sha256 sums, and ScanCoreApi version
+Date: Wed, 08 Dec 2021 00:55:31 +0000
+Message-ID: <149497.patch.8b1942882c20@nixpkgs.nixlore.dev>
+In-Reply-To: <149497@nixpkgs.nixlore.dev>
+References: <149497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149497/commits/8b1942882c204ba309eec1959e1074973d40dde3
 X-GitHub-Login: snkgak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-brscan5 is currently broke in nixos-21.11 because version 1.2.6 no longer downloadable from vendor (brother) site
-
-###### Things done
-- updated version from 1.2.6 -> 1.2.7
-- updated sha256sum for both amd64 and i386 .deb packages
-- updated a vendor library libBxScanCoreApi version from 3.0.0 -> 3.2.0
-- built using nixpkg fork on master, confirmed scanner works on my box (NixOS 21.11, Dell Optiplex 7010)
-
-Would love this to be back-ported to 21.11, but I do not know how to do that.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149497
-base-commit: 5c13502a76fd4e454105e65ddc7a6bae3b0cca38
+ .../graphics/sane/backends/brscan5/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/graphics/sane/backends/brscan5/default.nix b/pkgs/applications/graphics/sane/backends/brscan5/default.nix
+index e42c0980a1bc..17e9972cbe9f 100644
+--- a/pkgs/applications/graphics/sane/backends/brscan5/default.nix
++++ b/pkgs/applications/graphics/sane/backends/brscan5/default.nix
+@@ -9,15 +9,15 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "brscan5";
+-  version = "1.2.6-0";
++  version = "1.2.7-0";
+   src = {
+     "i686-linux" = fetchurl {
+       url = "https://download.brother.com/welcome/dlf104034/${pname}-${version}.i386.deb";
+-      sha256 = "102q745pc0168syggd4gym51qf3m3iqld3a4skfnbkm6yky4w4s8";
++      sha256 = "647d06f629c22408d25be7c0bf49a4b1c7280bf78a27aa2cde6c3e3fa8b6807a";
+     };
+     "x86_64-linux" = fetchurl {
+       url = "https://download.brother.com/welcome/dlf104033/${pname}-${version}.amd64.deb";
+-      sha256 = "1pwbzhpg5nzpw2rw936vf2cr334v8iny16y8fbb1zimgzmv427wx";
++      sha256 = "867bd88ab0d90f8e9391dc8127385095127e533cb6bd2d5d13449df602b165ae";
+     };
+   }."${stdenv.hostPlatform.system}";
+ 
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+     pushd $out/$PATH_TO_BRSCAN5
+       ln -s libLxBsDeviceAccs.so.1.0.0 libLxBsDeviceAccs.so.1
+       ln -s libLxBsNetDevAccs.so.1.0.0 libLxBsNetDevAccs.so.1
+-      ln -s libLxBsScanCoreApi.so.3.0.0 libLxBsScanCoreApi.so.3
++      ln -s libLxBsScanCoreApi.so.3.2.0 libLxBsScanCoreApi.so.3
+       ln -s libLxBsUsbDevAccs.so.1.0.0 libLxBsUsbDevAccs.so.1
+       ln -s libsane-brother5.so.1.0.7 libsane-brother5.so.1
+     popd
