@@ -1,64 +1,40 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] coq_8_15: init at 8.15+rc1
-Date: Wed, 08 Dec 2021 17:11:06 +0000
-Message-ID: <149673.patch.80fcf8cecce6@nixpkgs.nixlore.dev>
-In-Reply-To: <149673@nixpkgs.nixlore.dev>
-References: <149673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [21.05] firefox: 94.0.2 -> 95.0; firefox-esr-91: 91.3.0-esr -> 91.4.0-esr
+Date: Wed, 08 Dec 2021 17:11:15 +0000
+Message-ID: <149674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149673/commits/80fcf8cecce6eb763957279ad149b7ba0ad0aa0d
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149674
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/coq/default.nix | 1 +
- pkgs/top-level/all-packages.nix                 | 1 +
- pkgs/top-level/coq-packages.nix                 | 2 ++
- 3 files changed, 4 insertions(+)
+###### Motivation for this change
+Backport #149590 #149544
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 02082663516e..12c455d2fc0a 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -46,6 +46,7 @@ let
-    "8.13.2".sha256     = "1884vbmwmqwn9ngibax6dhnqh4cc02l0s2ajc6jb1xgr0i60whjk";
-    "8.14.0".sha256     = "04y2z0qyvag66zanfyc3f9agvmzbn4lsr0p1l7ck6yjhqx7vbm17";
-    "8.14.1".sha256     = "0sx78pgx0qw8v7v2r32zzy3l161zipzq95iacda628girim7psnl";
-+   "8.15+rc1".sha256   = "sha256:0v9vnx5z2mbsmhdx08rpg0n8jn0d82mimpghn55vkwsscxmcrgnm";
-   };
-   releaseRev = v: "V${v}";
-   fetched = import ../../../../build-support/coq/meta-fetch/default.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9bcd0a7e2ed1..7c359f7c92dc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31635,6 +31635,7 @@ with pkgs;
-     coqPackages_8_12 coq_8_12
-     coqPackages_8_13 coq_8_13
-     coqPackages_8_14 coq_8_14
-+    coqPackages_8_15 coq_8_15
-     coqPackages      coq
-   ;
- 
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 3d6f6df61148..7d5a0ace03bd 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -144,6 +144,7 @@ in rec {
-   coq_8_12 = mkCoq "8.12";
-   coq_8_13 = mkCoq "8.13";
-   coq_8_14 = mkCoq "8.14";
-+  coq_8_15 = mkCoq "8.15";
- 
-   coqPackages_8_5 = mkCoqPackages coq_8_5;
-   coqPackages_8_6 = mkCoqPackages coq_8_6;
-@@ -155,6 +156,7 @@ in rec {
-   coqPackages_8_12 = mkCoqPackages coq_8_12;
-   coqPackages_8_13 = mkCoqPackages coq_8_13;
-   coqPackages_8_14 = mkCoqPackages coq_8_14;
-+  coqPackages_8_15 = mkCoqPackages coq_8_15;
-   coqPackages = recurseIntoAttrs coqPackages_8_13;
-   coq = coqPackages.coq;
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149674
+base-commit: fe56507bd3063a30f3a741a45bf3ba74a91cfac2
