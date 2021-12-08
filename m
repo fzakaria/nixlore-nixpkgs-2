@@ -1,40 +1,31 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/adguardhome: remove syslog.target from service
-Date: Wed, 08 Dec 2021 22:19:20 +0000
-Message-ID: <149733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/adguardhome: remove syslog.target from service
+Date: Wed, 08 Dec 2021 22:19:21 +0000
+Message-ID: <149733.patch.1f0bbdb6fcf4@nixpkgs.nixlore.dev>
+In-Reply-To: <149733@nixpkgs.nixlore.dev>
+References: <149733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149733/commits/1f0bbdb6fcf45b2a88e498f27ffc1128d3be221f
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See #149721
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149733
-base-commit: 7370b263d797848f9aa391fc94999eece396f35d
+ nixos/modules/services/networking/adguardhome.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+index 4388ef2b7e57..03f9b9f9bad4 100644
+--- a/nixos/modules/services/networking/adguardhome.nix
++++ b/nixos/modules/services/networking/adguardhome.nix
+@@ -56,7 +56,7 @@ in
+   config = mkIf cfg.enable {
+     systemd.services.adguardhome = {
+       description = "AdGuard Home: Network-level blocker";
+-      after = [ "syslog.target" "network.target" ];
++      after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+       unitConfig = {
+         StartLimitIntervalSec = 5;
