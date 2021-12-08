@@ -1,15 +1,15 @@
-From: "chekoopa" <chekoopa@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mycorrhiza: 1.5.0 -> 1.6.0
-Date: Tue, 07 Dec 2021 08:15:41 +0000
-Message-ID: <144476.c987674240@nixpkgs.nixlore.dev>
-In-Reply-To: <144476@nixpkgs.nixlore.dev>
-References: <144476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mattermost-desktop: 4.6.2 -> 5.0.3
+Date: Wed, 08 Dec 2021 11:33:06 +0000
+Message-ID: <144266.c988733655@nixpkgs.nixlore.dev>
+In-Reply-To: <144266@nixpkgs.nixlore.dev>
+References: <144266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144476#issuecomment-987674240
-X-GitHub-Login: chekoopa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144266#issuecomment-988733655
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#149289
+Working nicely :) Thanks!
