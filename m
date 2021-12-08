@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] stripe-cli: 1.7.4 -> 1.7.8
-Date: Wed, 08 Dec 2021 15:13:56 +0000
-Message-ID: <149649.patch.4d20574dd5ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] ethash: 0.7.1 -> 0.8.0
+Date: Wed, 08 Dec 2021 15:13:57 +0000
+Message-ID: <149649.patch.c5632a07a5d5@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/4d20574dd5ca7db3ee3588737e0881a6356d26ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/c5632a07a5d5445605b6e6aa7aa4d14fd881b21c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/stripe-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/ethash/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/stripe-cli/default.nix b/pkgs/tools/admin/stripe-cli/default.nix
-index ea3ccc8162f8..f74b393bbbf3 100644
---- a/pkgs/tools/admin/stripe-cli/default.nix
-+++ b/pkgs/tools/admin/stripe-cli/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/libraries/ethash/default.nix b/pkgs/development/libraries/ethash/default.nix
+index 1283ec8cfab0..8d45a7186e74 100644
+--- a/pkgs/development/libraries/ethash/default.nix
++++ b/pkgs/development/libraries/ethash/default.nix
+@@ -2,14 +2,14 @@
  
- buildGoModule rec {
-   pname = "stripe-cli";
--  version = "1.7.4";
-+  version = "1.7.8";
+ stdenv.mkDerivation rec {
+   pname = "ethash";
+-  version = "0.7.1";
++  version = "0.8.0";
  
-   src = fetchFromGitHub {
-     owner = "stripe";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2wiry3bBrxrhyyPT/81VpAS34XBZgZsz8Wlq8Qeybgk=";
-+    sha256 = "sha256-QxfMfuqSxuyvzNC79sr4U0tdj2pSvGKQ28V3E523z+U=";
-   };
+   src =
+     fetchFromGitHub {
+       owner = "chfast";
+       repo = "ethash";
+       rev = "v${version}";
+-      sha256 = "sha256-ba8SBtJd0ERunO9KpJZkutkO6ZnZOEGzWn2IjO1Uu28=";
++      sha256 = "sha256-4SJk4niSpLPjymwTCD0kHOrqpMf+vE3J/O7DiffUSJ4=";
+     };
  
--  vendorSha256 = "sha256-Lgd1vGXlZw0s4dVC0TlGEYoGOLrJPc/bZ75Mzke4rrg=";
-+  vendorSha256 = "sha256-Duu6lP87KKLC1eGIebycBSIPw7FN6BBxPexize9+jPE=";
- 
-   subPackages = [
-     "cmd/stripe"
+   nativeBuildInputs = [
