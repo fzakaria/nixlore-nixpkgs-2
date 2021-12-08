@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] psi-plus: 1.5.1576 -> 1.5.1582
-Date: Wed, 08 Dec 2021 05:25:47 +0000
-Message-ID: <149524.patch.913a1014a4aa@nixpkgs.nixlore.dev>
-In-Reply-To: <149524@nixpkgs.nixlore.dev>
-References: <149524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdfcpu: 0.3.12 -> 0.3.13
+Date: Wed, 08 Dec 2021 05:29:20 +0000
+Message-ID: <149483.merged.1638941360@nixpkgs.nixlore.dev>
+In-Reply-To: <149483@nixpkgs.nixlore.dev>
+References: <149483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149524/commits/913a1014a4aaa6682bf863b56d54c5f01b0e23f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149483
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/psi-plus/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-index b8ee5182c26b..5344e5204801 100644
---- a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-@@ -42,13 +42,13 @@ assert enablePsiMedia -> enablePlugins;
- 
- mkDerivation rec {
-   pname = "psi-plus";
--  version = "1.5.1576";
-+  version = "1.5.1582";
- 
-   src = fetchFromGitHub {
-     owner = "psi-plus";
-     repo = "psi-plus-snapshots";
-     rev = version;
--    sha256 = "15iqa8hd4p968sp79zsi32g7bhamgg267pk2bxspl646viv91f6g";
-+    sha256 = "sha256-ZMJxGxwDuY2fW+W68JiH0X+FpowdAPm70EQ9pHNnrG4=";
-   };
- 
-   cmakeFlags = [
+Merged into master as 1b4fb0392802698e9c72d873bb19dde2b3d28364.
