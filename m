@@ -1,19 +1,15 @@
-From: "cbrewster" <cbrewster@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swift: Fix test failure during build
-Date: Wed, 08 Dec 2021 17:21:33 +0000
-Message-ID: <149407.c989014586@nixpkgs.nixlore.dev>
-In-Reply-To: <149407@nixpkgs.nixlore.dev>
-References: <149407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koka: 2.3.2 -> 2.3.6
+Date: Wed, 08 Dec 2021 17:22:15 +0000
+Message-ID: <149286.c989015183@nixpkgs.nixlore.dev>
+In-Reply-To: <149286@nixpkgs.nixlore.dev>
+References: <149286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149407#issuecomment-989014586
-X-GitHub-Login: cbrewster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149286#issuecomment-989015183
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 149407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- swift
+Yes: https://hydra.nixos.org/eval/1729064?filter=koka&compare=1728792&full=
