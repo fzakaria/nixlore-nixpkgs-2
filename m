@@ -1,15 +1,15 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.zigpy-znp: 0.6.1 -> 0.6.3
-Date: Wed, 08 Dec 2021 09:15:49 +0000
-Message-ID: <149051.closed.1638954949@nixpkgs.nixlore.dev>
-In-Reply-To: <149051@nixpkgs.nixlore.dev>
-References: <149051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skodaconnect: init at 1.1.12
+Date: Wed, 08 Dec 2021 09:31:05 +0000
+Message-ID: <148709.merged.1638955865@nixpkgs.nixlore.dev>
+In-Reply-To: <148709@nixpkgs.nixlore.dev>
+References: <148709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149051
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148709
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 345ef88b8e1c0a3068db9535395205a6ae4d2c4b.
