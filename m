@@ -1,17 +1,22 @@
-From: "x80486" <x80486@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package docker-compose not working anymore under Linux
-Date: Wed, 08 Dec 2021 18:19:25 +0000
-Message-ID: <147450.c989058856@nixpkgs.nixlore.dev>
-In-Reply-To: <147450@nixpkgs.nixlore.dev>
-References: <147450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] put all option docs build flavors on equal footing
+Date: Wed, 08 Dec 2021 19:45:08 +0000
+Message-ID: <147265.rc765194111@nixpkgs.nixlore.dev>
+In-Reply-To: <147265.patch.027f7e1b7f45@nixpkgs.nixlore.dev>
+References: <147265@nixpkgs.nixlore.dev> <147265.patch.027f7e1b7f45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147450#issuecomment-989058856
-X-GitHub-Login: x80486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147265#discussion_r765194111
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, very weird. I can confirm that the same `Docker` version in macOS has the `compose` (management) command, so it probably is a problem with the package in Arch Linux as well.
+> diff --git a/nixos/lib/make-options-doc/options-to-docbook.xsl b/nixos/lib/make-options-doc/options-to-docbook.xsl
+> @@ -189,7 +189,7 @@
+>    </xsl:template>
+> 
+> -  <xsl:template match="derivation">
+> +  <xsl:template match="attrs[attr[@name = '_type' and string[@value = 'derivation']]]">
 
-Besides that, shouldn't be an issue with the `docker-compose` NixOS package as well? — at least when installed in Linux (besides NixOS),
+What's this change for?
