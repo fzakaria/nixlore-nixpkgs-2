@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] os-prober: 1.78 -> 1.79
-Date: Wed, 08 Dec 2021 14:43:39 +0000
-Message-ID: <149642.patch.4f984654eeb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.os-prober: fix infinite recursion
+Date: Wed, 08 Dec 2021 14:43:40 +0000
+Message-ID: <149642.patch.6f2ed3cd1e0a@nixpkgs.nixlore.dev>
 In-Reply-To: <149642@nixpkgs.nixlore.dev>
 References: <149642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149642/commits/4f984654eeb4cee3d47ba896f626e486b362be8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149642/commits/6f2ed3cd1e0a8de8ec132c7e1d6d821ce4ab9e2f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/os-prober/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/os-prober.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/os-prober/default.nix b/pkgs/tools/misc/os-prober/default.nix
-index bc5dbe4672e8..7fdbbc1fae65 100644
---- a/pkgs/tools/misc/os-prober/default.nix
-+++ b/pkgs/tools/misc/os-prober/default.nix
-@@ -11,14 +11,14 @@ lvm2        # lvs
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.78";
-+  version = "1.79";
-   pname = "os-prober";
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-mfv1b40n/opXdyj6IXWVf/32sWlS+/DbXIRwE1zX4KM=";
-+    sha256 = "sha256-ntwH5TIA18IOgYPkHMLU0EVykkHs6Z0wseYEPsU0KvQ=";
+diff --git a/nixos/tests/os-prober.nix b/nixos/tests/os-prober.nix
+index a7b955d44721..c1e29b0f68b4 100644
+--- a/nixos/tests/os-prober.nix
++++ b/nixos/tests/os-prober.nix
+@@ -53,12 +53,12 @@ let
    };
+   # /etc/nixos/configuration.nix for the vm
+   configFile = pkgs.writeText "configuration.nix"  ''
+-    {config, pkgs, ...}: ({
++    {config, pkgs, lib, ...}: ({
+     imports =
+           [ ./hardware-configuration.nix
+             <nixpkgs/nixos/modules/testing/test-instrumentation.nix>
+           ];
+-    } // pkgs.lib.importJSON ${
++    } // lib.importJSON ${
+       pkgs.writeText "simpleConfig.json" (builtins.toJSON simpleConfig)
+     })
+   '';
+@@ -114,7 +114,7 @@ in {
+         "${configFile}",
+         "/etc/nixos/configuration.nix",
+     )
+-    machine.succeed("nixos-rebuild boot >&2")
++    machine.succeed("nixos-rebuild boot --show-trace >&2")
  
-   nativeBuildInputs = [ makeWrapper ];
+     machine.succeed("egrep 'menuentry.*debian' /boot/grub/grub.cfg")
+   '';
