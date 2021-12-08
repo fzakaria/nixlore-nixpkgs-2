@@ -1,41 +1,99 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cobang: init at 0.9.6
-Date: Wed, 08 Dec 2021 22:03:10 +0000
-Message-ID: <149729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python310Packages.single-version: init at 1.5.1
+Date: Wed, 08 Dec 2021 22:03:11 +0000
+Message-ID: <149729.patch.5d78fa265bae@nixpkgs.nixlore.dev>
+In-Reply-To: <149729@nixpkgs.nixlore.dev>
+References: <149729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149729/commits/5d78fa265bae6f31ee0323e695222be093385145
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#149074
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149729
-base-commit: 7e49720ea18f403ada4f491e1903445ef14a7c9a
+ .../single-version/0001-set-poetry-core.patch | 21 +++++++++++++
+ .../python-modules/single-version/default.nix | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/single-version/0001-set-poetry-core.patch
+ create mode 100644 pkgs/development/python-modules/single-version/default.nix
+
+diff --git a/pkgs/development/python-modules/single-version/0001-set-poetry-core.patch b/pkgs/development/python-modules/single-version/0001-set-poetry-core.patch
+new file mode 100644
+index 000000000000..4c6f869c0c27
+--- /dev/null
++++ b/pkgs/development/python-modules/single-version/0001-set-poetry-core.patch
+@@ -0,0 +1,21 @@
++From d949b37151cd538d4c6a15e1ba6c1343f8bff76d Mon Sep 17 00:00:00 2001
++From: "P. R. d. O" <d.ol.rod@protonmail.com>
++Date: Mon, 6 Dec 2021 15:26:19 -0600
++Subject: [PATCH] set poetry-core
++
++---
++ pyproject.toml | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/pyproject.toml b/pyproject.toml
++index d3fdc52..bd7ddc2 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -27,4 +27,4 @@ black = "^19.10b0"
++
++ [build-system]
++ requires = ["poetry>=0.12"]
++-build-backend = "poetry.masonry.api"
+++build-backend = "poetry.core.masonry.api"
++--
++2.33.1
+diff --git a/pkgs/development/python-modules/single-version/default.nix b/pkgs/development/python-modules/single-version/default.nix
+new file mode 100644
+index 000000000000..39cd92f5f67e
+--- /dev/null
++++ b/pkgs/development/python-modules/single-version/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildPythonPackage, fetchFromGitHub, poetry-core, pytestCheckHook }:
++
++buildPythonPackage rec {
++  pname = "single-version";
++  version = "1.5.1";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "hongquan";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-I8ATQzPRH9FVjqPoqrNjYMBU5azpmkLjRmHcz943C10=";
++  };
++
++  patches = [
++    ./0001-set-poetry-core.patch
++  ];
++
++  nativeBuildInputs = [ poetry-core ];
++
++  checkInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "single_version" ];
++
++  meta = with lib; {
++    description = "Utility to let you have a single source of version in your code base";
++    homepage = "https://github.com/hongquan/single-version";
++    license = licenses.mit;
++    maintainers = with maintainers; [ wolfangaukang ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b72a6fb062d9..a99399e8befe 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9196,6 +9196,8 @@ in {
+ 
+   simpy = callPackage ../development/python-modules/simpy { };
+ 
++  single-version = callPackage ../development/python-modules/single-version { };
++
+   signify = callPackage ../development/python-modules/signify { };
+ 
+   siosocks = callPackage ../development/python-modules/siosocks { };
