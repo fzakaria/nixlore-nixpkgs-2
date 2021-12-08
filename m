@@ -1,39 +1,80 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/72] haskell.compiler.ghc901: drop LLVM version to 9
-Date: Wed, 08 Dec 2021 09:02:15 +0000
-Message-ID: <149568.patch.bf91ed77db91@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/72] haskell.compiler.*: upgrade to latest supported LLVM version
+Date: Wed, 08 Dec 2021 09:02:16 +0000
+Message-ID: <149568.patch.ce6827cd2ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <149568@nixpkgs.nixlore.dev>
 References: <149568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/bf91ed77db913617c48878e6cb69ee0e978b0c94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/ce6827cd2ebcf125bc8c050c5fcfeddf8b13a76c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC 9.0.1 only supports LLVM 9 and spews a lot of warnings about LLVM 10
-when using the LLVM backend atm.
+Source:
 
-See also: https://www.haskell.org/ghc/download_ghc_9_0_1.html
+* (8.6.5: https://www.haskell.org/ghc/download_ghc_8_6_5.html)
+* (8.8.4: https://www.haskell.org/ghc/download_ghc_8_8_4.html)
+* (8.10.2: https://www.haskell.org/ghc/download_ghc_8_10_2.html)
+* 8.10.7: https://www.haskell.org/ghc/download_ghc_8_10_7.html
+* (9.0.1: https://www.haskell.org/ghc/download_ghc_9_0_1.html)
+* 9.2.1: https://www.haskell.org/ghc/download_ghc_9_2_1.html
+* HEAD: https://gitlab.haskell.org/ghc/ghc/-/blob/3ab3631f41efe9a1ae32a5b1f709152228edb09a/configure.ac#L674
 
-(cherry picked from commit 5a568ea36fc596b349ac088418c627d4a1488ce0)
+(cherry picked from commit 9e1f438a7656b5ab2247eca914902525207f12cc)
 ---
- pkgs/top-level/haskell-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/haskell-packages.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index b5d214c579ce..c96c166d5eaf 100644
+index c96c166d5eaf..87a2778fdf85 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -111,8 +111,8 @@ in {
-           packages.ghc8107Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-       inherit (buildPackages.darwin) autoSignDarwinBinariesHook;
+@@ -64,11 +64,11 @@ in {
+     };
+ 
+     ghc8107Binary = callPackage ../development/compilers/ghc/8.10.7-binary.nix {
+-      llvmPackages = pkgs.llvmPackages_11;
++      llvmPackages = pkgs.llvmPackages_12;
+     };
+ 
+     ghc8107BinaryMinimal = callPackage ../development/compilers/ghc/8.10.7-binary.nix {
+-      llvmPackages = pkgs.llvmPackages_11;
++      llvmPackages = pkgs.llvmPackages_12;
+       minimal = true;
+     };
+ 
+@@ -98,8 +98,8 @@ in {
+       # https://github.com/xattr/xattr/issues/44 and
+       # https://github.com/xattr/xattr/issues/55 are solved.
+       inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+-      buildLlvmPackages = buildPackages.llvmPackages_9;
+-      llvmPackages = pkgs.llvmPackages_9;
++      buildLlvmPackages = buildPackages.llvmPackages_12;
++      llvmPackages = pkgs.llvmPackages_12;
+     };
+     ghc901 = callPackage ../development/compilers/ghc/9.0.1.nix {
+       bootPkgs =
+@@ -126,8 +126,8 @@ in {
+       # https://github.com/xattr/xattr/issues/44 and
+       # https://github.com/xattr/xattr/issues/55 are solved.
+       inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
 -      buildLlvmPackages = buildPackages.llvmPackages_10;
 -      llvmPackages = pkgs.llvmPackages_10;
-+      buildLlvmPackages = buildPackages.llvmPackages_9;
-+      llvmPackages = pkgs.llvmPackages_9;
++      buildLlvmPackages = buildPackages.llvmPackages_12;
++      llvmPackages = pkgs.llvmPackages_12;
      };
-     ghc921 = callPackage ../development/compilers/ghc/9.2.1.nix {
-       bootPkgs =
+     ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
+       bootPkgs = packages.ghc8107Binary;
+@@ -136,8 +136,8 @@ in {
+       # https://github.com/xattr/xattr/issues/44 and
+       # https://github.com/xattr/xattr/issues/55 are solved.
+       inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
+-      buildLlvmPackages = buildPackages.llvmPackages_10;
+-      llvmPackages = pkgs.llvmPackages_10;
++      buildLlvmPackages = buildPackages.llvmPackages_12;
++      llvmPackages = pkgs.llvmPackages_12;
+       libffi = pkgs.libffi;
+     };
+ 
