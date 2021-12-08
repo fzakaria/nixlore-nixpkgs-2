@@ -1,15 +1,31 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: 2.5pre20211126 -> 2.5pre20211206
-Date: Wed, 08 Dec 2021 00:53:27 +0000
-Message-ID: <149072.merged.1638924807@nixpkgs.nixlore.dev>
-In-Reply-To: <149072@nixpkgs.nixlore.dev>
-References: <149072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Bibata cursors update
+Date: Wed, 08 Dec 2021 00:53:36 +0000
+Message-ID: <149496.rc764470698@nixpkgs.nixlore.dev>
+In-Reply-To: <149496.patch.2d91877c3778@nixpkgs.nixlore.dev>
+References: <149496@nixpkgs.nixlore.dev> <149496.patch.2d91877c3778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149072
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149496#discussion_r764470698
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c13502a76fd4e454105e65ddc7a6bae3b0cca38.
+> diff --git a/pkgs/development/python-modules/clickgen/default.nix b/pkgs/development/python-modules/clickgen/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "clickgen";
+> +  version = "1.1.9";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ful1e5";
+> +    repo = "clickgen";
+
+```suggestion
+    repo = pname;
+```
+
+Minor nitpick, but repo has the same name as package.
