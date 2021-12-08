@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.hyppo: 0.2.1 -> 0.2.2
-Date: Wed, 08 Dec 2021 07:29:47 +0000
-Message-ID: <149547.patch.9770ffd76652@nixpkgs.nixlore.dev>
-In-Reply-To: <149547@nixpkgs.nixlore.dev>
-References: <149547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql11Packages.pgrouting: 3.2.1 -> 3.3.0
+Date: Wed, 08 Dec 2021 07:29:53 +0000
+Message-ID: <149540.merged.1638948593@nixpkgs.nixlore.dev>
+In-Reply-To: <149540@nixpkgs.nixlore.dev>
+References: <149540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149547/commits/9770ffd76652beb7173deebd45bc67e32550dea3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149540
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hyppo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hyppo/default.nix b/pkgs/development/python-modules/hyppo/default.nix
-index 8dcca1983ba3..2364556cfecf 100644
---- a/pkgs/development/python-modules/hyppo/default.nix
-+++ b/pkgs/development/python-modules/hyppo/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "hyppo";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   disabled = isPy27;
- 
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "neurodata";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0izjc68rb6sr3x55c3zzraakzspgzh80qykfax9zj868zypfm365";
-+    sha256 = "1wrzrppyjq0pc03bn6qcslxzcnwn7fr2z5lm71gfpli5k05i26nr";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as dc1b9f98272ebc5e72654f92ec6457682a152278.
