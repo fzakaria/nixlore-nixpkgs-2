@@ -1,105 +1,191 @@
-From: "figsoda" <figsoda@pm.me>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] cargo-about: 0.4.2 -> 0.4.3, mark broken on darwin
-Date: Wed, 08 Dec 2021 15:13:47 +0000
-Message-ID: <149649.patch.31701970986d@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] nixos/lib/make-options-doc: generate asciidoc/md in derivations
+Date: Wed, 08 Dec 2021 15:13:48 +0000
+Message-ID: <149649.patch.4670400309f5@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/31701970986d5d6f3f61332ac5e14a0b3fc3381e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/4670400309f5fb898f4b63e7091d62cc531be46f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cargo-about/default.nix                   | 16 ++++++--
- .../cargo-about/zstd-pkg-config.patch         | 39 +++++++++++++++++++
- 2 files changed, 51 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/tools/package-management/cargo-about/zstd-pkg-config.patch
+use the json file derivation we already have to also generate the asciidoc and
+md options docs instead of formatting the options in nix. docbook docs are
+already produced in derivations.
 
-diff --git a/pkgs/tools/package-management/cargo-about/default.nix b/pkgs/tools/package-management/cargo-about/default.nix
-index ac9249b3a9be..8e8cc710b5d8 100644
---- a/pkgs/tools/package-management/cargo-about/default.nix
-+++ b/pkgs/tools/package-management/cargo-about/default.nix
-@@ -1,17 +1,24 @@
--{ lib, rustPlatform, fetchFromGitHub }:
-+{ lib, rustPlatform, fetchFromGitHub, pkg-config, zstd, stdenv }:
+the new script produce the exact same output as the old in-nix generation.
+---
+ nixos/lib/make-options-doc/default.nix        | 74 +++----------------
+ .../lib/make-options-doc/generateAsciiDoc.py  | 37 ++++++++++
+ .../make-options-doc/generateCommonMark.py    | 27 +++++++
+ 3 files changed, 75 insertions(+), 63 deletions(-)
+ create mode 100644 nixos/lib/make-options-doc/generateAsciiDoc.py
+ create mode 100644 nixos/lib/make-options-doc/generateCommonMark.py
+
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index e058e70f3888..498a60134ab6 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -93,72 +93,20 @@ let
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-about";
--  version = "0.4.2";
-+  version = "0.4.3";
+   optionsNix = builtins.listToAttrs (map (o: { name = o.name; value = removeAttrs o ["name" "visible" "internal"]; }) optionsList);
  
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = "cargo-about";
-     rev = version;
--    sha256 = "sha256-QLPqvlMwCdMfUGCVibCGQdI7UkHV1WBfpBi2Kwi3b1Q=";
-+    sha256 = "sha256-nNMpCv7pokWK+rCV/jEvTpJNwTtZO5t2+etMRg3XJiQ=";
-   };
+-  # TODO: declarations: link to github
+-  singleAsciiDoc = name: value: ''
+-    == ${name}
+-
+-    ${value.description}
+-
+-    [discrete]
+-    === details
+-
+-    Type:: ${value.type}
+-    ${ if lib.hasAttr "default" value
+-       then ''
+-        Default::
+-        +
+-        ----
+-        ${builtins.toJSON value.default}
+-        ----
+-      ''
+-      else "No Default:: {blank}"
+-    }
+-    ${ if value.readOnly
+-       then "Read Only:: {blank}"
+-      else ""
+-    }
+-    ${ if lib.hasAttr "example" value
+-       then ''
+-        Example::
+-        +
+-        ----
+-        ${builtins.toJSON value.example}
+-        ----
+-      ''
+-      else "No Example:: {blank}"
+-    }
+-  '';
+-
+-  singleMDDoc = name: value: ''
+-    ## ${lib.escape [ "<" ">" ] name}
+-    ${value.description}
+-
+-    ${lib.optionalString (value ? type) ''
+-      *_Type_*:
+-      ${value.type}
+-    ''}
+-
+-    ${lib.optionalString (value ? default) ''
+-      *_Default_*
+-      ```
+-      ${builtins.toJSON value.default}
+-      ```
+-    ''}
+-
+-    ${lib.optionalString (value ? example) ''
+-      *_Example_*
+-      ```
+-      ${builtins.toJSON value.example}
+-      ```
+-    ''}
+-  '';
+-
+-in {
++in rec {
+   inherit optionsNix;
  
--  cargoSha256 = "sha256-x9hx9wJlcrGo1zuugPYY4G4Os5x8tIOICKnKq8TuevI=";
-+  # enable pkg-config feature of zstd
-+  cargoPatches = [ ./zstd-pkg-config.patch ];
-+
-+  cargoSha256 = "sha256-LC4vY/jyIPGY2UpB4LOKCCR/gv8EUfB4nH8h0O9c6iw=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ zstd ];
+-  optionsAsciiDoc = lib.concatStringsSep "\n" (lib.mapAttrsToList singleAsciiDoc optionsNix);
++  optionsAsciiDoc = pkgs.runCommand "options.adoc" {} ''
++    ${pkgs.python3Minimal}/bin/python ${./generateAsciiDoc.py} \
++      < ${optionsJSON}/share/doc/nixos/options.json \
++      > $out
++  '';
  
-   meta = with lib; {
-     description = "Cargo plugin to generate list of all licenses for a crate";
-@@ -19,5 +26,6 @@ rustPlatform.buildRustPackage rec {
-     changelog = "https://github.com/EmbarkStudios/cargo-about/blob/${version}/CHANGELOG.md";
-     license = with licenses; [ mit /* or */ asl20 ];
-     maintainers = with maintainers; [ evanjs figsoda ];
-+    broken = stdenv.isDarwin;
-   };
- }
-diff --git a/pkgs/tools/package-management/cargo-about/zstd-pkg-config.patch b/pkgs/tools/package-management/cargo-about/zstd-pkg-config.patch
+-  optionsMDDoc = lib.concatStringsSep "\n" (lib.mapAttrsToList singleMDDoc optionsNix);
++  optionsCommonMark = pkgs.runCommand "options.md" {} ''
++    ${pkgs.python3Minimal}/bin/python ${./generateCommonMark.py} \
++      < ${optionsJSON}/share/doc/nixos/options.json \
++      > $out
++  '';
+ 
+   optionsJSON = pkgs.runCommand "options.json"
+     { meta.description = "List of NixOS options in JSON format";
+diff --git a/nixos/lib/make-options-doc/generateAsciiDoc.py b/nixos/lib/make-options-doc/generateAsciiDoc.py
 new file mode 100644
-index 000000000000..e084538ca924
+index 000000000000..48eadd248c5a
 --- /dev/null
-+++ b/pkgs/tools/package-management/cargo-about/zstd-pkg-config.patch
-@@ -0,0 +1,39 @@
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -183,6 +183,7 @@ dependencies = [
-+  "toml_edit",
-+  "twox-hash",
-+  "url",
-++ "zstd",
-+ ]
-+ 
-+ [[package]]
-+@@ -1039,6 +1040,12 @@ version = "0.1.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+ checksum = "8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184"
-+ 
-++[[package]]
-++name = "pkg-config"
-++version = "0.3.22"
-++source = "registry+https://github.com/rust-lang/crates.io-index"
-++checksum = "12295df4f294471248581bc09bef3c38a5e46f1e36d6a37353621a0c6c357e1f"
-++
-+ [[package]]
-+ name = "ppv-lite86"
-+ version = "0.2.15"
-+@@ -1902,4 +1909,5 @@ checksum = "2141bed8922b427761470e6bbfeff255da94fa20b0bbeab0d9297fcaf71e3aa7"
-+ dependencies = [
-+  "cc",
-+  "libc",
-++ "pkg-config",
-+ ]
-+diff --git a/Cargo.toml b/Cargo.toml
-+index bf2a896..35cbf7c 100644
-+--- a/Cargo.toml
-++++ b/Cargo.toml
-+@@ -80,3 +80,5 @@ toml_edit = "0.9"
-+ twox-hash = "1.6"
-+ # Url parsing
-+ url = "2.2"
-++
-++zstd = { version = "*", features = ["pkg-config"] }
++++ b/nixos/lib/make-options-doc/generateAsciiDoc.py
+@@ -0,0 +1,37 @@
++import json
++import sys
++
++options = json.load(sys.stdin)
++# TODO: declarations: link to github
++for (name, value) in options.items():
++    print(f'== {name}')
++    print()
++    print(value['description'])
++    print()
++    print('[discrete]')
++    print('=== details')
++    print()
++    print(f'Type:: {value["type"]}')
++    if 'default' in value:
++        print('Default::')
++        print('+')
++        print('----')
++        print(json.dumps(value['default'], ensure_ascii=False, separators=(',', ':')))
++        print('----')
++        print()
++    else:
++        print('No Default:: {blank}')
++    if value['readOnly']:
++        print('Read Only:: {blank}')
++    else:
++        print()
++    if 'example' in value:
++        print('Example::')
++        print('+')
++        print('----')
++        print(json.dumps(value['example'], ensure_ascii=False, separators=(',', ':')))
++        print('----')
++        print()
++    else:
++        print('No Example:: {blank}')
++    print()
+diff --git a/nixos/lib/make-options-doc/generateCommonMark.py b/nixos/lib/make-options-doc/generateCommonMark.py
+new file mode 100644
+index 000000000000..404e53b0df9c
+--- /dev/null
++++ b/nixos/lib/make-options-doc/generateCommonMark.py
+@@ -0,0 +1,27 @@
++import json
++import sys
++
++options = json.load(sys.stdin)
++for (name, value) in options.items():
++    print('##', name.replace('<', '\\<').replace('>', '\\>'))
++    print(value['description'])
++    print()
++    if 'type' in value:
++        print('*_Type_*:')
++        print(value['type'])
++        print()
++    print()
++    if 'default' in value:
++        print('*_Default_*')
++        print('```')
++        print(json.dumps(value['default'], ensure_ascii=False, separators=(',', ':')))
++        print('```')
++    print()
++    print()
++    if 'example' in value:
++        print('*_Example_*')
++        print('```')
++        print(json.dumps(value['example'], ensure_ascii=False, separators=(',', ':')))
++        print('```')
++    print()
++    print()
