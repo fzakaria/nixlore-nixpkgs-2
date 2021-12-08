@@ -1,39 +1,82 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] localtime: 2017-11-07 -> 2021-11-23
-Date: Wed, 08 Dec 2021 15:19:18 +0000
-Message-ID: <149651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] localtime: 2017-11-07 -> 2021-11-23
+Date: Wed, 08 Dec 2021 15:19:19 +0000
+Message-ID: <149651.patch.a2a5e4ebd10c@nixpkgs.nixlore.dev>
+In-Reply-To: <149651@nixpkgs.nixlore.dev>
+References: <149651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149651/commits/a2a5e4ebd10cfc366496fca0fbc0119cb104d3d6
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149651
-base-commit: c9f4c18292fe74480cb502f60ffe925ea830f00d
+ pkgs/tools/system/localtime/default.nix | 40 +++++++++++++------------
+ 1 file changed, 21 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/tools/system/localtime/default.nix b/pkgs/tools/system/localtime/default.nix
+index 0ad17c6c6595..943651fa2497 100644
+--- a/pkgs/tools/system/localtime/default.nix
++++ b/pkgs/tools/system/localtime/default.nix
+@@ -1,38 +1,40 @@
+-{ lib, fetchFromGitHub, buildGoPackage, m4 }:
+-
+-buildGoPackage rec {
++{ buildGoModule
++, fetchFromGitHub
++, geoclue2-with-demo-agent
++, lib
++, m4
++}:
++
++buildGoModule {
+   pname = "localtime";
+-  version = "unstable-2017-11-07";
++  version = "unstable-2021-11-23";
+ 
+   src = fetchFromGitHub {
+     owner = "Stebalien";
+     repo = "localtime";
+-    rev = "2e7b4317c723406bd75b2a1d640219ab9f8090ce";
+-    sha256 = "04fyna8p7q7skzx9fzmncd6gx7x5pwa9jh8a84hpljlvj0kldfs8";
++    rev = "3e5d6cd64444b2164e87cea03448bfb8eefd6ccd";
++    sha256 = "sha256-6uxxPq6abtRqM/R2Fw46ynP9PEkHggTSUymLYlQXQRU=";
+   };
+ 
+-  goPackagePath = "github.com/Stebalien/localtime";
+-
+-  nativeBuildInputs = [ m4 ];
+-
+-  makeFlags = [
+-    "PREFIX=${placeholder "out"}"
+-    "BINDIR=${placeholder "out"}/bin"
+-  ];
++  vendorSha256 = "sha256-sf3sL6aO5jSytT2NtBkA3lhg77RIzbYkSC4fkH+cwwk=";
+ 
+-  buildPhase = ''
+-    cd go/src/${goPackagePath}
+-    make $makeFlags
++  postPatch = ''
++    demoPath="${geoclue2-with-demo-agent}/libexec/geoclue-2.0/demos/agent"
++    sed -i localtimed.go -e "s#/usr/lib/geoclue-2.0/demos/agent#$demoPath#"
+   '';
+ 
++  nativeBuildInputs = [ m4 ];
++
+   installPhase = ''
+-    make install $makeFlags
++    runHook preInstall
++    make PREFIX="$out" install
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+     description = "A daemon for keeping the system timezone up-to-date based on the current location";
+     homepage = "https://github.com/Stebalien/localtime";
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ lovesegfault ];
+     platforms = platforms.linux;
+     license = licenses.gpl3;
+   };
