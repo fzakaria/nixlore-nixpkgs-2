@@ -1,30 +1,36 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] nixos/pcmcia: Type the last option
-Date: Wed, 08 Dec 2021 15:15:08 +0000
-Message-ID: <149649.patch.9cdda88bb513@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] phoronix-test-suite: 10.2.2 -> 10.6.1
+Date: Wed, 08 Dec 2021 15:15:09 +0000
+Message-ID: <149649.patch.713096b52016@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/9cdda88bb513a97ab9aad553660f2be1c5da791d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/713096b520169c4031552161db46c6fda1a99042
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/pcmcia.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/misc/phoronix-test-suite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/hardware/pcmcia.nix b/nixos/modules/hardware/pcmcia.nix
-index d7d002ae6c8a..aef35a28e54d 100644
---- a/nixos/modules/hardware/pcmcia.nix
-+++ b/nixos/modules/hardware/pcmcia.nix
-@@ -35,6 +35,7 @@ in
+diff --git a/pkgs/tools/misc/phoronix-test-suite/default.nix b/pkgs/tools/misc/phoronix-test-suite/default.nix
+index f0f20d4b3a7b..e0375e2349e3 100644
+--- a/pkgs/tools/misc/phoronix-test-suite/default.nix
++++ b/pkgs/tools/misc/phoronix-test-suite/default.nix
+@@ -2,11 +2,11 @@
  
-       config = mkOption {
-         default = null;
-+        type = types.nullOr types.path;
-         description = ''
-           Path to the configuration file which maps the memory, IRQs
-           and ports used by the PCMCIA hardware.
+ stdenv.mkDerivation rec {
+   pname = "phoronix-test-suite";
+-  version = "10.2.2";
++  version = "10.6.1";
+ 
+   src = fetchurl {
+     url = "https://phoronix-test-suite.com/releases/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-g5hUmsn01Msopxzmi/G4LcZISXMD2wFqreaHMkFzF1Y=";
++    sha256 = "sha256-ixDMd9/tO793yVvIE60n5gytfDAmcuA631/ZON9v6LA=";
+   };
+ 
+   buildInputs = [ php ];
