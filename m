@@ -1,19 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] treewide: more defaultText for options
-Date: Wed, 08 Dec 2021 20:20:05 +0000
-Message-ID: <148785.r826913673@nixpkgs.nixlore.dev>
-In-Reply-To: <148785@nixpkgs.nixlore.dev>
-References: <148785@nixpkgs.nixlore.dev>
+Date: Wed, 08 Dec 2021 20:23:25 +0000
+Message-ID: <148785.rc765218717@nixpkgs.nixlore.dev>
+In-Reply-To: <148785.rc765214205@nixpkgs.nixlore.dev>
+References: <148785@nixpkgs.nixlore.dev> <148785.rc765214205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785#pullrequestreview-826913673
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148785#discussion_r765218717
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding not knowing how to show an option path for submodule options, I've wanted this myself before too. It's very nicely possible with this change (unfortunately reverted for now from the PR it's contained in): https://github.com/NixOS/nixpkgs/pull/97023/commits/1e6a84b7af71f579f2467619f504d1cfe43bb3e9.
+> diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+> @@ -493,6 +498,7 @@ in {
+>            revokedDir = mkOption {
+>              type = types.path;
+>              default = "${config.baseDirectory}/revoked";
+> +            defaultText = literalExpression ''"''${baseDirectory}/revoked"'';
 
-Do you think you could use a patch like this to simplify many of these changes?
+> Do you think you could use a patch like this to simplify many of these changes?
 
-Also an additional correctness benefit of this is that such an approach will also show the correct nested option path if you use all of NixOS as a submodule (e.g. as I'm doing in https://github.com/Infinisil/nixus).
+we had actually thought about doing *exactly that*, but then decided against it out of fear that it'll just make it impossible to get this merged. if you think it's wortwhile doing though, all for it!
