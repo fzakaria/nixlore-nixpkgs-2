@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clair: 4.3.2 -> 4.3.5
-Date: Wed, 08 Dec 2021 07:05:33 +0000
-Message-ID: <148943.merged.1638947133@nixpkgs.nixlore.dev>
-In-Reply-To: <148943@nixpkgs.nixlore.dev>
-References: <148943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apprise: 0.9.5.1 -> 0.9.6
+Date: Wed, 08 Dec 2021 07:31:22 +0000
+Message-ID: <148923.merged.1638948682@nixpkgs.nixlore.dev>
+In-Reply-To: <148923@nixpkgs.nixlore.dev>
+References: <148923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148923
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba60d0538554d9da5b03fe94976db626721ba923.
+Merged into master as 241166600e3134965234c71d645e83830c745ae0.
