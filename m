@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfstools: 2.1.0 -> 2.2.0
-Date: Wed, 08 Dec 2021 09:10:15 +0000
-Message-ID: <149542.merged.1638954615@nixpkgs.nixlore.dev>
-In-Reply-To: <149542@nixpkgs.nixlore.dev>
-References: <149542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-passwordsafe: 5.0 -> 5.1
+Date: Wed, 08 Dec 2021 09:13:27 +0000
+Message-ID: <149457.r826180023@nixpkgs.nixlore.dev>
+In-Reply-To: <149457@nixpkgs.nixlore.dev>
+References: <149457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149542
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149457#pullrequestreview-826180023
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b20e488f18353e7a849a2c81d100af34163506ff.
+Approved.
+
+LGTM, Opening / editing works.
+
+Reviewed-by: mvnetbiz <mvnetbiz@users.noreply.github.com>
