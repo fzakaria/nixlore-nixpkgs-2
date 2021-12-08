@@ -1,63 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.0.11 -> 1.1.0
-Date: Wed, 08 Dec 2021 22:20:10 +0000
-Message-ID: <149720.c989273856@nixpkgs.nixlore.dev>
-In-Reply-To: <149720@nixpkgs.nixlore.dev>
-References: <149720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amfora: 1.8.0 -> 1.9.0
+Date: Wed, 08 Dec 2021 22:22:16 +0000
+Message-ID: <149734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149720#issuecomment-989273856
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149734
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guess `1.1.0` needs to be added as another version.
+###### Motivation for this change
+https://github.com/makeworld-the-better-one/amfora/releases/tag/v1.9.0
 
-```diff
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 036ee7d8243..a5f2e351cd2 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -202,6 +202,14 @@ rec {
-     passthru = { inherit plugins; };
-   };
- 
-+  terraform_1_1 = mkTerraform {
-+    version = "1.1.0";
-+    sha256 = "sha256-nnYMoQitqFbOjI8twDh9hWDb1qxMNNVy6wldxkyDKY0=";
-+    vendorSha256 = "sha256-inPNvNUcil9X0VQ/pVgZdnnmn9UCfEz7qXiuKDj8RYM=";
-+    patches = [ ./provider-path-0_15.patch ];
-+    passthru = { inherit plugins; };
-+  };
-+
-   # Tests that the plugins are being used. Terraform looks at the specific
-   # file pattern and if the plugin is not found it will try to download it
-   # from the Internet. With sandboxing enable this test will fail if that is
-@@ -211,7 +219,7 @@ rec {
-       mainTf = writeText "main.tf" ''
-         resource "random_id" "test" {}
-       '';
--      terraform = terraform_1_0.withPlugins (p: [ p.random ]);
-+      terraform = terraform_1_1.withPlugins (p: [ p.random ]);
-       test =
-         runCommand "terraform-plugin-test" { buildInputs = [ terraform ]; } ''
-           set -e
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b91eac47b72..9618ff6952e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33140,10 +33140,11 @@ with pkgs;
-     terraform_0_14
-     terraform_0_15
-     terraform_1_0
-+    terraform_1_1
-     terraform_plugins_test
-     ;
- 
--  terraform = terraform_1_0;
-+  terraform = terraform_1_1;
-   # deprecated
-   terraform-full = terraform.full;
- 
-```
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149734
+base-commit: 7370b263d797848f9aa391fc94999eece396f35d
