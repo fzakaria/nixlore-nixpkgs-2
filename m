@@ -1,33 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php74Extensions.rdkafka: 5.0.0 -> 5.0.2
-Date: Wed, 08 Dec 2021 09:42:12 +0000
-Message-ID: <149579.patch.21b121dc619d@nixpkgs.nixlore.dev>
-In-Reply-To: <149579@nixpkgs.nixlore.dev>
-References: <149579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddcci-driver: 4.1 -> 4.2
+Date: Wed, 08 Dec 2021 09:43:04 +0000
+Message-ID: <149580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149579/commits/21b121dc619da589213fdef177dd0bee529bd85f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149580
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/rdkafka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
+ddcci-driver 4.2 was released a week ago. This PR removes the patch and put the version to 4.2.
 
-diff --git a/pkgs/development/php-packages/rdkafka/default.nix b/pkgs/development/php-packages/rdkafka/default.nix
-index 1b963a01ad5d..6ac94b8eb025 100644
---- a/pkgs/development/php-packages/rdkafka/default.nix
-+++ b/pkgs/development/php-packages/rdkafka/default.nix
-@@ -3,8 +3,8 @@
- buildPecl {
-   pname = "rdkafka";
- 
--  version = "5.0.0";
--  sha256 = "sha256-Qy+6rkPczhdxFbDhcuzmUTLMPUXYZ0HaheDBhkh4FXs=";
-+  version = "5.0.2";
-+  sha256 = "sha256-slCwtt8ySE5Zk2tnaYO6E0N20VZS8CVSsr8EgqssvOk=";
- 
-   buildInputs = [ rdkafka pcre2 ];
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149580
+base-commit: 9467f1d8639ff6a1d0ec5f6602807e9e87c564ae
