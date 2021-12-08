@@ -1,42 +1,66 @@
-From: "uniquepointer" <uniquepointer@users.noreply.github.com>
+From: "uniquepointer" <uniquepointer@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] your-editor: 1206 -> 1303
-Date: Wed, 08 Dec 2021 17:15:19 +0000
-Message-ID: <149675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] your-editor: 1206 -> 1303
+Date: Wed, 08 Dec 2021 17:15:20 +0000
+Message-ID: <149675.patch.e810c7f544d1@nixpkgs.nixlore.dev>
+In-Reply-To: <149675@nixpkgs.nixlore.dev>
+References: <149675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149675/commits/e810c7f544d1c40166038639e98ae2172e58ee0d
 X-GitHub-Login: uniquepointer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Major version update of yed.
-
-###### Things done
-We got MacOS version working, started tagging as promised, changed repo from user to the organization, but aside from that not a whole lot on the nix side of things, a lot on the yed side of things though.
-If you want to read yed specific patch notes follow [this link.](https://github.com/your-editor/yed/blob/1303/CHANGELOG.md)
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: figsoda <figsoda@pm.me>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149675
-base-commit: 5c96dface89cc4fd9b462fb637974c9d5a7b3d29
+ pkgs/applications/editors/your-editor/default.nix | 11 ++++++-----
+ pkgs/top-level/all-packages.nix                   |  2 +-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/your-editor/default.nix b/pkgs/applications/editors/your-editor/default.nix
+index dd3bde160c37..a867ece7e786 100644
+--- a/pkgs/applications/editors/your-editor/default.nix
++++ b/pkgs/applications/editors/your-editor/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "your-editor";
+-  version = "1206";
++  version = "1303";
+ 
+   src = fetchFromGitHub {
+-    owner = "kammerdienerb";
++    owner = "your-editor";
+     repo = "yed";
+-    rev = "6cdd99fe1359899b26d8967bd376fd5caa5451eb";
+-    sha256 = "0XECSolW/xPXd1v3sv9HbJMWuHGnwCOwmHoPNCUsE+w=";
++    rev = version;
++    sha256 = "BWy/icQs8hVtNeM/mCi6LOah1UG0elU/DgCmfaIPD64=";
+   };
+ 
+   installPhase = ''
+@@ -21,8 +21,9 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Your-editor (yed) is a small and simple terminal editor core that is meant to be extended through a powerful plugin architecture";
+     homepage = "https://your-editor.org/";
++    changelog = "https://github.com/your-editor/yed/blob/1303/CHANGELOG.md";
+     license = with licenses; [ mit ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ uniquepointer ];
+     mainProgram = "yed";
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a57a684905bc..aaefe9f4c442 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29567,7 +29567,7 @@ with pkgs;
+ 
+   yoshimi = callPackage ../applications/audio/yoshimi { };
+ 
+-  your-editor = callPackage ../applications/editors/your-editor { };
++  your-editor = callPackage ../applications/editors/your-editor { stdenv = gccStdenv; };
+ 
+   youtube-dl = with python3Packages; toPythonApplication youtube-dl;
+ 
