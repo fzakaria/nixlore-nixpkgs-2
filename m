@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pdfcpu: 0.3.12 -> 0.3.13
-Date: Wed, 08 Dec 2021 00:08:04 +0000
-Message-ID: <149483.patch.3ffb1e60e585@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pdfcpu: Add an installCheck
+Date: Wed, 08 Dec 2021 00:08:05 +0000
+Message-ID: <149483.patch.6494a49b1a60@nixpkgs.nixlore.dev>
 In-Reply-To: <149483@nixpkgs.nixlore.dev>
 References: <149483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149483/commits/3ffb1e60e585477ea6b8eae20363aebc46ea49cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149483/commits/6494a49b1a60bcdc3368f1418dac9df6549e1a1f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/pdfcpu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/pdfcpu/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/applications/graphics/pdfcpu/default.nix b/pkgs/applications/graphics/pdfcpu/default.nix
-index d30437c93184..29cbbf257ac3 100644
+index 29cbbf257ac3..f2ffa143aebb 100644
 --- a/pkgs/applications/graphics/pdfcpu/default.nix
 +++ b/pkgs/applications/graphics/pdfcpu/default.nix
-@@ -2,13 +2,13 @@
+@@ -15,6 +15,12 @@ buildGoModule rec {
  
- buildGoModule rec {
-   pname = "pdfcpu";
--  version = "0.3.12";
-+  version = "0.3.13";
+   # No tests
+   doCheck = false;
++  doInstallCheck = true;
++  installCheckPhase = ''
++    export HOME=$(mktemp -d)
++    echo checking the version print of pdfcpu
++    $out/bin/pdfcpu version | grep ${version}
++  '';
  
-   src = fetchFromGitHub {
-     owner = "pdfcpu";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Ts4FJWUeWHVfeBEetgACYMGEsDLHm5JOEEn7EtQduPU=";
-+    sha256 = "sha256-CFKo8YEAXAniX+jL2A0naJUOn3KAWwcrPsabdiZevhI=";
-   };
+   subPackages = [ "cmd/pdfcpu" ];
  
-   vendorSha256 = "sha256-p/2Bu5h2P3ebgvSC12jdR2Zpd27xCFwtB/KZV0AULAM=";
