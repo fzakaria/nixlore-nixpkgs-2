@@ -1,185 +1,249 @@
-From: "Guillaume Maudoux" <guillaume.maudoux@tweag.io>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/25] Complement and polish types and snake_casing
-Date: Wed, 08 Dec 2021 22:09:54 +0000
-Message-ID: <149731.patch.95a04f7c56f8@nixpkgs.nixlore.dev>
-In-Reply-To: <149731@nixpkgs.nixlore.dev>
-References: <149731@nixpkgs.nixlore.dev>
+Subject: Re: RustPython
+Date: Wed, 08 Dec 2021 22:13:49 +0000
+Message-ID: <149728.c989270107@nixpkgs.nixlore.dev>
+In-Reply-To: <149728@nixpkgs.nixlore.dev>
+References: <149728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731/commits/95a04f7c56f8849c7b21321427770819cad1839e
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149728#issuecomment-989270107
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../setup-hooks/auto-patchelf.py              | 71 ++++++++++---------
- 1 file changed, 36 insertions(+), 35 deletions(-)
+I tried to package it here: https://github.com/prusnak/nixpkgs/tree/rustpython
 
-diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
-index f079725e7720..26fd623e3da0 100644
---- a/pkgs/build-support/setup-hooks/auto-patchelf.py
-+++ b/pkgs/build-support/setup-hooks/auto-patchelf.py
-@@ -3,13 +3,14 @@
- from collections import defaultdict
- from contextlib import contextmanager
- from dataclasses import dataclass
--from elftools.common.exceptions import ELFError
--from elftools.elf.dynamic import DynamicSection
--from elftools.elf.elffile import ELFFile
--from elftools.elf.enums import ENUM_E_TYPE, ENUM_EI_OSABI
-+from elftools.common.exceptions import ELFError # type: ignore
-+from elftools.elf.dynamic import DynamicSection # type: ignore
-+from elftools.elf.elffile import ELFFile # type: ignore
-+from elftools.elf.enums import ENUM_E_TYPE, ENUM_EI_OSABI # type: ignore
- from itertools import chain
- from pathlib import Path, PurePath
--from typing import Tuple
-+
-+from typing import Tuple, Optional, Iterator, List, DefaultDict, Set
- 
- import argparse
- import os
-@@ -20,7 +21,7 @@ import sys
- 
- 
- @contextmanager
--def open_elf(path: str) -> Iterator[IO[byte]]:
-+def open_elf(path: Path) -> Iterator[ELFFile]:
-     with path.open('rb') as stream:
-         yield ELFFile(stream)
- 
-@@ -77,7 +78,7 @@ def get_osabi(elf: ELFFile) -> str:
-     return elf.header["e_ident"]["EI_OSABI"]
- 
- 
--def osabi_are_compatible(wanted: Optional[str], got: Optional[str]) -> bool:
-+def osabi_are_compatible(wanted: str, got: str) -> bool:
-     """
-     Tests whether two OS ABIs are compatible, taking into account the
-     generally accepted compatibility of SVR4 ABI with other ABIs.
-@@ -108,15 +109,15 @@ def osabi_are_compatible(wanted: Optional[str], got: Optional[str]) -> bool:
-     return wanted == got
- 
- 
--def glob(path: str, pattern: str, recursive: bool) -> List[str]:
-+def glob(path: Path, pattern: str, recursive: bool) -> Iterator[Path]:
-     return path.rglob(pattern) if recursive else path.glob(pattern)
- 
- 
--cached_paths = set()
--soname_cache = defaultdict(list)
-+cached_paths: Set[Path] = set()
-+soname_cache: DefaultDict[Tuple[str, str], List[Tuple[Path, str]]] = defaultdict(list)
- 
- 
--def populate_cache(initial: str, recursive: bool =False) -> None:
-+def populate_cache(initial: List[Path], recursive: bool =False) -> None:
-     lib_dirs = list(initial)
- 
-     while lib_dirs:
-@@ -146,7 +147,7 @@ def populate_cache(initial: str, recursive: bool =False) -> None:
-                 pass
- 
- 
--def findDependency(soname: str, soarch: str, soabi: str) -> Optional[str]:
-+def find_dependency(soname: str, soarch: str, soabi: str) -> Optional[Path]:
-     for lib, libabi in soname_cache[(soname, soarch)]:
-         if osabi_are_compatible(soabi, libabi):
-             return lib
-@@ -160,7 +161,7 @@ class Dependency:
-     found: bool = False     # Whether it was found somewhere
- 
- 
--def autoPatchelfFile(path: Path, runtime_deps: list[Path]) -> list[Dependency]:
-+def auto_patchelf_file(path: Path, runtime_deps: list[Path]) -> list[Dependency]:
-     try:
-         with open_elf(path) as elf:
- 
-@@ -220,45 +221,45 @@ def autoPatchelfFile(path: Path, runtime_deps: list[Path]) -> list[Dependency]:
-             # resolved by the linker.
-             continue
- 
--        if foundDependency := findDependency(dep.name, file_arch, file_osabi):
--            rpath.append(foundDependency)
-+        if found_dependency := find_dependency(dep.name, file_arch, file_osabi):
-+            rpath.append(found_dependency)
-             dependencies.append(Dependency(path, dep, True))
--            print(f"    {dep} -> found: {foundDependency}")
-+            print(f"    {dep} -> found: {found_dependency}")
-         else:
-             dependencies.append(Dependency(path, dep, False))
-             print(f"    {dep} -> not found!")
- 
-     # Dedup the rpath
--    rpath = ":".join(dict.fromkeys(map(Path.as_posix, rpath)))
-+    rpath_str = ":".join(dict.fromkeys(map(Path.as_posix, rpath)))
- 
-     if rpath:
--        print("setting RPATH to:", rpath)
-+        print("setting RPATH to:", rpath_str)
-         subprocess.run(
--                ["patchelf", "--set-rpath", rpath, path.as_posix()],
-+                ["patchelf", "--set-rpath", rpath_str, path.as_posix()],
-                 check=True)
- 
-     return dependencies
- 
- 
--def autoPatchelf(
--        pathsToPatch,
--        libDirs,
--        runtime_deps,
-+def auto_patchelf(
-+        paths_to_patch: List[Path],
-+        lib_dirs: List[Path],
-+        runtime_deps: List[Path],
-         recursive: bool =True,
--        ignoreMissing: bool =False) -> None:
-+        ignore_missing: bool =False) -> None:
- 
--    if not pathsToPatch:
-+    if not paths_to_patch:
-         sys.exit("No paths to patch, stopping.")
- 
-     # Add all shared objects of the current output path to the cache,
--    # before libDirs, so that they are chosen first in findDependency.
--    populate_cache(pathsToPatch, recursive)
--    populate_cache(libDirs)
-+    # before lib_dirs, so that they are chosen first in find_dependency.
-+    populate_cache(paths_to_patch, recursive)
-+    populate_cache(lib_dirs)
- 
-     dependencies = []
--    for path in chain.from_iterable(glob(p, '*', recursive) for p in pathsToPatch):
-+    for path in chain.from_iterable(glob(p, '*', recursive) for p in paths_to_patch):
-         if not path.is_symlink() and path.is_file():
--            dependencies += autoPatchelfFile(path, runtime_deps)
-+            dependencies += auto_patchelf_file(path, runtime_deps)
- 
-     missing = [dep for dep in dependencies if not dep.found]
- 
-@@ -300,7 +301,7 @@ def main() -> None:
-     args = parser.parse_args()
-     pprint.pprint(vars(args))
- 
--    autoPatchelf(
-+    auto_patchelf(
-         args.paths,
-         args.libs,
-         args.runtime_dependencies,
-@@ -308,10 +309,10 @@ def main() -> None:
-         args.ignore_missing)
- 
- 
--interpreter_path = None
--interpreter_osabi = None
--interpreter_arch = None
--libc_lib = None
-+interpreter_path: Path  = None # type: ignore
-+interpreter_osabi: str  = None # type: ignore
-+interpreter_arch: str   = None # type: ignore
-+libc_lib: Path          = None # type: ignore
- 
- if __name__ == "__main__":
-     nix_support = Path(os.environ['NIX_BINTOOLS']) / 'nix-support'
+but run into compilation failure:
+```
+error[E0308]: mismatched types
+  --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/bhcomp.rs:62:24
+   |
+62 |     let bytes = bits / Limb::BITS;
+   |                        ^^^^^^^^^^ expected `usize`, found `u32`
+
+error[E0277]: cannot divide `usize` by `u32`
+  --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/bhcomp.rs:62:22
+   |
+62 |     let bytes = bits / Limb::BITS;
+   |                      ^ no implementation for `usize / u32`
+   |
+   = help: the trait `Div<u32>` is not implemented for `usize`
+
+error[E0308]: mismatched types
+   --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/bigcomp.rs:158:55
+    |
+158 |     let nlz = den.leading_zeros().wrapping_sub(wlz) & (u32::BITS - 1);
+    |                                                       ^^^^^^^^^^^^^^^ expected `usize`, found `u32`
+
+error[E0277]: no implementation for `usize & u32`
+   --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/bigcomp.rs:158:53
+    |
+158 |     let nlz = den.leading_zeros().wrapping_sub(wlz) & (u32::BITS - 1);
+    |                                                     ^ no implementation for `usize & u32`
+    |
+    = help: the trait `BitAnd<u32>` is not implemented for `usize`
+
+error[E0308]: mismatched types
+   --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/bigcomp.rs:176:40
+    |
+176 |         let (q, r) = shift.ceil_divmod(Limb::BITS);
+    |                                        ^^^^^^^^^^ expected `usize`, found `u32`
+    |
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+    |
+176 |         let (q, r) = shift.ceil_divmod(Limb::BITS.try_into().unwrap());
+    |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:2071:27
+     |
+2071 |     let rs = Limb::BITS - s;
+     |                           ^ expected `u32`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u32`
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:2071:25
+     |
+2071 |     let rs = Limb::BITS - s;
+     |                         ^ no implementation for `u32 - usize`
+     |
+     = help: the trait `Sub<usize>` is not implemented for `u32`
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1049:42
+     |
+1049 |     let mut count = index.saturating_mul(Limb::BITS);
+     |                                          ^^^^^^^^^^ expected `usize`, found `u32`
+     |
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+     |
+1049 |     let mut count = index.saturating_mul(Limb::BITS.try_into().unwrap());
+     |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1064:28
+     |
+1064 |     Limb::BITS.checked_mul(x.len())
+     |                            ^^^^^^^ expected `u32`, found `usize`
+     |
+help: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit
+     |
+1064 |     Limb::BITS.checked_mul(x.len().try_into().unwrap())
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1065:22
+     |
+1065 |         .map(|v| v - nlz)
+     |                      ^^^ expected `u32`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u32`
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1065:20
+     |
+1065 |         .map(|v| v - nlz)
+     |                    ^ no implementation for `u32 - usize`
+     |
+     = help: the trait `Sub<usize>` is not implemented for `u32`
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1066:20
+     |
+1066 |         .unwrap_or(usize::max_value())
+     |                    ^^^^^^^^^^^^^^^^^^ expected `u32`, found `usize`
+     |
+help: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit
+     |
+1066 |         .unwrap_or(usize::max_value().try_into().unwrap())
+     |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1064:5
+     |
+1060 |   pub fn bit_length(x: &[Limb]) -> usize {
+     |                                    ----- expected `usize` because of return type
+...
+1064 | /     Limb::BITS.checked_mul(x.len())
+1065 | |         .map(|v| v - nlz)
+1066 | |         .unwrap_or(usize::max_value())
+     | |______________________________________^ expected `usize`, found `u32`
+     |
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+     |
+1064 ~     Limb::BITS.checked_mul(x.len())
+1065 +         .map(|v| v - nlz)
+1066 +         .unwrap_or(usize::max_value()).try_into().unwrap()
+     |
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1091:23
+     |
+1091 |     debug_assert!(n < bits && n != 0);
+     |                       ^^^^ expected `usize`, found `u32`
+     |
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+     |
+1091 |     debug_assert!(n < bits.try_into().unwrap() && n != 0);
+     |                       ~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1098:25
+     |
+1098 |     let lshift = bits - n;
+     |                         ^ expected `u32`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u32`
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1098:23
+     |
+1098 |     let lshift = bits - n;
+     |                       ^ no implementation for `u32 - usize`
+     |
+     = help: the trait `Sub<usize>` is not implemented for `u32`
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1140:19
+     |
+1140 |     let rem = n % bits;
+     |                   ^^^^ expected `usize`, found `u32`
+
+error[E0277]: cannot mod `usize` by `u32`
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1140:17
+     |
+1140 |     let rem = n % bits;
+     |                 ^ no implementation for `usize % u32`
+     |
+     = help: the trait `Rem<u32>` is not implemented for `usize`
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1141:19
+     |
+1141 |     let div = n / bits;
+     |                   ^^^^ expected `usize`, found `u32`
+
+error[E0277]: cannot divide `usize` by `u32`
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1141:17
+     |
+1141 |     let div = n / bits;
+     |                 ^ no implementation for `usize / u32`
+     |
+     = help: the trait `Div<u32>` is not implemented for `usize`
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1197:23
+     |
+1197 |     debug_assert!(n < bits);
+     |                       ^^^^ expected `usize`, found `u32`
+     |
+help: you can convert a `u32` to a `usize` and panic if the converted value doesn't fit
+     |
+1197 |     debug_assert!(n < bits.try_into().unwrap());
+     |                       ~~~~~~~~~~~~~~~~~~~~~~~~
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1207:25
+     |
+1207 |     let rshift = bits - n;
+     |                         ^ expected `u32`, found `usize`
+
+error[E0277]: cannot subtract `usize` from `u32`
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1207:23
+     |
+1207 |     let rshift = bits - n;
+     |                       ^ no implementation for `u32 - usize`
+     |
+     = help: the trait `Sub<usize>` is not implemented for `u32`
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1259:19
+     |
+1259 |     let rem = n % bits;
+     |                   ^^^^ expected `usize`, found `u32`
+
+error[E0277]: cannot mod `usize` by `u32`
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1259:17
+     |
+1259 |     let rem = n % bits;
+     |                 ^ no implementation for `usize % u32`
+     |
+     = help: the trait `Rem<u32>` is not implemented for `usize`
+
+error[E0308]: mismatched types
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1260:19
+     |
+1260 |     let div = n / bits;
+     |                   ^^^^ expected `usize`, found `u32`
+
+error[E0277]: cannot divide `usize` by `u32`
+    --> /private/tmp/nix-build-rustpython-0.1.2.drv-0/rustpython-0.1.2-vendor.tar.gz/lexical-core/src/atof/algorithm/math.rs:1260:17
+     |
+1260 |     let div = n / bits;
+     |                 ^ no implementation for `usize / u32`
+     |
+     = help: the trait `Div<u32>` is not implemented for `usize`
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `lexical-core` due to 27 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: build failed
+error: builder for '/nix/store/alk3l6qdfddc8zlwljxmgz9f4rnynx2n-rustpython-0.1.2.drv' failed with exit code 101
+```
