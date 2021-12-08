@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] libepoxy: fix build on darwin
-Date: Wed, 08 Dec 2021 12:35:55 +0000
-Message-ID: <149569.c988774242@nixpkgs.nixlore.dev>
-In-Reply-To: <149569@nixpkgs.nixlore.dev>
-References: <149569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: 94.0.2 -> 95.0
+Date: Wed, 08 Dec 2021 12:40:33 +0000
+Message-ID: <149590.c988777068@nixpkgs.nixlore.dev>
+In-Reply-To: <149590@nixpkgs.nixlore.dev>
+References: <149590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149569#issuecomment-988774242
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149590#issuecomment-988777068
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg says libepoxy fails on `x86_64-darwin`. Could you have a look into that? Should the failure be specific to ofborg, somebody else with access to darwin should review this.
+Builds on aarch64-linux.
