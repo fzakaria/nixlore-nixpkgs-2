@@ -1,42 +1,27 @@
-From: "Adson Cicilioti" <eu@adsonagencia.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] clickgen: run tests with pytestCheckHook
-Date: Wed, 08 Dec 2021 02:39:17 +0000
-Message-ID: <149503.patch.df0c6748909e@nixpkgs.nixlore.dev>
-In-Reply-To: <149503@nixpkgs.nixlore.dev>
-References: <149503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-cadet-pinball: init at unstable-2021-12-02
+Date: Wed, 08 Dec 2021 02:39:59 +0000
+Message-ID: <149501.rc764507462@nixpkgs.nixlore.dev>
+In-Reply-To: <149501.rc764506439@nixpkgs.nixlore.dev>
+References: <149501@nixpkgs.nixlore.dev> <149501.rc764506439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149503/commits/df0c6748909e5aff6bc6e10b33959890259e4a04
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149501#discussion_r764507462
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d91877c3778bdf8223ccd9899cc5f6c7cf13d56)
----
- pkgs/development/python-modules/clickgen/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/games/space-cadet-pinball/default.nix b/pkgs/games/space-cadet-pinball/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    stripRoot = false;
+> +  }).overrideAttrs (old: {
+> +    nativeBuildInputs = old.nativeBuildInputs ++ [ unrar-wrapper ];
+> +  });
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "SpaceCadetPinball";
+> +  version = "389122182e34f9b37d5476b797bb7b7b4d217f51";
 
-diff --git a/pkgs/development/python-modules/clickgen/default.nix b/pkgs/development/python-modules/clickgen/default.nix
-index 141fd4569b52..a85cee778b0b 100644
---- a/pkgs/development/python-modules/clickgen/default.nix
-+++ b/pkgs/development/python-modules/clickgen/default.nix
-@@ -6,6 +6,7 @@
- , libXcursor
- , libpng
- , python
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-@@ -29,9 +30,7 @@ buildPythonPackage rec {
-     install -m644 clickgen/xcursorgen.so $out/${python.sitePackages}/clickgen/xcursorgen.so
-   '';
- 
--  # Tests fail with ${bitmap_error}.
--  # Application works normally if tests are disabled
--  doCheck = false;
-+  checkInputs = [ pytestCheckHook ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/ful1e5/clickgen";
+BTW, commit https://github.com/k4zmu2a/SpaceCadetPinball/commit/de13d4e326b2dfa8e6dfb59815c0a8b9657f942d adds a Linux desktop file and https://github.com/k4zmu2a/SpaceCadetPinball/commit/389122182e34f9b37d5476b797bb7b7b4d217f51 (the current last commit) fixes a typo, so I think they're better commits to pick up.
