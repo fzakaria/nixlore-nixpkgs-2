@@ -1,47 +1,38 @@
-From: "Luiz Ribeiro" <luizribeiro@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] telegraf: 1.20.3 -> 1.20.4
-Date: Wed, 08 Dec 2021 15:14:45 +0000
-Message-ID: <149649.patch.8ac241805db8@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] psi-plus: 1.5.1576 -> 1.5.1582
+Date: Wed, 08 Dec 2021 15:14:46 +0000
+Message-ID: <149649.patch.913a1014a4aa@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/8ac241805db8046b61fb9278fdc80c85bd911908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/913a1014a4aaa6682bf863b56d54c5f01b0e23f9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/telegraf/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../networking/instant-messengers/psi-plus/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
-index d640d956bd38..12b124b78415 100644
---- a/pkgs/servers/monitoring/telegraf/default.nix
-+++ b/pkgs/servers/monitoring/telegraf/default.nix
-@@ -1,8 +1,8 @@
--{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
-+{ lib, buildGo117Module, fetchFromGitHub, nixosTests }:
+diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+index b8ee5182c26b..5344e5204801 100644
+--- a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
++++ b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+@@ -42,13 +42,13 @@ assert enablePsiMedia -> enablePlugins;
  
--buildGoModule rec {
-+buildGo117Module rec {
-   pname = "telegraf";
--  version = "1.20.3";
-+  version = "1.20.4";
+ mkDerivation rec {
+   pname = "psi-plus";
+-  version = "1.5.1576";
++  version = "1.5.1582";
  
-   excludedPackages = "test";
- 
-@@ -12,10 +12,10 @@ buildGoModule rec {
-     owner = "influxdata";
-     repo = "telegraf";
-     rev = "v${version}";
--    sha256 = "sha256-KziXTuj1J3pXJIACiF09En3rRt1BYixj/jAadyaz4ns=";
-+    sha256 = "sha256-AK2KCbwFHeryqdK7iYtKEaP8JYINdX1i42/EHCAGkFk=";
+   src = fetchFromGitHub {
+     owner = "psi-plus";
+     repo = "psi-plus-snapshots";
+     rev = version;
+-    sha256 = "15iqa8hd4p968sp79zsi32g7bhamgg267pk2bxspl646viv91f6g";
++    sha256 = "sha256-ZMJxGxwDuY2fW+W68JiH0X+FpowdAPm70EQ9pHNnrG4=";
    };
  
--  vendorSha256 = "sha256-4L65JT+5GRS7KszuwKdveOlJIrOptPomDuyQ/r434cc=";
-+  vendorSha256 = "sha256-35jcieU/EdJ3d4WfYhwXpDNZRrS+DQsWZYp2EoxpKU4";
-   proxyVendor = true;
- 
-   ldflags = [
+   cmakeFlags = [
