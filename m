@@ -1,67 +1,41 @@
 From: "Adson Cicilioti" <eu@adsonagencia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] bibata-cursors-translucent: unstable-2019-09-13 -> 1.1.1
-Date: Wed, 08 Dec 2021 00:43:18 +0000
-Message-ID: <149496.patch.15e4cefbea5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] clickgen: run tests with pytestCheckHook
+Date: Wed, 08 Dec 2021 00:43:19 +0000
+Message-ID: <149496.patch.2d91877c3778@nixpkgs.nixlore.dev>
 In-Reply-To: <149496@nixpkgs.nixlore.dev>
 References: <149496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149496/commits/15e4cefbea5ead252b4b0145e2b8751a75aa37a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149496/commits/2d91877c3778bdf8223ccd9899cc5f6c7cf13d56
 X-GitHub-Login: AdsonCicilioti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../data/icons/bibata-cursors/translucent.nix | 27 +++++--------------
- 1 file changed, 6 insertions(+), 21 deletions(-)
+ pkgs/development/python-modules/clickgen/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/icons/bibata-cursors/translucent.nix b/pkgs/data/icons/bibata-cursors/translucent.nix
-index d1e2814a8aa3..74d7c4d7c3f9 100644
---- a/pkgs/data/icons/bibata-cursors/translucent.nix
-+++ b/pkgs/data/icons/bibata-cursors/translucent.nix
-@@ -1,31 +1,16 @@
--{ lib, stdenvNoCC, fetchFromGitHub, gnome-themes-extra, inkscape, xcursorgen }:
-+{ lib, stdenv, fetchFromGitHub }:
+diff --git a/pkgs/development/python-modules/clickgen/default.nix b/pkgs/development/python-modules/clickgen/default.nix
+index 141fd4569b52..a85cee778b0b 100644
+--- a/pkgs/development/python-modules/clickgen/default.nix
++++ b/pkgs/development/python-modules/clickgen/default.nix
+@@ -6,6 +6,7 @@
+ , libXcursor
+ , libpng
+ , python
++, pytestCheckHook
+ }:
  
--stdenvNoCC.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "bibata-cursors-translucent";
--  version = "unstable-2019-09-13";
-+  version = "1.1.1";
+ buildPythonPackage rec {
+@@ -29,9 +30,7 @@ buildPythonPackage rec {
+     install -m644 clickgen/xcursorgen.so $out/${python.sitePackages}/clickgen/xcursorgen.so
+   '';
  
-   src = fetchFromGitHub {
-     owner = "Silicasandwhich";
-     repo = "Bibata_Cursor_Translucent";
--    rev = "2eed979d817148817ea6bca15c594809aa9c2cb9";
--    sha256 = "1s688v40xx9jbvfncb4kgfnnxkmknji7igqx7c4q1ly9s7imbd1f";
-+    rev = "v${version}";
-+    sha256 = "1ddnwqkxricnd731blckcxvksbgql8k4pfiz65591p81n5095k8y";
-   };
+-  # Tests fail with ${bitmap_error}.
+-  # Application works normally if tests are disabled
+-  doCheck = false;
++  checkInputs = [ pytestCheckHook ];
  
--  postPatch = ''
--    patchShebangs .
--    substituteInPlace build.sh --replace "gksu " ""
--  '';
--
--  nativeBuildInputs  = [
--    gnome-themes-extra
--    inkscape
--    xcursorgen
--  ];
--
--  buildPhase = ''
--    HOME="$NIX_BUILD_ROOT" ./build.sh
--  '';
--
-   installPhase = ''
-     install -dm 0755 $out/share/icons
-     cp -pr Bibata_* $out/share/icons/
-@@ -36,6 +21,6 @@ stdenvNoCC.mkDerivation rec {
-     homepage = "https://github.com/Silicasandwhich/Bibata_Cursor_Translucent";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ dtzWill ];
-+    maintainers = with maintainers; [ dtzWill AdsonCicilioti ];
-   };
- }
+   meta = with lib; {
+     homepage = "https://github.com/ful1e5/clickgen";
