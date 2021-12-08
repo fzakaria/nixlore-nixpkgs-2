@@ -1,37 +1,38 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] nixos/switch-to-configuration: Restart systemd when system.conf is changed
-Date: Wed, 08 Dec 2021 15:14:20 +0000
-Message-ID: <149649.patch.1f41365cdacf@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] fcitx5-chinese-addons: 5.0.6 -> 5.0.9
+Date: Wed, 08 Dec 2021 15:14:21 +0000
+Message-ID: <149649.patch.192e4796d9d6@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/1f41365cdacf9d101e4b2a54b7f74ad637ce3f72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/192e4796d9d6bfb9b155bcd77bac78809a79261c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/activation/switch-to-configuration.pl | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-index 9bf7a5c0d427..d3e9a97c2120 100644
---- a/nixos/modules/system/activation/switch-to-configuration.pl
-+++ b/nixos/modules/system/activation/switch-to-configuration.pl
-@@ -351,8 +351,14 @@ foreach my $device (keys %$prevSwaps) {
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
+index 3a4a38c6b708..b52d03b7743f 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
+@@ -31,13 +31,13 @@ in
  
- # Should we have systemd re-exec itself?
- my $prevSystemd = abs_path("/proc/1/exe") // "/unknown";
-+my $prevSystemdSystemConfig = abs_path("/etc/systemd/system.conf") // "/unknown";
- my $newSystemd = abs_path("@systemd@/lib/systemd/systemd") or die;
-+my $newSystemdSystemConfig = abs_path("$out/etc/systemd/system.conf") // "/unknown";
-+
- my $restartSystemd = $prevSystemd ne $newSystemd;
-+if ($prevSystemdSystemConfig ne $newSystemdSystemConfig) {
-+    $restartSystemd = 1;
-+}
+ mkDerivation rec {
+   pname = "fcitx5-chinese-addons";
+-  version = "5.0.6";
++  version = "5.0.9";
  
+   src = fetchFromGitHub {
+     owner = "fcitx";
+     repo = "fcitx5-chinese-addons";
+     rev = version;
+-    sha256 = "sha256-+DhXFqUxECGZYHAmEw5cZJQnRHHgvT0nVVqY9DXgWBU=";
++    sha256 = "sha256-GnFIbvbLkL8YkLA3ziS8gBia9juDOkQWRcrXIPJAjLc=";
+   };
  
- sub filterUnits {
+   cmakeFlags = [
