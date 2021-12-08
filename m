@@ -1,36 +1,108 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-esr-91-unwrapped: 91.3.0esr -> 91.4.0esr
-Date: Wed, 08 Dec 2021 16:59:54 +0000
-Message-ID: <149669.patch.bbff3a01d3a6@nixpkgs.nixlore.dev>
-In-Reply-To: <149669@nixpkgs.nixlore.dev>
-References: <149669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pngquant: 2.16.0 -> 2.17.0
+Date: Wed, 08 Dec 2021 17:02:30 +0000
+Message-ID: <149614.c988998196@nixpkgs.nixlore.dev>
+In-Reply-To: <149614@nixpkgs.nixlore.dev>
+References: <149614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149669/commits/bbff3a01d3a66e155940b6f8d7578983f344fb8d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149614#issuecomment-988998196
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8474bbde7480d3e284f6c7c39004610ea6370566)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 149614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 5923a967e720..c9a6a992cda6 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -32,10 +32,10 @@ rec {
- 
-   firefox-esr-91 = common rec {
-     pname = "firefox-esr";
--    version = "91.3.0esr";
-+    version = "91.4.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "7cf6efd165acc134bf576715580c103a2fc10ab928ede4c18f69908c62a04eb0f60affa8ceafd5883b393c31b85cae6821d0ae063c9e78117456d475947deaa9";
-+      sha512 = "781bf62a0e1215cad7d90de7c822978997bfeaf71bde4e7124a732921d130762c6654417c708a299726039d1603ff5e0796106118ad4b2ddef4e9dac84887765";
-     };
- 
-     meta = {
+  4 packages marked as broken and skipped:
+
+- authenticator
+- gnome.gnome-documents
+- libsForQt512.discover
+- libsForQt514.discover
+
+  83 packages built:
+
+- akira-unstable
+- apostrophe
+- appstream-glib
+- banking
+- blanket
+- bottles
+- calls
+- celluloid
+- chatty
+- clapper
+- cozy
+- cpupower-gui
+- drawing
+- empathy (gnome.empathy)
+- feedreader
+- flatpak
+- flatpak-builder
+- fragments
+- germinal
+- gnome-builder
+- gnome-connections
+- gnome-firmware-updater
+- gnome-multi-writer
+- gnome-network-displays
+- gnome-passwordsafe
+- gnome-podcasts
+- gnome-tour
+- gnome.aisleriot
+- gnome.cheese
+- gnome.devhelp
+- gnome.geary
+- gnome.gnome-boxes
+- gnome.gnome-contacts
+- gnome.gnome-control-center (gnome.gnome_control_center)
+- gnome.gnome-dictionary
+- gnome.gnome-klotski
+- gnome.gnome-music
+- gnome.gnome-screenshot
+- gnome.gnome-software
+- gnome.gpaste
+- gnome.lightsoff
+- gnome.polari
+- ibus-engines.hangul
+- image_optim
+- kgx
+- kooha
+- libsForQt5.discover (libsForQt515.discover ,plasma5Packages.discover)
+- lollypop
+- malcontent-ui
+- mousai
+- noto-fonts-emoji
+- ocrmypdf (python39Packages.ocrmypdf)
+- pantheon.appcenter
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.sideload
+- pantheon.switchboard-plug-applications
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- paperless-ng
+- parlatype
+- peek
+- phosh
+- piper
+- pithos
+- pngquant
+- portfolio-filemanager
+- python38Packages.ocrmypdf
+- recapp
+- setzer
+- srain
+- tangram
+- transmission-remote-gtk
+- twitter-color-emoji
+- vala-language-server
+- wike
+- xdg-desktop-portal
+- xdg-desktop-portal-gnome
+- xdg-desktop-portal-gtk
+- zathura
