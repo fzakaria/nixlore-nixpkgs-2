@@ -1,139 +1,59 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/tests/mysql-backup: test multiple mariadb versions
-Date: Wed, 08 Dec 2021 18:05:07 +0000
-Message-ID: <149684.patch.ef5d714f8ce5@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] mariadb: mention multiple release support in release notes
+Date: Wed, 08 Dec 2021 18:05:08 +0000
+Message-ID: <149684.patch.58335362578e@nixpkgs.nixlore.dev>
 In-Reply-To: <149684@nixpkgs.nixlore.dev>
 References: <149684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149684/commits/ef5d714f8ce548716a95ed8cc66cb02851d63189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149684/commits/58335362578e827ea1deb7935d6aafd1c2382aad
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/mysql/mysql-backup.nix | 104 +++++++++++++++++------------
- 1 file changed, 60 insertions(+), 44 deletions(-)
+ .../from_md/release-notes/rl-2205.section.xml       | 13 +++++++++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md   |  5 +++++
+ 2 files changed, 18 insertions(+)
 
-diff --git a/nixos/tests/mysql/mysql-backup.nix b/nixos/tests/mysql/mysql-backup.nix
-index 269fddc66e1d..9335b233327a 100644
---- a/nixos/tests/mysql/mysql-backup.nix
-+++ b/nixos/tests/mysql/mysql-backup.nix
-@@ -1,56 +1,72 @@
--# Test whether mysqlBackup option works
--import ./../make-test-python.nix ({ pkgs, ... } : {
--  name = "mysql-backup";
--  meta = with pkgs.lib.maintainers; {
--    maintainers = [ rvl ];
--  };
-+{
-+  system ? builtins.currentSystem,
-+  config ? {},
-+  pkgs ? import ../../.. { inherit system config; },
-+  lib ? pkgs.lib
-+}:
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 9a7b16b464b2..fc4073c49363 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -534,6 +534,19 @@
+           will now correctly remove those domains during rebuild/renew.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          MariaDB is now offered in several versions, not just the
++          newest one. So if you have a need for running MariaDB 10.4 for
++          example, you can now just set
++          <literal>services.mysql.package = pkgs.mariadb_104;</literal>.
++          In general, it is recommended to run the newest version, to
++          get the newest features, while sticking with an LTS version
++          will most likely provide a more stable experience. Sometimes
++          software is also incompatible with the newest version of
++          MariaDB.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           The option
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 747fcacff10b..dee532e77d4c 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -184,6 +184,11 @@ In addition to numerous new and upgraded packages, this release has the followin
+ - Removing domains from `security.acme.certs._name_.extraDomainNames`
+   will now correctly remove those domains during rebuild/renew.
  
--  nodes = {
--    master = { pkgs, ... }: {
--      services.mysql = {
--        enable = true;
--        initialDatabases = [ { name = "testdb"; schema = ./testdb.sql; } ];
--        package = pkgs.mariadb;
--      };
-+let
-+  inherit (import ./common.nix { inherit pkgs lib; }) mkTestName mariadbPackages;
++- MariaDB is now offered in several versions, not just the newest one.
++  So if you have a need for running MariaDB 10.4 for example, you can now just set `services.mysql.package = pkgs.mariadb_104;`.
++  In general, it is recommended to run the newest version, to get the newest features, while sticking with an LTS version will most likely provide a more stable experience.
++  Sometimes software is also incompatible with the newest version of MariaDB.
 +
-+  makeTest = import ./../make-test-python.nix;
-+
-+  makeBackupTest = {
-+    package,
-+    name ? mkTestName package
-+  }: makeTest {
-+    name = "${name}-backup";
-+    meta = with pkgs.lib.maintainers; {
-+      maintainers = [ rvl ];
-+    };
-+
-+    nodes = {
-+      master = { pkgs, ... }: {
-+        services.mysql = {
-+          inherit package;
-+          enable = true;
-+          initialDatabases = [ { name = "testdb"; schema = ./testdb.sql; } ];
-+        };
- 
--      services.mysqlBackup = {
--        enable = true;
--        databases = [ "doesnotexist" "testdb" ];
-+        services.mysqlBackup = {
-+          enable = true;
-+          databases = [ "doesnotexist" "testdb" ];
-+        };
-       };
-     };
--  };
- 
--  testScript = ''
--    start_all()
-+    testScript = ''
-+      start_all()
- 
--    # Delete backup file that may be left over from a previous test run.
--    # This is not needed on Hydra but useful for repeated local test runs.
--    master.execute("rm -f /var/backup/mysql/testdb.gz")
-+      # Delete backup file that may be left over from a previous test run.
-+      # This is not needed on Hydra but useful for repeated local test runs.
-+      master.execute("rm -f /var/backup/mysql/testdb.gz")
- 
--    # Need to have mysql started so that it can be populated with data.
--    master.wait_for_unit("mysql.service")
-+      # Need to have mysql started so that it can be populated with data.
-+      master.wait_for_unit("mysql.service")
- 
--    # Wait for testdb to be fully populated (5 rows).
--    master.wait_until_succeeds(
--        "mysql -u root -D testdb -N -B -e 'select count(id) from tests' | grep -q 5"
--    )
-+      # Wait for testdb to be fully populated (5 rows).
-+      master.wait_until_succeeds(
-+          "mysql -u root -D testdb -N -B -e 'select count(id) from tests' | grep -q 5"
-+      )
- 
--    # Do a backup and wait for it to start
--    master.start_job("mysql-backup.service")
--    master.wait_for_unit("mysql-backup.service")
-+      # Do a backup and wait for it to start
-+      master.start_job("mysql-backup.service")
-+      master.wait_for_unit("mysql-backup.service")
- 
--    # wait for backup to fail, because of database 'doesnotexist'
--    master.wait_until_fails("systemctl is-active -q mysql-backup.service")
-+      # wait for backup to fail, because of database 'doesnotexist'
-+      master.wait_until_fails("systemctl is-active -q mysql-backup.service")
- 
--    # wait for backup file and check that data appears in backup
--    master.wait_for_file("/var/backup/mysql/testdb.gz")
--    master.succeed(
--        "${pkgs.gzip}/bin/zcat /var/backup/mysql/testdb.gz | grep hello"
--    )
-+      # wait for backup file and check that data appears in backup
-+      master.wait_for_file("/var/backup/mysql/testdb.gz")
-+      master.succeed(
-+          "${pkgs.gzip}/bin/zcat /var/backup/mysql/testdb.gz | grep hello"
-+      )
- 
--    # Check that a failed backup is logged
--    master.succeed(
--        "journalctl -u mysql-backup.service | grep 'fail.*doesnotexist' > /dev/null"
--    )
--  '';
--})
-+      # Check that a failed backup is logged
-+      master.succeed(
-+          "journalctl -u mysql-backup.service | grep 'fail.*doesnotexist' > /dev/null"
-+      )
-+    '';
-+  };
-+in
-+  lib.mapAttrs (_: package: makeBackupTest { inherit package; }) mariadbPackages
+ - The option
+   [programs.ssh.enableAskPassword](#opt-programs.ssh.enableAskPassword) was
+   added, decoupling the setting of `SSH_ASKPASS` from
