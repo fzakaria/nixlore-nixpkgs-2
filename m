@@ -1,41 +1,72 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "Michael Reilly" <OmnipotentEntity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] katago: 1.9.1 -> 1.10.0
-Date: Wed, 08 Dec 2021 17:55:44 +0000
-Message-ID: <149680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] katago: 1.9.1 -> 1.10.0
+Date: Wed, 08 Dec 2021 17:55:45 +0000
+Message-ID: <149680.patch.e66f8b1c3027@nixpkgs.nixlore.dev>
+In-Reply-To: <149680@nixpkgs.nixlore.dev>
+References: <149680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149680/commits/e66f8b1c3027cc46c8d2b6243dfa998e0483fd9e
 X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating to the latest version of the program, bumping default CUDA version as well.  TODO: New TensorRT engine is available, but not exposed by this PR.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149680
-base-commit: 0541c7a3e5a7a385981b2c07860c6bf96c16e44a
+ pkgs/games/katago/default.nix   | 16 ++++++----------
+ pkgs/top-level/all-packages.nix |  4 ++--
+ 2 files changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
+index fb08ef44710e..abfeca69e82d 100644
+--- a/pkgs/games/katago/default.nix
++++ b/pkgs/games/katago/default.nix
+@@ -1,5 +1,4 @@
+ { stdenv
+-, gcc8Stdenv
+ , boost
+ , cmake
+ , cudatoolkit
+@@ -26,21 +25,18 @@
+ assert !enableGPU -> (
+   !enableCuda);
+ 
+-let
+-  env = if enableCuda
+-    then gcc8Stdenv
+-    else stdenv;
+-
+-in env.mkDerivation rec {
++# N.b. older versions of cuda toolkit (e.g. 10) do not support newer versions
++# of gcc.  If you need to use cuda10, please override stdenv with gcc8Stdenv
++stdenv.mkDerivation rec {
+   pname = "katago";
+-  version = "1.9.1";
+-  githash = "c3220a5a404af835792c476f3f24904e4b799444";
++  version = "1.10.0";
++  githash = "ff49d04ad6bcfa056c63492439a41e2f3bce0847";
+ 
+   src = fetchFromGitHub {
+     owner = "lightvector";
+     repo = "katago";
+     rev = "v${version}";
+-    sha256 = "sha256-sAtPOqGe6fZ9mAtLdp80fTALXVkP9WdWQU2iTFGXe24=";
++    sha256 = "sha256-ZLJNNjZ5RdOktWDp88d/ItpokANl2EJ0Gbt9oMGm1Og=";
+   };
+ 
+   fakegit = writeShellScriptBin "git" "echo ${githash}";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c78cc966d243..fb2308fa7f6b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30335,8 +30335,8 @@ with pkgs;
+ 
+   katagoWithCuda = katago.override {
+     enableCuda = true;
+-    cudnn = cudnn_cudatoolkit_10_2;
+-    cudatoolkit = cudatoolkit_10_2;
++    cudnn = cudnn_cudatoolkit_11;
++    cudatoolkit = cudatoolkit_11;
+   };
+ 
+   katagoCPU = katago.override {
