@@ -1,50 +1,40 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] promscale: 0.6.2 -> 0.7.1
-Date: Wed, 08 Dec 2021 13:44:06 +0000
-Message-ID: <149609.rc764877849@nixpkgs.nixlore.dev>
-In-Reply-To: <149609.rc764845674@nixpkgs.nixlore.dev>
-References: <149609@nixpkgs.nixlore.dev> <149609.rc764845674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/wsdd: fix test
+Date: Wed, 08 Dec 2021 13:45:58 +0000
+Message-ID: <149628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149609#discussion_r764877849
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149628
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/promscale/default.nix b/pkgs/servers/monitoring/prometheus/promscale/default.nix
-> @@ -29,6 +29,10 @@ buildGoModule rec {
->      fi
->    '';
->  
-> +  patches = [
-> +    ./0001-remove-jaeger-test-dep.patch
-> +  ];
-> +
+###### Motivation for this change
+Fix test sript after upgrade to wsdd v0.7.0
 
-```
---- a/pkgs/servers/monitoring/prometheus/promscale/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/promscale/default.nix
-@@ -14,6 +14,10 @@ buildGoModule rec {
-     sha256 = "sha256-OMDl8RGFOMW+KNX2tNHusJY/6gLZxuWCI3c0E/oqrfE=";
-   };
+###### Things done
 
-+  patches = [
-+    ./0001-remove-jaeger-test-dep.patch
-+  ];
-+
-   vendorSha256 = "sha256-IwHngKiQ+TangEj5PcdiGoLxQJrt/Y3EtbSYZYmfUOE=";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-   ldflags = [ "-s" "-w" "-X github.com/timescale/promscale/pkg/version.Version=${version}" "-X github.com/timescale/promscale/pkg/version.CommitHash=${src.rev}" ];
-@@ -29,10 +33,6 @@ buildGoModule rec {
-     fi
-   '';
-
--  patches = [
--    ./0001-remove-jaeger-test-dep.patch
--  ];
--
-   meta = with lib; {
-     description = "An open-source analytical platform for Prometheus metrics";
-     homepage = "https://github.com/timescale/promscale";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149628
+base-commit: 8c8a1a2e9f7cfe4eab6a8ab75f678f05ed9da1ff
