@@ -1,21 +1,18 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/72] haskell.compiler.*: prefix PATH with runtimeDeps
-Date: Wed, 08 Dec 2021 09:02:21 +0000
-Message-ID: <149568.patch.b48a21c747d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/72] haskell.compiler.*: use `isScript` over grepping for `#!`
+Date: Wed, 08 Dec 2021 09:02:22 +0000
+Message-ID: <149568.patch.6fcb0f89bc8f@nixpkgs.nixlore.dev>
 In-Reply-To: <149568@nixpkgs.nixlore.dev>
 References: <149568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/b48a21c747d8f9710cc2e15e66017d62eb498842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149568/commits/6fcb0f89bc8f40a911d8bfe9dc5e306368b639fb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will prevent freak accidents where the wrong tools are used because
-they are in PATH by chance.
-
-(cherry picked from commit 035f20bc6bf809c7be9bb5b6d4dd19b0a2df9d17)
+(cherry picked from commit a7c564596e195cf9aa46ad2762f78e4d9cc9789b)
 ---
  pkgs/development/compilers/ghc/8.10.7.nix | 6 +++---
  pkgs/development/compilers/ghc/8.8.4.nix  | 6 +++---
@@ -25,137 +22,87 @@ they are in PATH by chance.
  5 files changed, 15 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index f0c57f7fae8b..9cf459f45167 100644
+index 9cf459f45167..78c0652d922f 100644
 --- a/pkgs/development/compilers/ghc/8.10.7.nix
 +++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -134,7 +134,7 @@ let
+@@ -323,9 +323,9 @@ stdenv.mkDerivation (rec {
  
-   runtimeDeps = [
-     targetPackages.stdenv.cc.bintools
--    coreutils
-+    coreutils # for cat
-   ]
-   # On darwin, we need unwrapped bintools as well (for otool)
-   ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-@@ -321,11 +321,11 @@ stdenv.mkDerivation (rec {
-     # Install the bash completion file.
-     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
- 
--    # Patch scripts to include "readelf" and "cat" in $PATH.
-+    # Patch scripts to include runtime dependencies in $PATH.
+     # Patch scripts to include runtime dependencies in $PATH.
      for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
+-      test ! -h $i || continue
+-      egrep --quiet '^#!' <(head -n 1 $i) || continue
+-      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
++      test ! -h "$i" || continue
++      isScript "$i" || continue
++      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
      done
    '';
  
 diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
-index e0f6c84637b2..069657808a35 100644
+index 069657808a35..eb41305515d2 100644
 --- a/pkgs/development/compilers/ghc/8.8.4.nix
 +++ b/pkgs/development/compilers/ghc/8.8.4.nix
-@@ -142,7 +142,7 @@ let
+@@ -322,9 +322,9 @@ stdenv.mkDerivation (rec {
  
-   runtimeDeps = [
-     targetPackages.stdenv.cc.bintools
--    coreutils
-+    coreutils # for cat
-   ]
-   # On darwin, we need unwrapped bintools as well (for otool)
-   ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-@@ -320,11 +320,11 @@ stdenv.mkDerivation (rec {
-     # Install the bash completion file.
-     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
- 
--    # Patch scripts to include "readelf" and "cat" in $PATH.
-+    # Patch scripts to include runtime dependencies in $PATH.
+     # Patch scripts to include runtime dependencies in $PATH.
      for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
+-      test ! -h $i || continue
+-      egrep --quiet '^#!' <(head -n 1 $i) || continue
+-      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
++      test ! -h "$i" || continue
++      isScript "$i" || continue
++      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
      done
    '';
  
 diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
-index 005333a8d83e..3f2ea4dedca5 100644
+index 3f2ea4dedca5..e986d72ad447 100644
 --- a/pkgs/development/compilers/ghc/9.0.1.nix
 +++ b/pkgs/development/compilers/ghc/9.0.1.nix
-@@ -129,7 +129,7 @@ let
+@@ -288,9 +288,9 @@ stdenv.mkDerivation (rec {
  
-   runtimeDeps = [
-     targetPackages.stdenv.cc.bintools
--    coreutils
-+    coreutils # for cat
-   ]
-   # On darwin, we need unwrapped bintools as well (for otool)
-   ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-@@ -286,11 +286,11 @@ stdenv.mkDerivation (rec {
-     # Install the bash completion file.
-     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
- 
--    # Patch scripts to include "readelf" and "cat" in $PATH.
-+    # Patch scripts to include runtime dependencies in $PATH.
+     # Patch scripts to include runtime dependencies in $PATH.
      for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
+-      test ! -h $i || continue
+-      egrep --quiet '^#!' <(head -n 1 $i) || continue
+-      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
++      test ! -h "$i" || continue
++      isScript "$i" || continue
++      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
      done
    '';
  
 diff --git a/pkgs/development/compilers/ghc/9.2.1.nix b/pkgs/development/compilers/ghc/9.2.1.nix
-index 2ebbdc63ac93..d1c69e5c4633 100644
+index d1c69e5c4633..4597ace92ff3 100644
 --- a/pkgs/development/compilers/ghc/9.2.1.nix
 +++ b/pkgs/development/compilers/ghc/9.2.1.nix
-@@ -128,7 +128,7 @@ let
+@@ -291,9 +291,9 @@ stdenv.mkDerivation (rec {
  
-   runtimeDeps = [
-     targetPackages.stdenv.cc.bintools
--    coreutils
-+    coreutils # for cat
-   ]
-   # On darwin, we need unwrapped bintools as well (for otool)
-   ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-@@ -289,11 +289,11 @@ stdenv.mkDerivation (rec {
-     # Install the bash completion file.
-     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
- 
--    # Patch scripts to include "readelf" and "cat" in $PATH.
-+    # Patch scripts to include runtime dependencies in $PATH.
+     # Patch scripts to include runtime dependencies in $PATH.
      for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
+-      test ! -h $i || continue
+-      egrep --quiet '^#!' <(head -n 1 $i) || continue
+-      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
++      test ! -h "$i" || continue
++      isScript "$i" || continue
++      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
      done
    '';
  
 diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index f50b3b76e15d..50bd9527093b 100644
+index 50bd9527093b..77809bcf456b 100644
 --- a/pkgs/development/compilers/ghc/head.nix
 +++ b/pkgs/development/compilers/ghc/head.nix
-@@ -142,7 +142,7 @@ let
+@@ -311,9 +311,9 @@ stdenv.mkDerivation (rec {
  
-   runtimeDeps = [
-     targetPackages.stdenv.cc.bintools
--    coreutils
-+    coreutils # for cat
-   ]
-   # On darwin, we need unwrapped bintools as well (for otool)
-   ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-@@ -309,11 +309,11 @@ stdenv.mkDerivation (rec {
-     # Install the bash completion file.
-     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
- 
--    # Patch scripts to include "readelf" and "cat" in $PATH.
-+    # Patch scripts to include runtime dependencies in $PATH.
+     # Patch scripts to include runtime dependencies in $PATH.
      for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-+      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
+-      test ! -h $i || continue
+-      egrep --quiet '^#!' <(head -n 1 $i) || continue
+-      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' $i
++      test ! -h "$i" || continue
++      isScript "$i" || continue
++      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
      done
    '';
  
