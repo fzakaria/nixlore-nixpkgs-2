@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib-networking: 2.70.0 -> 2.70.1
-Date: Wed, 08 Dec 2021 15:52:40 +0000
-Message-ID: <149552.merged.1638978760@nixpkgs.nixlore.dev>
-In-Reply-To: <149552@nixpkgs.nixlore.dev>
-References: <149552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oatpp: 1.2.5 -> 1.3.0
+Date: Wed, 08 Dec 2021 15:55:06 +0000
+Message-ID: <149429.r826616701@nixpkgs.nixlore.dev>
+In-Reply-To: <149429@nixpkgs.nixlore.dev>
+References: <149429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149552
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149429#pullrequestreview-826616701
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2f25fe1a47ec0d50cb4eb351d51984df1e739c8c.
+Approved.
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
