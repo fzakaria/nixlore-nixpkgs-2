@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "David Knaack" <davidkna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] phoronix-test-suite: 10.2.2 -> 10.6.1
-Date: Wed, 08 Dec 2021 15:15:09 +0000
-Message-ID: <149649.patch.713096b52016@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] nixos/snapraid: fix evaluation
+Date: Wed, 08 Dec 2021 15:15:10 +0000
+Message-ID: <149649.patch.28db2a481da0@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/713096b520169c4031552161db46c6fda1a99042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/28db2a481da0c4372293a9909f3c508ab59d6cbb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use string concatenation operator (`+`) instead of incorrect list concatenation operator (`++`)
 ---
- pkgs/tools/misc/phoronix-test-suite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/tasks/snapraid.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/phoronix-test-suite/default.nix b/pkgs/tools/misc/phoronix-test-suite/default.nix
-index f0f20d4b3a7b..e0375e2349e3 100644
---- a/pkgs/tools/misc/phoronix-test-suite/default.nix
-+++ b/pkgs/tools/misc/phoronix-test-suite/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/nixos/modules/tasks/snapraid.nix b/nixos/modules/tasks/snapraid.nix
+index ff956f306709..c8dde5b48993 100644
+--- a/nixos/modules/tasks/snapraid.nix
++++ b/nixos/modules/tasks/snapraid.nix
+@@ -207,7 +207,7 @@ in
+             SystemCallArchitectures = "native";
+             SystemCallFilter = "@system-service";
+             SystemCallErrorNumber = "EPERM";
+-            CapabilityBoundingSet = "CAP_DAC_OVERRIDE" ++
++            CapabilityBoundingSet = "CAP_DAC_OVERRIDE" +
+               lib.optionalString cfg.touchBeforeSync " CAP_FOWNER";
  
- stdenv.mkDerivation rec {
-   pname = "phoronix-test-suite";
--  version = "10.2.2";
-+  version = "10.6.1";
- 
-   src = fetchurl {
-     url = "https://phoronix-test-suite.com/releases/${pname}-${version}.tar.gz";
--    sha256 = "sha256-g5hUmsn01Msopxzmi/G4LcZISXMD2wFqreaHMkFzF1Y=";
-+    sha256 = "sha256-ixDMd9/tO793yVvIE60n5gytfDAmcuA631/ZON9v6LA=";
-   };
- 
-   buildInputs = [ php ];
+             ProtectSystem = "strict";
