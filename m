@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] broot: 1.7.3 -> 1.7.4
-Date: Wed, 08 Dec 2021 09:02:23 +0000
-Message-ID: <148427.merged.1638954143@nixpkgs.nixlore.dev>
-In-Reply-To: <148427@nixpkgs.nixlore.dev>
-References: <148427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iso8601: 0.1.16 -> 1.0.2
+Date: Wed, 08 Dec 2021 09:40:41 +0000
+Message-ID: <148397.merged.1638956441@nixpkgs.nixlore.dev>
+In-Reply-To: <148397@nixpkgs.nixlore.dev>
+References: <148397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148427
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148397
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e25d9ef7b969464a69a0572dce361d64712efba6.
+Merged into staging as 88bad2f6856cf8aab2512b15f0b9db811e0689fa.
