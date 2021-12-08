@@ -1,41 +1,40 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] scribusUnstable: fix build with latest poppler
-Date: Wed, 08 Dec 2021 09:04:13 +0000
-Message-ID: <149570.patch.46c427535a72@nixpkgs.nixlore.dev>
-In-Reply-To: <149570@nixpkgs.nixlore.dev>
-References: <149570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [21.05] python3Packages.django_2: 2.2.24 -> 2.2.25; python3Packages.django_3: 3.2.5 -> 3.2.10
+Date: Wed, 08 Dec 2021 09:05:54 +0000
+Message-ID: <149571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149570/commits/46c427535a72a3bcd32c2e9ff0eafc0e9e399996
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149571
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Poppler 22.01.0 requires std=c++17:
+###### Motivation for this change
+Backport Django updates up to #149328
 
-https://gitlab.freedesktop.org/poppler/poppler/-/merge_requests/1027
+###### Things done
 
-It will be enforced in next release:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-https://github.com/scribusproject/scribus/commit/0b1abeff0891b0907cdccb4ae965541b24b611f8
 ---
- pkgs/applications/office/scribus/unstable.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/applications/office/scribus/unstable.nix b/pkgs/applications/office/scribus/unstable.nix
-index 6aed41d7f9af..21adb90cab9e 100644
---- a/pkgs/applications/office/scribus/unstable.nix
-+++ b/pkgs/applications/office/scribus/unstable.nix
-@@ -83,6 +83,11 @@ mkDerivation rec {
-     qttools
-   ];
- 
-+  cmakeFlags = [
-+    # poppler uses std::optional
-+    "-DWANT_CPP17=ON"
-+  ];
-+
-   meta = with lib; {
-     maintainers = with maintainers; [
-       erictapen
+GitHub: https://github.com/NixOS/nixpkgs/pull/149571
+base-commit: 6b71e17dc67eeb83f39159260b004bf90f2e9468
