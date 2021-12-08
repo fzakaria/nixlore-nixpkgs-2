@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to build gcc9.4 due to signal 11 (Segmentation fault)
-Date: Wed, 08 Dec 2021 07:38:20 +0000
-Message-ID: <148391.c988570500@nixpkgs.nixlore.dev>
-In-Reply-To: <148391@nixpkgs.nixlore.dev>
-References: <148391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.potentials: 0.3.1 -> 0.3.2
+Date: Wed, 08 Dec 2021 07:38:33 +0000
+Message-ID: <148337.r826093637@nixpkgs.nixlore.dev>
+In-Reply-To: <148337@nixpkgs.nixlore.dev>
+References: <148337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148391#issuecomment-988570500
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148337#pullrequestreview-826093637
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/failed-to-build-bootstrap-stage0-stdenv-linux-drv-due-to-signal-11-segmentation-fault/16485/1
+LGTM
+
+Result of nixpkgs-review pr 148337 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+
+- python38Packages.atomman
+- python38Packages.potentials
+- python39Packages.atomman
+- python39Packages.potentials
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
