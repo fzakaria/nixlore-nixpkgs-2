@@ -1,39 +1,60 @@
-From: "heph2" <heph2@users.noreply.github.com>
+From: "Heph" <srht@mrkeebs.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nfstream: init at 6.3.5
-Date: Wed, 08 Dec 2021 11:22:56 +0000
-Message-ID: <149603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nfstream: init at 6.3.5
+Date: Wed, 08 Dec 2021 11:22:57 +0000
+Message-ID: <149603.patch.4151fe09dbb8@nixpkgs.nixlore.dev>
+In-Reply-To: <149603@nixpkgs.nixlore.dev>
+References: <149603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149603/commits/4151fe09dbb853b572c8cc98970d71a67eda0d27
 X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149603
-base-commit: 665a52cf130dd1ea2e5116e639e6308d9ff59647
+ .../python-modules/nfstream/default.nix       | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nfstream/default.nix
+
+diff --git a/pkgs/development/python-modules/nfstream/default.nix b/pkgs/development/python-modules/nfstream/default.nix
+new file mode 100644
+index 000000000000..6faba75f3c3c
+--- /dev/null
++++ b/pkgs/development/python-modules/nfstream/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, buildPythonApplication
++, psutil
++, numpy
++, dpkt
++, cffi
++, pandas
++}:
++
++buildPythonApplication rec {
++  pname = "nfstream";
++  version = "6.3.5";
++  format = "wheel";
++
++  src = fetchPypi {
++    inherit pname version;
++    format = "wheel";
++    sha256 = "1wqcz4vavay56gf8nn55s67wp61rmyw8s1mzki3b3zbbzwl1zbvy";
++    abi = "cp39";
++    python = "cp39";
++    platform = "manylinux1_x86_64";
++  };
++
++  propagatedBuildInputs = [ psutil numpy dpkt cffi pandas ];
++
++  meta = with lib; {
++    description = "Python Framework for network data analytics";
++    homepage = "https://github.com/nfstream/nfstream";
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ heph2 ];
++  };
++}
++
