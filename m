@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] do-agent: 3.11.0 -> 3.12.0
-Date: Wed, 08 Dec 2021 15:13:45 +0000
-Message-ID: <149649.patch.363c5a075900@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] doctl: 1.65.0 -> 1.67.0
+Date: Wed, 08 Dec 2021 15:13:46 +0000
+Message-ID: <149649.patch.c14ea0f18094@nixpkgs.nixlore.dev>
 In-Reply-To: <149649@nixpkgs.nixlore.dev>
 References: <149649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/363c5a0759006dd17cd69667745e97cbba15984d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149649/commits/c14ea0f1809495d63576ad5307881cd4fdfe675f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/do-agent/default.nix | 4 ++--
+ pkgs/development/tools/doctl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/do-agent/default.nix b/pkgs/servers/monitoring/do-agent/default.nix
-index b3da1a56049b..05e7654bf549 100644
---- a/pkgs/servers/monitoring/do-agent/default.nix
-+++ b/pkgs/servers/monitoring/do-agent/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
+index 2f91257801a9..6405c042a220 100644
+--- a/pkgs/development/tools/doctl/default.nix
++++ b/pkgs/development/tools/doctl/default.nix
+@@ -2,7 +2,7 @@
  
  buildGoModule rec {
-   pname = "do-agent";
--  version = "3.11.0";
-+  version = "3.12.0";
+   pname = "doctl";
+-  version = "1.65.0";
++  version = "1.67.0";
  
-   src = fetchFromGitHub {
+   vendorSha256 = null;
+ 
+@@ -31,7 +31,7 @@ buildGoModule rec {
      owner = "digitalocean";
-     repo = "do-agent";
-     rev = version;
--    sha256 = "sha256-Up7HBG6h24XIjBRvQYZpuB5lWXYTipQql9loykwwd1k=";
-+    sha256 = "sha256-9xbtZeufDhci3yTsxAcPcYtnEhOg9k/K8a44SXXiAY0=";
+     repo = "doctl";
+     rev = "v${version}";
+-    sha256 = "sha256-Fd3Zp4mXrYAdINJu/kbBCputAkHrG3MVpTOPitcd0hk=";
++    sha256 = "sha256-xtOgc52mn3e/Kiz6GVK8RLQkoJW9Kpv0GvGXXgrCdpc=";
    };
  
-   ldflags = [
+   meta = with lib; {
