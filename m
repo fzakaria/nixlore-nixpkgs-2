@@ -1,17 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] direnv: 2.28.0 -> 2.29.0
-Date: Wed, 08 Dec 2021 22:48:06 +0000
-Message-ID: <149735.r827035597@nixpkgs.nixlore.dev>
-In-Reply-To: <149735@nixpkgs.nixlore.dev>
-References: <149735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: Make coding conventions use pname/version
+Date: Wed, 08 Dec 2021 22:49:32 +0000
+Message-ID: <149667.c989290313@nixpkgs.nixlore.dev>
+In-Reply-To: <149667@nixpkgs.nixlore.dev>
+References: <149667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149735#pullrequestreview-827035597
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149667#issuecomment-989290313
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>
+There is a lot of discussion in https://github.com/NixOS/rfcs/pull/107 that is probably relevant for this.
