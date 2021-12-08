@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: 2021.2.3 -> 2021.3
-Date: Wed, 08 Dec 2021 00:38:22 +0000
-Message-ID: <149463.c988380617@nixpkgs.nixlore.dev>
-In-Reply-To: <149463@nixpkgs.nixlore.dev>
-References: <149463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: 6.4 -> 6.5.1
+Date: Wed, 08 Dec 2021 00:39:04 +0000
+Message-ID: <149359.merged.1638923944@nixpkgs.nixlore.dev>
+In-Reply-To: <149359@nixpkgs.nixlore.dev>
+References: <149359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149463#issuecomment-988380617
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149359
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#148825
+Merged into master as 472ef21512256abb3c9ea81c5c8517904c04b221.
