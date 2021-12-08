@@ -1,186 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ppx_custom_printf: 0.14.1 -> 0.15
-Date: Wed, 08 Dec 2021 20:39:47 +0000
-Message-ID: <149709.patch.3fd49c1589ae@nixpkgs.nixlore.dev>
-In-Reply-To: <149709@nixpkgs.nixlore.dev>
-References: <149709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opam: 2.1.1 -> 2.1.2
+Date: Wed, 08 Dec 2021 20:44:57 +0000
+Message-ID: <149710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149709/commits/3fd49c1589ae93f8120c63df30e73d6da4963fa5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149710
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/janestreet/0.14.nix         | 38 +++++++++----------
- 1 file changed, 19 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.14.nix b/pkgs/development/ocaml-modules/janestreet/0.14.nix
-index d22a87a92f3f..6d0e136b7415 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.14.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.14.nix
-@@ -11,7 +11,7 @@ with self;
- 
-   accessor = janePackage {
-     pname = "accessor";
--    version = "0.14.1";
-+    version = "0.15";
-     minimumOCamlVersion = "4.09";
-     hash = "0wm2081kzd5zsqs516cn3f975bnnmnyynv8fa818gmfa65i6mxm8";
-     meta.description = "A library that makes it nicer to work with nested functional data structures";
-@@ -20,7 +20,7 @@ with self;
- 
-   accessor_async = janePackage {
-     pname = "accessor_async";
--    version = "0.14.1";
-+    version = "0.15";
-     minimumOCamlVersion = "4.09";
-     hash = "1193hzvlzm7vcl9p67fs8al2pvkw9n2wz009m2l3lp35mrx8aq1w";
-     meta.description = "Accessors for Async types, for use with the Accessor library";
-@@ -29,7 +29,7 @@ with self;
- 
-   accessor_base = janePackage {
-     pname = "accessor_base";
--    version = "0.14.1";
-+    version = "0.15";
-     minimumOCamlVersion = "4.09";
-     hash = "1xjbvvijkyw4dlys47x4896y3kqm2zn0yg60cqrp57i2dwxg0nsj";
-     meta.description = "Accessors for Base types, for use with the Accessor library";
-@@ -39,7 +39,7 @@ with self;
-   accessor_core = janePackage {
-     minimumOCamlVersion = "4.09";
-     pname = "accessor_core";
--    version = "0.14.1";
-+    version = "0.15";
-     hash = "1cdkv34m6czhacivpbb2sasj83fgcid6gnqk30ig9i84z8nh2gw2";
-     meta.description = "Accessors for Core types, for use with the Accessor library";
-     meta.broken = true; # Not compatible with ppxlib ≥ 0.23
-@@ -147,7 +147,7 @@ with self;
- 
-   base = janePackage {
-     pname = "base";
--    version = "0.14.1";
-+    version = "0.15";
-     hash = "1hizjxmiqlj2zzkwplzjamw9rbnl0kh44sxgjpzdij99qnfkzylf";
-     minimumOCamlVersion = "4.07";
-     meta.description = "Full standard library replacement for OCaml";
-@@ -166,7 +166,7 @@ with self;
- 
-   base_quickcheck = janePackage {
-     pname = "base_quickcheck";
--    version = "0.14.1";
-+    version = "0.15";
-     hash = "0apq3d9xb0zdaqsl4cjk5skyig57ff1plndb2mh0nn3czvfhifxs";
-     minimumOCamlVersion = "4.04.2";
-     meta.description = "Randomized testing framework, designed for compatibility with Base";
-@@ -207,7 +207,7 @@ with self;
- 
-   core = janePackage {
-     pname = "core";
--    version = "0.14.1";
-+    version = "0.15";
-     hash = "1isrcl07nkmdm6akqsqs9z8s6zvva2lvg47kaagy7gsbyszrqb82";
-     meta.description = "System-independent part of Core";
-     buildInputs = [ jst-config ];
-@@ -231,7 +231,7 @@ with self;
- 
-   core_kernel = janePackage {
-     pname = "core_kernel";
--    version = "0.14.1";
-+    version = "0.15";
-     hash = "0pikg4ln6177gbs0jfix7xj50zlcm7058h64lxnd7wspnj7mq8sd";
-     meta.description = "System-independent part of Core";
-     buildInputs = [ jst-config ];
-@@ -291,7 +291,7 @@ with self;
- 
-   higher_kinded = janePackage {
-     pname = "higher_kinded";
--    version = "0.14.1";
-+    version = "0.15";
-     minimumOCamlVersion = "4.09";
-     hash = "05jvxgqsx3j2v8rqpd91ah76dgc1q2dz38kjklmx0vms4r4gvlsx";
-     meta.description = "A library with an encoding of higher kinded types in OCaml";
-@@ -352,7 +352,7 @@ with self;
- 
-   parsexp = janePackage {
-     pname = "parsexp";
--    version = "0.14.1";
-+    version = "0.15";
-     hash = "1nr0ncb8l2mkk8pqzknr7fsqw5kpz8y102kyv5bc0x7c36v0d4zy";
-     minimumOCamlVersion = "4.04.2";
-     meta.description = "S-expression parsing library";
-@@ -401,7 +401,7 @@ with self;
- 
-   ppx_bench = janePackage {
-     pname = "ppx_bench";
--    version = "0.14.1";
-+    version = "0.15";
-     hash = "12r7jgqgpb4i4cry3rgyl2nmxcscs5w7mmk06diz7i49r27p96im";
-     minimumOCamlVersion = "4.04.2";
-     meta.description = "Syntax extension for writing in-line benchmarks in ocaml code";
-@@ -436,8 +436,8 @@ with self;
- 
-   ppx_custom_printf = janePackage {
-     pname = "ppx_custom_printf";
--    version = "0.14.1";
--    hash = "0c1m65kn27zvwmfwy7kk46ga76yw2a3ik9jygpy1b6nn6pi026w9";
-+    version = "0.15";
-+    hash = "sha256-J6ZrKLZCT10VUoua+95aYbaKJWjjobDupnXS93616Po=";
-     minimumOCamlVersion = "4.04.2";
-     meta.description = "Printf-style format-strings for user-defined string conversion";
-     propagatedBuildInputs = [ ppx_sexp_conv ];
-@@ -453,7 +453,7 @@ with self;
- 
-   ppx_expect = janePackage {
-     pname = "ppx_expect";
--    version = "0.14.1";
-+    version = "0.15";
-     hash = "0vbbnjrzpyk5p0js21lafr6fcp2wqka89p1876rdf472cmg0l7fv";
-     minimumOCamlVersion = "4.04.2";
-     meta.description = "Cram like framework for OCaml";
-@@ -497,7 +497,7 @@ with self;
- 
-   ppx_inline_test = janePackage {
-     pname = "ppx_inline_test";
--    version = "0.14.1";
-+    version = "0.15";
-     hash = "1ajdna1m9l1l3nfigyy33zkfa3yarfr6s086jdw2pcfwlq1fhhl4";
-     minimumOCamlVersion = "4.04.2";
-     meta.description = "Syntax extension for writing in-line tests in ocaml code";
-@@ -515,7 +515,7 @@ with self;
- 
-   ppx_js_style = janePackage {
-     pname = "ppx_js_style";
--    version = "0.14.1";
-+    version = "0.15";
-     hash = "16ax6ww9h36xyn9acbm8zxv0ajs344sm37lgj2zd2bvgsqv24kxj";
-     minimumOCamlVersion = "4.04.2";
-     meta.description = "Code style checker for Jane Street Packages";
-@@ -602,7 +602,7 @@ with self;
- 
-   ppx_sexp_message = janePackage {
-     pname = "ppx_sexp_message";
--    version = "0.14.1";
-+    version = "0.15";
-     hash = "1lvsr0d68kakih1ll33hy6dxbjkly6lmky4q6z0h0hrcbd6z48k4";
-     minimumOCamlVersion = "4.04.2";
-     meta.description = "A ppx rewriter for easy construction of s-expressions";
-@@ -619,7 +619,7 @@ with self;
- 
-   ppx_stable = janePackage {
-     pname = "ppx_stable";
--    version = "0.14.1";
-+    version = "0.15";
-     hash = "1sp1kn23qr0pfypa4ilvhqq5y11y13xpfygfl582ra9kik5xqfa1";
-     minimumOCamlVersion = "4.04.2";
-     meta.description = "Stable types conversions generator";
-@@ -628,7 +628,7 @@ with self;
- 
-   ppx_string = janePackage {
-     pname = "ppx_string";
--    version = "0.14.1";
-+    version = "0.15";
-     minimumOCamlVersion = "4.04.2";
-     hash = "0a8khmg0y32kyn3q6idwgh0d6d1s6ms1w75gj3dzng0v7y4h6jx4";
-     meta.description = "Ppx extension for string interpolation";
+###### Motivation for this change
+
+https://github.com/ocaml/opam/releases/tag/2.1.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149710
+base-commit: e3d4cf2414b510d9ca3dbcb8b99999c3e60d7fb0
