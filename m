@@ -1,120 +1,95 @@
 From: "Guillaume Maudoux" <guillaume.maudoux@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/25] fixup line wrapping
-Date: Wed, 08 Dec 2021 22:09:36 +0000
-Message-ID: <149731.patch.2335297d25d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/25] autoPatchelfHook: Improve compatibility with bash version
+Date: Wed, 08 Dec 2021 22:09:37 +0000
+Message-ID: <149731.patch.03b9396c483c@nixpkgs.nixlore.dev>
 In-Reply-To: <149731@nixpkgs.nixlore.dev>
 References: <149731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731/commits/2335297d25d7fe95786787dd4b8af5030ee51a62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731/commits/03b9396c483c086fda0ba74a2c68dfa40083912b
 X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/auto-patchelf-py.sh           |  9 +-------
- .../setup-hooks/auto-patchelf.py              | 23 +++++++++----------
- pkgs/top-level/all-packages.nix               |  8 +++----
- 3 files changed, 16 insertions(+), 24 deletions(-)
+ .../setup-hooks/auto-patchelf-py.sh           | 14 +++++------
+ .../setup-hooks/auto-patchelf.py              | 23 ++++++++++++++++---
+ 2 files changed, 27 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/build-support/setup-hooks/auto-patchelf-py.sh b/pkgs/build-support/setup-hooks/auto-patchelf-py.sh
-index 8911f92a5de5..59bb540891f4 100644
+index 59bb540891f4..ac5ab341613e 100644
 --- a/pkgs/build-support/setup-hooks/auto-patchelf-py.sh
 +++ b/pkgs/build-support/setup-hooks/auto-patchelf-py.sh
-@@ -71,14 +71,7 @@ autoPatchelf() {
- # So what we do here is basically run in postFixup and emulate the same
- # behaviour as fixupOutputHooks because the setup hook for patchelf is run in
- # fixupOutput and the postFixup hook runs later.
--
--# The following could work (disabling patchelf rpath compression makes sense,
--# as we overwrite it ourselves for all the binaries).
--# BUT, changing phases breaks tools that rely on having a properly functioning
--# install after the fixupPhase.
--export dontPatchELF=1
--#fixupOutputHooks+=('autoPatchelf')
--
-+#
- # shellcheck disable=SC2016
- # (Expressions don't expand in single quotes, use double quotes for that.)
- postFixupHooks+=('
+@@ -51,13 +51,13 @@ autoPatchelf() {
+         esac
+     done
+ 
+-    @pythonInterpreter@ @py_script@                         \
+-        ${norecurse:+--no-recurse}                           \
+-        ${autoPatchelfIgnoreMissingDeps:+--ignore-missing}  \
+-        --paths "$@"                                        \
+-        --libs "${autoPatchelfLibs[@]}"                     \
+-               "${extraAutoPatchelfLibs[@]}"                \
+-        --runtime-dependencies "${runtimeDependencies[@]}"
++    @pythonInterpreter@ @py_script@                                 \
++        ${norecurse:+--no-recurse}                                  \
++        ${autoPatchelfIgnoreMissingDeps:+--ignore-missing}          \
++        --paths "$@"                                                \
++        --libs "${autoPatchelfLibs[@]}"                             \
++               "${extraAutoPatchelfLibs[@]}"                        \
++        --runtime-dependencies "${runtimeDependencies[@]/%//lib}"
+ 
+     # clear the extra set for the next invocation
+     extraAutoPatchelfLibs=()
 diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
-index 2e17750b9303..dd2d1936fcda 100644
+index dd2d1936fcda..5047ce202108 100644
 --- a/pkgs/build-support/setup-hooks/auto-patchelf.py
 +++ b/pkgs/build-support/setup-hooks/auto-patchelf.py
-@@ -120,7 +120,8 @@ def populate_cache(initial, recursive=False):
-                 with open_elf(path) as elf:
-                     osabi = get_osabi(elf)
-                     arch = get_arch(elf)
--                    rpath = [Path(p) for p in get_rpath(elf) if p and '$ORIGIN' not in p]
-+                    rpath = [Path(p) for p in get_rpath(elf)
-+                                     if p and '$ORIGIN' not in p]
-                     lib_dirs += rpath
-                     soname_cache[(path.name, arch)].append((path.parent, osabi))
- 
-@@ -154,8 +155,8 @@ def autoPatchelfFile(path, runtime_deps):
-                       f" differs from target ({interpreter_arch})")
-                 return
-             elif not osabi_are_compatible(interpreter_osabi, file_osabi):
--                print(f"skipping {path} because its OS ABI ({file_osabi}) is not"
--                      f" compatible with target ({interpreter_osabi})")
-+                print(f"skipping {path} because its OS ABI ({file_osabi}) is"
-+                      f" not compatible with target ({interpreter_osabi})")
-                 return
+@@ -161,17 +161,35 @@ def autoPatchelfFile(path, runtime_deps):
  
              print("searching for dependencies of", path)
-@@ -232,19 +233,16 @@ def autoPatchelf(
-             print(f"auto-patchelf could not satisfy dependency {dep} wanted by {path}")
+             dependencies = list(map(Path, get_dependencies(elf)))
++            file_rpath = ':'.join(get_rpath(elf))
  
-     if missingDeps and not ignoreMissing:
--        sys.exit("""
--            auto-patchelf failed to find all the required dependencies.
--            Add the missing dependencies to --libs or use --ignore-missing.
--            """)
-+        sys.exit('auto-patchelf failed to find all the required dependencies.\n'
-+                 'Add the missing dependencies to --libs or use --ignore-missing.')
+     except ELFError:
+         return
  
++    # At this point we do not use elftools anymore. As there may be a slight
++    # mismatch in how elftools and patchelf interpret ELF files, We want to
++    # make sure that they agree on the values read, and that patchelf does not
++    # choke on reading the file. This ensures compatibility with the bash
++    # autoPatchelf script which relied only on patchelf and ignored files that
++    # it could no understand.
++    res = subprocess.run(
++            ["patchelf", "--print-rpath", path.as_posix()],
++            capture_output=True,
++            text=True)
++    if res.returncode != 0:
++        return
++    patchelf_rpath = res.stdout.strip()
++    if file_rpath != patchelf_rpath:
++        print(f"Rpath detection mismatch: elftools found {file_rpath}"
++              f" while patchelf found {patchelf_rpath}")
++
+     rpath = []
+     if file_is_executable:
+         print("setting interpreter of", path)
+         subprocess.run(
+                 ["patchelf", "--set-interpreter", interpreter_path.as_posix(), path.as_posix()],
+                 check=True)
+-        rpath += [path / 'lib' for path in runtime_deps]
++        rpath += runtime_deps
  
- def main():
-     parser = argparse.ArgumentParser(
-         prog="auto-patchelf",
--        description="""auto-patchelf tries as hard as possible to patch the\
--                    provided binary files by looking for compatible libraries\
--                    in the provided paths.
--                    """)
-+        description='auto-patchelf tries as hard as possible to patch the'
-+                    ' provided binary files by looking for compatible'
-+                    'libraries in the provided paths.')
-     parser.add_argument(
-         "--ignore-missing",
-         dest="ignoreMissing",
-@@ -263,7 +261,8 @@ def main():
+     # This ensures that we get the output of all missing dependencies
+     # instead of failing at the first one, because it's more useful when
+@@ -261,8 +279,7 @@ def main():
          help="Paths where libraries are searched for.")
      parser.add_argument(
          "--runtime-dependencies", nargs="*", type=Path,
--        help="Paths whose 'lib' dir will be added unconditionally to the runtime path of executables.")
-+        help="Paths whose 'lib' dir will be added unconditionally to the"
-+             "runtime path of executables.")
+-        help="Paths whose 'lib' dir will be added unconditionally to the"
+-             "runtime path of executables.")
++        help="Paths to prepend to the runtime path of executable binaries.")
  
      print("automatically fixing dependencies for ELF files")
      args = parser.parse_args()
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index af463d1761f5..0a5025712e43 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -143,11 +143,11 @@ with pkgs;
- 
-   autorestic = callPackage ../tools/backup/autorestic { };
- 
--  autoPatchelfHook = makeSetupHook
--    { name = "auto-patchelf-hook"; deps = [ bintools ]; }
--    ../build-support/setup-hooks/auto-patchelf.sh;
-+  #autoPatchelfHook = makeSetupHook
-+  #  { name = "auto-patchelf-hook"; deps = [ bintools ]; }
-+  #  ../build-support/setup-hooks/auto-patchelf.sh;
- 
--  autoPatchelfPyHook = makeSetupHook
-+  autoPatchelfHook = makeSetupHook
-     { name = "auto-patchelf-py-hook";
-       substitutions = {
-         pythonInterpreter = "${python3.withPackages (ps: [ ps.pyelftools ])}/bin/python";
