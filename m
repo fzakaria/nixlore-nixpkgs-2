@@ -1,15 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php74Packages.psysh: 0.10.8 -> 0.10.12
-Date: Wed, 08 Dec 2021 12:21:24 +0000
-Message-ID: <149610.merged.1638966084@nixpkgs.nixlore.dev>
-In-Reply-To: <149610@nixpkgs.nixlore.dev>
-References: <149610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] promscale: 0.6.2 -> 0.7.1
+Date: Wed, 08 Dec 2021 12:22:40 +0000
+Message-ID: <149609.c988765423@nixpkgs.nixlore.dev>
+In-Reply-To: <149609@nixpkgs.nixlore.dev>
+References: <149609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149610
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149609#issuecomment-988765423
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f46298f7dbde9d1dd3ae3f214eba2d1fd442831c.
+Result of `nixpkgs-review pr 149609` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- promscale (timescale-prometheus)
