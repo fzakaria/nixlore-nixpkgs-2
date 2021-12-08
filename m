@@ -1,45 +1,98 @@
-From: "matthiasdv" <matthiasdv@users.noreply.github.com>
+From: "matthiasdv" <devriendt.matthias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Draft: nixos/jellyfin: use upstream jellyfin unit
-Date: Wed, 08 Dec 2021 21:06:47 +0000
-Message-ID: <149715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add upstream jellyfin unit
+Date: Wed, 08 Dec 2021 21:06:48 +0000
+Message-ID: <149715.patch.96aa376ac409@nixpkgs.nixlore.dev>
+In-Reply-To: <149715@nixpkgs.nixlore.dev>
+References: <149715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149715/commits/96aa376ac4099e34943dbd974c3e870f9c6ad450
 X-GitHub-Login: matthiasdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/141298
-
-###### Motivation for this change
-
-* nixpkgs added aggressive hardening to the jellyfin unit, this breaks hardware acceleration (see https://github.com/NixOS/nixpkgs/pull/147305 and https://github.com/NixOS/nixpkgs/issues/141298)
-* Jellyfin offers an upstream unit. The hardening we implemented has now been accepted by upstream (https://github.com/jellyfin/jellyfin/pull/6953)
-* So we should make use of the upstream unit!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149715
-base-commit: e3d4cf2414b510d9ca3dbcb8b99999c3e60d7fb0
+ nixos/modules/services/misc/jellyfin.nix | 42 ++----------------------
+ pkgs/servers/jellyfin/default.nix        |  8 +++++
+ 2 files changed, 11 insertions(+), 39 deletions(-)
+
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+index b9d54f27edc2..b4e457613f0f 100644
+--- a/nixos/modules/services/misc/jellyfin.nix
++++ b/nixos/modules/services/misc/jellyfin.nix
+@@ -44,6 +44,9 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
++
++    systemd.packages = [ cfg.package ]; # will this get merged at systemd level?
++
+     systemd.services.jellyfin = {
+       description = "Jellyfin Media Server";
+       after = [ "network.target" ];
+@@ -55,45 +58,6 @@ in
+         StateDirectory = "jellyfin";
+         CacheDirectory = "jellyfin";
+         ExecStart = "${cfg.package}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
+-        Restart = "on-failure";
+-
+-        # Security options:
+-
+-        NoNewPrivileges = true;
+-
+-        AmbientCapabilities = "";
+-        CapabilityBoundingSet = "";
+-
+-        # ProtectClock= adds DeviceAllow=char-rtc r
+-        DeviceAllow = "";
+-
+-        LockPersonality = true;
+-
+-        PrivateTmp = true;
+-        PrivateDevices = true;
+-        PrivateUsers = true;
+-
+-        ProtectClock = true;
+-        ProtectControlGroups = true;
+-        ProtectHostname = true;
+-        ProtectKernelLogs = true;
+-        ProtectKernelModules = true;
+-        ProtectKernelTunables = true;
+-
+-        RemoveIPC = true;
+-
+-        RestrictNamespaces = true;
+-        # AF_NETLINK needed because Jellyfin monitors the network connection
+-        RestrictAddressFamilies = [ "AF_NETLINK" "AF_INET" "AF_INET6" ];
+-        RestrictRealtime = true;
+-        RestrictSUIDSGID = true;
+-
+-        SystemCallArchitectures = "native";
+-        SystemCallErrorNumber = "EPERM";
+-        SystemCallFilter = [
+-          "@system-service"
+-          "~@cpu-emulation" "~@debug" "~@keyring" "~@memlock" "~@obsolete" "~@privileged" "~@setuid"
+-        ];
+       };
+     };
+ 
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index b9924c69e857..eeaefcecee20 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -109,6 +109,14 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  # what about /etc/default/jellyfin here?
++  postInstall = ''
++    mkdir -p $out/lib/systemd/system
++
++    substitute debian/jellyfin.service $out/lib/systemd/system/jellyfin.service \
++      --replace "/usr/bin/jellyfin" "$out/bin/jellyfin"
++  '';
++
+   passthru.tests = {
+     smoke-test = nixosTests.jellyfin;
+   };
