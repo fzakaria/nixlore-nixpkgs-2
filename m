@@ -1,34 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml-compiler-libs: 0.12.3 -> 0.12.4
-Date: Wed, 08 Dec 2021 21:33:00 +0000
-Message-ID: <149718.patch.0f2537f7a5a4@nixpkgs.nixlore.dev>
-In-Reply-To: <149718@nixpkgs.nixlore.dev>
-References: <149718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport staging-21.11] systemd: 249.5 -> 249.7 & various fixes
+Date: Wed, 08 Dec 2021 21:34:17 +0000
+Message-ID: <149719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149718/commits/0f2537f7a5a4eb2285003ef296651c0b62861ef1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149719
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/janestreet/0.14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-21.11`, triggered by a label in #149153.
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.14.nix b/pkgs/development/ocaml-modules/janestreet/0.14.nix
-index d22a87a92f3f..c078f706738e 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.14.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.14.nix
-@@ -344,9 +344,9 @@ with self;
- 
-   ocaml-compiler-libs = janePackage {
-     pname = "ocaml-compiler-libs";
--    version = "0.12.3";
-+    version = "0.12.4";
-     minimumOCamlVersion = "4.04.1";
--    hash = "00nrar7h2pyflbdiq6wwwrb4k5jh9iff0jllihzm6ms8d5pspsg5";
-+    hash = "sha256-W+KUguz55yYAriHRMcQy8gRPzh2TZSJnexG1JI8TLgI=";
-     meta.description = "OCaml compiler libraries repackaged";
-   };
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149719
+base-commit: 50b41ae0484dd5fd908a5300277ba20cd1a25f78
