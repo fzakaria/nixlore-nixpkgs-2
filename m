@@ -1,23 +1,20 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-17_x: fix darwin build by backporting an upstream patch
-Date: Wed, 08 Dec 2021 17:15:38 +0000
-Message-ID: <149556.c989009726@nixpkgs.nixlore.dev>
-In-Reply-To: <149556@nixpkgs.nixlore.dev>
-References: <149556@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.11]_coqPackages.mathcomp-bigen?= =?utf-8?q?ough:_1.0.0_=E2=86=92_1.0.1?=
+Date: Wed, 08 Dec 2021 17:17:25 +0000
+Message-ID: <149676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149556#issuecomment-989009726
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149676
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/build/issues/2769 seems related to x86_64-darwin issues. Nixpkgs targets macOS 10.12, while nodejs 17 does not guarantee it will work:
+Bot-based backport to `release-21.11`, triggered by a label in #149633.
 
-```
-[^7]: Our macOS x64 Binaries are compiled with 10.13 as a target.
-    However there is no guarantee compiling on 10.13 will work as Xcode11 is
-    required to compile.
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-* https://github.com/nodejs/node/commit/4d60ee8d1cbd6a74f690cbc65b87736374d635ac
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149676
+base-commit: ef9a8ddc6da42e5ea67367b60a3ddce0de0dd9fc
