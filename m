@@ -1,40 +1,138 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jsonwatch: move to tools
-Date: Wed, 08 Dec 2021 09:25:43 +0000
-Message-ID: <149575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jsonwatch: move to tools
+Date: Wed, 08 Dec 2021 09:25:44 +0000
+Message-ID: <149575.patch.f982bc9daf7c@nixpkgs.nixlore.dev>
+In-Reply-To: <149575@nixpkgs.nixlore.dev>
+References: <149575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149575/commits/f982bc9daf7cabf0d7ac49e20938fc4303187c5a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[`jsonwatch`](https://github.com/dbohdan/jsonwatch) was migrated from Python to Rust.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149575
-base-commit: b20e488f18353e7a849a2c81d100af34163506ff
+ .../python-modules/jsonwatch/default.nix      | 37 ------------------
+ pkgs/tools/misc/jsonwatch/default.nix         | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ pkgs/top-level/python-packages.nix            |  2 -
+ 4 files changed, 42 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/jsonwatch/default.nix
+ create mode 100644 pkgs/tools/misc/jsonwatch/default.nix
+
+diff --git a/pkgs/development/python-modules/jsonwatch/default.nix b/pkgs/development/python-modules/jsonwatch/default.nix
+deleted file mode 100644
+index aec66d4ec4b7..000000000000
+--- a/pkgs/development/python-modules/jsonwatch/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, six
+-, isPyPy
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "jsonwatch";
+-  version = "0.2.0";
+-  disabled = isPyPy; # doesn't find setuptools
+-
+-  src = fetchFromGitHub {
+-    owner = "dbohdan";
+-    repo = "jsonwatch";
+-    rev = "v${version}";
+-    sha256 = "sha256-yLN6jOxAz+B7zvV3tGT6Nxi17v9ZOtWpbtSi0o1h48U=";
+-  };
+-
+-  propagatedBuildInputs = [ six ];
+-
+-  meta = with lib; {
+-    description = "Like watch -d but for JSON";
+-    longDescription = ''
+-      jsonwatch is a command line utility with which you can track
+-      changes in JSON data delivered by a shell command or a web
+-      (HTTP/HTTPS) API.  jsonwatch requests data from the designated
+-      source repeatedly at a set interval and displays the
+-      differences when the data changes. It is similar in its
+-      behavior to how watch(1) with the -d switch works for
+-      plain-text data.
+-    '';
+-    homepage = "https://github.com/dbohdan/jsonwatch";
+-    license = licenses.mit;
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/tools/misc/jsonwatch/default.nix b/pkgs/tools/misc/jsonwatch/default.nix
+new file mode 100644
+index 000000000000..3fe4f5008fd6
+--- /dev/null
++++ b/pkgs/tools/misc/jsonwatch/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, Security
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "jsonwatch";
++  version = "0.6.0";
++
++  src = fetchFromGitHub {
++    owner = "dbohdan";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-TGW04P8t0mAXza7I7qp6QRXA/MDE3m1dlRC7bMf2dSk=";
++  };
++
++  cargoSha256 = "sha256-Gjb7v3kz11iOml3Ykxhy43KNxzaprgMbb5DpPNChLTc=";
++
++  buildInputs = lib.optional stdenv.isDarwin [
++    Security
++  ];
++
++  meta = with lib; {
++    description = "Like watch -d but for JSON";
++    longDescription = ''
++      jsonwatch is a command line utility with which you can track
++      changes in JSON data delivered by a shell command or a web
++      (HTTP/HTTPS) API. jsonwatch requests data from the designated
++      source repeatedly at a set interval and displays the
++      differences when the data changes.
++    '';
++    homepage = "https://github.com/dbohdan/jsonwatch";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5a2a34d67270..9d455fa1b077 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6724,6 +6724,10 @@ with pkgs;
+ 
+   json-schema-for-humans = with python3Packages; toPythonApplication json-schema-for-humans;
+ 
++  jsonwatch = callPackage ../tools/misc/jsonwatch {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   jtc = callPackage ../development/tools/jtc { };
+ 
+   jumpapp = callPackage ../tools/X11/jumpapp {};
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e57eabcc6845..bf89cf5643a4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4095,8 +4095,6 @@ in {
+ 
+   jsonstreams = callPackage ../development/python-modules/jsonstreams { };
+ 
+-  jsonwatch = callPackage ../development/python-modules/jsonwatch { };
+-
+   jug = callPackage ../development/python-modules/jug { };
+ 
+   junitparser = callPackage ../development/python-modules/junitparser { };
