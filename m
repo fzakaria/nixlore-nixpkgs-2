@@ -1,41 +1,64 @@
-From: "dramaturg" <dramaturg@users.noreply.github.com>
+From: "Sebastian Krohn" <seb@ds.ag>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: 1.0.11 -> 1.1.0
-Date: Thu, 09 Dec 2021 13:01:18 +0000
-Message-ID: <149847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform: 1.0.11 -> 1.1.0
+Date: Thu, 09 Dec 2021 13:01:19 +0000
+Message-ID: <149847.patch.6ea51c7a0f78@nixpkgs.nixlore.dev>
+In-Reply-To: <149847@nixpkgs.nixlore.dev>
+References: <149847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149847/commits/6ea51c7a0f78bf6a3af619bc1c80ac0575d95b8a
 X-GitHub-Login: dramaturg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds the latest Terraform release and updates `terraform` to point to that.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149847
-base-commit: 6e69e537ffabe80e4a90da44cab002ef20392a52
+ .../networking/cluster/terraform/default.nix           | 10 +++++++++-
+ pkgs/top-level/all-packages.nix                        |  3 ++-
+ 2 files changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index 0d2ebc6bdba4..34e35602d659 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -204,6 +204,14 @@ rec {
+     passthru = { inherit plugins; };
+   };
+ 
++  terraform_1_1 = mkTerraform {
++    version = "1.1.0";
++    sha256 = "nnYMoQitqFbOjI8twDh9hWDb1qxMNNVy6wldxkyDKY0=";
++    vendorSha256 = "inPNvNUcil9X0VQ/pVgZdnnmn9UCfEz7qXiuKDj8RYM=";
++    patches = [ ./provider-path-0_15.patch ];
++    passthru = { inherit plugins; };
++  };
++
+   # Tests that the plugins are being used. Terraform looks at the specific
+   # file pattern and if the plugin is not found it will try to download it
+   # from the Internet. With sandboxing enable this test will fail if that is
+@@ -213,7 +221,7 @@ rec {
+       mainTf = writeText "main.tf" ''
+         resource "random_id" "test" {}
+       '';
+-      terraform = terraform_1_0.withPlugins (p: [ p.random ]);
++      terraform = terraform_1_1.withPlugins (p: [ p.random ]);
+       test =
+         runCommand "terraform-plugin-test" { buildInputs = [ terraform ]; } ''
+           set -e
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 604b379eceaa..7fd67c5f7e42 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33138,10 +33138,11 @@ with pkgs;
+     terraform_0_14
+     terraform_0_15
+     terraform_1_0
++    terraform_1_1
+     terraform_plugins_test
+     ;
+ 
+-  terraform = terraform_1_0;
++  terraform = terraform_1_1;
+   # deprecated
+   terraform-full = terraform.full;
+ 
