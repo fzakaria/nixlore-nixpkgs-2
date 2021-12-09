@@ -1,59 +1,1014 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] pkgs/pkgs-lib: remove unused bindings
-Date: Thu, 09 Dec 2021 17:47:01 +0000
-Message-ID: <149892.patch.6f7a1135883f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] pkgs/misc: remove unused bindings
+Date: Thu, 09 Dec 2021 17:47:02 +0000
+Message-ID: <149892.patch.af5e831c7bc5@nixpkgs.nixlore.dev>
 In-Reply-To: <149892@nixpkgs.nixlore.dev>
 References: <149892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149892/commits/6f7a1135883f59876b08f5402eedfe092373d549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149892/commits/af5e831c7bc5297020933a18493e9d9210801b1b
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/pkgs-lib/formats.nix       | 2 +-
- pkgs/pkgs-lib/tests/default.nix | 4 +---
- pkgs/pkgs-lib/tests/formats.nix | 2 +-
- 3 files changed, 3 insertions(+), 5 deletions(-)
+ .../editors/vim/plugins/aliases.nix           |   2 +-
+ .../editors/vim/plugins/build-vim-plugin.nix  |   2 +-
+ .../editors/vim/plugins/default.nix           |   4 +-
+ .../editors/vim/plugins/generated.nix         |   2 +-
+ .../editors/vim/plugins/overrides.nix         | 311 ++++++------------
+ .../editors/vscode/extensions/default.nix     |   4 +-
+ .../vscode/extensions/python/default.nix      |   4 +-
+ .../applications/emulators/np2kai/default.nix |   2 +-
+ pkgs/misc/drivers/epkowa/default.nix          |   6 +-
+ 9 files changed, 119 insertions(+), 218 deletions(-)
 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 495a7094f9b4..6ba5539e79f6 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -124,7 +124,7 @@ rec {
-         transformedValue =
-           if listToValue != null
-           then
--            lib.mapAttrs (section: lib.mapAttrs (key: val:
-+            lib.mapAttrs (_section: lib.mapAttrs (_key: val:
-               if lib.isList val then listToValue val else val
-             )) value
-           else value;
-diff --git a/pkgs/pkgs-lib/tests/default.nix b/pkgs/pkgs-lib/tests/default.nix
-index f3549ea9b0f2..92e3279d0e09 100644
---- a/pkgs/pkgs-lib/tests/default.nix
-+++ b/pkgs/pkgs-lib/tests/default.nix
-@@ -1,7 +1,5 @@
- # Call nix-build on this file to run all tests in this directory
- { pkgs ? import ../../.. {} }:
--let
--  formats = import ./formats.nix { inherit pkgs; };
--in pkgs.linkFarm "nixpkgs-pkgs-lib-tests" [
-+pkgs.linkFarm "nixpkgs-pkgs-lib-tests" [
-   { name = "formats"; path = import ./formats.nix { inherit pkgs; }; }
- ]
-diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-index 2bc4e407fe75..b0e78eeb85de 100644
---- a/pkgs/pkgs-lib/tests/formats.nix
-+++ b/pkgs/pkgs-lib/tests/formats.nix
-@@ -24,7 +24,7 @@ let
-     fi
-   '';
+diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
+index 955590cafe31..57abe443c97e 100644
+--- a/pkgs/applications/editors/vim/plugins/aliases.nix
++++ b/pkgs/applications/editors/vim/plugins/aliases.nix
+@@ -1,7 +1,7 @@
+ # Deprecated aliases - for backward compatibility
+ lib:
  
--  runBuildTests = tests: pkgs.linkFarm "nixpkgs-pkgs-lib-format-tests" (mapAttrsToList (name: value: { inherit name; path = runBuildTest name value; }) (filterAttrs (name: value: value != null) tests));
-+  runBuildTests = tests: pkgs.linkFarm "nixpkgs-pkgs-lib-format-tests" (mapAttrsToList (name: value: { inherit name; path = runBuildTest name value; }) (filterAttrs (_name: value: value != null) tests));
+-final: prev:
++_final: prev:
  
- in runBuildTests {
+ let
+   # Removing recurseForDerivation prevents derivations of aliased attribute
+diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+index 3d36edb32325..0898d5eb3c9a 100644
+--- a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
++++ b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+@@ -5,7 +5,7 @@
+ }:
  
+ rec {
+-  addRtp = path: attrs: derivation:
++  addRtp = _path: attrs: derivation:
+     derivation // { rtp = "${derivation}"; } // {
+       overrideAttrs = f: buildVimPlugin (attrs // f attrs);
+     };
+diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
+index 9bfcf4431863..fececf928e45 100644
+--- a/pkgs/applications/editors/vim/plugins/default.nix
++++ b/pkgs/applications/editors/vim/plugins/default.nix
+@@ -7,7 +7,7 @@ let
+ 
+   inherit (lib) extends;
+ 
+-  initialPackages = self: {
++  initialPackages = _self: {
+     # Convert derivation to a vim plugin.
+     toVimPlugin = drv:
+       drv.overrideAttrs(oldAttrs: {
+@@ -35,7 +35,7 @@ let
+     inherit llvmPackages luaPackages;
+   };
+ 
+-  aliases = if (config.allowAliases or true) then (import ./aliases.nix lib) else final: prev: {};
++  aliases = if (config.allowAliases or true) then (import ./aliases.nix lib) else _final: _prev: {};
+ 
+   extensible-self = lib.makeExtensible
+     (extends aliases
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 2df68756b66a..d0d9ee55c323 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1,7 +1,7 @@
+ # This file has been generated by ./pkgs/applications/editors/vim/plugins/update.py. Do not edit!
+ { lib, buildVimPluginFrom2Nix, fetchFromGitHub, fetchgit }:
+ 
+-final: prev:
++_final: _prev:
+ {
+   a-vim = buildVimPluginFrom2Nix {
+     pname = "a.vim";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index f3e1a5f12c33..5a4a3dd6b522 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -10,7 +10,7 @@
+ , substituteAll
+ 
+   # Language dependencies
+-, python2
++, python
+ , python3
+ , rustPlatform
+ 
+@@ -34,12 +34,10 @@
+ , statix
+ , stylish-haskell
+ , tabnine
+-, tup
+ , vim
+ , which
+ , xkb-switch
+ , ycmd
+-, zoxide
+ , nodejs
+ 
+ # test dependencies
+@@ -67,16 +65,8 @@
+ , gobject-introspection
+ , wrapGAppsHook
+ 
+-  # sniprun dependencies
+-, bashInteractive
+-, coreutils
+-, curl
+-, gnugrep
+-, gnused
+-, makeWrapper
+-, procps
+-
+   # vim-clap dependencies
++, curl
+ , libgit2
+ , libiconv
+ , openssl
+@@ -86,6 +76,7 @@
+ , asmfmt
+ , delve
+ , errcheck
++, gnused
+ , go-motion
+ , go-tools
+ , gocode
+@@ -107,7 +98,7 @@
+ 
+ self: super: {
+ 
+-  clang_complete = super.clang_complete.overrideAttrs (old: {
++  clang_complete = super.clang_complete.overrideAttrs (_old: {
+     # In addition to the arguments you pass to your compiler, you also need to
+     # specify the path of the C++ std header (if you are using C++).
+     # These usually implicitly set by cc-wrapper around clang (pkgs/build-support/cc-wrapper).
+@@ -122,14 +113,14 @@ self: super: {
+     '';
+   });
+ 
+-  clighter8 = super.clighter8.overrideAttrs (old: {
++  clighter8 = super.clighter8.overrideAttrs (_old: {
+     preFixup = ''
+       sed "/^let g:clighter8_libclang_path/s|')$|${llvmPackages.clang.cc.lib}/lib/libclang.so')|" \
+         -i "$out"/plugin/clighter8.vim
+     '';
+   });
+ 
+-  cmp-tabnine = super.cmp-tabnine.overrideAttrs (old: {
++  cmp-tabnine = super.cmp-tabnine.overrideAttrs (_old: {
+     buildInputs = [ tabnine ];
+ 
+     postFixup = ''
+@@ -138,7 +129,7 @@ self: super: {
+     '';
+   });
+ 
+-  command-t = super.command-t.overrideAttrs (old: {
++  command-t = super.command-t.overrideAttrs (_old: {
+     buildInputs = [ ruby rake ];
+     buildPhase = ''
+       rake make
+@@ -146,7 +137,7 @@ self: super: {
+     '';
+   });
+ 
+-  compe-tabnine = super.compe-tabnine.overrideAttrs (old: {
++  compe-tabnine = super.compe-tabnine.overrideAttrs (_old: {
+     buildInputs = [ tabnine ];
+ 
+     postFixup = ''
+@@ -155,11 +146,11 @@ self: super: {
+     '';
+   });
+ 
+-  completion-buffers = super.completion-buffers.overrideAttrs (old: {
++  completion-buffers = super.completion-buffers.overrideAttrs (_old: {
+     dependencies = with self; [ completion-nvim ];
+   });
+ 
+-  completion-tabnine = super.completion-tabnine.overrideAttrs (old: {
++  completion-tabnine = super.completion-tabnine.overrideAttrs (_old: {
+     dependencies = with self; [ completion-nvim ];
+     buildInputs = [ tabnine ];
+     postFixup = ''
+@@ -168,11 +159,11 @@ self: super: {
+     '';
+   });
+ 
+-  completion-treesitter = super.completion-treesitter.overrideAttrs (old: {
++  completion-treesitter = super.completion-treesitter.overrideAttrs (_old: {
+     dependencies = with self; [ completion-nvim nvim-treesitter ];
+   });
+ 
+-  cpsm = super.cpsm.overrideAttrs (old: {
++  cpsm = super.cpsm.overrideAttrs (_old: {
+     buildInputs = [
+       python3
+       stdenv
+@@ -188,27 +179,27 @@ self: super: {
+     '';
+   });
+ 
+-  crates-nvim = super.crates-nvim.overrideAttrs (old: {
++  crates-nvim = super.crates-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ plenary-nvim ];
+   });
+ 
+-  ctrlp-cmatcher = super.ctrlp-cmatcher.overrideAttrs (old: {
+-    buildInputs = [ python2 ];
++  ctrlp-cmatcher = super.ctrlp-cmatcher.overrideAttrs (_old: {
++    buildInputs = [ python ];
+     buildPhase = ''
+       patchShebangs .
+       ./install.sh
+     '';
+   });
+ 
+-  defx-nvim = super.defx-nvim.overrideAttrs (old: {
++  defx-nvim = super.defx-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ nvim-yarp ];
+   });
+ 
+-  deoplete-fish = super.deoplete-fish.overrideAttrs (old: {
++  deoplete-fish = super.deoplete-fish.overrideAttrs (_old: {
+     dependencies = with self; [ deoplete-nvim vim-fish ];
+   });
+ 
+-  deoplete-go = super.deoplete-go.overrideAttrs (old: {
++  deoplete-go = super.deoplete-go.overrideAttrs (_old: {
+     buildInputs = [ python3 ];
+     buildPhase = ''
+       pushd ./rplugin/python3/deoplete/ujson
+@@ -218,7 +209,7 @@ self: super: {
+     '';
+   });
+ 
+-  deoplete-khard = super.deoplete-khard.overrideAttrs (old: {
++  deoplete-khard = super.deoplete-khard.overrideAttrs (_old: {
+     dependencies = with self; [ deoplete-nvim ];
+     passthru.python3Dependencies = ps: [ (ps.toPythonModule khard) ];
+     meta = {
+@@ -237,7 +228,7 @@ self: super: {
+     '';
+   });
+ 
+-  fcitx-vim = super.fcitx-vim.overrideAttrs (old: {
++  fcitx-vim = super.fcitx-vim.overrideAttrs (_old: {
+     passthru.python3Dependencies = ps: with ps; [ dbus-python ];
+     meta = {
+       description = "Keep and restore fcitx state when leaving/re-entering insert mode or search mode";
+@@ -245,7 +236,7 @@ self: super: {
+     };
+   });
+ 
+-  forms = super.forms.overrideAttrs (old: {
++  forms = super.forms.overrideAttrs (_old: {
+     dependencies = with self; [ self.self ];
+   });
+ 
+@@ -284,7 +275,7 @@ self: super: {
+       '';
+     });
+ 
+-  fzf-checkout-vim = super.fzf-checkout-vim.overrideAttrs (old: {
++  fzf-checkout-vim = super.fzf-checkout-vim.overrideAttrs (_old: {
+     # The plugin has a makefile which tries to run tests in a docker container.
+     # This prevents it.
+     prePatch = ''
+@@ -292,7 +283,7 @@ self: super: {
+     '';
+   });
+ 
+-  fzf-vim = super.fzf-vim.overrideAttrs (old: {
++  fzf-vim = super.fzf-vim.overrideAttrs (_old: {
+     dependencies = with self; [ fzfWrapper ];
+   });
+ 
+@@ -307,28 +298,28 @@ self: super: {
+     '';
+   };
+ 
+-  ghcid = super.ghcid.overrideAttrs (old: {
++  ghcid = super.ghcid.overrideAttrs (_old: {
+     configurePhase = "cd plugins/nvim";
+   });
+ 
+-  gitsigns-nvim = super.gitsigns-nvim.overrideAttrs (old: {
++  gitsigns-nvim = super.gitsigns-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ plenary-nvim ];
+   });
+ 
+   # plenary-nvim = super.toVimPlugin(luaPackages.plenary-nvim);
+ 
+-  plenary-nvim = super.plenary-nvim.overrideAttrs (old: {
++  plenary-nvim = super.plenary-nvim.overrideAttrs (_old: {
+     postPatch = ''
+       sed -Ei lua/plenary/curl.lua \
+           -e 's@(command\s*=\s*")curl(")@\1${curl}/bin/curl\2@'
+     '';
+   });
+ 
+-  gruvbox-nvim = super.gruvbox-nvim.overrideAttrs (old: {
++  gruvbox-nvim = super.gruvbox-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ lush-nvim ];
+   });
+ 
+-  jedi-vim = super.jedi-vim.overrideAttrs (old: {
++  jedi-vim = super.jedi-vim.overrideAttrs (_old: {
+     # checking for python3 support in vim would be neat, too, but nobody else seems to care
+     buildInputs = [ python3.pkgs.jedi ];
+     meta = {
+@@ -389,11 +380,11 @@ self: super: {
+       '';
+     };
+ 
+-  lean-nvim = super.lean-nvim.overrideAttrs (old: {
++  lean-nvim = super.lean-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ nvim-lspconfig plenary-nvim ];
+   });
+ 
+-  lens-vim = super.lens-vim.overrideAttrs (old: {
++  lens-vim = super.lens-vim.overrideAttrs (_old: {
+     # remove duplicate g:lens#animate in doc/lens.txt
+     # https://github.com/NixOS/nixpkgs/pull/105810#issuecomment-740007985
+     # https://github.com/camspiers/lens.vim/pull/40/files
+@@ -405,17 +396,17 @@ self: super: {
+     ];
+   });
+ 
+-  lf-vim = super.lf-vim.overrideAttrs (old: {
++  lf-vim = super.lf-vim.overrideAttrs (_old: {
+     dependencies = with self; [ vim-floaterm ];
+   });
+ 
+-  lir-nvim = super.lir-nvim.overrideAttrs (old: {
++  lir-nvim = super.lir-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ plenary-nvim ];
+   });
+ 
+-  markdown-preview-nvim = super.markdown-preview-nvim.overrideAttrs (old: let
++  markdown-preview-nvim = super.markdown-preview-nvim.overrideAttrs (_old: let
+     # We only need its dependencies `node-modules`.
+-    nodeDep = nodePackages."markdown-preview-nvim-../../applications/editors/vim/plugins/markdown-preview-nvim".overrideAttrs (old: {
++    nodeDep = nodePackages."markdown-preview-nvim-../../misc/vim-plugins/markdown-preview-nvim".overrideAttrs (_old: {
+       dontNpmInstall = true;
+     });
+   in {
+@@ -443,7 +434,7 @@ self: super: {
+     meta.maintainers = with lib.maintainers; [ vcunat ];
+   };
+ 
+-  minimap-vim = super.minimap-vim.overrideAttrs (old: {
++  minimap-vim = super.minimap-vim.overrideAttrs (_old: {
+     preFixup = ''
+       substituteInPlace $out/plugin/minimap.vim \
+         --replace "code-minimap" "${code-minimap}/bin/code-minimap"
+@@ -458,48 +449,48 @@ self: super: {
+ 
+   });
+ 
+-  ncm2 = super.ncm2.overrideAttrs (old: {
++  ncm2 = super.ncm2.overrideAttrs (_old: {
+     dependencies = with self; [ nvim-yarp ];
+   });
+ 
+-  ncm2-jedi = super.ncm2-jedi.overrideAttrs (old: {
++  ncm2-jedi = super.ncm2-jedi.overrideAttrs (_old: {
+     dependencies = with self; [ nvim-yarp ncm2 ];
+     passthru.python3Dependencies = ps: with ps; [ jedi ];
+   });
+ 
+-  ncm2-neoinclude = super.ncm2-neoinclude.overrideAttrs (old: {
++  ncm2-neoinclude = super.ncm2-neoinclude.overrideAttrs (_old: {
+     dependencies = with self; [ neoinclude-vim ];
+   });
+ 
+-  ncm2-neosnippet = super.ncm2-neosnippet.overrideAttrs (old: {
++  ncm2-neosnippet = super.ncm2-neosnippet.overrideAttrs (_old: {
+     dependencies = with self; [ neosnippet-vim ];
+   });
+ 
+-  ncm2-syntax = super.ncm2-syntax.overrideAttrs (old: {
++  ncm2-syntax = super.ncm2-syntax.overrideAttrs (_old: {
+     dependencies = with self; [ neco-syntax ];
+   });
+ 
+-  ncm2-ultisnips = super.ncm2-ultisnips.overrideAttrs (old: {
++  ncm2-ultisnips = super.ncm2-ultisnips.overrideAttrs (_old: {
+     dependencies = with self; [ ultisnips ];
+   });
+ 
+-  neogit = super.neogit.overrideAttrs (old: {
++  neogit = super.neogit.overrideAttrs (_old: {
+     dependencies = with self; [ plenary-nvim ];
+   });
+ 
+-  null-ls-nvim = super.null-ls-nvim.overrideAttrs (old: {
++  null-ls-nvim = super.null-ls-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ plenary-nvim nvim-lspconfig ];
+   });
+ 
+-  nvim-lsputils = super.nvim-lsputils.overrideAttrs (old: {
++  nvim-lsputils = super.nvim-lsputils.overrideAttrs (_old: {
+     dependencies = with self; [ popfix ];
+   });
+ 
+-  nvim-metals = super.nvim-metals.overrideAttrs (old: {
++  nvim-metals = super.nvim-metals.overrideAttrs (_old: {
+     dontBuild = true;
+   });
+ 
+-  nvim-spectre = super.nvim-spectre.overrideAttrs (old: {
++  nvim-spectre = super.nvim-spectre.overrideAttrs (_old: {
+     dependencies = with self; [ plenary-nvim ];
+   });
+ 
+@@ -507,7 +498,7 @@ self: super: {
+   # pkgs.vimPlugins.nvim-treesitter.withPlugins (p: [ p.tree-sitter-c p.tree-sitter-java ... ])
+   # or for all grammars:
+   # pkgs.vimPlugins.nvim-treesitter.withPlugins (_: tree-sitter.allGrammars)
+-  nvim-treesitter = super.nvim-treesitter.overrideAttrs (old: {
++  nvim-treesitter = super.nvim-treesitter.overrideAttrs (_old: {
+     passthru.withPlugins =
+       grammarFn: self.nvim-treesitter.overrideAttrs (_: {
+         postPatch =
+@@ -521,73 +512,31 @@ self: super: {
+       });
+   });
+ 
+-  onehalf = super.onehalf.overrideAttrs (old: {
++  onehalf = super.onehalf.overrideAttrs (_old: {
+     configurePhase = "cd vim";
+   });
+ 
+   parinfer-rust = parinfer-rust;
+ 
+-  range-highlight-nvim = super.range-highlight-nvim.overrideAttrs (old: {
++  range-highlight-nvim = super.range-highlight-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ cmd-parser-nvim ];
+   });
+ 
+-  refactoring-nvim = super.refactoring-nvim.overrideAttrs (old: {
++  refactoring-nvim = super.refactoring-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ nvim-treesitter plenary-nvim ];
+   });
+ 
+-  # needs  "http" and "json" treesitter grammars too
+-  rest-nvim = super.rest-nvim.overrideAttrs (old: {
+-    dependencies = with self; [ plenary-nvim ];
+-  });
+-
+   skim = buildVimPluginFrom2Nix {
+     pname = "skim";
+     version = skim.version;
+     src = skim.vim;
+   };
+ 
+-  skim-vim = super.skim-vim.overrideAttrs (old: {
++  skim-vim = super.skim-vim.overrideAttrs (_old: {
+     dependencies = with self; [ skim ];
+   });
+ 
+-  sniprun =
+-    let
+-      version = "1.1.2";
+-      src = fetchFromGitHub {
+-        owner = "michaelb";
+-        repo = "sniprun";
+-        rev = "v${version}";
+-        sha256 = "sha256-WL0eXwiPhcndI74wtFox2tSnZn1siE86x2MLkfpxxT4=";
+-      };
+-      sniprun-bin = rustPlatform.buildRustPackage {
+-        pname = "sniprun-bin";
+-        inherit version src;
+-
+-        cargoSha256 = "sha256-1WbgnsjoFdvko6VRKY+IjafMNqvJvyIZCDk8I9GV3GM=";
+-
+-        nativeBuildInputs = [ makeWrapper ];
+-
+-        postInstall = ''
+-          wrapProgram $out/bin/sniprun \
+-            --prefix PATH ${lib.makeBinPath [ bashInteractive coreutils curl gnugrep gnused procps ]}
+-        '';
+-
+-        doCheck = false;
+-      };
+-    in
+-    buildVimPluginFrom2Nix {
+-      pname = "sniprun";
+-      inherit version src;
+-
+-      patches = [ ./patches/sniprun/fix-paths.patch ];
+-      postPatch = ''
+-        substituteInPlace lua/sniprun.lua --replace '@sniprun_bin@' ${sniprun-bin}
+-      '';
+-
+-      propagatedBuildInputs = [ sniprun-bin ];
+-    };
+-
+-  sqlite-lua = super.sqlite-lua.overrideAttrs (old: {
++  sqlite-lua = super.sqlite-lua.overrideAttrs (_old: {
+     postPatch = let
+       libsqlite = "${sqlite.out}/lib/libsqlite3${stdenv.hostPlatform.extensions.sharedLibrary}";
+     in ''
+@@ -628,7 +577,7 @@ self: super: {
+         '';
+       };
+     in
+-    super.sved.overrideAttrs (old: {
++    super.sved.overrideAttrs (_old: {
+       preferLocalBuild = true;
+       postPatch = ''
+         rm ftplugin/evinceSync.py
+@@ -639,19 +588,19 @@ self: super: {
+       };
+     });
+ 
+-  telescope-cheat-nvim = super.telescope-cheat-nvim.overrideAttrs (old: {
++  telescope-cheat-nvim = super.telescope-cheat-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ sqlite-lua telescope-nvim ];
+   });
+ 
+-  telescope-frecency-nvim = super.telescope-frecency-nvim.overrideAttrs (old: {
++  telescope-frecency-nvim = super.telescope-frecency-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ sqlite-lua telescope-nvim ];
+   });
+ 
+-  telescope-fzf-writer-nvim = super.telescope-fzf-writer-nvim.overrideAttrs (old: {
++  telescope-fzf-writer-nvim = super.telescope-fzf-writer-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ telescope-nvim ];
+   });
+ 
+-  telescope-fzf-native-nvim = super.telescope-fzf-native-nvim.overrideAttrs (old: {
++  telescope-fzf-native-nvim = super.telescope-fzf-native-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ telescope-nvim ];
+     buildPhase = "make";
+     meta.platforms = lib.platforms.all;
+@@ -682,47 +631,18 @@ self: super: {
+     meta.platforms = lib.platforms.all;
+   });
+ 
+-  telescope-nvim = super.telescope-nvim.overrideAttrs (old: {
++  telescope-nvim = super.telescope-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ plenary-nvim popup-nvim ];
+   });
+ 
+-  telescope-symbols-nvim = super.telescope-symbols-nvim.overrideAttrs (old: {
++  telescope-symbols-nvim = super.telescope-symbols-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ telescope-nvim ];
+   });
+ 
+-  telescope-z-nvim = super.telescope-z-nvim.overrideAttrs (old: {
++  telescope-z-nvim = super.telescope-z-nvim.overrideAttrs (_old: {
+     dependencies = with self; [ telescope-nvim ];
+   });
+ 
+-  telescope-zoxide = super.telescope-zoxide.overrideAttrs (old: {
+-    dependencies = with self; [ telescope-nvim ];
+-
+-    buildInputs = [ zoxide ];
+-
+-    postPatch = ''
+-      substituteInPlace lua/telescope/_extensions/zoxide/config.lua \
+-        --replace "zoxide query -ls" "${zoxide}/bin/zoxide query -ls"
+-    '';
+-  });
+-
+-  tup =
+-    let
+-      # Based on the comment at the top of https://github.com/gittup/tup/blob/master/contrib/syntax/tup.vim
+-      ftdetect = builtins.toFile "tup.vim" ''
+-        au BufNewFile,BufRead Tupfile,*.tup setf tup
+-      '';
+-    in
+-    buildVimPluginFrom2Nix {
+-      inherit (tup) pname version src;
+-      preInstall = ''
+-        mkdir -p vim-plugin/syntax vim-plugin/ftdetect
+-        cp contrib/syntax/tup.vim vim-plugin/syntax/tup.vim
+-        cp "${ftdetect}" vim-plugin/ftdetect/tup.vim
+-        cd vim-plugin
+-      '';
+-      meta.maintainers = with lib.maintainers; [enderger];
+-    };
+-
+   unicode-vim =
+     let
+       unicode-data = fetchurl {
+@@ -730,7 +650,7 @@ self: super: {
+         sha256 = "16b0jzvvzarnlxdvs2izd5ia0ipbd87md143dc6lv6xpdqcs75s9";
+       };
+     in
+-    super.unicode-vim.overrideAttrs (old: {
++    super.unicode-vim.overrideAttrs (_old: {
+ 
+       # redirect to /dev/null else changes terminal color
+       buildPhase = ''
+@@ -740,7 +660,7 @@ self: super: {
+       '';
+     });
+ 
+-  vCoolor-vim = super.vCoolor-vim.overrideAttrs (old: {
++  vCoolor-vim = super.vCoolor-vim.overrideAttrs (_old: {
+     # on linux can use either Zenity or Yad.
+     propagatedBuildInputs = [ gnome.zenity ];
+     meta = {
+@@ -749,35 +669,35 @@ self: super: {
+     };
+   });
+ 
+-  vim-addon-actions = super.vim-addon-actions.overrideAttrs (old: {
++  vim-addon-actions = super.vim-addon-actions.overrideAttrs (_old: {
+     dependencies = with self; [ vim-addon-mw-utils tlib_vim ];
+   });
+ 
+-  vim-addon-async = super.vim-addon-async.overrideAttrs (old: {
++  vim-addon-async = super.vim-addon-async.overrideAttrs (_old: {
+     dependencies = with self; [ vim-addon-signs ];
+   });
+ 
+-  vim-addon-background-cmd = super.vim-addon-background-cmd.overrideAttrs (old: {
++  vim-addon-background-cmd = super.vim-addon-background-cmd.overrideAttrs (_old: {
+     dependencies = with self; [ vim-addon-mw-utils ];
+   });
+ 
+-  vim-addon-completion = super.vim-addon-completion.overrideAttrs (old: {
++  vim-addon-completion = super.vim-addon-completion.overrideAttrs (_old: {
+     dependencies = with self; [ tlib_vim ];
+   });
+ 
+-  vim-addon-goto-thing-at-cursor = super.vim-addon-goto-thing-at-cursor.overrideAttrs (old: {
++  vim-addon-goto-thing-at-cursor = super.vim-addon-goto-thing-at-cursor.overrideAttrs (_old: {
+     dependencies = with self; [ tlib_vim ];
+   });
+ 
+-  vim-addon-manager = super.vim-addon-manager.overrideAttrs (old: {
++  vim-addon-manager = super.vim-addon-manager.overrideAttrs (_old: {
+     buildInputs = lib.optional stdenv.isDarwin Cocoa;
+   });
+ 
+-  vim-addon-mru = super.vim-addon-mru.overrideAttrs (old: {
++  vim-addon-mru = super.vim-addon-mru.overrideAttrs (_old: {
+     dependencies = with self; [ vim-addon-other vim-addon-mw-utils ];
+   });
+ 
+-  vim-addon-nix = super.vim-addon-nix.overrideAttrs (old: {
++  vim-addon-nix = super.vim-addon-nix.overrideAttrs (_old: {
+     dependencies = with self; [
+       vim-addon-completion
+       vim-addon-goto-thing-at-cursor
+@@ -788,27 +708,27 @@ self: super: {
+     ];
+   });
+ 
+-  vim-addon-sql = super.vim-addon-sql.overrideAttrs (old: {
++  vim-addon-sql = super.vim-addon-sql.overrideAttrs (_old: {
+     dependencies = with self; [ vim-addon-completion vim-addon-background-cmd tlib_vim ];
+   });
+ 
+-  vim-addon-syntax-checker = super.vim-addon-syntax-checker.overrideAttrs (old: {
++  vim-addon-syntax-checker = super.vim-addon-syntax-checker.overrideAttrs (_old: {
+     dependencies = with self; [ vim-addon-mw-utils tlib_vim ];
+   });
+ 
+-  vim-addon-toggle-buffer = super.vim-addon-toggle-buffer.overrideAttrs (old: {
++  vim-addon-toggle-buffer = super.vim-addon-toggle-buffer.overrideAttrs (_old: {
+     dependencies = with self; [ vim-addon-mw-utils tlib_vim ];
+   });
+ 
+-  vim-addon-xdebug = super.vim-addon-xdebug.overrideAttrs (old: {
++  vim-addon-xdebug = super.vim-addon-xdebug.overrideAttrs (_old: {
+     dependencies = with self; [ webapi-vim vim-addon-mw-utils vim-addon-signs vim-addon-async ];
+   });
+ 
+-  vim-bazel = super.vim-bazel.overrideAttrs (old: {
++  vim-bazel = super.vim-bazel.overrideAttrs (_old: {
+     dependencies = with self; [ vim-maktaba ];
+   });
+ 
+-  vim-beancount = super.vim-beancount.overrideAttrs (old: {
++  vim-beancount = super.vim-beancount.overrideAttrs (_old: {
+     passthru.python3Dependencies = ps: with ps; [ beancount ];
+   });
+ 
+@@ -832,7 +752,7 @@ self: super: {
+             libiconv
+           ];
+ 
+-          cargoSha256 = "035v8mm8v7aj8qwhvxsp6k0afn05gi2xb1achzsvm0m4a8a9xs65";
++          cargoSha256 = "sha256-LSDtjQxmK+Qe0OJXoEbWeIAqP7NxU+UtVPdL86Hpv5Y=";
+         };
+       in
+       ''
+@@ -842,28 +762,18 @@ self: super: {
+     meta.platforms = lib.platforms.all;
+   });
+ 
+-  vim-codefmt = super.vim-codefmt.overrideAttrs (old: {
++  vim-codefmt = super.vim-codefmt.overrideAttrs (_old: {
+     dependencies = with self; [ vim-maktaba ];
+   });
+ 
+-  # Due to case-sensitivety issues, the hash differs on Darwin systems, see:
+-  # https://github.com/NixOS/nixpkgs/issues/157609
+-  vim-colorschemes = super.vim-colorschemes.overrideAttrs (old: {
+-    src = old.src.overrideAttrs (srcOld: {
+-      postFetch = (srcOld.postFetch or "") + lib.optionalString (!stdenv.isDarwin) ''
+-        rm $out/colors/darkBlue.vim
+-      '';
+-    });
+-  });
+-
+-  vim-dasht = super.vim-dasht.overrideAttrs (old: {
++  vim-dasht = super.vim-dasht.overrideAttrs (_old: {
+     preFixup = ''
+       substituteInPlace $out/autoload/dasht.vim \
+         --replace "['dasht']" "['${dasht}/bin/dasht']"
+     '';
+   });
+ 
+-  vim-easytags = super.vim-easytags.overrideAttrs (old: {
++  vim-easytags = super.vim-easytags.overrideAttrs (_old: {
+     dependencies = with self; [ vim-misc ];
+     patches = [
+       (fetchpatch {
+@@ -874,14 +784,14 @@ self: super: {
+     ];
+   });
+ 
+-  vim-fzf-coauthorship = super.vim-fzf-coauthorship.overrideAttrs (old: {
++  vim-fzf-coauthorship = super.vim-fzf-coauthorship.overrideAttrs (_old: {
+     dependencies = with self; [ fzf-vim ];
+   });
+ 
+   # change the go_bin_path to point to a path in the nix store. See the code in
+   # fatih/vim-go here
+   # https://github.com/fatih/vim-go/blob/155836d47052ea9c9bac81ba3e937f6f22c8e384/autoload/go/path.vim#L154-L159
+-  vim-go = super.vim-go.overrideAttrs (old:
++  vim-go = super.vim-go.overrideAttrs (_old:
+     let
+       binPath = lib.makeBinPath [
+         asmfmt
+@@ -912,11 +822,11 @@ self: super: {
+       '';
+     });
+ 
+-  vim-gist = super.vim-gist.overrideAttrs (old: {
++  vim-gist = super.vim-gist.overrideAttrs (_old: {
+     dependencies = with self; [ webapi-vim ];
+   });
+ 
+-  vim-grammarous = super.vim-grammarous.overrideAttrs (old: {
++  vim-grammarous = super.vim-grammarous.overrideAttrs (_old: {
+     # use `:GrammarousCheck` to initialize checking
+     # In neovim, you also want to use set
+     #   let g:grammarous#show_first_error = 1
+@@ -945,14 +855,14 @@ self: super: {
+     meta.platforms = lib.platforms.all;
+   });
+ 
+-  vim-hier = super.vim-hier.overrideAttrs (old: {
++  vim-hier = super.vim-hier.overrideAttrs (_old: {
+     buildInputs = [ vim ];
+   });
+ 
+-  vim-isort = super.vim-isort.overrideAttrs (old: {
++  vim-isort = super.vim-isort.overrideAttrs (_old: {
+     postPatch = ''
+       substituteInPlace ftplugin/python_vimisort.vim \
+-        --replace 'import vim' 'import vim; import sys; sys.path.append("${python2.pkgs.isort}/${python2.sitePackages}")'
++        --replace 'import vim' 'import vim; import sys; sys.path.append("${python.pkgs.isort}/${python.sitePackages}")'
+     '';
+   });
+ 
+@@ -961,10 +871,10 @@ self: super: {
+       vim-markdown-composer-bin = rustPlatform.buildRustPackage rec {
+         pname = "vim-markdown-composer-bin";
+         inherit (super.vim-markdown-composer) src version;
+-        cargoSha256 = "03d7kap6vha1jmyfrjqaja5439x6mhnvjjbz3rmxb3x4dpppbpj1";
++        cargoSha256 = "1cvnjsw5dd02wrm1q5xi8b033rsn44f7fkmw5j7lhskv5j286zrh";
+       };
+     in
+-    super.vim-markdown-composer.overrideAttrs (oldAttrs: rec {
++    super.vim-markdown-composer.overrideAttrs (_oldAttrs: rec {
+       preFixup = ''
+         substituteInPlace "$out"/after/ftplugin/markdown/composer.vim \
+           --replace "let l:args = [s:plugin_root . '/target/release/markdown-composer']" \
+@@ -972,15 +882,15 @@ self: super: {
+       '';
+     });
+ 
+-  vim-metamath = super.vim-metamath.overrideAttrs (old: {
++  vim-metamath = super.vim-metamath.overrideAttrs (_old: {
+     preInstall = "cd vim";
+   });
+ 
+-  vim-snipmate = super.vim-snipmate.overrideAttrs (old: {
++  vim-snipmate = super.vim-snipmate.overrideAttrs (_old: {
+     dependencies = with self; [ vim-addon-mw-utils tlib_vim ];
+   });
+ 
+-  vim-speeddating = super.vim-speeddating.overrideAttrs (old: {
++  vim-speeddating = super.vim-speeddating.overrideAttrs (_old: {
+     dependencies = with self; [ vim-repeat ];
+   });
+ 
+@@ -992,28 +902,28 @@ self: super: {
+     '';
+   });
+ 
+-  vim-surround = super.vim-surround.overrideAttrs (old: {
++  vim-surround = super.vim-surround.overrideAttrs (_old: {
+     dependencies = with self; [ vim-repeat ];
+   });
+ 
+-  vim-textobj-entire = super.vim-textobj-entire.overrideAttrs (old: {
++  vim-textobj-entire = super.vim-textobj-entire.overrideAttrs (_old: {
+     dependencies = with self; [ vim-textobj-user ];
+     meta.maintainers = with lib.maintainers; [ farlion ];
+   });
+ 
+-  vim-unimpaired = super.vim-unimpaired.overrideAttrs (old: {
++  vim-unimpaired = super.vim-unimpaired.overrideAttrs (_old: {
+     dependencies = with self; [ vim-repeat ];
+   });
+ 
+-  vim-wakatime = super.vim-wakatime.overrideAttrs (old: {
+-    buildInputs = [ python2 ];
++  vim-wakatime = super.vim-wakatime.overrideAttrs (_old: {
++    buildInputs = [ python ];
+   });
+ 
+-  vim-xdebug = super.vim-xdebug.overrideAttrs (old: {
++  vim-xdebug = super.vim-xdebug.overrideAttrs (_old: {
+     postInstall = null;
+   });
+ 
+-  vim-xkbswitch = super.vim-xkbswitch.overrideAttrs (old: {
++  vim-xkbswitch = super.vim-xkbswitch.overrideAttrs (_old: {
+     patchPhase = ''
+       substituteInPlace plugin/xkbswitch.vim \
+         --replace /usr/local/lib/libxkbswitch.so ${xkb-switch}/lib/libxkbswitch.so
+@@ -1021,7 +931,7 @@ self: super: {
+     buildInputs = [ xkb-switch ];
+   });
+ 
+-  vim-yapf = super.vim-yapf.overrideAttrs (old: {
++  vim-yapf = super.vim-yapf.overrideAttrs (_old: {
+     buildPhase = ''
+       substituteInPlace ftplugin/python_yapf.vim \
+         --replace '"yapf"' '"${python3.pkgs.yapf}/bin/yapf"'
+@@ -1035,7 +945,7 @@ self: super: {
+     dependencies = with self; [ vim-addon-manager ];
+   };
+ 
+-  vimacs = super.vimacs.overrideAttrs (old: {
++  vimacs = super.vimacs.overrideAttrs (_old: {
+     buildPhase = ''
+       substituteInPlace bin/vim \
+         --replace '/usr/bin/vim' 'vim' \
+@@ -1051,7 +961,7 @@ self: super: {
+     };
+   });
+ 
+-  vimsence = super.vimsence.overrideAttrs (old: {
++  vimsence = super.vimsence.overrideAttrs (_old: {
+     meta = with lib; {
+       description = "Discord rich presence for Vim";
+       homepage = "https://github.com/hugolgst/vimsence";
+@@ -1059,7 +969,7 @@ self: super: {
+     };
+   });
+ 
+-  vimproc-vim = super.vimproc-vim.overrideAttrs (old: {
++  vimproc-vim = super.vimproc-vim.overrideAttrs (_old: {
+     buildInputs = [ which ];
+ 
+     buildPhase = ''
+@@ -1071,15 +981,15 @@ self: super: {
+     '';
+   });
+ 
+-  vimshell-vim = super.vimshell-vim.overrideAttrs (old: {
++  vimshell-vim = super.vimshell-vim.overrideAttrs (_old: {
+     dependencies = with self; [ vimproc-vim ];
+   });
+ 
+-  YankRing-vim = super.YankRing-vim.overrideAttrs (old: {
++  YankRing-vim = super.YankRing-vim.overrideAttrs (_old: {
+     sourceRoot = ".";
+   });
+ 
+-  YouCompleteMe = super.YouCompleteMe.overrideAttrs (old: {
++  YouCompleteMe = super.YouCompleteMe.overrideAttrs (_old: {
+     buildPhase = ''
+       substituteInPlace plugin/youcompleteme.vim \
+         --replace "'ycm_path_to_python_interpreter', '''" \
+@@ -1098,15 +1008,6 @@ self: super: {
+     };
+   });
+ 
+-  zoxide-vim = super.zoxide-vim.overrideAttrs (old: {
+-    buildInputs = [ zoxide ];
+-
+-    postPatch = ''
+-      substituteInPlace autoload/zoxide.vim \
+-        --replace "'zoxide_executable', 'zoxide'" "'zoxide_executable', '${zoxide}/bin/zoxide'"
+-    '';
+-  });
+-
+ } // (
+   let
+     nodePackageNames = [
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index a5c8dcfb50f5..e0304017d74c 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -28,7 +28,7 @@ let
+   # So an extension's attribute name should be of the form:
+   # "${mktplcRef.publisher}.${mktplcRef.name}".
+   #
+-  baseExtensions = self: lib.mapAttrs (_n: lib.recurseIntoAttrs)
++  baseExtensions = _self: lib.mapAttrs (_n: lib.recurseIntoAttrs)
+     {
+       _4ops.terraform = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+@@ -2320,7 +2320,7 @@ let
+       };
+     };
+ 
+-  aliases = self: super: {
++  aliases = _self: super: {
+     # aliases
+     ms-vscode = lib.recursiveUpdate super.ms-vscode { inherit (super.golang) go; };
+   };
+diff --git a/pkgs/applications/editors/vscode/extensions/python/default.nix b/pkgs/applications/editors/vscode/extensions/python/default.nix
+index 8d6834dceebf..d3f59400be07 100644
+--- a/pkgs/applications/editors/vscode/extensions/python/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/python/default.nix
+@@ -12,7 +12,7 @@
+ assert ctagsUseFixed -> null != ctags;
+ 
+ let
+-  liburcu-0-12 = liburcu.overrideAttrs (oldAttrs: rec {
++  liburcu-0-12 = liburcu.overrideAttrs (_oldAttrs: rec {
+     version = "0.12.2";
+     src = fetchurl {
+       url = "https://lttng.org/files/urcu/userspace-rcu-${version}.tar.bz2";
+@@ -22,7 +22,7 @@ let
+ 
+   lttng-ust-2-10 = (lttng-ust.override {
+     liburcu = liburcu-0-12;
+-  }).overrideAttrs (oldAttrs: rec {
++  }).overrideAttrs (_oldAttrs: rec {
+     version = "2.10.5";
+     src = fetchurl {
+       url = "https://lttng.org/files/lttng-ust/lttng-ust-${version}.tar.bz2";
+diff --git a/pkgs/applications/emulators/np2kai/default.nix b/pkgs/applications/emulators/np2kai/default.nix
+index 0ed47af8f5bf..8c4795882dc9 100644
+--- a/pkgs/applications/emulators/np2kai/default.nix
++++ b/pkgs/applications/emulators/np2kai/default.nix
+@@ -42,7 +42,7 @@ assert lib.assertOneOf "withSDLVersion" withSDLVersion [ "1" "2" ];
+ assert enableHAXM -> (lib.assertMsg enableX11
+   "Must enable X11 graphics interface for HAXM build.");
+ let
+-  inherit (lib) optional optionals optionalString;
++  inherit (lib) optionals optionalString;
+   inherit (lib.strings) concatStringsSep concatMapStringsSep;
+   isSDL2 = (withSDLVersion == "2");
+   sdlInfix = optionalString isSDL2 "2";
+diff --git a/pkgs/misc/drivers/epkowa/default.nix b/pkgs/misc/drivers/epkowa/default.nix
+index 29ebfa173296..0d533238263d 100644
+--- a/pkgs/misc/drivers/epkowa/default.nix
++++ b/pkgs/misc/drivers/epkowa/default.nix
+@@ -289,7 +289,7 @@ let plugins = {
+ in
+ let fwdir = symlinkJoin {
+   name = "esci-firmware-dir";
+-  paths = lib.mapAttrsToList (name: value: value + /share/esci) plugins;
++  paths = lib.mapAttrsToList (_name: value: value + /share/esci) plugins;
+ };
+ in
+ let iscan-data = stdenv.mkDerivation rec {
+@@ -367,7 +367,7 @@ stdenv.mkDerivation rec {
+     registry=$out/bin/iscan-registry;
+   '' +
+   lib.concatStrings (lib.mapAttrsToList
+-    (name: value: ''
++    (_name: value: ''
+       plugin=${value};
+       ${value.passthru.registrationCommand}
+     '')
+@@ -378,7 +378,7 @@ stdenv.mkDerivation rec {
+       Includes gui-less iscan (aka. Image Scan! for Linux).
+       Supported hardware: at least :
+     '' +
+-    lib.concatStringsSep ", " (lib.mapAttrsToList (name: value: value.passthru.hw) plugins);
++    lib.concatStringsSep ", " (lib.mapAttrsToList (_name: value: value.passthru.hw) plugins);
+     maintainers = with lib.maintainers; [ symphorien dominikh ];
+   };
+ }
