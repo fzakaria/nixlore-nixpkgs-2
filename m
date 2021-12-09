@@ -1,47 +1,47 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] vscodium: 1.62.3 -> 1.63.0
-Date: Thu, 09 Dec 2021 14:10:04 +0000
-Message-ID: <149858.patch.62a41a6b87be@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] vscode: 1.63.0 -> 1.63.1
+Date: Thu, 09 Dec 2021 14:10:05 +0000
+Message-ID: <149858.patch.bd7f2de57c7b@nixpkgs.nixlore.dev>
 In-Reply-To: <149858@nixpkgs.nixlore.dev>
 References: <149858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149858/commits/62a41a6b87bebaac96b56624640db44cd099f061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149858/commits/bd7f2de57c7bdbd41e1613c515ab1089ae34829c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0265685614f0b06c0216aafe8a58eb333486a0d0)
+(cherry picked from commit e21ca17af22c625b15eb23d973c0ece879d60731)
 ---
- pkgs/applications/editors/vscode/vscodium.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/vscode/vscode.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 75ac5f160eae..4b795fceba2d 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -13,10 +13,10 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index fd56434e7b04..0cf3ba1bd2c8 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -14,17 +14,17 @@ let
+   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
  
    sha256 = {
--    x86_64-linux = "0g1c88i0nkg4hys00vhqp0i2n3kjl395fd2rimi2p49y042b5c9g";
--    x86_64-darwin = "1521aqrv9zx2r5cy8h2011iz3v5lvayizlgv8j7j8qi272mmvx5k";
--    aarch64-linux = "1kk0jrhqx6q325zmfg553pqmk6v9cx3a99bsh9rzvdlca94nmpj0";
--    armv7l-linux = "08hy61a9pp18b1x7lnsc7b9y3bvnjmavazz7qkhp5qxl2gs802wm";
-+    x86_64-linux = "17kck7pkklhifm6hpsd93wmnyk06vi9sa55gp62m3diymp1b129z";
-+    x86_64-darwin = "1japc6yyvw07rll53pf2jfg89m2g9jqj5daghg10v1gqk98j7r3x";
-+    aarch64-linux = "0zg05q0hyldnw5g8b9zdf0ls4s07fixib7v830wa5dyi2sjcv149";
-+    armv7l-linux = "0mky66cyxhx3cfm35sa4vlwh8m1878rc80jml9mqxdhlrpnxgdiy";
+-    x86_64-linux = "1w28rmb9fi45s85rrlzzh6r826dnyisd6lh3j8ir4hx6d34cawsf";
+-    x86_64-darwin = "1fyg3ygqk0z3jcj5bskgprlq8k9j134y75xq06z4xbv1dhgwhswj";
+-    aarch64-linux = "0hha9ksbj51zmq0p3d1fwni4jd0yp0wab0w19carmbhnydhrgh22";
+-    aarch64-darwin = "1cmrh621z7ddl4qh95hm0nwzazshl71a43c6113jf4w6b1kvy5m5";
+-    armv7l-linux = "1kipvqc5hrpgsfw7x2ab5jydf7zksdd3q8qr2mg20kjsdi4skwy4";
++    x86_64-linux = "0xn2gcvqjbj2adfwq2s0pz1n4yxg6spq4hifhvwavb34pn9yc9p9";
++    x86_64-darwin = "13kgsxhjdfcdgz8xbhzpd7x1xh6am255dwxpbr03cg4p8iwfd3ig";
++    aarch64-linux = "166ag0k0j8wixm3arl1ld4a4qi92ff1zvb6whhqshzdv0s39pys3";
++    aarch64-darwin = "08g8qjbvlp27i37z7jcsvzgg6vm0grppnlh0jyji6lz31ksib6pz";
++    armv7l-linux = "15l9kr01f0jxfi0a9dnldsjrwzv9x60ljgvmlh0zhx4h0q1x0n7l";
    }.${system};
- 
-   sourceRoot = {
-@@ -31,7 +31,7 @@ in
- 
+ in
+   callPackage ./generic.nix rec {
      # Please backport all compatible updates to the stable release.
      # This is important for the extension ecosystem.
--    version = "1.62.3";
-+    version = "1.63.0";
-     pname = "vscodium";
+-    version = "1.63.0";
++    version = "1.63.1";
+     pname = "vscode";
  
-     executableName = "codium";
+     executableName = "code" + lib.optionalString isInsiders "-insiders";
