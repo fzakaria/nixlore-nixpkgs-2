@@ -1,15 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: remove the lib fix-point
-Date: Thu, 09 Dec 2021 16:49:45 +0000
-Message-ID: <149881.r827944116@nixpkgs.nixlore.dev>
-In-Reply-To: <149881@nixpkgs.nixlore.dev>
-References: <149881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-17_x: fix darwin build by backporting an upstream patch
+Date: Thu, 09 Dec 2021 16:51:27 +0000
+Message-ID: <149556.rc765975914@nixpkgs.nixlore.dev>
+In-Reply-To: <149556.rc765242861@nixpkgs.nixlore.dev>
+References: <149556@nixpkgs.nixlore.dev> <149556.rc765242861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149881#pullrequestreview-827944116
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149556#discussion_r765975914
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a good change, but also a breaking change. Users of `lib.extend` should be given time to migrate their code with a deprecation message. The message should reference documentation that helps them migrate. They'll need to learn about `specialArgs` for example.
+> diff --git a/pkgs/development/web/nodejs/v17.nix b/pkgs/development/web/nodejs/v17.nix
+> @@ -9,5 +9,5 @@ buildNodejs {
+>    inherit enableNpm;
+>    version = "17.1.0";
+>    sha256 = "1iyazwpgv3pxqh7zz3s87qwrbahifrj9sj1a2vwhkc4jxcvkz03b";
+> -  patches = [ ./disable-darwin-v8-system-instrumentation.patch ];
+> +  patches = [ ./disable-darwin-v8-system-instrumentation.patch ./macos-shared-openssl-fix.patch ];
+
+Sure, updated.
