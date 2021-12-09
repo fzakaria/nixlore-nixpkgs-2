@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should we package the Discourse Beta branch?
-Date: Wed, 08 Dec 2021 17:15:48 +0000
-Message-ID: <146308.closed.1638983748@nixpkgs.nixlore.dev>
-In-Reply-To: <146308@nixpkgs.nixlore.dev>
-References: <146308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sentry-sdk: 1.4.3 -> 1.5.0
+Date: Thu, 09 Dec 2021 07:12:56 +0000
+Message-ID: <146466.merged.1639033976@nixpkgs.nixlore.dev>
+In-Reply-To: <146466@nixpkgs.nixlore.dev>
+References: <146466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146308
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146466
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 47ae9997ab257dc46903a56a9ffa8b4e518e0c38.
