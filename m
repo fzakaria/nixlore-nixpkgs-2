@@ -1,55 +1,32 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lockfile-progs: refactor
-Date: Thu, 09 Dec 2021 18:33:22 +0000
-Message-ID: <149897.patch.7281a936b485@nixpkgs.nixlore.dev>
-In-Reply-To: <149897@nixpkgs.nixlore.dev>
-References: <149897@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option returns the wrong values.
+Date: Thu, 09 Dec 2021 18:34:53 +0000
+Message-ID: <149891.c990116959@nixpkgs.nixlore.dev>
+In-Reply-To: <149891@nixpkgs.nixlore.dev>
+References: <149891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149897/commits/7281a936b485412deef49dd6173fca66c86ae2b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149891#issuecomment-990116959
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lockfile-progs/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+nixos-option uses either the 
+```
+NIXOS_CONFIG
+    Path to the main NixOS configuration module. Defaults to /etc/nixos/configuration.nix.
+```
+env var to find the config 
 
-diff --git a/pkgs/tools/misc/lockfile-progs/default.nix b/pkgs/tools/misc/lockfile-progs/default.nix
-index a70d0e7589ff..eb684f16417d 100644
---- a/pkgs/tools/misc/lockfile-progs/default.nix
-+++ b/pkgs/tools/misc/lockfile-progs/default.nix
-@@ -1,27 +1,28 @@
- { lib, stdenv, fetchurl, liblockfile }:
- 
- stdenv.mkDerivation rec {
--  _name   = "lockfile-progs";
-+  pname   = "lockfile-progs";
-   version = "0.1.19";
--  name    = "${_name}-${version}";
- 
-   src = fetchurl {
--    url = "mirror://debian/pool/main/l/${_name}/${_name}_${version}.tar.gz";
-+    url = "mirror://debian/pool/main/l/${pname}/${pname}_${version}.tar.gz";
-     sha256 = "sha256-LFcEsByPR0+CkheA5Fkqknsr9qbXYWNUpsXXzVZkhX4=";
-   };
- 
-   buildInputs = [ liblockfile ];
- 
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/bin $out/man/man1
-     install -s bin/* $out/bin
-     install man/*.1 $out/man/man1
-+    runHook postInstall
-   '';
- 
-   meta = {
-     description = "Programs for locking and unlocking files and mailboxes";
-     homepage = "http://packages.debian.org/sid/lockfile-progs";
--    license = lib.licenses.gpl2;
-+    license = lib.licenses.gpl2Only;
- 
-     maintainers = [ lib.maintainers.bluescreen303 ];
-     platforms = lib.platforms.all;
+or
+```
+-I path
+    This option is passed to the underlying nix-instantiate invocation.
+```
+example `-I nixos-config=something.nix`
+
+or the nixos-config in $NIX_PATH which is the default one thats set
+```
+/home/user/.nix-defexpr/channels:nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/root/channels
+```
