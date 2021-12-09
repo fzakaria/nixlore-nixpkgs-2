@@ -1,35 +1,20 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Modules opening firewall ports by default
-Date: Thu, 09 Dec 2021 17:35:29 +0000
-Message-ID: <149889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] spidermonkey_91: 91.3.0 -> 91.4.0
+Date: Thu, 09 Dec 2021 17:37:13 +0000
+Message-ID: <149890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149889
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149890
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Certain NixOS modules open firewall ports by default. [According to the Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#reviewing-contributions-new-modules) this is not desired behaviour, with an exception for sshd https://github.com/NixOS/nixpkgs/pull/75454#issuecomment-564573908.
+Bot-based backport to `release-21.11`, triggered by a label in #149658.
 
-This could break existing setups, so I would be interested to here from maintainers what the best mitigations would be e.g.
-- Recording the changed default in release notes
-- Warning at evaluation if `open{Ports|Firewall}` is not explicitly set for these services
-- Gating the new default behaviour behind a `stateVersion` check
-
-Known offending modules:
- - [x] services/networking/unifi.nix
- - [x] services/video/unifi-video.nix
- - [ ] services/networking/avahi-daemon.nix
- - [x] services/cluster/hadoop/hdfs.nix
- - [x] services/audio/snapserver.nix
- - [ ] services/networking/tailscale-derper.nix
-
-## Notify Maintainers
-@erictapen @pennae (unifi)
-@rsynnest (unifi-video)
-@tobim (snapserver)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/149889
+GitHub: https://github.com/NixOS/nixpkgs/pull/149890
+base-commit: a495e0fce76ebeac48291ea660569a07355510b4
