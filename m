@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashup-events: rm shellcheck from checkPhase
-Date: Thu, 09 Dec 2021 14:51:15 +0000
-Message-ID: <148845.merged.1639061475@nixpkgs.nixlore.dev>
-In-Reply-To: <148845@nixpkgs.nixlore.dev>
-References: <148845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] treewide: pin boost version for problematic dependers
+Date: Thu, 09 Dec 2021 15:05:07 +0000
+Message-ID: <148668.r827806329@nixpkgs.nixlore.dev>
+In-Reply-To: <148668@nixpkgs.nixlore.dev>
+References: <148668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148845
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148668#pullrequestreview-827806329
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61727e0e57e73113aca16981ea00275b299fbf94.
+Approved.
+
+LGTM
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
