@@ -1,12 +1,12 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/redis: enable multiple instances of redis-server
-Date: Thu, 09 Dec 2021 13:13:07 +0000
-Message-ID: <142635.rc765775327@nixpkgs.nixlore.dev>
+Date: Thu, 09 Dec 2021 13:19:10 +0000
+Message-ID: <142635.rc765779884@nixpkgs.nixlore.dev>
 In-Reply-To: <142635.patch.7a231e87d718@nixpkgs.nixlore.dev>
 References: <142635@nixpkgs.nixlore.dev> <142635.patch.7a231e87d718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142635#discussion_r765775327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142635#discussion_r765779884
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
 > @@ -25,202 +26,261 @@ in {
->      (mkRemovedOptionModule [ "services" "redis" "appendOnlyFilename" ] "This option was never used.")
->      (mkRemovedOptionModule [ "services" "redis" "pidFile" ] "This option was removed.")
->      (mkRemovedOptionModule [ "services" "redis" "extraConfig" ] "Use services.redis.settings instead.")
+> [...]
+> -        type = types.int;
+> -        default = 750;
+> -        description = "Change permissions for the socket";
+> -        example = 700;
+> -      };
+> +            bind = mkOption {
+> +              type = with types; nullOr str;
+> +              default = if name == "" then "127.0.0.1" else null;
 
-```suggestion
-    (mkRemovedOptionModule [ "services" "redis" "extraConfig" ] "Use services.redis.*.settings instead.")
-```
+why this default?
