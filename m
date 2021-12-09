@@ -1,19 +1,25 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: improve docs on how to upgrade
-Date: Thu, 09 Dec 2021 21:52:13 +0000
-Message-ID: <149013.c990311412@nixpkgs.nixlore.dev>
-In-Reply-To: <149013@nixpkgs.nixlore.dev>
-References: <149013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vice: 3.1 -> 3.5
+Date: Thu, 09 Dec 2021 22:26:22 +0000
+Message-ID: <148794.r828261459@nixpkgs.nixlore.dev>
+In-Reply-To: <148794@nixpkgs.nixlore.dev>
+References: <148794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149013#issuecomment-990311412
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148794#pullrequestreview-828261459
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, nice!
+Approved.
 
-Can you maybe make explicit in which directory to run the two scripts at the end?
+Result of `nixpkgs-review pr 148794` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I really wished we could make this still easier to deploy for users. e.g. have a `pkg.postgres_12_to_13_migration` to install? We can probably auto-generate those from the versions of the available postgres packages?
+  1 package built:
+
+- vice
+
+Binaries seem to work fine.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
