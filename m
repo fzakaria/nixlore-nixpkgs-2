@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] privoxy: 3.0.32 -> 3.0.33
-Date: Thu, 09 Dec 2021 13:49:01 +0000
-Message-ID: <149844.merged.1639057741@nixpkgs.nixlore.dev>
-In-Reply-To: <149844@nixpkgs.nixlore.dev>
-References: <149844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] privoxy: 3.0.32 -> 3.0.33
+Date: Thu, 09 Dec 2021 13:53:09 +0000
+Message-ID: <149855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149844
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149855
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0eca3431441d401ac8109b51caafee492e1ac71.
+Bot-based backport to `release-21.05`, triggered by a label in #149844.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149855
+base-commit: 5894b65492c86a777fc124c400821c31f7ebed04
