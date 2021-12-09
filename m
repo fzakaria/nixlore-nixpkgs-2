@@ -1,17 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dstp: 0.3.0 -> 0.4.0
-Date: Thu, 09 Dec 2021 08:42:28 +0000
-Message-ID: <149707.c989632411@nixpkgs.nixlore.dev>
-In-Reply-To: <149707@nixpkgs.nixlore.dev>
-References: <149707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] rewrite autoPatchelfHook in python
+Date: Thu, 09 Dec 2021 08:43:05 +0000
+Message-ID: <149731.rc765550457@nixpkgs.nixlore.dev>
+In-Reply-To: <149731.rc765355119@nixpkgs.nixlore.dev>
+References: <149731@nixpkgs.nixlore.dev> <149731.rc765355119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149707#issuecomment-989632411
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731#discussion_r765550457
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If there is a documentation about how to upgrade packages, i'd love to learn it and try my best next time, thanks in advance!
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
+> @@ -0,0 +1,316 @@
+> [...]
+> +    for dep in missing:
+> +        if dep.startswith("/"):
+> +            # This is an absolute path. If it exists, just use it. Otherwise,
+> +            # we probably want this to produce an error when checked (because
+> +            # just updating the rpath won't satisfy it).
+> +            if os.path.isfile(dep):
+> +                continue
+> +        elif os.path.isfile(os.path.join(libcLib, dep)):
 
-https://nixos.org/manual/nixpkgs/stable/#chap-submitting-changes
+Not quite, but I get the idea :-)
