@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fwupd fails to update BIOS
-Date: Thu, 09 Dec 2021 09:33:29 +0000
-Message-ID: <148542.closed.1639042409@nixpkgs.nixlore.dev>
-In-Reply-To: <148542@nixpkgs.nixlore.dev>
-References: <148542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update
+Date: Thu, 09 Dec 2021 10:52:50 +0000
+Message-ID: <148265.closed.1639047170@nixpkgs.nixlore.dev>
+In-Reply-To: <148265@nixpkgs.nixlore.dev>
+References: <148265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148542
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148265
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
