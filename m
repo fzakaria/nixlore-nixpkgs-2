@@ -1,17 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntl: 11.4.4 -> 11.5.1
-Date: Thu, 09 Dec 2021 14:11:58 +0000
-Message-ID: <149806.r827733487@nixpkgs.nixlore.dev>
-In-Reply-To: <149806@nixpkgs.nixlore.dev>
-References: <149806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-21.11] vscode, vscodium: 1.62.3 -> 1.63.2
+Date: Thu, 09 Dec 2021 14:12:12 +0000
+Message-ID: <149858.c989888951@nixpkgs.nixlore.dev>
+In-Reply-To: <149858@nixpkgs.nixlore.dev>
+References: <149858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149806#pullrequestreview-827733487
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149858#issuecomment-989888951
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: collares <collares@users.noreply.github.com>
+@ofborg test vscodium
