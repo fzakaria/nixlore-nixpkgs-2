@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode, vscodium: 1.62.3 -> 1.63.0
-Date: Thu, 09 Dec 2021 17:13:28 +0000
-Message-ID: <149829.c990051265@nixpkgs.nixlore.dev>
-In-Reply-To: <149829@nixpkgs.nixlore.dev>
-References: <149829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: remove the lib fix-point
+Date: Thu, 09 Dec 2021 17:22:06 +0000
+Message-ID: <149881.c990058439@nixpkgs.nixlore.dev>
+In-Reply-To: <149881@nixpkgs.nixlore.dev>
+References: <149881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149829#issuecomment-990051265
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149881#issuecomment-990058439
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this @bobby285271 !
+I'm against this in its current form because it breaks the original reason I added `.extends` in https://github.com/NixOS/nixpkgs/pull/38522. Please take a look at the whole discussion in that PR
