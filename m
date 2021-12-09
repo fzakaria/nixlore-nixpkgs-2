@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/54] openwsman: 2.7.0 -> 2.7.1
-Date: Thu, 09 Dec 2021 10:12:43 +0000
-Message-ID: <149825.patch.22dcba5bdf8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/54] odamex: 0.8.2 -> 0.9.5
+Date: Thu, 09 Dec 2021 10:12:44 +0000
+Message-ID: <149825.patch.3a78bc437331@nixpkgs.nixlore.dev>
 In-Reply-To: <149825@nixpkgs.nixlore.dev>
 References: <149825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/22dcba5bdf8b0d9f8ce786288a89b6088f2be9f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/3a78bc437331245c806d6d4eef46c45803f34caa
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openwsman/default.nix | 4 ++--
+ pkgs/games/odamex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/openwsman/default.nix b/pkgs/development/libraries/openwsman/default.nix
-index 9276ccac6fd2..446952b30051 100644
---- a/pkgs/development/libraries/openwsman/default.nix
-+++ b/pkgs/development/libraries/openwsman/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/games/odamex/default.nix b/pkgs/games/odamex/default.nix
+index 8b58ec67eda4..7905cfaa3855 100644
+--- a/pkgs/games/odamex/default.nix
++++ b/pkgs/games/odamex/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "openwsman";
--  version = "2.7.0";
-+  version = "2.7.1";
+   pname = "odamex";
+-  version = "0.8.2";
++  version = "0.9.5";
  
-   src = fetchFromGitHub {
-     owner  = "Openwsman";
-     repo   = "openwsman";
-     rev    = "v${version}";
--    sha256 = "19dj38jyzhhhvk863cikcwk5awzlq3337pxmsaqqm4wrcygrkfmx";
-+    sha256 = "sha256-/fSVzpGPObMkJIu7j6eR6A7Gtf2jttoPhcSayBvn3IU=";
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${pname}-src-${version}.tar.bz2";
+-    sha256 = "0d4v1l7kghkz1xz92jxlx50x3iy94z7ix1i3209m5j5545qzxrqq";
++    sha256 = "sha256-WBqO5fWzemw1kYlY192v0nnZkbIEVuWmjWYMy+1ODPQ=";
    };
  
    nativeBuildInputs = [ cmake pkg-config ];
