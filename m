@@ -1,15 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: 6.2 -> 6.3
-Date: Wed, 08 Dec 2021 23:51:00 +0000
-Message-ID: <146685.c989320336@nixpkgs.nixlore.dev>
-In-Reply-To: <146685@nixpkgs.nixlore.dev>
-References: <146685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/podman: Fix AppArmor support
+Date: Thu, 09 Dec 2021 01:58:20 +0000
+Message-ID: <146969.rc765377658@nixpkgs.nixlore.dev>
+In-Reply-To: <146969.r827131007@nixpkgs.nixlore.dev>
+References: <146969@nixpkgs.nixlore.dev> <146969.r827131007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146685#issuecomment-989320336
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146969#discussion_r765377658
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebasing against https://hydra.nixos.org/eval/1729230 5c96dface89cc4fd9b462fb637974c9d5a7b3d29.
+> diff --git a/nixos/tests/podman-apparmor.nix b/nixos/tests/podman-apparmor.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +      def su_cmd(cmd, user = "alice"):
+> +          cmd = shlex.quote(cmd)
+> +          return f"su {user} -l -c {cmd}"
+> +
+> +
+> +      with subtest("Run container as root"):
+> +          podman.succeed("tar cvf scratchimg.tar --files-from /dev/null && podman import scratchimg.tar scratchimg")
+
+```suggestion
+          podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
+```
