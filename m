@@ -1,17 +1,37 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/options: Warn about options without type
-Date: Thu, 09 Dec 2021 19:32:53 +0000
-Message-ID: <127066.c990167556@nixpkgs.nixlore.dev>
+Date: Thu, 09 Dec 2021 19:49:34 +0000
+Message-ID: <127066.c990184429@nixpkgs.nixlore.dev>
 In-Reply-To: <127066@nixpkgs.nixlore.dev>
 References: <127066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127066#issuecomment-990167556
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127066#issuecomment-990184429
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's the same logic (I think) as with the description which throws a warning as well without the dangers of changing the default type.
-It shouldn't change anything for anyone with custom modules (us included) but fail ofborg evaluation because ofborg expects the eval to have no warnings. So this should in the end have no effect for no-nixpkgs projects apart from the warnings.
-We could implement an option to disable these warnings (if it annoys enough people in the future) that could also disable the warnings about the descriptions.
+The PR in its current state throws warnings for user-defined options without a type. E.g. with a `config.nix` like
+```nix
+{ lib, config, ... }: {
+  options.foo = lib.mkOption {
+    default = "test";
+  };
+
+  config = {
+    fileSystems."/".device = "/nodev";
+    boot.loader.grub.device = "nodev";
+
+    environment.etc.foo.text = config.foo;
+  };
+}
+```
+Evaluating it:
+```
+$ nix-instantiate nixos --arg configuration ./config.nix -A system
+trace: warning: Option `foo' defined in `/home/infinisil/src/nixpkgs/config.nix' has no type.
+       Please specify a valid types from <nixpkgs/lib/types.nix> or use types.unspecified if there is no appropriate type.
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+/nix/store/iw5i9w8z1z0klb8k9ja5y4iqh4bcy7d0-nixos-system-nixos-22.05pre-git.drv
+```
