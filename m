@@ -1,30 +1,20 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsCross.x86_64-unknown-redox: fix evaluation of stdenv
-Date: Thu, 09 Dec 2021 21:38:01 +0000
-Message-ID: <149927.patch.1041d77cb098@nixpkgs.nixlore.dev>
-In-Reply-To: <149927@nixpkgs.nixlore.dev>
-References: <149927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nmapthon2: init at 0.1.2
+Date: Thu, 09 Dec 2021 21:40:24 +0000
+Message-ID: <149921.c990297653@nixpkgs.nixlore.dev>
+In-Reply-To: <149921@nixpkgs.nixlore.dev>
+References: <149921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149927/commits/1041d77cb098ebf4b0b625a97f2fe687b952f9ef
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149921#issuecomment-990297653
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/relibc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 149921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/relibc/default.nix b/pkgs/development/libraries/relibc/default.nix
-index 5f27f902fa9b..eb84ed85c611 100644
---- a/pkgs/development/libraries/relibc/default.nix
-+++ b/pkgs/development/libraries/relibc/default.nix
-@@ -73,6 +73,6 @@ redoxRustPlatform.buildRustPackage rec {
-     description = "C Library in Rust for Redox and Linux";
-     license = licenses.mit;
-     maintainers = [ maintainers.aaronjanse ];
--    platforms = platforms.redox;
-+    platforms = platforms.redox ++ [ "x86_64-linux" ];
-   };
- }
+  2 packages built:
+
+- python38Packages.nmapthon2
+- python39Packages.nmapthon2
