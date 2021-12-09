@@ -1,40 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/54] python3Packages.cloudsplaining: 0.4.8 -> 0.4.9
-Date: Thu, 09 Dec 2021 10:12:36 +0000
-Message-ID: <149825.patch.0d7ae85724a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/54] ocamlPackages.graphics: 5.1.1 -> 5.1.2
+Date: Thu, 09 Dec 2021 10:12:37 +0000
+Message-ID: <149825.patch.976e8195ecc9@nixpkgs.nixlore.dev>
 In-Reply-To: <149825@nixpkgs.nixlore.dev>
 References: <149825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/0d7ae85724a336f1187a8839af05df7db8f8be2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/976e8195ecc92ba647dfa9e13f5cddfc97f1a33b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cloudsplaining/default.nix | 4 ++--
+ pkgs/development/ocaml-modules/graphics/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cloudsplaining/default.nix b/pkgs/development/python-modules/cloudsplaining/default.nix
-index 2a5dc7efcdf8..23c911f8e4a6 100644
---- a/pkgs/development/python-modules/cloudsplaining/default.nix
-+++ b/pkgs/development/python-modules/cloudsplaining/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/ocaml-modules/graphics/default.nix b/pkgs/development/ocaml-modules/graphics/default.nix
+index 10d0b4ea6fc7..38db74fc9faf 100644
+--- a/pkgs/development/ocaml-modules/graphics/default.nix
++++ b/pkgs/development/ocaml-modules/graphics/default.nix
+@@ -3,13 +3,13 @@
+ buildDunePackage rec {
  
- buildPythonPackage rec {
-   pname = "cloudsplaining";
--  version = "0.4.8";
-+  version = "0.4.9";
+   pname = "graphics";
+-  version = "5.1.1";
++  version = "5.1.2";
  
-   disabled = pythonOlder "3.6";
+   useDune2 = true;
  
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "salesforce";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-t1eSPa1KqzUB2xYGkU10lVIZQ3CcIHiZZtTa0j2TUGc=";
-+    sha256 = "sha256-87ZUYHN64gnbF2g9BjPFNbwMaGFxAy3Yb8UdT3BUqC0=";
+   src = fetchurl {
+     url = "https://github.com/ocaml/graphics/releases/download/${version}/graphics-${version}.tbz";
+-    sha256 = "sha256-KGyD497ZKHA2xeXHezmh3P1zoSlre1h5N9zjkAFmMo4=";
++    sha256 = "sha256-QA/YHSPxy0FGuWl5NCwkeXHdVPWHn/0vgOx80CEuMtQ=";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [ dune-configurator ];
