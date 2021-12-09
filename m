@@ -1,42 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.weconnect: init at 0.26.0, python3Packages.weconnect-mqtt: init at 0.20.0
-Date: Thu, 09 Dec 2021 19:38:53 +0000
-Message-ID: <149911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.ascii-magic: init at 1.6
+Date: Thu, 09 Dec 2021 19:38:54 +0000
+Message-ID: <149911.patch.82adb2a3e846@nixpkgs.nixlore.dev>
+In-Reply-To: <149911@nixpkgs.nixlore.dev>
+References: <149911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149911/commits/82adb2a3e846c4dd006f9577b472552a3ae8d39f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python client for the Volkswagen WeConnect Services
-
-https://github.com/tillsteinbach/WeConnect-python
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149911
-base-commit: 913585103b8311c7f946d3d3ff48419b9ad14b21
+ .../python-modules/ascii-magic/default.nix    | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ascii-magic/default.nix
+
+diff --git a/pkgs/development/python-modules/ascii-magic/default.nix b/pkgs/development/python-modules/ascii-magic/default.nix
+new file mode 100644
+index 000000000000..6a1b617c03ed
+--- /dev/null
++++ b/pkgs/development/python-modules/ascii-magic/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, colorama
++, fetchPypi
++, pillow
++}:
++
++buildPythonPackage rec {
++  pname = "ascii-magic";
++  version = "1.6";
++
++  src = fetchPypi {
++    pname = "ascii_magic";
++    inherit version;
++    sha256 = "sha256-faVRj3No5z8R4hUaDAYIBKoUniZ7Npt+52U/vXsEalE=";
++  };
++
++  propagatedBuildInputs = [
++    colorama
++    pillow
++  ];
++
++  # Project is not tagging releases and tests are not shipped with PyPI source
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "ascii_magic"
++  ];
++
++  meta = with lib; {
++    description = "Python module to converts pictures into ASCII art";
++    homepage = "https://github.com/LeandroBarone/python-ascii_magic";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 40e0c5b44ff8..c6411687de51 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -603,6 +603,8 @@ in {
+ 
+   asana = callPackage ../development/python-modules/asana { };
+ 
++  ascii-magic = callPackage ../development/python-modules/ascii-magic { };
++
+   asciimatics = callPackage ../development/python-modules/asciimatics { };
+ 
+   asciitree = callPackage ../development/python-modules/asciitree { };
