@@ -1,19 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/redis: enable multiple instances of redis-server
-Date: Thu, 09 Dec 2021 13:30:04 +0000
-Message-ID: <142635.c989854159@nixpkgs.nixlore.dev>
-In-Reply-To: <142635@nixpkgs.nixlore.dev>
-References: <142635@nixpkgs.nixlore.dev>
+Date: Thu, 09 Dec 2021 13:58:59 +0000
+Message-ID: <142635.rc765813844@nixpkgs.nixlore.dev>
+In-Reply-To: <142635.rc765775327@nixpkgs.nixlore.dev>
+References: <142635@nixpkgs.nixlore.dev> <142635.rc765775327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142635#issuecomment-989854159
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142635#discussion_r765813844
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this interacts with #148456 more than any other module so that's fine.
-Peeking at the PR, it seems that "" instead of "default" could be a decent choice if it means that the module logic is simpler and more predictable.
-Please do add instructions to the release notes and explain the occurrences of "" using inline comments, so other maintainers know what's going on.
+> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+> @@ -25,202 +26,261 @@ in {
+>      (mkRemovedOptionModule [ "services" "redis" "appendOnlyFilename" ] "This option was never used.")
+>      (mkRemovedOptionModule [ "services" "redis" "pidFile" ] "This option was removed.")
+>      (mkRemovedOptionModule [ "services" "redis" "extraConfig" ] "Use services.redis.settings instead.")
 
-That all said, I will leave the review to maintainers who use redis.
+Thanks, I forgot to change this old one. Note that it should be `services.redis.servers.*.settings` (there is a `servers` component because some options are global to all servers: `package` and `vmOverCommit`)
