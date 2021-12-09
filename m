@@ -1,38 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/54] openfortivpn: 1.16.0 -> 1.17.1
-Date: Thu, 09 Dec 2021 10:12:45 +0000
-Message-ID: <149825.patch.286027a38ccf@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/54] obfs4: 0.0.10 -> 0.0.11
+Date: Thu, 09 Dec 2021 10:12:46 +0000
+Message-ID: <149825.patch.41aba05cb345@nixpkgs.nixlore.dev>
 In-Reply-To: <149825@nixpkgs.nixlore.dev>
 References: <149825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/286027a38ccf5d2b2bc307eb5f75bfbadb2a89a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/41aba05cb3451f6a9f238a1884ccf4e9a0c94652
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/openfortivpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/obfs4/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/openfortivpn/default.nix b/pkgs/tools/networking/openfortivpn/default.nix
-index e02782cccbfd..30495b918462 100644
---- a/pkgs/tools/networking/openfortivpn/default.nix
-+++ b/pkgs/tools/networking/openfortivpn/default.nix
-@@ -8,13 +8,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "openfortivpn";
--  version = "1.16.0";
-+  version = "1.17.1";
+diff --git a/pkgs/tools/networking/obfs4/default.nix b/pkgs/tools/networking/obfs4/default.nix
+index 0a74deea17d5..31979d3aa979 100644
+--- a/pkgs/tools/networking/obfs4/default.nix
++++ b/pkgs/tools/networking/obfs4/default.nix
+@@ -2,15 +2,15 @@
  
-   src = fetchFromGitHub {
-     owner = "adrienverge";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-wijP9VGKXlxCAU3xN6+cv9+NGwBS55ql8WsZZ592b/k=";
-+    sha256 = "sha256-wSbE3vq9/o1r80zRT1rO9zAG6ws1nG18ALXYd9BAbLA=";
+ buildGoModule rec {
+   pname = "obfs4";
+-  version = "0.0.10";
++  version = "0.0.11";
+ 
+   src = fetchgit {
+     url = meta.repositories.git;
+     rev = "refs/tags/${pname}proxy-${version}";
+-    sha256 = "05aqmw8x8s0yqyqmdj5zcsq06gsbcmrlcd52gaqm20m1pg9503ad";
++    sha256 = "sha256-VjJ/Pc1YjNB2iLnN/5CxuaxolcaR1IMWgoESMzOXU/g=";
    };
  
-   # we cannot write the config file to /etc and as we don't need the file, so drop it
+-  vendorSha256 = "0h3gjxv26pc6cysvy1hny2f4abw6i847dk8fx0m113ixx9qghk87";
++  vendorSha256 = "sha256-xGCK8biTYcrmKbsl6ZyCjpRrVP9x5xGrC3VcMsR7ETo=";
+ 
+   doCheck = false;
+ 
