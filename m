@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 87: sqlite-3.27.2+replication3: 1 advisory [9.8]
-Date: Sat, 27 Nov 2021 09:24:59 +0000
-Message-ID: <92017.closed.1638005099@nixpkgs.nixlore.dev>
-In-Reply-To: <92017@nixpkgs.nixlore.dev>
-References: <92017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Firefox nix addon support
+Date: Thu, 09 Dec 2021 19:22:41 +0000
+Message-ID: <91724.c990153144@nixpkgs.nixlore.dev>
+In-Reply-To: <91724@nixpkgs.nixlore.dev>
+References: <91724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92017
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91724#issuecomment-990153144
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/some-applications-firefox-mousepad-do-not-open-anymore-with-my-settings-but-as-first-time-opened-after-nightly-nixos-update-using-unstable-channel/16489/3
