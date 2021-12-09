@@ -1,53 +1,51 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ceph: 16.2.6 -> 16.2.7
-Date: Thu, 09 Dec 2021 02:23:32 +0000
-Message-ID: <149766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ceph: Remove obsolete scipy override.
+Date: Thu, 09 Dec 2021 02:23:33 +0000
+Message-ID: <149766.patch.c6cb7badab83@nixpkgs.nixlore.dev>
+In-Reply-To: <149766@nixpkgs.nixlore.dev>
+References: <149766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149766/commits/c6cb7badab8353e84a716710cdc777fb069209fe
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The mentioned bugs have merged linked pull requests a long time ago:
 
-Fixes data-loss upgrade bug, https://ceph.io/en/news/blog/2021/v16-2-7-pacific-released/
-
-This must be merged before users can upgrade their pre-Ceph-16 Ceph clusters to Ceph 16, otherwise they will lose data.
-
-As such, we should also backport it to 21.11 as soon as possible.
-
-I have also removed outdated patches.
-
-CC:
-
-* Maintainers: @adev @ak @johanot @krav @srhb
-* Other recent contributors: @poelzi @mweinelt @dotlambda @lukegb @nagy @Artturin
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-    - Still building
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* https://github.com/ceph/ceph/commit/b9dea87ff1d39d0b9ba2ab469852b78aaa49529b
+  in Ceph v15.1.0
+* https://github.com/ceph/ceph/commit/f701ed8b261b5414a4b3c8e12b11f9fbdafecd7a
+  in Ceph v16.1.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149766
-base-commit: 1b3e1f99fe82541abe081d8757e294e0c7f89302
+ pkgs/tools/filesystems/ceph/default.nix | 16 +---------------
+ 1 file changed, 1 insertion(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index 913367084ed2..2c5b731285e4 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -104,21 +104,7 @@ let
+     meta = getMeta "Ceph common module for code shared by manager modules";
+   };
+ 
+-  python = python3.override {
+-    packageOverrides = self: super: {
+-      # scipy > 1.3 breaks diskprediction_local, leading to mgr hang on startup
+-      # Bump once these issues are resolved:
+-      # https://tracker.ceph.com/issues/42764 https://tracker.ceph.com/issues/45147
+-      scipy = super.scipy.overridePythonAttrs (oldAttrs: rec {
+-        version = "1.3.3";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "02iqb7ws7fw5fd1a83hx705pzrw1imj7z0bphjsl4bfvw254xgv4";
+-        };
+-        doCheck = false;
+-      });
+-    };
+-  };
++  python = python3;
+ 
+   ceph-python-env = python.withPackages (ps: [
+     ps.sphinx
