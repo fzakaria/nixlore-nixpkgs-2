@@ -1,43 +1,39 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] dpdk: 21.04 -> 21.11 + various small updates
-Date: Thu, 09 Dec 2021 01:28:04 +0000
-Message-ID: <149759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] dpdk: 21.04 -> 21.11
+Date: Thu, 09 Dec 2021 01:28:05 +0000
+Message-ID: <149759.patch.12d9a09d3c47@nixpkgs.nixlore.dev>
+In-Reply-To: <149759@nixpkgs.nixlore.dev>
+References: <149759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149759/commits/12d9a09d3c473cb60d8db256c89df6b3e218fa5c
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump DPDK to its latest release (which happens to be LTS too). Add support for Mellanox NICs, fix ARMv8 build, and clean up the dependency tree a bit by removing some unnecessary docs cache files.
-
-Tested on my ARMv8 platform using a ConnectX-4 Lx NIC.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149759
-base-commit: 9da11d94ee46af4956c7cc4ac526a99b0305132d
+ pkgs/os-specific/linux/dpdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index ca8905e62402..81bf17b19993 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -9,14 +9,14 @@
+ 
+ let
+   mod = kernel != null;
+-  dpdkVersion = "21.05";
++  dpdkVersion = "21.11";
+ in stdenv.mkDerivation rec {
+   pname = "dpdk";
+   version = "${dpdkVersion}" + lib.optionalString mod "-${kernel.version}";
+ 
+   src = fetchurl {
+     url = "https://fast.dpdk.org/rel/dpdk-${dpdkVersion}.tar.xz";
+-    sha256 = "sha256-HhJJm0xfzbV8g+X+GE6mvs3ffPCSiTwsXvLvsO7BLws=";
++    sha256 = "sha256-Mkbj7WjuKzaaXYviwGzxCKZp4Vf01Bxby7sha/Wr06E=";
+   };
+ 
+   nativeBuildInputs = [
