@@ -1,16 +1,21 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ares: init at 126
-Date: Thu, 09 Dec 2021 14:20:05 +0000
-Message-ID: <146443.c989895726@nixpkgs.nixlore.dev>
-In-Reply-To: <146443@nixpkgs.nixlore.dev>
-References: <146443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mongodb: 3.6.13 -> 3.6.23, 4.0.12 -> 4.0.27, 4.2.8 -> 4.2.17
+Date: Thu, 09 Dec 2021 14:35:20 +0000
+Message-ID: <146321.c989909365@nixpkgs.nixlore.dev>
+In-Reply-To: <146321@nixpkgs.nixlore.dev>
+References: <146321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146443#issuecomment-989895726
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146321#issuecomment-989909365
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Could you reevaluate it?
-The error doesn't seem to be on the PR's side.
+Result of `nixpkgs-review pr 146321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- mongodb-3_6
+- mongodb-4_0
+- mongodb-4_2
