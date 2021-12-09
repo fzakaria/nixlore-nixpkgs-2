@@ -1,57 +1,42 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] spdk: 21.07 -> 21.10
-Date: Thu, 09 Dec 2021 01:28:10 +0000
-Message-ID: <149759.patch.69e5198b6f47@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] dpdk: move rdma-core dependency to propagated
+Date: Thu, 09 Dec 2021 01:28:11 +0000
+Message-ID: <149759.patch.7e472d6dc2b3@nixpkgs.nixlore.dev>
 In-Reply-To: <149759@nixpkgs.nixlore.dev>
 References: <149759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149759/commits/69e5198b6f472b2cd672ec8ba09abe2dd5969a04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149759/commits/7e472d6dc2b3bdc6be73038fba513e7641e82bfd
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This allows for static building against DPDK. I would rather have all
+nixpkgs users link properly against the shared libraries, but fixing
+odp-dpdk looks like it will require patching their autoconf scripts.
 ---
- pkgs/development/libraries/spdk/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/dpdk/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/spdk/default.nix b/pkgs/development/libraries/spdk/default.nix
-index 862547043ed8..e4884b85b4ae 100644
---- a/pkgs/development/libraries/spdk/default.nix
-+++ b/pkgs/development/libraries/spdk/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv
--, fetchurl
-+, fetchpatch
- , fetchFromGitHub
- , ncurses
- , python3
-@@ -14,19 +14,25 @@
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index f5d3ca5eaec0..7592be483f53 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -36,10 +36,15 @@ in stdenv.mkDerivation rec {
+     libpcap
+     numactl
+     openssl.dev
+-    rdma-core
+     zlib
+   ] ++ lib.optionals mod kernel.moduleBuildDependencies;
  
- stdenv.mkDerivation rec {
-   pname = "spdk";
--  version = "21.07";
-+  version = "21.10";
- 
-   src = fetchFromGitHub {
-     owner = "spdk";
-     repo = "spdk";
-     rev = "v${version}";
--    sha256 = "sha256-/hynuYVdzIfiHUUfuuOY8SBJ18DqJr2Fos2JjQQVvbg=";
-+    sha256 = "sha256-pFynTbbSF1g58VD9bOhe3c4oCozeqE+35kECTQwDBDM=";
-   };
- 
-   patches = [
-     # Backport of upstream patch for ncurses-6.3 support.
-     # Will be in next release after 21.10.
-     ./ncurses-6.3.patch
++  # Propagated to support current DPDK users in nixpkgs which statically link
++  # with the framework (e.g. odp-dpdk).
++  propagatedBuildInputs = [
++    rdma-core
++  ];
 +
-+    # DPDK 21.11 compatibility.
-+    (fetchpatch {
-+      url = "https://github.com/spdk/spdk/commit/f72cab94dd35d7b45ec5a4f35967adf3184ca616.patch";
-+      sha256 = "sha256-sSetvyNjlM/hSOUsUO3/dmPzAliVcteNDvy34yM5d4A=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+   postPatch = ''
+     patchShebangs config/arm buildtools
+   '';
