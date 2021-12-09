@@ -1,36 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.colorclass: 2.2.0 -> 2.2.2
-Date: Thu, 09 Dec 2021 17:33:27 +0000
-Message-ID: <149888.patch.9de1af997dcb@nixpkgs.nixlore.dev>
-In-Reply-To: <149888@nixpkgs.nixlore.dev>
-References: <149888@nixpkgs.nixlore.dev>
+Subject: Modules opening firewall ports by default
+Date: Thu, 09 Dec 2021 17:35:29 +0000
+Message-ID: <149889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149888/commits/9de1af997dcbe1ab0a6fb1ea5140e07bcd31339f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149889
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/colorclass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+Certain NixOS modules open firewall ports by default. [According to the Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#reviewing-contributions-new-modules) this is not desired behaviour, with an exception for sshd https://github.com/NixOS/nixpkgs/pull/75454#issuecomment-564573908.
 
-diff --git a/pkgs/development/python-modules/colorclass/default.nix b/pkgs/development/python-modules/colorclass/default.nix
-index 50a052ec1f94..f1a153ee1bc9 100644
---- a/pkgs/development/python-modules/colorclass/default.nix
-+++ b/pkgs/development/python-modules/colorclass/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "colorclass";
--  version = "2.2.0";
-+  version = "2.2.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b05c2a348dfc1aff2d502527d78a5b7b7e2f85da94a96c5081210d8e9ee8e18b";
-+    sha256 = "6d4fe287766166a98ca7bc6f6312daf04a0481b1eda43e7173484051c0ab4366";
-   };
- 
-   # No tests in archive
+This could break existing setups, so I would be interested to here from maintainers what the best mitigations would be e.g.
+- Recording the changed default in release notes
+- Warning at evaluation if `open{Ports|Firewall}` is not explicitly set for these services
+- Gating the new default behaviour behind a `stateVersion` check
+
+Known offending modules:
+ - [x] services/networking/unifi.nix
+ - [x] services/video/unifi-video.nix
+ - [ ] services/networking/avahi-daemon.nix
+ - [x] services/cluster/hadoop/hdfs.nix
+ - [x] services/audio/snapserver.nix
+ - [ ] services/networking/tailscale-derper.nix
+
+## Notify Maintainers
+@erictapen @pennae (unifi)
+@rsynnest (unifi-video)
+@tobim (snapserver)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/149889
