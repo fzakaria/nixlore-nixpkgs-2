@@ -1,37 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/54] python38Packages.pytest-flakes: 4.0.4 -> 4.0.5
-Date: Thu, 09 Dec 2021 10:12:56 +0000
-Message-ID: <149825.patch.51324f42f369@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/54] python38Packages.cartopy: 0.20.0 -> 0.20.1
+Date: Thu, 09 Dec 2021 10:12:57 +0000
+Message-ID: <149825.patch.93385506d88b@nixpkgs.nixlore.dev>
 In-Reply-To: <149825@nixpkgs.nixlore.dev>
 References: <149825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/51324f42f369ef499bb22efaeede22d6459a03a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/93385506d88b7b399647bbfe2e65e9238d081bb5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-flakes/default.nix | 4 ++--
+ pkgs/development/python-modules/cartopy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-flakes/default.nix b/pkgs/development/python-modules/pytest-flakes/default.nix
-index ef06ed1bf4f0..afa04dfe937a 100644
---- a/pkgs/development/python-modules/pytest-flakes/default.nix
-+++ b/pkgs/development/python-modules/pytest-flakes/default.nix
-@@ -7,12 +7,12 @@ buildPythonPackage rec {
-   # upstream has abandoned project in favor of pytest-flake8
-   # retaining package to not break other packages
-   pname = "pytest-flakes";
--  version = "4.0.4";
-+  version = "4.0.5";
-   disabled = pythonOlder "3.5";
+diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
+index 73d172941c2e..d55c1e9b0c53 100644
+--- a/pkgs/development/python-modules/cartopy/default.nix
++++ b/pkgs/development/python-modules/cartopy/default.nix
+@@ -8,12 +8,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "cartopy";
+-  version = "0.20.0";
++  version = "0.20.1";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "551467a129331bed83596f3145d9eaf6541c26a03dc1b36419efef8ae231341b";
-+    sha256 = "953134e97215ae31f6879fbd7368c18d43f709dc2fab5b7777db2bb2bac3a924";
+     inherit version;
+     pname = "Cartopy";
+-    sha256 = "eae58aff26806e63cf115b2bce9477cedc4aa9f578c5e477b2c25cfa404f2b7a";
++    sha256 = "91f87b130e2574547a20cd634498df97d797abd12dcfd0235bc0cdbcec8b05e3";
    };
  
-   buildInputs = [ pytest ];
+   postPatch = ''
