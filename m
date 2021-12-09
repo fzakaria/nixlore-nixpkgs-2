@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nsd: 4.3.7 -> 4.3.8
-Date: Thu, 09 Dec 2021 00:59:40 +0000
-Message-ID: <149758.patch.606989ee2806@nixpkgs.nixlore.dev>
-In-Reply-To: <149758@nixpkgs.nixlore.dev>
-References: <149758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] rewrite autoPatchelfHook in python
+Date: Thu, 09 Dec 2021 01:05:03 +0000
+Message-ID: <149731.rc765358699@nixpkgs.nixlore.dev>
+In-Reply-To: <149731.patch.95a04f7c56f8@nixpkgs.nixlore.dev>
+References: <149731@nixpkgs.nixlore.dev> <149731.patch.95a04f7c56f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149758/commits/606989ee2806283743536830424b6dc729e8babf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731#discussion_r765358699
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/nsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
+> @@ -0,0 +1,316 @@
+> [...]
+> +            continue
+> +
+> +        if foundDependency := findDependency(dep, fileArch, fileOsabi):
+> +            rpath.append(foundDependency)
+> +            print("    {} -> found: {}".format(dep, foundDependency))
+> +        else:
+> +            print("    {} -> not found!".format(dep))
+> +            yield dep
 
-diff --git a/pkgs/servers/dns/nsd/default.nix b/pkgs/servers/dns/nsd/default.nix
-index 8c64671251ea..37ed309a61e0 100644
---- a/pkgs/servers/dns/nsd/default.nix
-+++ b/pkgs/servers/dns/nsd/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nsd";
--  version = "4.3.7";
-+  version = "4.3.8";
- 
-   src = fetchurl {
-     url = "https://www.nlnetlabs.nl/downloads/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-/TuexTu9Fo1Wegv83xQMlmUR/a94vVOdCRwaE8E76K0=";
-+    sha256 = "sha256-EYl+JfcvWpj5ICvVN4yTaIbVQ3YFGmFNNojkUenLmeE=";
-   };
- 
-   prePatch = ''
+Not personally a fan of this, since it does make the functions behaviour less obvious. Without knowing/looking at its implementation, what would you say `autoPatchelfFile` would yield or return?
