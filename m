@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] coq_8_15: init at 8.15+rc1
-Date: Thu, 09 Dec 2021 06:08:00 +0000
-Message-ID: <149673.c989544755@nixpkgs.nixlore.dev>
-In-Reply-To: <149673@nixpkgs.nixlore.dev>
-References: <149673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.phonenumbers: 8.12.38 -> 8.12.39
+Date: Thu, 09 Dec 2021 06:09:37 +0000
+Message-ID: <149756.r827235953@nixpkgs.nixlore.dev>
+In-Reply-To: <149756@nixpkgs.nixlore.dev>
+References: <149756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149673#issuecomment-989544755
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149756#pullrequestreview-827235953
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC, this is a bug of `fetchzip`.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 149756 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- mautrix-signal
+- python38Packages.phonenumbers
+- python39Packages.phonenumbers
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
