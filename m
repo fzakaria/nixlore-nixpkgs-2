@@ -1,17 +1,17 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] grafana: 8.2.5 -> 8.3.1
-Date: Thu, 09 Dec 2021 11:13:35 +0000
-Message-ID: <148585.c989755778@nixpkgs.nixlore.dev>
-In-Reply-To: <148585@nixpkgs.nixlore.dev>
-References: <148585@nixpkgs.nixlore.dev>
+Subject: Re: A list of packages that grep for "python2"
+Date: Thu, 09 Dec 2021 11:19:54 +0000
+Message-ID: <148779.c989760388@nixpkgs.nixlore.dev>
+In-Reply-To: <148779@nixpkgs.nixlore.dev>
+References: <148779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148585#issuecomment-989755778
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148779#issuecomment-989760388
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Here it is: https://gist.github.com/vojta001/1fe345b1730471f7e4720ea83c1aae73
+`spidermonkey_68` can only be dropped after we've updated to the next `libproxy` release, which includes https://github.com/libproxy/libproxy/pull/161
 
-I'll try to build it one more time.
+We'll also need to figure out what to do about `mediatomb`, but upstream seems dead for some years and idk if anyone still uses it. cc @Phreedom
