@@ -1,38 +1,15 @@
-From: "Victor Engmark" <vengmark@linz.govt.nz>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support: ShellCheck trivial builder output
-Date: Thu, 09 Dec 2021 22:30:23 +0000
-Message-ID: <149934.patch.8021ce076e00@nixpkgs.nixlore.dev>
-In-Reply-To: <149934@nixpkgs.nixlore.dev>
-References: <149934@nixpkgs.nixlore.dev>
+Subject: Re: multimc: 0.6.14
+Date: Thu, 09 Dec 2021 22:32:59 +0000
+Message-ID: <149923.c990357569@nixpkgs.nixlore.dev>
+In-Reply-To: <149923@nixpkgs.nixlore.dev>
+References: <149923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149934/commits/8021ce076e001173c183901a6d9c58fb31fa6e58
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149923#issuecomment-990357569
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/trivial-builders.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index 3c9f3189d2cf..c087582812d9 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -220,6 +220,7 @@ rec {
-         '';
-       checkPhase = ''
-         ${stdenv.shell} -n $out
-+        ${shellcheck}/bin/shellcheck "$out"
-       '';
-     };
- 
-@@ -247,6 +248,7 @@ rec {
-         '';
-       checkPhase = ''
-         ${stdenv.shell} -n $out/bin/${name}
-+        ${shellcheck}/bin/shellcheck "$out"
-       '';
-     };
- 
+I started taking a crack at this yesterday and the update is somewhat non-trivial due to branding changes, icons are gone from the repo. I'm busy with school finals for the next week but I will get to it unless someone else does first!
