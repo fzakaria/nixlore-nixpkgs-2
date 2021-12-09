@@ -1,26 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.serapi: init at 8.14.0+0.14.0 for Coq 8.14 & OCaml < 4.12
-Date: Thu, 09 Dec 2021 20:28:16 +0000
-Message-ID: <148775.rc766130734@nixpkgs.nixlore.dev>
-In-Reply-To: <148775.rc766122855@nixpkgs.nixlore.dev>
-References: <148775@nixpkgs.nixlore.dev> <148775.rc766122855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: improve docs on how to upgrade
+Date: Thu, 09 Dec 2021 21:52:13 +0000
+Message-ID: <149013.c990311412@nixpkgs.nixlore.dev>
+In-Reply-To: <149013@nixpkgs.nixlore.dev>
+References: <149013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148775#discussion_r766130734
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149013#issuecomment-990311412
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/serapi/default.nix b/pkgs/development/coq-modules/serapi/default.nix
-> @@ -27,7 +28,11 @@ in
->    pname = "serapi";
->    inherit version release;
->  
-> -  defaultVersion =  with versions; switch coq.version [
-> +  defaultVersion =  with versions;
-> +    if isEq "8.14" coq.version && isLt "4.12" coq.ocamlPackages.ocaml.version
-> +    then "8.14.0+0.14.0"
-> +    else
+Oh, nice!
 
-Not sure how to do it. But your suggestion is welcome.
+Can you maybe make explicit in which directory to run the two scripts at the end?
+
+I really wished we could make this still easier to deploy for users. e.g. have a `pkg.postgres_12_to_13_migration` to install? We can probably auto-generate those from the versions of the available postgres packages?
