@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mariadb: support multiple versions
-Date: Thu, 09 Dec 2021 17:03:15 +0000
-Message-ID: <149684.rc765986262@nixpkgs.nixlore.dev>
-In-Reply-To: <149684.rc765395918@nixpkgs.nixlore.dev>
-References: <149684@nixpkgs.nixlore.dev> <149684.rc765395918@nixpkgs.nixlore.dev>
+Date: Thu, 09 Dec 2021 17:04:19 +0000
+Message-ID: <149684.r827958961@nixpkgs.nixlore.dev>
+In-Reply-To: <149684@nixpkgs.nixlore.dev>
+References: <149684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149684#discussion_r765986262
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149684#pullrequestreview-827958961
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21216,10 +21216,15 @@ with pkgs;
-> [...]
->  
-> -  mariadb = callPackage ../servers/sql/mariadb {
-> +  inherit (callPackage ../servers/sql/mariadb {
->      inherit (darwin) cctools;
->      inherit (darwin.apple_sdk.frameworks) CoreServices;
-> -  };
-> +  })
-> +    mariadb_104
+The diff is pretty horrible to look at - I couldn't really review all of it.
 
-OK. As is should work fine then :+1:
+This definitely needs an addition to the upcoming release notes, so people know and can decide which mariadb version to pick.
