@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Wed, 08 Dec 2021 16:57:49 +0000
-Message-ID: <124556.rc765051281@nixpkgs.nixlore.dev>
+Date: Thu, 09 Dec 2021 09:14:51 +0000
+Message-ID: <124556.rc765576226@nixpkgs.nixlore.dev>
 In-Reply-To: <124556.rc764761522@nixpkgs.nixlore.dev>
 References: <124556@nixpkgs.nixlore.dev> <124556.rc764761522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r765051281
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r765576226
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +### `wrapProgramBinary` \<executable\> \<makeBinaryWrapperArgs\> {#fun-wrapProgramBinary}
 
-> nit: This sounds like it wraps a program binary, which I find a pretty confusing name. What about `binaryWrapProgram`?
-
-I agree. It's also more consistent with `makeWrapper` vs `makeBinaryWrapper`. I will change it now but this raises the question whether we should make the bash functions have the same name, as @tfc already suggested.
+Having these functions be drop-in replacements for the shell wrappers would be pretty awesome.
