@@ -1,46 +1,47 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "cherusk" <cherusk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-resolver: patch a possibly unpleasant issue
-Date: Thu, 09 Dec 2021 19:01:43 +0000
-Message-ID: <149903.patch.8b5fb9b52377@nixpkgs.nixlore.dev>
-In-Reply-To: <149903@nixpkgs.nixlore.dev>
-References: <149903@nixpkgs.nixlore.dev>
+Subject: armv6l-linux sd images not building anymore
+Date: Thu, 09 Dec 2021 19:05:29 +0000
+Message-ID: <149904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149903/commits/8b5fb9b52377ecda511aa1b9407cba8ab348b4c3
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149904
+X-GitHub-Login: cherusk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No more releasing in 2021.
+### Describe the bug
+The sd-card installer images for armv6l-linux architecture are not building.
 
-(cherry picked from commit 02d8ed2eb1746e4ed35482bf558246ac261bb3d2)
+Getting error:
+
+> error: attribute 'linuxKernel' missing, at /home/matthias/Projects/heimaut/nix-config/door_bell_raspberry_1/nixpkgs/nixos/modules/installer/sd-card/sd-image-raspberrypi.nix:15:25
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. setup binfmt of the build system for armv6l-linux
+2. `nixpkgs$ nix-build '<nixpkgs/nixos>' -I nixos-config=nixos/modules/installer/sd-card/sd-image-raspberrypi.nix -A config.system.build.sdImage --argstr system armv6l-linux
+`
+
+### Expected behavior
+
+nixos/modules/installer/sd-card/sd-image-raspberrypi.nix building as documented.
+
+### Metadata
+Build host:
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.71, NixOS, 21.05 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixos modules affected by the problem
+module: installer/sd-card/
+```
+
 ---
- pkgs/servers/dns/knot-resolver/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index 420b09234547..0019215cee6a 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl
-+{ lib, stdenv, fetchurl, fetchpatch
- # native deps.
- , runCommand, pkg-config, meson, ninja, makeWrapper
- # build+runtime deps.
-@@ -26,6 +26,14 @@ unwrapped = stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" ];
- 
-+  patches = [
-+    (fetchpatch { # https://gitlab.nic.cz/knot/knot-resolver/-/merge_requests/1237
-+      name = "console.aws.amazon.com-fix.patch";
-+      url = "https://gitlab.nic.cz/knot/knot-resolver/-/commit/f4dabfbec9273703.diff";
-+      sha256 = "3J+FDwNQ6CqIGo9pSzhrQZlHX99vXFDpPOBpwpCnOxs=";
-+    })
-+  ];
-+
-   # Path fixups for the NixOS service.
-   postPatch = ''
-     patch meson.build <<EOF
+GitHub: https://github.com/NixOS/nixpkgs/issues/149904
