@@ -1,19 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mariadb: support multiple versions
-Date: Thu, 09 Dec 2021 02:54:56 +0000
-Message-ID: <149684.r827154212@nixpkgs.nixlore.dev>
-In-Reply-To: <149684@nixpkgs.nixlore.dev>
-References: <149684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 1.0.11 -> 1.1.0
+Date: Thu, 09 Dec 2021 02:55:41 +0000
+Message-ID: <149720.r827155406@nixpkgs.nixlore.dev>
+In-Reply-To: <149720@nixpkgs.nixlore.dev>
+References: <149720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149684#pullrequestreview-827154212
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149720#pullrequestreview-827155406
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-This is awesome! Thanks for putting in the effort here.
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
