@@ -1,38 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/54] checkov: 2.0.632 -> 2.0.641
-Date: Thu, 09 Dec 2021 10:13:03 +0000
-Message-ID: <149825.patch.d4e1883aff1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/54] python3Packages.pyskyqremote: init at 0.2.49
+Date: Thu, 09 Dec 2021 10:13:04 +0000
+Message-ID: <149825.patch.8ace21afa0c0@nixpkgs.nixlore.dev>
 In-Reply-To: <149825@nixpkgs.nixlore.dev>
 References: <149825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/d4e1883aff1ab9e7b7368001807d325eceab7f6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/8ace21afa0c0fd3909b37daab553295a6dcf7be1
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pyskyqremote/default.nix   | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyskyqremote/default.nix
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 071843772708..61b56a181337 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -46,13 +46,13 @@ with py.pkgs;
+diff --git a/pkgs/development/python-modules/pyskyqremote/default.nix b/pkgs/development/python-modules/pyskyqremote/default.nix
+new file mode 100644
+index 000000000000..7f76407f033d
+--- /dev/null
++++ b/pkgs/development/python-modules/pyskyqremote/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pycountry
++, pythonOlder
++, requests
++, websocket-client
++, xmltodict
++}:
++
++buildPythonPackage rec {
++  pname = "pyskyqremote";
++  version = "0.2.49";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "RogerSelwyn";
++    repo = "skyq_remote";
++    rev = version;
++    sha256 = "sha256-Xhr+p/kIp3Sm7swqCsjXHaECntwJnBLyGlcSg2lsxZc=";
++  };
++
++  propagatedBuildInputs = [
++    pycountry
++    requests
++    websocket-client
++    xmltodict
++  ];
++
++  # Project has no tests, only a test script which looks like anusage example
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "pyskyqremote"
++  ];
++
++  meta = with lib; {
++    description = "Python module for accessing SkyQ boxes";
++    homepage = "https://github.com/RogerSelwyn/skyq_remote";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 923021d96659..2ce365b5041d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5879,6 +5879,8 @@ in {
  
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.0.632";
-+  version = "2.0.641";
+   pyskyqhub = callPackage ../development/python-modules/pyskyqhub { };
  
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-SDMp+QOZy2Ml5V8RHLvmTl/3/KB8iYaW0muakE8PnhA=";
-+    sha256 = "sha256-/WmzMffHaD13aZsz6Ib/yaI+6b3UrexWpPv1oLR+PuM=";
-   };
++  pyskyqremote = callPackage ../development/python-modules/pyskyqremote { };
++
+   pysolcast = callPackage ../development/python-modules/pysolcast { };
  
-   nativeBuildInputs = with py.pkgs; [
+   pysyncthru = callPackage ../development/python-modules/pysyncthru { };
