@@ -1,67 +1,66 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Deniz Alp" <denizalpd@ogr.iu.edu.tr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/36] haskellPackages: adjust overrides for hspec update
-Date: Thu, 09 Dec 2021 21:36:38 +0000
-Message-ID: <149926.patch.248a27fa15a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/36] haskellPackages.pinch: Fix build by bumping network
+Date: Thu, 09 Dec 2021 21:36:39 +0000
+Message-ID: <149926.patch.3c80a171553d@nixpkgs.nixlore.dev>
 In-Reply-To: <149926@nixpkgs.nixlore.dev>
 References: <149926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149926/commits/248a27fa15a2df5c0391f541a0c4719a6bd5a96d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149926/commits/3c80a171553d3005f23dfb90751c84ab4ef0bccc
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-latest hspec{,-core,-discover}: 2.9.3 -> 2.9.4
 ---
- .../haskell-modules/configuration-common.nix  | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ .../haskell-modules/configuration-common.nix           | 10 ++++++++++
+ .../configuration-hackage2nix/broken.yaml              |  1 -
+ pkgs/development/haskell-modules/hackage-packages.nix  |  2 --
+ 3 files changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e66d40d3bcb8..4a90f229a60b 100644
+index 4a90f229a60b..421969d23baf 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1349,21 +1349,21 @@ self: super: {
-     resource-pool = self.hasura-resource-pool;
-     ekg-core = self.hasura-ekg-core;
-     ekg-json = self.hasura-ekg-json;
--    hspec = dontCheck self.hspec_2_9_3;
--    hspec-core = dontCheck self.hspec-core_2_9_3;
--    hspec-discover = dontCheck super.hspec-discover_2_9_3;
-+    hspec = dontCheck self.hspec_2_9_4;
-+    hspec-core = dontCheck self.hspec-core_2_9_4;
-+    hspec-discover = dontCheck super.hspec-discover_2_9_4;
-     tasty-hspec = self.tasty-hspec_1_2;
-   }));
-   hasura-ekg-core = doJailbreak (super.hasura-ekg-core.overrideScope (self: super: {
--    hspec = dontCheck self.hspec_2_9_3;
--    hspec-core = dontCheck self.hspec-core_2_9_3;
--    hspec-discover = dontCheck super.hspec-discover_2_9_3;
-+    hspec = dontCheck self.hspec_2_9_4;
-+    hspec-core = dontCheck self.hspec-core_2_9_4;
-+    hspec-discover = dontCheck super.hspec-discover_2_9_4;
-   }));
-   hasura-ekg-json = super.hasura-ekg-json.overrideScope (self: super: {
-     ekg-core = self.hasura-ekg-core;
--    hspec = dontCheck self.hspec_2_9_3;
--    hspec-core = dontCheck self.hspec-core_2_9_3;
--    hspec-discover = dontCheck super.hspec-discover_2_9_3;
-+    hspec = dontCheck self.hspec_2_9_4;
-+    hspec-core = dontCheck self.hspec-core_2_9_4;
-+    hspec-discover = dontCheck super.hspec-discover_2_9_4;
-   });
-   pg-client = overrideCabal (drv: {
-     librarySystemDepends = with pkgs; [ postgresql krb5.dev openssl.dev ];
-@@ -2095,9 +2095,9 @@ EOT
-   # Jailbreak isn't sufficient, but this is ok as it's a leaf package.
-   hadolint = super.hadolint.overrideScope (self: super: {
-     language-docker = self.language-docker_10_4_0;
--    hspec = dontCheck self.hspec_2_9_3;
--    hspec-core = dontCheck self.hspec-core_2_9_3;
--    hspec-discover = dontCheck self.hspec-discover_2_9_3;
-+    hspec = dontCheck self.hspec_2_9_4;
-+    hspec-core = dontCheck self.hspec-core_2_9_4;
-+    hspec-discover = dontCheck self.hspec-discover_2_9_4;
-     colourista = doJailbreak super.colourista;
-   });
+@@ -54,6 +54,16 @@ self: super: {
+   ghc-datasize = disableLibraryProfiling super.ghc-datasize;
+   ghc-vis = disableLibraryProfiling super.ghc-vis;
  
++  # `pinch`s test suite uses a function called `openSocket` that's available
++  # in `network` versions 3.1.2.0 and bigger.
++  # There's an open PR updating the lower bound for `network`:
++  # > https://github.com/abhinav/pinch/pull/46
++  # With that said version tracked for `network` right now is 3.1.1.1 so we're
++  # replacing the network pinch uses with `network_3_1_2_5` for now.
++  pinch = super.pinch.overrideScope (self : super: {
++    network = self.network_3_1_2_5;
++  });
++
+   # We can remove this once fakedata version gets to 1.0.1 as the test suite
+   # works fine there.
+   fakedata = dontCheck super.fakedata;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index f34c92012e5f..0da3ef5b1680 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3727,7 +3727,6 @@ broken-packages:
+   - pi-forall
+   - pig
+   - pi-hoole
+-  - pinch
+   - pinchot
+   - Pipe
+   - pipes-async
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index e5fb26bd20f8..ba4c5943aa95 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -211248,8 +211248,6 @@ self: {
+        testToolDepends = [ hspec-discover ];
+        description = "An alternative implementation of Thrift for Haskell";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "pinch-gen" = callPackage
