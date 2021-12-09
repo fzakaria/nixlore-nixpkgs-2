@@ -1,20 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: some gtk3 programs crash when using file picker component when on plasma desktop
-Date: Thu, 09 Dec 2021 10:24:17 +0000
-Message-ID: <149812.c989717201@nixpkgs.nixlore.dev>
-In-Reply-To: <149812@nixpkgs.nixlore.dev>
-References: <149812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme-square: 21.04.14 -> 21.11.29
+Date: Thu, 09 Dec 2021 10:27:03 +0000
+Message-ID: <149757.merged.1639045623@nixpkgs.nixlore.dev>
+In-Reply-To: <149757@nixpkgs.nixlore.dev>
+References: <149757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149812#issuecomment-989717201
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149757
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I booted on a nixos-unstable environment with plasma desktop on my new user.
-
-- firefox works
-- audacity-gtk3 crashes
-- zim crashes
-- grsync crashes
+Merged into master as e3d3b001937ad45ad90ed32ae2e4642a7b335705.
