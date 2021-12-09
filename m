@@ -1,21 +1,15 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: some gtk3 programs crash when using file picker component when on plasma desktop
-Date: Thu, 09 Dec 2021 14:30:36 +0000
-Message-ID: <149812.c989904621@nixpkgs.nixlore.dev>
-In-Reply-To: <149812@nixpkgs.nixlore.dev>
-References: <149812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntl: 11.4.4 -> 11.5.1
+Date: Thu, 09 Dec 2021 14:32:30 +0000
+Message-ID: <149806.c989906291@nixpkgs.nixlore.dev>
+In-Reply-To: <149806@nixpkgs.nixlore.dev>
+References: <149806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149812#issuecomment-989904621
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149806#issuecomment-989906291
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it’s Qt applications crashing when I try to open File Dialog. I’m using NixOS 21.11 (there was no such bug in 21.05), i3wm, Adwaita Dark system theme, and adwaita-qt. For example **audacious** and **qtcreator** are crashing with these errors:
-
-> (qtcreator:31572): GLib-GIO-ERROR **: 16:18:25.686: No GSettings schemas are installed on the system
-
-> (.audacious-wrapped:39675): GLib-GIO-ERROR **: 16:20:43.314: No GSettings schemas are installed on the system
-
-But not always. If I just reboot and try to open a file dialog in audacious it works. Until some point, don’t know at what moment it breaks.
+Looks good! ofBorg hit a random test failure on aarch64, which I filed as https://trac.sagemath.org/ticket/33003, but this shouldn't block this PR.
