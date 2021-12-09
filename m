@@ -1,25 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: remove unused bindings
-Date: Thu, 09 Dec 2021 18:47:43 +0000
-Message-ID: <149892.rc766063114@nixpkgs.nixlore.dev>
-In-Reply-To: <149892.rc766050230@nixpkgs.nixlore.dev>
-References: <149892@nixpkgs.nixlore.dev> <149892.rc766050230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: add upstream patch to fix font style detection
+Date: Thu, 09 Dec 2021 18:48:02 +0000
+Message-ID: <149851.merged.1639075682@nixpkgs.nixlore.dev>
+In-Reply-To: <149851@nixpkgs.nixlore.dev>
+References: <149851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149892#discussion_r766063114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149851
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/octave-packages.nix b/pkgs/top-level/octave-packages.nix
-> @@ -33,11 +33,6 @@ makeScope newScope (self:
->        inherit computeRequiredOctavePackages;
->      };
->  
-> -    wrapOctave = callPackage ../development/interpreters/octave/wrap-octave.nix {
-> -      inherit octave;
-> -      inherit (pkgs) makeSetupHook makeWrapper;
-> -    };
-
-This is not exported anywhere, either it is only used occasionally, or it should be inherited in the attrSet below, or it should be removed.
+Merged into staging as ccefa332f0c34004e4bab696d4eb22b770a2405b.
