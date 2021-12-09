@@ -1,24 +1,17 @@
 From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Thu, 09 Dec 2021 17:08:27 +0000
-Message-ID: <124556.rc765990497@nixpkgs.nixlore.dev>
-In-Reply-To: <124556.rc765810378@nixpkgs.nixlore.dev>
-References: <124556@nixpkgs.nixlore.dev> <124556.rc765810378@nixpkgs.nixlore.dev>
+Date: Thu, 09 Dec 2021 17:25:52 +0000
+Message-ID: <124556.r827987108@nixpkgs.nixlore.dev>
+In-Reply-To: <124556@nixpkgs.nixlore.dev>
+References: <124556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r765990497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#pullrequestreview-827987108
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -608,7 +608,9 @@ in
->  
->    makeBinaryWrapper = makeSetupHook {
->      deps = [ dieHook ];
-> -  } ../build-support/setup-hooks/make-binary-wrapper.sh;
-> +  } (runCommand "make-binary-wrapper.sh" {} ''
-> +      substitute ${../build-support/setup-hooks/make-binary-wrapper.sh} $out --replace " cc " " ${gcc}/bin/cc "
+Approved.
 
-done
+Reviewed-by: tfc <tfc@users.noreply.github.com>
