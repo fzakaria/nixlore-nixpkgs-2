@@ -1,49 +1,51 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.trezor: 0.12.4 -> 0.13.0
-Date: Thu, 09 Dec 2021 19:44:34 +0000
-Message-ID: <149912.patch.71cabc227bf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.keepkey: fix dependencies
+Date: Thu, 09 Dec 2021 19:44:35 +0000
+Message-ID: <149912.patch.510c0408725b@nixpkgs.nixlore.dev>
 In-Reply-To: <149912@nixpkgs.nixlore.dev>
 References: <149912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149912/commits/71cabc227bf44337bf465b85ecd577690950e5bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149912/commits/510c0408725bcc0fe03a6d0f717217581921092d
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- trezor is not required
+- ecdsa, libusb1 and mnemonic are
 ---
- pkgs/development/python-modules/trezor/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../python-modules/keepkey/default.nix           | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
-index 78eb7eda0884..f58c24e5008c 100644
---- a/pkgs/development/python-modules/trezor/default.nix
-+++ b/pkgs/development/python-modules/trezor/default.nix
-@@ -24,13 +24,13 @@
+diff --git a/pkgs/development/python-modules/keepkey/default.nix b/pkgs/development/python-modules/keepkey/default.nix
+index 95981992fea3..a29ce9368071 100644
+--- a/pkgs/development/python-modules/keepkey/default.nix
++++ b/pkgs/development/python-modules/keepkey/default.nix
+@@ -1,5 +1,13 @@
+-{ lib, fetchFromGitHub, buildPythonPackage, pytest
+-, ecdsa , mnemonic, protobuf, hidapi, trezor }:
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, ecdsa
++, hidapi
++, libusb1
++, mnemonic
++, protobuf
++, pytest
++}:
  
  buildPythonPackage rec {
-   pname = "trezor";
--  version = "0.12.4";
-+  version = "0.13.0";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3e180d9f9f8b69176b5ef36311b6161f5b793b538eb2dfd4babbb4d3fb1e374e";
-+    sha256 = "4571aa09dbfe88b31eb2f16c7c359b4809621b75a04b7b5bc9dbffe17046c99a";
+   pname = "keepkey";
+@@ -12,9 +20,7 @@ buildPythonPackage rec {
+     sha256 = "00hqppdj3s9y25x4ad59y8axq94dd4chhw9zixq32sdrd9v8z55a";
    };
  
-   nativeBuildInputs = [ installShellFiles ];
-@@ -56,6 +56,10 @@ buildPythonPackage rec {
+-  propagatedBuildInputs = [ protobuf hidapi trezor ];
+-
+-  buildInputs = [ ecdsa mnemonic ];
++  propagatedBuildInputs = [ ecdsa hidapi libusb1 mnemonic protobuf ];
  
-   checkInputs = [ pytestCheckHook ];
+   checkInputs = [ pytest ];
  
-+  disabledTestPaths = [
-+    "tests/test_stellar.py" # requires stellar-sdk
-+  ];
-+
-   postFixup = ''
-     mkdir completions
-     _TREZORCTL_COMPLETE=source_bash $out/bin/trezorctl > completions/trezorctl || true
