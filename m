@@ -1,36 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/54] oil: 0.9.4 -> 0.9.5
-Date: Thu, 09 Dec 2021 10:13:14 +0000
-Message-ID: <149825.patch.8cd6d723a329@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/54] ofono: 1.32 -> 1.33
+Date: Thu, 09 Dec 2021 10:13:15 +0000
+Message-ID: <149825.patch.ecf9c9039cd7@nixpkgs.nixlore.dev>
 In-Reply-To: <149825@nixpkgs.nixlore.dev>
 References: <149825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/8cd6d723a329b86097e0d03ddcd68897ff738115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/ecf9c9039cd70a32ca106c8140c4f21ac6e92af7
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/oil/default.nix | 4 ++--
+ pkgs/tools/networking/ofono/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
-index 76680c3c3c43..93d3f663734f 100644
---- a/pkgs/shells/oil/default.nix
-+++ b/pkgs/shells/oil/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/networking/ofono/default.nix b/pkgs/tools/networking/ofono/default.nix
+index 647cfd4a44ff..de8b3d699603 100644
+--- a/pkgs/tools/networking/ofono/default.nix
++++ b/pkgs/tools/networking/ofono/default.nix
+@@ -12,14 +12,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "oil";
--  version = "0.9.4";
-+  version = "0.9.5";
+   pname = "ofono";
+-  version = "1.32";
++  version = "1.33";
  
-   src = fetchurl {
-     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
--    sha256 = "sha256-+sYbzWtowLvy44aqhLEH8mUYUn1DJr9HOgKq3YXlPQI=";
-+    sha256 = "sha256-2J2MCByLxTbfx7Q3uWWiZcB+JM9RQv8mshtMxKMTnjI=";
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchgit {
+     url = "git://git.kernel.org/pub/scm/network/ofono/ofono.git";
+     rev = version;
+-    sha256 = "sha256-bJ7Qgau5soPiptrhcMZ8rWxfprRCTeR7OjQ5HZQ9hbc=";
++    sha256 = "sha256-UTFP69yv1epVrqBoRKCRcR2WiKBG01sLTzrsh/Nude4=";
    };
  
-   postPatch = ''
+   patches = [
