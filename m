@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_proverif:_2.03_=E2=86=92_2.04?=
-Date: Thu, 09 Dec 2021 16:49:20 +0000
-Message-ID: <148319.c990030207@nixpkgs.nixlore.dev>
-In-Reply-To: <148319@nixpkgs.nixlore.dev>
-References: <148319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcv-rack: 1.1.6 -> 2.0.6
+Date: Thu, 09 Dec 2021 17:13:11 +0000
+Message-ID: <148479.c990051028@nixpkgs.nixlore.dev>
+In-Reply-To: <148479@nixpkgs.nixlore.dev>
+References: <148479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148319#issuecomment-990030207
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148479#issuecomment-990051028
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #149883 for `release-21.11`.
+> @jpotier, the current iteration of the code looks good to me. However, there is now a 2.0.3 release. This one fixes a few major bugs people noticed when v2 was first made available.
+
+I'll update to 2.0.3
