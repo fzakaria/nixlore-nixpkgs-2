@@ -1,41 +1,41 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacsMacport: 8.2 -> 8.3
-Date: Thu, 09 Dec 2021 01:48:58 +0000
-Message-ID: <149761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emacsMacport: don't explicitly unpack the tarballs as gzip
+Date: Thu, 09 Dec 2021 01:48:59 +0000
+Message-ID: <149761.patch.a6f973b534ec@nixpkgs.nixlore.dev>
+In-Reply-To: <149761@nixpkgs.nixlore.dev>
+References: <149761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149761/commits/a6f973b534ec3ecca53007fdc18b6db4e63f410b
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+tar's -z flag only works for gzip-compressed tarballs. When passed a tarball
+compressed with a different compressor (like xz), tar will fail to extract it.
 
-Includes the Monterey git performance regression patch
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since tar can auto-detect a compressed tarball and use the appropriate
+decompressor itself since forever, this is unecessary now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149761
-base-commit: 9da11d94ee46af4956c7cc4ac526a99b0305132d
+ pkgs/applications/editors/emacs/macport.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
+index 8c395219aeb3..cd1d1ab6f066 100644
+--- a/pkgs/applications/editors/emacs/macport.nix
++++ b/pkgs/applications/editors/emacs/macport.nix
+@@ -37,11 +37,11 @@ stdenv.mkDerivation rec {
+ 
+   postUnpack = ''
+     mv $sourceRoot $name
+-    tar xzf $macportSrc -C $name --strip-components=1
++    tar xf $macportSrc -C $name --strip-components=1
+     mv $name $sourceRoot
+ 
+     # extract retina image resources
+-    tar xzfv $hiresSrc --strip 1 -C $sourceRoot
++    tar xfv $hiresSrc --strip 1 -C $sourceRoot
+   '';
+ 
+   postPatch = ''
