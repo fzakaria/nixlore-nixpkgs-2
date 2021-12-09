@@ -1,37 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magthe" <magthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.phonenumbers: 8.12.38 -> 8.12.39
-Date: Thu, 09 Dec 2021 06:27:28 +0000
-Message-ID: <149790.patch.d0401c0a504e@nixpkgs.nixlore.dev>
-In-Reply-To: <149790@nixpkgs.nixlore.dev>
-References: <149790@nixpkgs.nixlore.dev>
+Subject: NIX_PATH not set after upgrade to 21.11 / 2.4 (single-user installation on ArchLinux)
+Date: Thu, 09 Dec 2021 06:29:10 +0000
+Message-ID: <149791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149790/commits/d0401c0a504ed06e22875d69fbffc6a091da8b3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149791
+X-GitHub-Login: magthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+After upgrading to 21.11 I started seeing the error
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index 52ba61cf712b..43a684e10dfa 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.12.38";
-+  version = "8.12.39";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-PNodHOqaaAG6v4JebA9ql3bqbYpouBslYXj45aqBM0Q=";
-+    sha256 = "0f7745e1f108654db347d885e814cbb5f225b8c5f5ce336024b193c79291ddaa";
-   };
- 
-   checkInputs = [
+```
+error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
+```
+
+when starting nix shells in all my dev projects where I use nix and `niv`. I didn't see this prior to the upgrade. Manually setting the value of `NIX_PATH` via `export NIX_PATH=/home/magnus/.nix-defexpr/channels` resolves the issue
+
+There's a discussion at https://discourse.nixos.org/t/where-is-nix-path-supposed-to-be-set/16434
+
+### Steps To Reproduce
+Steps to reproduce the behavior: (not verifiied, but it's what I did on my system)
+1. Install nix 21.05 on a Linux distro in single-user mode, verify that nix-shell works in dev project with nix and `niv`
+2. Run `nix-channel --remove nixpkgs`
+3. Run `nix-channel --add https://channels.nixos.org/nixos-21.11 nixpkgs` followed by `nix-channel --update` and `nix-env --upgrade`
+4. Enter a nix-shell in a dev project with nix and `niv`
+
+### Expected behavior
+Same behaviour as before the upgrade, that no error is reported.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[I] ➜ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.6-arch2-1, Arch Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(magnus): `"aws-helpers, dhall-compose, nixpkgs-21.11.334027.e34c5379866, z-arthur, z-dhall-compose, nixos-21.05-21.05.2001.d4590d21006"`
+ - nixpkgs: `/home/magnus/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/149791
