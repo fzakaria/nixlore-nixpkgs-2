@@ -1,61 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.click-repl: depends on six
-Date: Thu, 09 Dec 2021 23:41:29 +0000
-Message-ID: <149943.patch.e67892e15ba1@nixpkgs.nixlore.dev>
-In-Reply-To: <149943@nixpkgs.nixlore.dev>
-References: <149943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix GHC loadArchive clang++ error on macOS
+Date: Thu, 09 Dec 2021 23:42:01 +0000
+Message-ID: <149942.c990406884@nixpkgs.nixlore.dev>
+In-Reply-To: <149942@nixpkgs.nixlore.dev>
+References: <149942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149943/commits/e67892e15ba181476f05fd103d2ce5c9ff8b1088
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149942#issuecomment-990406884
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also run tests.
----
- .../python-modules/click-repl/default.nix     | 27 +++++++++++++++----
- 1 file changed, 22 insertions(+), 5 deletions(-)
+Note that I haven't tested this patch on GHC 8.8.4, 9.0.1, or 9.2.1.
 
-diff --git a/pkgs/development/python-modules/click-repl/default.nix b/pkgs/development/python-modules/click-repl/default.nix
-index 84665ecb0950..5934adab7a7f 100644
---- a/pkgs/development/python-modules/click-repl/default.nix
-+++ b/pkgs/development/python-modules/click-repl/default.nix
-@@ -1,15 +1,32 @@
--{ lib, buildPythonPackage, fetchPypi, click, prompt-toolkit }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, click
-+, prompt-toolkit
-+, six
-+, pytestCheckHook
-+}:
- 
- buildPythonPackage rec {
-   pname = "click-repl";
-   version = "0.2.0";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "cd12f68d745bf6151210790540b4cb064c7b13e571bc64b6957d98d120dacfd8";
-+  src = fetchFromGitHub {
-+    owner = "click-contrib";
-+    repo = "click-repl";
-+    rev = version;
-+    hash = "sha256-kaTUKaIomJL0u3NX40bL0I54vkR+Utcdw1QKSbnVy5s=";
-   };
- 
--  propagatedBuildInputs = [ click prompt-toolkit ];
-+  propagatedBuildInputs = [
-+    click
-+    prompt-toolkit
-+    six
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/click-contrib/click-repl";
+I've only applied it to those expressions following IOHK's guidance (as they apply this patch in their repository to all versions of GHC following 8.6.4).
+
+---
+
+EDIT: If possible I would really appreciate it if we could back port this to earlier versions of `nixpkgs` (`21.11` at a minimum, but `21.05` would also be wonderful).
+
+I was bitten by it on `x86_64-darwin` before (but I wasn't sufficiently motivated to track down a solution at the time); today I ran into it again on `aarch64-darwin` now that I'm trying to use nixpkgs with one of the new M1 MacBook Pros.
