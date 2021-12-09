@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keyring: 23.3.0 -> 23.4.0
-Date: Thu, 09 Dec 2021 02:32:09 +0000
-Message-ID: <148763.merged.1639017129@nixpkgs.nixlore.dev>
-In-Reply-To: <148763@nixpkgs.nixlore.dev>
-References: <148763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.plaid-python: 8.6.0 -> 8.7.0
+Date: Thu, 09 Dec 2021 02:41:34 +0000
+Message-ID: <148929.merged.1639017694@nixpkgs.nixlore.dev>
+In-Reply-To: <148929@nixpkgs.nixlore.dev>
+References: <148929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148763
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148929
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 595b2e2e8ff6c91ac3767e9c7084d3be032db801.
+Merged into master as d1da165ca3c45edcbfa3bf589c5497f4a3febcb1.
