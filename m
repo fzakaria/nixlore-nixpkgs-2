@@ -1,13 +1,13 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Thu, 09 Dec 2021 09:14:51 +0000
-Message-ID: <124556.rc765576226@nixpkgs.nixlore.dev>
+Date: Thu, 09 Dec 2021 11:23:46 +0000
+Message-ID: <124556.rc765696678@nixpkgs.nixlore.dev>
 In-Reply-To: <124556.rc764761522@nixpkgs.nixlore.dev>
 References: <124556@nixpkgs.nixlore.dev> <124556.rc764761522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r765576226
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r765696678
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +### `wrapProgramBinary` \<executable\> \<makeBinaryWrapperArgs\> {#fun-wrapProgramBinary}
 
-Having these functions be drop-in replacements for the shell wrappers would be pretty awesome.
+i have just tested building and running some more involved applications with a drop-in like `makeWrapper = makeBinaryWrapper` in an overlay and this seems to work perfectly. (only takes some time because you're rebuilding the world afterward)
