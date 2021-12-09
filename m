@@ -1,22 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Thu, 09 Dec 2021 14:18:29 +0000
-Message-ID: <124556.c989894466@nixpkgs.nixlore.dev>
-In-Reply-To: <124556@nixpkgs.nixlore.dev>
-References: <124556@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 102: jellyfin-10.6.4: 1 advisory [5.8]
+Date: Thu, 09 Dec 2021 16:18:00 +0000
+Message-ID: <124643.c990002796@nixpkgs.nixlore.dev>
+In-Reply-To: <124643@nixpkgs.nixlore.dev>
+References: <124643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#issuecomment-989894466
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124643#issuecomment-990002796
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-things that we should add:
-
-- `set -euo pipefail` in the script
-- `-Werror -Wall -Wpedantic` is a must
-- let the user choose/override the compiler
-- let the user choose to enable/disable `-fsanitize=address -fsanitize=undefined`
-
-**note**: this is done now.
+NixOS 20.09 is EOL since 2021-07-01, so this issue isn't actionable anymore.
