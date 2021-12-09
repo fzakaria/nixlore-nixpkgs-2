@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/54] python38Packages.emoji: 1.6.1 -> 1.6.2
-Date: Thu, 09 Dec 2021 10:12:49 +0000
-Message-ID: <149825.patch.a342171e07fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/54] python3Packages.pytradfri: 7.2.0 -> 7.2.1
+Date: Thu, 09 Dec 2021 10:12:50 +0000
+Message-ID: <149825.patch.217b89e6e544@nixpkgs.nixlore.dev>
 In-Reply-To: <149825@nixpkgs.nixlore.dev>
 References: <149825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/a342171e07fcb66cd02634aa502fed0a9cbdde29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/217b89e6e54490499178344f8e609913b523b5fb
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/home-assistant-libs/pytradfri/releases/tag/7.2.1
 ---
- pkgs/development/python-modules/emoji/default.nix | 4 ++--
+ pkgs/development/python-modules/pytradfri/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/emoji/default.nix b/pkgs/development/python-modules/emoji/default.nix
-index f7cdca223078..1497b412d741 100644
---- a/pkgs/development/python-modules/emoji/default.nix
-+++ b/pkgs/development/python-modules/emoji/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/pytradfri/default.nix b/pkgs/development/python-modules/pytradfri/default.nix
+index 88e3e448ade9..98bf1b1da4e2 100644
+--- a/pkgs/development/python-modules/pytradfri/default.nix
++++ b/pkgs/development/python-modules/pytradfri/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "emoji";
--  version = "1.6.1";
-+  version = "1.6.2";
+   pname = "pytradfri";
+-  version = "7.2.0";
++  version = "7.2.1";
  
-   src = fetchFromGitHub {
-     owner = "carpedm20";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0x18l8jgbki9yqx994w97dagfaqrbxi3sy2l2101is1dfjr0kib6";
-+    sha256 = "1g927w9l3j5mycg6pqa4vjk2lyy35sppfp8pbzb6mvca500001rk";
+   disabled = pythonOlder "3.7";
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "pytradfri";
+     rev = version;
+-    sha256 = "sha256-/1K2jBgDuOIUb4WUownoceprZbOwSkQIqeEt07HfZrY=";
++    sha256 = "sha256-4+QdMuwDMLhIIzffHXG+LehuwR9QMcI/CeL5g8wOQfU=";
    };
  
-   checkInputs = [
+   propagatedBuildInputs = [
