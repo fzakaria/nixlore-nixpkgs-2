@@ -1,27 +1,17 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] rewrite autoPatchelfHook in python
-Date: Thu, 09 Dec 2021 08:36:17 +0000
-Message-ID: <149731.rc765545272@nixpkgs.nixlore.dev>
-In-Reply-To: <149731.rc765331239@nixpkgs.nixlore.dev>
-References: <149731@nixpkgs.nixlore.dev> <149731.rc765331239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dpdk: 21.04 -> 21.11 + various small updates
+Date: Thu, 09 Dec 2021 08:38:52 +0000
+Message-ID: <149759.c989629880@nixpkgs.nixlore.dev>
+In-Reply-To: <149759@nixpkgs.nixlore.dev>
+References: <149759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731#discussion_r765545272
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149759#issuecomment-989629880
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
-> @@ -0,0 +1,316 @@
-> [...]
-> +    if section := elf.get_section_by_name('.dynamic'):
-> +        for tag in section.iter_tags('DT_RUNPATH'):
-> +            return tag.runpath.split(':')
-> +
-> +        for tag in section.iter_tags('DT_RPATH'):
-> +            return tag.rpath.split(':')
-> +
-> +    return []
+nixpkgs-review is now green. I'm not a huge fan of 7e472d6 but I have very little love for odp-dpdk's weird build system tricks to link against DPDK. I tried to use the appropriate configure flag to make it link dynamically, and it ended up generating a broken Makefile...
 
-Not too sure about this one. The main reason that triggered this change is performance. As this runs on a lot of files and is supposed to fail when they are not ELFs calling patchelf on each may not be efficient. I have to test.
+Now ready for review.
