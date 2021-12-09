@@ -1,17 +1,19 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages: rename unused bindings to _
-Date: Thu, 09 Dec 2021 15:28:37 +0000
-Message-ID: <149414.c989957997@nixpkgs.nixlore.dev>
-In-Reply-To: <149414@nixpkgs.nixlore.dev>
-References: <149414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickemu: 2.2.7 -> 3.11
+Date: Thu, 09 Dec 2021 15:30:26 +0000
+Message-ID: <149409.r827840592@nixpkgs.nixlore.dev>
+In-Reply-To: <149409@nixpkgs.nixlore.dev>
+References: <149409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149414#issuecomment-989957997
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149409#pullrequestreview-827840592
+X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IMO, the previous identifiers had some documentation value. Maybe we could use .overrideDerivation (_oldAttrs: as a compromise?
+Approved.
 
-Thanks for the input. That is now the default behaviour of deadnix.
+Pulled the review and it works flawlessly!
+
+Reviewed-by: FedX-sudo <FedX-sudo@users.noreply.github.com>
