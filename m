@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginxQuic: 6d1488b62dc5 -> 44553428288d
-Date: Thu, 09 Dec 2021 11:18:14 +0000
-Message-ID: <149630.c989759261@nixpkgs.nixlore.dev>
-In-Reply-To: <149630@nixpkgs.nixlore.dev>
-References: <149630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ninja: pipe ninja output through cat in hooks
+Date: Thu, 09 Dec 2021 11:23:03 +0000
+Message-ID: <149810.c989762777@nixpkgs.nixlore.dev>
+In-Reply-To: <149810@nixpkgs.nixlore.dev>
+References: <149810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149630#issuecomment-989759261
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149810#issuecomment-989762777
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @dasJ @ajs124 @Mic92
+systemd and glib built fine with it, after those we stopped checking which derivations in the test build used ninja :D
