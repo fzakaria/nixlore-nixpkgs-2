@@ -1,44 +1,22 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-resolver: patch a possibly unpleasant issue
-Date: Thu, 09 Dec 2021 18:35:01 +0000
-Message-ID: <149898.patch.02d8ed2eb174@nixpkgs.nixlore.dev>
-In-Reply-To: <149898@nixpkgs.nixlore.dev>
-References: <149898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: remove unused bindings
+Date: Thu, 09 Dec 2021 18:37:36 +0000
+Message-ID: <149892.rc766056175@nixpkgs.nixlore.dev>
+In-Reply-To: <149892.r828059891@nixpkgs.nixlore.dev>
+References: <149892@nixpkgs.nixlore.dev> <149892.r828059891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149898/commits/02d8ed2eb1746e4ed35482bf558246ac261bb3d2
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149892#discussion_r766056175
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No more releasing in 2021.
----
- pkgs/servers/dns/knot-resolver/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -66,11 +66,6 @@ let
+>    # source tree.
+>    extraAttrs = buildFun base;
+>  
+> -  githubPatch = { commit, sha256, revert ? false }: fetchpatch {
 
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index 26f35145b67c..94fa36c5b03d 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl
-+{ lib, stdenv, fetchurl, fetchpatch
- # native deps.
- , runCommand, pkg-config, meson, ninja, makeWrapper
- # build+runtime deps.
-@@ -26,6 +26,14 @@ unwrapped = stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" ];
- 
-+  patches = [
-+    (fetchpatch { # https://gitlab.nic.cz/knot/knot-resolver/-/merge_requests/1237
-+      name = "console.aws.amazon.com-fix.patch";
-+      url = "https://gitlab.nic.cz/knot/knot-resolver/-/commit/f4dabfbec9273703.diff";
-+      sha256 = "3J+FDwNQ6CqIGo9pSzhrQZlHX99vXFDpPOBpwpCnOxs=";
-+    })
-+  ];
-+
-   # Path fixups for the NixOS service.
-   postPatch = ''
-     patch meson.build <<EOF
+I guess maintainers might want to keep stuff like this if they regularly use it.
