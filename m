@@ -1,15 +1,15 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multimc: 0.6.14
-Date: Thu, 09 Dec 2021 22:32:59 +0000
-Message-ID: <149923.c990357569@nixpkgs.nixlore.dev>
-In-Reply-To: <149923@nixpkgs.nixlore.dev>
-References: <149923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntl: 11.4.4 -> 11.5.1
+Date: Thu, 09 Dec 2021 22:34:19 +0000
+Message-ID: <149806.merged.1639089259@nixpkgs.nixlore.dev>
+In-Reply-To: <149806@nixpkgs.nixlore.dev>
+References: <149806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149923#issuecomment-990357569
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149806
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started taking a crack at this yesterday and the update is somewhat non-trivial due to branding changes, icons are gone from the repo. I'm busy with school finals for the next week but I will get to it unless someone else does first!
+Merged into master as 2e3fd2634dbabe5215d1aa59e16a1ad04693ea6a.
