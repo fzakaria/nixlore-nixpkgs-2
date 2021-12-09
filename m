@@ -1,15 +1,24 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: make the test-driver a python package
-Date: Thu, 09 Dec 2021 18:50:39 +0000
-Message-ID: <149329.c990128284@nixpkgs.nixlore.dev>
-In-Reply-To: <149329@nixpkgs.nixlore.dev>
-References: <149329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.python-lsp-black: 1.0.0 -> 1.0.1
+Date: Thu, 09 Dec 2021 19:18:14 +0000
+Message-ID: <149105.r828098544@nixpkgs.nixlore.dev>
+In-Reply-To: <149105@nixpkgs.nixlore.dev>
+References: <149105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149329#issuecomment-990128284
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149105#pullrequestreview-828098544
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nfs3.simple php.fpm fontconfig-default-fonts networking.scripted.bond nano keymap.dvorak installer.luksroot networking.scripted.bridge docker simple chromium networking.scripted.dhcpOneIf networking.networkd.bond php.pcre nat.standalone openssh networking.scripted.vlan ipv6 installer.separateBoot misc predictable-interface-names.predictableNetworkd networking.scripted.loopback keymap.colemak installer.btrfsSubvolDefault
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 149105 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.python-lsp-black
+- python39Packages.python-lsp-black
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
