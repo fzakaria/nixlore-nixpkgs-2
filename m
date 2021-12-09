@@ -1,122 +1,41 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GHC unusable on darwin when linking against `-libc++`
-Date: Thu, 09 Dec 2021 23:18:24 +0000
-Message-ID: <149937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vopono: 0.8.7 -> 0.8.8
+Date: Thu, 09 Dec 2021 23:20:44 +0000
+Message-ID: <149938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149937
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149938
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When a Haskell program that links against `-libc++` is compiled using LLVM & GHC from nixpkgs on macOS (darwin), compilation fails with the following error:
-```
-ghc: loadArchive: Neither an archive, nor a fat archive: `/nix/store/?-clang-wrapper-5.0.2/bin/clang++'
+###### Motivation for this change
 
-<no location info>: error:
-    loadArchive "/nix/store/?-clang-wrapper-5.0.2/bin/clang++": failed
-```
-This occurs on `x86_64-darwin` as well as `aarch64-darwin`.
+Update to version [0.8.8](https://github.com/jamesmcm/vopono/releases/tag/0.8.8)
 
-I have verified that it can be alleviated by applying [this patch](https://github.com/input-output-hk/haskell.nix/pull/262/commits/802829772e5edeaf6f43a09fb307f85b4ea4c67d), recompiling GHC, and attempting to rebuild a project that failed previously.
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior **on a macOS system**:
-1. Clone [`graphql-engine`](https://github.com/hasura/graphql-engine)
-2. Insert the `shell.nix` included below into the repository root directory
-3. Enter the `nix-shell`
-4. Run `cp cabal.project.dev-sh.local cabal.project.local`
-4. **If you are using an `aarch64-darwin` system**
-  a. Update the `cabal.project.freeze` `index-state` to `hackage.haskell.org 2021-12-09T17:38:20Z`
-5. Run `cabal update && cabal build graphql-engine`
-
- shell.nix
-```
-{ pkgs ? import <nixpkgs> { }
-, unstable ? import <unstable> { }
-}:
-
-let
-  inherit (pkgs.lib.strings) makeLibraryPath;
-
-  haskellDeps = (with pkgs; [
-    haskell.compiler.ghc8107
-    cabal-install
-  ]);
-
-  # `freetds` needs to be given a `unixODBC` package explicitly when
-  # `odbcSupport` is enabled.
-  freetdsWithODBC = pkgs.freetds.override {
-    odbcSupport = true;
-    inherit (pkgs) unixODBC;
-  };
-
-  dynamicLibraries = with pkgs; [
-    libkrb5
-    ncurses
-    openssl
-    pcre
-    zlib
-
-    # Postgres, ODBC, MSSQL, & MySQL deps.
-    freetdsWithODBC
-    libmysqlclient
-    postgresql
-    unixODBC
-  ];
-
-in
-pkgs.mkShell {
-  buildInputs =
-    haskellDeps
-    ++ dynamicLibraries;
-
-  DYLD_FALLBACK_LIBRARY_PATH = makeLibraryPath dynamicLibraries;
-}
-```
-### Expected behavior
-The project should compile successfully, as it does when the patch linked above is applied.
-
-To verify: replace `haskell.compiler.ghc8107` with the following snippet in the `shell.nix` file provided above and rebuild the `nix-shell` environment.
-```
-    (haskell.compiler.ghc8107.overrideAttrs (oldAttrs: {
-      patches = (oldAttrs.patches or [ ]) ++ [
-        (pkgs.fetchpatch {
-          url = "https://raw.githubusercontent.com/input-output-hk/haskell.nix/613ec38dbd62ab7929178c9c7ffff71df9bb86be/overlays/patches/ghc/ghc-macOS-loadArchive-fix.patch";
-          name = "ghc-macos-loadArchive-fix.patch";
-          sha256 = "0IUpuzjZb1G+gP3q6RnwQbW4mFzc/OZ/7QqZy+57kx0=";
-        })
-      ];
-    }))
-```
-**NOTE** Doing this will rebuild GHC from source, which is a very time consuming operation!
-
-### Notify maintainers
-
-@cdepillabout @expipiplus1 @maralorn @sternenseemann
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[jkachmar@manhattan-transfer:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.1.0, macOS 12.0.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.4`
- - channels(jkachmar): `"nixpkgs-21.11pre334206.ff17a0fffea"`
- - channels(root): `"nixpkgs-21.11pre334206.ff17a0fffea"`
- - nixpkgs: `/nix/store/i00nm8lvxx4kybwym08ydkxpqf3irgwl-source`
- ```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/149937
+GitHub: https://github.com/NixOS/nixpkgs/pull/149938
+base-commit: 296081d9fa5a0606de52c72c3a9f2eb19f42a6ca
