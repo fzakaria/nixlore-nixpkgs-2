@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Thu, 09 Dec 2021 22:20:22 +0000
-Message-ID: <124556.rc766199220@nixpkgs.nixlore.dev>
+Date: Thu, 09 Dec 2021 23:25:06 +0000
+Message-ID: <124556.rc766230653@nixpkgs.nixlore.dev>
 In-Reply-To: <124556.rc766178370@nixpkgs.nixlore.dev>
 References: <124556@nixpkgs.nixlore.dev> <124556.rc766178370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r766199220
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r766230653
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +      cc = gcc;
 > +      sanitizers = [ "undefined" "address" ];
 
-@tfc we agree with you, but sanitizers are a huge overhead for short binaries. we've run a test of a binary that's just ten putenvs, and sanitizers slowed it down 25-fold (0.4ms per run without sanitizers, 10ms with sanitizers enabled). compared to bash wrappers it's still a 3x slowdown (3.5ms for bash). we would argue that that's just *too much* overhead for something that can be exhaustively tested, like the current wrappers can be. if there was an option to include custom code we'd *totally* want those sanitizers to be enabled at all times when custom code is involved though.
+FWIW, on my M1 Pro, benchmarked with `hyperfine`:
+
+* No sanitizers: 0.4 ms ± 0.3 ms
+* With `-fsanitize=address` alone: 50.6 ms ± 0.8 ms
+* With `-fsanitize=undefined` alone: 2.6 ms ± 0.4 ms
+* With both: 51.7 ms ± 1.3 ms
+
+So perhaps we can keep `-fsanitize=undefined` by default?
