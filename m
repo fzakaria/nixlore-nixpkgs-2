@@ -1,27 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kafka-delta-ingest: init at git-2021-12-08
-Date: Thu, 09 Dec 2021 20:45:34 +0000
-Message-ID: <149696.rc766141322@nixpkgs.nixlore.dev>
-In-Reply-To: <149696.patch.16f195c00186@nixpkgs.nixlore.dev>
-References: <149696@nixpkgs.nixlore.dev> <149696.patch.16f195c00186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs/python: Add CPython update schedule
+Date: Thu, 09 Dec 2021 20:46:28 +0000
+Message-ID: <149919.rc766141791@nixpkgs.nixlore.dev>
+In-Reply-To: <149919.rc766134825@nixpkgs.nixlore.dev>
+References: <149919@nixpkgs.nixlore.dev> <149919.rc766134825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149696#discussion_r766141322
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149919#discussion_r766141791
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kafka-delta-ingest/default.nix b/pkgs/development/tools/kafka-delta-ingest/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -1632,3 +1632,25 @@ would be:
 > [...]
-> +, openssl
-> +, perl
-> +, rdkafka
-> +}:
+> +New CPython interpreters are released in October. Generally, it takes some
+> +time for the majority of active python projects to support the latest stable
+> +interpreter. To help ease the migration for Nixpkgs users
+> +between python interpreters the schedule below will be used:
 > +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "kafka-delta-ingest";
-> +  version = "git-2021-12-08";
+> +| When | Event |
+> +| --- | --- |
+> +| After YY.11 Release | Bump CPython package set window. The latest and previous latest stable should now be built. |
 
-There's an rfc open to unify this format, maybe follow that? Otherwise, I guess it was unstable-\<date\> for a lot of packages.
+Yep, that's the idea. The `after` wording is to allow for some additional time if there's some fundamental issues which exist in the community.
