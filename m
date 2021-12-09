@@ -1,41 +1,136 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "jkachmar" <git@jkachmar.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix GHC loadArchive clang++ error on macOS
-Date: Thu, 09 Dec 2021 23:41:16 +0000
-Message-ID: <149942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix GHC loadArchive clang++ error on macOS
+Date: Thu, 09 Dec 2021 23:41:17 +0000
+Message-ID: <149942.patch.e9d090fcd60d@nixpkgs.nixlore.dev>
+In-Reply-To: <149942@nixpkgs.nixlore.dev>
+References: <149942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149942/commits/e9d090fcd60d3005d2c33db8ac03d8e40ec392b3
 X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #149937.
+GHC 8.6.4 introduced an issue where linking to `-libc++` will cause
+GHC to resolve the library patch to `c++`, which in turn is a link to
+clang++.
 
-###### Motivation for this change
+This results in the following error:
 
-###### Things done
+```
+ghc: loadArchive: Neither an archive, nor a fat archive: `/nix/store/?-clang-wrapper-5.0.2/bin/clang++'
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+<no location info>: error:
+    loadArchive "/nix/store/?-clang-wrapper-5.0.2/bin/clang++": failed
+```
 
+This commit applies the relevant patch to revert GHC's linking behavior
+on darwin for the applicable versions of GHC (i.e. after 8.6.4).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149942
-base-commit: 2a89cb4c1bc625343ecc9adff0e4dd4dd4d427b6
+ pkgs/development/compilers/ghc/8.10.7.nix |  7 ++++++-
+ pkgs/development/compilers/ghc/8.8.4.nix  |  8 +++++++-
+ pkgs/development/compilers/ghc/9.0.1.nix  | 11 ++++++++++-
+ pkgs/development/compilers/ghc/9.2.1.nix  |  9 +++++++++
+ 4 files changed, 32 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index 40b57223fa1d..48c2a133f75b 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -194,7 +194,7 @@ stdenv.mkDerivation (rec {
+     # cabal passes incorrect --host= when cross-compiling
+     # https://github.com/haskell/cabal/issues/5887
+     (fetchpatch {
+-            url = "https://raw.githubusercontent.com/input-output-hk/haskell.nix/122bd81150386867da07fdc9ad5096db6719545a/overlays/patches/ghc/cabal-host.patch";
++      url = "https://raw.githubusercontent.com/input-output-hk/haskell.nix/122bd81150386867da07fdc9ad5096db6719545a/overlays/patches/ghc/cabal-host.patch";
+       sha256 = "sha256:0yd0sajgi24sc1w5m55lkg2lp6kfkgpp3lgija2c8y3cmkwfpdc1";
+     })
+ 
+@@ -212,6 +212,11 @@ stdenv.mkDerivation (rec {
+       url = "https://gitlab.haskell.org/ghc/ghc/-/commit/97d0b0a367e4c6a52a17c3299439ac7de129da24.patch";
+       sha256 = "0r4zjj0bv1x1m2dgxp3adsf2xkr94fjnyj1igsivd9ilbs5ja0b5";
+     })
++    # Reverts the linking behavior of GHC to not resolve `-libc++` to `c++`.
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/input-output-hk/haskell.nix/613ec38dbd62ab7929178c9c7ffff71df9bb86be/overlays/patches/ghc/ghc-macOS-loadArchive-fix.patch";
++      sha256 = "0IUpuzjZb1G+gP3q6RnwQbW4mFzc/OZ/7QqZy+57kx0=";
++    })
+   ];
+ 
+   postPatch = "patchShebangs .";
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index 3ce47a20bad8..33f376509569 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -186,7 +186,7 @@ stdenv.mkDerivation (rec {
+     # cabal passes incorrect --host= when cross-compiling
+     # https://github.com/haskell/cabal/issues/5887
+     (fetchpatch {
+-            url = "https://raw.githubusercontent.com/input-output-hk/haskell.nix/122bd81150386867da07fdc9ad5096db6719545a/overlays/patches/ghc/cabal-host.patch";
++      url = "https://raw.githubusercontent.com/input-output-hk/haskell.nix/122bd81150386867da07fdc9ad5096db6719545a/overlays/patches/ghc/cabal-host.patch";
+       sha256 = "sha256:0yd0sajgi24sc1w5m55lkg2lp6kfkgpp3lgija2c8y3cmkwfpdc1";
+     })
+ 
+@@ -195,6 +195,12 @@ stdenv.mkDerivation (rec {
+     # Renamed to match ghc8.8:
+     # https://gitlab.haskell.org/ghc/ghc/-/commit/4b431f334018eaef2cf36de3316025c68c922915#20d64c0bdc272817149d1d5cf20a73a8b5fd637f
+     ./rename-numa-api-call.patch
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Reverts the linking behavior of GHC to not resolve `-libc++` to `c++`.
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/input-output-hk/haskell.nix/613ec38dbd62ab7929178c9c7ffff71df9bb86be/overlays/patches/ghc/ghc-macOS-loadArchive-fix.patch";
++      sha256 = "0IUpuzjZb1G+gP3q6RnwQbW4mFzc/OZ/7QqZy+57kx0=";
++    })
+   ];
+ 
+   postPatch = "patchShebangs .";
+diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
+index 3f13fe1b9e1b..e17de611d03c 100644
+--- a/pkgs/development/compilers/ghc/9.0.1.nix
++++ b/pkgs/development/compilers/ghc/9.0.1.nix
+@@ -2,7 +2,7 @@
+ 
+ # build-tools
+ , bootPkgs
+-, autoconf, automake, coreutils, fetchurl, perl, python3, m4, sphinx
++, autoconf, automake, coreutils, fetchpatch, fetchurl, perl, python3, m4, sphinx
+ , autoSignDarwinBinariesHook
+ , bash
+ 
+@@ -177,6 +177,15 @@ stdenv.mkDerivation (rec {
+ 
+   outputs = [ "out" "doc" ];
+ 
++  patches = [
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Reverts the linking behavior of GHC to not resolve `-libc++` to `c++`.
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/input-output-hk/haskell.nix/613ec38dbd62ab7929178c9c7ffff71df9bb86be/overlays/patches/ghc/ghc-macOS-loadArchive-fix.patch";
++      sha256 = "0IUpuzjZb1G+gP3q6RnwQbW4mFzc/OZ/7QqZy+57kx0=";
++    })
++  ];
++
+   postPatch = "patchShebangs .";
+ 
+   # GHC needs the locale configured during the Haddock phase.
+diff --git a/pkgs/development/compilers/ghc/9.2.1.nix b/pkgs/development/compilers/ghc/9.2.1.nix
+index 77d741a4f2b8..b0183048cae8 100644
+--- a/pkgs/development/compilers/ghc/9.2.1.nix
++++ b/pkgs/development/compilers/ghc/9.2.1.nix
+@@ -178,6 +178,15 @@ stdenv.mkDerivation (rec {
+ 
+   outputs = [ "out" "doc" ];
+ 
++  patches = [
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Reverts the linking behavior of GHC to not resolve `-libc++` to `c++`.
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/input-output-hk/haskell.nix/613ec38dbd62ab7929178c9c7ffff71df9bb86be/overlays/patches/ghc/ghc-macOS-loadArchive-fix.patch";
++      sha256 = "0IUpuzjZb1G+gP3q6RnwQbW4mFzc/OZ/7QqZy+57kx0=";
++    })
++  ];
++
+   postPatch = "patchShebangs .";
+ 
+   # GHC needs the locale configured during the Haddock phase.
