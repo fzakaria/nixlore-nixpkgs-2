@@ -1,43 +1,62 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opera: 76.0.4017.94 -> 82.0.4227.23
-Date: Thu, 09 Dec 2021 01:56:05 +0000
-Message-ID: <149762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opera: 76.0.4017.94 -> 82.0.4227.23
+Date: Thu, 09 Dec 2021 01:56:06 +0000
+Message-ID: <149762.patch.c4003d15fce7@nixpkgs.nixlore.dev>
+In-Reply-To: <149762@nixpkgs.nixlore.dev>
+References: <149762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149762/commits/c4003d15fce75c6b8f51f8d216fc2a37693f5ee1
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Substitute for https://github.com/NixOS/nixpkgs/pull/149686.
-
-Thanks @lunik1 for the help.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149762
-base-commit: cf811b7d56d080a30bee25541f875eb943452b70
+ .../networking/browsers/opera/default.nix             | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
+index 0bad6c58d0a1..c53d4c132f4f 100644
+--- a/pkgs/applications/networking/browsers/opera/default.nix
++++ b/pkgs/applications/networking/browsers/opera/default.nix
+@@ -13,6 +13,7 @@
+ , glib
+ , gnome2
+ , gtk3
++, gtk4
+ , lib
+ , libX11
+ , libxcb
+@@ -50,11 +51,11 @@ let
+ in stdenv.mkDerivation rec {
+ 
+   pname = "opera";
+-  version = "76.0.4017.94";
++  version = "82.0.4227.23";
+ 
+   src = fetchurl {
+     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
+-    sha256 = "sha256-vjSfzkl1jIQ9P1ARDa0eOuD8CmKHIEZ+IwMB2wIVjE8=";
++    sha256 = "sha256-jA8fglRLH0aqhjsD65bsieplCLCJXgdBViPGrAu9sSQ=";
+   };
+ 
+   unpackCmd = "${dpkg}/bin/dpkg-deb -x $curSrc .";
+@@ -111,12 +112,16 @@ in stdenv.mkDerivation rec {
+     # brings up the crash report, which also crashes. `strace -f` hints at a
+     # missing libudev.so.0.
+     (lib.getLib systemd)
++
++    # Error at startup:
++    # "Illegal instruction (core dumped)"
++    gtk3
++    gtk4
+   ];
+ 
+   installPhase = ''
+     mkdir -p $out
+     cp -r . $out/
+-    mv $out/lib/*/opera/*.so $out/lib/
+   '';
+ 
+   meta = with lib; {
