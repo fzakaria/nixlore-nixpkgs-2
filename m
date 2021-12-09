@@ -1,78 +1,37 @@
-From: "Will" <w.young@schaetz-cro.ch>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] couchdb3: add vm.args and fix pkgs.couchdb reference
-Date: Thu, 09 Dec 2021 15:06:57 +0000
-Message-ID: <149868.patch.a6196bc8b204@nixpkgs.nixlore.dev>
-In-Reply-To: <149868@nixpkgs.nixlore.dev>
-References: <149868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox-(devedition|beta)-bin: 95.0b3 -> 96.0b3
+Date: Thu, 09 Dec 2021 15:16:01 +0000
+Message-ID: <149869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149868/commits/a6196bc8b20472cd49fc55ca43c7be9dcc7cb624
-X-GitHub-Login: lostnet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149869
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/couchdb.nix | 16 +++++++++++++---
- nixos/tests/couchdb.nix                      |  3 +++
- 2 files changed, 16 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/nixos/modules/services/databases/couchdb.nix b/nixos/modules/services/databases/couchdb.nix
-index 16dd64f2373e..266bc82b6967 100644
---- a/nixos/modules/services/databases/couchdb.nix
-+++ b/nixos/modules/services/databases/couchdb.nix
-@@ -43,8 +43,8 @@ in {
- 
-       package = mkOption {
-         type = types.package;
--        default = pkgs.couchdb;
--        defaultText = literalExpression "pkgs.couchdb";
-+        default = pkgs.couchdb3;
-+        defaultText = literalExpression "pkgs.couchdb3";
-         description = ''
-           CouchDB package to use.
-         '';
-@@ -150,6 +150,14 @@ in {
-         '';
-       };
- 
-+      argsFile = mkOption {
-+        type = types.path;
-+        default = "${cfg.package}/etc/vm.args";
-+        description = ''
-+          vm.args configuration. Overrides Couchdb's Erlang VM parameters file.
-+        '';
-+      };
-+
-       configFile = mkOption {
-         type = types.path;
-         description = ''
-@@ -186,12 +194,14 @@ in {
-       '';
- 
-       environment = {
--        # we are actually specifying 4 configuration files:
-+        # we are actually specifying 5 configuration files:
-         # 1. the preinstalled default.ini
-         # 2. the module configuration
-         # 3. the extraConfig from the module options
-         # 4. the locally writable config file, which couchdb itself writes to
-         ERL_FLAGS= ''-couch_ini ${cfg.package}/etc/default.ini ${configFile} ${pkgs.writeText "couchdb-extra.ini" cfg.extraConfig} ${cfg.configFile}'';
-+        # 5. the vm.args file
-+        COUCHDB_ARGS_FILE=''${cfg.argsFile}'';
-       };
- 
-       serviceConfig = {
-diff --git a/nixos/tests/couchdb.nix b/nixos/tests/couchdb.nix
-index 049532481b15..453f5dcd66e8 100644
---- a/nixos/tests/couchdb.nix
-+++ b/nixos/tests/couchdb.nix
-@@ -56,5 +56,8 @@ with lib;
-     couchdb3.succeed(
-         "${curlJqCheck testlogin "GET" "_all_dbs" ". | length" "0"}"
-     )
-+    couchdb3.succeed(
-+        "${curlJqCheck testlogin "GET" "_node/couchdb@127.0.0.1" ".couchdb" "Welcome"}"
-+    )
-   '';
- })
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149869
+base-commit: 36bb1f2dea52ce88a9ed267f602e821780b85de6
