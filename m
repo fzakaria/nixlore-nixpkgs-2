@@ -1,41 +1,31 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] mariadb: fix on staging-next
-Date: Thu, 09 Dec 2021 02:17:29 +0000
-Message-ID: <149765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb: fix on staging-next
+Date: Thu, 09 Dec 2021 02:17:30 +0000
+Message-ID: <149765.patch.81c7d4e36ec6@nixpkgs.nixlore.dev>
+In-Reply-To: <149765@nixpkgs.nixlore.dev>
+References: <149765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149765/commits/81c7d4e36ec681255dfedefcb53c1863ee08cdc2
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There is a build error because of a missing file; this workaround builds and pass testing (including some dependencies for which I was doing a home-manager switch over staging-next #148396 )
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149765
-base-commit: c9a581b05fa3eca0b02982398b5c2f3559f882ad
+ pkgs/servers/sql/mariadb/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 7501dab6a1bb..e6d26808eebd 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -51,8 +51,6 @@ common = rec { # attributes common to both builds
+     # project dirs and that means files with version numbers get included as if
+     # they were a header. This includes files name `VERSION` on
+     # case-insensitive file systems.
+-    sed -i 's,/version\>,/version_full,' storage/mroonga/CMakeLists.txt
+-    mv storage/mroonga/version storage/mroonga/version_full
+     sed -i 's,/VERSION\>,/VERSION_FULL,' cmake/mysql_version.cmake
+     mv VERSION VERSION_FULL
+   '';
