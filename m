@@ -1,22 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.freezegun: fix build
-Date: Thu, 09 Dec 2021 22:53:14 +0000
-Message-ID: <149920.c990374920@nixpkgs.nixlore.dev>
-In-Reply-To: <149920@nixpkgs.nixlore.dev>
-References: <149920@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage cannot cross-compile anymore
+Date: Thu, 09 Dec 2021 23:03:33 +0000
+Message-ID: <149593.c990382110@nixpkgs.nixlore.dev>
+In-Reply-To: <149593@nixpkgs.nixlore.dev>
+References: <149593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149920#issuecomment-990374920
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149593#issuecomment-990382110
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ ./maintainers/scripts/rebuild-amount.sh origin/master HEAD
-Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
-     87 x86_64-darwin
-   2395 x86_64-linux
-```
+Turns out it actually does? https://github.com/NixOS/nixpkgs/blob/e03cb37982e485aa7fe89490dfdea471288bd31c/pkgs/stdenv/generic/make-derivation.nix#L103
 
-Should probably go via staging … if I handled that script correctly.
+But it gets more confusing because when I try building `nix-build -A pkgsCross.mingwW64.rink` even with `doCheck = stdenv.hostPlatform == stdenv.buildPlatform;` explicitly set for openssh, it still tries to run the tests. So in this case, it does appear `stdenv.hostPlatform == stdenv.buildPlatform`.
