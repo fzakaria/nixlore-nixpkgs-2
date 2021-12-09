@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM failing to start on boot: white screen, "Please contact a system administrator"
-Date: Thu, 09 Dec 2021 16:41:12 +0000
-Message-ID: <149539.c990023311@nixpkgs.nixlore.dev>
-In-Reply-To: <149539@nixpkgs.nixlore.dev>
-References: <149539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: Type all limit options
+Date: Thu, 09 Dec 2021 16:42:17 +0000
+Message-ID: <149412.merged.1639068137@nixpkgs.nixlore.dev>
+In-Reply-To: <149412@nixpkgs.nixlore.dev>
+References: <149412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149539#issuecomment-990023311
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149412
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was fixed in master but nixos-unstable hasn't caught up yet (you can see [here](https://status.nixos.org/) that it was last updated two days ago).
+Merged into master as 595ceaf3a78959f9c52f7fcf0cbccb4fb9a8d1e7.
