@@ -1,47 +1,49 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.shamir-mnemonic: 0.2.1 -> 0.2.2
-Date: Thu, 09 Dec 2021 19:44:33 +0000
-Message-ID: <149912.patch.48a1f721e288@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.trezor: 0.12.4 -> 0.13.0
+Date: Thu, 09 Dec 2021 19:44:34 +0000
+Message-ID: <149912.patch.71cabc227bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <149912@nixpkgs.nixlore.dev>
 References: <149912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149912/commits/48a1f721e2886e5f09f8dfeedaad9285b6981f24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149912/commits/71cabc227bf44337bf465b85ecd577690950e5bb
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/shamir-mnemonic/default.nix           | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/trezor/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shamir-mnemonic/default.nix b/pkgs/development/python-modules/shamir-mnemonic/default.nix
-index 74ca2228d8b4..e6502a76524c 100644
---- a/pkgs/development/python-modules/shamir-mnemonic/default.nix
-+++ b/pkgs/development/python-modules/shamir-mnemonic/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
+index 78eb7eda0884..f58c24e5008c 100644
+--- a/pkgs/development/python-modules/trezor/default.nix
++++ b/pkgs/development/python-modules/trezor/default.nix
+@@ -24,13 +24,13 @@
  
  buildPythonPackage rec {
-   pname = "shamir-mnemonic";
--  version = "0.2.1";
-+  version = "0.2.2";
+   pname = "trezor";
+-  version = "0.12.4";
++  version = "0.13.0";
  
    disabled = !isPy3k;
  
-@@ -18,14 +18,9 @@ buildPythonPackage rec {
-     owner = "trezor";
-     repo = "python-${pname}";
-     rev = "v${version}";
--    sha256 = "1mi1n01yw8yycbiv1l0xnfzlhhq2arappyvyi2jm5yq65jln77kg";
-+    sha256 = "sha256-b9tBXN9dBdAeGg3xf5ZBdd6kPpFzseJl6wRTTfNZEwo=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3e180d9f9f8b69176b5ef36311b6161f5b793b538eb2dfd4babbb4d3fb1e374e";
++    sha256 = "4571aa09dbfe88b31eb2f16c7c359b4809621b75a04b7b5bc9dbffe17046c99a";
    };
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "click>=7,<8" "click"
--  '';
--
-   propagatedBuildInputs = [
-     attrs
-     click
+   nativeBuildInputs = [ installShellFiles ];
+@@ -56,6 +56,10 @@ buildPythonPackage rec {
+ 
+   checkInputs = [ pytestCheckHook ];
+ 
++  disabledTestPaths = [
++    "tests/test_stellar.py" # requires stellar-sdk
++  ];
++
+   postFixup = ''
+     mkdir completions
+     _TREZORCTL_COMPLETE=source_bash $out/bin/trezorctl > completions/trezorctl || true
