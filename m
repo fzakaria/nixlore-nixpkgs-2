@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minixml: 3.2 -> 3.3
-Date: Thu, 09 Dec 2021 13:29:14 +0000
-Message-ID: <149831.c989853523@nixpkgs.nixlore.dev>
-In-Reply-To: <149831@nixpkgs.nixlore.dev>
-References: <149831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: add upstream patch to fix font style detection
+Date: Thu, 09 Dec 2021 13:30:06 +0000
+Message-ID: <149850.c989854197@nixpkgs.nixlore.dev>
+In-Reply-To: <149850@nixpkgs.nixlore.dev>
+References: <149850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149831#issuecomment-989853523
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149850#issuecomment-989854197
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yoshimi might be a regression.
+I'll add this to `staging` instead.
