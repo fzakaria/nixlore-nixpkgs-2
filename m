@@ -1,12 +1,12 @@
 From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] rewrite autoPatchelfHook in python
-Date: Thu, 09 Dec 2021 08:45:04 +0000
-Message-ID: <149731.rc765551962@nixpkgs.nixlore.dev>
+Date: Thu, 09 Dec 2021 08:45:58 +0000
+Message-ID: <149731.rc765552707@nixpkgs.nixlore.dev>
 In-Reply-To: <149731.rc765356392@nixpkgs.nixlore.dev>
 References: <149731@nixpkgs.nixlore.dev> <149731.rc765356392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731#discussion_r765551962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731#discussion_r765552707
 X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # dedup. Relies on dicts preserving insertion order. Python3.7+
 
-:-)
+I guess I will keep at least the "dedup" part. Otherwise this arcane trick is not obvious.
