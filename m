@@ -1,27 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mariadb: support multiple versions
-Date: Thu, 09 Dec 2021 17:00:36 +0000
-Message-ID: <149684.rc765983922@nixpkgs.nixlore.dev>
-In-Reply-To: <149684.rc765395918@nixpkgs.nixlore.dev>
-References: <149684@nixpkgs.nixlore.dev> <149684.rc765395918@nixpkgs.nixlore.dev>
+Date: Thu, 09 Dec 2021 17:01:48 +0000
+Message-ID: <149684.rc765985000@nixpkgs.nixlore.dev>
+In-Reply-To: <149684.patch.65dfe147b762@nixpkgs.nixlore.dev>
+References: <149684@nixpkgs.nixlore.dev> <149684.patch.65dfe147b762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149684#discussion_r765983922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149684#discussion_r765985000
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21216,10 +21216,15 @@ with pkgs;
+> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+> @@ -188,38 +195,54 @@ server = stdenv.mkDerivation (common // {
 > [...]
 >  
-> -  mariadb = callPackage ../servers/sql/mariadb {
-> +  inherit (callPackage ../servers/sql/mariadb {
->      inherit (darwin) cctools;
->      inherit (darwin.apple_sdk.frameworks) CoreServices;
-> -  };
-> +  })
-> +    mariadb_104
+> -  CXXFLAGS = optionalString stdenv.hostPlatform.isi686 "-fpermissive";
+> +  CXXFLAGS = lib.optionalString stdenv.hostPlatform.isi686 "-fpermissive";
+>  });
+> -in mariadb
+> +in {
+> +  mariadb_104 = mariadbPackage {
+> +    # Supported until 18 June 2024
 
-versionAtLeast only parses strings IIRC. This is mostly a convention about how attribute paths are named.
+Use June 18, 2024, or just 2024-06-18 to make things simple.
