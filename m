@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.11] mongodb: 3.6.13 -> 3.6.23, 4.0.12 -> 4.0.27, 4.2.8 -> 4.2.17
-Date: Thu, 09 Dec 2021 16:08:28 +0000
-Message-ID: <149864.merged.1639066108@nixpkgs.nixlore.dev>
-In-Reply-To: <149864@nixpkgs.nixlore.dev>
-References: <149864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_16: 1.16.11 -> 1.16.12
+Date: Thu, 09 Dec 2021 16:14:49 +0000
+Message-ID: <149871.c989999923@nixpkgs.nixlore.dev>
+In-Reply-To: <149871@nixpkgs.nixlore.dev>
+References: <149871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149864
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149871#issuecomment-989999923
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as a495e0fce76ebeac48291ea660569a07355510b4.
+@ofborg build go_1_16
