@@ -1,19 +1,25 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: set ldflags
-Date: Thu, 09 Dec 2021 10:10:10 +0000
-Message-ID: <149767.r827472469@nixpkgs.nixlore.dev>
-In-Reply-To: <149767@nixpkgs.nixlore.dev>
-References: <149767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/podman: sort files into directories
+Date: Thu, 09 Dec 2021 10:10:15 +0000
+Message-ID: <149769.rc765639072@nixpkgs.nixlore.dev>
+In-Reply-To: <149769.patch.79e66fce1c2b@nixpkgs.nixlore.dev>
+References: <149769@nixpkgs.nixlore.dev> <149769.patch.79e66fce1c2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149767#pullrequestreview-827472469
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149769#discussion_r765639072
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/podman/network-socket.nix b/nixos/modules/virtualisation/podman/network-socket.nix
+> @@ -9,6 +9,10 @@ let
+>  
+>  in
+>  {
+> +  imports = [
+> +    ./network-socket-ghostunnel.nix
+> +  ];
 
-Sounds good, no objections
-
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+This import is unnecessary because it is not a dependency.
+There's a dependency relation between the two modules, but it's the other way around: `network-socket-ghostunnel.nix` can not exist without `podman-network-socket.nix`, so it's actually inverted.
