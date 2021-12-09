@@ -1,25 +1,63 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: haskell packages with separate bin outputs fail due to a reference cycle on aarch64-darwin
-Date: Thu, 09 Dec 2021 13:07:12 +0000
-Message-ID: <140774.c989836122@nixpkgs.nixlore.dev>
+Date: Thu, 09 Dec 2021 14:36:15 +0000
+Message-ID: <140774.c989910146@nixpkgs.nixlore.dev>
 In-Reply-To: <140774@nixpkgs.nixlore.dev>
 References: <140774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-989836122
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-989910146
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @sternenseemann Indeed, you are correct. I've just checked on my x86_darwin system and there is a reference from `out` -> `bin` but no reference from `bin` -> `out`, so it looks as though the `ghcid` binary is the problem. I've uploaded it here for other people to take a look at, but I'll see if I can figure out where the reference is coming from. The bad references can be seen with `strings ghcid | grep wihaahmwj1hksyf1`.
->
-> [ghcid-bin-aarch64-darwin.tar.gz](https://github.com/NixOS/nixpkgs/files/7653551/ghcid-bin-aarch64-darwin.tar.gz)
->
-> Update: After throwing the binary into ghidra to see where the referencies are coming from , it looks as though they are values of the haskell functions: `getLibDir, getDynLibDir, getDataDir, getLibexecDir, getSysconfDir`:
->
-> https://user-images.githubusercontent.com/222664/144703190-245b3554-4424-49dd-893c-cd634769a67d.png
->
-> These symbols don't exist in the `x86_64-darwin` binary.
+Note: `ghcid` *does* include the paths module: https://github.com/ndmitchell/ghcid/blob/b18ad1643f753f39e924909ecd957cb6b5a5fa89/ghcid.cabal#L75, ~~although I can't see where it uses it.~~  It looks like most packages use `Paths` to get the version of the package.
 
-cc @angerman is this a bug in GHC dead tree elimination for arm/darwin?
+Same for `ormolu`: https://github.com/tweag/ormolu/blob/2c52cff9ea44d2f4214403056411035044d567ee/ormolu.cabal#L111
+
+Update: I've confirmed that the `Paths` module is the issue.  I've successfully built `ormolu` after applying the following patch:
+```diff
+diff --git a/app/Main.hs b/app/Main.hs
+index 3d3498c..4f003a8 100644
+--- a/app/Main.hs
++++ b/app/Main.hs
+@@ -11,7 +11,7 @@ import Data.Bool (bool)
+ import Data.List (intercalate, sort)
+ import Data.Maybe (mapMaybe)
+ import qualified Data.Text.IO as TIO
+-import Data.Version (showVersion)
++import Data.Version (showVersion, makeVersion)
+ import Development.GitRev
+ import Options.Applicative
+ import Ormolu
+@@ -19,7 +19,6 @@ import Ormolu.Diff.Text (diffText, printTextDiff)
+ import Ormolu.Parser (manualExts)
+ import Ormolu.Terminal
+ import Ormolu.Utils (showOutputable)
+-import Paths_ormolu (version)
+ import System.Exit (ExitCode (..), exitWith)
+ import qualified System.FilePath as FP
+ import System.IO (hPutStrLn, stderr)
+@@ -139,7 +138,7 @@ optsParserInfo =
+         "\n"
+         [ unwords
+             [ "ormolu",
+-              showVersion version,
++              showVersion (makeVersion [1,0]),
+               $gitBranch,
+               $gitHash
+             ],
+diff --git a/ormolu.cabal b/ormolu.cabal
+index 6b26b3b..6d54a5b 100644
+--- a/ormolu.cabal
++++ b/ormolu.cabal
+@@ -145,7 +145,6 @@ library
+ executable ormolu
+     main-is:          Main.hs
+     hs-source-dirs:   app
+-    other-modules:    Paths_ormolu
+     default-language: Haskell2010
+     build-depends:
+         base >=4.12 && <5.0,
+```
