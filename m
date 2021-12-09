@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kmod: switch the priority of module dirs
-Date: Thu, 09 Dec 2021 03:54:35 +0000
-Message-ID: <149244.c989485826@nixpkgs.nixlore.dev>
-In-Reply-To: <149244@nixpkgs.nixlore.dev>
-References: <149244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] mariadb: Drop stale fix
+Date: Thu, 09 Dec 2021 04:12:38 +0000
+Message-ID: <149096.r827184765@nixpkgs.nixlore.dev>
+In-Reply-To: <149096@nixpkgs.nixlore.dev>
+References: <149096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149244#issuecomment-989485826
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149096#pullrequestreview-827184765
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #149777 for `staging-21.11`.
+Approved.
+
+Builds and works with digikam
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
