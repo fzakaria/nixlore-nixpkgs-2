@@ -1,37 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/54] python38Packages.cartopy: 0.20.0 -> 0.20.1
-Date: Thu, 09 Dec 2021 10:12:57 +0000
-Message-ID: <149825.patch.93385506d88b@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/54] python38Packages.softlayer: 5.9.7 -> 5.9.8
+Date: Thu, 09 Dec 2021 10:12:58 +0000
+Message-ID: <149825.patch.f6ff5395f6b3@nixpkgs.nixlore.dev>
 In-Reply-To: <149825@nixpkgs.nixlore.dev>
 References: <149825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/93385506d88b7b399647bbfe2e65e9238d081bb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/f6ff5395f6b3b4f752d77fb7e0cea471a154ebd0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cartopy/default.nix | 4 ++--
+ pkgs/development/python-modules/softlayer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
-index 73d172941c2e..d55c1e9b0c53 100644
---- a/pkgs/development/python-modules/cartopy/default.nix
-+++ b/pkgs/development/python-modules/cartopy/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/softlayer/default.nix b/pkgs/development/python-modules/softlayer/default.nix
+index ef0bb8a07170..b0705346abdb 100644
+--- a/pkgs/development/python-modules/softlayer/default.nix
++++ b/pkgs/development/python-modules/softlayer/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "cartopy";
--  version = "0.20.0";
-+  version = "0.20.1";
+   pname = "softlayer";
+-  version = "5.9.7";
++  version = "5.9.8";
+   disabled = pythonOlder "3.5";
  
-   src = fetchPypi {
-     inherit version;
-     pname = "Cartopy";
--    sha256 = "eae58aff26806e63cf115b2bce9477cedc4aa9f578c5e477b2c25cfa404f2b7a";
-+    sha256 = "91f87b130e2574547a20cd634498df97d797abd12dcfd0235bc0cdbcec8b05e3";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = "softlayer-python";
+     rev = "v${version}";
+-    sha256 = "0zwhykrpckx3ln4w6vlgp0nrkkr8343ni1w43hxznm55qmrllrpg";
++    sha256 = "087kyl2yacvh12i4x3357659mgq4xycv8a4y9rl3rj57kp5jc6ah";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
