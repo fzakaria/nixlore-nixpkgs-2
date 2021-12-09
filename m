@@ -1,40 +1,41 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages.awa: propagate ppx_sexp_conv as a normal build input
-Date: Thu, 09 Dec 2021 04:51:47 +0000
-Message-ID: <149783.patch.1bdaac4f7e79@nixpkgs.nixlore.dev>
-In-Reply-To: <149783@nixpkgs.nixlore.dev>
-References: <149783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.zc_buildout_nix: remove
+Date: Thu, 09 Dec 2021 05:03:47 +0000
+Message-ID: <149784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149783/commits/1bdaac4f7e7988f9f7a248dbf3d530ad48b1793e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149784
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-awa depends on ppx_sexp_conv.runtime_lib, so it needs to be
-propagated. This was previously masked by the dependency being
-propagated from another package.
----
- pkgs/development/ocaml-modules/awa/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+No longer builds, not referenced within nixpkgs,
+and pinned to an old version.
 
-diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
-index 9f0e252c3e20..4316d06d9351 100644
---- a/pkgs/development/ocaml-modules/awa/default.nix
-+++ b/pkgs/development/ocaml-modules/awa/default.nix
-@@ -18,12 +18,13 @@ buildDunePackage rec {
-     sha256 = "1l7nsd8jifxjq78xyzcc0z9igc02m2qlvv4cxzsgdim6n1jfzxj2";
-   };
- 
--  nativeBuildInputs = [ ppx_sexp_conv ppx_cstruct ];
-+  nativeBuildInputs = [ ppx_cstruct ];
- 
-   propagatedBuildInputs = [
-     mirage-crypto mirage-crypto-rng mirage-crypto-pk x509
-     cstruct cstruct-sexp sexplib mtime
-     logs base64 hacl_x25519 zarith
-+    ppx_sexp_conv
-   ];
- 
-   doCheck = true;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149784
+base-commit: 42c53938f90c0854dce3c2b62d449092a81e5818
