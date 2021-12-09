@@ -1,27 +1,28 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] rewrite autoPatchelfHook in python
-Date: Thu, 09 Dec 2021 08:44:46 +0000
-Message-ID: <149731.rc765551747@nixpkgs.nixlore.dev>
-In-Reply-To: <149731.rc765358699@nixpkgs.nixlore.dev>
-References: <149731@nixpkgs.nixlore.dev> <149731.rc765358699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pyatspi: 2.38.1 -> 2.38.2
+Date: Thu, 09 Dec 2021 08:44:52 +0000
+Message-ID: <149804.r827361612@nixpkgs.nixlore.dev>
+In-Reply-To: <149804@nixpkgs.nixlore.dev>
+References: <149804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731#discussion_r765551747
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149804#pullrequestreview-827361612
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
-> @@ -0,0 +1,316 @@
-> [...]
-> +            continue
-> +
-> +        if foundDependency := findDependency(dep, fileArch, fileOsabi):
-> +            rpath.append(foundDependency)
-> +            print("    {} -> found: {}".format(dep, foundDependency))
-> +        else:
-> +            print("    {} -> not found!".format(dep))
-> +            yield dep
+Approved.
 
-Good point. And at the same time making that a global variable is not so nice either. Maybe it makes sense here.
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/pyatspi/2.38/pyatspi-2.38.2.news) look okay:
+
+> What's new in pyatspi 2.38.2:
+> 
+> * Fix a missing return value in the testsuite.
+> 
+> * Make Selection#clearSelection work.
+> 
+> * Fix attributeListToHash() in case there’s a colon in an attr value.
+>
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
