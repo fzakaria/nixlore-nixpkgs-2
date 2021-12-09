@@ -1,122 +1,156 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/54] python3Packages.sentry-sdk: 1.4.3 -> 1.5.0
-Date: Thu, 09 Dec 2021 10:12:33 +0000
-Message-ID: <149825.patch.3d20b6a47123@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/54] python3Packages.sentry-sdk: enable tests, switch to GitHub source
+Date: Thu, 09 Dec 2021 10:12:34 +0000
+Message-ID: <149825.patch.f56b127d07ef@nixpkgs.nixlore.dev>
 In-Reply-To: <149825@nixpkgs.nixlore.dev>
 References: <149825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/3d20b6a4712399d900cc4b7923be05dd896f5dc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/f56b127d07ef5632aae1b721d0e2db2f9682375d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sentry-sdk/default.nix     | 59 ++++++++++++++-----
- 1 file changed, 44 insertions(+), 15 deletions(-)
+ .../python-modules/sentry-sdk/default.nix     | 78 ++++++++++++++-----
+ 1 file changed, 59 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index b7349caa233f..4751bbcb0169 100644
+index 4751bbcb0169..a5a738187183 100644
 --- a/pkgs/development/python-modules/sentry-sdk/default.nix
 +++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -1,4 +1,6 @@
--{ aiohttp
-+{ lib
-+, aiohttp
-+, asttokens
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , aiohttp
+ , asttokens
  , blinker
- , botocore
- , bottle
-@@ -7,41 +9,65 @@
- , certifi
+@@ -10,18 +11,26 @@
  , chalice
  , django
-+, executing
+ , executing
++, fakeredis
  , falcon
- , fetchPypi
- , flask
-+, httpx
+-, fetchPypi
+-, flask
++, fetchFromGitHub
++, flask_login
++, gevent
+ , httpx
  , iana-etc
  , isPy3k
++, jsonschema
  , libredirect
-+, pure-eval
+ , pure-eval
  , pyramid
-+, pyspark
+ , pyspark
++, pytest-django
++, pytest-forked
++, pytest-localserver
++, pytestCheckHook
  , rq
  , sanic
++, sanic-testing
  , sqlalchemy
--, lib
  , tornado
--, urllib3
  , trytond
-+, urllib3
- , werkzeug
--, executing
--, pure-eval
--, asttokens
- }:
+@@ -34,9 +43,11 @@ buildPythonPackage rec {
+   version = "1.5.0";
+   format = "setuptools";
  
- buildPythonPackage rec {
-   pname = "sentry-sdk";
--  version = "1.4.3";
-+  version = "1.5.0";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b9844751e40710e84a457c5bc29b21c383ccb2b63d76eeaad72f7f1c808c8828";
-+    sha256 = "sha256-eJoRqHygJJGJbhIe/dZOj9kzJ7aejy99QvA+JWlkjog=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-eJoRqHygJJGJbhIe/dZOj9kzJ7aejy99QvA+JWlkjog=";
++  src = fetchFromGitHub {
++    owner = "getsentry";
++    repo = "sentry-python";
++    rev = version;
++    sha256 = "sha256-hJqopR/kvqU0trniHMOahi3oeIzeMvc74ujmfJ2iG48=";
    };
  
--  checkInputs = [ blinker botocore chalice django flask tornado bottle rq falcon sqlalchemy werkzeug trytond
--    executing pure-eval asttokens ]
--  ++ lib.optionals isPy3k [ celery pyramid sanic aiohttp ];
--
--  propagatedBuildInputs = [ urllib3 certifi ];
-+  propagatedBuildInputs = [
-+    certifi
-+    urllib3
+   propagatedBuildInputs = [
+@@ -52,9 +63,16 @@ buildPythonPackage rec {
+     chalice
+     django
+     executing
++    fakeredis
+     falcon
+-    flask
++    flask_login
++    gevent
++    jsonschema
+     pure-eval
++    pytest-django
++    pytest-forked
++    pytest-localserver
++    pytestCheckHook
+     rq
+     sqlalchemy
+     tornado
+@@ -67,30 +85,52 @@ buildPythonPackage rec {
+     pyramid
+     pyspark
+     sanic
++    sanic-testing
+   ];
+ 
+-  # The Sentry tests need access to `/etc/protocols` (the tests call
+-  # `socket.getprotobyname('tcp')`, which reads from this file). Normally
+-  # this path isn't available in the sandbox. Therefore, use libredirect
+-  # to make on eavailable from `iana-etc`. This is a test-only operation.
+-  preCheck = lib.optionalString doCheck ''
+-    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols
+-    export LD_PRELOAD=${libredirect}/lib/libredirect.so
+-  '';
++  doCheck = !stdenv.isDarwin;
+ 
+-  postCheck = "unset NIX_REDIRECTS LD_PRELOAD";
++  disabledTests = [
++    # Issue with the asseration
++    "test_auto_enabling_integrations_catches_import_error"
++    # Output mismatch in sqlalchemy test
++    "test_too_large_event_truncated"
++    # Failing falcon tests
++    "test_has_context"
++    "uri_template-"
++    "path-"
++    "test_falcon_large_json_request"
++    "test_falcon_empty_json_request"
++    "test_falcon_raw_data_request"
++    # Failing spark tests
++    "test_set_app_properties"
++    "test_start_sentry_listener"
++    # Failing threading test
++    "test_circular_references"
++    # Failing wsgi test
++    "test_session_mode_defaults_to_request_mode_in_wsgi_handler"
 +  ];
  
-+  checkInputs = [
-+    asttokens
-+    blinker
-+    botocore
-+    bottle
-+    chalice
-+    django
-+    executing
-+    falcon
-+    flask
-+    pure-eval
-+    rq
-+    sqlalchemy
-+    tornado
-+    trytond
-+    werkzeug
-+  ] ++ lib.optionals isPy3k [
-+    aiohttp
-+    celery
-+    httpx
-+    pyramid
-+    pyspark
-+    sanic
+-  # no tests
+-  doCheck = true;
++  disabledTestPaths = [
++    # Some tests are failing (network access, assertion errors)
++    "tests/integrations/aiohttp/"
++    "tests/integrations/gcp/"
++    "tests/integrations/httpx/"
++    "tests/integrations/stdlib/test_httplib.py"
++    # Tests are blocking
++    "tests/integrations/celery/"
++    # pytest-chalice is not available in nixpkgs yet
++    "tests/integrations/chalice/"
 +  ];
  
-   # The Sentry tests need access to `/etc/protocols` (the tests call
-   # `socket.getprotobyname('tcp')`, which reads from this file). Normally
-@@ -55,8 +81,11 @@ buildPythonPackage rec {
-   postCheck = "unset NIX_REDIRECTS LD_PRELOAD";
- 
-   # no tests
--  doCheck = false;
--  pythonImportsCheck = [ "sentry_sdk" ];
-+  doCheck = true;
-+
-+  pythonImportsCheck = [
-+    "sentry_sdk"
-+  ];
+   pythonImportsCheck = [
+     "sentry_sdk"
+   ];
  
    meta = with lib; {
++    description = "Python SDK for Sentry.io";
      homepage = "https://github.com/getsentry/sentry-python";
+-    description = "New Python SDK for Sentry.io";
+     license = licenses.bsd2;
+-    maintainers = with maintainers; [ gebner ];
++    maintainers = with maintainers; [ fab gebner ];
+   };
+ }
