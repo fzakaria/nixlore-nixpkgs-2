@@ -1,15 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mariadb: support multiple versions
-Date: Thu, 09 Dec 2021 16:49:15 +0000
-Message-ID: <149684.c990030138@nixpkgs.nixlore.dev>
-In-Reply-To: <149684@nixpkgs.nixlore.dev>
-References: <149684@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.11]_proverif:_2.03_=E2=86=92_2?= =?utf-8?q?.04?=
+Date: Thu, 09 Dec 2021 16:49:18 +0000
+Message-ID: <149883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149684#issuecomment-990030138
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149883
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, and apparently just in time: https://mariadb.com/de/resources/blog/delivering-faster-innovation-to-mariadbs-community/
+Bot-based backport to `release-21.11`, triggered by a label in #148319.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149883
+base-commit: a495e0fce76ebeac48291ea660569a07355510b4
