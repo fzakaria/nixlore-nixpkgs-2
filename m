@@ -1,48 +1,61 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/36] haskell.packages.ghc921.hoogle: unbreak
-Date: Thu, 09 Dec 2021 21:36:45 +0000
-Message-ID: <149926.patch.243cd8e8dfb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/36] haskell.compiler.ghc921.hlint: 3.3.4 -> unstable-2021-12-12
+Date: Thu, 09 Dec 2021 21:36:46 +0000
+Message-ID: <149926.patch.119de5da93a6@nixpkgs.nixlore.dev>
 In-Reply-To: <149926@nixpkgs.nixlore.dev>
 References: <149926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149926/commits/243cd8e8dfb8e6247c18b76e6ebc90fadddaf7c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149926/commits/119de5da93a6d2d4c9d8b46fe801fde67ee59cb4
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-haskell.packages.ghc921.bsb-http-chunked: disable doctest suite
-
-This package's doctest suite is invoked in a weird way apparently which
-makes it fail to typecheck with GHC 9.2.1.
+hlint introduced GHC 9.2.1 support on its development branch recently.
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix | 3 +++
- pkgs/top-level/release-haskell.nix                           | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ .../haskell-modules/configuration-ghc-9.2.x.nix  | 16 +++++++++++++---
+ pkgs/top-level/release-haskell.nix               |  1 +
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 07bd70165dd0..f37b83ae2459 100644
+index f37b83ae2459..30cc6fb9efe3 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -214,4 +214,7 @@ self: super: {
+@@ -209,11 +209,21 @@ self: super: {
+   # Tests have a circular dependency on quickcheck-instances
+   text-short = dontCheck super.text-short_0_1_4;
+ 
+-  # hlint 3.3 needs a ghc-lib-parser newer than the one from stackage
+-  hlint = super.hlint_3_3_4.overrideScope (self: super: {
++  # Use hlint from git for GHC 9.2.1 support
++  hlint = overrideCabal {
++    version = "unstable-2021-12-12";
++    src = pkgs.fetchFromGitHub {
++      owner = "ndmitchell";
++      repo = "hlint";
++      rev = "77a9702e10b772a7695c08682cd4f450fd0e9e46";
++      sha256 = "0hpp3iw7m7w2abr8vb86gdz3x6c8lj119zxln933k90ia7bmk8jc";
++    };
++    revision = null;
++    editedCabalFile = null;
++  } (super.hlint_3_3_4.overrideScope (self: super: {
      ghc-lib-parser = self.ghc-lib-parser_9_2_1_20211101;
      ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_2_0_1;
-   });
-+
-+  # https://github.com/sjakobi/bsb-http-chunked/issues/38
-+  bsb-http-chunked = dontCheck super.bsb-http-chunked;
- }
+-  });
++  }));
+ 
+   # https://github.com/sjakobi/bsb-http-chunked/issues/38
+   bsb-http-chunked = dontCheck super.bsb-http-chunked;
 diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index f6e34e7084b7..c1179072fb47 100644
+index c1179072fb47..72f981b7845a 100644
 --- a/pkgs/top-level/release-haskell.nix
 +++ b/pkgs/top-level/release-haskell.nix
-@@ -310,7 +310,7 @@ let
-       cabal2nix-unstable = released ++ [ compilerNames.ghc921 ];
+@@ -311,6 +311,7 @@ let
        funcmp = released ++ [ compilerNames.ghc921 ];
        haskell-language-server = released;
--      hoogle = released;
-+      hoogle = released ++ [ compilerNames.ghc921 ];
+       hoogle = released ++ [ compilerNames.ghc921 ];
++      hlint = released ++ [ compilerNames.ghc921 ];
        hsdns = released ++ [ compilerNames.ghc921 ];
        jailbreak-cabal = released ++ [ compilerNames.ghc921 ];
        language-nix = released ++ [ compilerNames.ghc921 ];
