@@ -1,46 +1,15 @@
-From: "Victor Engmark" <vengmark@linz.govt.nz>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vdrift: ShellCheck output file
-Date: Thu, 09 Dec 2021 22:06:17 +0000
-Message-ID: <149930.patch.7aa69c7ea1c8@nixpkgs.nixlore.dev>
-In-Reply-To: <149930@nixpkgs.nixlore.dev>
-References: <149930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.x86_64-netbsd-llvm: mark as broken
+Date: Thu, 09 Dec 2021 22:10:23 +0000
+Message-ID: <149928.merged.1639087823@nixpkgs.nixlore.dev>
+In-Reply-To: <149928@nixpkgs.nixlore.dev>
+References: <149928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149930/commits/7aa69c7ea1c8fe562e96e451a2526950c5a921fe
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149928
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/vdrift/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/games/vdrift/default.nix b/pkgs/games/vdrift/default.nix
-index 04f65cf79379..cddda0c131a5 100644
---- a/pkgs/games/vdrift/default.nix
-+++ b/pkgs/games/vdrift/default.nix
-@@ -13,6 +13,7 @@
- , curl
- , gettext
- , writeTextFile
-+, shellcheck
- 
- , data ? fetchsvn {
-     url = "svn://svn.code.sf.net/p/vdrift/code/vdrift-data";
-@@ -57,6 +58,7 @@ let
- in writeTextFile {
-   name = wrappedName;
-   text = ''
-+    # shellcheck shell=bash
-     export VDRIFT_DATA_DIRECTORY="${data}"
-     exec ${bin}/bin/vdrift "$@"
-   '';
-@@ -64,6 +66,7 @@ in writeTextFile {
-   executable = true;
-   checkPhase = ''
-     ${stdenv.shell} -n $out/bin/vdrift
-+    ${shellcheck}/bin/shellcheck "$out/bin/vdrift"
-   '';
- } // {
-   meta = bin.meta // {
+Merged into master as f53ad2e2abb52cbc88fae7447338775c6ff45458.
