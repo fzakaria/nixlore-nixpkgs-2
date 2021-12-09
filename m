@@ -1,27 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsperf: 2.5.2 -> 2.8.0
-Date: Thu, 09 Dec 2021 10:45:54 +0000
-Message-ID: <147688.rc765668052@nixpkgs.nixlore.dev>
-In-Reply-To: <147688.patch.f7e3d421be36@nixpkgs.nixlore.dev>
-References: <147688@nixpkgs.nixlore.dev> <147688.patch.f7e3d421be36@nixpkgs.nixlore.dev>
+Subject: Re: Nix Shell returns arm64 processor architecture on M1 Mac
+Date: Thu, 09 Dec 2021 10:54:15 +0000
+Message-ID: <147914.c989739732@nixpkgs.nixlore.dev>
+In-Reply-To: <147914@nixpkgs.nixlore.dev>
+References: <147914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147688#discussion_r765668052
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147914#issuecomment-989739732
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dnsperf/default.nix b/pkgs/tools/networking/dnsperf/default.nix
-> @@ -1,51 +1,44 @@
-> [...]
-> -  '';
-> -
->    meta = with lib; {
-> -    outputsToInstall = outputs; # The man pages and docs are likely useful to most.
-> -
->      description = "Tools for DNS benchmaring";
-> -    homepage = "https://github.com/DNS-OARC/dnsperf";
-> +    homepage = "https://www.dns-oarc.net/tools/dnsperf";
+Thanks to help from Paul Eggert we now have a patch in GNU Coreutils that fixes this:
 
-I personally find the github page more useful, in case of this project, but it's not at all important to me which will be there.
+* https://lists.gnu.org/archive/html/bug-coreutils/2021-12/msg00008.html
+* https://git.savannah.gnu.org/cgit/coreutils.git/commit/?id=e3d1ff04370b3e090e4cfeb8f6cc4a63590a516f
+
+Thanks @autc04 for suggesting this might be specific to `coreutils`. When this gets into a release is anybody's guess.
