@@ -1,40 +1,37 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vopono: 0.8.7 -> 0.8.8
-Date: Thu, 09 Dec 2021 23:20:45 +0000
-Message-ID: <149938.patch.eaa29997d292@nixpkgs.nixlore.dev>
-In-Reply-To: <149938@nixpkgs.nixlore.dev>
-References: <149938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monero-{cli,gui}: 0.17.2.3 -> 0.17.3.0
+Date: Thu, 09 Dec 2021 23:22:03 +0000
+Message-ID: <149939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149938/commits/eaa29997d2922aef18b1be70849822316c3a6377
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149939
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/vopono/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/vopono/default.nix b/pkgs/tools/networking/vopono/default.nix
-index 46fbb1a084f2..3e902f0f3b7f 100644
---- a/pkgs/tools/networking/vopono/default.nix
-+++ b/pkgs/tools/networking/vopono/default.nix
-@@ -5,14 +5,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "vopono";
--  version = "0.8.7";
-+  version = "0.8.8";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "0kpkvnw12cvcswsx2p8xicyn57i5fd7p5d7n1dqq9x18q6am181p";
-+    sha256 = "sha256-7VTx52V70i4N7ZmprX9cLrYu7xCSmb+m+Yaphs94c4w";
-   };
- 
--  cargoHash = "sha256:1y07iazb7rwgs0viwn81qmwbcnxza9n89w2jh0r4fq98rr337081";
-+  cargoHash = "sha256-is9O0fQacE+j9gyZDIWgo3AXMs4ZGUVE5EKUO4ntjq8";
- 
-   meta = with lib; {
-     description = "Run applications through VPN connections in network namespaces";
+Version bump
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested connecting to a remote node with monero-gui.
+- [x] Tested compilation of all packages that depend on this change
+- [x] Tested basic functionality of all binary files
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149939
+base-commit: 296081d9fa5a0606de52c72c3a9f2eb19f42a6ca
