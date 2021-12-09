@@ -1,75 +1,97 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.ascii-magic: init at 1.6
-Date: Thu, 09 Dec 2021 19:38:54 +0000
-Message-ID: <149911.patch.82adb2a3e846@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.weconnect: init at 0.26.0
+Date: Thu, 09 Dec 2021 19:38:55 +0000
+Message-ID: <149911.patch.7d8c6cd92a5f@nixpkgs.nixlore.dev>
 In-Reply-To: <149911@nixpkgs.nixlore.dev>
 References: <149911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149911/commits/82adb2a3e846c4dd006f9577b472552a3ae8d39f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149911/commits/7d8c6cd92a5fb96a28768becd1ace5949a7b930d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ascii-magic/default.nix    | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/ascii-magic/default.nix
+ .../python-modules/weconnect/default.nix      | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/weconnect/default.nix
 
-diff --git a/pkgs/development/python-modules/ascii-magic/default.nix b/pkgs/development/python-modules/ascii-magic/default.nix
+diff --git a/pkgs/development/python-modules/weconnect/default.nix b/pkgs/development/python-modules/weconnect/default.nix
 new file mode 100644
-index 000000000000..6a1b617c03ed
+index 000000000000..4c560695ca58
 --- /dev/null
-+++ b/pkgs/development/python-modules/ascii-magic/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/weconnect/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
++, ascii-magic
 +, buildPythonPackage
-+, colorama
-+, fetchPypi
++, fetchFromGitHub
 +, pillow
++, pytest-httpserver
++, pytestCheckHook
++, pythonOlder
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ascii-magic";
-+  version = "1.6";
++  pname = "weconnect";
++  version = "0.26.0";
++  format = "setuptools";
 +
-+  src = fetchPypi {
-+    pname = "ascii_magic";
-+    inherit version;
-+    sha256 = "sha256-faVRj3No5z8R4hUaDAYIBKoUniZ7Npt+52U/vXsEalE=";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "tillsteinbach";
++    repo = "WeConnect-python";
++    rev = "v${version}";
++    sha256 = "sha256-30guJudGOY8WAYupX89hx6mFwfAPASnKMSa+0kDbtfQ=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    colorama
++    ascii-magic
 +    pillow
++    requests
 +  ];
 +
-+  # Project is not tagging releases and tests are not shipped with PyPI source
-+  doCheck = false;
++  checkInputs = [
++    pytest-httpserver
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace weconnect/__version.py \
++      --replace "develop" "${version}"
++    substituteInPlace setup.py \
++      --replace "setup_requires=SETUP_REQUIRED," "setup_requires=[]," \
++      --replace "tests_require=TEST_REQUIRED," "tests_require=[],"
++    substituteInPlace pytest.ini \
++      --replace "--cov=weconnect --cov-config=.coveragerc --cov-report html" "" \
++      --replace "pytest-cov" ""
++  '';
 +
 +  pythonImportsCheck = [
-+    "ascii_magic"
++    "weconnect"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python module to converts pictures into ASCII art";
-+    homepage = "https://github.com/LeandroBarone/python-ascii_magic";
-+    license = licenses.mit;
++    description = "Python client for the Volkswagen WeConnect Services";
++    homepage = "https://github.com/tillsteinbach/WeConnect-python";
++    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 40e0c5b44ff8..c6411687de51 100644
+index c6411687de51..90024ab7b1f5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -603,6 +603,8 @@ in {
+@@ -10072,6 +10072,8 @@ in {
  
-   asana = callPackage ../development/python-modules/asana { };
+   webthing = callPackage ../development/python-modules/webthing { };
  
-+  ascii-magic = callPackage ../development/python-modules/ascii-magic { };
++  weconnect = callPackage ../development/python-modules/weconnect { };
 +
-   asciimatics = callPackage ../development/python-modules/asciimatics { };
+   werkzeug = callPackage ../development/python-modules/werkzeug { };
  
-   asciitree = callPackage ../development/python-modules/asciitree { };
+   werkzeug1 = callPackage ../development/python-modules/werkzeug/1.nix { };
