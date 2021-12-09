@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME 41 starts in X11 by default
-Date: Thu, 09 Dec 2021 09:27:08 +0000
-Message-ID: <142882.c989666529@nixpkgs.nixlore.dev>
-In-Reply-To: <142882@nixpkgs.nixlore.dev>
-References: <142882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redis: enable multiple instances of redis-server
+Date: Thu, 09 Dec 2021 13:13:07 +0000
+Message-ID: <142635.rc765775327@nixpkgs.nixlore.dev>
+In-Reply-To: <142635.patch.7a231e87d718@nixpkgs.nixlore.dev>
+References: <142635@nixpkgs.nixlore.dev> <142635.patch.7a231e87d718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142882#issuecomment-989666529
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142635#discussion_r765775327
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overlays do not perform recursive merges so when you do `(final: prev: { gnome = { gdm = …; }; })` you replace the whole `gnome` attrset. You would need to use `(final: prev: { gnome = prev.gnome // { gdm = …; }; })`. Though that will not work either because packages in `gnome` will keep referring to the original scope. The proper invocation is `(final: prev: { gnome = prev.gnome.overrideScope' (gfinal: gprev: { gdm = …; }); })`.
+> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+> @@ -25,202 +26,261 @@ in {
+>      (mkRemovedOptionModule [ "services" "redis" "appendOnlyFilename" ] "This option was never used.")
+>      (mkRemovedOptionModule [ "services" "redis" "pidFile" ] "This option was removed.")
+>      (mkRemovedOptionModule [ "services" "redis" "extraConfig" ] "Use services.redis.settings instead.")
+
+```suggestion
+    (mkRemovedOptionModule [ "services" "redis" "extraConfig" ] "Use services.redis.*.settings instead.")
+```
