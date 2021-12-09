@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] Merge master into staging-next
-Date: Thu, 09 Dec 2021 10:15:32 +0000
-Message-ID: <149825.merged.1639044932@nixpkgs.nixlore.dev>
-In-Reply-To: <149825@nixpkgs.nixlore.dev>
-References: <149825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.89.4 -> 0.90.0
+Date: Thu, 09 Dec 2021 10:16:36 +0000
+Message-ID: <149803.merged.1639044996@nixpkgs.nixlore.dev>
+In-Reply-To: <149803@nixpkgs.nixlore.dev>
+References: <149803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149803
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 82d9157352a7b51e316e63752a9e2186df54e655.
+Merged into master as e956995ba071700f5329825639f85538d115c32c.
