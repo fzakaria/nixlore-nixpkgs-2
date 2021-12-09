@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman: 9.1.4 -> 9.3.1
-Date: Thu, 09 Dec 2021 04:34:38 +0000
-Message-ID: <149518.c989503389@nixpkgs.nixlore.dev>
-In-Reply-To: <149518@nixpkgs.nixlore.dev>
-References: <149518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.0.250 -> 0.0.260
+Date: Thu, 09 Dec 2021 05:21:04 +0000
+Message-ID: <149154.merged.1639027264@nixpkgs.nixlore.dev>
+In-Reply-To: <149154@nixpkgs.nixlore.dev>
+References: <149154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149518#issuecomment-989503389
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149154
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good here. Built postman from this commit on nixos and made some requests with it.
+Merged into master as 42c53938f90c0854dce3c2b62d449092a81e5818.
