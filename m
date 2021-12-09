@@ -1,15 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: openvswitch-2.5.9: 1 advisory [5.9]
-Date: Thu, 09 Dec 2021 16:57:50 +0000
-Message-ID: <90943.closed.1639069070@nixpkgs.nixlore.dev>
-In-Reply-To: <90943@nixpkgs.nixlore.dev>
-References: <90943@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: mysql-8.0.17: 69 advisories [6.5]
+Date: Thu, 09 Dec 2021 17:00:32 +0000
+Message-ID: <90901.c990040092@nixpkgs.nixlore.dev>
+In-Reply-To: <90901@nixpkgs.nixlore.dev>
+References: <90901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90901#issuecomment-990040092
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+NixOS 20.03 is EOL, so this issue isn't actionable anymore (but fixed in unstable).
