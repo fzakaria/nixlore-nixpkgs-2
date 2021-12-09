@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntl: 11.4.4 -> 11.5.1
-Date: Thu, 09 Dec 2021 22:34:19 +0000
-Message-ID: <149806.merged.1639089259@nixpkgs.nixlore.dev>
-In-Reply-To: <149806@nixpkgs.nixlore.dev>
-References: <149806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.x86_64-unknown-redox: fix evaluation of stdenv
+Date: Thu, 09 Dec 2021 22:37:01 +0000
+Message-ID: <149927.r828268499@nixpkgs.nixlore.dev>
+In-Reply-To: <149927@nixpkgs.nixlore.dev>
+References: <149927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149806
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149927#pullrequestreview-828268499
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e3fd2634dbabe5215d1aa59e16a1ad04693ea6a.
+Approved.
+
+I've confirmed that this builds on Linux, and this LGTM. Thank you @Mic92!
+
+Reviewed-by: aaronjanse <aaronjanse@users.noreply.github.com>
