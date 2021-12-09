@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dpdk: 21.04 -> 21.11 + various small updates
-Date: Thu, 09 Dec 2021 10:22:08 +0000
-Message-ID: <149759.merged.1639045328@nixpkgs.nixlore.dev>
-In-Reply-To: <149759@nixpkgs.nixlore.dev>
-References: <149759@nixpkgs.nixlore.dev>
+Subject: Re: some gtk3 programs crash when using file picker component when on plasma desktop
+Date: Thu, 09 Dec 2021 10:24:17 +0000
+Message-ID: <149812.c989717201@nixpkgs.nixlore.dev>
+In-Reply-To: <149812@nixpkgs.nixlore.dev>
+References: <149812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149759
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149812#issuecomment-989717201
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8b036717fd9d01ac4a7492824ddecf4411e5da1.
+I booted on a nixos-unstable environment with plasma desktop on my new user.
+
+- firefox works
+- audacity-gtk3 crashes
+- zim crashes
+- grsync crashes
