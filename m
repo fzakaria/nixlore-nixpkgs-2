@@ -1,24 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jc: 1.17.1 -> 1.17.3
-Date: Thu, 09 Dec 2021 02:10:14 +0000
-Message-ID: <149038.r827136052@nixpkgs.nixlore.dev>
-In-Reply-To: <149038@nixpkgs.nixlore.dev>
-References: <149038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keyring: 23.3.0 -> 23.4.0
+Date: Thu, 09 Dec 2021 02:32:09 +0000
+Message-ID: <148763.merged.1639017129@nixpkgs.nixlore.dev>
+In-Reply-To: <148763@nixpkgs.nixlore.dev>
+References: <148763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149038#pullrequestreview-827136052
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148763
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 149038` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- jc (python39Packages.jc)
-- python38Packages.jc
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into master as 595b2e2e8ff6c91ac3767e9c7084d3be032db801.
