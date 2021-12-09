@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/54] ocamlPackages.graphics: 5.1.1 -> 5.1.2
-Date: Thu, 09 Dec 2021 10:12:37 +0000
-Message-ID: <149825.patch.976e8195ecc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/54] ceph: Remove obsolete scipy override.
+Date: Thu, 09 Dec 2021 10:12:38 +0000
+Message-ID: <149825.patch.c6cb7badab83@nixpkgs.nixlore.dev>
 In-Reply-To: <149825@nixpkgs.nixlore.dev>
 References: <149825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/976e8195ecc92ba647dfa9e13f5cddfc97f1a33b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/c6cb7badab8353e84a716710cdc777fb069209fe
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/graphics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The mentioned bugs have merged linked pull requests a long time ago:
 
-diff --git a/pkgs/development/ocaml-modules/graphics/default.nix b/pkgs/development/ocaml-modules/graphics/default.nix
-index 10d0b4ea6fc7..38db74fc9faf 100644
---- a/pkgs/development/ocaml-modules/graphics/default.nix
-+++ b/pkgs/development/ocaml-modules/graphics/default.nix
-@@ -3,13 +3,13 @@
- buildDunePackage rec {
- 
-   pname = "graphics";
--  version = "5.1.1";
-+  version = "5.1.2";
- 
-   useDune2 = true;
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml/graphics/releases/download/${version}/graphics-${version}.tbz";
--    sha256 = "sha256-KGyD497ZKHA2xeXHezmh3P1zoSlre1h5N9zjkAFmMo4=";
-+    sha256 = "sha256-QA/YHSPxy0FGuWl5NCwkeXHdVPWHn/0vgOx80CEuMtQ=";
+* https://github.com/ceph/ceph/commit/b9dea87ff1d39d0b9ba2ab469852b78aaa49529b
+  in Ceph v15.1.0
+* https://github.com/ceph/ceph/commit/f701ed8b261b5414a4b3c8e12b11f9fbdafecd7a
+  in Ceph v16.1.0
+---
+ pkgs/tools/filesystems/ceph/default.nix | 16 +---------------
+ 1 file changed, 1 insertion(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index 913367084ed2..2c5b731285e4 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -104,21 +104,7 @@ let
+     meta = getMeta "Ceph common module for code shared by manager modules";
    };
  
-   buildInputs = [ dune-configurator ];
+-  python = python3.override {
+-    packageOverrides = self: super: {
+-      # scipy > 1.3 breaks diskprediction_local, leading to mgr hang on startup
+-      # Bump once these issues are resolved:
+-      # https://tracker.ceph.com/issues/42764 https://tracker.ceph.com/issues/45147
+-      scipy = super.scipy.overridePythonAttrs (oldAttrs: rec {
+-        version = "1.3.3";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "02iqb7ws7fw5fd1a83hx705pzrw1imj7z0bphjsl4bfvw254xgv4";
+-        };
+-        doCheck = false;
+-      });
+-    };
+-  };
++  python = python3;
+ 
+   ceph-python-env = python.withPackages (ps: [
+     ps.sphinx
