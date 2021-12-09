@@ -1,33 +1,41 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/switch-to-configuration: Restart non-services
-Date: Thu, 09 Dec 2021 11:34:18 +0000
-Message-ID: <149837.patch.2024306048f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] systemd: Add switchTest to passthru
+Date: Thu, 09 Dec 2021 11:34:19 +0000
+Message-ID: <149837.patch.dac4f986ad90@nixpkgs.nixlore.dev>
 In-Reply-To: <149837@nixpkgs.nixlore.dev>
 References: <149837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149837/commits/2024306048f284278c34599e563ebd8a20253559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149837/commits/dac4f986ad9081b4ac5ead5064d65ca11e7f683c
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/activation/switch-to-configuration.pl | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/systemd/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-index 5c75f2557714..5f92fb07c04a 100644
---- a/nixos/modules/system/activation/switch-to-configuration.pl
-+++ b/nixos/modules/system/activation/switch-to-configuration.pl
-@@ -170,7 +170,9 @@ sub handleModifiedUnit {
-         elsif (!boolIsTrue($unitInfo->{'X-RestartIfChanged'} // "yes") || boolIsTrue($unitInfo->{'RefuseManualStop'} // "no") || boolIsTrue($unitInfo->{'X-OnlyManualStart'} // "no")) {
-             $unitsToSkip->{$unit} = 1;
-         } else {
--            if (!boolIsTrue($unitInfo->{'X-StopIfChanged'} // "yes")) {
-+            # It doesn't make sense to stop and start non-services because
-+            # they can't have ExecStop=
-+            if (!boolIsTrue($unitInfo->{'X-StopIfChanged'} // "yes") || $unit !~ /\.service$/) {
-                 # This unit should be restarted instead of
-                 # stopped and started.
-                 $unitsToRestart->{$unit} = 1;
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index aa106ca1abaa..13a39f182c0e 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -2,6 +2,7 @@
+ 
+ { stdenv
+ , lib
++, nixosTests
+ , fetchFromGitHub
+ , fetchpatch
+ , fetchzip
+@@ -613,6 +614,10 @@ stdenv.mkDerivation {
+   # runtime; otherwise we can't and we need to reboot.
+   passthru.interfaceVersion = 2;
+ 
++  passthru.tests = {
++    inherit (nixosTests) switchTest;
++  };
++
+   meta = with lib; {
+     homepage = "https://www.freedesktop.org/wiki/Software/systemd/";
+     description = "A system and service manager for Linux";
