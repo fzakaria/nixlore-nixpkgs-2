@@ -1,36 +1,38 @@
-From: "Hexadecimal Hyuga" <hexadecimaaal@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/54] bitwig-studio: 4.1 -> 4.1.1
-Date: Thu, 09 Dec 2021 10:12:42 +0000
-Message-ID: <149825.patch.c54a2b0fd109@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/54] openwsman: 2.7.0 -> 2.7.1
+Date: Thu, 09 Dec 2021 10:12:43 +0000
+Message-ID: <149825.patch.22dcba5bdf8b@nixpkgs.nixlore.dev>
 In-Reply-To: <149825@nixpkgs.nixlore.dev>
 References: <149825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/c54a2b0fd109f9c34779ba281e06032b40b38957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149825/commits/22dcba5bdf8b0d9f8ce786288a89b6088f2be9f6
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix | 4 ++--
+ pkgs/development/libraries/openwsman/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
-index aa3ed2c8b3d2..a071b36abf0a 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/libraries/openwsman/default.nix b/pkgs/development/libraries/openwsman/default.nix
+index 9276ccac6fd2..446952b30051 100644
+--- a/pkgs/development/libraries/openwsman/default.nix
++++ b/pkgs/development/libraries/openwsman/default.nix
+@@ -3,13 +3,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "bitwig-studio";
--  version = "4.1";
-+  version = "4.1.1";
+   pname = "openwsman";
+-  version = "2.7.0";
++  version = "2.7.1";
  
-   src = fetchurl {
-     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
--    sha256 = "sha256-h6TNlfKgN7CPhtY8DxESrydtEsdVPT+Uf+VKcqKVuXw=";
-+    sha256 = "sha256-bhd3Ij4y1r5pHrpQkbHuMTNl8Z3w0HsbCkr1C0CVFvQ=";
+   src = fetchFromGitHub {
+     owner  = "Openwsman";
+     repo   = "openwsman";
+     rev    = "v${version}";
+-    sha256 = "19dj38jyzhhhvk863cikcwk5awzlq3337pxmsaqqm4wrcygrkfmx";
++    sha256 = "sha256-/fSVzpGPObMkJIu7j6eR6A7Gtf2jttoPhcSayBvn3IU=";
    };
  
-   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
+   nativeBuildInputs = [ cmake pkg-config ];
