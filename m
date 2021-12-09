@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/podman: sort files into directories
-Date: Thu, 09 Dec 2021 03:40:08 +0000
-Message-ID: <149769.c989480111@nixpkgs.nixlore.dev>
-In-Reply-To: <149769@nixpkgs.nixlore.dev>
-References: <149769@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage cannot cross-compile anymore
+Date: Thu, 09 Dec 2021 03:42:22 +0000
+Message-ID: <149593.c989480951@nixpkgs.nixlore.dev>
+In-Reply-To: <149593@nixpkgs.nixlore.dev>
+References: <149593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149769#issuecomment-989480111
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149593#issuecomment-989480951
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build podman.tests
+> It depends what you mean by cross-compiling. 
 
-@ofborg test podman podman-dnsname podman-tls-ghostunnel
+With the repro ``nix-build -A pkgsCross.mingwW64.rink`` it means having a different ``stdenv.hostPlatform`` and ``stdenv.targetPlatform`` I believe.
