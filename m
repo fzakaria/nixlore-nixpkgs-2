@@ -1,60 +1,46 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode: 1.62.3 -> 1.63.0
-Date: Thu, 09 Dec 2021 10:40:15 +0000
-Message-ID: <149829.patch.521958cb8fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscodium: 1.62.3 -> 1.63.0
+Date: Thu, 09 Dec 2021 10:40:16 +0000
+Message-ID: <149829.patch.0265685614f0@nixpkgs.nixlore.dev>
 In-Reply-To: <149829@nixpkgs.nixlore.dev>
 References: <149829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149829/commits/521958cb8fb729775b9174c92f32af2821b59560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149829/commits/0265685614f0b06c0216aafe8a58eb333486a0d0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/generic.nix |  2 +-
- pkgs/applications/editors/vscode/vscode.nix  | 12 ++++++------
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/applications/editors/vscode/vscodium.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 8924b669c4a8..f2c262ece95d 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -118,7 +118,7 @@ let
-       packed="resources/app/node_modules.asar"
-       unpacked="resources/app/node_modules"
-       ${nodePackages.asar}/bin/asar extract "$packed" "$unpacked"
--      substituteInPlace $unpacked/sudo-prompt/index.js \
-+      substituteInPlace $unpacked/@vscode/sudo-prompt/index.js \
-         --replace "/usr/bin/pkexec" "/run/wrappers/bin/pkexec" \
-         --replace "/bin/bash" "${bash}/bin/bash"
-       rm -rf "$packed"
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 082979605f7b..fd56434e7b04 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -14,17 +14,17 @@ let
-   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index 75ac5f160eae..4b795fceba2d 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -13,10 +13,10 @@ let
+   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
  
    sha256 = {
--    x86_64-linux = "0wf8bmzag49n81kjb46kj2nkksimm8f7cf4ihpqcw8k5iwasn3j9";
--    x86_64-darwin = "1s7i5087bvckg66mcb32krv12vxhaw7ii9vm3i6p72wr0sv7dddh";
--    aarch64-linux = "0yzh5javinvas3zz0lliyc77vbcs1jrmxbkr7nic4snscg6wjhcd";
--    aarch64-darwin = "13l6ymz7v18s7ikxbwvkwb0f5ff2j82j5pfj04yy75kq9b5gh0vx";
--    armv7l-linux = "129wffj9cidk9ysjpq3p0ddn6liwkmrkxhxgz7bqzj8sdhwyq8pz";
-+    x86_64-linux = "1w28rmb9fi45s85rrlzzh6r826dnyisd6lh3j8ir4hx6d34cawsf";
-+    x86_64-darwin = "1fyg3ygqk0z3jcj5bskgprlq8k9j134y75xq06z4xbv1dhgwhswj";
-+    aarch64-linux = "0hha9ksbj51zmq0p3d1fwni4jd0yp0wab0w19carmbhnydhrgh22";
-+    aarch64-darwin = "1cmrh621z7ddl4qh95hm0nwzazshl71a43c6113jf4w6b1kvy5m5";
-+    armv7l-linux = "1kipvqc5hrpgsfw7x2ab5jydf7zksdd3q8qr2mg20kjsdi4skwy4";
+-    x86_64-linux = "0g1c88i0nkg4hys00vhqp0i2n3kjl395fd2rimi2p49y042b5c9g";
+-    x86_64-darwin = "1521aqrv9zx2r5cy8h2011iz3v5lvayizlgv8j7j8qi272mmvx5k";
+-    aarch64-linux = "1kk0jrhqx6q325zmfg553pqmk6v9cx3a99bsh9rzvdlca94nmpj0";
+-    armv7l-linux = "08hy61a9pp18b1x7lnsc7b9y3bvnjmavazz7qkhp5qxl2gs802wm";
++    x86_64-linux = "17kck7pkklhifm6hpsd93wmnyk06vi9sa55gp62m3diymp1b129z";
++    x86_64-darwin = "1japc6yyvw07rll53pf2jfg89m2g9jqj5daghg10v1gqk98j7r3x";
++    aarch64-linux = "0zg05q0hyldnw5g8b9zdf0ls4s07fixib7v830wa5dyi2sjcv149";
++    armv7l-linux = "0mky66cyxhx3cfm35sa4vlwh8m1878rc80jml9mqxdhlrpnxgdiy";
    }.${system};
- in
-   callPackage ./generic.nix rec {
+ 
+   sourceRoot = {
+@@ -31,7 +31,7 @@ in
+ 
      # Please backport all compatible updates to the stable release.
      # This is important for the extension ecosystem.
 -    version = "1.62.3";
 +    version = "1.63.0";
-     pname = "vscode";
+     pname = "vscodium";
  
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
+     executableName = "codium";
