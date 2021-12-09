@@ -1,42 +1,220 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] yarn2nix: use sha512 by default
-Date: Thu, 09 Dec 2021 11:17:21 +0000
-Message-ID: <149834@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] yarn2nix: use sha512 by default
+Date: Thu, 09 Dec 2021 11:17:22 +0000
+Message-ID: <149834.patch.40c96df4736e@nixpkgs.nixlore.dev>
+In-Reply-To: <149834@nixpkgs.nixlore.dev>
+References: <149834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149834/commits/40c96df4736e90a7da98eba7ef89bac60ad208b4
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- this PR hopefully helps with https://github.com/NixOS/nixpkgs/issues/77238 for yarn packages
-- if yarn.lock contains sha1 hash, we don't upgrade that to sha512, but we keep that one (maybe something to address in future PRs?)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149834
-base-commit: 6e69e537ffabe80e4a90da44cab002ef20392a52
+ .../yarn2nix-moretea/yarn2nix/bin/yarn2nix.js |  4 +-
+ .../yarn2nix/lib/fixPkgAddMissingSha1.js      | 66 -------------------
+ .../yarn2nix/lib/fixPkgAddMissingSha512.js    | 66 +++++++++++++++++++
+ .../yarn2nix/lib/generateNix.js               |  6 +-
+ 4 files changed, 71 insertions(+), 71 deletions(-)
+ delete mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/fixPkgAddMissingSha1.js
+ create mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/fixPkgAddMissingSha512.js
+
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js
+index d2152f9c5e49..7432a6b8d02d 100755
+--- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js
++++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js
+@@ -6,7 +6,7 @@ const { docopt } = require('docopt')
+ const deepEqual = require('deep-equal')
+ const R = require('ramda')
+ 
+-const fixPkgAddMissingSha1 = require('../lib/fixPkgAddMissingSha1')
++const fixPkgAddMissingSha512 = require('../lib/fixPkgAddMissingSha512')
+ const mapObjIndexedReturnArray = require('../lib/mapObjIndexedReturnArray')
+ const generateNix = require('../lib/generateNix')
+ 
+@@ -63,7 +63,7 @@ let pkgs = R.pipe(
+ 
+ ;(async () => {
+   if (!options['--no-patch']) {
+-    pkgs = await Promise.all(R.map(fixPkgAddMissingSha1, pkgs))
++    pkgs = await Promise.all(R.map(fixPkgAddMissingSha512, pkgs))
+   }
+ 
+   const origJson = lockfile.parse(data)
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/fixPkgAddMissingSha1.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/fixPkgAddMissingSha1.js
+deleted file mode 100644
+index 40467a68992b..000000000000
+--- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/fixPkgAddMissingSha1.js
++++ /dev/null
+@@ -1,66 +0,0 @@
+-const https = require('https')
+-const crypto = require('crypto')
+-
+-// TODO:
+-// make test case where getSha1 function is used, i.e. the case when resolved is without sha1?
+-// consider using https://github.com/request/request-promise-native
+-
+-function getSha1(url) {
+-  return new Promise((resolve, reject) => {
+-    https.get(url, res => {
+-      const { statusCode } = res
+-      const hash = crypto.createHash('sha1')
+-
+-      if (statusCode !== 200) {
+-        const err = new Error(`Request Failed.\nStatus Code: ${statusCode}`)
+-
+-        // consume response data to free up memory
+-        res.resume()
+-
+-        reject(err)
+-      }
+-
+-      res.on('data', chunk => {
+-        hash.update(chunk)
+-      })
+-
+-      res.on('end', () => {
+-        resolve(hash.digest('hex'))
+-      })
+-
+-      res.on('error', reject)
+-    })
+-  })
+-}
+-
+-// Object -> Object
+-async function fixPkgAddMissingSha1(pkg) {
+-  // local dependency
+-
+-  if (!pkg.resolved) {
+-    console.error(
+-      `yarn2nix: can't find "resolved" field for package ${
+-        pkg.nameWithVersion
+-      }, you probably required it using "file:...", this feature is not supported, ignoring`,
+-    )
+-    return pkg
+-  }
+-
+-  const [url, sha1] = pkg.resolved.split('#', 2)
+-
+-  if (sha1 || url.startsWith('https://codeload.github.com')) {
+-    return pkg
+-  }
+-
+-  // if there is no sha1 in resolved url
+-  // (this could happen if yarn.lock was generated by older version of yarn)
+-  // - request it from registry by https and add it to pkg
+-  const newSha1 = await getSha1(url)
+-
+-  return {
+-    ...pkg,
+-    resolved: `${url}#${newSha1}`,
+-  }
+-}
+-
+-module.exports = fixPkgAddMissingSha1
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/fixPkgAddMissingSha512.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/fixPkgAddMissingSha512.js
+new file mode 100644
+index 000000000000..764d9edc1e38
+--- /dev/null
++++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/fixPkgAddMissingSha512.js
+@@ -0,0 +1,66 @@
++const https = require('https')
++const crypto = require('crypto')
++
++// TODO:
++// make test case where getSha512 function is used, i.e. the case when resolved is without sha512?
++// consider using https://github.com/request/request-promise-native
++
++function getSha512(url) {
++  return new Promise((resolve, reject) => {
++    https.get(url, res => {
++      const { statusCode } = res
++      const hash = crypto.createHash('sha512')
++
++      if (statusCode !== 200) {
++        const err = new Error(`Request Failed.\nStatus Code: ${statusCode}`)
++
++        // consume response data to free up memory
++        res.resume()
++
++        reject(err)
++      }
++
++      res.on('data', chunk => {
++        hash.update(chunk)
++      })
++
++      res.on('end', () => {
++        resolve(hash.digest('hex'))
++      })
++
++      res.on('error', reject)
++    })
++  })
++}
++
++// Object -> Object
++async function fixPkgAddMissingSha512(pkg) {
++  // local dependency
++
++  if (!pkg.resolved) {
++    console.error(
++      `yarn2nix: can't find "resolved" field for package ${
++        pkg.nameWithVersion
++      }, you probably required it using "file:...", this feature is not supported, ignoring`,
++    )
++    return pkg
++  }
++
++  const [url, sha512] = pkg.resolved.split('#', 2)
++
++  if (sha512 || url.startsWith('https://codeload.github.com')) {
++    return pkg
++  }
++
++  // if there is no sha512 in resolved url
++  // (this could happen if yarn.lock was generated by older version of yarn)
++  // - request it from registry by https and add it to pkg
++  const newSha512 = await getSha512(url)
++
++  return {
++    ...pkg,
++    resolved: `${url}#${newSha512}`,
++  }
++}
++
++module.exports = fixPkgAddMissingSha512
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
+index 5004e6f3903d..d447f8f42b8d 100644
+--- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
++++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
+@@ -78,7 +78,7 @@ function fetchLockedDep(builtinFetchGit) {
+       return ''
+     }
+ 
+-    const [url, sha1OrRev] = resolved.split('#')
++    const [url, sha512OrRev] = resolved.split('#')
+ 
+     const fileName = urlToName(url)
+ 
+@@ -93,7 +93,7 @@ function fetchLockedDep(builtinFetchGit) {
+     }
+ 
+     if (url.startsWith('git+') || url.startsWith("git:")) {
+-      const rev = sha1OrRev
++      const rev = sha512OrRev
+ 
+       const [_, branch] = nameWithVersion.split('#')
+ 
+@@ -102,7 +102,7 @@ function fetchLockedDep(builtinFetchGit) {
+       return fetchgit(fileName, urlForGit, rev, branch || 'master', builtinFetchGit)
+     }
+ 
+-    const [algo, hash] = integrity ? integrity.split('-') : ['sha1', sha1OrRev]
++    const [algo, hash] = integrity ? integrity.split('-') : ['sha512', sha512OrRev]
+ 
+     return `    {
+       name = "${fileName}";
