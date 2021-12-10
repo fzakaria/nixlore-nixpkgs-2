@@ -1,53 +1,43 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] galene: 0.4.2 -> 0.4.4
-Date: Fri, 10 Dec 2021 20:33:38 +0000
-Message-ID: <150125.patch.2a91a4560022@nixpkgs.nixlore.dev>
-In-Reply-To: <150125@nixpkgs.nixlore.dev>
-References: <150125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monero{,-gui}: 0.17.2.3 -> 0.17.3.0
+Date: Fri, 10 Dec 2021 20:37:21 +0000
+Message-ID: <150126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150125/commits/2a91a4560022aeb47e24c71732ad18a7abbb9a3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150126
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/galene/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/web-apps/galene/default.nix b/pkgs/servers/web-apps/galene/default.nix
-index 4471c43e75a7..bbc41acf52e4 100644
---- a/pkgs/servers/web-apps/galene/default.nix
-+++ b/pkgs/servers/web-apps/galene/default.nix
-@@ -2,16 +2,19 @@
- 
- buildGoModule rec {
-   pname = "galene";
--  version = "0.4.2";
-+  version = "0.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "jech";
-     repo = "galene";
-     rev = "galene-${version}";
--    sha256 = "sha256-J4a2uBjwVmHlvliqyRZo1LOvEvhU32IXb8Z38x+kQ6E=";
-+    hash = "sha256-5ngX9VakQlcAVGDQ1R62oNfChGPjbu48ILFA3pBqP7k=";
-   };
- 
--  vendorSha256 = "sha256-VxoPScXHV6x6GdtyKnC3W/CoAHSJSuyJJdfzXSpkPAA=";
-+  vendorSha256 = "0rkn6lpy4n5ra1jy3m0ysdjpwh3hq2z4xwda2pzvp99sgszxl5g3";
-+
-+  ldflags = [ "-s" "-w" ];
-+  preCheck = "export TZ=UTC";
- 
-   outputs = [ "out" "static" ];
- 
-@@ -23,6 +26,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Videoconferencing server that is easy to deploy, written in Go";
-     homepage = "https://github.com/jech/galene";
-+    changelog = "https://github.com/jech/galene/raw/galene-${version}/CHANGES";
-     license = licenses.mit;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ rgrunbla ];
+Backport of PR #149939
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change
+- [x] Tested basic functionality of all binary files
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc: @prusnak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150126
+base-commit: 573095944e7c1d58d30fc679c81af63668b54056
