@@ -1,19 +1,30 @@
-From: "sengaya" <sengaya@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-lint: limit xdist cores to NIX_BUILD_CORES
-Date: Fri, 10 Dec 2021 23:15:32 +0000
-Message-ID: <150106.r829401281@nixpkgs.nixlore.dev>
-In-Reply-To: <150106@nixpkgs.nixlore.dev>
-References: <150106@nixpkgs.nixlore.dev>
+Subject: ghidra: CVE-2021-44228 (Apache Log4j JNDI RCE)
+Date: Fri, 10 Dec 2021 23:15:38 +0000
+Message-ID: <150153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150106#pullrequestreview-829401281
-X-GitHub-Login: sengaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150153
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The latest Ghidra release (10.1) fixes CVE-2021-44228 and contains pointers on mitigation.
 
-looks good to me
+See [Changelog](https://htmlpreview.github.io/?https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_10.1_build/Ghidra/Configurations/Public_Release/src/global/docs/WhatsNew.html):
+> WARNING: There has been a published CVE security vulnerability noted in Ghidra dependencies within two log4j jar files. We strongly encourage anyone using previous versions of Ghidra or a build from source, to remediate this issue by either upgrading to the latest Ghidra 10.1 version, or patching your current version.
 
-Reviewed-by: sengaya <sengaya@users.noreply.github.com>
+I've bumped `master`, hotfixed 21.05 and suggest backporting to 21.11.
+
+Pull requests:
+- master: https://github.com/NixOS/nixpkgs/pull/150154
+- 21.11: #150154 (backport)
+- 21.05: https://github.com/NixOS/nixpkgs/pull/150159
+
+###### Notify maintainers
+
+@ck3d @govanify @mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150153
