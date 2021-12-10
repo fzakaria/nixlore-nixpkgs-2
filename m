@@ -1,38 +1,56 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] intel-gmmlib: 21.3.3 -> 22.0.1
-Date: Fri, 10 Dec 2021 21:32:36 +0000
-Message-ID: <150138.patch.c916136b202b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] intel-media-driver: 21.4.3 -> 22.1.0
+Date: Fri, 10 Dec 2021 21:32:37 +0000
+Message-ID: <150138.patch.7e5337bbcfb2@nixpkgs.nixlore.dev>
 In-Reply-To: <150138@nixpkgs.nixlore.dev>
 References: <150138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150138/commits/c916136b202b6f5bec9ddc92f53baf25eb6d5046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150138/commits/7e5337bbcfb2d1f6878b34b1a6432afa40d494a4
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/intel-gmmlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/intel-media-driver/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/intel-gmmlib/default.nix b/pkgs/development/libraries/intel-gmmlib/default.nix
-index 59aaeb6ad928..644975ca66c1 100644
---- a/pkgs/development/libraries/intel-gmmlib/default.nix
-+++ b/pkgs/development/libraries/intel-gmmlib/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/libraries/intel-media-driver/default.nix b/pkgs/development/libraries/intel-media-driver/default.nix
+index 689a70a320d9..d76a58fc633d 100644
+--- a/pkgs/development/libraries/intel-media-driver/default.nix
++++ b/pkgs/development/libraries/intel-media-driver/default.nix
+@@ -7,13 +7,14 @@
+ , libva
+ , libpciaccess
+ , intel-gmmlib
++, libdrm
+ , enableX11 ? stdenv.isLinux
+ , libX11
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "intel-gmmlib";
--  version = "21.3.3";
-+  version = "22.0.1";
+   pname = "intel-media-driver";
+-  version = "21.4.3";
++  version = "22.1.0";
  
-   src = fetchFromGitHub {
+   outputs = [ "out" "dev" ];
+ 
+@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
      owner = "intel";
-     repo = "gmmlib";
-     rev = "intel-gmmlib-${version}";
--    sha256 = "0hvly3fykhy4m7mzaa7xadaz7jz8krnfgj3zgzl2a2rpzja6frdn";
-+    sha256 = "1s46vwcs26hdlsa8h51gq4fyi9i8k5hrcx5ffbv9g7v3x706nplf";
+     repo = "media-driver";
+     rev = "intel-media-${version}";
+-    sha256 = "04r03f48j1nly0j6aq8017va9m3yrnscv6lbrvf3a98fpwk9gc1l";
++    sha256 = "0giba5274kzpjb5rp3d9bbnvcz7fp8ybi4s3hha2idxk0l5yamf1";
    };
  
-   nativeBuildInputs = [ cmake ];
+   patches = [
+@@ -43,7 +44,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+-  buildInputs = [ libva libpciaccess intel-gmmlib ]
++  buildInputs = [ libva libpciaccess intel-gmmlib libdrm ]
+     ++ lib.optional enableX11 libX11;
+ 
+   postFixup = lib.optionalString enableX11 ''
