@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sabnzbd: 3.4.0 -> 3.4.2, add missing dependencies, add a simple test
-Date: Mon, 06 Dec 2021 20:12:46 +0000
-Message-ID: <138800.c987156125@nixpkgs.nixlore.dev>
-In-Reply-To: <138800@nixpkgs.nixlore.dev>
-References: <138800@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 106: wolfssl-4.7.0: 1 advisory [5.9]
+Date: Fri, 10 Dec 2021 14:04:42 +0000
+Message-ID: <138703.c991000216@nixpkgs.nixlore.dev>
+In-Reply-To: <138703@nixpkgs.nixlore.dev>
+References: <138703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138800#issuecomment-987156125
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138703#issuecomment-991000216
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #149116 for `release-21.11`.
+This was fixed by the linked PR.
