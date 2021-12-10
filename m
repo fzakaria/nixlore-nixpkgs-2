@@ -1,30 +1,38 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/81] python3.pkgs.uamqp: pin to openssl_1_1
-Date: Fri, 10 Dec 2021 17:06:54 +0000
-Message-ID: <150093.patch.faac333edd78@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/81] nginx: remove openssl_3 override
+Date: Fri, 10 Dec 2021 17:06:55 +0000
+Message-ID: <150093.patch.04e9a388b208@nixpkgs.nixlore.dev>
 In-Reply-To: <150093@nixpkgs.nixlore.dev>
 References: <150093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150093/commits/faac333edd78482aa743627e85fc41d9e5abcafb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150093/commits/04e9a388b208832a32acac6749e69a473a1c1fd1
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/all-packages.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6cfcdc82c07e..0fdfc3723ce3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11096,6 +11096,7 @@ in {
-   tzlocal = callPackage ../development/python-modules/tzlocal { };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e2d4d2d56bbd..73ea3c84abce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22816,7 +22816,6 @@ with pkgs;
  
-   uamqp = callPackage ../development/python-modules/uamqp {
-+    openssl = pkgs.openssl_1_1;
-     inherit (pkgs.darwin.apple_sdk.frameworks) CFNetwork CoreFoundation Security;
-   };
+   nginxStable = callPackage ../servers/http/nginx/stable.nix {
+     zlib = zlib-ng.override { withZlibCompat = true; };
+-    openssl = openssl_3;
+     withPerl = false;
+     # We don't use `with` statement here on purpose!
+     # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
+@@ -22825,7 +22824,6 @@ with pkgs;
  
+   nginxMainline = callPackage ../servers/http/nginx/mainline.nix {
+     zlib = zlib-ng.override { withZlibCompat = true; };
+-    openssl = openssl_3;
+     withKTLS = true;
+     withPerl = false;
+     # We don't use `with` statement here on purpose!
