@@ -1,24 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.deep-translator: init at 1.5.5
-Date: Fri, 10 Dec 2021 03:34:12 +0000
-Message-ID: <148799.r828408013@nixpkgs.nixlore.dev>
-In-Reply-To: <148799@nixpkgs.nixlore.dev>
-References: <148799@nixpkgs.nixlore.dev>
+Subject: Re: A list of packages that grep for "python2"
+Date: Fri, 10 Dec 2021 04:28:11 +0000
+Message-ID: <148779.c990609337@nixpkgs.nixlore.dev>
+In-Reply-To: <148779@nixpkgs.nixlore.dev>
+References: <148779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148799#pullrequestreview-828408013
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148779#issuecomment-990609337
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Right now `zynaddsubfz` depends on `python2` because it depends on `mruby-zest`, which depends on an old version of `pugl`, that depends on `python2` to build. :sweat: 
 
-LGTM
+https://github.com/mruby-zest/mruby-zest-build/commit/d13dc33d83ea15627081c870cae7a7d62a4080e5.
 
-Result of nixpkgs-review pr 148799 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- deep-translator (python39Packages.deep-translator)
-- python38Packages.deep-translator
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+It looks like it just needs to be updated upstream to support a newer version of pugl.
