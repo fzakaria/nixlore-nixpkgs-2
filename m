@@ -1,22 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgx-sdk, sgx-psw: 2.14 -> 2.15.1
-Date: Fri, 10 Dec 2021 14:02:42 +0000
-Message-ID: <149948.rc766701757@nixpkgs.nixlore.dev>
-In-Reply-To: <149948.rc766654090@nixpkgs.nixlore.dev>
-References: <149948@nixpkgs.nixlore.dev> <149948.rc766654090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kronosnet: 1.21 -> 1.23
+Date: Fri, 10 Dec 2021 14:31:23 +0000
+Message-ID: <149992.c991021126@nixpkgs.nixlore.dev>
+In-Reply-To: <149992@nixpkgs.nixlore.dev>
+References: <149992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149948#discussion_r766701757
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149992#issuecomment-991021126
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sgx-sdk/samples.nix b/pkgs/os-specific/linux/sgx-sdk/samples.nix
-> @@ -12,7 +12,7 @@ let
->      buildInputs = [
->        sgx-sdk
->      ];
-> -    enableParallelBuilding = true;
-
-Yes, it failed randomly. Also, it's not too important to have it for the samples: they're tiny and build quickly.
+@ofborg test drbd
