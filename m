@@ -1,23 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio-ctl: 1.69 -> 1.70
-Date: Fri, 10 Dec 2021 03:53:33 +0000
-Message-ID: <149576.r828414363@nixpkgs.nixlore.dev>
-In-Reply-To: <149576@nixpkgs.nixlore.dev>
-References: <149576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] librsvg: 2.52.3 -> 2.52.4
+Date: Fri, 10 Dec 2021 03:56:20 +0000
+Message-ID: <149976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149576#pullrequestreview-828414363
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149976
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #149906.
 
-LGTM
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Result of nixpkgs-review pr 149576 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- pulseaudio-ctl
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/149976
+base-commit: e1565dd80e33fed9a3c069c137aafe0b257995e9
