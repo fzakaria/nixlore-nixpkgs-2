@@ -1,24 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.nunavut: 1.5.1 -> 1.5.2
-Date: Fri, 10 Dec 2021 03:39:45 +0000
-Message-ID: <149287.r828409958@nixpkgs.nixlore.dev>
-In-Reply-To: <149287@nixpkgs.nixlore.dev>
-References: <149287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.pyutilib: 5.7.2 -> 6.0.0
+Date: Fri, 10 Dec 2021 03:40:16 +0000
+Message-ID: <149360.r828410128@nixpkgs.nixlore.dev>
+In-Reply-To: <149360@nixpkgs.nixlore.dev>
+References: <149360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149287#pullrequestreview-828409958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149360#pullrequestreview-828410128
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
+regression in pyomo
 
-Result of nixpkgs-review pr 149287 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+```
+https://github.com/NixOS/nixpkgs/pull/149360
 
-- python38Packages.nunavut
-- python39Packages.nunavut
+2 packages failed to build:
+python38Packages.pyomo python39Packages.pyomo
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+2 packages built:
+python38Packages.pyutilib python39Packages.pyutilib
+```
