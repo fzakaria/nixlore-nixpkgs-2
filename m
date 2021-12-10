@@ -1,31 +1,21 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] remove trailing spaces
-Date: Fri, 10 Dec 2021 08:54:16 +0000
-Message-ID: <150016.patch.9b0cefdca796@nixpkgs.nixlore.dev>
-In-Reply-To: <150016@nixpkgs.nixlore.dev>
-References: <150016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyclonedx-python-lib: 0.11.1 -> 0.12.2
+Date: Fri, 10 Dec 2021 09:00:29 +0000
+Message-ID: <150015.c990751492@nixpkgs.nixlore.dev>
+In-Reply-To: <150015@nixpkgs.nixlore.dev>
+References: <150015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150016/commits/9b0cefdca7963f8fe59af1903584453ca6807bff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150015#issuecomment-990751492
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kquickimageedit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 150015` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/kquickimageedit/default.nix b/pkgs/development/libraries/kquickimageedit/default.nix
-index 24ee1357bcfd..1089c3ddf1f1 100644
---- a/pkgs/development/libraries/kquickimageedit/default.nix
-+++ b/pkgs/development/libraries/kquickimageedit/default.nix
-@@ -17,7 +17,7 @@ mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ extra-cmake-modules ];
--  
-+
-   meta = with lib; {
-     description = "Set of QtQuick components providing basic image editing capabilities";
-     homepage = "https://invent.kde.org/libraries/kquickimageeditor";
+  3 packages built:
+
+- checkov
+- python38Packages.cyclonedx-python-lib
+- python39Packages.cyclonedx-python-lib
