@@ -1,41 +1,37 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crispyDoom: move build dep to python3
-Date: Fri, 10 Dec 2021 12:37:07 +0000
-Message-ID: <150049.patch.4d60d9d491f2@nixpkgs.nixlore.dev>
-In-Reply-To: <150049@nixpkgs.nixlore.dev>
-References: <150049@nixpkgs.nixlore.dev>
+Subject: nginx fails during "nixos-rebuild switch"
+Date: Fri, 10 Dec 2021 12:40:43 +0000
+Message-ID: <150050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150049/commits/4d60d9d491f2e018197801d4541073e9f9f90810
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150050
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/crispy-doom/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I use nginx on `nixos-unstable` to server the mailman web interface. The only configuration I did (in addition to what mailman configures) is:
 
-diff --git a/pkgs/games/crispy-doom/default.nix b/pkgs/games/crispy-doom/default.nix
-index fea0d620a701..c507332399ab 100644
---- a/pkgs/games/crispy-doom/default.nix
-+++ b/pkgs/games/crispy-doom/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, autoreconfHook, pkg-config, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, python2 }:
-+{ lib, stdenv, autoreconfHook, pkg-config, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, python3 }:
- 
- stdenv.mkDerivation rec {
-   pname = "crispy-doom";
-@@ -13,10 +13,10 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     sed -e 's#/games#/bin#g' -i src{,/setup}/Makefile.am
--    for script in $(grep -lr '^#!/usr/bin/env python$'); do patchShebangs $script; done
-+    for script in $(grep -lr '^#!/usr/bin/env python3$'); do patchShebangs $script; done
-   '';
- 
--  nativeBuildInputs = [ autoreconfHook pkg-config python2 ];
-+  nativeBuildInputs = [ autoreconfHook pkg-config python3 ];
-   buildInputs = [ SDL2 SDL2_mixer SDL2_net ];
-   enableParallelBuilding = true;
- 
+~~~
+
+nginx.virtualHosts."lists.cryp.to".enableACME = true;
+nginx.virtualHosts."lists.cryp.to".forceSSL = true;
+~~~
+
+Now, everything works fine, but during `nixos-rebuild switch` it get the following errors:
+
+~~~
+Dec 10 13:29:46 neo systemd[1]: Starting nginx-config-reload.service...
+Dec 10 13:29:46 neo systemd[1]: Reloading Nginx Web Server...
+Dec 10 13:29:46 neo systemd[23447]: Failed to create destination mount point node '/run/systemd/unit-root/tmp': No such file or directory
+Dec 10 13:29:46 neo systemd[23447]: Failed to mount /tmp/systemd-private-e98f6111ca464ce0991c805f0bbb097e-nginx.service-SVPkDL/tmp to /run/systemd/unit-root/tmp: No such file or directory
+Dec 10 13:29:46 neo systemd[23447]: nginx.service: Failed to set up mount namespacing: /run/systemd/unit-root/tmp: No such file or directory
+Dec 10 13:29:46 neo systemd[23447]: nginx.service: Failed at step NAMESPACE spawning /nix/store/ry13jha9c1dxga8g7k2mjx3r4nq4wmj9-nginx-1.20.2/bin/nginx: No such file or directory
+Dec 10 13:29:46 neo systemd[1]: nginx.service: Control process exited, code=exited, status=226/NAMESPACE
+Dec 10 13:29:46 neo systemd[1]: Reload failed for Nginx Web Server.
+~~~
+
+Is this a known problem?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150050
