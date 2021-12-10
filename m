@@ -1,41 +1,65 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nvpy: 0.9.7 -> 2.1.0
-Date: Fri, 10 Dec 2021 22:19:51 +0000
-Message-ID: <150146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.simplenote: init at 2.1.4
+Date: Fri, 10 Dec 2021 22:19:52 +0000
+Message-ID: <150146.patch.b58a50141302@nixpkgs.nixlore.dev>
+In-Reply-To: <150146@nixpkgs.nixlore.dev>
+References: <150146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150146/commits/b58a5014130278106964e74aba998f3ae39c95e8
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/148779
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150146
-base-commit: 42f76dd63078d4feeeb4f1b6129613a17ec3f749
+ .../python-modules/simplenote/default.nix     | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/simplenote/default.nix
+
+diff --git a/pkgs/development/python-modules/simplenote/default.nix b/pkgs/development/python-modules/simplenote/default.nix
+new file mode 100644
+index 000000000000..5cde9b794cdf
+--- /dev/null
++++ b/pkgs/development/python-modules/simplenote/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "simplenote";
++  version = "2.1.4";
++
++  src = fetchFromGitHub {
++    owner = "simplenote-vim";
++    repo = "simplenote.py";
++    rev = "v${version}";
++    sha256 = "1grvvgzdybhxjydalnsgh2aaz3f48idv5lqs48gr0cn7n18xwhd5";
++  };
++
++   propagatedBuildInputs = [ ];
++
++   meta = with lib; {
++    description = "A python library for the simplenote.com web service";
++    homepage = "http://readthedocs.org/docs/simplenotepy/en/latest/api.html";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++   };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 627bd855cdac..03afe1e7fe67 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8745,6 +8745,8 @@ in {
+ 
+   simplekml = callPackage ../development/python-modules/simplekml { };
+ 
++  simplenote = callPackage ../development/python-modules/simplenote { };
++
+   simple-di = callPackage ../development/python-modules/simple-di { };
+ 
+   simple-rest-client = callPackage ../development/python-modules/simple-rest-client { };
