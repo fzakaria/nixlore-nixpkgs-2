@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-{cli,gui}: 0.17.2.3 -> 0.17.3.0
-Date: Fri, 10 Dec 2021 16:00:13 +0000
-Message-ID: <149939.c991090710@nixpkgs.nixlore.dev>
-In-Reply-To: <149939@nixpkgs.nixlore.dev>
-References: <149939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hahomematic: 0.0.16 -> 0.0.17
+Date: Fri, 10 Dec 2021 16:00:36 +0000
+Message-ID: <150054.merged.1639152036@nixpkgs.nixlore.dev>
+In-Reply-To: <150054@nixpkgs.nixlore.dev>
+References: <150054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149939#issuecomment-991090710
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150054
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj Will you please prepare the "backport to 21.11" PR manually?
+Merged into master as f013bf74f0b46f36648132d406ce30adbf24205c.
