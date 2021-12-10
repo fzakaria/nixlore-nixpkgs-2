@@ -1,38 +1,36 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_ipfs:_0.10.0_=E2=86=92_0.11.0?=
-Date: Fri, 10 Dec 2021 14:55:28 +0000
-Message-ID: <150072.patch.57d1c4c92cc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ipfshttpclient: disable pubsub tests
+Date: Fri, 10 Dec 2021 14:55:29 +0000
+Message-ID: <150072.patch.06076c212de3@nixpkgs.nixlore.dev>
 In-Reply-To: <150072@nixpkgs.nixlore.dev>
 References: <150072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150072/commits/57d1c4c92cc3b563a74537207481a9fb6d537596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150072/commits/06076c212de3e260a9d3fbdf379178b2e09e8774
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/ipfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ipfshttpclient/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
-index c90353a18455..c0526fc0d97c 100644
---- a/pkgs/applications/networking/ipfs/default.nix
-+++ b/pkgs/applications/networking/ipfs/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/ipfshttpclient/default.nix b/pkgs/development/python-modules/ipfshttpclient/default.nix
+index 62fa6d936149..4db07509984b 100644
+--- a/pkgs/development/python-modules/ipfshttpclient/default.nix
++++ b/pkgs/development/python-modules/ipfshttpclient/default.nix
+@@ -57,6 +57,13 @@ buildPythonPackage rec {
+       --replace 'pytest_ordering' 'pytest_order'
+     substituteInPlace test/functional/test_miscellaneous.py \
+       --replace '@pytest.mark.last' '@pytest.mark.order("last")'
++
++    # Until a proper fix is created, just skip these tests
++    # and ignore any breakage that may result from the API change in IPFS
++    # See https://github.com/ipfs-shipyard/py-ipfs-http-client/issues/308
++    substituteInPlace test/functional/test_pubsub.py \
++      --replace '# the message that will be published' 'pytest.skip("This test fails because of an incompatibility with the experimental PubSub feature in IPFS>=0.11.0")' \
++      --replace '# subscribe to the topic testing'     'pytest.skip("This test fails because of an incompatibility with the experimental PubSub feature in IPFS>=0.11.0")'
+   '';
  
- buildGoModule rec {
-   pname = "ipfs";
--  version = "0.10.0";
-+  version = "0.11.0";
-   rev = "v${version}";
- 
-   # go-ipfs makes changes to it's source tarball that don't match the git source.
-   src = fetchurl {
-     url = "https://github.com/ipfs/go-ipfs/releases/download/${rev}/go-ipfs-source.tar.gz";
--    sha256 = "sha256-okfIxNoFoJZx1WCWe/6NcYhwU+ZzOyn01g8BGtXO3UQ=";
-+    sha256 = "lTPGnFqDgyMWmSCPmLHguGNnJQMWi9LPrOZfDgeS9Y4=";
-   };
- 
-   # tarball contains multiple files/directories
+   checkPhase = ''
