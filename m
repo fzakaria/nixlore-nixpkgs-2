@@ -1,39 +1,50 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] profile-sync-daemon: fix sync before sleep
-Date: Fri, 10 Dec 2021 01:49:32 +0000
-Message-ID: <149959.patch.6f11b1ffa2ee@nixpkgs.nixlore.dev>
-In-Reply-To: <149959@nixpkgs.nixlore.dev>
-References: <149959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.tailwindcss: init at 3.0.1
+Date: Fri, 10 Dec 2021 01:49:33 +0000
+Message-ID: <149839.c990520707@nixpkgs.nixlore.dev>
+In-Reply-To: <149839@nixpkgs.nixlore.dev>
+References: <149839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149959/commits/6f11b1ffa2ee3a3f42f482f912e0f1726210d5d3
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149839#issuecomment-990520707
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/profile-sync-daemon/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 149839` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/profile-sync-daemon/default.nix b/pkgs/tools/misc/profile-sync-daemon/default.nix
-index 4cca88a9b40a..e1e235c99b03 100644
---- a/pkgs/tools/misc/profile-sync-daemon/default.nix
-+++ b/pkgs/tools/misc/profile-sync-daemon/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, util-linux, coreutils }:
-+{ lib, stdenv, fetchFromGitHub, util-linux, coreutils, glib }:
- 
- stdenv.mkDerivation rec {
-   pname = "profile-sync-daemon";
-@@ -15,7 +15,10 @@ stdenv.mkDerivation rec {
-     PREFIX=\"\" DESTDIR=$out make install
-     substituteInPlace $out/bin/profile-sync-daemon \
-       --replace "/usr/" "$out/" \
-+      --replace "gdbus" "${glib}/bin/gdbus" \
-       --replace "sudo " "/run/wrappers/bin/sudo "
-+    substituteInPlace $out/bin/psd-suspend-sync \
-+      --replace "gdbus" "${glib}/bin/gdbus"
-     # $HOME detection fails (and is unnecessary)
-     sed -i '/^HOME/d' $out/bin/profile-sync-daemon
-     substituteInPlace $out/bin/psd-overlay-helper \
+  32 packages built:
+
+- balanceofsatoshis
+- bitwarden-cli
+- deltachat-desktop
+- epgstation
+- fast-cli
+- joplin
+- lumo
+- pm2
+- postcss-cli
+- pyright
+- python38Packages.batchspawner
+- python38Packages.dockerspawner
+- python38Packages.jupyterhub
+- python38Packages.jupyterhub-ldapauthenticator
+- python38Packages.jupyterhub-systemdspawner
+- python38Packages.jupyterhub-tmpauthenticator
+- python38Packages.oauthenticator
+- python39Packages.batchspawner
+- python39Packages.dockerspawner
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.oauthenticator
+- redoc-cli
+- vimPlugins.coc-metals
+- vimPlugins.coc-prettier
+- vimPlugins.coc-pyright
+- vimPlugins.coc-stylelint
+- vscode-extensions.matklad.rust-analyzer
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.vadimcn.vscode-lldb
