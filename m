@@ -1,17 +1,22 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "ptman" <ptman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jitsi-meet: Mitigate CVE-2021-44228
-Date: Fri, 10 Dec 2021 10:10:22 +0000
-Message-ID: <150021.r828715524@nixpkgs.nixlore.dev>
-In-Reply-To: <150021@nixpkgs.nixlore.dev>
-References: <150021@nixpkgs.nixlore.dev>
+Subject: Re: GRUB: error: couldn't find the chunk descriptor
+Date: Fri, 10 Dec 2021 10:12:09 +0000
+Message-ID: <150025.c990808845@nixpkgs.nixlore.dev>
+In-Reply-To: <150025@nixpkgs.nixlore.dev>
+References: <150025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150021#pullrequestreview-828715524
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150025#issuecomment-990808845
+X-GitHub-Login: ptman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Ah, didn't get it in the screenshot, but I think this is as close to the root cause as I can find:
 
-I think commits other than "nixos/jitsi-videobridge: Mitigate CVE-2021-44228" can be removed, as those programs don't use Log4J, and as such are unaffected by the vulnerability.
+```
+grub rescue> ls (lvm/crvg-rpool)/boot
+
+error: couldn't find the chunk descriptor.
+grub rescue>
+```
