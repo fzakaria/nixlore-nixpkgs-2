@@ -1,31 +1,15 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.Nuitka: fix libuuid reference
-Date: Fri, 10 Dec 2021 02:37:09 +0000
-Message-ID: <149964.patch.5e72b0799722@nixpkgs.nixlore.dev>
-In-Reply-To: <149964@nixpkgs.nixlore.dev>
-References: <149964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asciidoctor-with-extensions: init at 2.0.16
+Date: Fri, 10 Dec 2021 02:43:16 +0000
+Message-ID: <149935.r828389221@nixpkgs.nixlore.dev>
+In-Reply-To: <149935@nixpkgs.nixlore.dev>
+References: <149935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149964/commits/5e72b0799722357e0cd5370081740fdd8beac2b3
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149935#pullrequestreview-828389221
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nuitka/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/nuitka/default.nix b/pkgs/development/python-modules/nuitka/default.nix
-index 548565ff1d35..127f1fcbedf6 100644
---- a/pkgs/development/python-modules/nuitka/default.nix
-+++ b/pkgs/development/python-modules/nuitka/default.nix
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-   postPatch = ''
-     patchShebangs tests/run-tests
-   '' + lib.optionalString stdenv.isLinux ''
--    substituteInPlace nuitka/plugins/standard/ImplicitImports.py --replace 'locateDLL("uuid")' '"${pkgs.util-linux.out}/lib/libuuid.so"'
-+    substituteInPlace nuitka/plugins/standard/ImplicitImports.py --replace 'locateDLL("uuid")' '"${lib.getLib pkgs.util-linux}/lib/libuuid.so"'
-   '';
- 
-   # We do not want any wrappers here.
+Hmm, isn't removing any extensions from the original `asciidoctor` package a breaking change? Maybe instead it should have all extensions and there should be an additional `asciidoctor-slim` package without them? :/
