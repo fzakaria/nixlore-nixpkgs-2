@@ -1,90 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.subzerod: init at 1.0
-Date: Fri, 10 Dec 2021 11:02:47 +0000
-Message-ID: <150033.patch.e433402fb824@nixpkgs.nixlore.dev>
-In-Reply-To: <150033@nixpkgs.nixlore.dev>
-References: <150033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: 1.48.10 -> 1.50.0
+Date: Fri, 10 Dec 2021 11:04:22 +0000
+Message-ID: <149629.c990874483@nixpkgs.nixlore.dev>
+In-Reply-To: <149629@nixpkgs.nixlore.dev>
+References: <149629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150033/commits/e433402fb824b4202123fc02f8bc8bec822ff78a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149629#issuecomment-990874483
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/subzerod/default.nix       | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/subzerod/default.nix
+`pangomm-2.46.1` fails the build in `staging` as:
 
-diff --git a/pkgs/development/python-modules/subzerod/default.nix b/pkgs/development/python-modules/subzerod/default.nix
-new file mode 100644
-index 000000000000..e4f3e531b0cb
---- /dev/null
-+++ b/pkgs/development/python-modules/subzerod/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, aiohttp
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "subzerod";
-+  version = "1.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-/7g8Upj9Hb4m83JXLI3X2lqa9faCt42LVxh+V9WpI68=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "subzerod"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python module to help with the enumeration of subdomains";
-+    homepage = "https://github.com/sanderfoobar/subzerod";
-+    license = with licenses; [ wtfpl ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 431bf332a5a4..46a6e0301aa4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9892,6 +9892,8 @@ with pkgs;
- 
-   subfinder = callPackage ../tools/networking/subfinder { };
- 
-+  subzerod = with python3Packages; toPythonApplication subzerod;
-+
-   suckit = callPackage ../tools/networking/suckit {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1941da85a5f..153bc3d6a7bc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9191,6 +9191,8 @@ in {
- 
-   subunit2sql = callPackage ../development/python-modules/subunit2sql { };
- 
-+  subzerod = callPackage ../development/python-modules/subzerod { };
-+
-   suds-jurko = callPackage ../development/python-modules/suds-jurko { };
- 
-   sumo = callPackage ../development/python-modules/sumo { };
+```
+$ nix build -f. pangomm -L
+...
+pangomm> FAILED: pango/pangomm/libpangomm-1.4.so.1.0.30.p/.._.._untracked_pango_pangomm_attrlist.cc.o
+pangomm> g++ -Ipango/pangomm/libpangomm-1.4.so.1.0.30.p -Ipango -I../pango -I../untracked/pango -I/nix/store/njmqy1fbc0b56iab8yvjm6myfs0f1zcc-glib-2.70.2-dev/include -I/nix/store/njmqy1fbc0b56iab8yvjm6myfs0f1zcc-glib-2.70.2-dev/include/glib-2.0 -I/nix/store/h3pvhilvbgny4fbjxs1vn4mzqzr5c1j1-glib-2.70.2/lib/glib-2.0/include -I/nix/store/7x4xzxm4hwjdnv2maqpw3jn2xf7dn9hd-glibmm-2.66.2-dev/include/glibmm-2.4 -I/nix/store/ikhp69irakn67p7fppk9birhkpid5vzn-glibmm-2.66.2/lib/glibmm-2.4/include -I/nix/store/mpilkb26m3m5lwpfa10262p35av5phj9-libsigc++-2.10.7/include/sigc++-2.0 -I/nix/store/mpilkb26m3m5lwpfa10262p35av5phj9-libsigc++-2.10.7/lib/sigc++-2.0/include -I/nix/store/4zmbpwmpvf2a0vyzsc1gbmdwp1vz3w85-cairo-1.16.0-dev/include/cairo -I/nix/store/kspi0g4xv0dx265jic5kl8b1jv9w96h7-freetype-2.11.0-dev/include/freetype2 -I/nix/store/kspi0g4xv0dx265jic5kl8b1jv9w96h7-freetype-2.11.0-dev/include -I/nix/store/17vgyl3hp76q023f3lxdcq7znwjjy0nb-cairomm-1.14.3-dev/include/cairomm-1.0 -I/nix/store/rh0s7xgzw66l47pfh231wv7msaz9j7mz-cairomm-1.14.3/lib/cairomm-1.0/include -I/nix/store/plh59yij2bbckk48y15jh7cfshwcl855-pango-1.50.0-dev/include/pango-1.0 -I/nix/store/6rn5f7ynn5wlvwkgq26jcmfi5hki41b8-harfbuzz-3.1.2-dev/include/harfbuzz -fdiagnostics-color=always -pipe -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wnon-virtual-dtor -std=c++11 -Wall -fPIC -DPANGOMM_BUILD=1 -MD -MQ pango/pangomm/libpangomm-1.4.so.1.0.30.p/.._.._untracked_pango_pangomm_attrlist.cc.o -MF pango/pangomm/libpangomm-1.4.so.1.0.30.p/.._.._untracked_pango_pangomm_attrlist.cc.o.d -o pango/pangomm/libpangomm-1.4.so.1.0.30.p/.._.._untracked_pango_pangomm_attrlist.cc.o -c ../untracked/pango/pangomm/attrlist.cc
+pangomm> ../untracked/pango/pangomm/attrlist.cc: In constructor 'Pango::AttrList::AttrList(const Glib::ustring&, gunichar)':
+pangomm> ../untracked/pango/pangomm/attrlist.cc:38:20: error: 'pango_parse_markup' was not declared in this scope
+pangomm>    38 |   gboolean bTest = pango_parse_markup(markup_text.c_str(), -1 /* means null-terminated */, accel_marker,
+pangomm>       |                    ^~~~~~~~~~~~~~~~~~
+pangomm> ../untracked/pango/pangomm/attrlist.cc: In constructor 'Pango::AttrList::AttrList(const Glib::ustring&, gunichar, Glib::ustring&, gunichar&)':
+pangomm> ../untracked/pango/pangomm/attrlist.cc:65:20: error: 'pango_parse_markup' was not declared in this scope
+pangomm>    65 |   gboolean bTest = pango_parse_markup(markup_text.c_str(), -1 /* means null-terminated */, accel_marker,
+pangomm>       |                    ^~~~~~~~~~~~~~~~~~
+pangomm> ninja: build stopped: subcommand failed.
+```
+
+Bisect points at b8276258cb59309b18b99bd59427e35bcd58ffd3 `pango: 1.48.10 -> 1.50.0`.
