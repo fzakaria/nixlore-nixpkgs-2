@@ -1,17 +1,19 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ddclient.service no longer accepts configFile
-Date: Fri, 10 Dec 2021 10:28:58 +0000
-Message-ID: <149519.c990823927@nixpkgs.nixlore.dev>
-In-Reply-To: <149519@nixpkgs.nixlore.dev>
-References: <149519@nixpkgs.nixlore.dev>
+Subject: Re: GDM failing to start on boot: white screen, "Please contact a system administrator"
+Date: Fri, 10 Dec 2021 10:52:19 +0000
+Message-ID: <149539.c990863755@nixpkgs.nixlore.dev>
+In-Reply-To: <149539@nixpkgs.nixlore.dev>
+References: <149539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149519#issuecomment-990823927
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149539#issuecomment-990863755
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am also using the configuration with explicit settings in the service file as newAM instead of the configuration file. I've tried with the ddclient from nixpkgs-unstable, which has the permission fixes (contains the `install --mode=0400` in the `ExecPreStart` script of the ddclient systemd serive), but it doesn't fix the issue. The issue seems more rooted in the fact, that `/run/ddclient` does not exist. If i execute the `ExecPreStart` script manually:
-
-Ah sorry, just realised that this change has been **reverted** by [8eb814e964bb89e7f996258803626d5d1aa54726](https://github.com/NixOS/nixpkgs/commit/8eb814e964bb89e7f996258803626d5d1aa54726)
+Or alternatively override the input referencing the fix commit bcb4b714bdddec94d88ff974f242cdb3f3308dac:
+```
+nix flake update --override-input nixpkgs 'https://github.com/NixOS/nixpkgs/archive/bcb4b714bdddec94d88ff974f242cdb3f3308dac.tar.gz'
+sudo nixos-rebuild switch --flake .
+```
