@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: remove the lib fix-point
-Date: Fri, 10 Dec 2021 10:00:04 +0000
-Message-ID: <149881.closed.1639130404@nixpkgs.nixlore.dev>
-In-Reply-To: <149881@nixpkgs.nixlore.dev>
-References: <149881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jitsi-meet: Mitigate CVE-2021-44228
+Date: Fri, 10 Dec 2021 10:00:35 +0000
+Message-ID: <150021.c990800012@nixpkgs.nixlore.dev>
+In-Reply-To: <150021@nixpkgs.nixlore.dev>
+References: <150021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149881
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150021#issuecomment-990800012
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm not sure if jibri and jicofo actually use Log4j, but better safe than sorry
