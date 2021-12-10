@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-{cli,gui}: 0.17.2.3 -> 0.17.3.0
-Date: Fri, 10 Dec 2021 11:50:49 +0000
-Message-ID: <149939.c990906606@nixpkgs.nixlore.dev>
-In-Reply-To: <149939@nixpkgs.nixlore.dev>
-References: <149939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.5.0 -> 2.5.1
+Date: Fri, 10 Dec 2021 11:52:19 +0000
+Message-ID: <149742.merged.1639137139@nixpkgs.nixlore.dev>
+In-Reply-To: <149742@nixpkgs.nixlore.dev>
+References: <149742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149939#issuecomment-990906606
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149742
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build monero-cli monero-gui
+Merged into master as 1dfc4c3edfde08c9a449bbf3eadcf0abe243ca6c.
