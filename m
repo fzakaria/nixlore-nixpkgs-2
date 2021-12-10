@@ -1,27 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix some places where python2 packages fail to evaluate.
-Date: Fri, 10 Dec 2021 03:29:13 +0000
-Message-ID: <148328.r828406317@nixpkgs.nixlore.dev>
-In-Reply-To: <148328@nixpkgs.nixlore.dev>
-References: <148328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
+Date: Fri, 10 Dec 2021 05:04:54 +0000
+Message-ID: <148541.c990620833@nixpkgs.nixlore.dev>
+In-Reply-To: <148541@nixpkgs.nixlore.dev>
+References: <148541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148328#pullrequestreview-828406317
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#issuecomment-990620833
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@SuperSandro2000 @aanderse Thanks for the extensive review, you both!
+I've fixed all issues that have been found so far 😄. 
 
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/148328
-
-2 packages failed to build:
-python38Packages.appleseed python39Packages.appleseed
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+The config files are now completely generated at build-time and then only linked in place at run-time. 
+One thing seems to have broken, now that the config files are read only. The "requires input" prompt in the web-ui no longer shows up when it should, and instead the user has to use the command tab with the `input` command.
