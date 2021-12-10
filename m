@@ -1,19 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_pcre: 7.4.6 -> 7.5.0
-Date: Fri, 10 Dec 2021 09:50:38 +0000
-Message-ID: <149778.r828668585@nixpkgs.nixlore.dev>
-In-Reply-To: <149778@nixpkgs.nixlore.dev>
-References: <149778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sentry-sdk: fix broken test
+Date: Fri, 10 Dec 2021 09:53:00 +0000
+Message-ID: <150020.r828674700@nixpkgs.nixlore.dev>
+In-Reply-To: <150020@nixpkgs.nixlore.dev>
+References: <150020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149778#pullrequestreview-828668585
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150020#pullrequestreview-828674700
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-This is SPAM
+Change looks good to me.
 
-(breaks many things, e.g., `ocaml-ng.ocamlPackages_4_10.ocaml_pcre`)
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
