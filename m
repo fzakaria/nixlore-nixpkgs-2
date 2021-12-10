@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] quake3e: fix libcurl.so.4 location
-Date: Fri, 10 Dec 2021 02:23:03 +0000
-Message-ID: <148499.merged.1639102983@nixpkgs.nixlore.dev>
-In-Reply-To: <148499@nixpkgs.nixlore.dev>
-References: <148499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix some places where python2 packages fail to evaluate.
+Date: Fri, 10 Dec 2021 03:18:14 +0000
+Message-ID: <148328.rc766311212@nixpkgs.nixlore.dev>
+In-Reply-To: <148328.rc762496441@nixpkgs.nixlore.dev>
+References: <148328@nixpkgs.nixlore.dev> <148328.rc762496441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148499
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148328#discussion_r766311212
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 4f1b2dd0dc4fcae7e5566390fc461d8389730452.
+> diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+> @@ -12,7 +12,7 @@ with self; with super; {
+>      inherit (pkgs) antlr4;
+>    };
+>  
+> -  appleseed = toPythonModule (pkgs.appleseed.override { inherit (self) python; });
+> +  appleseed = disabled super.appleseed;
+
+For python2, I think this is fine
