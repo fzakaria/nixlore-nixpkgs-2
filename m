@@ -1,15 +1,17 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 0.9.9 -> 0.9.10
-Date: Fri, 10 Dec 2021 13:24:00 +0000
-Message-ID: <149117.c990971121@nixpkgs.nixlore.dev>
-In-Reply-To: <149117@nixpkgs.nixlore.dev>
-References: <149117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kernel: Fix overriding
+Date: Fri, 10 Dec 2021 13:31:58 +0000
+Message-ID: <149455.c990977074@nixpkgs.nixlore.dev>
+In-Reply-To: <149455@nixpkgs.nixlore.dev>
+References: <149455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149117#issuecomment-990971121
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149455#issuecomment-990977074
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds and works on NixOS x86_64 :+1: , thx!
+You're a wizard.
+
+ofBorg seems to be catching something else now though...
