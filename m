@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "sdier" <sdier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: wayland reports window protocol reports "wayland" instead of "wayland/drm"
-Date: Tue, 09 Nov 2021 19:21:28 +0000
-Message-ID: <111520.c964461242@nixpkgs.nixlore.dev>
-In-Reply-To: <111520@nixpkgs.nixlore.dev>
-References: <111520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/igmpproxy: Add igmpproxy module to nixos.
+Date: Fri, 10 Dec 2021 22:56:43 +0000
+Message-ID: <111506.closed.1639177003@nixpkgs.nixlore.dev>
+In-Reply-To: <111506@nixpkgs.nixlore.dev>
+References: <111506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111520#issuecomment-964461242
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111506
+X-GitHub-Login: sdier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
