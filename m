@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.baron: 0.9 -> 0.10.1
-Date: Fri, 10 Dec 2021 01:56:39 +0000
-Message-ID: <149945.r828371037@nixpkgs.nixlore.dev>
-In-Reply-To: <149945@nixpkgs.nixlore.dev>
-References: <149945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.xmlschema: 1.9.0 -> 1.9.1
+Date: Fri, 10 Dec 2021 01:59:19 +0000
+Message-ID: <149940.r828372070@nixpkgs.nixlore.dev>
+In-Reply-To: <149940@nixpkgs.nixlore.dev>
+References: <149940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149945#pullrequestreview-828371037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149940#pullrequestreview-828372070
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,19 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 149945 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+Result of nixpkgs-review pr 149940 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
 
-- mirage-im
-- portmod
-- python38Packages.baron
-- python38Packages.redbaron
-- python39Packages.baron
-- python39Packages.redbaron
+- banking
+- cyclonedx-python
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- python38Packages.fints
+- python38Packages.pysaml2
+- python38Packages.sepaxml
+- python38Packages.xmlschema
+- python39Packages.fints
+- python39Packages.pysaml2
+- python39Packages.sepaxml
+- python39Packages.xmlschema
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
