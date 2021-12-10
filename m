@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kddockwidgets: 1.4.0 -> 1.5.0
-Date: Fri, 10 Dec 2021 14:38:06 +0000
-Message-ID: <150069.patch.1cb7ee7b35f8@nixpkgs.nixlore.dev>
-In-Reply-To: <150069@nixpkgs.nixlore.dev>
-References: <150069@nixpkgs.nixlore.dev>
+Subject: vivaldi building error: argument without a value ('lib')
+Date: Fri, 10 Dec 2021 14:44:23 +0000
+Message-ID: <150070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150069/commits/1cb7ee7b35f872987e42e88b4aa1b31546c0b5f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150070
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kddockwidgets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/libraries/kddockwidgets/default.nix b/pkgs/development/libraries/kddockwidgets/default.nix
-index b63bdc979c42..c91cf6ecffa6 100644
---- a/pkgs/development/libraries/kddockwidgets/default.nix
-+++ b/pkgs/development/libraries/kddockwidgets/default.nix
-@@ -8,13 +8,13 @@
- 
- mkDerivation rec {
-   pname = "KDDockWidgets";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "KDAB";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-lgNRuRoJhBw0n/Hb58uxpa+4aXoOrK4bRldtIXYIKLI=";
-+    sha256 = "sha256-7jC0zl5ESwqZXzvFJYmPvRhwFitse05NuYoTgFWiHac=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Building vivaldi on my NixOS unstable system is failing with the following error:
+
+``` console
+$ nix-build --option sandbox true -K -A vivaldi
+error: cannot evaluate a function that has an argument without a value ('lib')
+
+       Nix attempted to evaluate a function as a top level expression; in
+       this case it must have its arguments supplied either by default
+       values, or passed explicitly with '--arg' or '--argstr'. See
+       https://nixos.org/manual/nix/stable/#ss-functions.
+
+       at /alt/nixpkgs/pkgs/applications/networking/browsers/vivaldi/default.nix:1:3:
+
+            1| { lib, stdenv, fetchurl, zlib, libX11, libXext, libSM, libICE, libxkbcommon, libxshmfence
+             |   ^
+            2| , libXfixes, libXt, libXi, libXcursor, libXScrnSaver, libXcomposite, libXdamage, libXtst, libXrandr
+```
+
+### Notify maintainers
+@otwieracz 
+@badmutex 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.6, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `"nixos-22.05pre337103.581d2d6c9cd"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: vivaldi
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150070
