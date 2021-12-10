@@ -1,15 +1,16 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dogecoin: 1.14.2 -> 1.14.3
-Date: Tue, 07 Dec 2021 18:41:41 +0000
-Message-ID: <121941.c988177149@nixpkgs.nixlore.dev>
-In-Reply-To: <121941@nixpkgs.nixlore.dev>
-References: <121941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.pyjwt: 2.0.1 -> 2.1.0
+Date: Fri, 10 Dec 2021 23:08:11 +0000
+Message-ID: <121891.c991363320@nixpkgs.nixlore.dev>
+In-Reply-To: <121891@nixpkgs.nixlore.dev>
+References: <121891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121941#issuecomment-988177149
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121891#issuecomment-991363320
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has conflicts + we're on a newer version already. Can we close this?
+~This broke NixOps. cc @NixOS/nixops-committers~
+EDIT: never mind, must have been another commit that introduced pyjwt as a new dependency
