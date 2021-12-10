@@ -1,53 +1,23 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "zookatron" <zookatron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtmidi: 4.0.0 -> 5.0.0
-Date: Fri, 10 Dec 2021 15:02:28 +0000
-Message-ID: <146864.c991044873@nixpkgs.nixlore.dev>
-In-Reply-To: <146864@nixpkgs.nixlore.dev>
-References: <146864@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_sublime-merge:_update_2033_=E2=86=92_2063_and_a?= =?utf-8?q?dd_libcurl_to_application_library_path?=
+Date: Fri, 10 Dec 2021 17:18:00 +0000
+Message-ID: <146934.rc766850149@nixpkgs.nixlore.dev>
+In-Reply-To: <146934.rc759589289@nixpkgs.nixlore.dev>
+References: <146934@nixpkgs.nixlore.dev> <146934.rc759589289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146864#issuecomment-991044873
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146934#discussion_r766850149
+X-GitHub-Login: zookatron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 146864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
+> @@ -17,7 +17,7 @@ let
+>    archSha256 = sha256;
+>    arch = "x64";
+>  
+> -  libPath = lib.makeLibraryPath [ xorg.libX11 glib gtk3 cairo pango ];
+> +  libPath = lib.makeLibraryPath [ xorg.libX11 glib gtk3 cairo pango curl.out ];
 
-  13 packages built:
-
-- bambootracker
-- csound-qt
-- giada
-- milkytracker
-- octavePackages.audio
-- opl3bankeditor
-- opn2bankeditor
-- pianobooster
-- polyphone
-- ptcollab
-- rtmidi
-- vcv-rack
-- zrythm
-
-Tested MIDI-IN via BambooTracker, works fine.
-
----
-
-Result of `nixpkgs-review pr 146864` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- giada
-- ptcollab
-
-  4 packages built:
-
-- bambootracker
-- opl3bankeditor
-- opn2bankeditor
-- rtmidi
-
----
-
-CC @tomberek since you merged the related rtaudio bump https://github.com/NixOS/nixpkgs/pull/146836 before the branch-off, could you take a look at this as well please?
+Thanks @SuperSandro2000 !
