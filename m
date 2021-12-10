@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] indicator-sound-switcher: init at 2.3.6
-Date: Fri, 10 Dec 2021 09:15:51 +0000
-Message-ID: <147413.c990762890@nixpkgs.nixlore.dev>
-In-Reply-To: <147413@nixpkgs.nixlore.dev>
-References: <147413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/nix-daemon: Amend daemon(CPU|IO)Sched(Policy|Class) description
+Date: Fri, 10 Dec 2021 10:30:52 +0000
+Message-ID: <147497.merged.1639132252@nixpkgs.nixlore.dev>
+In-Reply-To: <147497@nixpkgs.nixlore.dev>
+References: <147497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147413#issuecomment-990762890
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147497
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-patch-correctly-in-my-pull-request/16521/1
+Merged into master as 4c39a291282bc3f87e6d4c7e3384a974d204d731.
