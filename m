@@ -1,57 +1,33 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/81] percona-xtrabackup_*: pin to openssl_1_1
-Date: Fri, 10 Dec 2021 17:07:14 +0000
-Message-ID: <150093.patch.5cc75bbb98cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/81] ipfs: pin to openssl_1_1
+Date: Fri, 10 Dec 2021 17:07:15 +0000
+Message-ID: <150093.patch.dc13b70ad9cc@nixpkgs.nixlore.dev>
 In-Reply-To: <150093@nixpkgs.nixlore.dev>
 References: <150093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150093/commits/5cc75bbb98cd5dc94be1dee3aba10547b62dbdd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150093/commits/dc13b70ad9cc5f5f55b2b93373bd4a649c806a8a
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/percona-xtrabackup/generic.nix |  2 +-
- pkgs/top-level/all-packages.nix                  | 14 ++++++++++----
- 2 files changed, 11 insertions(+), 5 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/backup/percona-xtrabackup/generic.nix b/pkgs/tools/backup/percona-xtrabackup/generic.nix
-index 4caafcae679b..2ea2088645e4 100644
---- a/pkgs/tools/backup/percona-xtrabackup/generic.nix
-+++ b/pkgs/tools/backup/percona-xtrabackup/generic.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ bison boost cmake makeWrapper pkg-config ];
- 
-   buildInputs = [
--    curl cyrus_sasl libaio libedit libev libevent libgcrypt libgpg-error lz4
-+    (curl.override { inherit openssl; }) cyrus_sasl libaio libedit libev libevent libgcrypt libgpg-error lz4
-     ncurses numactl openssl protobuf valgrind xxd zlib
-   ] ++ (with perlPackages; [ perl DBI DBDmysql ]);
- 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dbcff8972bae..6d9583ea3018 100644
+index 6d9583ea3018..635854ab4761 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9645,10 +9645,16 @@ with pkgs;
-   perceptualdiff = callPackage ../tools/graphics/perceptualdiff { };
+@@ -7585,7 +7585,9 @@ with pkgs;
  
-   percona-xtrabackup = percona-xtrabackup_8_0;
--  percona-xtrabackup_2_4 = callPackage ../tools/backup/percona-xtrabackup/2_4.nix
--    { stdenv = gcc10StdenvCompat; boost = boost159; };
--  percona-xtrabackup_8_0 = callPackage ../tools/backup/percona-xtrabackup/8_0.nix
--    { stdenv = gcc10StdenvCompat; boost = boost170; };
-+  percona-xtrabackup_2_4 = callPackage ../tools/backup/percona-xtrabackup/2_4.nix {
-+    stdenv = gcc10StdenvCompat;
-+    boost = boost159;
+   ipfetch = callPackage ../tools/networking/ipfetch { };
+ 
+-  ipfs = callPackage ../applications/networking/ipfs { };
++  ipfs = callPackage ../applications/networking/ipfs {
 +    openssl = openssl_1_1;
 +  };
-+  percona-xtrabackup_8_0 = callPackage ../tools/backup/percona-xtrabackup/8_0.nix {
-+    stdenv = gcc10StdenvCompat;
-+    boost = boost170;
-+    openssl = openssl_1_1;
-+  };
+   ipfs-cluster = callPackage ../applications/networking/ipfs-cluster { };
  
-   pick = callPackage ../tools/misc/pick { };
- 
+   ipfs-migrator-all-fs-repo-migrations = callPackage ../applications/networking/ipfs-migrator/all-migrations.nix { };
