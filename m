@@ -1,41 +1,47 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/python: update buildPythonApplication example
-Date: Fri, 10 Dec 2021 21:43:02 +0000
-Message-ID: <150141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/python: update buildPythonApplication example
+Date: Fri, 10 Dec 2021 21:43:03 +0000
+Message-ID: <150141.patch.d212f8f627df@nixpkgs.nixlore.dev>
+In-Reply-To: <150141@nixpkgs.nixlore.dev>
+References: <150141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150141/commits/d212f8f627df2f80e9ea8e79f34579f0a707906e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 It's recommended to consume the interpreter, not the package
 set when being called from `all-packages.nix`
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150141
-base-commit: f7101298fb0db7c6d5a327ff53fc280391b99806
+ doc/languages-frameworks/python.section.md | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 500f5fa41f35..4d70409a20cb 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -995,18 +995,18 @@ called with `callPackage` and passed `python` or `pythonPackages` (possibly
+ specifying an interpreter version), like this:
+ 
+ ```nix
+-{ lib, python3Packages }:
++{ lib, python3 }:
+ 
+-python3Packages.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "luigi";
+   version = "2.7.9";
+ 
+-  src = python3Packages.fetchPypi {
++  src = python3.pkgs.fetchPypi {
+     inherit pname version;
+     sha256 = "035w8gqql36zlan0xjrzz9j4lh9hs0qrsgnbyw07qs7lnkvbdv9x";
+   };
+ 
+-  propagatedBuildInputs = with python3Packages; [ tornado_4 python-daemon ];
++  propagatedBuildInputs = with python3.pkgs; [ tornado python-daemon ];
+ 
+   meta = with lib; {
+     ...
