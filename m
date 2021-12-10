@@ -1,45 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ansible-core: 2.12.0 -> 2.12.1
-Date: Fri, 10 Dec 2021 11:38:56 +0000
-Message-ID: <150039.patch.c347b83121ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ansible-base: 2.10.15 -> 2.10.16
+Date: Fri, 10 Dec 2021 11:38:57 +0000
+Message-ID: <150039.patch.0fa322b400f2@nixpkgs.nixlore.dev>
 In-Reply-To: <150039@nixpkgs.nixlore.dev>
 References: <150039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150039/commits/c347b83121ef4bfdab2fd8f449344ded0975d3d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150039/commits/0fa322b400f22f2a6019a4afd3790b13a48660f7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 18354eb2102e8c0c4f80f5b58467d38ea206c1a4)
+(cherry picked from commit bdcef5165089d3dcb112cdd76bc847b82df60496)
 ---
- pkgs/development/python-modules/ansible/core.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/ansible/base.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index 904a94717a97..a580719fcfe2 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -23,17 +23,17 @@
- 
- let
-   ansible-collections = callPackage ./collections.nix {
--    version = "4.8.0";
--    sha256 = "0dlfmvh7jqna6rig39wrnxhklc3k5a3ky3bfq73dqbmcr5hzli8k";
-+    version = "5.0.1";
-+    sha256 = "sha256:0xn3lpinmflkxwak7zb36wjs9w2y1k5s295apn3v77xnpc2cfz5l";
-   };
+diff --git a/pkgs/development/python-modules/ansible/base.nix b/pkgs/development/python-modules/ansible/base.nix
+index e6113b93dcbc..a7ab23a36661 100644
+--- a/pkgs/development/python-modules/ansible/base.nix
++++ b/pkgs/development/python-modules/ansible/base.nix
+@@ -28,11 +28,11 @@ let
  in
  buildPythonPackage rec {
-   pname = "ansible-core";
--  version = "2.12.0";
-+  version = "2.12.1";
+   pname = "ansible-base";
+-  version = "2.10.15";
++  version = "2.10.16";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-DpBJoauLjFTdyAc43AqytXhwvm/kzU5VhdRxVHq3SxM=";
-+    sha256 = "sha256-pFCHByYr4Ru03ZigBvGxSBeHmgVea2xGrZ/KiJT7MHM=";
+-    sha256 = "sha256-RHiBi6gh26FD4SNWjsXTF9yPpKxuFRP3pQFzTlKXa/8=";
++    sha256 = "sha256-2XQhTtA6wSnCmZZ6pMmCBZQ7o28gBA5/63JI4MPi6hU=";
    };
  
    # ansible_connection is already wrapped, so don't pass it through
