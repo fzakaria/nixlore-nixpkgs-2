@@ -1,15 +1,25 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_crow-translate:_2.8.7_=E2=86=92_2.9.1?=
-Date: Fri, 10 Dec 2021 21:41:22 +0000
-Message-ID: <148773.merged.1639172482@nixpkgs.nixlore.dev>
-In-Reply-To: <148773@nixpkgs.nixlore.dev>
-References: <148773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: improve docs on how to upgrade
+Date: Fri, 10 Dec 2021 21:48:25 +0000
+Message-ID: <149013.c991318954@nixpkgs.nixlore.dev>
+In-Reply-To: <149013@nixpkgs.nixlore.dev>
+References: <149013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148773
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149013#issuecomment-991318954
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa4dbaa0e3f2547431f414ac636eca989225d351.
+Fair.
+
+> Also, there's way too much stuff someone has to take care of on their own:
+> 
+>     * stopping - if needed - services writing to the database
+> 
+>     * which datadir to use (you can still override `services.postgresql.dataDir`)
+
+Those are good points, maybe also mention them in the explanation?^^
+
+Not a must though.
