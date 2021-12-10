@@ -1,40 +1,31 @@
-From: "Joerie de Gram" <j.de.gram@gmail.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virt-manager: fix wmclass
-Date: Fri, 10 Dec 2021 22:33:03 +0000
-Message-ID: <150149.patch.056f498ccf83@nixpkgs.nixlore.dev>
-In-Reply-To: <150149@nixpkgs.nixlore.dev>
-References: <150149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: define used hook variables
+Date: Fri, 10 Dec 2021 22:39:53 +0000
+Message-ID: <150080.c991351532@nixpkgs.nixlore.dev>
+In-Reply-To: <150080@nixpkgs.nixlore.dev>
+References: <150080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150149/commits/056f498ccf83ae359bb87e8984903969237464e2
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150080#issuecomment-991351532
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `dontWrapGApps` to prevent double wrapping from breaking wmclass
+> I've tried to remove the kludge,
 
-Fixes #150120
----
- pkgs/applications/virtualization/virt-manager/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+I assume you’re referring to #147629—it’s helpful to link related issues and PRs rather than making the reader search.
 
-diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-index 73972deb2c8f..fb62a0d2e11a 100644
---- a/pkgs/applications/virtualization/virt-manager/default.nix
-+++ b/pkgs/applications/virtualization/virt-manager/default.nix
-@@ -47,10 +47,14 @@ python3Packages.buildPythonApplication rec {
- 
-   setupPyGlobalFlags = [ "--no-update-icon-cache" ];
- 
-+  dontWrapGApps = true;
-+
-   preFixup = ''
-     gappsWrapperArgs+=(--set PYTHONPATH "$PYTHONPATH")
-     # these are called from virt-install in initrdinject.py
-     gappsWrapperArgs+=(--prefix PATH : "${makeBinPath [ cpio e2fsprogs file findutils gzip ]}")
-+
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
- 
-   checkInputs = with python3Packages; [ cpio cdrtools pytestCheckHook ];
+> but bash (even 5.x) doesn't like empty arrays being derefenced in that situation (not really sure why).
+
+I thought I [explained](https://github.com/NixOS/nixpkgs/pull/147629#pullrequestreview-817203881) why. In short, those were not empty and not arrays.
+
+The syntax in question is documented well, and I really recommend reading about it in the [Bash manual](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html) and/or the [POSIX specification](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_06_02) if you want to mess with it.
+
+> Yeah the problem here is that we use `-u` to not allowed undefined variables, but bash has a special syntax to allow deferencing of undefined variables anyways.
+
+The indirection syntax `${!foo}` is Bash-specific, but the use-default-value syntax `${foo-…}` and use-alternative-value syntax `${foo+…}` are POSIX and not Bash-specific.
+
+> To give a chance to other shells, I'm adding a definition for those variables.
+
+This has no connection with any of the above. `set -u; declare foo; echo "$foo"` is still an error. So I don’t see what problem this PR is supposed to solve?
