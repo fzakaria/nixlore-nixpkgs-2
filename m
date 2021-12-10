@@ -1,109 +1,58 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evolution-data-server: propagate libgdata
-Date: Fri, 10 Dec 2021 11:55:55 +0000
-Message-ID: <150044.patch.47a8b15664f4@nixpkgs.nixlore.dev>
-In-Reply-To: <150044@nixpkgs.nixlore.dev>
-References: <150044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/nixos/eval-config.nix: Fix extraArgs
+Date: Fri, 10 Dec 2021 11:58:01 +0000
+Message-ID: <150045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150044/commits/47a8b15664f45dc66c166be35e0615163b6199d3
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150045
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation: Stop programs from having to declare transitive dependencies (fixed in this commit).
+###### Motivation for this change
+Fixes a mistake in https://github.com/NixOS/nixpkgs/pull/148315 that
+caused https://github.com/NixOS/nixpkgs/issues/148343#issuecomment-990881216
 
-Per https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/57/diffs, evolution-data-server requires libgdata for gobject introspection.
+Tested with this command:
+```
+nix-instantiate nixos/lib/eval-config.nix --arg modules '[ ({ x, ... }: { environment.etc.x.text = x; fileSystems."/".device = "d"; boot.loader.grub.device = "nodev"; }) ]' --arg extraArgs '{ x = "x"; }' -A config.system.build.toplevel
+```
+Which previously threw an error:
+```
+error: attribute 'x' missing, at /home/infinisil/src/nixpkgs/lib/modules.nix:385:28
+(use '--show-trace' to show detailed location information)
+```
+But with this commit works, and gives the intended warning for `extraArgs`:
+```
+trace: warning: The extraArgs argument to eval-config.nix is deprecated. Please set config._module.args instead.
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+/nix/store/hg5019xr1alcn76dbm38c17ci6x6pz3a-nixos-system-nixos-22.05pre-git.drv
+```
+Ping @roberth
 
-See also https://github.com/NixOS/nixpkgs/commit/025960d2296456b8a4cc3b2bcd5a6c624c68a54b, which did a similar thing for libsoup.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/calls/default.nix         |  1 -
- .../applications/office/elementary-planner/default.nix |  1 -
- .../gnome/core/evolution-data-server/default.nix       | 10 +++++++++-
- pkgs/desktops/gnome/core/gnome-contacts/default.nix    |  1 -
- .../pantheon/apps/elementary-calendar/default.nix      |  1 -
- .../desktop/wingpanel-indicators/datetime/default.nix  |  1 -
- 6 files changed, 9 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/calls/default.nix b/pkgs/applications/networking/calls/default.nix
-index 2eb0f63bc345..8282713aa00a 100644
---- a/pkgs/applications/networking/calls/default.nix
-+++ b/pkgs/applications/networking/calls/default.nix
-@@ -73,7 +73,6 @@ stdenv.mkDerivation rec {
-     callaudiod
-     gtk3
-     libpeas
--    libgdata # required by some dependency transitively
-     sofia_sip
-   ];
- 
-diff --git a/pkgs/applications/office/elementary-planner/default.nix b/pkgs/applications/office/elementary-planner/default.nix
-index c0cdfd75d9be..d07133e9065e 100644
---- a/pkgs/applications/office/elementary-planner/default.nix
-+++ b/pkgs/applications/office/elementary-planner/default.nix
-@@ -59,7 +59,6 @@ stdenv.mkDerivation rec {
-     pantheon.granite
-     sqlite
-     webkitgtk
--    libgdata # required by some dependency transitively
-     libhandy
-     curl
-   ];
-diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
-index 048fe600797b..11308bfcf5e9 100644
---- a/pkgs/desktops/gnome/core/evolution-data-server/default.nix
-+++ b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
-@@ -38,7 +38,15 @@ stdenv.mkDerivation rec {
-     libcanberra-gtk3 pcre libphonenumber boost protobuf
-   ];
- 
--  propagatedBuildInputs = [ libsecret nss nspr libical db libsoup ];
-+  propagatedBuildInputs = [
-+    db
-+    libsecret
-+    nss
-+    nspr
-+    libical
-+    libgdata # needed for GObject inspection, https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/57/diffs
-+    libsoup
-+  ];
- 
-   cmakeFlags = [
-     "-DENABLE_UOA=OFF"
-diff --git a/pkgs/desktops/gnome/core/gnome-contacts/default.nix b/pkgs/desktops/gnome/core/gnome-contacts/default.nix
-index 919bb5206cff..1c16c3dd35ea 100644
---- a/pkgs/desktops/gnome/core/gnome-contacts/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-contacts/default.nix
-@@ -59,7 +59,6 @@ stdenv.mkDerivation rec {
-     evolution-data-server
-     gsettings-desktop-schemas
-     folks
--    libgdata # required by some dependency transitively
-     gnome-desktop
-     libhandy
-     libxml2
-diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-index 019e2cf5a242..c7c5becd7032 100644
---- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-@@ -64,7 +64,6 @@ stdenv.mkDerivation rec {
-     libhandy
-     libical
-     libnotify
--    libgdata # required by some dependency transitively
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix
-index 1164e0592bfb..3f7408d9dff3 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix
-@@ -57,7 +57,6 @@ stdenv.mkDerivation rec {
-     libical
-     libsoup
-     wingpanel
--    libgdata # required by some dependency transitively
-   ];
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/150045
+base-commit: 1dfc4c3edfde08c9a449bbf3eadcf0abe243ca6c
