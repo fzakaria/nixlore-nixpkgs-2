@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinentry-bemenu: init at 0.9.0
-Date: Fri, 10 Dec 2021 00:19:47 +0000
-Message-ID: <146613.c990436810@nixpkgs.nixlore.dev>
-In-Reply-To: <146613@nixpkgs.nixlore.dev>
-References: <146613@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_sublime-merge:_update_2033_=E2=86=92_2063_and_a?= =?utf-8?q?dd_libcurl_to_application_library_path?=
+Date: Fri, 10 Dec 2021 00:38:53 +0000
+Message-ID: <146934.rc766260234@nixpkgs.nixlore.dev>
+In-Reply-To: <146934.rc759589289@nixpkgs.nixlore.dev>
+References: <146934@nixpkgs.nixlore.dev> <146934.rc759589289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146613#issuecomment-990436810
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146934#discussion_r766260234
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, please resolve the conflict and we're good to go.
+> diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
+> @@ -17,7 +17,7 @@ let
+>    archSha256 = sha256;
+>    arch = "x64";
+>  
+> -  libPath = lib.makeLibraryPath [ xorg.libX11 glib gtk3 cairo pango ];
+> +  libPath = lib.makeLibraryPath [ xorg.libX11 glib gtk3 cairo pango curl.out ];
+
+🤔 curl's first output is bin. Oh well, whatever.
