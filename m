@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pywbem: 1.2.1 -> 1.3.0
-Date: Fri, 10 Dec 2021 08:42:35 +0000
-Message-ID: <150012.patch.52cd563b250f@nixpkgs.nixlore.dev>
-In-Reply-To: <150012@nixpkgs.nixlore.dev>
-References: <150012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papermc: 1.17.1r97 -> 1.17.1r399
+Date: Fri, 10 Dec 2021 08:42:45 +0000
+Message-ID: <149989.rc766478375@nixpkgs.nixlore.dev>
+In-Reply-To: <149989.rc766345044@nixpkgs.nixlore.dev>
+References: <149989@nixpkgs.nixlore.dev> <149989.rc766345044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150012/commits/52cd563b250f806bbd41178ce0ec809d325c0c21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149989#discussion_r766478375
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywbem/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
+> @@ -1,10 +1,10 @@
+>  { lib, stdenv, fetchurl, bash, jre }:
+>  let
+>    mcVersion = "1.17.1";
+> -  buildNum = "97";
+> +  buildNum = "399";
+>    jar = fetchurl {
+>      url = "https://papermc.io/api/v1/paper/${mcVersion}/${buildNum}/download";
 
-diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
-index 86789cf69044..3e1f37d26b06 100644
---- a/pkgs/development/python-modules/pywbem/default.nix
-+++ b/pkgs/development/python-modules/pywbem/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "pywbem";
--  version = "1.2.1";
-+  version = "1.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5e4b4cf4813da57a02ce999d5e2e97e7a9f1ec8014e6561a896ee8b14ae5fa4d";
-+    sha256 = "5df0af28f81891a3914a12f3a30b11b1981f7b30e09c5a42c011797e7fce9b6a";
-   };
- 
-   propagatedBuildInputs = [
+Huhh, I'm surprised that they serve a broken jar instead of blocking the download directly. Thank you for catching this!!
