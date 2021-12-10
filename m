@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman: 9.1.4 -> 9.3.1
-Date: Fri, 10 Dec 2021 04:09:48 +0000
-Message-ID: <149518.r828419902@nixpkgs.nixlore.dev>
-In-Reply-To: <149518@nixpkgs.nixlore.dev>
-References: <149518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litestream: 0.3.6 -> 0.3.7
+Date: Fri, 10 Dec 2021 04:50:19 +0000
+Message-ID: <149349.c990616085@nixpkgs.nixlore.dev>
+In-Reply-To: <149349@nixpkgs.nixlore.dev>
+References: <149349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149518#pullrequestreview-828419902
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149349#issuecomment-990616085
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'm actually not sure what is required or expected when reviewing such PRs but if it builds and can run basics commands and doesn't require any funky platform specifics libraries or linking shenanigans it's fine for me.
 
-LGTM
-
-Result of nixpkgs-review pr 149518 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- postman
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+You're the maintainer so it is your job to set the standard for this package. Over time you'll be able to get a sense for issues that might come up and if people have problems, you'll learn about them, and hopefully fix them. One other thing you could do that is nice is take a look at the change log or change set to see if there are any potential issues or opportunities.
