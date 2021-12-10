@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] why3.withProvers: add dontUnpack
-Date: Fri, 10 Dec 2021 20:45:41 +0000
-Message-ID: <149459.c991282225@nixpkgs.nixlore.dev>
-In-Reply-To: <149459@nixpkgs.nixlore.dev>
-References: <149459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haruna: 0.7.2 -> 0.7.3
+Date: Fri, 10 Dec 2021 21:09:24 +0000
+Message-ID: <149553.merged.1639170564@nixpkgs.nixlore.dev>
+In-Reply-To: <149553@nixpkgs.nixlore.dev>
+References: <149553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149459#issuecomment-991282225
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149553
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry i do not know how to build it. Could you check again if the commit fixed it?
+Merged into master as c0ddb72426475f3300c32b262fa0b133a491538f.
