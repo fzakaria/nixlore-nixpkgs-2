@@ -1,15 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.11]_frama-c:_23.1_(Vanadiu?= =?utf-8?q?m)_=E2=86=92_24.0_(Chromium)?=
-Date: Fri, 10 Dec 2021 02:31:08 +0000
-Message-ID: <148563.merged.1639103468@nixpkgs.nixlore.dev>
-In-Reply-To: <148563@nixpkgs.nixlore.dev>
-References: <148563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.deep-translator: init at 1.5.5
+Date: Fri, 10 Dec 2021 03:34:12 +0000
+Message-ID: <148799.r828408013@nixpkgs.nixlore.dev>
+In-Reply-To: <148799@nixpkgs.nixlore.dev>
+References: <148799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148563
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148799#pullrequestreview-828408013
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as d9f03ab6d2edf7e0a4982e3d117257884f92151c.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 148799 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- deep-translator (python39Packages.deep-translator)
+- python38Packages.deep-translator
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
