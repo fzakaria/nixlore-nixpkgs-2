@@ -1,49 +1,48 @@
-From: "Gabriella Gonzalez" <Gabriel439@gmail.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghcjs.vector: Fix evaluation failure
-Date: Fri, 10 Dec 2021 07:25:15 +0000
-Message-ID: <150002.patch.faf24dcb7c61@nixpkgs.nixlore.dev>
-In-Reply-To: <150002@nixpkgs.nixlore.dev>
-References: <150002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/rasdaemon: remove syslog.target dependency
+Date: Fri, 10 Dec 2021 07:28:24 +0000
+Message-ID: <150003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150002/commits/faf24dcb7c61fab1d97f3ea15159134e4e488538
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150003
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The derivation for the GHCJS `vector` package broke in #142940 due to
-introducing the line of code that this change deletes.
+this was copied from upstream's unit file
+but only used when the daemon runs in background mode
+  --foreground is used unconditionally in this module
 
-The offending line appears to have been unintentionally added and
-causes an evaluation failure for two separate reason :
 
-* The argument order is wrong
+https://github.com/mchehab/rasdaemon/blob/v0.6.7/README#L151
 
-  The change in #142940 switched the `haskellLib` utilities to flip
-  their argument order, but the `appendPatch` in the offending line
-  has the original argument order
+###### Motivation for this change
+ #149721
 
-* The patch file referenced by the offending line does not exist
+###### Things done
 
-The correct fix is to delete the line, because the patch is not
-necessary.  The default version of the `vector` package is `0.12.3.1`,
-which already includes the fix from that patch.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/haskell-modules/configuration-ghcjs.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
-index 87f83182ea00..aa416012759e 100644
---- a/pkgs/development/haskell-modules/configuration-ghcjs.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghcjs.nix
-@@ -101,9 +101,6 @@ self: super:
-   # still present here https://github.com/glguy/th-abstraction/issues/53
-   th-abstraction = dontCheck super.th-abstraction;
- 
--  # https://github.com/haskell/vector/issues/410
--  vector = appendPatch super.vector (../compilers/ghcjs/patches/vector-ghcjs-storable-set.patch);
--
-   # Need hedgehog for tests, which fails to compile due to dep on concurrent-output
-   zenc = dontCheck super.zenc;
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/150003
+base-commit: dc91ac86c1e290cac682633d25f067646b1a9692
