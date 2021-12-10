@@ -1,15 +1,20 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A list of packages that grep for "python2"
-Date: Fri, 10 Dec 2021 23:22:15 +0000
-Message-ID: <148779.c991369115@nixpkgs.nixlore.dev>
-In-Reply-To: <148779@nixpkgs.nixlore.dev>
-References: <148779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-minimap: 0.6.1 -> 0.6.2
+Date: Fri, 10 Dec 2021 23:37:26 +0000
+Message-ID: <148960.c991374665@nixpkgs.nixlore.dev>
+In-Reply-To: <148960@nixpkgs.nixlore.dev>
+References: <148960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148779#issuecomment-991369115
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148960#issuecomment-991374665
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like a lot of these packages are outdated and/or already support Python 3 upstream.
+Result of `nixpkgs-review pr 148960` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- code-minimap
+- vimPlugins.minimap-vim
