@@ -1,63 +1,41 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libinput: fix docs build
-Date: Fri, 10 Dec 2021 09:10:36 +0000
-Message-ID: <150019.patch.818de15e4895@nixpkgs.nixlore.dev>
-In-Reply-To: <150019@nixpkgs.nixlore.dev>
-References: <150019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sentry-sdk: fix broken test
+Date: Fri, 10 Dec 2021 09:22:19 +0000
+Message-ID: <150020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150019/commits/818de15e48953cf0a3ffc65ae42d07ffe83acca7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150020
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libinput/default.nix            | 27 ++++++++++---------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 30919baf5c04..89bdc15ff62c 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -11,6 +11,7 @@
- , documentationSupport ? false
- , doxygen
- , graphviz
-+, runCommand
- , eventGUISupport ? false
- , cairo
- , glib
-@@ -26,19 +27,19 @@ let
-   mkFlag = optSet: flag: "-D${flag}=${lib.boolToString optSet}";
- 
-   sphinx-build =
--    python3.pkgs.sphinx.overrideAttrs (attrs: {
--      propagatedBuildInputs =
--        attrs.propagatedBuildInputs
--        ++ (with python3.pkgs; [
--          recommonmark
--          sphinx_rtd_theme
--        ]);
--
--      postFixup = attrs.postFixup or "" + ''
--        # Do not propagate Python
--        rm $out/nix-support/propagated-build-inputs
--      '';
--    });
-+    let
-+      env = python3.withPackages (pp: with pp; [
-+        sphinx
-+        recommonmark
-+        sphinx_rtd_theme
-+      ]);
-+    in
-+    # Expose only the sphinx-build binary to avoid contaminating
-+    # everything with Sphinx’s Python environment.
-+    runCommand "sphinx-build" { } ''
-+      mkdir -p "$out/bin"
-+      ln -s "${env}/bin/sphinx-build" "$out/bin"
-+    '';
- in
- 
- stdenv.mkDerivation rec {
+The recent upgrade to rq (#149398) broke sentry-sdk and hence cura.  With the disabled test, cura builds and runs fine.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150020
+base-commit: 19675641b061c585ff37b78972f4fa11f8d5f2b0
