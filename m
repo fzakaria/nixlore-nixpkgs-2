@@ -1,21 +1,24 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix GHC loadArchive clang++ error on macOS
-Date: Fri, 10 Dec 2021 18:19:30 +0000
-Message-ID: <149942.c991192407@nixpkgs.nixlore.dev>
-In-Reply-To: <149942@nixpkgs.nixlore.dev>
-References: <149942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ms-active-directory: init at 1.12.1
+Date: Fri, 10 Dec 2021 18:23:30 +0000
+Message-ID: <150026.r829199065@nixpkgs.nixlore.dev>
+In-Reply-To: <150026@nixpkgs.nixlore.dev>
+References: <150026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149942#issuecomment-991192407
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150026#pullrequestreview-829199065
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bgamari made the following observation when we discussed this in another channel:
+Approved.
 
-> Oof, that `c++` issue is rather frustrating since it's arguably a workaround for a linker bug which may break currently-working programs
->
-> If I understand correctly this patch will break users who specify, e.g.,` extra-libraries: z` in their cabal file
->
-> I think a more correct way to work around this bug would be to incorporate a check to ensure that we aren't trying to link against an executable
+LGTM
+
+Result of nixpkgs-review pr 150026 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.ms-active-directory
+- python39Packages.ms-active-directory
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
