@@ -1,15 +1,17 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-shell-extension-pop-shell: init at 1.0.0
-Date: Thu, 02 Dec 2021 17:44:08 +0000
-Message-ID: <102150.closed.1638467048@nixpkgs.nixlore.dev>
-In-Reply-To: <102150@nixpkgs.nixlore.dev>
-References: <102150@nixpkgs.nixlore.dev>
+Subject: Re: PipeWire status tracking issue
+Date: Fri, 10 Dec 2021 23:12:38 +0000
+Message-ID: <102547.c991365278@nixpkgs.nixlore.dev>
+In-Reply-To: <102547@nixpkgs.nixlore.dev>
+References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102150
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-991365278
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Pipewire when auto started by dbus (I think?) cant access my sound card, I have to kill it and then use systemctl to start it again to get my audio working, I think starting pipewire from a terminal also has similar issues.
+
+I also converted my pulseaudio script over with this: https://gist.github.com/a5cc07b6e70dadde5a35af0c349ae096
