@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-dlp: 3.3.1 -> 3.4.0
-Date: Fri, 10 Dec 2021 01:14:26 +0000
-Message-ID: <149573.merged.1639098866@nixpkgs.nixlore.dev>
-In-Reply-To: <149573@nixpkgs.nixlore.dev>
-References: <149573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvme-cli: 1.15 -> 1.16
+Date: Fri, 10 Dec 2021 01:14:39 +0000
+Message-ID: <149725.c990479405@nixpkgs.nixlore.dev>
+In-Reply-To: <149725@nixpkgs.nixlore.dev>
+References: <149725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149573
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149725#issuecomment-990479405
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ec82bb189c3d47221b4d381dca4bbc6dfc74dc3.
+The process '/usr/bin/git' failed with exit code 1
