@@ -1,17 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-16_x: fix build on darwin
-Date: Fri, 10 Dec 2021 22:56:55 +0000
-Message-ID: <150037.c991358486@nixpkgs.nixlore.dev>
-In-Reply-To: <150037@nixpkgs.nixlore.dev>
-References: <150037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] rewrite autoPatchelfHook in python
+Date: Fri, 10 Dec 2021 23:26:03 +0000
+Message-ID: <149731.rc767041805@nixpkgs.nixlore.dev>
+In-Reply-To: <149731.rc765358699@nixpkgs.nixlore.dev>
+References: <149731@nixpkgs.nixlore.dev> <149731.rc765358699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150037#issuecomment-991358486
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731#discussion_r767041805
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started a build on my local.
-The fix looks good otherwise.
-Looking to merge as soon as the build passes (just to be sure).
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
+> @@ -0,0 +1,316 @@
+> [...]
+> +            continue
+> +
+> +        if foundDependency := findDependency(dep, fileArch, fileOsabi):
+> +            rpath.append(foundDependency)
+> +            print("    {} -> found: {}".format(dep, foundDependency))
+> +        else:
+> +            print("    {} -> not found!".format(dep))
+> +            yield dep
+
+I used a global in the end. emphasis is on testing ATM. I also struggle with type annotations. What is the right way to check/enforce them ?
