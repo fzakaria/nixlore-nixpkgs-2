@@ -1,41 +1,31 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sentry-sdk: fix broken test
-Date: Fri, 10 Dec 2021 09:22:19 +0000
-Message-ID: <150020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sentry-sdk: fix broken test
+Date: Fri, 10 Dec 2021 09:22:20 +0000
+Message-ID: <150020.patch.23c513e90d08@nixpkgs.nixlore.dev>
+In-Reply-To: <150020@nixpkgs.nixlore.dev>
+References: <150020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150020/commits/23c513e90d0894f02b0a00cd59140eec59ac6377
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The recent upgrade to rq (#149398) broke sentry-sdk and hence cura.  With the disabled test, cura builds and runs fine.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150020
-base-commit: 19675641b061c585ff37b78972f4fa11f8d5f2b0
+ pkgs/development/python-modules/sentry-sdk/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
+index a5a738187183..31dd130bf729 100644
+--- a/pkgs/development/python-modules/sentry-sdk/default.nix
++++ b/pkgs/development/python-modules/sentry-sdk/default.nix
+@@ -121,6 +121,8 @@ buildPythonPackage rec {
+     "tests/integrations/celery/"
+     # pytest-chalice is not available in nixpkgs yet
+     "tests/integrations/chalice/"
++    # broken since rq-1.10.1: https://github.com/getsentry/sentry-python/issues/1274
++    "tests/integrations/rq/"
+   ];
+ 
+   pythonImportsCheck = [
