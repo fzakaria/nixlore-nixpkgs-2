@@ -1,34 +1,15 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: papermc: 1.17.1r97 -> 1.17.1r398
-Date: Fri, 10 Dec 2021 04:20:43 +0000
-Message-ID: <149983@nixpkgs.nixlore.dev>
+Subject: Re: papermc: 1.17.1r97 -> 1.17.1r398
+Date: Fri, 10 Dec 2021 04:22:54 +0000
+Message-ID: <149983.c990606372@nixpkgs.nixlore.dev>
+In-Reply-To: <149983@nixpkgs.nixlore.dev>
+References: <149983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149983
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149983#issuecomment-990606372
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: papermc
-
-current version: 1.17.1r97
-desired version: 1.17.1r398
-
-###### Notify maintainers
-
-maintainers: @aaronjanse @neonfuz
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/149983
+Oh yikes! I'm working on a PR right now. Thank you @jyooru for the heads up
