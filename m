@@ -2,14 +2,14 @@ From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python38Packages.imap-tools: 0.50.1 -> 0.50.2
 Date: Fri, 10 Dec 2021 22:13:01 +0000
-Message-ID: <150142.c991339498@nixpkgs.nixlore.dev>
+Message-ID: <150142.closed.1639174381@nixpkgs.nixlore.dev>
 In-Reply-To: <150142@nixpkgs.nixlore.dev>
 References: <150142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150142#issuecomment-991339498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150142
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of #150102
+Closed without merging.
