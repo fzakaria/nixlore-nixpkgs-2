@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crispyDoom: move build dep to python3
-Date: Fri, 10 Dec 2021 22:23:00 +0000
-Message-ID: <150049.merged.1639174980@nixpkgs.nixlore.dev>
-In-Reply-To: <150049@nixpkgs.nixlore.dev>
-References: <150049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-16_x: fix build on darwin
+Date: Fri, 10 Dec 2021 22:56:55 +0000
+Message-ID: <150037.c991358486@nixpkgs.nixlore.dev>
+In-Reply-To: <150037@nixpkgs.nixlore.dev>
+References: <150037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150049
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150037#issuecomment-991358486
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 014d67e0736064b173bd668b559d9c1f5339c9f3.
+Started a build on my local.
+The fix looks good otherwise.
+Looking to merge as soon as the build passes (just to be sure).
