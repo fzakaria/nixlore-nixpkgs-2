@@ -1,15 +1,15 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild is doing something bizarre if I run it from /run/opengl-driver/lib
-Date: Fri, 10 Dec 2021 05:39:11 +0000
-Message-ID: <144811.c990633740@nixpkgs.nixlore.dev>
-In-Reply-To: <144811@nixpkgs.nixlore.dev>
-References: <144811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] bespokesynth: 1.0 -> 1.1.0. Fixing issues with file loading
+Date: Fri, 10 Dec 2021 12:24:48 +0000
+Message-ID: <144708.c990930303@nixpkgs.nixlore.dev>
+In-Reply-To: <144708@nixpkgs.nixlore.dev>
+References: <144708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144811#issuecomment-990633740
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144708#issuecomment-990930303
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've encountered several very confused people on the discord server having this same problem. It's rather frustrating as it's very unintuitive that the pwd should make any difference at all, AND the problem persists (bug #93694) until you manually remove the bad generation. At the very least, we really should fix #93694 (and similar for other bootloaders, if it shows up for them too) so that this becomes a (mostly) transient problem instead of a nightmare.
+Thanks OPNA2608 for the darwin support. Should be good to merge.
