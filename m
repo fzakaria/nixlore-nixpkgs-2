@@ -1,15 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/qemu-vm: add -device virtio-keyboard to opts
-Date: Fri, 10 Dec 2021 02:14:17 +0000
-Message-ID: <149960.merged.1639102457@nixpkgs.nixlore.dev>
-In-Reply-To: <149960@nixpkgs.nixlore.dev>
-References: <149960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.karton-autoit-ripper: 1.0.1 -> 1.1.0
+Date: Fri, 10 Dec 2021 02:18:21 +0000
+Message-ID: <149626.r828379568@nixpkgs.nixlore.dev>
+In-Reply-To: <149626@nixpkgs.nixlore.dev>
+References: <149626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149960
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149626#pullrequestreview-828379568
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 47a2dbbafc11404919377b5b657a15248b7d1247.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 149626 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.karton-autoit-ripper
+- python39Packages.karton-autoit-ripper
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
