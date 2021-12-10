@@ -1,27 +1,26 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] rewrite autoPatchelfHook in python
-Date: Fri, 10 Dec 2021 05:06:29 +0000
-Message-ID: <149731.rc766340870@nixpkgs.nixlore.dev>
-In-Reply-To: <149731.rc765355119@nixpkgs.nixlore.dev>
-References: <149731@nixpkgs.nixlore.dev> <149731.rc765355119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pstoedit: 3.75 -> 3.78
+Date: Fri, 10 Dec 2021 05:12:26 +0000
+Message-ID: <149565.r828441624@nixpkgs.nixlore.dev>
+In-Reply-To: <149565@nixpkgs.nixlore.dev>
+References: <149565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731#discussion_r766340870
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149565#pullrequestreview-828441624
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
-> @@ -0,0 +1,316 @@
-> [...]
-> +    for dep in missing:
-> +        if dep.startswith("/"):
-> +            # This is an absolute path. If it exists, just use it. Otherwise,
-> +            # we probably want this to produce an error when checked (because
-> +            # just updating the rpath won't satisfy it).
-> +            if os.path.isfile(dep):
-> +                continue
-> +        elif os.path.isfile(os.path.join(libcLib, dep)):
+Approved.
 
-Oh, sorry, forgot the `/ dep` X-D
+LGTM
+
+Result of nixpkgs-review pr 149565 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
+
+- autotrace    2 packages built:
+
+- calligra
+- pstoedit
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
