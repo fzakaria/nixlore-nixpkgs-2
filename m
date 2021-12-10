@@ -1,19 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nlopt: 2.7.0 -> 2.7.1
-Date: Fri, 10 Dec 2021 07:35:13 +0000
-Message-ID: <149419.r828547771@nixpkgs.nixlore.dev>
-In-Reply-To: <149419@nixpkgs.nixlore.dev>
-References: <149419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-hunter: init at 0.6.3
+Date: Fri, 10 Dec 2021 07:46:48 +0000
+Message-ID: <149469.merged.1639122408@nixpkgs.nixlore.dev>
+In-Reply-To: <149469@nixpkgs.nixlore.dev>
+References: <149469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149419#pullrequestreview-828547771
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149469
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-checked with superslicer-latest
-
-Reviewed-by: cab404 <cab404@users.noreply.github.com>
+Merged into master as 0fdb0d6e5b3fa00b9f1fe10f1bf57ffef82749bc.
