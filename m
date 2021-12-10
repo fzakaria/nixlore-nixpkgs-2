@@ -1,35 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fswebcam: fix src url
-Date: Fri, 10 Dec 2021 23:08:53 +0000
-Message-ID: <150152.patch.19a86aab1361@nixpkgs.nixlore.dev>
-In-Reply-To: <150152@nixpkgs.nixlore.dev>
-References: <150152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] micromamba: fix libyamlcpp dependency
+Date: Fri, 10 Dec 2021 23:11:32 +0000
+Message-ID: <150134.r829399778@nixpkgs.nixlore.dev>
+In-Reply-To: <150134@nixpkgs.nixlore.dev>
+References: <150134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150152/commits/19a86aab13610629440322982db9f1df1b3f5538
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150134#pullrequestreview-829399778
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/fswebcam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/fswebcam/default.nix b/pkgs/os-specific/linux/fswebcam/default.nix
-index 08c35d79f3dc..678e0d428419 100644
---- a/pkgs/os-specific/linux/fswebcam/default.nix
-+++ b/pkgs/os-specific/linux/fswebcam/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fswebcam";
--  version = "2020-07-25";
-+  version = "20200725";
- 
-   src = fetchurl {
--    url = "https://www.sanslogic.co.uk/fswebcam/files/fswebcam-${lib.replaceStrings ["."] [""] version}.tar.gz";
-+    url = "https://www.sanslogic.co.uk/fswebcam/files/fswebcam-${version}.tar.gz";
-     sha256 = "1dazsrcaw9s30zz3jpxamk9lkff5dkmflp1s0jjjvdbwa0k6k6ii";
-   };
- 
+Reviewed-by: mausch <mausch@users.noreply.github.com>
