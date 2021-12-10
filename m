@@ -1,44 +1,92 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signald: 0.14.1 -> 0.15.0
-Date: Fri, 10 Dec 2021 01:17:26 +0000
-Message-ID: <149955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signald: 0.14.1 -> 0.15.0
+Date: Fri, 10 Dec 2021 01:17:27 +0000
+Message-ID: <149955.patch.db8893ae5995@nixpkgs.nixlore.dev>
+In-Reply-To: <149955@nixpkgs.nixlore.dev>
+References: <149955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149955/commits/db8893ae59950b17bd0647f395609a6f8112ea2f
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update signald to 0.15.0: https://gitlab.com/signald/signald/-/releases/0.15.0
-Signald doesn’t compile anymore with Java 8, so it uses 17 now.
-The postPatch hook didn’t do anything for the deps derivation, so I removed it from there.
-
-I tested messaging from signal→matrix and matrix→signal.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149955
-base-commit: 8ec82bb189c3d47221b4d381dca4bbc6dfc74dc3
+ .../instant-messengers/signald/default.nix    | 27 +++++++++----------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signald/default.nix b/pkgs/applications/networking/instant-messengers/signald/default.nix
+index 649cc8843d2e..159dfdc0310e 100644
+--- a/pkgs/applications/networking/instant-messengers/signald/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signald/default.nix
+@@ -1,15 +1,15 @@
+-{ lib, stdenv, fetchurl, fetchFromGitLab, jre_headless, coreutils, gradle_6, git, perl
++{ lib, stdenv, fetchurl, fetchFromGitLab, jdk17_headless, coreutils, gradle_6, git, perl
+ , makeWrapper }:
+ 
+ let
+   pname = "signald";
+-  version = "0.14.1";
++  version = "0.15.0";
+ 
+   src = fetchFromGitLab {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "K/G5+w1GINLZwJIG5a7u0TxlGe+Cyp4wQm+pgm28qCA=";
++    sha256 = "ftK+oeqzJ+TxrlvqivFkAi5RCcyJ5Y0oQAJuo0YheBg=";
+   };
+ 
+   buildConfigJar = fetchurl {
+@@ -17,15 +17,10 @@ let
+     sha256 = "0y1f42y7ilm3ykgnm6s3ks54d71n8lsy5649xgd9ahv28lj05x9f";
+   };
+ 
+-  postPatch = ''
+-    patchShebangs gradlew
+-    sed -i -e 's|BuildConfig.jar|${buildConfigJar}|' build.gradle
+-  '';
+-
+   # fake build to pre-download deps into fixed-output derivation
+   deps = stdenv.mkDerivation {
+-    name = "${pname}-deps";
+-    inherit src version postPatch;
++    pname = "${pname}-deps";
++    inherit src version;
+     nativeBuildInputs = [ gradle_6 perl ];
+     buildPhase = ''
+       export GRADLE_USER_HOME=$(mktemp -d)
+@@ -43,16 +38,20 @@ let
+     outputHashMode = "recursive";
+     # Downloaded jars differ by platform
+     outputHash = {
+-      x86_64-linux = "/gJFoT+vvdSWr33oI44XiZXlFfyUjtRVB1M6CMzSztM=";
+-      aarch64-linux = "v71stMWBbNALasfGAHvsVTBaDOZfpKK3sQrjNJ6FG1A=";
++      x86_64-linux = "gEaOOsELhfKC1cFV8tqRHbBUI6+M/cDOaqN8FQ1J/TE=";
++      aarch64-linux = "UhnQ+Ge48/NdTqUWIxd0VNadHFvQ9awBTtn65Nz3+UM=";
+     }.${stdenv.system} or (throw "Unsupported platform");
+   };
+ 
+ in stdenv.mkDerivation rec {
+-  inherit pname src version postPatch;
++  inherit pname src version;
+ 
+   patches = [ ./gradle-plugin.patch ];
+ 
++  postPatch = ''
++    sed -i 's|BuildConfig.jar|${buildConfigJar}|' build.gradle
++  '';
++
+   buildPhase = ''
+     runHook preBuild
+ 
+@@ -73,7 +72,7 @@ in stdenv.mkDerivation rec {
+     tar xvf ./build/distributions/signald.tar --strip-components=1 --directory $out/
+     wrapProgram $out/bin/signald \
+       --prefix PATH : ${lib.makeBinPath [ coreutils ]} \
+-      --set JAVA_HOME "${jre_headless}"
++      --set JAVA_HOME "${jdk17_headless}"
+ 
+     runHook postInstall
+   '';
