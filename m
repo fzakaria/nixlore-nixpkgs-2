@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fix some places where python2 packages fail to evaluate.
-Date: Fri, 10 Dec 2021 03:18:14 +0000
-Message-ID: <148328.rc766311212@nixpkgs.nixlore.dev>
+Date: Fri, 10 Dec 2021 03:26:14 +0000
+Message-ID: <148328.rc766313405@nixpkgs.nixlore.dev>
 In-Reply-To: <148328.rc762496441@nixpkgs.nixlore.dev>
 References: <148328@nixpkgs.nixlore.dev> <148328.rc762496441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148328#discussion_r766311212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148328#discussion_r766313405
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  appleseed = toPythonModule (pkgs.appleseed.override { inherit (self) python; });
 > +  appleseed = disabled super.appleseed;
 
-For python2, I think this is fine
+we are trying to get rid of it for 22.05
