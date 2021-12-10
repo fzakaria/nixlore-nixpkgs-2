@@ -1,31 +1,19 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sentry-sdk: fix broken test
-Date: Fri, 10 Dec 2021 09:22:20 +0000
-Message-ID: <150020.patch.23c513e90d08@nixpkgs.nixlore.dev>
-In-Reply-To: <150020@nixpkgs.nixlore.dev>
-References: <150020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papermc: 1.17.1r97 -> 1.17.1r399
+Date: Fri, 10 Dec 2021 09:30:35 +0000
+Message-ID: <149989.c990776304@nixpkgs.nixlore.dev>
+In-Reply-To: <149989@nixpkgs.nixlore.dev>
+References: <149989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150020/commits/23c513e90d0894f02b0a00cd59140eec59ac6377
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149989#issuecomment-990776304
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sentry-sdk/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 149989` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index a5a738187183..31dd130bf729 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -121,6 +121,8 @@ buildPythonPackage rec {
-     "tests/integrations/celery/"
-     # pytest-chalice is not available in nixpkgs yet
-     "tests/integrations/chalice/"
-+    # broken since rq-1.10.1: https://github.com/getsentry/sentry-python/issues/1274
-+    "tests/integrations/rq/"
-   ];
- 
-   pythonImportsCheck = [
+  1 package built:
+
+- papermc
