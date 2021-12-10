@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ddclient.service no longer accepts configFile
-Date: Thu, 09 Dec 2021 22:44:08 +0000
-Message-ID: <149519.c990367996@nixpkgs.nixlore.dev>
-In-Reply-To: <149519@nixpkgs.nixlore.dev>
-References: <149519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.wasabi: 0.8.2 -> 0.9.0
+Date: Fri, 10 Dec 2021 00:43:08 +0000
+Message-ID: <149466.r828340520@nixpkgs.nixlore.dev>
+In-Reply-To: <149466@nixpkgs.nixlore.dev>
+References: <149466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149519#issuecomment-990367996
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149466#pullrequestreview-828340520
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On phone, there was a permission regression on stable but it has been reverted. Not sure if it has reached the channels yet.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
