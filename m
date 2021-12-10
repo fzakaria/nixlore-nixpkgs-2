@@ -1,32 +1,49 @@
 From: "Tobias Bergkvist" <tobias@bergkv.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] makeBinaryWrapper: Switch from stdenv.cc.cc to stdenv.cc
-Date: Fri, 10 Dec 2021 15:32:22 +0000
-Message-ID: <150079.patch.3104da40851e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] makeBinaryWrapper: Make tests discoverable to OfBorg
+Date: Fri, 10 Dec 2021 15:32:23 +0000
+Message-ID: <150079.patch.f7b5083cb6f1@nixpkgs.nixlore.dev>
 In-Reply-To: <150079@nixpkgs.nixlore.dev>
 References: <150079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150079/commits/3104da40851eb23a52275fd082a8fab2147e2a94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150079/commits/f7b5083cb6f175834dc6dfc49c78cedb90eb0b0b
 X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"${stdenv.cc.cc}/bin" does not contain a cc-symlink, since this is the unwrapped version of the compiler - however "${stdenv.cc}/bin" does.
+Move makeBinaryWrapper tests to pkgs.makeBinaryWrapper.passthru.tests, since OfBorg doesn't discover/skips the tests in the previous location.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/test/default.nix           | 2 --
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index b73617daa895..e3ef7839c4b4 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -35,8 +35,6 @@ with pkgs;
+ 
+   macOSSierraShared = callPackage ./macos-sierra-shared {};
+ 
+-  make-binary-wrapper = callPackage ./make-binary-wrapper { inherit makeBinaryWrapper; };
+-
+   cross = callPackage ./cross {};
+ 
+   php = recurseIntoAttrs (callPackages ./php {});
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a6d79f5cc134..a6f1f8f4d28c 100644
+index a6f1f8f4d28c..5f0beb6df04c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -699,7 +699,7 @@ with pkgs;
-       makeSetupHook { deps = [ dieHook ]; } script;
+@@ -696,7 +696,10 @@ with pkgs;
+           --replace " @CC@ " " ${cc}/bin/cc ${san} "
+       '';
+     in
+-      makeSetupHook { deps = [ dieHook ]; } script;
++      makeSetupHook {
++        deps = [ dieHook ];
++        substitutions.passthru.tests = callPackage ../test/make-binary-wrapper { inherit makeBinaryWrapper; };
++      } script;
    in
      lib.makeOverridable f {
--      cc = stdenv.cc.cc;
-+      cc = stdenv.cc;
-       sanitizers = [ "undefined" "address" ];
-     };
- 
+       cc = stdenv.cc;
