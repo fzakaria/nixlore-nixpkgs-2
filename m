@@ -1,42 +1,49 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ackee: init at 3.3.0
-Date: Fri, 10 Dec 2021 01:45:48 +0000
-Message-ID: <149958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ackee: init at 3.3.0
+Date: Fri, 10 Dec 2021 01:45:49 +0000
+Message-ID: <149958.patch.56bd1e0dd34c@nixpkgs.nixlore.dev>
+In-Reply-To: <149958@nixpkgs.nixlore.dev>
+References: <149958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149958/commits/56bd1e0dd34c4554d87e789c84b397a9d967ebb6
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Ackee is a self-hosted, Node.js based analytics tool for those who care about privacy: [electerious/Ackee](https://github.com/electerious/Ackee)
-
-I previously tried in #122822, but the web interface didn’t work there (only the api). Now finally got the web interface working too.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/149958
-base-commit: 7cb82ec6149236f3655bd0fb269c41b55e4892fc
+ .../from_md/release-notes/rl-2205.section.xml |    8 +
+ .../manual/release-notes/rl-2205.section.md   |    2 +
+ nixos/modules/module-list.nix                 |    1 +
+ nixos/modules/services/web-apps/ackee.nix     |  143 +
+ nixos/tests/ackee.nix                         |   55 +
+ nixos/tests/all-tests.nix                     |    1 +
+ pkgs/servers/web-apps/ackee/default.nix       |   40 +
+ pkgs/servers/web-apps/ackee/package.json      |  108 +
+ pkgs/servers/web-apps/ackee/yarn.lock         | 8224 +++++++++++++++
+ pkgs/servers/web-apps/ackee/yarn.nix          | 8949 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |    2 +
+ 11 files changed, 17533 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/ackee.nix
+ create mode 100644 nixos/tests/ackee.nix
+ create mode 100644 pkgs/servers/web-apps/ackee/default.nix
+ create mode 100644 pkgs/servers/web-apps/ackee/package.json
+ create mode 100644 pkgs/servers/web-apps/ackee/yarn.lock
+ create mode 100644 pkgs/servers/web-apps/ackee/yarn.nix
+
+[nixlore: this patch is 758949 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+diff --git a/nixos/modules/services/web-apps/ackee.nix b/nixos/modules/services/web-apps/ackee.nix
+diff --git a/nixos/tests/ackee.nix b/nixos/tests/ackee.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+diff --git a/pkgs/servers/web-apps/ackee/default.nix b/pkgs/servers/web-apps/ackee/default.nix
+diff --git a/pkgs/servers/web-apps/ackee/package.json b/pkgs/servers/web-apps/ackee/package.json
+diff --git a/pkgs/servers/web-apps/ackee/yarn.lock b/pkgs/servers/web-apps/ackee/yarn.lock
+diff --git a/pkgs/servers/web-apps/ackee/yarn.nix b/pkgs/servers/web-apps/ackee/yarn.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/56bd1e0dd34c4554d87e789c84b397a9d967ebb6.patch
