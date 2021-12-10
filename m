@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.9.5 -> 1.9.6
-Date: Fri, 10 Dec 2021 11:07:18 +0000
-Message-ID: <149091.c990876728@nixpkgs.nixlore.dev>
-In-Reply-To: <149091@nixpkgs.nixlore.dev>
-References: <149091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.29.0 -> 1.32.0
+Date: Fri, 10 Dec 2021 11:14:04 +0000
+Message-ID: <149226.merged.1639134844@nixpkgs.nixlore.dev>
+In-Reply-To: <149226@nixpkgs.nixlore.dev>
+References: <149226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149091#issuecomment-990876728
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149226
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Merged into master as c7b1cff390eadb2d087c1da7d1a816ed7f4928de.
