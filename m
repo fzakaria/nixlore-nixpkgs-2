@@ -1,17 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rstudio-server: Initial commit for rstudio-server and associated wrapper
-Date: Thu, 09 Dec 2021 21:58:59 +0000
-Message-ID: <95831.c990319382@nixpkgs.nixlore.dev>
+Date: Fri, 10 Dec 2021 03:41:29 +0000
+Message-ID: <95831.c990582701@nixpkgs.nixlore.dev>
 In-Reply-To: <95831@nixpkgs.nixlore.dev>
 References: <95831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#issuecomment-990319382
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#issuecomment-990582701
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll go through it today/tomorrow, but I wouldn't think QT is needed for a
-service. A NixOS module would be helpful and would resolve the directory
-creation issue (on NixOS machines). It shouldn't be complicated.
+@jbedo, @bcdarwin removed the qt dependency and emailed me a patch, I've applied it. Do you require the module before merging this or can that be for the next PR
