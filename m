@@ -1,34 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.xmlschema: 1.9.0 -> 1.9.1
-Date: Fri, 10 Dec 2021 01:59:19 +0000
-Message-ID: <149940.r828372070@nixpkgs.nixlore.dev>
-In-Reply-To: <149940@nixpkgs.nixlore.dev>
-References: <149940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: add -device virtio-keyboard to opts
+Date: Fri, 10 Dec 2021 01:59:27 +0000
+Message-ID: <149936.c990529171@nixpkgs.nixlore.dev>
+In-Reply-To: <149936@nixpkgs.nixlore.dev>
+References: <149936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149940#pullrequestreview-828372070
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149936#issuecomment-990529171
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 149940 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
-
-- banking
-- cyclonedx-python
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- python38Packages.fints
-- python38Packages.pysaml2
-- python38Packages.sepaxml
-- python38Packages.xmlschema
-- python39Packages.fints
-- python39Packages.pysaml2
-- python39Packages.sepaxml
-- python39Packages.xmlschema
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@ofborg test keymap.qwertz
