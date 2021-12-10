@@ -1,59 +1,40 @@
-From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: virt-manager sets incorrect wmclass
-Date: Fri, 10 Dec 2021 19:58:18 +0000
-Message-ID: <150120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cp2k: make elpa optional
+Date: Fri, 10 Dec 2021 19:59:56 +0000
+Message-ID: <150121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150120
-X-GitHub-Login: max-privatevoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150121
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-virt-manager sets its wmclass to ".virt-manager-wrapped" as opposed to "virt-manager", meaing GNOME (and possibly other DEs) will not know which icon to use for virt-manager's windows. See screenshots.
+###### Motivation for this change
+Make the `elpa` feature optional. Elpa seems to cause occasional problems which occur randomly, with for example the H2O-gga test.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Be running GNOME
-2. Have virt-manager installed through environment.systemPackages
-3. Open virt-manager
-4. Observe the application window uses the generic/"unknown" icon where this is visible (Dash, alt-tab, top bar, ...).
-5. Open Looking Glass with Alt+F2 lg
-6. Go to the "Windows" tab and see wmclass is ".virt-manager-wrapped"
+###### Things done
 
-### Expected behavior
-virt-manager sets its wmclass correctly and GNOME is able to display the application's icon correctly.
-
-### Screenshots
-![image](https://user-images.githubusercontent.com/55053574/145632799-0979816f-b96a-4782-a54c-7011ca1f9d40.png)
-![image](https://user-images.githubusercontent.com/55053574/145632829-f9a1f50d-4def-46bc-a562-ee98f1b43ccd.png)
-![image](https://user-images.githubusercontent.com/55053574/145632854-cb6d2d7e-d037-462c-ba04-ed053dcacc1f.png)
-
-### Additional context
-System nixpkgs commit: c71f061c68ba8ce53471b767d5049cbd0f3d8490
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.4, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix Super) 2.5.0pre20211206_a5e9b54`
- - channels(root): `""`
- - channels(max): `""`
- - nixpkgs: `/etc/nixos/flake-channels/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150120
+GitHub: https://github.com/NixOS/nixpkgs/pull/150121
+base-commit: b6bf1ca717b0ead86769102c2e94d591cc45ee9b
