@@ -1,27 +1,19 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: make the test-driver a python package
-Date: Fri, 10 Dec 2021 12:26:43 +0000
-Message-ID: <149329.rc766638684@nixpkgs.nixlore.dev>
-In-Reply-To: <149329.rc766611665@nixpkgs.nixlore.dev>
-References: <149329@nixpkgs.nixlore.dev> <149329.rc766611665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 0.9.9 -> 0.9.10
+Date: Fri, 10 Dec 2021 13:18:17 +0000
+Message-ID: <149117.c990966942@nixpkgs.nixlore.dev>
+In-Reply-To: <149117@nixpkgs.nixlore.dev>
+References: <149117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149329#discussion_r766638684
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149117#issuecomment-990966942
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +, socat
-> +, tesseract4
-> +, vde2
-> +}:
-> +
-> +let
-> +  ocrProg = tesseract4.override { enableLanguages = [ "eng" ]; };
-> +  imagemagick_tiff = imagemagick_light.override { inherit libtiff; };
+Result of `nixpkgs-review pr 149117` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-moved the overrides to the callPackage site
+  1 package built:
+
+- fheroes2
