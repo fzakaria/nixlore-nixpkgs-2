@@ -1,22 +1,17 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NIX_PATH not set after upgrade to 21.11 / 2.4 (single-user installation on ArchLinux)
-Date: Fri, 10 Dec 2021 19:00:09 +0000
-Message-ID: <149791.c991219523@nixpkgs.nixlore.dev>
-In-Reply-To: <149791@nixpkgs.nixlore.dev>
-References: <149791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kweathercore: 0.5 -> 21.05
+Date: Fri, 10 Dec 2021 19:46:02 +0000
+Message-ID: <150010.c991248063@nixpkgs.nixlore.dev>
+In-Reply-To: <150010@nixpkgs.nixlore.dev>
+References: <150010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149791#issuecomment-991219523
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150010#issuecomment-991248063
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happened due to changes in `~/.nix-profile/etc/profile.d/nix.sh`, see https://github.com/NixOS/nix/commit/ec9dd9a5aeb9b7fca170d86b8906ffac7e5ef057 and https://github.com/NixOS/nix/blob/master/scripts/nix-profile.sh.in.
+*Something* is off with this package. I guess it will be part of plasma gear at some point in the future? Since it seems to have started using that versioning scheme?
 
-As a workaround you can set NIX_PATH like that:
-```bash
-export NIX_PATH=${NIX_PATH:+$NIX_PATH:}$HOME/.nix-defexpr/channels
-```
-
-Ping @edolstra because you introduced the change. Maybe there is a better why to work with nix 2.4 and a channel setup.
+I'll try batching this in the Plasma Gear 21.12 update I'm working on.
