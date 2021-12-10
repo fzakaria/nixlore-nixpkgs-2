@@ -1,17 +1,19 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "wohanley" <wohanley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs with nativecomp fails to build
-Date: Fri, 10 Dec 2021 21:43:19 +0000
-Message-ID: <150085.c991315837@nixpkgs.nixlore.dev>
-In-Reply-To: <150085@nixpkgs.nixlore.dev>
-References: <150085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goimapnotify: 2.3.2 -> 2.3.7
+Date: Fri, 10 Dec 2021 21:46:18 +0000
+Message-ID: <150116.r829356010@nixpkgs.nixlore.dev>
+In-Reply-To: <150116@nixpkgs.nixlore.dev>
+References: <150116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150085#issuecomment-991315837
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150116#pullrequestreview-829356010
+X-GitHub-Login: wohanley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This infrastructure can currently _only_ be used with Emacs versions from https://github.com/nix-community/emacs-overlay.
+Approved.
 
-It's just that a lot of the support infra for native compilation is required to be in nixpkgs.
+Looks good and works for me!
+
+Reviewed-by: wohanley <wohanley@users.noreply.github.com>
