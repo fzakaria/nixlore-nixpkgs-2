@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.wasabi: 0.8.2 -> 0.9.0
-Date: Fri, 10 Dec 2021 00:43:18 +0000
-Message-ID: <149466.merged.1639096998@nixpkgs.nixlore.dev>
-In-Reply-To: <149466@nixpkgs.nixlore.dev>
-References: <149466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmp, gmp5: add patch for CVE-2021-43618
+Date: Fri, 10 Dec 2021 01:40:10 +0000
+Message-ID: <149488.c990511560@nixpkgs.nixlore.dev>
+In-Reply-To: <149488@nixpkgs.nixlore.dev>
+References: <149488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149488#issuecomment-990511560
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65e53225e509d152bdcc80f5b1ff16c4768a3ce3.
+On the added `gmp5` patch: it needed a little alteration, but I'm satisfied with it because `BITS_TO_LIMBS` happens to expand to exactly the term used in `gmp5`, and the definition of `mp_bitcnt_t` is the same (`unsigned long int`) on both gmp 5 and 6.
