@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-subtitles: init at 1.7.2
-Date: Sat, 30 Oct 2021 17:09:16 +0000
-Message-ID: <95098.c955497901@nixpkgs.nixlore.dev>
-In-Reply-To: <95098@nixpkgs.nixlore.dev>
-References: <95098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appmenu-gtk-module: init at 0.7.6
+Date: Fri, 10 Dec 2021 23:23:03 +0000
+Message-ID: <95412.c991369408@nixpkgs.nixlore.dev>
+In-Reply-To: <95412@nixpkgs.nixlore.dev>
+References: <95412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95098#issuecomment-955497901
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95412#issuecomment-991369408
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/46
