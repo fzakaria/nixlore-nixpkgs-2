@@ -1,37 +1,15 @@
-From: =?utf-8?q?Rasmus_Pr=C3=A9centh?= <rasmus@precenth.eu>
+From: "Prillan" <Prillan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbt: 1.5.5 -> 1.5.6
-Date: Fri, 10 Dec 2021 11:09:42 +0000
-Message-ID: <150036.patch.819b6d1c0e37@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt: 1.5.5 -> 1.5.6
+Date: Fri, 10 Dec 2021 11:12:04 +0000
+Message-ID: <150036.c990879824@nixpkgs.nixlore.dev>
 In-Reply-To: <150036@nixpkgs.nixlore.dev>
 References: <150036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150036/commits/819b6d1c0e37575c40e4ff8c46d2f5ba7478d7ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150036#issuecomment-990879824
 X-GitHub-Login: Prillan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2021-44228: https://github.com/apache/logging-log4j2/pull/608
----
- pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-index ec479c138953..eeb7fe56a79f 100644
---- a/pkgs/development/tools/build-managers/sbt/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sbt";
--  version = "1.5.5";
-+  version = "1.5.6";
- 
-   src = fetchurl {
-     url = "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz";
--    sha256 = "1jdknan2gckkfl79pzshgb4009xn2y3nlp0ws1xd47n9yl6dbz60";
-+    sha256 = "sha256-PC0ndJkv4nNIdZMCtZhi3XRp/dRlXXx1yHvK8bAwIGg=";
-   };
- 
-   postPatch = ''
+Should be backported to 21.11
