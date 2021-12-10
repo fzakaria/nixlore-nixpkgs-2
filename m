@@ -1,27 +1,15 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Thu, 09 Dec 2021 23:47:25 +0000
-Message-ID: <124556.rc766239427@nixpkgs.nixlore.dev>
-In-Reply-To: <124556.rc766177975@nixpkgs.nixlore.dev>
-References: <124556@nixpkgs.nixlore.dev> <124556.rc766177975@nixpkgs.nixlore.dev>
+Date: Fri, 10 Dec 2021 06:13:53 +0000
+Message-ID: <124556.c990647755@nixpkgs.nixlore.dev>
+In-Reply-To: <124556@nixpkgs.nixlore.dev>
+References: <124556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r766239427
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#issuecomment-990647755
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -606,11 +606,20 @@ in
-> [...]
-> +        substitute ${../build-support/setup-hooks/make-binary-wrapper.sh} $out \
-> +          --replace " @CC@ " " ${cc}/bin/cc ${san} "
-> +      '';
-> +    in
-> +      makeSetupHook { deps = [ dieHook ]; } script;
-> +  in
-> +    lib.makeOverridable f {
-> +      cc = gcc;
-
-Seems to be caused by the address sanitizer
+@roberth did you notice we've had 2 review discussions left open? They are an indicator that `makeWrapper` doesn't work on Darwin because of the sanitizers enabled and even on Linux they are a too big performance price to pay for safety.
