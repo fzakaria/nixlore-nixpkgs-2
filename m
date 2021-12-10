@@ -1,60 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vivaldi building error: argument without a value ('lib')
-Date: Fri, 10 Dec 2021 14:44:23 +0000
-Message-ID: <150070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xmrig: update packages
+Date: Fri, 10 Dec 2021 14:50:43 +0000
+Message-ID: <150071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150070
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150071
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-Building vivaldi on my NixOS unstable system is failing with the following error:
+###### Things done
 
-``` console
-$ nix-build --option sandbox true -K -A vivaldi
-error: cannot evaluate a function that has an argument without a value ('lib')
-
-       Nix attempted to evaluate a function as a top level expression; in
-       this case it must have its arguments supplied either by default
-       values, or passed explicitly with '--arg' or '--argstr'. See
-       https://nixos.org/manual/nix/stable/#ss-functions.
-
-       at /alt/nixpkgs/pkgs/applications/networking/browsers/vivaldi/default.nix:1:3:
-
-            1| { lib, stdenv, fetchurl, zlib, libX11, libXext, libSM, libICE, libxkbcommon, libxshmfence
-             |   ^
-            2| , libXfixes, libXt, libXi, libXcursor, libXScrnSaver, libXcomposite, libXdamage, libXtst, libXrandr
-```
-
-### Notify maintainers
-@otwieracz 
-@badmutex 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.6, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"nixos-22.05pre337103.581d2d6c9cd"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: vivaldi
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150070
+GitHub: https://github.com/NixOS/nixpkgs/pull/150071
+base-commit: 91ca3ab15fb7800fd48b84a9940e2432db778d1f
