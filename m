@@ -1,27 +1,43 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] rewrite autoPatchelfHook in python
-Date: Fri, 10 Dec 2021 05:14:34 +0000
-Message-ID: <149731.rc766343269@nixpkgs.nixlore.dev>
-In-Reply-To: <149731.rc765326623@nixpkgs.nixlore.dev>
-References: <149731@nixpkgs.nixlore.dev> <149731.rc765326623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papermc: 1.17.1r97 -> 1.17.1r399
+Date: Fri, 10 Dec 2021 05:20:09 +0000
+Message-ID: <149989.rc766345044@nixpkgs.nixlore.dev>
+In-Reply-To: <149989.patch.53d7554d151c@nixpkgs.nixlore.dev>
+References: <149989@nixpkgs.nixlore.dev> <149989.patch.53d7554d151c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731#discussion_r766343269
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149989#discussion_r766345044
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf-py.sh b/pkgs/build-support/setup-hooks/auto-patchelf-py.sh
-> @@ -0,0 +1,91 @@
-> [...]
-> +# behaviour as fixupOutputHooks because the setup hook for patchelf is run in
-> +# fixupOutput and the postFixup hook runs later.
-> +
-> +# The following could work (disabling patchelf rpath compression makes sense,
-> +# as we overwrite it ourselves for all the binaries).
-> +# BUT, changing phases breaks tools that rely on having a properly functioning
-> +# install after the fixupPhase.
-> +export dontPatchELF=1
+> diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
+> @@ -1,10 +1,10 @@
+>  { lib, stdenv, fetchurl, bash, jre }:
+>  let
+>    mcVersion = "1.17.1";
+> -  buildNum = "97";
+> +  buildNum = "399";
+>    jar = fetchurl {
+>      url = "https://papermc.io/api/v1/paper/${mcVersion}/${buildNum}/download";
 
-If it's not needed, I would not set it because even if we leave aside the scenario where you want to set `dontAutoPatchelf` and use `autoPatchelf` manually, it also will cause surprising/confusing behaviour if you do eg. `stdenv.mkDerivation { ...; dontPatchelf = false; }`.
+```
+❯ ./results/papermc/bin/minecraft-server
+Exception in thread "main" io.papermc.fourohfour.FourOhFour:
+
+############################################################################################
+#                                                                                          #
+#                                        Hey there!                                        #
+#                                                                                          #
+#------------------------------------------------------------------------------------------#
+#                                                                                          #
+#   The endpoint you downloaded this application from is no longer in service. In order    #
+#     to continue using this application, please view our API documentation for details    #
+#     on how to access downloads: https://papermc.io/api/docs/                             #
+#                                                                                          #
+############################################################################################
+```
+```suggestion
+    url = "https://papermc.io/api/v2/projects/paper/versions/${mcVersion}/builds/${buildNum}/downloads/paper-${mcVersion}-${buildNum}.jar";
+```
