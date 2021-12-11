@@ -1,19 +1,15 @@
-From: "sledgehammervampire" <sledgehammervampire@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kddockwidgets: 1.4.0 -> 1.5.0
-Date: Sat, 11 Dec 2021 04:20:41 +0000
-Message-ID: <150069.r829454032@nixpkgs.nixlore.dev>
-In-Reply-To: <150069@nixpkgs.nixlore.dev>
-References: <150069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] fswebcam: fix src url
+Date: Sat, 11 Dec 2021 04:27:36 +0000
+Message-ID: <150184.merged.1639196856@nixpkgs.nixlore.dev>
+In-Reply-To: <150184@nixpkgs.nixlore.dev>
+References: <150184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150069#pullrequestreview-829454032
-X-GitHub-Login: sledgehammervampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150184
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I ran hotspot with the updated KDDockWidgets and it didn't explode. Looks good to me.
-
-Reviewed-by: sledgehammervampire <sledgehammervampire@users.noreply.github.com>
+Merged into release-21.11 as 1ab2e8edfc1d41b44d0cd56b98164d20ef4e56da.
