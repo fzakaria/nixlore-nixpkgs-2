@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetype: 2.11.0 -> 2.11.1
-Date: Sat, 11 Dec 2021 01:36:34 +0000
-Message-ID: <150171.patch.68e628f73c6a@nixpkgs.nixlore.dev>
-In-Reply-To: <150171@nixpkgs.nixlore.dev>
-References: <150171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.copilot-vim: init at 2021-12-07
+Date: Sat, 11 Dec 2021 01:42:33 +0000
+Message-ID: <150143.rc767071581@nixpkgs.nixlore.dev>
+In-Reply-To: <150143.patch.9d6edb7bd182@nixpkgs.nixlore.dev>
+References: <150143@nixpkgs.nixlore.dev> <150143.patch.9d6edb7bd182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150171/commits/68e628f73c6aa7ff87cadb1f527ca773ceb08766
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150143#discussion_r767071581
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/freetype/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+> @@ -7260,7 +7272,7 @@ final: prev:
+>        owner = "flazz";
+>        repo = "vim-colorschemes";
+>        rev = "fd8f122cef604330c96a6a6e434682dbdfb878c9";
+> -      sha256 = "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
+> +      sha256 = "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5";
 
-diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-index 6c66561f29f2..5dfd56370022 100644
---- a/pkgs/development/libraries/freetype/default.nix
-+++ b/pkgs/development/libraries/freetype/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "freetype";
--  version = "2.11.0";
-+  version = "2.11.1";
- 
-   src = fetchurl {
-     url = "mirror://savannah/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-i+45vTloxIBLcGFKCjrVlyma0OgkvIqtXOiq9IBnvec=";
-+    sha256 = "sha256-MzOufP2ohCnJenrmO30BqzmAdsO2cYLpYOVoQFDyxcg=";
-   };
- 
-   propagatedBuildInputs = [ zlib bzip2 libpng ]; # needed when linking against freetype
+```suggestion
+      sha256 = "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
+```
