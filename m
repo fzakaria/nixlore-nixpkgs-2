@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3.pkgs.aws-xray-sdk: fetch source from git, not PyPI
-Date: Sat, 11 Dec 2021 14:04:54 +0000
-Message-ID: <150251.patch.e004f181bb6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3.pkgs.backports-datetime-fromisoformat: fetch source from git, not PyPI
+Date: Sat, 11 Dec 2021 14:04:55 +0000
+Message-ID: <150251.patch.ca8f044d1cd9@nixpkgs.nixlore.dev>
 In-Reply-To: <150251@nixpkgs.nixlore.dev>
 References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/e004f181bb6eb35588fb6f53db881db1ec8b8692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/ca8f044d1cd914c4f823c07ee46e8f20d5b0c346
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Uploads to PyPI often do not include tests or documentation.
 ---
- .../python-modules/aws-xray-sdk/default.nix            | 10 ++++++----
+ .../backports-datetime-fromisoformat/default.nix       | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aws-xray-sdk/default.nix b/pkgs/development/python-modules/aws-xray-sdk/default.nix
-index a304fae19df1..88fe08e3ebb5 100644
---- a/pkgs/development/python-modules/aws-xray-sdk/default.nix
-+++ b/pkgs/development/python-modules/aws-xray-sdk/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , pythonOlder
- , importlib-metadata
- , jsonpickle
-@@ -14,9 +14,11 @@ buildPythonPackage rec {
-   pname = "aws-xray-sdk";
-   version = "2.8.0";
+diff --git a/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix b/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
+index 7db161b86110..99f5c2d47781 100644
+--- a/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
++++ b/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
+@@ -1,12 +1,14 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib, buildPythonPackage, fetchFromGitHub }:
+ 
+ buildPythonPackage rec {
+   pname = "backports-datetime-fromisoformat";
+   version = "1.0.0";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "90c2fcc982a770e86d009a4c3d2b5c3e372da91cb8284d982bae458e2c0bb268";
+-    sha256 = "0p0gyhfqq6gssf3prsy0pcfq5w0wx2w3pcjqbwx3imvc92ls4xwm";
 +  src = fetchFromGitHub {
-+     owner = "aws";
-+     repo = "aws-xray-sdk-python";
-+     rev = "2.8.0";
-+     sha256 = "1kxhplfhb1asnqk0vr0r3adq0ainwhy5fn0x7xjvihslrj6f77xl";
++     owner = "movermeyer";
++     repo = "backports.datetime_fromisoformat";
++     rev = "v1.0.0";
++     sha256 = "0bj10ab5b15wdjhngi9hcmyy3y18dqi9c3x9573f8c9n145zs39p";
    };
  
-   propagatedBuildInputs = [
+   # no tests in pypi package
