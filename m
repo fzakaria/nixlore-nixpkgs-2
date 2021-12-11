@@ -1,19 +1,15 @@
-From: "cherusk" <cherusk@users.noreply.github.com>
+From: "cohei" <cohei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: armv6l-linux sd images not building anymore
-Date: Sat, 11 Dec 2021 13:59:06 +0000
-Message-ID: <149904.c991653514@nixpkgs.nixlore.dev>
-In-Reply-To: <149904@nixpkgs.nixlore.dev>
-References: <149904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] javaPackages.openjdk17: Fix download URL
+Date: Sat, 11 Dec 2021 14:18:26 +0000
+Message-ID: <150006.c991659494@nixpkgs.nixlore.dev>
+In-Reply-To: <150006@nixpkgs.nixlore.dev>
+References: <150006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149904#issuecomment-991653514
-X-GitHub-Login: cherusk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150006#issuecomment-991659494
+X-GitHub-Login: cohei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-burns if I run without the channel, I'm getting:
-
-`nix-build  -I nixos-config=./nixos/modules/installer/sd-card/sd-image-raspberrypi.nix -A config.system.build.sdImage --argstr system armv6l-linux`
-
-I tried to follow the docs as close as possible: https://nixos.wiki/wiki/User:Samueldr/NixOS_on_ARM#Compiling_through_QEMU
+duplicate of #149468?
