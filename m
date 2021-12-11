@@ -1,44 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] inql: init at 4.0.5
-Date: Sat, 11 Dec 2021 13:03:43 +0000
-Message-ID: <150240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.spur: init at 0.3.22
+Date: Sat, 11 Dec 2021 13:03:44 +0000
+Message-ID: <150240.patch.1a5cfe44df66@nixpkgs.nixlore.dev>
+In-Reply-To: <150240@nixpkgs.nixlore.dev>
+References: <150240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150240/commits/1a5cfe44df666bc49d671e92a102a7e837a36823
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Security testing tool for GraphQL
-
-https://github.com/doyensec/inql
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150240
-base-commit: 9df8aa361351e38190d3e73d9831f156d9a0b23a
+ .../python-modules/spur/default.nix           | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spur/default.nix
+
+diff --git a/pkgs/development/python-modules/spur/default.nix b/pkgs/development/python-modules/spur/default.nix
+new file mode 100644
+index 000000000000..24bdc5839a47
+--- /dev/null
++++ b/pkgs/development/python-modules/spur/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, paramiko
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "spur";
++  version = "0.3.22";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.4";
++
++  src = fetchFromGitHub {
++    owner = "mwilliamson";
++    repo = "spur.py";
++    rev = version;
++    sha256 = "sha256-YlwezAE7V4ykFsp+bJ2nYRp6HG4I9Bk7Lhq6f1Inn0s=";
++  };
++
++  propagatedBuildInputs = [
++    paramiko
++  ];
++
++  # Tests require a running SSH server
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "spur"
++  ];
++
++  meta = with lib; {
++    description = "Python module to run commands and manipulate files locally or over SSH";
++    homepage = "https://github.com/mwilliamson/spur.py";
++    license = with licenses; [ bsd2 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c1941da85a5f..f083846d9caf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9041,6 +9041,8 @@ in {
+ 
+   spotipy = callPackage ../development/python-modules/spotipy { };
+ 
++  spur = callPackage ../development/python-modules/spur { };
++
+   spyder = callPackage ../development/python-modules/spyder { };
+ 
+   spyder-kernels = callPackage ../development/python-modules/spyder-kernels { };
