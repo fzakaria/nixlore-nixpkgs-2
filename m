@@ -1,27 +1,26 @@
 From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] nixos/shells-pkgs: added environment.shellPkgs option
-Date: Sat, 11 Dec 2021 18:51:09 +0000
-Message-ID: <110762.rc767182899@nixpkgs.nixlore.dev>
-In-Reply-To: <110762.rc752184763@nixpkgs.nixlore.dev>
-References: <110762@nixpkgs.nixlore.dev> <110762.rc752184763@nixpkgs.nixlore.dev>
+Date: Sat, 11 Dec 2021 19:03:59 +0000
+Message-ID: <110762.rc767183941@nixpkgs.nixlore.dev>
+In-Reply-To: <110762.rc752183370@nixpkgs.nixlore.dev>
+References: <110762@nixpkgs.nixlore.dev> <110762.rc752183370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#discussion_r767182899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#discussion_r767183941
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
-> @@ -16,15 +15,25 @@ buildGoModule rec {
-> [...]
-> +      "${bash}/bin/bash";
+> diff --git a/pkgs/shells/zsh/fzf-zsh/default.nix b/pkgs/shells/zsh/fzf-zsh/default.nix
+> @@ -23,8 +23,11 @@ stdenv.mkDerivation rec {
 >  
->    # replace the build phase to use the GNUMakefile instead
->    buildPhase = ''
->      make BASH_PATH=$BASH_PATH
->    '';
+>    dontBuild = true;
 >  
-> +  outputs = [ "out" ] ++ map (sh: "${sh}_interactiveShellInit");
+> +  outputs = [ "out" "interactiveShellInit_zsh"];
+> +
+>    installPhase = ''
+>      install -Dm0644 fzf-zsh.plugin.zsh $out/share/zsh/plugins/fzf-zsh/fzf-zsh.plugin.zsh
+> +    install -Dm0644 fzf-zsh.plugin.zsh $interactiveShellInit_zsh
 
-I don't understand
+As for extensibility, you just have to add to the lists in the imports in https://github.com/NixOS/nixpkgs/blob/a4e97999decd694aba59773ae384d030a97e08e0/nixos/modules/config/shells-pkgs.nix#L71
