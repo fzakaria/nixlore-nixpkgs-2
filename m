@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestral: 1.5.1 -> 1.5.2
-Date: Sat, 11 Dec 2021 18:45:31 +0000
-Message-ID: <148892.r829554636@nixpkgs.nixlore.dev>
-In-Reply-To: <148892@nixpkgs.nixlore.dev>
-References: <148892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.ldap: 3.3.1 -> 3.4.0
+Date: Sat, 11 Dec 2021 18:51:12 +0000
+Message-ID: <149010.r829554998@nixpkgs.nixlore.dev>
+In-Reply-To: <149010@nixpkgs.nixlore.dev>
+References: <149010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148892#pullrequestreview-829554636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149010#pullrequestreview-829554998
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,15 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 148892 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/149010
 
-- maestral (python39Packages.maestral)
-- maestral-gui
-- python38Packages.maestral
+3 packages failed to build:
+autofs5 radicale1 sssd
+
+11 packages built:
+_389-ds-base odoo powerdns-admin python38Packages.django-auth-ldap python38Packages.ldap python38Packages.ldappool python38Packages.suseapi python39Packages.django-auth-ldap python39Packages.ldap python39Packages.ldappool python39Packages.suseapi
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
