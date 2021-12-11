@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helio-workstation: 3.6 -> 3.8
-Date: Sat, 11 Dec 2021 13:19:03 +0000
-Message-ID: <150213.merged.1639228743@nixpkgs.nixlore.dev>
-In-Reply-To: <150213@nixpkgs.nixlore.dev>
-References: <150213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gede: 2.17.1 -> 2.18.1
+Date: Sat, 11 Dec 2021 13:19:37 +0000
+Message-ID: <150162.merged.1639228777@nixpkgs.nixlore.dev>
+In-Reply-To: <150162@nixpkgs.nixlore.dev>
+References: <150162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150162
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a61fb15dd8a410ad6a77f2e804d5f01d11e823b0.
+Merged into master as f14644a2a6fb885f282f4475625bc6eede1608e1.
