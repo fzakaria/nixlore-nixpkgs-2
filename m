@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dpkg: switch to ubuntu version
-Date: Sat, 11 Dec 2021 11:09:28 +0000
-Message-ID: <150226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dpkg: switch to ubuntu version
+Date: Sat, 11 Dec 2021 11:09:29 +0000
+Message-ID: <150226.patch.fc3f1aa6793c@nixpkgs.nixlore.dev>
+In-Reply-To: <150226@nixpkgs.nixlore.dev>
+References: <150226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150226/commits/fc3f1aa6793cc3493c244100f542ec5f15da442a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,31 +19,50 @@ archives from ubuntu because they switched to zstd by default.
 Upstream discussions:
 
 https://www.mail-archive.com/debian-dpkg-bugs@lists.debian.org/msg18552.html
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150226
-base-commit: b4f7deb2fad9c1e4aa39169f8cf83ab5a852afab
+ pkgs/tools/package-management/dpkg/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/package-management/dpkg/default.nix b/pkgs/tools/package-management/dpkg/default.nix
+index a4e9ef41fc96..ad55c6b88b47 100644
+--- a/pkgs/tools/package-management/dpkg/default.nix
++++ b/pkgs/tools/package-management/dpkg/default.nix
+@@ -1,12 +1,14 @@
+-{ lib, stdenv, fetchurl, perl, zlib, bzip2, xz, makeWrapper, coreutils }:
++{ lib, stdenv, fetchurl, perl, zlib, bzip2, xz, zstd
++, makeWrapper, coreutils, autoreconfHook, pkg-config
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "dpkg";
+-  version = "1.20.9";
++  version = "1.20.9ubuntu2";
+ 
+   src = fetchurl {
+-    url = "mirror://debian/pool/main/d/dpkg/dpkg_${version}.tar.xz";
+-    sha256 = "sha256-XOJCgw8hO1Yg8I5sQYOtse9Nydoo0xmIonyHxx/lNM4=";
++    url = "mirror://ubuntu/pool/main/d/dpkg/dpkg_${version}.tar.xz";
++    sha256 = "sha256-BuCofGpi9R0cyhvkZqu9IxupqZvZhbE2J/B4wgUqMQw=";
+   };
+ 
+   configureFlags = [
+@@ -17,6 +19,8 @@ stdenv.mkDerivation rec {
+     (lib.optionalString stdenv.isDarwin "--disable-start-stop-daemon")
+   ];
+ 
++  enableParallelBuilding = true;
++
+   preConfigure = ''
+     # Nice: dpkg has a circular dependency on itself. Its configure
+     # script calls scripts/dpkg-architecture, which calls "dpkg" in
+@@ -49,8 +53,8 @@ stdenv.mkDerivation rec {
+        --replace '"diff"' \"${coreutils}/bin/diff\"
+   '';
+ 
+-  buildInputs = [ perl zlib bzip2 xz ];
+-  nativeBuildInputs = [ makeWrapper perl ];
++  buildInputs = [ perl zlib bzip2 xz zstd ];
++  nativeBuildInputs = [ makeWrapper perl autoreconfHook pkg-config ];
+ 
+   postInstall =
+     ''
