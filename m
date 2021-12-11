@@ -1,98 +1,91 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.jproperties: init at 2.1.1
-Date: Sat, 11 Dec 2021 21:50:17 +0000
-Message-ID: <150312.patch.70b114a9f94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] whispers: init at 1.5.3
+Date: Sat, 11 Dec 2021 21:50:18 +0000
+Message-ID: <150312.patch.2cbc6f507471@nixpkgs.nixlore.dev>
 In-Reply-To: <150312@nixpkgs.nixlore.dev>
 References: <150312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150312/commits/70b114a9f94ff3d5cb1fe0afb5e8ab28ae3dff66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150312/commits/2cbc6f507471896948a10d23036ba1af24ceabbb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jproperties/default.nix    | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/jproperties/default.nix
+ pkgs/tools/security/whispers/default.nix | 52 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/tools/security/whispers/default.nix
 
-diff --git a/pkgs/development/python-modules/jproperties/default.nix b/pkgs/development/python-modules/jproperties/default.nix
+diff --git a/pkgs/tools/security/whispers/default.nix b/pkgs/tools/security/whispers/default.nix
 new file mode 100644
-index 000000000000..0089e153f4f3
+index 000000000000..07c1f1e707e4
 --- /dev/null
-+++ b/pkgs/development/python-modules/jproperties/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/tools/security/whispers/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
-+, buildPythonPackage
 +, fetchFromGitHub
-+, pytestCheckHook
-+, six
-+, pytest-datadir
-+, setuptools-scm
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "jproperties";
-+  version = "2.1.1";
-+  format = "setuptools";
++python3.pkgs.buildPythonApplication rec {
++  pname = "whispers";
++  version = "1.5.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "Tblue";
-+    repo = "python-jproperties";
-+    rev = "v${version}";
-+    sha256 = "sha256-O+ALeGHMNjW1dc9IRyLzO81k8DW2vbGjuZqXxgrhYjo=";
++    owner = "Skyscanner";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-jruUGyoZCyMu015QKtlvfx5WRMfxo/eYUue9wUIWb6o=";
 +  };
 +
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
++  propagatedBuildInputs = with python3.pkgs; [
++    astroid
++    beautifulsoup4
++    jproperties
++    luhn
++    lxml
++    python-Levenshtein
++    pyyaml
 +  ];
 +
-+  propagatedBuildInputs = [
-+    six
-+  ];
-+
-+  checkInputs = [
-+    pytest-datadir
++  checkInputs = with python3.pkgs; [
++    pytest-mock
 +    pytestCheckHook
 +  ];
 +
 +  postPatch = ''
 +    substituteInPlace setup.py \
-+      --replace "setuptools_scm ~= 3.3" "setuptools_scm"
-+    substituteInPlace pytest.ini \
-+      --replace "--cov=jproperties --cov-report=term --cov-report=html --cov-branch" ""
++      --replace '"pytest-runner"' ""
 +  '';
 +
-+  disabledTestPaths = [
-+    # TypeError: 'PosixPath' object...
-+    "tests/test_simple_utf8.py"
-+  ];
++  preCheck = ''
++    # Some tests need the binary available in PATH
++    export PATH=$out/bin:$PATH
++  '';
 +
 +  pythonImportsCheck = [
-+    "jproperties"
++    "whispers"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Java Property file parser and writer for Python";
-+    homepage = "https://github.com/Tblue/python-jproperties";
-+    license = with licenses; [ bsd3 ];
++    description = "Tool to identify hardcoded secrets in static structured text";
++    homepage = "https://github.com/Skyscanner/whispers";
++    license = with licenses; [ asl20 ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 89e04e6a0912..55a885d4442e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4049,6 +4049,8 @@ in {
-     inherit (self) systemd pytest;
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a698cf8fb640..ea5f9f5a3078 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29151,6 +29151,8 @@ with pkgs;
  
-+  jproperties = callPackage ../development/python-modules/jproperties { };
+   wafw00f = python3Packages.callPackage ../tools/security/wafw00f { };
+ 
++  whispers = callPackage ../tools/security/whispers { };
 +
-   jpylyzer = callPackage ../development/python-modules/jpylyzer { };
+   waon = callPackage ../applications/audio/waon { };
  
-   JPype1 = callPackage ../development/python-modules/JPype1 { };
+   w3m = callPackage ../applications/networking/browsers/w3m { };
