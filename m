@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3.pkgs.broadlink: fetch source from git, not PyPI
-Date: Sat, 11 Dec 2021 14:05:25 +0000
-Message-ID: <150251.patch.242c01abe0ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3.pkgs.bsdiff4: fetch source from git, not PyPI
+Date: Sat, 11 Dec 2021 14:05:26 +0000
+Message-ID: <150251.patch.0f4c5c1e33b1@nixpkgs.nixlore.dev>
 In-Reply-To: <150251@nixpkgs.nixlore.dev>
 References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/242c01abe0ff8a2874be69b5314aa3bc1727fe27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/0f4c5c1e33b1e6d769d5506b320ff3e5d3cb2900
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Uploads to PyPI often do not include tests or documentation.
 ---
- pkgs/development/python-modules/broadlink/default.nix | 10 ++++++----
+ pkgs/development/python-modules/bsdiff4/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/broadlink/default.nix b/pkgs/development/python-modules/broadlink/default.nix
-index dc1e4f37f3c4..2b0dbd29baf4 100644
---- a/pkgs/development/python-modules/broadlink/default.nix
-+++ b/pkgs/development/python-modules/broadlink/default.nix
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/development/python-modules/bsdiff4/default.nix b/pkgs/development/python-modules/bsdiff4/default.nix
+index cbc75ef2843f..a661d61504a5 100644
+--- a/pkgs/development/python-modules/bsdiff4/default.nix
++++ b/pkgs/development/python-modules/bsdiff4/default.nix
+@@ -1,15 +1,17 @@
  { lib
  , buildPythonPackage
 -, fetchPypi
 +, fetchFromGitHub
- , cryptography
  }:
  
-@@ -8,9 +8,11 @@ buildPythonPackage rec {
-   pname = "broadlink";
-   version = "0.18.0";
+ buildPythonPackage rec {
+   pname = "bsdiff4";
+   version = "1.2.1";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "c66b3e4a097d6549f0fcc9ccdf289bd88f73f647ad9449e1c4e2958301ad1b04";
+-    sha256 = "87cffc7522effdda03fd1564b212ad2279c0af50d16c3e65776f80acb6705d4b";
 +  src = fetchFromGitHub {
-+     owner = "mjg59";
-+     repo = "python-broadlink";
-+     rev = "0.18.0";
-+     sha256 = "0nh9rn1zpc44qsc50360ycg02gwbgq59784mnkp01nhavnwwwx10";
++     owner = "ilanschnell";
++     repo = "bsdiff4";
++     rev = "1.2.1";
++     sha256 = "0can34y5gmmi2c5bifyvj8a838gqdllpq1hdcb4h4d31r2q1gzgd";
    };
  
-   propagatedBuildInputs = [
+   checkPhase = ''
