@@ -1,17 +1,19 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-runner: 14.5.0 -> 14.5.2
-Date: Sat, 11 Dec 2021 08:44:16 +0000
-Message-ID: <150201.c991554598@nixpkgs.nixlore.dev>
-In-Reply-To: <150201@nixpkgs.nixlore.dev>
-References: <150201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.lsassy: 3.0.3 -> 3.1.0
+Date: Sat, 11 Dec 2021 08:45:05 +0000
+Message-ID: <150160.r829513722@nixpkgs.nixlore.dev>
+In-Reply-To: <150160@nixpkgs.nixlore.dev>
+References: <150160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150201#issuecomment-991554598
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150160#pullrequestreview-829513722
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yayayayaka THe problem is that gitlab-runner tries to [patch the source code of go iself](https://gitlab.com/gitlab-org/gitlab-runner/-/commit/12d31d0daa1c46d154327dddaeee0b121d56172e#449547699b38548189136567417321b896e07430). This doesn't work in Nix. But to be honest I think it won't work in most distributions.
+Approved.
 
-This needs some more investigation how to properly solve.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
