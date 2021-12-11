@@ -1,15 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syslog.target is deprecated
-Date: Sat, 11 Dec 2021 10:40:58 +0000
-Message-ID: <149721.c991593836@nixpkgs.nixlore.dev>
-In-Reply-To: <149721@nixpkgs.nixlore.dev>
-References: <149721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.trezor: 0.12.4 -> 0.13.0
+Date: Sat, 11 Dec 2021 10:48:07 +0000
+Message-ID: <149912.c991596098@nixpkgs.nixlore.dev>
+In-Reply-To: <149912@nixpkgs.nixlore.dev>
+References: <149912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149721#issuecomment-991593836
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149912#issuecomment-991596098
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have fixed the link and great work tracking down the maintainers! 🙂
+Let's wait with the merge until we test that electrum is compatible with python-trezor 0.13
