@@ -1,39 +1,56 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helio-workstation: 3.6 -> 3.8
-Date: Sat, 11 Dec 2021 09:00:50 +0000
-Message-ID: <150213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helio-workstation: 3.6 -> 3.8
+Date: Sat, 11 Dec 2021 09:00:51 +0000
+Message-ID: <150213.patch.8ba42f8fe900@nixpkgs.nixlore.dev>
+In-Reply-To: <150213@nixpkgs.nixlore.dev>
+References: <150213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150213/commits/8ba42f8fe9004c2c340c2580dd5729aaba86327e
 X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150213
-base-commit: 461cffbf9858b7c3aa445491de02da9f20134ac9
+ pkgs/applications/audio/helio-workstation/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/helio-workstation/default.nix b/pkgs/applications/audio/helio-workstation/default.nix
+index 012838eb436d..b36d977b2bdf 100644
+--- a/pkgs/applications/audio/helio-workstation/default.nix
++++ b/pkgs/applications/audio/helio-workstation/default.nix
+@@ -5,14 +5,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "helio-workstation";
+-  version = "3.6";
++  version = "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "helio-fm";
+     repo = pname;
+     rev = version;
+     fetchSubmodules = true;
+-    sha256 = "sha256-qW39g6rQ5VPQ3Hx9NmwLbpZiITnzFZDZlcLkE+pJKPc=";
++    sha256 = "sha256-uwRSOJ5WvDH4mfL9pCTCGzuSRT8SIBrI+Wsbumzejv0=";
+   };
+ 
+   buildInputs = [
+@@ -30,13 +30,13 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+-    install -Dm755 build/Helio $out/bin
+-    wrapProgram $out/bin/Helio --prefix PATH ":" ${gnome.zenity}/bin
++    install -Dm755 build/helio $out/bin
++    wrapProgram $out/bin/helio --prefix PATH ":" ${gnome.zenity}/bin
+ 
+     mkdir -p $out/share
+     cp -r ../Deployment/Linux/Debian/x64/usr/share/* $out/share
+     substituteInPlace $out/share/applications/Helio.desktop \
+-      --replace "/usr/bin/helio" "$out/bin/Helio"
++      --replace "/usr/bin/helio" "$out/bin/helio"
+   '';
+ 
+   meta = with lib; {
