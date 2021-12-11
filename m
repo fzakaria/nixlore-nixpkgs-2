@@ -1,17 +1,15 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: 2.5pre20211007 -> 2.5pre20211126
-Date: Sat, 11 Dec 2021 02:22:58 +0000
-Message-ID: <147376.c991414780@nixpkgs.nixlore.dev>
-In-Reply-To: <147376@nixpkgs.nixlore.dev>
-References: <147376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] indicator-sound-switcher: init at 2.3.6
+Date: Sat, 11 Dec 2021 04:11:06 +0000
+Message-ID: <147413.c991448073@nixpkgs.nixlore.dev>
+In-Reply-To: <147413@nixpkgs.nixlore.dev>
+References: <147413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147376#issuecomment-991414780
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147413#issuecomment-991448073
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a PR to disable the broken test to get the package working for the most part:
-
-* https://github.com/NixOS/nixpkgs/pull/150173
+The issue is that rec is the standard in nixpkgs, and doing something else because you dislike it, is kind of counterproductive. Consistency > something slightly better
