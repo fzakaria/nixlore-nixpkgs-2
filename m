@@ -1,36 +1,37 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "Konrad Borowski" <konrad.borowski@kontomatik.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] metabase: 0.38.0 -> 0.38.6
-Date: Sat, 11 Dec 2021 21:46:04 +0000
-Message-ID: <150310.patch.54671317585c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] metabase: add passthru tests
+Date: Sat, 11 Dec 2021 21:46:05 +0000
+Message-ID: <150310.patch.c5cece7d8b4b@nixpkgs.nixlore.dev>
 In-Reply-To: <150310@nixpkgs.nixlore.dev>
 References: <150310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150310/commits/54671317585c9d082e354c45a07e0a7691beb9ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150310/commits/c5cece7d8b4ba5ab96f0b9794f06c6b28dec31df
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 9eee84f9f067195c9901326f30f39bc0c0b680a2)
 ---
- pkgs/servers/metabase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/metabase/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
-index d64279bf7e17..f0b0207348bf 100644
+index f0b0207348bf..55a2fbacf01b 100644
 --- a/pkgs/servers/metabase/default.nix
 +++ b/pkgs/servers/metabase/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, makeWrapper, jdk11 }:
++{ lib, stdenv, fetchurl, makeWrapper, jdk11, nixosTests }:
  
  stdenv.mkDerivation rec {
    pname = "metabase";
--  version = "0.38.0";
-+  version = "0.38.6";
- 
-   src = fetchurl {
-     url = "https://downloads.metabase.com/v${version}/metabase.jar";
--    sha256 = "170fj2cc7drh6c1dgl60f9n79vfrsw2v57lmds677naxnq254jhp";
-+    sha256 = "0agjz8cw70bpddmyrd5l2rg442bjpgrx6qi2nn1d33kbin7klvj5";
+@@ -24,4 +24,7 @@ stdenv.mkDerivation rec {
+     platforms   = platforms.all;
+     maintainers = with maintainers; [ schneefux thoughtpolice mmahut ];
    };
- 
-   nativeBuildInputs = [ makeWrapper ];
++  passthru.tests = {
++    inherit (nixosTests) metabase;
++  };
+ }
