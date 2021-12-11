@@ -1,17 +1,15 @@
-From: "robintown" <robintown@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: 1.18 -> 1.18.1 (CVE-2021-44228)
-Date: Sat, 11 Dec 2021 15:24:08 +0000
-Message-ID: <150210.r829540388@nixpkgs.nixlore.dev>
-In-Reply-To: <150210@nixpkgs.nixlore.dev>
-References: <150210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccid: 1.4.35 -> 1.4.36
+Date: Sat, 11 Dec 2021 15:24:25 +0000
+Message-ID: <150249.merged.1639236265@nixpkgs.nixlore.dev>
+In-Reply-To: <150249@nixpkgs.nixlore.dev>
+References: <150249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150210#pullrequestreview-829540388
-X-GitHub-Login: robintown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150249
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please update the version number to 1.18.1, to match the output from the update script
+Merged into master as d68aad6a3af976005409d509959d8c09456dbe08.
