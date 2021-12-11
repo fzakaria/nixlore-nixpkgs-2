@@ -1,25 +1,27 @@
 From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/acme: Features and bug fixes
-Date: Sat, 11 Dec 2021 00:57:22 +0000
-Message-ID: <147784.rc767064979@nixpkgs.nixlore.dev>
-In-Reply-To: <147784.patch.65f1b8c6ae2f@nixpkgs.nixlore.dev>
-References: <147784@nixpkgs.nixlore.dev> <147784.patch.65f1b8c6ae2f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: introduce several new options
+Date: Sat, 11 Dec 2021 00:59:25 +0000
+Message-ID: <147973.rc767065304@nixpkgs.nixlore.dev>
+In-Reply-To: <147973.patch.81a67a3353b0@nixpkgs.nixlore.dev>
+References: <147973@nixpkgs.nixlore.dev> <147973.patch.81a67a3353b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147784#discussion_r767064979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147973#discussion_r767065304
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -732,7 +717,7 @@ in {
->  
->        certs = mkOption {
->          default = { };
-> -        type = with types; attrsOf (submodule certOpts);
-> +        type = with types; attrsOf (submodule [ (inheritableModule false) certOpts ]);
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -111,82 +66,195 @@ in
+> [...]
+> +
+> +    services.caddy.extraConfig = concatMapStringsSep "\n" mkVHostConf virtualHosts;
+> +
+>      systemd.packages = [ cfg.package ];
+>      systemd.services.caddy = {
+> +      wants = map (hostOpts: "acme-finished-${hostOpts.useACMEHost}-.target") acmeVHosts;
+> +      after = map (hostOpts: "acme-selfsigned-${hostOpts.useACMEHost}.service") acmeVHosts;
+> +      before = map (hostOpts: "acme-${hostOpts.useACMEHost}.service") acmeVHosts;
 
-Thanks for the update @Infinisil ! I never thought of using `inherit (function call) resultValues` before.
-
-I don't quite follow what is happening on this line though. Comparing the diff, am I correct in saying that the attrs in both inheritableModule + certOpts are being recursively merged? No objections to this, it's a much cleaner solution to what I was doing.
+:+1: this is the right way to depend on acme for a web server
