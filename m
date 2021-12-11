@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3.pkgs.bidict: fetch source from git, not PyPI
-Date: Sat, 11 Dec 2021 14:05:06 +0000
-Message-ID: <150251.patch.40b1f8eabf6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3.pkgs.billiard: fetch source from git, not PyPI
+Date: Sat, 11 Dec 2021 14:05:07 +0000
+Message-ID: <150251.patch.b98fe48a16c2@nixpkgs.nixlore.dev>
 In-Reply-To: <150251@nixpkgs.nixlore.dev>
 References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/40b1f8eabf6f235f0b52e8d65fb560f0d2fc1a2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/b98fe48a16c235412e523a4214a8e393aa28ff58
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Uploads to PyPI often do not include tests or documentation.
 ---
- pkgs/development/python-modules/bidict/default.nix | 10 ++++++----
+ pkgs/development/python-modules/billiard/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bidict/default.nix b/pkgs/development/python-modules/bidict/default.nix
-index 4b5ebc912b24..9e3729b990a4 100644
---- a/pkgs/development/python-modules/bidict/default.nix
-+++ b/pkgs/development/python-modules/bidict/default.nix
+diff --git a/pkgs/development/python-modules/billiard/default.nix b/pkgs/development/python-modules/billiard/default.nix
+index 79aca1e4a99f..02a2860dd371 100644
+--- a/pkgs/development/python-modules/billiard/default.nix
++++ b/pkgs/development/python-modules/billiard/default.nix
 @@ -1,6 +1,6 @@
  { lib
  , buildPythonPackage
 -, fetchPypi
 +, fetchFromGitHub
- , sphinx
- , hypothesis
- , py
-@@ -17,9 +17,11 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.7";
+ , isPyPy
+ , pytestCheckHook
+ , case
+@@ -12,9 +12,11 @@ buildPythonPackage rec {
+   version = "3.6.4.0";
+   disabled = isPyPy;
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "sha256-QshP++b43omK9gc7S+nqfM7c1400dKqETFTknVoHn28=";
+-    sha256 = "0ismj2p8c66ykpss94rs0bfra5agxxmljz8r3gaq79r8valfb799";
 +  src = fetchFromGitHub {
-+     owner = "jab";
-+     repo = "bidict";
-+     rev = "v0.21.4";
-+     sha256 = "1hh40q05k0bh2kp8shsa47hka1bp982np5zldswvqhrhwv4whgi1";
++     owner = "celery";
++     repo = "billiard";
++     rev = "v3.6.4.0";
++     sha256 = "1wg9sg8kcvhhqliq5dpgslcfw4xah67yjnrrz69lmk70lc32jkib";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [
