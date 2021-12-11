@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ipfs:_0.10.0_=E2=86=92_0.11.0?=
-Date: Sat, 11 Dec 2021 17:04:25 +0000
-Message-ID: <150072.c991713278@nixpkgs.nixlore.dev>
-In-Reply-To: <150072@nixpkgs.nixlore.dev>
-References: <150072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbonsai: 1.2.1 -> 1.3.1
+Date: Sat, 11 Dec 2021 17:05:00 +0000
+Message-ID: <150260.c991713465@nixpkgs.nixlore.dev>
+In-Reply-To: <150260@nixpkgs.nixlore.dev>
+References: <150260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150072#issuecomment-991713278
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150260#issuecomment-991713465
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Leaving `ipfshttpclient` running "vulnerable"** ipfs isn't very satisfactory. Is there no updated version of it? We're probably not the only people having this problem...
-
-** however you want to interpret the release notes vague warnings
+Does that mean it’s not a valid reason to update?
