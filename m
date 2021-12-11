@@ -1,23 +1,17 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flannel: 0.13.0 -> 0.15.1
-Date: Sat, 11 Dec 2021 13:51:20 +0000
-Message-ID: <149437.c991651177@nixpkgs.nixlore.dev>
-In-Reply-To: <149437@nixpkgs.nixlore.dev>
-References: <149437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Surge-XT: unstable-2021-11-07 -> unstable-2021-12-11
+Date: Sat, 11 Dec 2021 14:40:22 +0000
+Message-ID: <149487.c991666987@nixpkgs.nixlore.dev>
+In-Reply-To: <149487@nixpkgs.nixlore.dev>
+References: <149487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149437#issuecomment-991651177
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149487#issuecomment-991666987
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can see the same test failure on a previous PR. https://github.com/NixOS/nixpkgs/pull/149303
+> Shall I remove the standalone from the pkg?
 
-This call never finishes in either of the RBAC tests on x86-64_linux:
-
-```
-waiting for success: kubectl exec -ti kubectl -- kubectl get pods
-```
-
-Interestingly, I can not find such failures in Hydra.
+This does not seem to be a regression, so I'll let you decide, as a maintainer. Actually I don't know what surge is, so I can't tell what is best :)
