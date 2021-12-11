@@ -1,13 +1,13 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Surge-XT: unstable-2021-11-07 -> unstable-2021-12-11
-Date: Sat, 11 Dec 2021 21:26:24 +0000
-Message-ID: <149487.rc767195324@nixpkgs.nixlore.dev>
+Date: Sat, 11 Dec 2021 21:46:35 +0000
+Message-ID: <149487.rc767196836@nixpkgs.nixlore.dev>
 In-Reply-To: <149487.rc767193251@nixpkgs.nixlore.dev>
 References: <149487@nixpkgs.nixlore.dev> <149487.rc767193251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149487#discussion_r767195324
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149487#discussion_r767196836
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -      sha256 = "sha256-jwWDB0XXaKkHJDNOSnhV4tDd+2lt61Qp8gFwXDuY63c=";
 > +      rev = "5106d9d77b892c22afcb9379c13982f270429e2e";
 
-Sorry, I don't understand, please explain.
+https://github.com/NixOS/nixpkgs/blob/089ccb451a3cd8b141999c56edf8807095d57f7f/pkgs/applications/audio/surge-XT/default.nix#L20
+
+needs to be bumped to `2021-12-11`
