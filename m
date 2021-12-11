@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3.pkgs.bluepy: fetch source from git, not PyPI
-Date: Sat, 11 Dec 2021 14:05:19 +0000
-Message-ID: <150251.patch.133080ddd135@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3.pkgs.bottleneck: fetch source from git, not PyPI
+Date: Sat, 11 Dec 2021 14:05:20 +0000
+Message-ID: <150251.patch.bcd3c4c4e449@nixpkgs.nixlore.dev>
 In-Reply-To: <150251@nixpkgs.nixlore.dev>
 References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/133080ddd1352a221eb82c55d83e540100353ea5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/bcd3c4c4e449b34b3952c3a81ee271815cccdd42
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Uploads to PyPI often do not include tests or documentation.
 ---
- pkgs/development/python-modules/bluepy/default.nix | 10 ++++++----
+ pkgs/development/python-modules/bottleneck/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluepy/default.nix b/pkgs/development/python-modules/bluepy/default.nix
-index 11930050ba34..20c67409f94c 100644
---- a/pkgs/development/python-modules/bluepy/default.nix
-+++ b/pkgs/development/python-modules/bluepy/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , pkg-config
- , glib
- }:
+diff --git a/pkgs/development/python-modules/bottleneck/default.nix b/pkgs/development/python-modules/bottleneck/default.nix
+index f7e7dc7c390c..3c8b4d1f28da 100644
+--- a/pkgs/development/python-modules/bottleneck/default.nix
++++ b/pkgs/development/python-modules/bottleneck/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi
++{ lib, buildPythonPackage, fetchFromGitHub
+ , nose
+ , numpy
+ , pytest
 @@ -9,9 +9,11 @@ buildPythonPackage rec {
-   pname = "bluepy";
-   version = "1.3.0";
+   pname = "Bottleneck";
+   version = "1.3.2";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "1v0wjy1rz0rbwghr1z3xhdm06lqn9iig6vr5j2wmymh3w6pysw9a";
+-    sha256 = "20179f0b66359792ea283b69aa16366419132f3b6cf3adadc0c48e2e8118e573";
 +  src = fetchFromGitHub {
-+     owner = "IanHarvey";
-+     repo = "bluepy";
-+     rev = "v/1.3.0";
-+     sha256 = "0rlzq4rj929m8rn0391fpc4awpr2z1l4hv5wmba3vg610wzi8ak4";
++     owner = "pydata";
++     repo = "bottleneck";
++     rev = "v1.3.2";
++     sha256 = "0avm1j9x4d2xl1kyncmn199fnf3cxbiwldmdqll72xzjwm7p7r1b";
    };
  
-   buildInputs = [ glib ];
+   propagatedBuildInputs = [ numpy ];
