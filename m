@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-izone: 1.1.6 -> 1.1.8
-Date: Sat, 11 Dec 2021 19:47:53 +0000
-Message-ID: <148522.merged.1639252073@nixpkgs.nixlore.dev>
-In-Reply-To: <148522@nixpkgs.nixlore.dev>
-References: <148522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-runner: 2.284.0 -> 2.285.1
+Date: Sat, 11 Dec 2021 20:09:15 +0000
+Message-ID: <148342.r829560195@nixpkgs.nixlore.dev>
+In-Reply-To: <148342@nixpkgs.nixlore.dev>
+References: <148342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148522
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148342#pullrequestreview-829560195
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51b266c79720484c4c740f5f63692ff4381aaf78.
+Approved.
+
+Still works on aarch64-linux
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
