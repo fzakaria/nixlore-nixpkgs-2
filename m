@@ -1,25 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introduce `types.optionType` and use it for `freeformType`
-Date: Sat, 11 Dec 2021 16:10:49 +0000
-Message-ID: <149689.rc767168737@nixpkgs.nixlore.dev>
-In-Reply-To: <149689.patch.023fa7b9239e@nixpkgs.nixlore.dev>
-References: <149689@nixpkgs.nixlore.dev> <149689.patch.023fa7b9239e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signald: 0.14.1 -> 0.15.0
+Date: Sat, 11 Dec 2021 16:11:39 +0000
+Message-ID: <149955.c991697261@nixpkgs.nixlore.dev>
+In-Reply-To: <149955@nixpkgs.nixlore.dev>
+References: <149955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149689#discussion_r767168737
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149955#issuecomment-991697261
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -151,7 +151,7 @@ rec {
->  
->            _module.freeformType = mkOption {
->              # Disallow merging for now, but could be implemented nicely with a `types.optionType`
-
-```suggestion
-            # Disallow merging for now, but could be implemented nicely with a `types.optionType`
-```
-
-Isn't this implemented now?
+This is interesting. I did not know this was in nixpkgs. I have this package in my nur-packages where I am using grade2nix: https://github.com/Mic92/nur-packages/blob/master/pkgs/signald/default.nix
