@@ -1,19 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] github-runner: 2.284.0 -> 2.285.1
-Date: Sat, 11 Dec 2021 20:09:15 +0000
-Message-ID: <148342.r829560195@nixpkgs.nixlore.dev>
-In-Reply-To: <148342@nixpkgs.nixlore.dev>
-References: <148342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-with-system-extensions: WIP
+Date: Sat, 11 Dec 2021 21:35:26 +0000
+Message-ID: <148235.c991790982@nixpkgs.nixlore.dev>
+In-Reply-To: <148235@nixpkgs.nixlore.dev>
+References: <148235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148342#pullrequestreview-829560195
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148235#issuecomment-991790982
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Still works on aarch64-linux
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+While I like the idea I'm not sure if we should do this as long as you can easily download extensions from the website / use extensionsFromVscodeMarketplace and declaratively use them. Of course some users don't want to configure everything declaratively but I think this is a drawback you sometimes need to make with nix.
