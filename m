@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtwayland: declare proper `app_id` for wrapped executables
-Date: Sat, 11 Dec 2021 15:12:40 +0000
-Message-ID: <150262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtwayland: declare proper `app_id` for wrapped executables
+Date: Sat, 11 Dec 2021 15:12:41 +0000
+Message-ID: <150262.patch.b3823a35e557@nixpkgs.nixlore.dev>
+In-Reply-To: <150262@nixpkgs.nixlore.dev>
+References: <150262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150262/commits/b3823a35e5579e5d1a051f6011bc86ea0e754b50
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 Since NixOS 21.11 it seems as if QT uses Wayland if possible[1].
 However, my `pinentry-qt` flavor stopped floating because it's now
@@ -25,7 +24,7 @@ that `pinentry` is missing an `app_id` to match:
     ""
 
 This is because `QWaylandWindow::initWindow()` uses the application's
-`baseName` to determine the app id. Unfortunately the `baseName`
+`baseName` to determine the app window. Unfortunately the `baseName`
 drops all chars of the filename after the first dot[2]. This means that
 every wrapped Nix package (i.e. `pkgs.foo` with `$out/bin/.foo-wrapped`)
 will have an empty-string as baseName because the first character of the
@@ -50,31 +49,66 @@ I decided to file a bug-report against upstream[4].
 [2] https://doc.qt.io/qt-5/qfileinfo.html#baseName
 [3] https://man.archlinux.org/man/sway.5.en
 [4] https://bugreports.qt.io/browse/QTBUG-99137
-
-__Note:__ I really don't want to decide this on my own, but since it's technically a bugfix, I'd like to raise the question whether it's suitable for a backport (in case it's sufficiently reviewed & tested first).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150262
-base-commit: 2905208a62ac5c41563d5779a9b74da21e279e4b
+ .../qt-5/modules/qtwayland-app_id.patch       | 36 +++++++++++++++++++
+ .../libraries/qt-5/modules/qtwayland.nix      |  6 ++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtwayland-app_id.patch
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwayland-app_id.patch b/pkgs/development/libraries/qt-5/modules/qtwayland-app_id.patch
+new file mode 100644
+index 000000000000..24d081aa602b
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/modules/qtwayland-app_id.patch
+@@ -0,0 +1,36 @@
++Ensure that the correct `app_id` for Wayland is set. The upstream implementation
++uses `QFileInfo::baseName()`[1] which strips everything away after the first dot.
++This means that `.foo-wrapped` has an empty `app_id` because `baseName` returns
++an empty string in this case.
++
++The patch basically checks whether the program has the form `.foo-wrapped` (i.e. got
++wrapped by `makeWrapper`) and if that's the case, `foo` will be the correct `app_id`.
++
++[1] https://doc.qt.io/qt-5/qfileinfo.html#baseName
++
++diff --git a/src/client/qwaylandwindow.cpp b/src/client/qwaylandwindow.cpp
++index ba881cb..b3fd031 100644
++--- a/src/client/qwaylandwindow.cpp
+++++ b/src/client/qwaylandwindow.cpp
++@@ -167,7 +167,20 @@ void QWaylandWindow::initWindow()
++                                                                                  Qt::SkipEmptyParts);
++ 
++                 if (domainName.isEmpty()) {
++-                    mShellSurface->setAppId(fi.baseName());
+++                    auto baseName = fi.baseName();
+++                    if (baseName.isEmpty()) {
+++                        auto fileName = fi.fileName();
+++                        if (fileName.endsWith("-wrapped") && fileName.startsWith(".")) {
+++                            do {
+++                                auto len = fileName.length();
+++                                fileName = fileName.right(len - 1);
+++                                fileName = fileName.left(len - 9);
+++                            } while (fileName.endsWith("-wrapped") && fileName.startsWith("."));
+++                            mShellSurface->setAppId(fileName);
+++                        }
+++                    } else {
+++                        mShellSurface->setAppId(baseName);
+++                    }
++                 } else {
++                     QString appId;
++                     for (int i = 0; i < domainName.count(); ++i)
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwayland.nix b/pkgs/development/libraries/qt-5/modules/qtwayland.nix
+index 1bd1adedaf04..edb15b0b48b1 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwayland.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwayland.nix
+@@ -6,4 +6,10 @@ qtModule {
+   buildInputs = [ wayland ];
+   nativeBuildInputs = [ pkg-config ];
+   outputs = [ "out" "dev" "bin" ];
++  patches = [
++    # NixOS-specific, ensure that app_id is correctly determined for
++    # wrapped executables from `wrapQtAppsHook` (see comment in patch for further
++    # context).
++    ./qtwayland-app_id.patch
++  ];
+ }
