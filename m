@@ -1,26 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socat: fix darwin build by adding missing feature check
-Date: Sat, 11 Dec 2021 15:12:57 +0000
-Message-ID: <150108.rc767163755@nixpkgs.nixlore.dev>
-In-Reply-To: <150108.patch.f720cf68d09b@nixpkgs.nixlore.dev>
-References: <150108@nixpkgs.nixlore.dev> <150108.patch.f720cf68d09b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brillo: 1.4.9 -> 1.4.10
+Date: Sat, 11 Dec 2021 15:13:40 +0000
+Message-ID: <150256.merged.1639235620@nixpkgs.nixlore.dev>
+In-Reply-To: <150256@nixpkgs.nixlore.dev>
+References: <150256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150108#discussion_r767163755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150256
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/socat/default.nix b/pkgs/tools/networking/socat/default.nix
-> @@ -16,6 +16,13 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-ZpCp+ZkEV7UFCXonK78sv0zDVXYXb3ZkbjUksOkcF2M=";
->    };
->  
-> +  patches = [
-> +    # This adds missing feature checks for TCP_INFO, a Linux feature
-> +    #
-> +    # Discussed in https://github.com/Homebrew/homebrew-core/pull/88595
-> +    ./socat-fix-feature-check-tcpinfo.patch
-
-Is this not used in Linux though?
+Merged into master as 444503997b1d573e53e06aa2363a558c80d48b1b.
