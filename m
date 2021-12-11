@@ -1,32 +1,40 @@
 From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] grass: Add missing feature flags
-Date: Sat, 11 Dec 2021 18:36:30 +0000
-Message-ID: <150286.patch.a0cdf4d14fdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] grass: wrap grass with wrapGAppsHook
+Date: Sat, 11 Dec 2021 18:36:31 +0000
+Message-ID: <150286.patch.5c7230dae32b@nixpkgs.nixlore.dev>
 In-Reply-To: <150286@nixpkgs.nixlore.dev>
 References: <150286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150286/commits/a0cdf4d14fdc39a986e9bd583d9185eae790b3d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150286/commits/5c7230dae32ba74ea4afc640bddf898822234404
 X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/gis/grass/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/gis/grass/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
-index 6b33dc073f1e..87f5686d019c 100644
+index 87f5686d019c..7ba2dc5c8ff4 100644
 --- a/pkgs/applications/gis/grass/default.nix
 +++ b/pkgs/applications/gis/grass/default.nix
-@@ -48,6 +48,9 @@ stdenv.mkDerivation rec {
-     "--with-mysql-libs=${libmysqlclient}/lib/mysql"
-     "--with-blas"
-     "--with-liblas=${libLAS}/bin/liblas-config"
-+    "--with-zstd"
-+    "--with-fftw"
-+    "--with-pthread"
-   ];
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, flex, bison, pkg-config, zlib, libtiff, libpng, fftw
+ , cairo, readline, ffmpeg, makeWrapper, wxGTK30, netcdf, blas
+ , proj, gdal, geos, sqlite, postgresql, libmysqlclient, python3Packages, libLAS, proj-datumgrid
+-, zstd, pdal
++, zstd, pdal, wrapGAppsHook
+ }:
  
-   # Otherwise a very confusing "Can't load GDAL library" error
+ stdenv.mkDerivation rec {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ flex bison zlib proj gdal libtiff libpng fftw sqlite cairo
+   readline ffmpeg makeWrapper wxGTK30 netcdf geos postgresql libmysqlclient blas
+-  libLAS proj-datumgrid zstd pdal ]
++  libLAS proj-datumgrid zstd pdal wrapGAppsHook ]
+     ++ (with python3Packages; [ python python-dateutil wxPython_4_1 numpy ]);
+ 
+   # On Darwin the installer tries to symlink the help files into a system
