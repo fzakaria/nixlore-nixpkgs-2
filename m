@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysqltuner: 1.7.21 -> 1.8.3
-Date: Fri, 10 Dec 2021 07:53:45 +0000
-Message-ID: <144477.merged.1639122825@nixpkgs.nixlore.dev>
-In-Reply-To: <144477@nixpkgs.nixlore.dev>
-References: <144477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Package the (Pop!_OS) COSMIC Desktop Environment
+Date: Sat, 11 Dec 2021 02:42:02 +0000
+Message-ID: <144411.c991417630@nixpkgs.nixlore.dev>
+In-Reply-To: <144411@nixpkgs.nixlore.dev>
+References: <144411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144477
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144411#issuecomment-991417630
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54248e4fa5db76194b8a6560109f1d4b8eb20660.
+Sorry about the pings everyone, I rebased from `nixos-21.05` to `nixos-unstable`
