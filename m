@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next 2021-12-03
-Date: Sat, 11 Dec 2021 17:32:17 +0000
-Message-ID: <148396.c991722452@nixpkgs.nixlore.dev>
-In-Reply-To: <148396@nixpkgs.nixlore.dev>
-References: <148396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-runner: 2.284.0 -> 2.285.1
+Date: Sat, 11 Dec 2021 17:44:06 +0000
+Message-ID: <148342.c991726054@nixpkgs.nixlore.dev>
+In-Reply-To: <148342@nixpkgs.nixlore.dev>
+References: <148342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148396#issuecomment-991722452
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148342#issuecomment-991726054
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada: the changes causing the upgrade most likely come from PR #126411
+Meanwhile, v2.285.1 has been released: https://github.com/actions/runner/releases/tag/v2.285.1
