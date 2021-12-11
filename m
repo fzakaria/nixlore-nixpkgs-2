@@ -1,52 +1,87 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Improvements to qgis and grass packaging, introduce qgis-ltr derivation
-Date: Sat, 11 Dec 2021 18:36:27 +0000
-Message-ID: <150286@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] grass: 7.6.1 -> 7.8.6
+Date: Sat, 11 Dec 2021 18:36:28 +0000
+Message-ID: <150286.patch.24696cec16cb@nixpkgs.nixlore.dev>
+In-Reply-To: <150286@nixpkgs.nixlore.dev>
+References: <150286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150286/commits/24696cec16cbc01ed1bfd76a184de447e96b97ea
 X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This patch fixes some various issues with grass and qgis packaging.
-
-* Upgrade grass to 7.8.6
-* Upgrade grass build to use python3 (#148779)
-* Add some missing feature flags to grass to enable some more algorithms.
-* Add pdal dependency to grass to allow lidar point cloud processing.
-
-* Fix the QGIS grass support
-* Enable the 3D view in QGIS
-*  Add qgis-ltr version and bump the main derivation to 3.22.1.
-
-cc @lsix
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150286
-base-commit: 4008eeddbc4de1de4b040f203af627ac24c0aa0d
+ pkgs/applications/gis/grass/default.nix | 27 +++++++++++++------------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+index 09c1fddbda21..842772ed31b8 100644
+--- a/pkgs/applications/gis/grass/default.nix
++++ b/pkgs/applications/gis/grass/default.nix
+@@ -1,24 +1,25 @@
+ { lib, stdenv, fetchFromGitHub, flex, bison, pkg-config, zlib, libtiff, libpng, fftw
+-, cairo, readline, ffmpeg_3, makeWrapper, wxGTK30, netcdf, blas
+-, proj, gdal, geos, sqlite, postgresql, libmysqlclient, python2Packages, libLAS, proj-datumgrid
++, cairo, readline, ffmpeg, makeWrapper, wxGTK30, netcdf, blas
++, proj, gdal, geos, sqlite, postgresql, libmysqlclient, python3Packages, libLAS, proj-datumgrid
++, zstd
+ }:
+ 
+ stdenv.mkDerivation rec {
+   name = "grass";
+-  version = "7.6.1";
++  version = "7.8.6";
+ 
+   src = with lib; fetchFromGitHub {
+     owner = "OSGeo";
+     repo = "grass";
+-    rev = "${name}_${replaceStrings ["."] ["_"] version}";
+-    sha256 = "1amjk9rz7vw5ha7nyl5j2bfwj5if9w62nlwx5qbp1x7spldimlll";
++    rev = version;
++    sha256 = "sha256-zvZqFWuxNyA+hu+NMiRbQVdzzrQPsZrdGdfVB17+SbM=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ flex bison zlib proj gdal libtiff libpng fftw sqlite cairo proj
+-  readline ffmpeg_3 makeWrapper wxGTK30 netcdf geos postgresql libmysqlclient blas
+-  libLAS proj-datumgrid ]
+-    ++ (with python2Packages; [ python python-dateutil wxPython30 numpy ]);
++  buildInputs = [ flex bison zlib proj gdal libtiff libpng fftw sqlite cairo
++  readline ffmpeg makeWrapper wxGTK30 netcdf geos postgresql libmysqlclient blas
++  libLAS proj-datumgrid zstd ]
++    ++ (with python3Packages; [ python python-dateutil wxPython_4_1 numpy ]);
+ 
+   # On Darwin the installer tries to symlink the help files into a system
+   # directory
+@@ -62,6 +63,7 @@ stdenv.mkDerivation rec {
+       scripts/g.extension.all/g.extension.all.py \
+       scripts/r.drain/r.drain.py \
+       scripts/r.pack/r.pack.py \
++      scripts/r.import/r.import.py \
+       scripts/r.tileset/r.tileset.py \
+       scripts/r.unpack/r.unpack.py \
+       scripts/v.clip/v.clip.py \
+@@ -79,18 +81,17 @@ stdenv.mkDerivation rec {
+       temporal/t.rast.algebra/t.rast.algebra.py \
+       temporal/t.rast3d.algebra/t.rast3d.algebra.py \
+       temporal/t.vect.algebra/t.vect.algebra.py \
++      temporal/t.downgrade/t.downgrade.py \
+       temporal/t.select/t.select.py
+     for d in gui lib scripts temporal tools; do
+       patchShebangs $d
+     done
+   '';
+ 
+-  NIX_CFLAGS_COMPILE = "-DACCEPT_USE_OF_DEPRECATED_PROJ_API_H=1";
+-
+   postInstall = ''
+-    wrapProgram $out/bin/grass76 \
++    wrapProgram $out/bin/grass78 \
+     --set PYTHONPATH $PYTHONPATH \
+-    --set GRASS_PYTHON ${python2Packages.python}/bin/${python2Packages.python.executable} \
++    --set GRASS_PYTHON ${python3Packages.python}/bin/${python3Packages.python.executable} \
+     --suffix LD_LIBRARY_PATH ':' '${gdal}/lib'
+     ln -s $out/grass*/lib $out/lib
+     ln -s $out/grass*/include $out/include
