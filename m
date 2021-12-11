@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ckbcomp: 1.205 -> 1.207
-Date: Sat, 11 Dec 2021 21:11:21 +0000
-Message-ID: <150307.patch.0389eb962664@nixpkgs.nixlore.dev>
-In-Reply-To: <150307@nixpkgs.nixlore.dev>
-References: <150307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metabase: 0.38.0 -> 0.41.4
+Date: Sat, 11 Dec 2021 21:21:47 +0000
+Message-ID: <150151.c991787736@nixpkgs.nixlore.dev>
+In-Reply-To: <150151@nixpkgs.nixlore.dev>
+References: <150151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150307/commits/0389eb9626643381dabca69df3da41a15a083a85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150151#issuecomment-991787736
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/ckbcomp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We could, albeit it's worth noting that Metabase releases seem to have about a year of support, which means that Metabase 0.38 released Feb 17, 2021 would have its support end before NixOS 21.11 support ends.
 
-diff --git a/pkgs/tools/X11/ckbcomp/default.nix b/pkgs/tools/X11/ckbcomp/default.nix
-index 06f87f0a7ae7..c7bf1c45b11e 100644
---- a/pkgs/tools/X11/ckbcomp/default.nix
-+++ b/pkgs/tools/X11/ckbcomp/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ckbcomp";
--  version = "1.205";
-+  version = "1.207";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
-     repo = "console-setup";
-     rev = version;
--    sha256 = "sha256-agE+Bspw1JL1R1HvNeWW4xr2m0+H83f/9jk6EjQwxWk=";
-+    sha256 = "sha256-pT9dA2sRTozVAYA8VKPlL+AU8r9FABHXp6Pbqa8aSTo=";
-   };
- 
-   buildInputs = [ perl ];
+In a similar scenario, GitLab 14 was backported to stable (#128964), despite having a lot of potentially breaking changes: https://about.gitlab.com/releases/2021/06/22/gitlab-14-0-released/#release-removals (including one large one - dependency on non-default PostgreSQL version).
+
+In this case, the breaking changes are pretty much just IE11 incompatibility.
