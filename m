@@ -1,35 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipgrab: 3.9.6 -> 3.9.7
-Date: Sat, 11 Dec 2021 14:01:06 +0000
-Message-ID: <150250.patch.19c175281f70@nixpkgs.nixlore.dev>
-In-Reply-To: <150250@nixpkgs.nixlore.dev>
-References: <150250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: Fix the OpenPGP test which broke with pgpdump 0.34
+Date: Sat, 11 Dec 2021 14:01:52 +0000
+Message-ID: <150243.c991654456@nixpkgs.nixlore.dev>
+In-Reply-To: <150243@nixpkgs.nixlore.dev>
+References: <150243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150250/commits/19c175281f70e793c13a5580b01429446bc778ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150243#issuecomment-991654456
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/clipgrab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 150243` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/clipgrab/default.nix b/pkgs/applications/video/clipgrab/default.nix
-index 5d331d1b4a69..287557d6f53e 100644
---- a/pkgs/applications/video/clipgrab/default.nix
-+++ b/pkgs/applications/video/clipgrab/default.nix
-@@ -5,10 +5,10 @@
- 
- mkDerivation rec {
-   pname = "clipgrab";
--  version = "3.9.6";
-+  version = "3.9.7";
- 
-   src = fetchurl {
--    sha256 = "sha256-1rQu2Gh9PKSbC0tuQxLwFhzy280z4obpa+eXvDBzDW0=";
-+    sha256 = "sha256-9H8raJd6MyyFICY8WUZQGLJ4teKPJUiQfqbu1HWAVIw=";
-     # The .tar.bz2 "Download" link is a binary blob, the source is the .tar.gz!
-     url = "https://download.clipgrab.org/${pname}-${version}.tar.gz";
-   };
+  2 packages built:
+
+- diffoscope
+- diffoscopeMinimal
+
+Looks good, test passes
