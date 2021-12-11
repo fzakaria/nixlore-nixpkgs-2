@@ -1,16 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.pyjwt: 2.0.1 -> 2.1.0
-Date: Fri, 10 Dec 2021 23:08:11 +0000
-Message-ID: <121891.c991363320@nixpkgs.nixlore.dev>
-In-Reply-To: <121891@nixpkgs.nixlore.dev>
-References: <121891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
+Date: Sat, 11 Dec 2021 00:51:51 +0000
+Message-ID: <121583.rc767063947@nixpkgs.nixlore.dev>
+In-Reply-To: <121583@nixpkgs.nixlore.dev>
+References: <121583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121891#issuecomment-991363320
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#discussion_r767063947
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~This broke NixOps. cc @NixOS/nixops-committers~
-EDIT: never mind, must have been another commit that introduced pyjwt as a new dependency
+> diff --git a/pkgs/misc/vscode-registries/vscode-marketplace/default.nix b/pkgs/misc/vscode-registries/vscode-marketplace/default.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +
+> +let
+> +
+> +  registry-reference-list-fetched = lib.importJSON ./registry-reference-list.json;
+> +
+> +  base = final:
+> +    {
+> +      cacheUrl = "https://vscode.blob.core.windows.net/gallery/index";
+
+Could it be that this url is heavily outdated or needs some parameters as https://vscode.blob.core.windows.net/gallery/index shows a heavily outdated version for e.g. https://marketplace.visualstudio.com/items?itemName=fterrag.vscode-php-cs-fixer ?
