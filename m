@@ -1,81 +1,46 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] zanshin: 0.5.71 -> 21.12.0
-Date: Sat, 11 Dec 2021 02:59:27 +0000
-Message-ID: <150178.patch.d9c5a6b6c29c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] plasma5Packages.kitinerary: fix compile
+Date: Sat, 11 Dec 2021 02:59:28 +0000
+Message-ID: <150178.patch.e8dfc8955cec@nixpkgs.nixlore.dev>
 In-Reply-To: <150178@nixpkgs.nixlore.dev>
 References: <150178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150178/commits/d9c5a6b6c29c2ce58ac325b96e137dcd99f665df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150178/commits/e8dfc8955cec8558b59019059d4fcaba03fcb6ef
 X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/zanshin/default.nix | 30 ++------------------
- 1 file changed, 3 insertions(+), 27 deletions(-)
+ pkgs/applications/kde/kitinerary.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/office/zanshin/default.nix b/pkgs/applications/office/zanshin/default.nix
-index 843e7ec0145e..57947e23baa0 100644
---- a/pkgs/applications/office/zanshin/default.nix
-+++ b/pkgs/applications/office/zanshin/default.nix
-@@ -1,55 +1,31 @@
- { mkDerivation
- , lib
- , fetchurl
--, fetchpatch
- , extra-cmake-modules
--, qtbase
- , boost
- , akonadi-calendar
--, akonadi-notes
--, akonadi-search
--, kidentitymanagement
- , kontactinterface
--, kldap
- , krunner
--, kwallet
--, kcalendarcore
+diff --git a/pkgs/applications/kde/kitinerary.nix b/pkgs/applications/kde/kitinerary.nix
+index cc71307f1acb..f69e705bb2f9 100644
+--- a/pkgs/applications/kde/kitinerary.nix
++++ b/pkgs/applications/kde/kitinerary.nix
+@@ -1,6 +1,5 @@
+-{
+-  mkDerivation, lib, extra-cmake-modules
+-, qtbase, qtdeclarative, ki18n, kmime, kpkpass
++{ mkDerivation, lib, extra-cmake-modules
++, qtdeclarative, ki18n, kmime, kpkpass
+ , poppler, kcontacts, kcalendarcore
+ , shared-mime-info
  }:
- 
- mkDerivation rec {
-   pname = "zanshin";
--  version = "0.5.71";
-+  version = "21.12.0";
- 
-   src = fetchurl {
--    url = "mirror://kde/stable/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0b316ddcd46sawva84x5d8nsp19v66gbm83djrra7fv3k8nkv4xh";
-+    url = "mirror://kde/stable/release-service/${version}/src/zanshin-${version}.tar.xz";
-+    sha256 = "sha256-l8W47tS7q747fkSAH3HJdwPsqjMfCyxzl3xJEeAXeh0=";
-   };
- 
--  patches = [
--    # Build with kontactinterface >= 5.14.42.
--    # Remove after next release.
--    (fetchpatch {
--      url = "https://invent.kde.org/pim/zanshin/-/commit/4850c08998b33b37af99c3312d193b063b3e8174.diff";
--      sha256 = "sha256:0lh0a035alhmws3zyfnkb814drq5cqxvzpwl4g1g5d435gy8k4ps";
--    })
--  ];
--
-   nativeBuildInputs = [
-     extra-cmake-modules
+@@ -16,8 +15,13 @@ mkDerivation {
+     shared-mime-info # for update-mime-database
    ];
- 
    buildInputs = [
--    qtbase
-     boost
-     akonadi-calendar
--    akonadi-notes
--    akonadi-search
--    kidentitymanagement
-     kontactinterface
--    kldap
-     krunner
--    kwallet
--    kcalendarcore
+-    qtbase qtdeclarative ki18n kmime kpkpass poppler
++    qtdeclarative kmime kpkpass poppler
+     kcontacts kcalendarcore
    ];
- 
-   meta = with lib; {
++
++  CXXFLAGS = [
++    "-I${lib.getDev ki18n}/include/KF5"  # Fixes: ki18n_version.h: No such file or directory
++  ];
++
+   outputs = [ "out" "dev" ];
+ }
