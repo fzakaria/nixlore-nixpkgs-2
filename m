@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3.pkgs.datatable: fetch source from git, not PyPI
-Date: Sat, 11 Dec 2021 14:06:17 +0000
-Message-ID: <150251.patch.f1bba49a8b2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3.pkgs.dateutils: fetch source from git, not PyPI
+Date: Sat, 11 Dec 2021 14:06:18 +0000
+Message-ID: <150251.patch.334bf155b0f8@nixpkgs.nixlore.dev>
 In-Reply-To: <150251@nixpkgs.nixlore.dev>
 References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/f1bba49a8b2a8b97c9229d51c4a116a1a939c0a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/334bf155b0f83cb6205bffcd427754e5549a5b62
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Uploads to PyPI often do not include tests or documentation.
 ---
- pkgs/development/python-modules/datatable/default.nix | 10 ++++++----
+ pkgs/development/python-modules/dateutils/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datatable/default.nix b/pkgs/development/python-modules/datatable/default.nix
-index 9008270fc79e..5495d0ba0da7 100644
---- a/pkgs/development/python-modules/datatable/default.nix
-+++ b/pkgs/development/python-modules/datatable/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, buildPythonPackage, fetchPypi, pythonOlder
-+{ stdenv, lib, buildPythonPackage, fetchFromGitHub, pythonOlder
- , pipInstallHook, writeText
- , blessed
- , docutils
-@@ -13,9 +13,11 @@ buildPythonPackage rec {
-   version = "0.11.0";
-   disabled = pythonOlder "3.5";
+diff --git a/pkgs/development/python-modules/dateutils/default.nix b/pkgs/development/python-modules/dateutils/default.nix
+index faa3b1155483..9af93e3c1957 100644
+--- a/pkgs/development/python-modules/dateutils/default.nix
++++ b/pkgs/development/python-modules/dateutils/default.nix
+@@ -1,12 +1,14 @@
+-{ lib, buildPythonPackage, fetchPypi, python-dateutil, pytz }:
++{ lib, buildPythonPackage, fetchFromGitHub, python-dateutil, pytz }:
+ 
+ buildPythonPackage rec {
+   pname = "dateutils";
+   version = "0.6.12";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "19c602711e00f72e9ae296d8fa742d46da037c2d3a2d254bdf68f817a8da76bb";
+-    sha256 = "sha256-A92QvLIVQb1OtLATY35PG1+USIHEbMbktnpgWeNw4/E=";
 +  src = fetchFromGitHub {
-+     owner = "h2oai";
-+     repo = "datatable";
-+     rev = "v0.11.0";
-+     sha256 = "0isf66dahz403y96zph9cs509q1fsfw45ksrknmrfvy8dxq2zpxl";
++     owner = "jmcantrell";
++     repo = "python-dateutils";
++     rev = "v0.6.12";
++     sha256 = "1qa48j7v23c65v8hxpjvi6a8qm08n8pj7g1m992r0qbvnyjx073z";
    };
-   # authors seem to have created their own build system
-   format = "other";
+ 
+   propagatedBuildInputs = [
