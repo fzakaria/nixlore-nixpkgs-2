@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dfordivam" <dfordivam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.tailwindcss: init at 3.0.1
-Date: Sat, 11 Dec 2021 05:41:18 +0000
-Message-ID: <149839.merged.1639201278@nixpkgs.nixlore.dev>
-In-Reply-To: <149839@nixpkgs.nixlore.dev>
-References: <149839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghcjs.vector: Fix evaluation failure
+Date: Sat, 11 Dec 2021 06:15:37 +0000
+Message-ID: <150002.c991476413@nixpkgs.nixlore.dev>
+In-Reply-To: <150002@nixpkgs.nixlore.dev>
+References: <150002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149839
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150002#issuecomment-991476413
+X-GitHub-Login: dfordivam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7101298fb0db7c6d5a327ff53fc280391b99806.
+FYI, this line was deleted here along with the patch -> https://github.com/NixOS/nixpkgs/pull/142689
+But somehow it got added again by a subsequent commit.
+This PR looks good to me
