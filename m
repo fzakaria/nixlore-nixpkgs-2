@@ -1,17 +1,16 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "zfs: unlock for 5.15"
-Date: Sat, 11 Dec 2021 16:26:05 +0000
-Message-ID: <146310.c991701977@nixpkgs.nixlore.dev>
+Date: Sat, 11 Dec 2021 16:36:04 +0000
+Message-ID: <146310.c991704887@nixpkgs.nixlore.dev>
 In-Reply-To: <146310@nixpkgs.nixlore.dev>
 References: <146310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146310#issuecomment-991701977
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146310#issuecomment-991704887
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You win some, you lose some I guess.
-
-This in combination with #147446 means that I woke up the other day to not getting a graphical login screen. Turns out that thanks to 5.14 being EOL I'm now stuck on 5.10, where amdgpu does not yet have any support for my card at all (RDNA2).
+Well. You can just apply https://github.com/Mic92/nixpkgs/commit/b31e0be77366618eab2a3f7a0648ec1786504732
+I used for some weeks now without issues.
