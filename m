@@ -1,38 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "MikiVanousek" <MikiVanousek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 6.22 -> 7.0-rc2, fix mono version
-Date: Sat, 11 Dec 2021 14:51:34 +0000
-Message-ID: <150221.c991670678@nixpkgs.nixlore.dev>
-In-Reply-To: <150221@nixpkgs.nixlore.dev>
-References: <150221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: fix unclean shutdown due to sqlite error
+Date: Sat, 11 Dec 2021 14:55:06 +0000
+Message-ID: <150115.r829538204@nixpkgs.nixlore.dev>
+In-Reply-To: <150115@nixpkgs.nixlore.dev>
+References: <150115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150221#issuecomment-991670678
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150115#pullrequestreview-829538204
+X-GitHub-Login: MikiVanousek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 150221` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  20 packages built:
+It compiles and fixes the error on my machine.
 
-- grapejuice
-- lutris
-- lutris-free
-- lutris-unwrapped
-- pipelight
-- winbox
-- wine-staging (winePackages.stagingFull)
-- wine64Packages.staging
-- wine64Packages.stagingFull
-- wine64Packages.unstable
-- wine64Packages.unstableFull
-- winePackages.staging
-- winePackages.unstable
-- winePackages.unstableFull
-- wineWowPackages.staging
-- wineWowPackages.stagingFull
-- wineWowPackages.unstable
-- wineWowPackages.unstableFull
-- yabridge
-- yabridgectl
+Reviewed-by: MikiVanousek <MikiVanousek@users.noreply.github.com>
