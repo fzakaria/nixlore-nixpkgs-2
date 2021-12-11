@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3.pkgs.click-repl: fetch source from git, not PyPI
-Date: Sat, 11 Dec 2021 14:05:41 +0000
-Message-ID: <150251.patch.2eb287c7bcd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3.pkgs.click-spinner: fetch source from git, not PyPI
+Date: Sat, 11 Dec 2021 14:05:42 +0000
+Message-ID: <150251.patch.5833969b7fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <150251@nixpkgs.nixlore.dev>
 References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/2eb287c7bcd20559a3cd1a88257ac919e24b2050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/5833969b7fb41beb966f22433af89d23538ed035
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Uploads to PyPI often do not include tests or documentation.
 ---
- pkgs/development/python-modules/click-repl/default.nix | 10 ++++++----
+ .../python-modules/click-spinner/default.nix           | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/click-repl/default.nix b/pkgs/development/python-modules/click-repl/default.nix
-index 84665ecb0950..fb16cb7ccb1c 100644
---- a/pkgs/development/python-modules/click-repl/default.nix
-+++ b/pkgs/development/python-modules/click-repl/default.nix
-@@ -1,12 +1,14 @@
--{ lib, buildPythonPackage, fetchPypi, click, prompt-toolkit }:
-+{ lib, buildPythonPackage, fetchFromGitHub, click, prompt-toolkit }:
- 
- buildPythonPackage rec {
-   pname = "click-repl";
-   version = "0.2.0";
+diff --git a/pkgs/development/python-modules/click-spinner/default.nix b/pkgs/development/python-modules/click-spinner/default.nix
+index e0d862ab1310..c600f1ea8b59 100644
+--- a/pkgs/development/python-modules/click-spinner/default.nix
++++ b/pkgs/development/python-modules/click-spinner/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , click
+ , six
+ , pytestCheckHook
+@@ -10,9 +10,11 @@ buildPythonPackage rec {
+   pname = "click-spinner";
+   version = "0.1.10";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "cd12f68d745bf6151210790540b4cb064c7b13e571bc64b6957d98d120dacfd8";
+-    sha256 = "h+rPnXKYlzol12Fe9X1Hgq6/kTpTK7pLKKN+Nm6XXa8=";
 +  src = fetchFromGitHub {
 +     owner = "click-contrib";
-+     repo = "click-repl";
-+     rev = "0.2.0";
-+     sha256 = "16ybsnwlj2jlqcfxflky8jz7i3nhrd3f6mvkpgs95618l8lx994i";
++     repo = "click-spinner";
++     rev = "v0.1.10";
++     sha256 = "1b8fm9c0zldx0q0br8vqmrln3bk4by4q8lqjmvgih51x83lcd42y";
    };
  
-   propagatedBuildInputs = [ click prompt-toolkit ];
+   checkInputs = [
