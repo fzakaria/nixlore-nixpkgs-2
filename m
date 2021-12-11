@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3.pkgs.bsdiff4: fetch source from git, not PyPI
-Date: Sat, 11 Dec 2021 14:05:26 +0000
-Message-ID: <150251.patch.0f4c5c1e33b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3.pkgs.bson: fetch source from git, not PyPI
+Date: Sat, 11 Dec 2021 14:05:27 +0000
+Message-ID: <150251.patch.9768a66ddfd8@nixpkgs.nixlore.dev>
 In-Reply-To: <150251@nixpkgs.nixlore.dev>
 References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/0f4c5c1e33b1e6d769d5506b320ff3e5d3cb2900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/9768a66ddfd8d97fe1bc01c3b74a0efff7400769
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Uploads to PyPI often do not include tests or documentation.
 ---
- pkgs/development/python-modules/bsdiff4/default.nix | 10 ++++++----
+ pkgs/development/python-modules/bson/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bsdiff4/default.nix b/pkgs/development/python-modules/bsdiff4/default.nix
-index cbc75ef2843f..a661d61504a5 100644
---- a/pkgs/development/python-modules/bsdiff4/default.nix
-+++ b/pkgs/development/python-modules/bsdiff4/default.nix
-@@ -1,15 +1,17 @@
+diff --git a/pkgs/development/python-modules/bson/default.nix b/pkgs/development/python-modules/bson/default.nix
+index ca78b0806f0d..6fb740257099 100644
+--- a/pkgs/development/python-modules/bson/default.nix
++++ b/pkgs/development/python-modules/bson/default.nix
+@@ -1,6 +1,6 @@
  { lib
  , buildPythonPackage
 -, fetchPypi
 +, fetchFromGitHub
+ , python-dateutil
+ , six
  }:
- 
- buildPythonPackage rec {
-   pname = "bsdiff4";
-   version = "1.2.1";
+@@ -9,9 +9,11 @@ buildPythonPackage rec {
+   pname = "bson";
+   version = "0.5.10";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "87cffc7522effdda03fd1564b212ad2279c0af50d16c3e65776f80acb6705d4b";
+-    sha256 = "14355m3dchz446fl54ym78bn4wi20hddx1614f8rl4sin0m1nlfn";
 +  src = fetchFromGitHub {
-+     owner = "ilanschnell";
-+     repo = "bsdiff4";
-+     rev = "1.2.1";
-+     sha256 = "0can34y5gmmi2c5bifyvj8a838gqdllpq1hdcb4h4d31r2q1gzgd";
++     owner = "py-bson";
++     repo = "bson";
++     rev = "0.5.10";
++     sha256 = "1vpy4rsvm3hhawvbg9rbw4j36ck8qylkhm8cjy0q6imvinkd2als";
    };
  
-   checkPhase = ''
+   propagatedBuildInputs = [
