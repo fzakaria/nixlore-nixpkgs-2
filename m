@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chicken: 5.2.0 -> 5.3.0
-Date: Sat, 11 Dec 2021 18:30:46 +0000
-Message-ID: <150263.merged.1639247446@nixpkgs.nixlore.dev>
-In-Reply-To: <150263@nixpkgs.nixlore.dev>
-References: <150263@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ipfs:_0.10.0_=E2=86=92_0.11.0?=
+Date: Sat, 11 Dec 2021 18:30:58 +0000
+Message-ID: <150072.c991740639@nixpkgs.nixlore.dev>
+In-Reply-To: <150072@nixpkgs.nixlore.dev>
+References: <150072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150263
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150072#issuecomment-991740639
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34a06d61886de21c03a97da1748036cd9bd1d54c.
+`ipfshttpclient` breaks frequently when updating IPFS but is unfortunately not that well maintained. PubSub is an experimental feature in IPFS. Until a proper fix exists in `ipfshttpclient` I think the best thing to do is to just disable that test.
