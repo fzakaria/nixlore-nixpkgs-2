@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmic: 2.9.8 -> 2.9.9
-Date: Sat, 11 Dec 2021 00:03:24 +0000
-Message-ID: <150158.patch.98b1e200e274@nixpkgs.nixlore.dev>
-In-Reply-To: <150158@nixpkgs.nixlore.dev>
-References: <150158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: define used hook variables
+Date: Sat, 11 Dec 2021 00:17:41 +0000
+Message-ID: <150080.c991387909@nixpkgs.nixlore.dev>
+In-Reply-To: <150080@nixpkgs.nixlore.dev>
+References: <150080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150158/commits/98b1e200e274c964b79ad50271c60eb9005b3e3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150080#issuecomment-991387909
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/gmic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I see. The manual [says](https://www.gnu.org/software/bash/manual/html_node/Arrays.html) “An array variable is considered set if a subscript has been assigned a value”, which implies an empty array is not considered set. There was a [change](https://git.savannah.gnu.org/cgit/bash.git/tree/CHANGES?h=bash-4.4#n62) in Bash 4.4 such that `${a[@]}` no longer trips `set -u`, but I guess that doesn’t apply to indirect references.
 
-diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
-index d12a213a31e5..e43370aef908 100644
---- a/pkgs/tools/graphics/gmic/default.nix
-+++ b/pkgs/tools/graphics/gmic/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gmic";
--  version = "2.9.8";
-+  version = "2.9.9";
- 
-   outputs = [ "out" "lib" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "https://gmic.eu/files/source/gmic_${version}.tar.gz";
--    sha256 = "sha256-GNa7xzGuO02oplasGJR2eTsRGp3Rn3LbIxLwdN983II=";
-+    sha256 = "sha256-nwUzOHUuyWprYZcYA3dnaCxf1Y4kccCPN0D9sHBgW8A=";
-   };
- 
-   nativeBuildInputs = [
+> * clarify what variables are actually being used in stdenv
+
+Okay, modulo the `shellcheck disable=SC2034` comment.
+
+Although, since no code enforces or relies on the `declare` statements corresponding to the variables actually being used, I suspect this list will grow stale. And would we really want the addition of (say) a Maven-specific hook to trigger rebuilds of every derivation using `stdenv`?
+
+> * doing variable expansion with an undefined variable under `set -u` was problematic with another shell.
+
+Which shell? Perhaps a bug should be filed with that shell? Does the `declare` statement affect the behavior in that shell?
