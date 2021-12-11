@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memcached: 1.6.9 -> 1.6.12
-Date: Sat, 11 Dec 2021 14:52:54 +0000
-Message-ID: <149885.merged.1639234374@nixpkgs.nixlore.dev>
-In-Reply-To: <149885@nixpkgs.nixlore.dev>
-References: <149885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.pvr-iptvsimple: 7.6.9 -> 19.0.2
+Date: Sat, 11 Dec 2021 14:53:37 +0000
+Message-ID: <150047.merged.1639234417@nixpkgs.nixlore.dev>
+In-Reply-To: <150047@nixpkgs.nixlore.dev>
+References: <150047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149885
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150047
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74d38c0c088bf2d9f5f026f3b492e145266681d2.
+Merged into master as 5c1fc47c6218226c43cc1ef6f91387a70634f3a1.
