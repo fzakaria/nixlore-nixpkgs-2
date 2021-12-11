@@ -1,17 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geekbench: 5.4.1 -> 5.4.3
-Date: Sat, 11 Dec 2021 03:59:10 +0000
-Message-ID: <150163.r829452565@nixpkgs.nixlore.dev>
-In-Reply-To: <150163@nixpkgs.nixlore.dev>
-References: <150163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fswebcam: fix src url
+Date: Sat, 11 Dec 2021 04:00:21 +0000
+Message-ID: <150152.c991444305@nixpkgs.nixlore.dev>
+In-Reply-To: <150152@nixpkgs.nixlore.dev>
+References: <150152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150163#pullrequestreview-829452565
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150152#issuecomment-991444305
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
+I have checked the current sha256 is still correct.
