@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.snowflake-connector-python: 2.6.2 -> 2.7.0
-Date: Sat, 11 Dec 2021 18:46:38 +0000
-Message-ID: <143218.r829554710@nixpkgs.nixlore.dev>
-In-Reply-To: <143218@nixpkgs.nixlore.dev>
-References: <143218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.11.3 -> 8.11.4
+Date: Sat, 11 Dec 2021 23:16:00 +0000
+Message-ID: <143264.merged.1639264560@nixpkgs.nixlore.dev>
+In-Reply-To: <143264@nixpkgs.nixlore.dev>
+References: <143264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143218#pullrequestreview-829554710
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143264
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 143218 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- python38Packages.snowflake-connector-python
-- python38Packages.snowflake-sqlalchemy
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as df77386882ab84daf4c8d0749d71c50292d1f13e.
