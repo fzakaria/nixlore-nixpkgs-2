@@ -1,15 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 101: glib-2.66.4: 1 advisory [5.3]
-Date: Fri, 10 Dec 2021 09:38:11 +0000
-Message-ID: <120379.closed.1639129091@nixpkgs.nixlore.dev>
-In-Reply-To: <120379@nixpkgs.nixlore.dev>
-References: <120379@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 101: jenkins-2.249.2: 2 advisories [4.3]
+Date: Sat, 11 Dec 2021 10:12:07 +0000
+Message-ID: <120390.c991585780@nixpkgs.nixlore.dev>
+In-Reply-To: <120390@nixpkgs.nixlore.dev>
+References: <120390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120390#issuecomment-991585780
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+NixOS 20.09 is EOL, so this issue isn't actionable anymore.
