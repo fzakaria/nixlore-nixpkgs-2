@@ -1,73 +1,62 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/unifi: add deprecation warning for openPorts
-Date: Sat, 11 Dec 2021 13:50:52 +0000
-Message-ID: <150248.patch.a0fad3df0cd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/unifi: rename openPorts to openFirewall
+Date: Sat, 11 Dec 2021 13:50:53 +0000
+Message-ID: <150248.patch.65ef50c265ab@nixpkgs.nixlore.dev>
 In-Reply-To: <150248@nixpkgs.nixlore.dev>
 References: <150248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150248/commits/a0fad3df0cd9d38a4433b3e10e469ae295aa8ac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150248/commits/65ef50c265ab1629dfb93d9da7e67745d7ab4c00
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-modules are discouraged from opening ports in the firewall unless
-explicitly told to do so. add a deprecation notice for this in unifi.
+openFirewall is the much more common name for an option with this
+effect. since the default was `true` all along, renaming it doesn't hurt
+much and only improves consistency with other modules.
 ---
- .../doc/manual/from_md/release-notes/rl-2205.section.xml  | 8 ++++++++
- nixos/doc/manual/release-notes/rl-2205.section.md         | 3 +++
- nixos/modules/services/networking/unifi.nix               | 6 +++++-
- 3 files changed, 16 insertions(+), 1 deletion(-)
+ nixos/modules/services/networking/unifi.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index f0da210f6580..716b91c3c536 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -159,6 +159,14 @@
-           compatibilty, but will be removed at a later date.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The <literal>services.unifi.openPorts</literal> option default
-+          value of <literal>true</literal> is now deprecated and will be
-+          changed to <literal>false</literal> in 22.11. Configurations
-+          using this default will print a warning when rebuilt.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
- </section>
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 2c008a67dd72..7610cfb732d8 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -65,3 +65,6 @@ In addition to numerous new and upgraded packages, this release has the followin
-   `influxdb2-cli`, matching the split that took place upstream. A
-   combined `influxdb2` package is still provided in this release for
-   backwards compatibilty, but will be removed at a later date.
-+
-+- The `services.unifi.openPorts` option default value of `true` is now deprecated and will be changed to `false` in 22.11.
-+  Configurations using this default will print a warning when rebuilt.
 diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-index 174e919f988b..9750231e6034 100644
+index 9750231e6034..e1908cf44d14 100644
 --- a/nixos/modules/services/networking/unifi.nix
 +++ b/nixos/modules/services/networking/unifi.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, utils, ... }:
-+{ config, options, lib, pkgs, utils, ... }:
- with lib;
- let
-   cfg = config.services.unifi;
-@@ -86,6 +86,10 @@ in
+@@ -50,7 +50,7 @@ in
+       '';
+     };
  
+-    services.unifi.openPorts = mkOption {
++    services.unifi.openFirewall = mkOption {
+       type = types.bool;
+       default = true;
+       description = ''
+@@ -87,8 +87,8 @@ in
    config = mkIf cfg.enable {
  
-+    warnings = optional
-+      (options.services.unifi.openPorts.highestPrio >= (mkOptionDefault null).priority)
-+      "The current services.unifi.openPorts = true default is deprecated and will change to false in 22.11. Set it explicitly to silence this warning.";
-+
+     warnings = optional
+-      (options.services.unifi.openPorts.highestPrio >= (mkOptionDefault null).priority)
+-      "The current services.unifi.openPorts = true default is deprecated and will change to false in 22.11. Set it explicitly to silence this warning.";
++      (options.services.unifi.openFirewall.highestPrio >= (mkOptionDefault null).priority)
++      "The current services.unifi.openFirewall = true default is deprecated and will change to false in 22.11. Set it explicitly to silence this warning.";
+ 
      users.users.unifi = {
        isSystemUser = true;
-       group = "unifi";
+@@ -98,7 +98,7 @@ in
+     };
+     users.groups.unifi = {};
+ 
+-    networking.firewall = mkIf cfg.openPorts {
++    networking.firewall = mkIf cfg.openFirewall {
+       # https://help.ubnt.com/hc/en-us/articles/218506997
+       allowedTCPPorts = [
+         8080  # Port for UAP to inform controller.
+@@ -196,6 +196,7 @@ in
+   };
+   imports = [
+     (mkRemovedOptionModule [ "services" "unifi" "dataDir" ] "You should move contents of dataDir to /var/lib/unifi/data" )
++    (mkRenamedOptionModule [ "services" "unifi" "openPorts" ] [ "services" "unifi" "openFirewall" ])
+   ];
+ 
+   meta.maintainers = with lib.maintainers; [ erictapen pennae ];
