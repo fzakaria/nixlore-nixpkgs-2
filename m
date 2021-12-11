@@ -1,41 +1,51 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: Add boot.initrd.luks.devices.<name>.waitForKeyFile
-Date: Sat, 11 Dec 2021 07:14:51 +0000
-Message-ID: <150196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: Add boot.initrd.luks.devices.<name>.waitForKeyFile
+Date: Sat, 11 Dec 2021 07:14:52 +0000
+Message-ID: <150196.patch.d3bb5e5b3cbe@nixpkgs.nixlore.dev>
+In-Reply-To: <150196@nixpkgs.nixlore.dev>
+References: <150196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150196/commits/d3bb5e5b3cbef04ce6c3aa780844de12aec08067
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR adds an option to disable waiting for the key file to appear for a LUKS device. This is useful if you define commands to load the key file in `preOpenCommands` (e.g., unseal the key from TPM), falling back to passphrase if it fails. Without this option, you currently have to wait 10 seconds for a key file that'll never appear before you can enter your passphrase.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150196
-base-commit: a2e144796655fba761ee6d8180e2f29417cf2d03
+ nixos/modules/system/boot/luksroot.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index f0d3170dc5ac..e93b7a61eafa 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -206,7 +206,10 @@ let
+     # LUKS
+     open_normally() {
+         ${if (dev.keyFile != null) then ''
+-        if wait_target "key file" ${dev.keyFile}; then
++        ${optionalString dev.waitForKeyFile ''
++        wait_target "key file" ${dev.keyFile}
++        ''}
++        if [ -f "${dev.keyFile}" ]; then
+             ${csopen} --key-file=${dev.keyFile} \
+               ${optionalString (dev.keyFileSize != null) "--keyfile-size=${toString dev.keyFileSize}"} \
+               ${optionalString (dev.keyFileOffset != null) "--keyfile-offset=${toString dev.keyFileOffset}"}
+@@ -608,6 +611,16 @@ in
+             '';
+           };
+ 
++          waitForKeyFile = mkOption {
++            default = true;
++            type = types.bool;
++            description = ''
++              Whether to wait for the key file to appear. If set to false, the
++              unlocking process will immediately fail or fall back to passphrase
++              if the key file doesn't exist the first time we check.
++            '';
++          };
++
+           # FIXME: get rid of this option.
+           preLVM = mkOption {
+             default = true;
