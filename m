@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] babashka: 0.6.8 -> 0.7.0
-Date: Sat, 11 Dec 2021 23:21:39 +0000
-Message-ID: <150331.patch.ebbae489082a@nixpkgs.nixlore.dev>
-In-Reply-To: <150331@nixpkgs.nixlore.dev>
-References: <150331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cryptography: 3.4.2 -> 36.0.0
+Date: Sat, 11 Dec 2021 23:24:55 +0000
+Message-ID: <150320.c991803662@nixpkgs.nixlore.dev>
+In-Reply-To: <150320@nixpkgs.nixlore.dev>
+References: <150320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150331/commits/ebbae489082ad71fe10f02087f1b4b02c3cd5d2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150320#issuecomment-991803662
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/babashka.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I only tested building `python3Packages.cryptography` and updated `python-miio`, but didn't test that yet.
 
-diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
-index 7b1080fb0f8a..ffb33713a913 100644
---- a/pkgs/development/interpreters/clojure/babashka.nix
-+++ b/pkgs/development/interpreters/clojure/babashka.nix
-@@ -2,11 +2,11 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "babashka";
--  version = "0.6.8";
-+  version = "0.7.0";
- 
-   src = fetchurl {
-     url = "https://github.com/babashka/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
--    sha256 = "sha256-GIJXXWJZ77n2FBOLKqRSlueo63JMxo0a49dDhneO6oo=";
-+    sha256 = "sha256-zSjiHacetJ68U0GciIbuGET9I/51EM8JnPPUGemDfEI=";
-   };
- 
-   executable = "bb";
+Currently in the process of updating home-assistant, so both my attention and compute are exhausted.
