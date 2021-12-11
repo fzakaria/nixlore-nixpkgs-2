@@ -1,28 +1,46 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Semi-automatic replacement fetchPyPi with fetchFromGitHub
-Date: Sat, 11 Dec 2021 14:04:49 +0000
-Message-ID: <150251@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3.pkgs.auth0-python: fetch source from git, not PyPI
+Date: Sat, 11 Dec 2021 14:04:50 +0000
+Message-ID: <150251.patch.f0e0d4c63a9e@nixpkgs.nixlore.dev>
+In-Reply-To: <150251@nixpkgs.nixlore.dev>
+References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/f0e0d4c63a9ec972fc0d7cb4ab360f0bdb1c6169
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is common for python packages to contain reduced set of files in pypi
-upload, with tests and documentation omited. It makes some sense, since it
-reduce amount of data downloaded by "pip install", which only cares about
-executable code.
-
-Hence, for nixpkgs it makes sense to use version control system instead.  This
-pull request converts subset of python packages from fetchPyPi to fetchGitHub.
-It does not change any functionality.
-
-Only packages for which I could have figured out git repository automatically,
-were changed. Every package changed in this pull request was succesfully built
-before and after on my machine.
-
+Uploads to PyPI often do not include tests or documentation.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150251
-base-commit: fedfcdb4799584aafca94f32ad84fbd56312104f
+ .../python-modules/auth0-python/default.nix            | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/auth0-python/default.nix b/pkgs/development/python-modules/auth0-python/default.nix
+index 224b8bec4015..466a30c9bf39 100644
+--- a/pkgs/development/python-modules/auth0-python/default.nix
++++ b/pkgs/development/python-modules/auth0-python/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , mock
+ , pyjwt
+ , pytestCheckHook
+@@ -11,9 +11,11 @@ buildPythonPackage rec {
+   pname = "auth0-python";
+   version = "3.19.0";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "ed33557f252cf8b022b788ebd2b851c681979f200171498acde2b92d760db026";
++  src = fetchFromGitHub {
++     owner = "auth0";
++     repo = "auth0-python";
++     rev = "3.19.0";
++     sha256 = "0anplgppx9xcq8h8nacvfqwbcjv6p5yh8ksi07cw71p0qag4h103";
+   };
+ 
+   propagatedBuildInputs = [
