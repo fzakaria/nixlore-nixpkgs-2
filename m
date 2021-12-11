@@ -1,41 +1,38 @@
-From: "Elinvention" <Elinvention@users.noreply.github.com>
+From: "Elia Argentieri" <elia@elinvention.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yuzu-mainline: 788 -> 844
-Date: Sat, 11 Dec 2021 14:40:01 +0000
-Message-ID: <150257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yuzu-mainline: 788 -> 844
+Date: Sat, 11 Dec 2021 14:40:02 +0000
+Message-ID: <150257.patch.49632149b251@nixpkgs.nixlore.dev>
+In-Reply-To: <150257@nixpkgs.nixlore.dev>
+References: <150257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150257/commits/49632149b2512014171670525ace372d742bc2d3
 X-GitHub-Login: Elinvention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Keeping packages up-to-date. I also tried to update yuzu-ea to 2300 but it doesn't build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150257
-base-commit: 0836af299ac9f06460c806b870327c36625d9d39
+ pkgs/misc/emulators/yuzu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/emulators/yuzu/default.nix b/pkgs/misc/emulators/yuzu/default.nix
+index 76a874d1c846..c9f7cbd378f7 100644
+--- a/pkgs/misc/emulators/yuzu/default.nix
++++ b/pkgs/misc/emulators/yuzu/default.nix
+@@ -4,13 +4,13 @@ let
+ in {
+   mainline = libsForQt5.callPackage ./base.nix rec {
+     pname = "yuzu-mainline";
+-    version = "788";
++    version = "844";
+     branchName = branch;
+     src = fetchFromGitHub {
+       owner = "yuzu-emu";
+       repo = "yuzu-mainline";
+       rev = "mainline-0-${version}";
+-      sha256 = "0vgj1jvbc1ylrzvbl7njdwpajhmp8l39i2k6hgh4az34ry4iaayy";
++      sha256 = "0vr1pqackvcb1sppfaqsibkm1agpdlg70lqfl5gcizkq9668gr12";
+       fetchSubmodules = true;
+     };
+   };
