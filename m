@@ -1,15 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.inputstream-adaptive: 2.6.23 -> 19.0.0
-Date: Sat, 11 Dec 2021 14:57:18 +0000
-Message-ID: <150053.merged.1639234638@nixpkgs.nixlore.dev>
-In-Reply-To: <150053@nixpkgs.nixlore.dev>
-References: <150053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg: 2.1.0 -> 2.1.2
+Date: Sat, 11 Dec 2021 15:08:21 +0000
+Message-ID: <149970.r829539249@nixpkgs.nixlore.dev>
+In-Reply-To: <149970@nixpkgs.nixlore.dev>
+References: <149970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150053
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149970#pullrequestreview-829539249
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e71a69050e84736dd0abce34ed0edaa877ef09c.
+Approved.
+
+Looks OK.
+
+The 2.1.1 patch fixes a CVE: https://nvd.nist.gov/vuln/detail/CVE-2021-37972
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
