@@ -2,14 +2,14 @@ From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Vulnerability roundup 102: leocad-19.07.1: 1 advisory [5.5]
 Date: Sat, 11 Dec 2021 10:32:20 +0000
-Message-ID: <124646.c991591371@nixpkgs.nixlore.dev>
+Message-ID: <124646.closed.1639218740@nixpkgs.nixlore.dev>
 In-Reply-To: <124646@nixpkgs.nixlore.dev>
 References: <124646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124646#issuecomment-991591371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124646
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS 20.09 is EOL, so this issue isn't actionable anymore.
+Closed.
