@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-sites: run tests
-Date: Sat, 11 Dec 2021 17:13:33 +0000
-Message-ID: <149418.merged.1639242813@nixpkgs.nixlore.dev>
-In-Reply-To: <149418@nixpkgs.nixlore.dev>
-References: <149418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelf: 0.13 -> 0.14.3
+Date: Sat, 11 Dec 2021 17:30:34 +0000
+Message-ID: <149482.r829549382@nixpkgs.nixlore.dev>
+In-Reply-To: <149482@nixpkgs.nixlore.dev>
+References: <149482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149418
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149482#pullrequestreview-829549382
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e4feb3c2da78853c87f29d97e34096facf5a10d.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 149482 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- openssl
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
