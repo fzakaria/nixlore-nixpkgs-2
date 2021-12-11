@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Expand support for and document systemd-cryptenroll
-Date: Wed, 08 Dec 2021 22:39:13 +0000
-Message-ID: <139433.c989284737@nixpkgs.nixlore.dev>
-In-Reply-To: <139433@nixpkgs.nixlore.dev>
-References: <139433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] streamlit: 0.50.2 -> 0.89.0
+Date: Sat, 11 Dec 2021 23:07:02 +0000
+Message-ID: <139295.c991802065@nixpkgs.nixlore.dev>
+In-Reply-To: <139295@nixpkgs.nixlore.dev>
+References: <139295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139433#issuecomment-989284737
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139295#issuecomment-991802065
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd in initrd is discussed at https://github.com/NixOS/nixpkgs/pull/120015 (and other issues/PRs linked to/from there)
+Why was this closed?
