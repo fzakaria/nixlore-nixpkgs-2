@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] papermc: 1.17.1r97 -> 1.17.1r399
-Date: Sat, 11 Dec 2021 15:46:12 +0000
-Message-ID: <149989.merged.1639237572@nixpkgs.nixlore.dev>
-In-Reply-To: <149989@nixpkgs.nixlore.dev>
-References: <149989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libavif: 0.9.2 -> 0.9.3
+Date: Sat, 11 Dec 2021 15:47:19 +0000
+Message-ID: <149975.merged.1639237639@nixpkgs.nixlore.dev>
+In-Reply-To: <149975@nixpkgs.nixlore.dev>
+References: <149975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149975
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1c4bec46a86d44d5756aba816de09de81c0dc41.
+Merged into master as 8c6579508fb500be5ebeacbac28a32dfe6c8d780.
