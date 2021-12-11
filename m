@@ -1,50 +1,15 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] boehmgc: Add Nix packages to passthru
-Date: Sat, 11 Dec 2021 12:25:22 +0000
-Message-ID: <150236.patch.80b05635f147@nixpkgs.nixlore.dev>
-In-Reply-To: <150236@nixpkgs.nixlore.dev>
-References: <150236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.25.0 -> 5.25.1
+Date: Sat, 11 Dec 2021 12:35:57 +0000
+Message-ID: <150148.merged.1639226157@nixpkgs.nixlore.dev>
+In-Reply-To: <150148@nixpkgs.nixlore.dev>
+References: <150148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150236/commits/80b05635f147b5758a794eeff38a5918e3aa1566
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150148
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/boehm-gc/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-index 22ee4c95a602..4b53b74fa9fb 100644
---- a/pkgs/development/libraries/boehm-gc/default.nix
-+++ b/pkgs/development/libraries/boehm-gc/default.nix
-@@ -1,6 +1,9 @@
- { lib, stdenv, fetchurl
- , autoreconfHook
- , enableLargeConfig ? false # doc: https://github.com/ivmai/bdwgc/blob/v8.2.0/doc/README.macros (LARGE_CONFIG)
-+, nix
-+, nix_2_3
-+, nixUnstable
- }:
- 
- stdenv.mkDerivation rec {
-@@ -36,6 +39,17 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  passthru = {
-+    tests = {
-+      # Assuming this package is picked up by these packages as expected.
-+      inherit
-+        nix
-+        nixUnstable
-+        nix_2_3
-+        ;
-+    };
-+  };
-+
-   meta = {
-     description = "The Boehm-Demers-Weiser conservative garbage collector for C and C++";
- 
+Merged into master as a43c155919983cad5612e01a2946d4ed8db3ae1b.
