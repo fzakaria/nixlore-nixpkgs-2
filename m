@@ -1,15 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Modules opening firewall ports by default
-Date: Sat, 11 Dec 2021 12:58:35 +0000
-Message-ID: <149889.c991634983@nixpkgs.nixlore.dev>
-In-Reply-To: <149889@nixpkgs.nixlore.dev>
-References: <149889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgpdump: 0.33 -> 0.34
+Date: Sat, 11 Dec 2021 13:07:14 +0000
+Message-ID: <149700.c991637590@nixpkgs.nixlore.dev>
+In-Reply-To: <149700@nixpkgs.nixlore.dev>
+References: <149700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149889#issuecomment-991634983
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149700#issuecomment-991637590
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on discussions here and on matrix we are leaning towards warning in 22.05 if not explicitly set and changing the default to false in 22.11.
+Thanks @trofi. I've fixed the test in https://github.com/NixOS/nixpkgs/pull/150243.
