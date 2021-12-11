@@ -1,27 +1,26 @@
 From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rstudio-server: Initial commit for rstudio-server and associated wrapper
-Date: Sat, 11 Dec 2021 20:49:49 +0000
-Message-ID: <95831.rc767192558@nixpkgs.nixlore.dev>
-In-Reply-To: <95831.rc767088483@nixpkgs.nixlore.dev>
-References: <95831@nixpkgs.nixlore.dev> <95831.rc767088483@nixpkgs.nixlore.dev>
+Date: Sat, 11 Dec 2021 20:50:07 +0000
+Message-ID: <95831.rc767192574@nixpkgs.nixlore.dev>
+In-Reply-To: <95831.rc767088988@nixpkgs.nixlore.dev>
+References: <95831@nixpkgs.nixlore.dev> <95831.rc767088988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#discussion_r767192558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#discussion_r767192574
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-> @@ -61,149 +64,161 @@ let
-> [...]
-> +
-> +    buildInputs = [
-> +      boost
-> +      zlib
-> +      openssl
-> +      R
-> +      qtbase
-> +      qtxmlpatterns
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -28124,8 +28124,10 @@ with pkgs;
+>      jdk = jdk8;
+>    };
+>  
+> -  rstudio-server = callPackage ../applications/editors/rstudio/server.nix {
+> +  rstudio-server = callPackage ../applications/editors/rstudio {
+> +    inherit (stdenv) mkDerivation;
+>      jdk = jdk8;
+> +    server = true;
 
-I've ended up refactoring things again anyway so that rstudio-server is just an override, it's now more explicit in these deps.
+Yeah sorry just ran out of time yesterday :).
