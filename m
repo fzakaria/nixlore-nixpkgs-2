@@ -1,16 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rasdaemon: remove syslog.target dependency
-Date: Sat, 11 Dec 2021 02:33:22 +0000
-Message-ID: <150003.c991416391@nixpkgs.nixlore.dev>
-In-Reply-To: <150003@nixpkgs.nixlore.dev>
-References: <150003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: 1.48.10 -> 1.50.0
+Date: Sat, 11 Dec 2021 02:38:56 +0000
+Message-ID: <149629.c991417172@nixpkgs.nixlore.dev>
+In-Reply-To: <149629@nixpkgs.nixlore.dev>
+References: <149629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150003#issuecomment-991416391
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149629#issuecomment-991417172
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR opened
-https://github.com/mchehab/rasdaemon/pull/59
+Thanks, fixed in https://github.com/NixOS/nixpkgs/commit/fedfcdb4799584aafca94f32ad84fbd56312104f.
