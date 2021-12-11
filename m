@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql11Packages.plr: 8.4.4 -> 8.4.5
-Date: Sat, 11 Dec 2021 21:57:58 +0000
-Message-ID: <149546.merged.1639259878@nixpkgs.nixlore.dev>
-In-Reply-To: <149546@nixpkgs.nixlore.dev>
-References: <149546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Surge-XT: unstable-2021-11-07 -> unstable-2021-12-11
+Date: Sat, 11 Dec 2021 22:12:42 +0000
+Message-ID: <149487.rc767198910@nixpkgs.nixlore.dev>
+In-Reply-To: <149487.rc767193251@nixpkgs.nixlore.dev>
+References: <149487@nixpkgs.nixlore.dev> <149487.rc767193251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149546
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149487#discussion_r767198910
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 507e9bde13c6643e9cfabedc2edb217d887c9ce5.
+> diff --git a/pkgs/applications/audio/surge-XT/default.nix b/pkgs/applications/audio/surge-XT/default.nix
+> @@ -23,8 +23,8 @@ let
+>      src = fetchFromGitHub {
+>        owner = "lv2-porting-project";
+>        repo = "JUCE";
+> -      rev = "f7eb3b4681c1fb4735bcd388d7a5ed10ccd24aba";
+> -      sha256 = "sha256-jwWDB0XXaKkHJDNOSnhV4tDd+2lt61Qp8gFwXDuY63c=";
+> +      rev = "5106d9d77b892c22afcb9379c13982f270429e2e";
+
+Oh, of course!
