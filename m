@@ -1,44 +1,15 @@
-From: "Patryk Kocielnik" <patryk@kocielnik.pl>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.Monadoro: remove from broken pkgs
-Date: Sat, 11 Dec 2021 13:15:34 +0000
-Message-ID: <150245.patch.cbfd6dfbdd1a@nixpkgs.nixlore.dev>
-In-Reply-To: <150245@nixpkgs.nixlore.dev>
-References: <150245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.sarge: 0.1.6 -> 0.1.7
+Date: Sat, 11 Dec 2021 13:16:20 +0000
+Message-ID: <150222.c991640519@nixpkgs.nixlore.dev>
+In-Reply-To: <150222@nixpkgs.nixlore.dev>
+References: <150222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150245/commits/cbfd6dfbdd1aab8e3cc662ff0a66cee23b69fb17
-X-GitHub-Login: kocielnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150222#issuecomment-991640519
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package tests are fixed in the recent version (0.2.6.0).
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix            | 1 -
- 2 files changed, 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index fc9a0d3e3f42..f34c92012e5f 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3177,7 +3177,6 @@ broken-packages:
-   - monad-mersenne-random
-   - monad-mock
-   - monad-open
--  - Monadoro
-   - monad-parallel-progressbar
-   - monad-param
-   - monad-persist
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 57c5cc277f42..fff15ee449df 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -13914,7 +13914,6 @@ self: {
-        description = "A minimalistic CLI Pomodoro timer";
-        license = lib.licenses.mit;
-        hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "Monaris" = callPackage
+cc @gebner @abbradar @WhittlesJr unrelated to this PR octoprint is broken because it pins an old version of click.
