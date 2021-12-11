@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3.pkgs.bitmath: fetch source from git, not PyPI
-Date: Sat, 11 Dec 2021 14:05:11 +0000
-Message-ID: <150251.patch.79456f29970c@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3.pkgs.bkcharts: fetch source from git, not PyPI
+Date: Sat, 11 Dec 2021 14:05:12 +0000
+Message-ID: <150251.patch.634555f8fc99@nixpkgs.nixlore.dev>
 In-Reply-To: <150251@nixpkgs.nixlore.dev>
 References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/79456f29970c641d0a4ab600c4b3b0181f2885f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/634555f8fc992b7b33e0bb016736634f0f58cb78
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Uploads to PyPI often do not include tests or documentation.
 ---
- pkgs/development/python-modules/bitmath/default.nix | 10 ++++++----
+ pkgs/development/python-modules/bkcharts/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bitmath/default.nix b/pkgs/development/python-modules/bitmath/default.nix
-index 66a42858650c..b6cbc30b5b9c 100644
---- a/pkgs/development/python-modules/bitmath/default.nix
-+++ b/pkgs/development/python-modules/bitmath/default.nix
-@@ -1,12 +1,14 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k, progressbar231 ? null, progressbar33, mock }:
-+{ lib, buildPythonPackage, fetchFromGitHub, isPy3k, progressbar231 ? null, progressbar33, mock }:
- 
- buildPythonPackage rec {
-   pname = "bitmath";
-   version = "1.3.3.1";
+diff --git a/pkgs/development/python-modules/bkcharts/default.nix b/pkgs/development/python-modules/bkcharts/default.nix
+index 9e105c09d57b..0083733b9128 100644
+--- a/pkgs/development/python-modules/bkcharts/default.nix
++++ b/pkgs/development/python-modules/bkcharts/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , numpy
+ , pandas
+ }:
+@@ -10,9 +10,11 @@ buildPythonPackage rec {
+   pname = "bkcharts";
+   version = "0.2";
  
 -  src = fetchPypi {
--    inherit pname version;
--    sha256 = "293325f01e65defe966853111df11d39215eb705a967cb115851da8c4cfa3eb8";
+-    inherit version pname;
+-    sha256 = "a5eaa8e78853dcecaa46345812e4fabe9cd3b96330ebf0809f640a4a0556d72e";
 +  src = fetchFromGitHub {
-+     owner = "tbielawa";
-+     repo = "bitmath";
-+     rev = "1.3.3.1";
-+     sha256 = "1hln7rlvlmh7xs8axc9znf2hfdbsby7r0kzvwc39a3d8c7rxp81f";
++     owner = "bokeh";
++     repo = "bkcharts";
++     rev = "0.2";
++     sha256 = "0yzdsaackpnfhiy0jhkhhmysiaj695140dl6pz99c6vcpwd89q5v";
    };
  
-   checkInputs = [ (if isPy3k then progressbar33 else progressbar231) mock ];
+   propagatedBuildInputs = [ numpy pandas ];
