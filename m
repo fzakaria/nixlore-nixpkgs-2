@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pynetbox: 6.3.0 -> 6.4.0
-Date: Sat, 11 Dec 2021 14:57:43 +0000
-Message-ID: <150193.merged.1639234663@nixpkgs.nixlore.dev>
-In-Reply-To: <150193@nixpkgs.nixlore.dev>
-References: <150193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loxodo: 2015-01-24 -> 2021-02-08, switch to Python3
+Date: Sat, 11 Dec 2021 14:59:02 +0000
+Message-ID: <150139.merged.1639234742@nixpkgs.nixlore.dev>
+In-Reply-To: <150139@nixpkgs.nixlore.dev>
+References: <150139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150139
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bd15e6132c2f7f4d4709ba3908379a8d62ac41b.
+Merged into master as 3135f602d651b0fe9a95ee54d02c190e265b27ec.
