@@ -1,15 +1,15 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] metabase: 0.38.0 -> 0.41.4
-Date: Sat, 11 Dec 2021 21:39:41 +0000
-Message-ID: <150151.c991791844@nixpkgs.nixlore.dev>
-In-Reply-To: <150151@nixpkgs.nixlore.dev>
-References: <150151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] Fix the syntax error on tt-rss config file
+Date: Sat, 11 Dec 2021 21:39:57 +0000
+Message-ID: <150304.merged.1639258797@nixpkgs.nixlore.dev>
+In-Reply-To: <150304@nixpkgs.nixlore.dev>
+References: <150304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150151#issuecomment-991791844
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150304
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough. This should be fine to merge now.
+Merged into release-21.11 as b9a9a7bb967c826ebdc2df347b6af6fe6aa10e8e.
