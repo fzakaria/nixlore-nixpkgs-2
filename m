@@ -1,27 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.yamlfix: init at 0.7.2
-Date: Sat, 11 Dec 2021 12:54:21 +0000
-Message-ID: <146994.rc767151294@nixpkgs.nixlore.dev>
-In-Reply-To: <146994.rc754286202@nixpkgs.nixlore.dev>
-References: <146994@nixpkgs.nixlore.dev> <146994.rc754286202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/podman: Fix AppArmor support
+Date: Sat, 11 Dec 2021 17:15:19 +0000
+Message-ID: <146969.rc767174425@nixpkgs.nixlore.dev>
+In-Reply-To: <146969.rc760844725@nixpkgs.nixlore.dev>
+References: <146969@nixpkgs.nixlore.dev> <146969.rc760844725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146994#discussion_r767151294
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146969#discussion_r767174425
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yamlfix/default.nix b/pkgs/development/python-modules/yamlfix/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
+> diff --git a/nixos/tests/podman-apparmor.nix b/nixos/tests/podman-apparmor.nix
+> @@ -0,0 +1,63 @@
+> +# This test runs podman and checks AppArmor default confinement
 > +
-> +  propagatedBuildInputs = [
-> +    click
-> +    ruyaml
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest
+> +import ./make-test-python.nix (
+> +  { pkgs, lib, ... }: {
+> +    name = "podman";
+> +    meta = {
+> +      maintainers = lib.teams.podman.members;
 
-Looks like that `pytest-xdist` is missing in `checkInputs`. `pytestFlagsArray = [ "-n" "$NIX_BUILD_CORES" ];` should help.
+Feels maybe too ambitious to add myself to the team (yet), so I just added myself to this test.
