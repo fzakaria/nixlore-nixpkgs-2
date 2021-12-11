@@ -1,15 +1,38 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsce/asvetliakov.vscode-neovim: 0.0.82 -> 0.0.83
-Date: Sat, 11 Dec 2021 14:50:07 +0000
-Message-ID: <150180.merged.1639234207@nixpkgs.nixlore.dev>
-In-Reply-To: <150180@nixpkgs.nixlore.dev>
-References: <150180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 6.22 -> 7.0-rc2, fix mono version
+Date: Sat, 11 Dec 2021 14:51:34 +0000
+Message-ID: <150221.c991670678@nixpkgs.nixlore.dev>
+In-Reply-To: <150221@nixpkgs.nixlore.dev>
+References: <150221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150180
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150221#issuecomment-991670678
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 167a65acf6fcebbbccebf0fb5fd2389597fe51dd.
+Result of `nixpkgs-review pr 150221` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- grapejuice
+- lutris
+- lutris-free
+- lutris-unwrapped
+- pipelight
+- winbox
+- wine-staging (winePackages.stagingFull)
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
+- winePackages.staging
+- winePackages.unstable
+- winePackages.unstableFull
+- wineWowPackages.staging
+- wineWowPackages.stagingFull
+- wineWowPackages.unstable
+- wineWowPackages.unstableFull
+- yabridge
+- yabridgectl
