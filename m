@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.pvr-hdhomerun: 7.1.1 -> 19.0.0
-Date: Sat, 11 Dec 2021 14:49:45 +0000
-Message-ID: <150034.merged.1639234185@nixpkgs.nixlore.dev>
-In-Reply-To: <150034@nixpkgs.nixlore.dev>
-References: <150034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/switch-to-configuration: Add a massive test and do a slight refactor
+Date: Sat, 11 Dec 2021 14:50:26 +0000
+Message-ID: <149837.rc767161543@nixpkgs.nixlore.dev>
+In-Reply-To: <149837.patch.68076287918c@nixpkgs.nixlore.dev>
+References: <149837@nixpkgs.nixlore.dev> <149837.patch.68076287918c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150034
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149837#discussion_r767161543
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52cb931fd74429eb8adbf45f9984e57c3e4bc5f5.
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+> @@ -170,7 +170,9 @@ sub handleModifiedUnit {
+>          elsif (!boolIsTrue($unitInfo->{'X-RestartIfChanged'} // "yes") || boolIsTrue($unitInfo->{'RefuseManualStop'} // "no") || boolIsTrue($unitInfo->{'X-OnlyManualStart'} // "no")) {
+>              $unitsToSkip->{$unit} = 1;
+>          } else {
+> -            if (!boolIsTrue($unitInfo->{'X-StopIfChanged'} // "yes")) {
+> +            # It doesn't make sense to stop and start non-services because
+> +            # they can't have ExecStop=
+> +            if (!boolIsTrue($unitInfo->{'X-StopIfChanged'} // "yes") || $unit !~ /\.service$/) {
+
+Note: LGTM, on my system this should affect a few targets and timers.
+However, the `if ($unit =~ /\.service$/)` in the else branch below will always be true now.
+This could be changed in a later PR though as it looks like this whole subroutine could be refactored a bit (e.g. converting this `if` into an `elsif`).
