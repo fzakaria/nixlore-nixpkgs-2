@@ -1,45 +1,26 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghcHEAD: refine enableDwarf platform condition for darwin
-Date: Sat, 11 Dec 2021 02:50:38 +0000
-Message-ID: <150177.patch.5d1fb68d8215@nixpkgs.nixlore.dev>
-In-Reply-To: <150177@nixpkgs.nixlore.dev>
-References: <150177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fswebcam: fix src url
+Date: Sat, 11 Dec 2021 02:54:49 +0000
+Message-ID: <150152.rc767079548@nixpkgs.nixlore.dev>
+In-Reply-To: <150152.rc767078550@nixpkgs.nixlore.dev>
+References: <150152@nixpkgs.nixlore.dev> <150152.rc767078550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150177/commits/5d1fb68d82155e5d84204fecbbf1f856b04e310d
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150152#discussion_r767079548
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-enableDwarf requires elfutils on the host, which doesn't support darwin.
+> diff --git a/pkgs/os-specific/linux/fswebcam/default.nix b/pkgs/os-specific/linux/fswebcam/default.nix
+> @@ -2,11 +2,11 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "fswebcam";
+> -  version = "2020-07-25";
+> +  version = "20200725";
+>  
+>    src = fetchurl {
+>      url = "https://www.sanslogic.co.uk/fswebcam/files/fswebcam-${lib.replaceStrings ["."] [""] version}.tar.gz";
 
-Instead of hardcoded isDarwin/isWindows, switch to self-documenting
-availableOn conditional for elfutils.
-
-Fixes ghcHEAD cross-compilation when build = host = darwin,
-target = linux.
-
-Co-authored-by: sternenseemann <sternenseemann@systemli.org>
----
- pkgs/development/compilers/ghc/head.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 9a5767446158..a76964794015 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -12,9 +12,10 @@
-   libffi ? null
- 
-   # Libdw.c only supports x86_64, i686 and s390x
--, enableDwarf ? stdenv.targetPlatform.isx86 &&
--                !stdenv.targetPlatform.isDarwin &&
--                !stdenv.targetPlatform.isWindows
-+, enableDwarf ? (stdenv.targetPlatform.isx86 ||
-+                 (stdenv.targetPlatform.isS390 && stdenv.targetPlatform.is64bit)) &&
-+                lib.meta.availableOn stdenv.hostPlatform elfutils &&
-+                lib.meta.availableOn stdenv.targetPlatform elfutils
- , elfutils # for DWARF support
- 
- , useLLVM ? !(stdenv.targetPlatform.isx86
+Okay I guess `20200725` is the correct one according to repology.
