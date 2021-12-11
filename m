@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3.pkgs.click-spinner: fetch source from git, not PyPI
-Date: Sat, 11 Dec 2021 14:05:42 +0000
-Message-ID: <150251.patch.5833969b7fb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3.pkgs.click-threading: fetch source from git, not PyPI
+Date: Sat, 11 Dec 2021 14:05:43 +0000
+Message-ID: <150251.patch.a88e37f3cef3@nixpkgs.nixlore.dev>
 In-Reply-To: <150251@nixpkgs.nixlore.dev>
 References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/5833969b7fb41beb966f22433af89d23538ed035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/a88e37f3cef371889d13cca45aa95921e5c654c7
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Uploads to PyPI often do not include tests or documentation.
 ---
- .../python-modules/click-spinner/default.nix           | 10 ++++++----
+ .../python-modules/click-threading/default.nix         | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/click-spinner/default.nix b/pkgs/development/python-modules/click-spinner/default.nix
-index e0d862ab1310..c600f1ea8b59 100644
---- a/pkgs/development/python-modules/click-spinner/default.nix
-+++ b/pkgs/development/python-modules/click-spinner/default.nix
+diff --git a/pkgs/development/python-modules/click-threading/default.nix b/pkgs/development/python-modules/click-threading/default.nix
+index 529ee08e4f8e..eb6df02608e3 100644
+--- a/pkgs/development/python-modules/click-threading/default.nix
++++ b/pkgs/development/python-modules/click-threading/default.nix
 @@ -1,6 +1,6 @@
  { lib
  , buildPythonPackage
 -, fetchPypi
 +, fetchFromGitHub
+ , pytest
  , click
- , six
- , pytestCheckHook
-@@ -10,9 +10,11 @@ buildPythonPackage rec {
-   pname = "click-spinner";
-   version = "0.1.10";
+ , isPy3k
+@@ -11,9 +11,11 @@ buildPythonPackage rec {
+   pname = "click-threading";
+   version = "0.5.0";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "h+rPnXKYlzol12Fe9X1Hgq6/kTpTK7pLKKN+Nm6XXa8=";
+-    sha256 = "sha256-rc/mI8AqWVwQfDFAcvZ6Inj+TrQLcsDRoskDzHivNDk=";
 +  src = fetchFromGitHub {
 +     owner = "click-contrib";
-+     repo = "click-spinner";
-+     rev = "v0.1.10";
-+     sha256 = "1b8fm9c0zldx0q0br8vqmrln3bk4by4q8lqjmvgih51x83lcd42y";
++     repo = "click-threading";
++     rev = "0.5.0";
++     sha256 = "185pzw12ap7wrjpyxhsyrkhh7i1l5qclaa3zlpn8qvm39fz0kjni";
    };
  
-   checkInputs = [
+   checkInputs = [ pytest ];
