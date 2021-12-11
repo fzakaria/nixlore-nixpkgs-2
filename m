@@ -1,40 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wafw00f: migrate to new Python app style
-Date: Sat, 11 Dec 2021 22:11:04 +0000
-Message-ID: <150316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wafw00f: migrate to new Python app style
+Date: Sat, 11 Dec 2021 22:11:05 +0000
+Message-ID: <150316.patch.e936cee0b58b@nixpkgs.nixlore.dev>
+In-Reply-To: <150316@nixpkgs.nixlore.dev>
+References: <150316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150316/commits/e936cee0b58bb979059218433eebeb8faed321da
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Migrate to current `buildPythonApplication` style.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150316
-base-commit: 507e9bde13c6643e9cfabedc2edb217d887c9ce5
+ pkgs/tools/security/wafw00f/default.nix | 14 ++++++++------
+ pkgs/top-level/all-packages.nix         |  2 +-
+ 2 files changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/security/wafw00f/default.nix b/pkgs/tools/security/wafw00f/default.nix
+index dae4f5a5ad0c..0e363b608fd4 100644
+--- a/pkgs/tools/security/wafw00f/default.nix
++++ b/pkgs/tools/security/wafw00f/default.nix
+@@ -1,13 +1,12 @@
+ { lib
+-, buildPythonApplication
+ , fetchFromGitHub
+-, pluginbase
+-, requests
++, python3
+ }:
+ 
+-buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "wafw00f";
+   version = "2.1.0";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "EnableSecurity";
+@@ -16,14 +15,17 @@ buildPythonApplication rec {
+     sha256 = "0526kz6ypww9nxc2vddkhpn1gqvn25mzj3wmi91wwxwxjjb6w4qj";
+   };
+ 
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
+     requests
+     pluginbase
+   ];
+ 
+   # Project has no tests
+   doCheck = false;
+-  pythonImportsCheck = [ "wafw00f" ];
++
++  pythonImportsCheck = [
++    "wafw00f"
++  ];
+ 
+   meta = with lib; {
+     description = "Tool to identify and fingerprint Web Application Firewalls (WAF)";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a698cf8fb640..430e7e74fb71 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29149,7 +29149,7 @@ with pkgs;
+ 
+   wad = python3Packages.callPackage ../tools/security/wad { };
+ 
+-  wafw00f = python3Packages.callPackage ../tools/security/wafw00f { };
++  wafw00f = callPackage ../tools/security/wafw00f { };
+ 
+   waon = callPackage ../applications/audio/waon { };
+ 
