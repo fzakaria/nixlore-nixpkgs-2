@@ -1,41 +1,31 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nitter: remove syslog.target from service
-Date: Sat, 11 Dec 2021 10:57:01 +0000
-Message-ID: <150224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nitter: remove syslog.target from service
+Date: Sat, 11 Dec 2021 10:57:02 +0000
+Message-ID: <150224.patch.95e4e739a50d@nixpkgs.nixlore.dev>
+In-Reply-To: <150224@nixpkgs.nixlore.dev>
+References: <150224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150224/commits/95e4e739a50ddfae1eef4594451184152c81eb29
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It has been removed from systemd, see #149721.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150224
-base-commit: b4f7deb2fad9c1e4aa39169f8cf83ab5a852afab
+ nixos/modules/services/misc/nitter.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/nitter.nix b/nixos/modules/services/misc/nitter.nix
+index 0c562343d85d..6a9eeb02095c 100644
+--- a/nixos/modules/services/misc/nitter.nix
++++ b/nixos/modules/services/misc/nitter.nix
+@@ -299,7 +299,7 @@ in
+     systemd.services.nitter = {
+         description = "Nitter (An alternative Twitter front-end)";
+         wantedBy = [ "multi-user.target" ];
+-        after = [ "syslog.target" "network.target" ];
++        after = [ "network.target" ];
+         serviceConfig = {
+           DynamicUser = true;
+           StateDirectory = "nitter";
