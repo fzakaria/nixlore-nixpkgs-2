@@ -1,15 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.20.0 -> 0.20.1
-Date: Sat, 11 Dec 2021 00:58:06 +0000
-Message-ID: <148932.merged.1639184286@nixpkgs.nixlore.dev>
-In-Reply-To: <148932@nixpkgs.nixlore.dev>
-References: <148932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcptrack: fix build on ncurses-6.3
+Date: Sat, 11 Dec 2021 05:46:24 +0000
+Message-ID: <148726.rc767093390@nixpkgs.nixlore.dev>
+In-Reply-To: <148726.patch.1b1d7bfb5f25@nixpkgs.nixlore.dev>
+References: <148726@nixpkgs.nixlore.dev> <148726.patch.1b1d7bfb5f25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148932
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148726#discussion_r767093390
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1647309b31d4122e969f206a4d3f415a2b2cbf7.
+> diff --git a/pkgs/development/tools/misc/tcptrack/default.nix b/pkgs/development/tools/misc/tcptrack/default.nix
+> @@ -1,16 +1,26 @@
+> -{ lib, stdenv, fetchFromGitHub, ncurses, libpcap }:
+> +{ lib, stdenv, fetchFromGitHub, fetchpatch, ncurses, libpcap }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "tcptrack";
+> -  version = "1.4.3";
+> +  version = "1.4.3+unstable=2017-04-29";
+
+We don't have a standard written in stone yet, but this seems to be a popular choice.
+
+```suggestion
+  version = "unstable-2017-04-29";
+```
