@@ -1,30 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pikepdf: 4.1.0 -> 4.2.0
-Date: Sat, 11 Dec 2021 18:29:59 +0000
-Message-ID: <150284.r829553576@nixpkgs.nixlore.dev>
-In-Reply-To: <150284@nixpkgs.nixlore.dev>
-References: <150284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chicken: 5.2.0 -> 5.3.0
+Date: Sat, 11 Dec 2021 18:30:46 +0000
+Message-ID: <150263.merged.1639247446@nixpkgs.nixlore.dev>
+In-Reply-To: <150263@nixpkgs.nixlore.dev>
+References: <150263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150284#pullrequestreview-829553576
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150263
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 150284 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
-
-- img2pdf (python39Packages.img2pdf)
-- ocrmypdf (python39Packages.ocrmypdf)
-- paperless (paperless-ng)
-- pdfarranger
-- python38Packages.img2pdf
-- python38Packages.ocrmypdf
-- python38Packages.pikepdf
-- python39Packages.pikepdf
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 34a06d61886de21c03a97da1748036cd9bd1d54c.
