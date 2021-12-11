@@ -1,13 +1,13 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
-Date: Sat, 11 Dec 2021 18:46:31 +0000
-Message-ID: <121583.rc767182500@nixpkgs.nixlore.dev>
+Date: Sat, 11 Dec 2021 19:11:36 +0000
+Message-ID: <121583.rc767184608@nixpkgs.nixlore.dev>
 In-Reply-To: <121583.rc767063947@nixpkgs.nixlore.dev>
 References: <121583@nixpkgs.nixlore.dev> <121583.rc767063947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#discussion_r767182500
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#discussion_r767184608
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    {
 > +      cacheUrl = "https://vscode.blob.core.windows.net/gallery/index";
 
-I think it is more of a legal issue and we are only allowed to support adding the extensions to the unmodified vscode to my limited understanding. The website https://marketplace.visualstudio.com/vscode contains "Download extension" links that at least show the link for individual extensions. The question is where you can get a list of extensions
+> I think it is more of a legal issue and we are only allowed to support adding the extensions to the unmodified vscode to my limited understanding.
+
+That's the original motivation of this PR. (The goal had been to switch to Open VSX until superherontj suggested that it makes more sense to support multiple registries.)
+
+> The question is where you can get a list of extensions
+
+The open-vsx people seems to know the trick, but neither they nor the Microsoft has published any documentation about the technical detail.
