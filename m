@@ -1,187 +1,69 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] emacs.pkgs.tsc: Add update script
-Date: Sat, 11 Dec 2021 12:56:40 +0000
-Message-ID: <150239.patch.028a9348963e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] emacs.pkgs.tsc: 0.16.1 -> 0.18.0
+Date: Sat, 11 Dec 2021 12:56:41 +0000
+Message-ID: <150239.patch.00af59359fd4@nixpkgs.nixlore.dev>
 In-Reply-To: <150239@nixpkgs.nixlore.dev>
 References: <150239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150239/commits/028a9348963e73a5998aeb1b3265b005ff06b6b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150239/commits/00af59359fd4ce22922b438527ebe71fefea586e
 X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use auto-updater JSON
 ---
- .../emacs/elisp-packages/tsc/default.nix      |  21 +++
- .../emacs/elisp-packages/tsc/update.py        | 122 ++++++++++++++++++
- 2 files changed, 143 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/tsc/update.py
+ .../editors/emacs/elisp-packages/tsc/default.nix    | 13 +++++--------
+ .../editors/emacs/elisp-packages/tsc/src.json       | 10 ++++++++++
+ 2 files changed, 15 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/tsc/src.json
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/tsc/default.nix b/pkgs/applications/editors/emacs/elisp-packages/tsc/default.nix
-index dcb950824d0d..ae0c5c28736c 100644
+index ae0c5c28736c..a9462298979d 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/tsc/default.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/tsc/default.nix
-@@ -6,6 +6,12 @@
- , writeText
- , clang
- , llvmPackages
-+
-+, runtimeShell
-+, writeScript
-+, python3
-+, nix-prefetch-github
-+, nix
+@@ -15,14 +15,11 @@
  }:
  
  let
-@@ -63,6 +69,21 @@ in symlinkJoin {
-   name = "tsc-${version}";
-   paths = [ tsc tsc-dyn ];
+-  version = "0.16.1";
  
-+  passthru = {
-+    updateScript = let
-+      pythonEnv = python3.withPackages(ps: [ ps.requests ]);
-+    in writeScript "tsc-update" ''
-+      #!${runtimeShell}
-+      set -euo pipefail
-+      export PATH=${lib.makeBinPath [
-+        nix-prefetch-github
-+        nix
-+        pythonEnv
-+      ]}:$PATH
-+      exec python3 ${builtins.toString ./update.py} ${builtins.toString ./.}
-+    '';
-+  };
+-  src = fetchFromGitHub {
+-    owner = "emacs-tree-sitter";
+-    repo = "elisp-tree-sitter";
+-    rev = version;
+-    sha256 = "sha256-tAohHdAsy/HTFFPSNOo0UyrdolH8h0KF2ekFXuLltBE=";
+-  };
++  srcMeta = lib.importJSON ./src.json;
++  inherit (srcMeta) version;
 +
-   meta = {
-     description = "The core APIs of the Emacs binding for tree-sitter.";
-     license = lib.licenses.mit;
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/tsc/update.py b/pkgs/applications/editors/emacs/elisp-packages/tsc/update.py
++  src = fetchFromGitHub srcMeta.src;
+ 
+   tsc = melpaBuild {
+     inherit src;
+@@ -62,7 +59,7 @@ let
+       rm -r $out/lib
+     '';
+ 
+-    cargoSha256 = "sha256-7UOhs3wx6fGvqPjNxUKoEHwPtiJ5zgLFPwDSvhYlmis=";
++    inherit (srcMeta) cargoSha256;
+   };
+ 
+ in symlinkJoin {
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/tsc/src.json b/pkgs/applications/editors/emacs/elisp-packages/tsc/src.json
 new file mode 100644
-index 000000000000..ce2054f909ef
+index 000000000000..6aa6fee1830a
 --- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/tsc/update.py
-@@ -0,0 +1,122 @@
-+#!/usr/bin/env python3
-+from textwrap import dedent
-+from os.path import (
-+    abspath,
-+    dirname,
-+    join,
-+)
-+from typing import (
-+    Dict,
-+    Any,
-+)
-+import subprocess
-+import tempfile
-+import json
-+import sys
-+import re
-+
-+import requests
-+
-+
-+def eval_drv(nixpkgs: str, expr: str) -> Any:
-+    expr = "\n".join(
-+        (
-+            "with (import %s {});" % nixpkgs,
-+            expr,
-+        )
-+    )
-+
-+    with tempfile.NamedTemporaryFile(mode="w") as f:
-+        f.write(dedent(expr))
-+        f.flush()
-+        p = subprocess.run(
-+            ["nix-instantiate", "--json", f.name], stdout=subprocess.PIPE, check=True
-+        )
-+
-+    return p.stdout.decode().strip()
-+
-+
-+def get_src(tag_name: str) -> Dict[str, str]:
-+    p = subprocess.run(
-+        [
-+            "nix-prefetch-github",
-+            "--rev",
-+            tag_name,
-+            "--json",
-+            "emacs-tree-sitter",
-+            "elisp-tree-sitter",
-+        ],
-+        stdout=subprocess.PIPE,
-+        check=True,
-+    )
-+    src = json.loads(p.stdout)
-+
-+    fields = ["owner", "repo", "rev", "sha256"]
-+
-+    return {f: src[f] for f in fields}
-+
-+
-+def get_cargo_sha256(drv_path: str):
-+    # Note: No check=True since we expect this command to fail
-+    p = subprocess.run(["nix-store", "-r", drv_path], stderr=subprocess.PIPE)
-+
-+    stderr = p.stderr.decode()
-+    lines = iter(stderr.split("\n"))
-+
-+    for l in lines:
-+        if l.startswith("error: hash mismatch in fixed-output derivation"):
-+            break
-+    else:
-+        raise ValueError("Did not find expected hash mismatch message")
-+
-+    for l in lines:
-+        m = re.match(r"\s+got:\s+(.+)$", l)
-+        if m:
-+            return m.group(1)
-+
-+    raise ValueError("Could not extract actual sha256 hash: ", stderr)
-+
-+
-+if __name__ == "__main__":
-+    cwd = sys.argv[1]
-+
-+    nixpkgs = abspath(join(cwd, "../../../../../.."))
-+
-+    tag_name = requests.get(
-+        "https://api.github.com/repos/emacs-tree-sitter/elisp-tree-sitter/releases/latest"
-+    ).json()["tag_name"]
-+
-+    src = get_src(tag_name)
-+
-+    with tempfile.NamedTemporaryFile(mode="w") as f:
-+        json.dump(src, f)
-+        f.flush()
-+
-+        drv_path = eval_drv(
-+            nixpkgs,
-+            """
-+        rustPlatform.buildRustPackage {
-+          pname = "tsc-dyn";
-+          version = "%s";
-+          nativeBuildInputs = [ clang ];
-+          src = fetchFromGitHub (lib.importJSON %s);
-+          sourceRoot = "source/core";
-+          cargoSha256 = lib.fakeSha256;
-+        }
-+        """
-+            % (tag_name, f.name),
-+        )
-+
-+    cargo_sha256 = get_cargo_sha256(drv_path)
-+
-+    with open(join(cwd, "src.json"), mode="w") as f:
-+        json.dump(
-+            {
-+                "src": src,
-+                "version": tag_name,
-+                "cargoSha256": cargo_sha256,
-+            },
-+            f,
-+            indent=2,
-+        )
-+        f.write("\n")
++++ b/pkgs/applications/editors/emacs/elisp-packages/tsc/src.json
+@@ -0,0 +1,10 @@
++{
++  "src": {
++    "owner": "emacs-tree-sitter",
++    "repo": "elisp-tree-sitter",
++    "rev": "909717c685ff5a2327fa2ca8fb8a25216129361c",
++    "sha256": "LrakDpP3ZhRQqz47dPcyoQnu5lROdaNlxGaQfQT6u+k="
++  },
++  "version": "0.18.0",
++  "cargoSha256": "sha256-IRCZqszBkGF8anF/kpcPOzHdOP4lAtJBAp6FS5tAOx8="
++}
