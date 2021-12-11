@@ -1,15 +1,33 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] molot-lite: 1.0.0 -> 1.1.0
-Date: Sat, 11 Dec 2021 09:14:56 +0000
-Message-ID: <149613.merged.1639214096@nixpkgs.nixlore.dev>
-In-Reply-To: <149613@nixpkgs.nixlore.dev>
-References: <149613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mariadb: init at 1.0.9
+Date: Sat, 11 Dec 2021 09:15:54 +0000
+Message-ID: <150004.rc767133217@nixpkgs.nixlore.dev>
+In-Reply-To: <150004.patch.e15100a2265b@nixpkgs.nixlore.dev>
+References: <150004@nixpkgs.nixlore.dev> <150004.patch.e15100a2265b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149613
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150004#discussion_r767133217
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53bead6290c67d753fac82a23a3cb6f16c375b0d.
+> diff --git a/pkgs/development/python-modules/mariadb/default.nix b/pkgs/development/python-modules/mariadb/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    hash = "sha256-S3sbMHowo8sSJy2bHcoNE7Zr09QVtKzrCkB/CYPzQaM=";
+> +    extension = "zip";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    libmysqlclient
+> +  ];
+> +
+
+Please add `pythonImportsCheck` as safe-guard.
+
+
+```suggestion
+
+    pythonImportsCheck = [ "mariadb" ];
+```
