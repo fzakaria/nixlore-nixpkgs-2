@@ -1,38 +1,51 @@
-From: "legendofmiracles" <legendofmiracles@protonmail.com>
+From: "little-dude" <little-dude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vkquake: 1.11.0 -> 1.12.1
-Date: Sat, 11 Dec 2021 15:54:35 +0000
-Message-ID: <150268.patch.5e0259651665@nixpkgs.nixlore.dev>
-In-Reply-To: <150268@nixpkgs.nixlore.dev>
-References: <150268@nixpkgs.nixlore.dev>
+Subject: `gns3-server`: Could not find a version that satisfies the requirement async-timeout==3.0.1
+Date: Sat, 11 Dec 2021 16:01:30 +0000
+Message-ID: <150269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150268/commits/5e025965166581aafe8170a418fb2cdef0fd058a
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150269
+X-GitHub-Login: little-dude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/quakespasm/vulkan.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
-index a71f36f72376..2dc84155324d 100644
---- a/pkgs/games/quakespasm/vulkan.nix
-+++ b/pkgs/games/quakespasm/vulkan.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vkquake";
--  version = "1.11.0";
-+  version = "1.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "Novum";
-     repo = "vkQuake";
-     rev = version;
--    sha256 = "sha256-FbHqpBiTJWeJPBHUBTOIuXRoLttmDIpip5wUvuVw8YI=";
-+    sha256 = "sha256-D6JtYhR+bkYYm4yuipNrsonziDGiDWICEohy4Mgdr+0=";
-   };
- 
-   sourceRoot = "source/Quake";
+On nixos-unstable, the `gns3-server` package does not install:
+
+### Steps To Reproduce
+
+```
+nix-env -iA nixos.gns3-server
+```
+
+### Expected behavior
+
+`gns3-server` is installed
+
+### Notify maintainers
+
+No maintainer but pinging @fabaff  who last touched `gns3/server.nix`
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+❯  nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.06 MiB download, 0.30 MiB unpacked):
+  /nix/store/4i653qmy6rs7r3m6zh60j0nwnnc5gi6k-bash-interactive-5.1-p12-dev
+copying path '/nix/store/4i653qmy6rs7r3m6zh60j0nwnnc5gi6k-bash-interactive-5.1-p12-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.4, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `"nixos-22.05pre335501.c71f061c68b"`
+ - channels(little-dude): `"home-manager, nixos-22.05pre337103.581d2d6c9cd"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150269
