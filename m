@@ -1,52 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.fastcore: init at 1.3.27
-Date: Sat, 11 Dec 2021 16:58:50 +0000
-Message-ID: <150277.patch.834ff9a60412@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.ghapi: init at 0.1.19
+Date: Sat, 11 Dec 2021 16:58:51 +0000
+Message-ID: <150277.patch.16c153f7d79f@nixpkgs.nixlore.dev>
 In-Reply-To: <150277@nixpkgs.nixlore.dev>
 References: <150277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150277/commits/834ff9a60412f510b755ce97dd7ff0678c4399fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150277/commits/16c153f7d79f682cb278a3b89be2a739bb274f66
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fastcore/default.nix       | 40 +++++++++++++++++++
+ .../python-modules/ghapi/default.nix          | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastcore/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ghapi/default.nix
 
-diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
+diff --git a/pkgs/development/python-modules/ghapi/default.nix b/pkgs/development/python-modules/ghapi/default.nix
 new file mode 100644
-index 000000000000..4783b8d33c78
+index 000000000000..428215eeee59
 --- /dev/null
-+++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/ghapi/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, packaging
 +, pytestCheckHook
++, fastcore
++, packaging
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fastcore";
-+  version = "1.3.27";
++  pname = "ghapi";
++  version = "0.1.19";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "fastai";
-+    repo = pname;
++    repo = "ghapi";
 +    rev = version;
-+    sha256 = "sha256-ogCNDh18FHP9KY0q0BIbsjPH5vGGioGh4FFUUb3c3Jc=";
++    sha256 = "sha256-UV2cfotRad9jg/X3pOysKJyMi4/XKt24kf6F4aw4vcI=";
 +  };
 +
 +  propagatedBuildInputs = [
++    fastcore
 +    packaging
 +  ];
 +
@@ -54,26 +56,26 @@ index 000000000000..4783b8d33c78
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "fastcore"
++    "ghapi"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python module for Fast AI";
-+    homepage = "https://github.com/fastai/fastcore";
++    description = "Python interface to GitHub's API";
++    homepage = "https://github.com/fastai/ghapi";
 +    license = with licenses; [ asl20 ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 679625d51a6c..0c29df70d3da 100644
+index 0c29df70d3da..b56c7119a310 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2680,6 +2680,8 @@ in {
+@@ -3146,6 +3146,8 @@ in {
  
-   fastcache = callPackage ../development/python-modules/fastcache { };
+   gflags = callPackage ../development/python-modules/gflags { };
  
-+  fastcore = callPackage ../development/python-modules/fastcore { };
++  ghapi = callPackage ../development/python-modules/ghapi { };
 +
-   fastdiff = callPackage ../development/python-modules/fastdiff { };
+   ghdiff = callPackage ../development/python-modules/ghdiff { };
  
-   fastdtw = callPackage ../development/python-modules/fastdtw { };
+   ghp-import = callPackage ../development/python-modules/ghp-import { };
