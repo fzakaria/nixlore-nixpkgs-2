@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.sphinxcontrib-blockdiag: 2.0.0 -> 3.0.0
-Date: Sat, 11 Dec 2021 18:40:48 +0000
-Message-ID: <148900.r829554322@nixpkgs.nixlore.dev>
-In-Reply-To: <148900@nixpkgs.nixlore.dev>
-References: <148900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.mockito: 1.2.2 -> 1.3.0
+Date: Sat, 11 Dec 2021 18:42:23 +0000
+Message-ID: <148903.r829554419@nixpkgs.nixlore.dev>
+In-Reply-To: <148903@nixpkgs.nixlore.dev>
+References: <148903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148900#pullrequestreview-829554322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148903#pullrequestreview-829554419
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,15 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 148900 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/148903
 
-- python38Packages.sphinxcontrib-blockdiag
-- python39Packages.sphinxcontrib-blockdiag
+4 packages failed to build:
+python38Packages.robotframework-selenium2library python38Packages.robotframework-seleniumlibrary python39Packages.robotframework-selenium2library python39Packages.robotframework-seleniumlibrary
+
+2 packages built:
+python38Packages.mockito python39Packages.mockito
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
