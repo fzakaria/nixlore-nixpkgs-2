@@ -1,17 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvswitch: bump LTS version
-Date: Sat, 11 Dec 2021 08:53:32 +0000
-Message-ID: <149283.r829514196@nixpkgs.nixlore.dev>
-In-Reply-To: <149283@nixpkgs.nixlore.dev>
-References: <149283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.24.0 -> 0.26.1
+Date: Sat, 11 Dec 2021 08:54:11 +0000
+Message-ID: <149210.c991558267@nixpkgs.nixlore.dev>
+In-Reply-To: <149210@nixpkgs.nixlore.dev>
+References: <149210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149283#pullrequestreview-829514196
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149210#issuecomment-991558267
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 149210` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This needs a `mkRemovedOptionModule` for `ipsec` and an entry in the release notes.
+  1 package built:
+
+- grype
