@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3.pkgs.bitarray: fetch source from git, not PyPI
-Date: Sat, 11 Dec 2021 14:05:09 +0000
-Message-ID: <150251.patch.52fee3b6dd67@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3.pkgs.bitcoin-price-api: fetch source from git, not PyPI
+Date: Sat, 11 Dec 2021 14:05:10 +0000
+Message-ID: <150251.patch.6c67eaa488c8@nixpkgs.nixlore.dev>
 In-Reply-To: <150251@nixpkgs.nixlore.dev>
 References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/52fee3b6dd67d016aee772ca9fe217bf79bf5f2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/6c67eaa488c849665ecf8f5e93000b65ab98a0aa
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Uploads to PyPI often do not include tests or documentation.
 ---
- pkgs/development/python-modules/bitarray/default.nix | 10 ++++++----
+ .../python-modules/bitcoin-price-api/default.nix       | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index 43cc2dbd5bce..c5a4730c3bcb 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , python
- }:
+diff --git a/pkgs/development/python-modules/bitcoin-price-api/default.nix b/pkgs/development/python-modules/bitcoin-price-api/default.nix
+index c9d317a81c3c..f8f956158e14 100644
+--- a/pkgs/development/python-modules/bitcoin-price-api/default.nix
++++ b/pkgs/development/python-modules/bitcoin-price-api/default.nix
+@@ -1,13 +1,15 @@
+-{ lib, buildPythonPackage, fetchPypi
++{ lib, buildPythonPackage, fetchFromGitHub
+ , python-dateutil, requests }:
  
-@@ -8,9 +8,11 @@ buildPythonPackage rec {
-   pname = "bitarray";
-   version = "2.3.4";
+ buildPythonPackage rec {
+   pname = "bitcoin-price-api";
+   version = "0.0.4";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "f19c62425576d3d1821ed711b94d1a4e5ede8f05ca121e99b6d978ed49c7a765";
+-    sha256 = "bc68076f9632aaa9a8009d916d67a709c1e045dd904cfc7a3e8be33960d32029";
 +  src = fetchFromGitHub {
-+     owner = "ilanschnell";
-+     repo = "bitarray";
-+     rev = "2.3.4";
-+     sha256 = "0jd5r8ggz870y3165b3p0na684g1jmf17gkfhl8fxw34hbvsmiwb";
++     owner = "dursk";
++     repo = "bitcoin-price-api";
++     rev = "v0.0.4";
++     sha256 = "1fjigd0v9r7hnjdnpyslzy1hh5njjqsbj2k5xy812x0j4pkbyqra";
    };
  
-   checkPhase = ''
+   propagatedBuildInputs = [ python-dateutil requests ];
