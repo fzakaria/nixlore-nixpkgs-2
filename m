@@ -1,17 +1,19 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] rewrite autoPatchelfHook in python
-Date: Fri, 10 Dec 2021 23:32:09 +0000
-Message-ID: <149731.c991372843@nixpkgs.nixlore.dev>
-In-Reply-To: <149731@nixpkgs.nixlore.dev>
-References: <149731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leptonica: 1.81.1 -> 1.82.0
+Date: Sat, 11 Dec 2021 01:28:08 +0000
+Message-ID: <149984.r829438201@nixpkgs.nixlore.dev>
+In-Reply-To: <149984@nixpkgs.nixlore.dev>
+References: <149984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149731#issuecomment-991372843
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149984#pullrequestreview-829438201
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fail to properly test this on androidenv. Accessing the 25.* tools version is not trivial.
+Approved.
 
-nix-review is funny: "1059 packages updated"
+`nixpkgs-review` reveals no new failures, macos 10.15, nixos x86_64 &aarch64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
