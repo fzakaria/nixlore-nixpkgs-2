@@ -1,38 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gdu: 5.12.0 -> 5.12.1
-Date: Sat, 11 Dec 2021 22:44:56 +0000
-Message-ID: <150323.patch.445638d3ecdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dnsrecon: 0.10.1 -> 1.0.0
+Date: Sat, 11 Dec 2021 22:44:57 +0000
+Message-ID: <150323.patch.6fab6f5665ff@nixpkgs.nixlore.dev>
 In-Reply-To: <150323@nixpkgs.nixlore.dev>
 References: <150323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150323/commits/445638d3ecdc239e62d78cfee776a01753d03e11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150323/commits/6fab6f5665ffcd9afe70178dd7ea4ec0167bdb7f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/gdu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/dnsrecon/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
-index e70e82261595..a771e3967c80 100644
---- a/pkgs/tools/system/gdu/default.nix
-+++ b/pkgs/tools/system/gdu/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/tools/security/dnsrecon/default.nix b/pkgs/tools/security/dnsrecon/default.nix
+index 6fa2041de3c0..e3fe955eb9f1 100644
+--- a/pkgs/tools/security/dnsrecon/default.nix
++++ b/pkgs/tools/security/dnsrecon/default.nix
+@@ -5,19 +5,20 @@
  
- buildGoModule rec {
-   pname = "gdu";
--  version = "5.12.0";
-+  version = "5.12.1";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dnsrecon";
+-  version = "0.10.1";
++  version = "1.0.0";
++  format = "other";
  
    src = fetchFromGitHub {
-     owner = "dundee";
+     owner = "darkoperator";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-GcipzV6TgJLXY5RgzFssaInBFIFORKr6wcZB6fD16OY=";
-+    sha256 = "sha256-pXHMNyebUkHEZvUWtDkyp5Fqk07GA5sd+254fls8PjU=";
+     rev = version;
+-    sha256 = "1ysf8wx287psfk89r0i2vgnrjvxdj44s6nhf6sva59jbwvr9lghy";
++    sha256 = "sha256-VRO5ugr/+iZh+hh3tVs/JNAr7GXao/HK43O3FlkbcSM=";
    };
  
-   vendorSha256 = "0ls0pw1m6hy203cdkmp9847h2fmvc4hjkv5x2v6r7516cqbs25ac";
+-  format = "other";
+-
+-  pythonPath = with python3.pkgs; [
+-    dnspython netaddr lxml
++  propagatedBuildInputs = with python3.pkgs; [
++    dnspython
++    netaddr
++    lxml
+   ];
+ 
+   postPatch = ''
+@@ -36,11 +37,11 @@ python3.pkgs.buildPythonApplication rec {
+     runHook postInstall
+   '';
+ 
++
+   meta = with lib; {
+-    description = "DNS Enumeration Script";
++    description = "DNS Enumeration script";
+     homepage = "https://github.com/darkoperator/dnsrecon";
+     license = licenses.gpl2Only;
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ c0bw3b fab ];
+   };
+ }
