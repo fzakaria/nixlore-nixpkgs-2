@@ -1,17 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Surge-XT: unstable-2021-11-07 -> unstable-2021-12-11
-Date: Sat, 11 Dec 2021 16:50:19 +0000
-Message-ID: <149487.c991709268@nixpkgs.nixlore.dev>
-In-Reply-To: <149487@nixpkgs.nixlore.dev>
-References: <149487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-sites: run tests
+Date: Sat, 11 Dec 2021 17:12:34 +0000
+Message-ID: <149418.c991716187@nixpkgs.nixlore.dev>
+In-Reply-To: <149418@nixpkgs.nixlore.dev>
+References: <149418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149487#issuecomment-991709268
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149418#issuecomment-991716187
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It needs some X-libs added, either via makeWrapper or patchelf
+Result of `nixpkgs-review pr 149418` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sometime explicitly linking them with `NIX_CFLAGS_COMPILE="-lthelib"` also works
+  2 packages built:
+
+- python38Packages.django-sites
+- python39Packages.django-sites
