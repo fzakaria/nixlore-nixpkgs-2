@@ -1,64 +1,93 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: separate assignment and export
-Date: Sat, 11 Dec 2021 16:42:29 +0000
-Message-ID: <150272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: separate export and dynamic variable assignment
+Date: Sat, 11 Dec 2021 16:42:30 +0000
+Message-ID: <150272.patch.53a12f878e51@nixpkgs.nixlore.dev>
+In-Reply-To: <150272@nixpkgs.nixlore.dev>
+References: <150272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150272/commits/53a12f878e51cc00c311c62bbf4156553fea2460
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The original code does dynamic variable evaluation, assignment and export all in one.
-I thought it would be clearer to separate those 3 steps.
-
-The function can be tested with the following script
-```
-exportAppend() {
-    local ref="$1"
-    local append="$2"
-    eval "$ref=\"${!ref:-}$append\""
-    export "$ref"
-}
-
-var1="something"
-exportAppend "var1" " else"
-echo $var1
-exportAppend "var2" " else"
-echo $var2
-```
-I'm happy to drop this PR if people disagree with the change. I thought I would propose it.
-
-@andersk if you have an opinion I'm interested (positive or negative, happy to drop this PR).
-@andychu
-
-One thought I had was that append can't contain double quotes. I don't see why that would be the case, but perhaps I should document it.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150272
-base-commit: 5051a8313a6bcea03f0e143d927486e8ec087102
+ pkgs/build-support/bintools-wrapper/setup-hook.sh      |  4 ++--
+ pkgs/build-support/cc-wrapper/setup-hook.sh            |  4 ++--
+ .../libraries/gettext/gettext-setup-hook.sh            |  2 +-
+ pkgs/stdenv/generic/setup.sh                           | 10 ++++++++++
+ 4 files changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
+index 7e9547b96c25..bde11fda3b14 100644
+--- a/pkgs/build-support/bintools-wrapper/setup-hook.sh
++++ b/pkgs/build-support/bintools-wrapper/setup-hook.sh
+@@ -14,7 +14,7 @@ bintoolsWrapper_addLDVars () {
+     getHostRoleEnvHook
+ 
+     if [[ -d "$1/lib64" && ! -L "$1/lib64" ]]; then
+-        export NIX_LDFLAGS${role_post}+=" -L$1/lib64"
++        exportAppend "NIX_LDFLAGS$role_post" "-L$1/lib64"
+     fi
+ 
+     if [[ -d "$1/lib" ]]; then
+@@ -24,7 +24,7 @@ bintoolsWrapper_addLDVars () {
+         # directories and bloats the size of the environment variable space.
+         local -a glob=( $1/lib/lib* )
+         if [ "${#glob[*]}" -gt 0 ]; then
+-            export NIX_LDFLAGS${role_post}+=" -L$1/lib"
++            exportAppend "NIX_LDFLAGS$role_post" " -L$1/lib"
+         fi
+     fi
+ }
+diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+index 6a913cc4eac7..1935e0b25bb8 100644
+--- a/pkgs/build-support/cc-wrapper/setup-hook.sh
++++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
+@@ -69,11 +69,11 @@ ccWrapper_addCVars () {
+     getHostRoleEnvHook
+ 
+     if [ -d "$1/include" ]; then
+-        export NIX_CFLAGS_COMPILE${role_post}+=" -isystem $1/include"
++        exportAppend "NIX_CFLAGS_COMPILE$role_post" " -isystem $1/include"
+     fi
+ 
+     if [ -d "$1/Library/Frameworks" ]; then
+-        export NIX_CFLAGS_COMPILE${role_post}+=" -iframework $1/Library/Frameworks"
++        exportAppend "NIX_CFLAGS_COMPILE$role_post" " -iframework $1/Library/Frameworks"
+     fi
+ }
+ 
+diff --git a/pkgs/development/libraries/gettext/gettext-setup-hook.sh b/pkgs/development/libraries/gettext/gettext-setup-hook.sh
+index 5cc9655a89bc..c12c092352fa 100644
+--- a/pkgs/development/libraries/gettext/gettext-setup-hook.sh
++++ b/pkgs/development/libraries/gettext/gettext-setup-hook.sh
+@@ -13,5 +13,5 @@ addEnvHooks "$hostOffset" gettextDataDirsHook
+ if [ -n "@gettextNeedsLdflags@" -a -z "${dontAddExtraLibs-}" ]; then
+     # See pkgs/build-support/setup-hooks/role.bash
+     getHostRole
+-    export NIX_LDFLAGS${role_post}+=" -lintl"
++    exportAppend "NIX_LDFLAGS$role_post" " -lintl"
+ fi
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 2951813c0f71..c45d8e70672e 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -249,6 +249,16 @@ printWords() {
+     printf '%s ' "$@"
+ }
+ 
++# This function was created to separate the assign and the export step of a dynamic variable
++# abstracted in a function since used in several places
++# Note: $append can't contain " (double quotes)
++exportAppend() {
++    local ref="$1"
++    local append="$2"
++    eval "$ref=\"${!ref:-}$append\""
++    export "$ref"
++}
++
+ ######################################################################
+ # Initialisation.
+ 
