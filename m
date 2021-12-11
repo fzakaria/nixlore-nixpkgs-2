@@ -1,12 +1,12 @@
 From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3.pkgs.cloudpickle: fetch source from git, not PyPI
-Date: Sat, 11 Dec 2021 14:05:48 +0000
-Message-ID: <150251.patch.afb8ade6c2be@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3.pkgs.cloudscraper: fetch source from git, not PyPI
+Date: Sat, 11 Dec 2021 14:05:49 +0000
+Message-ID: <150251.patch.03c744f0272a@nixpkgs.nixlore.dev>
 In-Reply-To: <150251@nixpkgs.nixlore.dev>
 References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/afb8ade6c2be9934f1ad1fa12df704c9bd4c1cbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251/commits/03c744f0272a703322a55955fb2937a94017d4ea
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,34 @@ Content-Transfer-Encoding: 8bit
 
 Uploads to PyPI often do not include tests or documentation.
 ---
- .../development/python-modules/cloudpickle/default.nix | 10 ++++++----
+ .../python-modules/cloudscraper/default.nix            | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cloudpickle/default.nix b/pkgs/development/python-modules/cloudpickle/default.nix
-index f525b6e7f1df..2a4d7c5f2dd5 100644
---- a/pkgs/development/python-modules/cloudpickle/default.nix
-+++ b/pkgs/development/python-modules/cloudpickle/default.nix
-@@ -1,13 +1,15 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27, pytest, mock }:
-+{ lib, buildPythonPackage, fetchFromGitHub, isPy27, pytest, mock }:
- 
- buildPythonPackage rec {
-   pname = "cloudpickle";
-   version = "1.6.0";
-   disabled = isPy27; # abandoned upstream
+diff --git a/pkgs/development/python-modules/cloudscraper/default.nix b/pkgs/development/python-modules/cloudscraper/default.nix
+index cd11aa03f863..e01ea3cec6f1 100644
+--- a/pkgs/development/python-modules/cloudscraper/default.nix
++++ b/pkgs/development/python-modules/cloudscraper/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , isPy3k
+-, fetchPypi
++, fetchFromGitHub
+ , requests
+ , requests-toolbelt
+ , pyparsing
+@@ -12,9 +12,11 @@ buildPythonPackage rec {
+   version = "1.2.58";
+   disabled = !isPy3k;
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "9bc994f9e9447593bd0a45371f0e7ac7333710fcf64a4eb9834bf149f4ef2f32";
+-    sha256 = "1wnzv2k8cm8q1x18r4zg8pcnpm4gsdp82hywwjimp2v2qll918nx";
 +  src = fetchFromGitHub {
-+     owner = "cloudpipe";
-+     repo = "cloudpickle";
-+     rev = "v1.6.0";
-+     sha256 = "1584d21d4rcpryn8yfz0pjnjprk4zm367m0razdcz8cjbsh0dxp6";
++     owner = "venomous";
++     repo = "cloudscraper";
++     rev = "1.2.58";
++     sha256 = "18fbp086imabjxly04rrchbf6n6m05bpd150zxbw7z2w3mjnpsqd";
    };
  
-   buildInputs = [ pytest mock ];
+   propagatedBuildInputs = [
