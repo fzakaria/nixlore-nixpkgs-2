@@ -1,77 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.adal: enable tests
-Date: Sat, 11 Dec 2021 22:33:17 +0000
-Message-ID: <150321.patch.34bca2346475@nixpkgs.nixlore.dev>
-In-Reply-To: <150321@nixpkgs.nixlore.dev>
-References: <150321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nordzy-cursor-theme: init at 0.1.0
+Date: Sat, 11 Dec 2021 22:42:52 +0000
+Message-ID: <150322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150321/commits/34bca23464758bcb31e8bcfd4df40c700ec2ffe0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150322
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adal/default.nix           | 42 +++++++++++++++----
- 1 file changed, 35 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/adal/default.nix b/pkgs/development/python-modules/adal/default.nix
-index d3826013c8ee..45c256b6647b 100644
---- a/pkgs/development/python-modules/adal/default.nix
-+++ b/pkgs/development/python-modules/adal/default.nix
-@@ -1,19 +1,47 @@
--{ lib, buildPythonPackage, fetchPypi
--, requests, pyjwt, python-dateutil }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, httpretty
-+, pyjwt
-+, pytestCheckHook
-+, python-dateutil
-+, requests
-+}:
- 
- buildPythonPackage rec {
-   pname = "adal";
-   version = "1.2.7";
-+  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "d74f45b81317454d96e982fd1c50e6fb5c99ac2223728aea8764433a39f566f1";
-+  src = fetchFromGitHub {
-+    owner = "AzureAD";
-+    repo = "azure-activedirectory-library-for-python";
-+    rev = version;
-+    hash = "sha256-HE8/P0aohoZNeMdcQVKdz6M31FMrjsd7oVytiaD0idI=";
-   };
- 
--  propagatedBuildInputs =  [ requests pyjwt python-dateutil ];
-+  propagatedBuildInputs = [
-+    pyjwt
-+    python-dateutil
-+    requests
-+  ];
-+
-+  checkInputs = [
-+    httpretty
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # AssertionError: 'Mex [23 chars]tp error:...
-+    "test_failed_request"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "adal"
-+  ];
- 
-   meta = with lib; {
--    description = "Library to make it easy for python application to authenticate to Azure Active Directory (AAD) in order to access AAD protected web resources";
-+    description = "Python module to authenticate to Azure Active Directory (AAD) in order to access AAD protected web resources";
-     homepage = "https://github.com/AzureAD/azure-activedirectory-library-for-python";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
+Added the nordzy cursor theme as a package
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150322
+base-commit: 3c1a2ceb0a93e40948d4a0a32a14fed097d4a9aa
