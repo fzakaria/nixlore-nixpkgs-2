@@ -1,15 +1,22 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ipfs:_0.10.0_=E2=86=92_0.11.0?=
-Date: Sat, 11 Dec 2021 16:50:07 +0000
-Message-ID: <150072.c991709210@nixpkgs.nixlore.dev>
-In-Reply-To: <150072@nixpkgs.nixlore.dev>
-References: <150072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: separate assignment and export
+Date: Sat, 11 Dec 2021 16:51:32 +0000
+Message-ID: <150272.c991709619@nixpkgs.nixlore.dev>
+In-Reply-To: <150272@nixpkgs.nixlore.dev>
+References: <150272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150072#issuecomment-991709210
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150272#issuecomment-991709619
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @risicle, then it seems it would be best to have multiple versions of ipfs on nixpkgs.
+The incorrect quoting causes over-evaluation problems.
+
+```console
+$ exportAppend x 'bar "baz quux"'
+quux: command not found
+```
+
+Also, I don’t see any clarity advantage in replacing the normal syntax `export x+=y` with a custom function `exportAppend x y`? If this is for portability to `osh`, say that (but maybe `export x+=y` should just be added to `osh`).
