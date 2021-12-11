@@ -1,27 +1,27 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.openai: init at 0.11.4
-Date: Sat, 11 Dec 2021 00:58:14 +0000
-Message-ID: <147185.rc767065106@nixpkgs.nixlore.dev>
-In-Reply-To: <147185.rc759618693@nixpkgs.nixlore.dev>
-References: <147185@nixpkgs.nixlore.dev> <147185.rc759618693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Introduce `lib.updateManyAttrsByPath`
+Date: Sat, 11 Dec 2021 18:00:14 +0000
+Message-ID: <147077.rc767178266@nixpkgs.nixlore.dev>
+In-Reply-To: <147077.patch.85003ecdbb11@nixpkgs.nixlore.dev>
+References: <147077@nixpkgs.nixlore.dev> <147077.patch.85003ecdbb11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147185#discussion_r767065106
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147077#discussion_r767178266
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pandas-stubs/default.nix b/pkgs/development/python-modules/pandas-stubs/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -78,6 +78,87 @@ rec {
 > [...]
-> +    inherit pname version;
-> +    sha256 = "9f16206e48ce7aaf499703a07e9196e40a62e3364149105fbe1f9a2f82efecf3";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    typing-extensions
-> +  ];
-> +
+> +            # Return the input if we don't have any nested modifications
+> +            input
+> +          else
+> +            # Otherwise, map over the attribute set and apply modifications for
+> +            # each of them
+> +            if isAttrs input then
+> +              input //
+> +              mapAttrs (name: value: go (prefixLength + 1) value (input.${name} or {})) nested
 
-Done.
+Won't manage a full review today, but I did notice that you could rearrange the `go` params to support currying here, which the evaluator will like (even if it's minor).
