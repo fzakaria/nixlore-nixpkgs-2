@@ -1,33 +1,20 @@
-From: "Aaron Janse" <aaron@ajanse.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/games/papermc/default.nix
-Date: Sun, 12 Dec 2021 01:46:55 +0000
-Message-ID: <150353.patch.979b216eaf89@nixpkgs.nixlore.dev>
-In-Reply-To: <150353@nixpkgs.nixlore.dev>
-References: <150353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-21.11] papermc: 1.17.1r97 -> 1.17.1r399
+Date: Sun, 12 Dec 2021 01:47:00 +0000
+Message-ID: <150354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150353/commits/979b216eaf8968e6d09d3b8152df7f4c4e0c33fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150354
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Joel <jyooru+github@protonmail.ch>
-(cherry picked from commit 53d7554d151c54489175fedca7f45a85d72ee59f)
----
- pkgs/games/papermc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #149989.
 
-diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
-index 0eb996bdf121..e1554bdcb410 100644
---- a/pkgs/games/papermc/default.nix
-+++ b/pkgs/games/papermc/default.nix
-@@ -4,7 +4,7 @@ let
-   buildNum = "399";
-   jar = fetchurl {
-     url = "https://papermc.io/api/v2/projects/paper/versions/${mcVersion}/builds/${buildNum}/downloads/paper-${mcVersion}-${buildNum}.jar";
--    sha256 = "sha256-Vkvzp41nSsgoJLHcL846kHLf/yaehyNnNUqDq00G4nw=";
-+    sha256 = "01374201dkzrx28phy87wji7kzjwx8bpjzv85bjl6672ziskbmpd";
-   };
- in stdenv.mkDerivation {
-   pname = "papermc";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150354
+base-commit: b9a9a7bb967c826ebdc2df347b6af6fe6aa10e8e
