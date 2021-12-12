@@ -1,23 +1,27 @@
 From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rstudio-server: Initial commit for rstudio-server and associated wrapper
-Date: Sun, 12 Dec 2021 20:22:20 +0000
-Message-ID: <95831.rc767322569@nixpkgs.nixlore.dev>
-In-Reply-To: <95831.rc767218054@nixpkgs.nixlore.dev>
-References: <95831@nixpkgs.nixlore.dev> <95831.rc767218054@nixpkgs.nixlore.dev>
+Date: Sun, 12 Dec 2021 21:03:32 +0000
+Message-ID: <95831.rc767327504@nixpkgs.nixlore.dev>
+In-Reply-To: <95831.rc767218345@nixpkgs.nixlore.dev>
+References: <95831@nixpkgs.nixlore.dev> <95831.rc767218345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#discussion_r767322569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95831#discussion_r767327504
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-> @@ -30,6 +31,9 @@
->  , nodejs
->  , mkYarnModules
->  , qmake
-> +, server ? false # build server version
-> +, sqlite
+> diff --git a/pkgs/development/r-modules/wrapper-rstudio.nix b/pkgs/development/r-modules/wrapper-rstudio.nix
+> @@ -22,14 +29,27 @@ runCommand (rstudio.name + "-wrapper") {
+> [...]
+> +      echo -n $R_LIBS_SITE | sed -e 's/:/", "/g' >> $out/$fixLibsR
+> +      echo -n "\"))" >> $out/$fixLibsR
+> +      echo >> $out/$fixLibsR
+> +    '' +
+> +    (if
+> +      rstudio.server then ''
+> +      makeWrapper ${rstudio}/bin/rsession $out/bin/rsession \
+> +        --set R_PROFILE_USER $out/$fixLibsR --set FONTCONFIG_FILE ${fontconfig.out}/etc/fonts/fonts.conf
 
-No, it will be an error if undefined as pattern matching isn't lazy. This is only going to be a problem if something is removed from nixpkgs, at which point we need to fix this expression anyway.
+That would be a great new PR :).
