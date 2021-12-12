@@ -1,40 +1,27 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/29] linux/hardened/patches/5.4: 5.4.163-hardened1 -> 5.4.164-hardened1
-Date: Sun, 12 Dec 2021 22:34:16 +0000
-Message-ID: <150484.patch.4c572e860246@nixpkgs.nixlore.dev>
-In-Reply-To: <150484@nixpkgs.nixlore.dev>
-References: <150484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Improvements to qgis and grass packaging, introduce qgis-ltr derivation
+Date: Sun, 12 Dec 2021 22:35:37 +0000
+Message-ID: <150286.rc767338075@nixpkgs.nixlore.dev>
+In-Reply-To: <150286.patch.f707c481eea5@nixpkgs.nixlore.dev>
+References: <150286@nixpkgs.nixlore.dev> <150286.patch.f707c481eea5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150484/commits/4c572e8602464e21682e524902cb35b682b655aa
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150286#discussion_r767338075
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc7d9307aeeb3a295a0c2000f8524f2a8ec44827)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27778,12 +27778,18 @@ with pkgs;
+> [...]
+>    qgis-unwrapped = libsForQt5.callPackage ../applications/gis/qgis/unwrapped.nix {
+> -    withGrass = false;
+> +    withGrass = true;
+>    };
+>  
+>    qgis = callPackage ../applications/gis/qgis { };
+>  
+> +  qgis-ltr = callPackage ../applications/gis/qgis/ltr.nix { };
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 095a932bc78d..faeff2148e18 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -42,11 +42,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.163-hardened1.patch",
--            "sha256": "1yybid435c466grsfx53iax5x0b1ycz7a02ymx9r85gixp6qd3bp",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.163-hardened1/linux-hardened-5.4.163-hardened1.patch"
-+            "name": "linux-hardened-5.4.164-hardened1.patch",
-+            "sha256": "1kynk3979jx7b03gkan7b92vf3719wvkdzn5dmdrliy1g5pzx87k",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.164-hardened1/linux-hardened-5.4.164-hardened1.patch"
-         },
--        "sha256": "1glh0azkrqdwydvbz9rp3czc5ppb72gq7svl3zbkjc6qfqbzwik2",
--        "version": "5.4.163"
-+        "sha256": "0142nic300xjdz9s6w1cp6cyhk2c2wpks9wxzqca6jz4da7k0l9r",
-+        "version": "5.4.164"
-     }
- }
+Sorry, but the ordering annoys me here. Could you group `qgis-ltr` and `qgis-ltr-unwrapped` together?
