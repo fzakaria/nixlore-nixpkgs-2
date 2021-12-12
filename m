@@ -1,18 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: please don't strip symbols for zrythm
-Date: Sun, 12 Dec 2021 11:28:46 +0000
-Message-ID: <150403.c991880451@nixpkgs.nixlore.dev>
-In-Reply-To: <150403@nixpkgs.nixlore.dev>
-References: <150403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsnow: 3.3.2 -> 3.3.6
+Date: Sun, 12 Dec 2021 11:29:10 +0000
+Message-ID: <150376.merged.1639308550@nixpkgs.nixlore.dev>
+In-Reply-To: <150376@nixpkgs.nixlore.dev>
+References: <150376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150403#issuecomment-991880451
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150376
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, done.
-
-I had another crash.
-Was this a better report?
+Merged into master as 558d0e100df756f566de61dd96adaa5fae385f5b.
