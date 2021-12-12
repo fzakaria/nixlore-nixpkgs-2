@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.gnome-calendar: 41.1 -> 41.2
-Date: Sun, 12 Dec 2021 01:29:30 +0000
-Message-ID: <150351.patch.ca7536af9506@nixpkgs.nixlore.dev>
-In-Reply-To: <150351@nixpkgs.nixlore.dev>
-References: <150351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ajour: 1.3.1 -> 1.3.2
+Date: Sun, 12 Dec 2021 01:30:54 +0000
+Message-ID: <150342.merged.1639272654@nixpkgs.nixlore.dev>
+In-Reply-To: <150342@nixpkgs.nixlore.dev>
+References: <150342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150351/commits/ca7536af9506649388a3a8eaf3d8256f4d3aaaf4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150342
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/apps/gnome-calendar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-index 89b6b1e384c3..db353165c28d 100644
---- a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-calendar";
--  version = "41.1";
-+  version = "41.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "m1EmsjPhuPic9MIyYIlXHYKakwPsieplz2IWTmp0IuE=";
-+    sha256 = "lWsvGQMiZRxn/mZyI4lviqWs8ztwraWjsFpTYb2mYRo=";
-   };
- 
-   patches = [
+Merged into master as b20158068b96fed847b15d6da4465b297cd8d4be.
