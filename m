@@ -1,38 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] python3Packages.aioymaps: 1.2.1 -> 1.2.2
-Date: Sun, 12 Dec 2021 13:19:17 +0000
-Message-ID: <150420.patch.632c8b42c45b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] python3Packages.buienradar: 1.0.4 -> 1.05
+Date: Sun, 12 Dec 2021 13:19:18 +0000
+Message-ID: <150420.patch.ecc5da774398@nixpkgs.nixlore.dev>
 In-Reply-To: <150420@nixpkgs.nixlore.dev>
 References: <150420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150420/commits/632c8b42c45bb6f8ab87d2db5672c23abd018d4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150420/commits/ecc5da7743983b7fbb41d8cee0c9c99823940f11
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioymaps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/buienradar/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioymaps/default.nix b/pkgs/development/python-modules/aioymaps/default.nix
-index 69aef58a1b8f..c23451b9db92 100644
---- a/pkgs/development/python-modules/aioymaps/default.nix
-+++ b/pkgs/development/python-modules/aioymaps/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/buienradar/default.nix b/pkgs/development/python-modules/buienradar/default.nix
+index a366e0cdd3bc..ba288f59b28a 100644
+--- a/pkgs/development/python-modules/buienradar/default.nix
++++ b/pkgs/development/python-modules/buienradar/default.nix
+@@ -13,15 +13,16 @@
  
  buildPythonPackage rec {
-   pname = "aioymaps";
--  version = "1.2.1";
-+  version = "1.2.2";
+   pname = "buienradar";
+-  version = "1.0.4";
++  version = "1.0.5";
  
-   disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.4";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-8U8I2pqvvm87IW1hhR4CGyIWdM/jsRPRP6u2yYGXdBw=";
-+    sha256 = "sha256-ZWolVsh6MSEA3h62ERaCLSVAr+vl53yysPjulMtW4QI=";
+   src = fetchFromGitHub {
+     owner = "mjj4791";
+     repo = "python-buienradar";
+-    rev = version;
+-    sha256 = "1s0m5x7wdvzzsm797lh6531k614ybh7z0cikxjxqw377mivpz4wq";
++    # https://github.com/mjj4791/python-buienradar/issues/14
++    rev = "caa66ea855dbcc7cf6ee13291d9b2ed7ac01ef98";
++    hash = "sha256:0xz03xj5qjayriaah20adh0ycvlvb8jdvgh7w5gm236n64g6krj0";
    };
  
    propagatedBuildInputs = [
