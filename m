@@ -1,31 +1,15 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/unifi: Apply log4j2 mitigation
-Date: Sun, 12 Dec 2021 13:32:46 +0000
-Message-ID: <150426.patch.22e78143f2de@nixpkgs.nixlore.dev>
-In-Reply-To: <150426@nixpkgs.nixlore.dev>
-References: <150426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 1.0.11 -> 1.1
+Date: Sun, 12 Dec 2021 13:32:50 +0000
+Message-ID: <150414.c991899280@nixpkgs.nixlore.dev>
+In-Reply-To: <150414@nixpkgs.nixlore.dev>
+References: <150414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150426/commits/22e78143f2de93148bbecfd1b291122ee82a7273
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150414#issuecomment-991899280
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e992604bf0b4afb4c3e8ccad04d6ea69bba49681)
----
- nixos/modules/services/networking/unifi.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-index 62bcf7a14972..1ccaa259295b 100644
---- a/nixos/modules/services/networking/unifi.nix
-+++ b/nixos/modules/services/networking/unifi.nix
-@@ -7,6 +7,7 @@ let
-     @${cfg.jrePackage}/bin/java java \
-         ${optionalString (cfg.initialJavaHeapSize != null) "-Xms${(toString cfg.initialJavaHeapSize)}m"} \
-         ${optionalString (cfg.maximumJavaHeapSize != null) "-Xmx${(toString cfg.maximumJavaHeapSize)}m"} \
-+        ${optionalString (lib.versionOlder cfg.unifiPackage.version "6.5.54") "-Dlog4j2.formatMsgNoLookups=true"} \
-         -jar ${stateDir}/lib/ace.jar
-   '';
-   mountPoints = [
+Duplicate of #149720
