@@ -1,40 +1,41 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "Jorge Acereda" <jacereda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] copper: 4.4 -> 4.6
-Date: Sun, 12 Dec 2021 13:17:31 +0000
-Message-ID: <150419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] copper: 4.4 -> 4.6
+Date: Sun, 12 Dec 2021 13:17:32 +0000
+Message-ID: <150419.patch.89f9319f09b3@nixpkgs.nixlore.dev>
+In-Reply-To: <150419@nixpkgs.nixlore.dev>
+References: <150419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150419/commits/89f9319f09b3bf4cc49d371024660e271257ec03
 X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update code-browser. This update probably breaks the current code-browser build, a separate PR will be opened for code-browser.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150419
-base-commit: 926abc0db22ed819587e5051b57d1607a6246eb8
+ pkgs/development/compilers/copper/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/copper/default.nix b/pkgs/development/compilers/copper/default.nix
+index 736004fb580d..67d31f6f5e10 100644
+--- a/pkgs/development/compilers/copper/default.nix
++++ b/pkgs/development/compilers/copper/default.nix
+@@ -4,16 +4,15 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "copper";
+-  version = "4.4";
++  version = "4.6";
+   src = fetchurl {
+     url = "https://tibleiz.net/download/copper-${version}-src.tar.gz";
+-    sha256 = "1nf0bw143rjhd019yms3k6k531rahl8anidwh6bif0gm7cngfwfw";
++    sha256 = "sha256-tyxAMJp4H50eBz8gjt2O3zj5fq6nOIXKX47wql8aUUg=";
+   };
+   buildInputs = [
+     libffi
+   ];
+   postPatch = ''
+-    substituteInPlace Makefile --replace "-s scripts/" "scripts/"
+     patchShebangs .
+   '';
+   buildPhase = ''
