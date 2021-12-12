@@ -1,16 +1,19 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/archisteamfarm: init; ASF-ui: init; ArchiSteamFarm: 5.1.5.3 -> 5.2.0.10 & fix build on aarch-64
-Date: Sat, 11 Dec 2021 23:01:45 +0000
-Message-ID: <148541.c991801440@nixpkgs.nixlore.dev>
-In-Reply-To: <148541@nixpkgs.nixlore.dev>
-References: <148541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seahub: fix webpack loader compatibility
+Date: Sun, 12 Dec 2021 01:18:44 +0000
+Message-ID: <148477.r829576000@nixpkgs.nixlore.dev>
+In-Reply-To: <148477@nixpkgs.nixlore.dev>
+References: <148477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148541#issuecomment-991801440
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148477#pullrequestreview-829576000
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Service is now smoothly running on my pi, out of the box. I'm unsure why aarch64 has different dependencies (any other dotnet package in nix just works) (maybe that's something @justarchi knows something about 😅 ), but I'm glad it works now.
-I've also added a new option, to configure the IPC interface.
+Approved.
+
+Just applied this fix to my seafile instance and I can confirm that it works, thank you!
+
+Reviewed-by: Pacman99 <Pacman99@users.noreply.github.com>
