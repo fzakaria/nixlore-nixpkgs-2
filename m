@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmol: 14.31.49 -> 14.32.2
-Date: Sun, 12 Dec 2021 00:23:05 +0000
-Message-ID: <150031.merged.1639268585@nixpkgs.nixlore.dev>
-In-Reply-To: <150031@nixpkgs.nixlore.dev>
-References: <150031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papermc: 1.17.1r97 -> 1.17.1r399
+Date: Sun, 12 Dec 2021 01:12:13 +0000
+Message-ID: <149989.c991814888@nixpkgs.nixlore.dev>
+In-Reply-To: <149989@nixpkgs.nixlore.dev>
+References: <149989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150031
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149989#issuecomment-991814888
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e570d0034df2923b8b4ad158cdc23ddc7d34f1e.
+Should we backport this because it fixes a RCE security issue?
