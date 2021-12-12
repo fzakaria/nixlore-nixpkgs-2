@@ -1,38 +1,50 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Janet from 1.16.1 -> 1.19.2
-Date: Sun, 12 Dec 2021 13:57:13 +0000
-Message-ID: <150415.c991903126@nixpkgs.nixlore.dev>
-In-Reply-To: <150415@nixpkgs.nixlore.dev>
-References: <150415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.msoffcrypto-tool: init at 4.12.0, python3Packages.oletools: init at 0.60
+Date: Sun, 12 Dec 2021 13:58:07 +0000
+Message-ID: <150429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150415#issuecomment-991903126
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150429
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch fixes the issue on my M1 machine:
+###### Motivation for this change
+Python tool and library for decrypting MS Office files with passwords or other keys
 
-```
-diff --git a/test/suite0009.janet b/test/suite0009.janet
-index 6095bc60..25360d60 100644
---- a/test/suite0009.janet
-+++ b/test/suite0009.janet
-@@ -174,15 +174,6 @@
-   (defer (:close stream)
-     (check-matching-names stream)))
- 
--# Test localname and peername
--(repeat 20
--  (with [s (net/server "127.0.0.1" "8000" names-handler)]
--    (defn test-names []
--      (with [conn (net/connect "127.0.0.1" "8000")]
--        (check-matching-names conn)))
--    (repeat 20 (test-names)))
--  (gccollect))
--
- # Create pipe
- 
- (var pipe-counter 0)
-```
+https://github.com/nolze/msoffcrypto-tool
+
+and
+
+Python tool to analyze MS OLE2 files and MS Office documents
+
+https://github.com/decalage2/oletools
+
+Related to #81418
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150429
+base-commit: 64194360d23138fad04cefb017855523dfc0d248
