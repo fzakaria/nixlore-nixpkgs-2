@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] papermc: 1.17.1r97 -> 1.17.1r399
-Date: Sun, 12 Dec 2021 01:47:01 +0000
-Message-ID: <149989.c991818807@nixpkgs.nixlore.dev>
-In-Reply-To: <149989@nixpkgs.nixlore.dev>
-References: <149989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: force the user to set system.stateVersion
+Date: Sun, 12 Dec 2021 02:10:37 +0000
+Message-ID: <149877.c991821616@nixpkgs.nixlore.dev>
+In-Reply-To: <149877@nixpkgs.nixlore.dev>
+References: <149877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149989#issuecomment-991818807
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149877#issuecomment-991821616
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #150354 for `release-21.11`.
+> Hmm, any ideas on how I can avoid setting a default value?
+
+if we're understanding this correctly: don't give a default, and add an assertion for `options.system.stateVersion.isDefined` with your chosen message
