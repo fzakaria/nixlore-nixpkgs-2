@@ -1,67 +1,41 @@
-From: "fabifrank" <fabifrank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgs.skaffold hash mismatch
-Date: Sun, 12 Dec 2021 08:54:37 +0000
-Message-ID: <150388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] thunderbird: 91.3.1 -> 91.4.0
+Date: Sun, 12 Dec 2021 08:57:09 +0000
+Message-ID: <150389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150388
-X-GitHub-Login: fabifrank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150389
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-skaffold can no longer be installed due to hash mismatch:
-```
-specified: sha256-+VnZoZhBooLue+82zOngij8PpH9/wtZkYiyfklHSpsQ=
-got:    sha256-8Ye2eR9eB7oyYOo46OraOxfLOG/XphWJkk+xPzDthPU=
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. create `default.nix` with:
-```
-{ pkgs ? import <nixpkgs> {} }:
-pkgs.mkShell {
-        buildInputs = [
-                pkgs.skaffold
-        ];
+(Cherry-picked from 901064350e0, skipping 91.3.2.)
 
-}
-```
-2. run `nix-shell --pure`
+21.05 backport for PR #149506
 
-### Expected behavior
-nix-shell will install deps correctly and open a shell.
+###### Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-I believe it's because skaffold released 1.35.1 2 days ago and the hash in nix is 6 days ago.
-
-### Notify maintainers
-@r-ryantm tagging you as you've been the last to touch the file https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/skaffold/default.nix.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `XXX`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"nixpkgs-22.05pre337269.33582b3ee1d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150388
+GitHub: https://github.com/NixOS/nixpkgs/pull/150389
+base-commit: 499ca2a9f6463ce119e40361f4329afa921a1d13
