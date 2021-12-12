@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dupeguru: set platforms to unix
-Date: Sun, 12 Dec 2021 02:42:40 +0000
-Message-ID: <150305.merged.1639276960@nixpkgs.nixlore.dev>
-In-Reply-To: <150305@nixpkgs.nixlore.dev>
-References: <150305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unifi6: 6.5.53 -> 6.5.54, nixos/unifi: Apply log4j2 mitigation
+Date: Sun, 12 Dec 2021 02:47:43 +0000
+Message-ID: <150329.r829579402@nixpkgs.nixlore.dev>
+In-Reply-To: <150329@nixpkgs.nixlore.dev>
+References: <150329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150305
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150329#pullrequestreview-829579402
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7b8cf10ecaf5bac15c36179d20781899f83e0d0.
+Approved.
+
+can't test unifi5 either, but unifi6 works and module changes LGTM.
+
+Reviewed-by: pennae <pennae@users.noreply.github.com>
