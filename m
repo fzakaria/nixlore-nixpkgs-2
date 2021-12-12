@@ -1,39 +1,50 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shattered-pixel-dungeon: 1.0.0 -> 1.1.0
-Date: Sun, 12 Dec 2021 12:26:03 +0000
-Message-ID: <150413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shattered-pixel-dungeon: 1.0.0 -> 1.1.0
+Date: Sun, 12 Dec 2021 12:26:04 +0000
+Message-ID: <150413.patch.4c764d4dbf21@nixpkgs.nixlore.dev>
+In-Reply-To: <150413@nixpkgs.nixlore.dev>
+References: <150413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150413/commits/4c764d4dbf217e48b2eaf54da4ec62c558f6cfd5
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150413
-base-commit: 552d420f3ab6f036aca83ef657edfeac43dfe092
+ pkgs/games/shattered-pixel-dungeon/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/shattered-pixel-dungeon/default.nix b/pkgs/games/shattered-pixel-dungeon/default.nix
+index e67a9f6d470e..8dc205d51bc3 100644
+--- a/pkgs/games/shattered-pixel-dungeon/default.nix
++++ b/pkgs/games/shattered-pixel-dungeon/default.nix
+@@ -10,15 +10,15 @@
+ 
+ let
+   pname = "shattered-pixel-dungeon";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "00-Evan";
+     repo = "shattered-pixel-dungeon";
+     # NOTE: always use the commit sha, not the tag. Tags _will_ disappear!
+     # https://github.com/00-Evan/shattered-pixel-dungeon/issues/596
+-    rev = "1f296a2d1088ad35421f5f8040a9f0803fa46ba8";
+-    sha256 = "sha256-MzHdUAzCR2JtIdY1SGuge3xgR6qIhNYxUPOxA+TZtLE=";
++    rev = "7f29a03078647ea503d3c866476568511aa5af84";
++    sha256 = "sha256-+d8X7WFGX8YGb2rGu8jVO82QdlF9ec+6+Ti5wGEIwRg=";
+   };
+ 
+   postPatch = ''
+@@ -47,7 +47,7 @@ let
+         | sh
+     '';
+     outputHashMode = "recursive";
+-    outputHash = "sha256-0P/BcjNnbDN25DguRcCyzPuUG7bouxEx1ySodIbSwvg=";
++    outputHash = "sha256-UI5/ZJbUtEz1Fr+qn6a8kzi9rrP+lVrpBbuDv8TG5y0=";
+   };
+ 
+ in stdenv.mkDerivation rec {
