@@ -1,39 +1,19 @@
-From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nheko: add WebP support
-Date: Sun, 12 Dec 2021 15:00:13 +0000
-Message-ID: <150437.patch.0a645b01e40e@nixpkgs.nixlore.dev>
-In-Reply-To: <150437@nixpkgs.nixlore.dev>
-References: <150437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2021.11.4 -> 2021.12.0
+Date: Sun, 12 Dec 2021 15:01:23 +0000
+Message-ID: <150290.c991913570@nixpkgs.nixlore.dev>
+In-Reply-To: <150290@nixpkgs.nixlore.dev>
+References: <150290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150437/commits/0a645b01e40eb7b2e362dd032d70aec88e83dd2f
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150290#issuecomment-991913570
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add “qtimageformats” dependency that provides “libqwebp.so”.
----
- .../networking/instant-messengers/nheko/default.nix             | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 150290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index 2a2c25e5593c..0af9cf7d1843 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -12,6 +12,7 @@
- , qtkeychain
- , qtmacextras
- , qtmultimedia
-+, qtimageformats
- , qttools
- , qtquickcontrols2
- , qtgraphicaleffects
-@@ -57,6 +58,7 @@ mkDerivation rec {
-     cmark
-     qtbase
-     qtmultimedia
-+    qtimageformats
-     qttools
-     qtquickcontrols2
-     qtgraphicaleffects
+  1 package built:
+
+- esphome
