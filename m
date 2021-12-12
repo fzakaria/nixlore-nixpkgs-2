@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.msoffcrypto-tool: init at 4.12.0, python3Packages.oletools: init at 0.60
-Date: Sun, 12 Dec 2021 14:02:48 +0000
-Message-ID: <150429.c991903928@nixpkgs.nixlore.dev>
-In-Reply-To: <150429@nixpkgs.nixlore.dev>
-References: <150429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] writers.writePython2: remove / writers.writePyPy{2,3}: init
+Date: Sun, 12 Dec 2021 14:05:00 +0000
+Message-ID: <150132.c991904348@nixpkgs.nixlore.dev>
+In-Reply-To: <150132@nixpkgs.nixlore.dev>
+References: <150132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150429#issuecomment-991903928
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150132#issuecomment-991904348
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 150429` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > PR updated, also added writers for PyPy as an alternative for legacy scripts.
+> 
+> Thanks you. Unfortunately the aliases seem to be messing with `pkgs.tests.writers` somehow. It has probably to do with `writers` being an attrset, but I don't know how to make an alias in this case.
 
-  2 packages built:
-
-- msoffcrypto-tool (python39Packages.msoffcrypto-tool)
-- python38Packages.msoffcrypto-tool
+Ah yes, fixed.
