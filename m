@@ -1,44 +1,68 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gomapenum: init at 1.0.0
-Date: Sun, 12 Dec 2021 20:51:35 +0000
-Message-ID: <150476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gomapenum: init at 1.0.0
+Date: Sun, 12 Dec 2021 20:51:36 +0000
+Message-ID: <150476.patch.1f4809b3f4ea@nixpkgs.nixlore.dev>
+In-Reply-To: <150476@nixpkgs.nixlore.dev>
+References: <150476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150476/commits/1f4809b3f4eaa018a21aa59baf90a479b3a852f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Tools for user enumeration and password bruteforce
-
-https://github.com/nodauf/GoMapEnum
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150476
-base-commit: bf2ed226735fc51634d9b3b147deb62e6a8e31a6
+ pkgs/tools/security/gomapenum/default.nix | 29 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/security/gomapenum/default.nix
+
+diff --git a/pkgs/tools/security/gomapenum/default.nix b/pkgs/tools/security/gomapenum/default.nix
+new file mode 100644
+index 000000000000..f77b513c42da
+--- /dev/null
++++ b/pkgs/tools/security/gomapenum/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "gomapenum";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "nodauf";
++    repo = "GoMapEnum";
++    rev = "v${version}";
++    sha256 = "sha256-6WZTmRse3mj1bimHE81JdSc4VKpMFbcJN3U4zgHMzJc=";
++  };
++
++  vendorSha256 = "sha256-Z/uLZIPKd75P9nI7kTFOwzWFkRTVwUojYEQms4OJ6Bk=";
++
++  postInstall = ''
++    mv $out/bin/src $out/bin/$pname
++  '';
++
++  meta = with lib; {
++    description = "Tools for user enumeration and password bruteforce";
++    homepage = "https://github.com/nodauf/GoMapEnum";
++    license = with licenses; [ gpl3Only ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a698cf8fb640..db909cf934df 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1797,6 +1797,8 @@ with pkgs;
+ 
+   gomatrix = callPackage ../applications/misc/gomatrix { };
+ 
++  gomapenum = callPackage ../tools/security/gomapenum { };
++
+   gopacked = callPackage ../applications/misc/gopacked { };
+ 
+   gucci = callPackage ../tools/text/gucci { };
