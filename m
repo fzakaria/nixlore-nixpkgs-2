@@ -1,15 +1,23 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "eljojo" <eljojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 101: nats-server-2.1.9: 2 advisories [7.5]
-Date: Sat, 11 Dec 2021 10:25:37 +0000
-Message-ID: <120401.closed.1639218337@nixpkgs.nixlore.dev>
-In-Reply-To: <120401@nixpkgs.nixlore.dev>
-References: <120401@nixpkgs.nixlore.dev>
+Subject: Re: Cannot forward ports; iptables does not recognize `--to-destination` option
+Date: Sun, 12 Dec 2021 04:21:05 +0000
+Message-ID: <120069.c991832709@nixpkgs.nixlore.dev>
+In-Reply-To: <120069@nixpkgs.nixlore.dev>
+References: <120069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120401
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120069#issuecomment-991832709
+X-GitHub-Login: eljojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hey everyone, I had a similar issue. The following solved the problem and helped me keep the locked modules settings enabled:
+
+```
+  config.boot.kernelModules = [
+          "iptable_nat"
+          "iptable_filter"
+          "xt_nat"
+  ];
+```
