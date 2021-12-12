@@ -1,38 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python3Packages.pydexcom: 0.2.0 -> 0.2.1
-Date: Sun, 12 Dec 2021 13:19:22 +0000
-Message-ID: <150420.patch.62b6d864d207@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python3Packages.pyefergy: 0.1.4 -> 0.1.5
+Date: Sun, 12 Dec 2021 13:19:23 +0000
+Message-ID: <150420.patch.897c0c6ec032@nixpkgs.nixlore.dev>
 In-Reply-To: <150420@nixpkgs.nixlore.dev>
 References: <150420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150420/commits/62b6d864d207d7b3192a37457672dc9d5292cfee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150420/commits/897c0c6ec032de94b0631fd00c31bc0f9de51ff2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydexcom/default.nix | 4 ++--
+ pkgs/development/python-modules/pyefergy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydexcom/default.nix b/pkgs/development/python-modules/pydexcom/default.nix
-index f83d3cbf1102..3f6983d7fd9b 100644
---- a/pkgs/development/python-modules/pydexcom/default.nix
-+++ b/pkgs/development/python-modules/pydexcom/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/pyefergy/default.nix b/pkgs/development/python-modules/pyefergy/default.nix
+index 9906be5154f4..20f3fb9f417b 100644
+--- a/pkgs/development/python-modules/pyefergy/default.nix
++++ b/pkgs/development/python-modules/pyefergy/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "pydexcom";
--  version = "0.2.0";
-+  version = "0.2.1";
+   pname = "pyefergy";
+-  version = "0.1.4";
++  version = "0.1.5";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "gagebenne";
+   disabled = pythonOlder "3.8";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "tkdrob";
      repo = pname;
      rev = version;
--    sha256 = "19h7r0qbsqd6k6g4nz6z3k9kdmk0sx5zpsrgxwnhsff5fqi0y2ls";
-+    sha256 = "sha256-fC8K2NHCFcqzmsH02XPAGZtUTTXWyr0p4524UVv6yU4=";
+-    sha256 = "sha256-X/dWEBg3WG6SmMore5otLL4iIueGUS5KgjCPYoMSNd0=";
++    sha256 = "sha256-8xcKgsZ6buaQdrKD8Qn7jB5IlQ0NkR0nZGuFk+Dd8Q8=";
    };
  
-   propagatedBuildInputs = [ requests ];
+   propagatedBuildInputs = [
