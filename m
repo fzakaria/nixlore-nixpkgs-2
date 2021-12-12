@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocrmypdf: 13.1.0 -> 13.1.1
-Date: Sun, 12 Dec 2021 17:05:40 +0000
-Message-ID: <150315.merged.1639328740@nixpkgs.nixlore.dev>
-In-Reply-To: <150315@nixpkgs.nixlore.dev>
-References: <150315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.elastic-apm: init at 6.7.2
+Date: Sun, 12 Dec 2021 17:15:46 +0000
+Message-ID: <150451.c991935894@nixpkgs.nixlore.dev>
+In-Reply-To: <150451@nixpkgs.nixlore.dev>
+References: <150451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150315
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150451#issuecomment-991935894
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60a72578ff96e6a7c5166f62aadab08af389f04c.
+Result of `nixpkgs-review pr 150451` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python38Packages.ecs-logging
+- python38Packages.elastic-apm
+- python39Packages.ecs-logging
+- python39Packages.elastic-apm
