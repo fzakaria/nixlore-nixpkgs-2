@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 1.0.0 -> 1.1.0
-Date: Sun, 12 Dec 2021 15:18:25 +0000
-Message-ID: <150413.merged.1639322305@nixpkgs.nixlore.dev>
-In-Reply-To: <150413@nixpkgs.nixlore.dev>
-References: <150413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [backport release-21.11] unifi6: 6.5.53 -> 6.5.54, nixos/unifi: Apply log4j2 mitigation
+Date: Sun, 12 Dec 2021 15:19:00 +0000
+Message-ID: <150425.r829639180@nixpkgs.nixlore.dev>
+In-Reply-To: <150425@nixpkgs.nixlore.dev>
+References: <150425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150413
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150425#pullrequestreview-829639180
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30c2bc6e28dcb06b6fce269ecb5eb8106deaa997.
+Approved.
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
