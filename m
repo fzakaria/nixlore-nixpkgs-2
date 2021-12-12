@@ -1,108 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.msoffcrypto-tool: init at 4.12.0
-Date: Sun, 12 Dec 2021 13:58:08 +0000
-Message-ID: <150429.patch.fb00cd161c3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pcodedmp: init at 1.2.6
+Date: Sun, 12 Dec 2021 13:58:09 +0000
+Message-ID: <150429.patch.be9389e318e5@nixpkgs.nixlore.dev>
 In-Reply-To: <150429@nixpkgs.nixlore.dev>
 References: <150429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150429/commits/fb00cd161c3a89a6aa8b39d79b36992e0dba1af2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150429/commits/be9389e318e53847323945bc300b02e34a53671e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../msoffcrypto-tool/default.nix              | 55 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
+ .../python-modules/pcodedmp/default.nix       | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/msoffcrypto-tool/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pcodedmp/default.nix
 
-diff --git a/pkgs/development/python-modules/msoffcrypto-tool/default.nix b/pkgs/development/python-modules/msoffcrypto-tool/default.nix
+diff --git a/pkgs/development/python-modules/pcodedmp/default.nix b/pkgs/development/python-modules/pcodedmp/default.nix
 new file mode 100644
-index 000000000000..4f3dbc60d18a
+index 000000000000..84f230f5852f
 --- /dev/null
-+++ b/pkgs/development/python-modules/msoffcrypto-tool/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/pcodedmp/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
-+, olefile
 +, buildPythonPackage
 +, fetchFromGitHub
-+, poetry-core
-+, cryptography
 +, pytestCheckHook
 +, pythonOlder
-+, setuptools
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "msoffcrypto-tool";
-+  version = "4.12.0";
-+  format = "pyproject";
++  pname = "pcodedmp";
++  version = "1.2.6";
++  format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "nolze";
++    owner = "bontchev";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-EBEwldh2Ct/4oxnAF1hWeW/uRrVsCYEi0cJaZubofFk=";
++    rev = version;
++    sha256 = "sha256-SYOFGMvrzxDPMACaCvqwU28Mh9LEuvFBGvAph4X+geo=";
 +  };
 +
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
++  postPatch = ''
++    # Circular dependency
++    substituteInPlace setup.py \
++      --replace "'oletools>=0.54'," ""
++  '';
 +
-+  propagatedBuildInputs = [
-+    cryptography
-+    olefile
-+    setuptools
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # Test fails with AssertionError
-+    "test_cli"
-+  ];
++  # Module doesn't have tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "msoffcrypto"
++    "pcodedmp"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python tool and library for decrypting MS Office files with passwords or other keys";
-+    homepage = "https://github.com/nolze/msoffcrypto-tool";
-+    license = with licenses; [ mit ];
++    description = "Python VBA p-code disassembler";
++    homepage = "https://github.com/bontchev/pcodedmp";
++    license = with licenses; [ gpl3Only ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1421341ac67d..d82b21d0c101 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18768,6 +18768,8 @@ with pkgs;
- 
-   msgpack = callPackage ../development/libraries/msgpack { };
- 
-+  msoffcrypto-tool = with python3.pkgs; toPythonApplication msoffcrypto-tool;
-+
-   msilbc = callPackage ../development/libraries/msilbc { };
- 
-   mp4v2 = callPackage ../development/libraries/mp4v2 { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 182d268fe872..e808ec7fa43b 100644
+index e808ec7fa43b..f37fcae11405 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5030,6 +5030,8 @@ in {
+@@ -5696,6 +5696,8 @@ in {
  
-   msldap = callPackage ../development/python-modules/msldap { };
+   pc-ble-driver-py = toPythonModule (callPackage ../development/python-modules/pc-ble-driver-py { });
  
-+  msoffcrypto-tool = callPackage ../development/python-modules/msoffcrypto-tool { };
++  pcodedmp = callPackage ../development/python-modules/pcodedmp { };
 +
-   mss = callPackage ../development/python-modules/mss { };
+   pcpp = callPackage ../development/python-modules/pcpp { };
  
-   msrestazure = callPackage ../development/python-modules/msrestazure { };
+   pdf2image = callPackage ../development/python-modules/pdf2image { };
