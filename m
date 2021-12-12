@@ -1,41 +1,98 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "Alexander Nortung" <alex_nortung@live.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nordzy-icon-theme: init at unstable-2021-12-14
-Date: Sun, 12 Dec 2021 23:18:12 +0000
-Message-ID: <150488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nordzy-icon-theme: init at unstable-2021-12-14
+Date: Sun, 12 Dec 2021 23:18:13 +0000
+Message-ID: <150488.patch.3daa5df0d9ec@nixpkgs.nixlore.dev>
+In-Reply-To: <150488@nixpkgs.nixlore.dev>
+References: <150488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150488/commits/3daa5df0d9ec7eccede4a82c8c60bf76a931241a
 X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+nordzy-icon-theme: init at 5c247a4f19cf9849615631d1bf77727b945b634e
 
-Adding icon theme for Nordzy
+nordzy-icon-theme: etc
 
-###### Things done
+Fixed adding multiple themes
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nordzy-icon-theme: init at unstable-2021-12-14
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150488
-base-commit: d995f2abb98b92b26cc4b8044e3a3251a067757b
+ pkgs/data/icons/nordzy-icon-theme/default.nix | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/data/icons/nordzy-icon-theme/default.nix
+
+diff --git a/pkgs/data/icons/nordzy-icon-theme/default.nix b/pkgs/data/icons/nordzy-icon-theme/default.nix
+new file mode 100644
+index 000000000000..97575eedb1d9
+--- /dev/null
++++ b/pkgs/data/icons/nordzy-icon-theme/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv
++, fetchFromGitHub
++, lib
++, bash
++, gtk3
++, nordzy-themes ? [ "all" ] # Override this to only install selected themes
++}:
++
++let
++  themes-arg-string = lib.strings.concatMapStrings (theme: "-t ${theme} ") nordzy-themes;
++in
++stdenv.mkDerivation rec {
++  pname = "nordzy-icon-theme";
++  version = "unstable-2021-12-14";
++
++  src = fetchFromGitHub {
++    owner = "alvatip";
++    repo = "Nordzy-icon";
++    rev = "5c247a4f19cf9849615631d1bf77727b945b634e";
++    sha256 = "Jqn5CF80xlYJ7H4qI1VEj91vcKPPoMXP5+sPs0ksiC4=";
++  };
++
++  nativeBuildInputs = [ gtk3 ];
++
++  postPatch = ''
++    substituteInPlace install.sh \
++      --replace /bin/bash ${bash}/bin/bash
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/icons
++    ./install.sh --dest $out/share/icons \
++      -n Nordzy \
++      -t ${themes-arg-string}
++
++    runHook postInstall
++  '';
++
++  dontFixup = true;
++
++  meta = with lib; {
++    description = "A free and open source icon theme using the Nord color palette and based on WhiteSur and Numix Icon Theme";
++    homepage = "https://github.com/alvatip/Nordzy-icon";
++    license = licenses.gpl3;
++    platforms = platforms.all;
++    maintainers = with maintainers; [
++      alexnortung
++    ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 65508b727f21..7e2624734571 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23546,6 +23546,8 @@ with pkgs;
+ 
+   nordzy-cursor-theme = callPackage ../data/icons/nordzy-cursor-theme { };
+ 
++  nordzy-icon-theme = callPackage ../data/icons/nordzy-icon-theme { };
++
+   inherit (callPackages ../data/fonts/noto-fonts {})
+     noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-emoji-blob-bin noto-fonts-extra;
+ 
