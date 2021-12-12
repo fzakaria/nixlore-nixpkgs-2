@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/glusterfs: remove syslog.target from services
-Date: Sun, 12 Dec 2021 11:42:53 +0000
-Message-ID: <150311.merged.1639309373@nixpkgs.nixlore.dev>
-In-Reply-To: <150311@nixpkgs.nixlore.dev>
-References: <150311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unifi6: 6.5.53 -> 6.5.54, nixos/unifi: Apply log4j2 mitigation
+Date: Sun, 12 Dec 2021 11:45:55 +0000
+Message-ID: <150329.r829616608@nixpkgs.nixlore.dev>
+In-Reply-To: <150329@nixpkgs.nixlore.dev>
+References: <150329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150311
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150329#pullrequestreview-829616608
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d99afe6525fb738e0d85cf75c1b31648e29573b.
+Approved.
+
+🚀
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
