@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.octoprint: init at 0.7.1 & home-assistant integration
-Date: Sun, 12 Dec 2021 21:12:24 +0000
-Message-ID: <148050.merged.1639343544@nixpkgs.nixlore.dev>
-In-Reply-To: <148050@nixpkgs.nixlore.dev>
-References: <148050@nixpkgs.nixlore.dev>
+Subject: Re: Trouble running waydroid
+Date: Sun, 12 Dec 2021 22:40:03 +0000
+Message-ID: <147596.c991984427@nixpkgs.nixlore.dev>
+In-Reply-To: <147596@nixpkgs.nixlore.dev>
+References: <147596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148050
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147596#issuecomment-991984427
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea11136279e5ec2fed91e77c2dfc843276ddfd4b.
+Thank you @CajuM, putting `~/.local/share/waydroid` on a real disk filesystem and creating `/var/lib/misc` fixed all my issues and I can no launch waydroid.
