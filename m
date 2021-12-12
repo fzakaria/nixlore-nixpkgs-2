@@ -1,40 +1,42 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pytmx: 3.30 -> 3.31
-Date: Sun, 12 Dec 2021 13:24:10 +0000
-Message-ID: <150422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pytmx: 3.30 -> 3.31
+Date: Sun, 12 Dec 2021 13:24:11 +0000
+Message-ID: <150422.patch.74210c7b48de@nixpkgs.nixlore.dev>
+In-Reply-To: <150422@nixpkgs.nixlore.dev>
+References: <150422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150422/commits/74210c7b48dee7c34d0a998f60ce6e5e99423db8
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A simple version bump.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150422
-base-commit: 81d9ef798621626c2600971ea6b069051d8d5e5c
+ pkgs/development/python-modules/pytmx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytmx/default.nix b/pkgs/development/python-modules/pytmx/default.nix
+index e43cd8b06231..0fa38a9a6311 100644
+--- a/pkgs/development/python-modules/pytmx/default.nix
++++ b/pkgs/development/python-modules/pytmx/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytmx";
+-  version = "3.30";
++  version = "3.31";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -18,8 +18,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "bitcraft";
+     repo = "PyTMX";
+-    rev = version;
+-    sha256 = "sha256-d6VPmRdqUO6YhkOYYeXOEcrli/35IFkxK73AcZYHixw=";
++    rev = "v${version}";
++    sha256 = "05v8zv06fymvgv332g48kcing4k4ncy2iwgpy1qmxrpin1avyynx";
+   };
+ 
+   propagatedBuildInputs = [
