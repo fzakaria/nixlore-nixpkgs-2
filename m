@@ -1,24 +1,22 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Surge-XT: unstable-2021-11-07 -> unstable-2021-12-11
-Date: Sat, 11 Dec 2021 22:12:42 +0000
-Message-ID: <149487.rc767198910@nixpkgs.nixlore.dev>
-In-Reply-To: <149487.rc767193251@nixpkgs.nixlore.dev>
-References: <149487@nixpkgs.nixlore.dev> <149487.rc767193251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flannel: 0.13.0 -> 0.15.1
+Date: Sun, 12 Dec 2021 02:05:59 +0000
+Message-ID: <149437.rc767213187@nixpkgs.nixlore.dev>
+In-Reply-To: <149437.patch.d3a2341da0c3@nixpkgs.nixlore.dev>
+References: <149437@nixpkgs.nixlore.dev> <149437.patch.d3a2341da0c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149487#discussion_r767198910
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149437#discussion_r767213187
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/surge-XT/default.nix b/pkgs/applications/audio/surge-XT/default.nix
-> @@ -23,8 +23,8 @@ let
->      src = fetchFromGitHub {
->        owner = "lv2-porting-project";
->        repo = "JUCE";
-> -      rev = "f7eb3b4681c1fb4735bcd388d7a5ed10ccd24aba";
-> -      sha256 = "sha256-jwWDB0XXaKkHJDNOSnhV4tDd+2lt61Qp8gFwXDuY63c=";
-> +      rev = "5106d9d77b892c22afcb9379c13982f270429e2e";
+> diff --git a/pkgs/tools/networking/flannel/default.nix b/pkgs/tools/networking/flannel/default.nix
+> @@ -1,26 +1,31 @@
+> -{ lib, buildGoPackage, fetchFromGitHub }:
+> +{ lib, buildGoModule, fetchFromGitHub }:
 
-Oh, of course!
+```suggestion
+{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
+```
