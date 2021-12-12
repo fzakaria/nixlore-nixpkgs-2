@@ -1,13 +1,13 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mod-arpeggiator-lv2: init at unstable-2021-11-09
-Date: Sun, 12 Dec 2021 03:50:09 +0000
-Message-ID: <149484.rc767219321@nixpkgs.nixlore.dev>
-In-Reply-To: <149484.patch.1c55acf8cd11@nixpkgs.nixlore.dev>
-References: <149484@nixpkgs.nixlore.dev> <149484.patch.1c55acf8cd11@nixpkgs.nixlore.dev>
+Date: Sun, 12 Dec 2021 07:44:17 +0000
+Message-ID: <149484.rc767236195@nixpkgs.nixlore.dev>
+In-Reply-To: <149484.rc767219321@nixpkgs.nixlore.dev>
+References: <149484@nixpkgs.nixlore.dev> <149484.rc767219321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149484#discussion_r767219321
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149484#discussion_r767236195
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ lv2 pkg-config vim];
 
-just curious, does it depend on vim?
+Oh, no, my mistake.
