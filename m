@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: 2.3.3op2 -> 2.4.0
-Date: Sun, 12 Dec 2021 10:34:12 +0000
-Message-ID: <148611.c991873093@nixpkgs.nixlore.dev>
-In-Reply-To: <148611@nixpkgs.nixlore.dev>
-References: <148611@nixpkgs.nixlore.dev>
+Subject: Re: curl unable to establish ssl connections since update to 21.11
+Date: Sun, 12 Dec 2021 13:38:24 +0000
+Message-ID: <148686.c991900157@nixpkgs.nixlore.dev>
+In-Reply-To: <148686@nixpkgs.nixlore.dev>
+References: <148686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148611#issuecomment-991873093
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148686#issuecomment-991900157
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to test the new Cups version on my system but unfortunately it rebuilds a lot of packages which is too much for my notebook. Is there anything I can do about this?
+> so it may be worth contacting OpenDNS and Webtoons to correct the issue.
+
+Recently my bot started delivering comic updates for the ones hosted on Webtoons again so it seems they noticed the problem and fixed it (:
+
+p.s. that `/etc/ssl/...` path is fine
