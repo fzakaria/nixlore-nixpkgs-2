@@ -1,35 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform: 1.0.11 -> 1.1
-Date: Sun, 12 Dec 2021 12:27:06 +0000
-Message-ID: <150414.patch.01ac23030fcb@nixpkgs.nixlore.dev>
-In-Reply-To: <150414@nixpkgs.nixlore.dev>
-References: <150414@nixpkgs.nixlore.dev>
+Subject: Update Janet from 1.16.1 -> 1.19.2
+Date: Sun, 12 Dec 2021 12:39:43 +0000
+Message-ID: <150415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150414/commits/01ac23030fcb6d6ef1195c7656c0bd0e91a4671a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150415
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terraform/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Janet is pretty outdated in Nixpkgs right now. I tried updating to `1.19.2` but got the below error on my M1 Darwin machine:
+```
+Summary of Failures:
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 0d2ebc6bdba4..cb2064089d00 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -197,9 +197,9 @@ rec {
-   };
- 
-   terraform_1_0 = mkTerraform {
--    version = "1.0.11";
--    sha256 = "0k05s4zm16vksq21f1q00y2lzfgi5fhs1ygydm8jk0srs9x8ask7";
--    vendorSha256 = "1brgghl7fb26va4adix443rl1dkjaqrr4jkknxjkcaps0knqp172";
-+    version = "1.1";
-+    sha256 = "sha256-M8OlGSWH5enxj2tAXLOidO/38uIBLzbQDvaIMlyeFZo=";
-+    vendorSha256 = "sha256-inPNvNUcil9X0VQ/pVgZdnnmn9UCfEz7qXiuKDj8RYM=";
-     patches = [ ./provider-path-0_15.patch ];
-     passthru = { inherit plugins; };
-   };
+11/11 test/suite0009.janet TIMEOUT        30.01s   killed by signal 15 SIGTERM
+```
+It passes **on the same machine** when cloning the repo and running `make test` and the derivation can be built on my NixOS machine.
+
+- `nix-build` M1: 🔴
+- `nix-build` NixOS: 🟢
+- `make test` M1: 🟢
+
+I asked for some help on Gitter but I thought I'd open an issue in the meantime so we can combine forces. I know absolutely zero whatsoever about Janet the project and Janet the language, yet.
+
+**Janet no longer includes JPM** so we'll have to add it separately. Maybe do it in the same PR so there's no period where users of Nixpkgs are left without `jpm`.
+
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: `janet` or `Janet programming language`
+
+current version: `1.16.1`
+desired version: `1.19.2`
+
+###### Notify maintainers
+maintainers: @peterhoeg @andrewchambers
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150415
