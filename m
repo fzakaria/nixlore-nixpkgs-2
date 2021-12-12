@@ -1,17 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes: disable rbac tests
-Date: Sun, 12 Dec 2021 04:16:50 +0000
-Message-ID: <150359.c991832396@nixpkgs.nixlore.dev>
+Date: Sun, 12 Dec 2021 04:22:19 +0000
+Message-ID: <150359.c991832793@nixpkgs.nixlore.dev>
 In-Reply-To: <150359@nixpkgs.nixlore.dev>
 References: <150359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150359#issuecomment-991832396
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150359#issuecomment-991832793
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess it could make sense to reduce the default `timeout` for `nixosTests`, 10 hours seems like it might be a bit wasteful.
-
-Not sure how much hassle it might be to try and change it?
+:thinking:  should be doable in https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/make-test-python.nix#L9 as
+```patch
+-makeTest (if pkgs.lib.isFunction f then f (args // { inherit pkgs; inherit (pkgs) lib; }) else f)
++let test = (if pkgs.lib.isFunction f then f (args // { inherit pkgs; inherit (pkgs) lib; }) else f);
++in makeTest (pkgs.lib.recursiveUpdate { meta.timeout = <default>; } test)
+```
