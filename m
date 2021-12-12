@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptomator: 1.5.15 -> 1.6.4
-Date: Sun, 12 Dec 2021 10:41:43 +0000
-Message-ID: <150402.c991874089@nixpkgs.nixlore.dev>
-In-Reply-To: <150402@nixpkgs.nixlore.dev>
-References: <150402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitlbee-mastodon: 1.4.4 -> 1.4.5
+Date: Sun, 12 Dec 2021 10:47:33 +0000
+Message-ID: <150298.c991874827@nixpkgs.nixlore.dev>
+In-Reply-To: <150298@nixpkgs.nixlore.dev>
+References: <150298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150402#issuecomment-991874089
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150298#issuecomment-991874827
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/trying-to-upgrade-the-cryptomator-nix-package-help-needed-fixing-an-error-at-runtime/16566/2
+Since I don't use bitlbee itself, testing is a bit harder than if I was a regular user. So, I can't really say if the update breaks anything at the moment.
