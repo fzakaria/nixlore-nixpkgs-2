@@ -1,15 +1,34 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.freon: 44 -> 45
-Date: Sun, 12 Dec 2021 00:30:22 +0000
-Message-ID: <150168.closed.1639269022@nixpkgs.nixlore.dev>
-In-Reply-To: <150168@nixpkgs.nixlore.dev>
-References: <150168@nixpkgs.nixlore.dev>
+Subject: jool: 4.1.5 -> 4.1.6
+Date: Sun, 12 Dec 2021 00:39:34 +0000
+Message-ID: <150341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150168
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150341
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: jool
+
+current version: 4.1.5
+desired version: 4.1.6
+
+###### Notify maintainers
+
+maintainers: @fpletz
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150341
