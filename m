@@ -1,17 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/podman: Fix AppArmor support
-Date: Sat, 11 Dec 2021 23:28:48 +0000
-Message-ID: <146969.c991804016@nixpkgs.nixlore.dev>
-In-Reply-To: <146969@nixpkgs.nixlore.dev>
-References: <146969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncgopher: 0.2.0 -> 0.3.0
+Date: Sun, 12 Dec 2021 12:40:46 +0000
+Message-ID: <146857.c991891374@nixpkgs.nixlore.dev>
+In-Reply-To: <146857@nixpkgs.nixlore.dev>
+References: <146857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146969#issuecomment-991804016
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146857#issuecomment-991891374
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd like to add apparmor-parser to the Podman wrapper instead to make it more useful in non-NixOS contexts.
+Someone committed an update with https://github.com/NixOS/nixpkgs/commit/8a69eb87010bfcde3cd23e75472ccb7b7d33f6b0#diff-895384304cced39f933f2b574f0d253768891557af6083f8d6756e9700a093f8
 
-@adisbladis This sounds great! I’m still learning a lot with Nix. It seems like instead adding it to `extraPackages` in the module works (I added a fixup commit atop showing that, which I think is sensible). I’m not sure the best way to go about doing that conditionally in the package, though.
+I think the PR should be closed.
