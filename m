@@ -1,17 +1,20 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: fix sandboxed build on darwin
-Date: Sun, 12 Dec 2021 19:34:30 +0000
-Message-ID: <150463.r829661567@nixpkgs.nixlore.dev>
-In-Reply-To: <150463@nixpkgs.nixlore.dev>
-References: <150463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] why3.withProvers: add dontUnpack
+Date: Sun, 12 Dec 2021 19:37:35 +0000
+Message-ID: <150467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150463#pullrequestreview-829661567
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150467
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #149459.
 
-Reviewed-by: cpcloud <cpcloud@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150467
+base-commit: f7a3276ced03c2ddfc3edbd7612841636b7bee2e
