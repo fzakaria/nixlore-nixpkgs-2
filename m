@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: disable rbac tests
-Date: Sun, 12 Dec 2021 09:56:19 +0000
-Message-ID: <150359.merged.1639302979@nixpkgs.nixlore.dev>
-In-Reply-To: <150359@nixpkgs.nixlore.dev>
-References: <150359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unifi6: 6.5.53 -> 6.5.54, nixos/unifi: Apply log4j2 mitigation
+Date: Sun, 12 Dec 2021 10:02:49 +0000
+Message-ID: <150329.r829606778@nixpkgs.nixlore.dev>
+In-Reply-To: <150329@nixpkgs.nixlore.dev>
+References: <150329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150359
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150329#pullrequestreview-829606778
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91c6a97243711446471fc8a576cb9d21f516641f.
+Approved.
+
+Reviewed-by: pennae <pennae@users.noreply.github.com>
