@@ -1,40 +1,36 @@
-From: "xfnw" <xfnw@users.noreply.github.com>
+From: "xfnw" <xfnw@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catgirl: 1.9a -> 2.0
-Date: Sun, 12 Dec 2021 23:20:09 +0000
-Message-ID: <150489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catgirl: 1.9a -> 2.0
+Date: Sun, 12 Dec 2021 23:20:10 +0000
+Message-ID: <150489.patch.9b3da2131dd5@nixpkgs.nixlore.dev>
+In-Reply-To: <150489@nixpkgs.nixlore.dev>
+References: <150489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150489/commits/9b3da2131dd5e2f66fd17ad5eeb4628b7ac6d549
 X-GitHub-Login: xfnw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[2.0 released](https://causal.agency/list/thread/58DED5BF-97B9-42AA-A463-47DA3C5AA1AC%40causal.agency.html)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150489
-base-commit: 4008eeddbc4de1de4b040f203af627ac24c0aa0d
+ pkgs/applications/networking/irc/catgirl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/catgirl/default.nix b/pkgs/applications/networking/irc/catgirl/default.nix
+index d807e3bd0309..68ada703f8d6 100644
+--- a/pkgs/applications/networking/irc/catgirl/default.nix
++++ b/pkgs/applications/networking/irc/catgirl/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "catgirl";
+-  version = "1.9a";
++  version = "2.0";
+ 
+   src = fetchurl {
+     url = "https://git.causal.agency/catgirl/snapshot/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-MEm5mrrWfNp+mBHFjGSOGvvfvBJ+Ho/K+mPUxzJDkV0=";
++    sha256 = "sha256-rk6nvfyaFxJ/7JN92L5tDraTngffVb6u/U7dbNjK9jI=";
+   };
+ 
+   # catgirl's configure script uses pkg-config --variable exec_prefix openssl
