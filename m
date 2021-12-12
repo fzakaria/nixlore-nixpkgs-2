@@ -1,38 +1,30 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "cas1no" <cas1no@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird: 91.3.1 -> 91.4.0
-Date: Sun, 12 Dec 2021 08:57:10 +0000
-Message-ID: <150389.patch.55ac78d5cf07@nixpkgs.nixlore.dev>
-In-Reply-To: <150389@nixpkgs.nixlore.dev>
-References: <150389@nixpkgs.nixlore.dev>
+Subject: lxqt keyboard layout issue
+Date: Sun, 12 Dec 2021 08:58:07 +0000
+Message-ID: <150390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150389/commits/55ac78d5cf0799ac035cc8f916d4899f58190f5a
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150390
+X-GitHub-Login: cas1no
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Cherry-picked from 901064350e0, skipping 91.3.2.)
----
- .../networking/mailreaders/thunderbird/91/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+When using lxqt, I cannot add keyboard layouts to `Keyboard and Mouse Settings`.
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix
-index d99853474a73..c63ef73fa18c 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/91/default.nix
-@@ -2,12 +2,12 @@
- 
- callPackage (import ../../../browsers/firefox/common.nix rec {
-   pname = "thunderbird";
--  ffversion = "91.3.1";
-+  ffversion = "91.4.0";
-   application = "comm/mail";
-   binaryName = pname;
-   src = fetchurl {
-     url = "mirror://mozilla/thunderbird/releases/${ffversion}/source/thunderbird-${ffversion}.source.tar.xz";
--    sha512 = "4938f676ddeeba37da1f2086d76a2ef2c870738169f7e10b35b83e4ed772df634825ee25c28232df1ac1e3a18a9466e97dc7ee318abbf43f1f4ce6479a13975b";
-+    sha512 = "f19eba17b8018d11358258f6c9fbe4b2d20858f5afdf82ad5a81de5f6191f833ecf01ee4631297b0880dfa8b76baa1f9cd09a976cab2d2206ca5a902283fa102";
-   };
-   patches = [
-   ];
+### Steps To Reproduce
+1. Open `Keyboard and Mouse Settings`.
+2. Press `Add` button, and you'll see an empty list.
+
+### Expected behavior
+After pressing `Add` button there should be a list of languages.
+
+### Additional context
+As I can see, this happens, because the path to the `xkeyboard-config` is hard-coded in the lxqt itself.
+https://github.com/lxqt/lxqt-config/blob/d11e93cea008432161907c96b749e4a28b2f6e58/lxqt-config-input/keyboardlayoutconfig.h#L26
+
+Probably, this file should be patched, then the issue will be resolved.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150390
