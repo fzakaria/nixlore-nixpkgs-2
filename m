@@ -1,36 +1,32 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Revert "nixos/pantheon: cleanup FAQ section"
-Date: Sun, 12 Dec 2021 05:02:08 +0000
-Message-ID: <150372.patch.1eef9ae2d127@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Revert "nixos/pantheon: mention latest appcenter changes in manual"
+Date: Sun, 12 Dec 2021 05:02:09 +0000
+Message-ID: <150372.patch.c65f6852e4f5@nixpkgs.nixlore.dev>
 In-Reply-To: <150372@nixpkgs.nixlore.dev>
 References: <150372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150372/commits/1eef9ae2d1274e97097b0ab38a18a6748cb87a20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150372/commits/c65f6852e4f5b28e12406b1876956763ef1eb8cd
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit cd58f44937a70b73447f464f1cb5a64badc78640.
+This reverts commit d49d9a24b7b5b0ddfe349c355e79aa992c108a74.
 ---
- nixos/modules/services/x11/desktop-managers/pantheon.xml | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/x11/desktop-managers/pantheon.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.xml b/nixos/modules/services/x11/desktop-managers/pantheon.xml
-index 64933349e798..70cd7410c1e0 100644
+index 70cd7410c1e0..fe0a1c496223 100644
 --- a/nixos/modules/services/x11/desktop-managers/pantheon.xml
 +++ b/nixos/modules/services/x11/desktop-managers/pantheon.xml
-@@ -107,6 +107,12 @@ switchboard-with-plugs.override {
+@@ -105,7 +105,7 @@ switchboard-with-plugs.override {
+     </term>
+     <listitem>
       <para>
-       AppCenter has been available since 20.03, but it is of little use. This is because there is no functioning PackageKit backend for Nix 2.0. The Flatpak backend will not work before <link xlink:href="https://github.com/elementary/appcenter/issues/1076">flag for Flatpak-only</link> is provided. See this <link xlink:href="https://github.com/NixOS/nixpkgs/issues/70214">issue</link>.
+-      AppCenter has been available since 20.03, but it is of little use. This is because there is no functioning PackageKit backend for Nix 2.0. The Flatpak backend will not work before <link xlink:href="https://github.com/elementary/appcenter/issues/1076">flag for Flatpak-only</link> is provided. See this <link xlink:href="https://github.com/NixOS/nixpkgs/issues/70214">issue</link>.
++      AppCenter has been available since 20.03, but it is of little use. This is because there is no functioning PackageKit backend for Nix 2.0. Starting from 21.11, the Flatpak backend should work so you can install some Flatpak applications using it. See this <link xlink:href="https://github.com/NixOS/nixpkgs/issues/70214">issue</link>.
       </para>
-+     <para>
-+      To use AppCenter on NixOS, add <literal>pantheon.appcenter</literal> to <xref linkend="opt-environment.systemPackages" />, <link linkend="module-services-flatpak">enable Flatpak support</link> and optionally add the <literal>appcenter</literal> Flatpak remote:
-+     </para>
-+<screen>
-+<prompt>$ </prompt>flatpak remote-add --if-not-exists appcenter https://flatpak.elementary.io/repo.flatpakrepo
-+</screen>
-     </listitem>
-    </varlistentry>
-   </variablelist>
+      <para>
+       To use AppCenter on NixOS, add <literal>pantheon.appcenter</literal> to <xref linkend="opt-environment.systemPackages" />, <link linkend="module-services-flatpak">enable Flatpak support</link> and optionally add the <literal>appcenter</literal> Flatpak remote:
