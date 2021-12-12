@@ -1,27 +1,21 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: todoist-electron had been broken recently on 21.11-beta
-Date: Sat, 11 Dec 2021 16:35:00 +0000
-Message-ID: <147319.c991704614@nixpkgs.nixlore.dev>
-In-Reply-To: <147319@nixpkgs.nixlore.dev>
-References: <147319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: pid1 crash fix
+Date: Sun, 12 Dec 2021 14:24:35 +0000
+Message-ID: <147354.c991907397@nixpkgs.nixlore.dev>
+In-Reply-To: <147354@nixpkgs.nixlore.dev>
+References: <147354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147319#issuecomment-991704614
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147354#issuecomment-991907397
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-todoist-electron works fine for me with the following override:
+> Does rebasing the patches actually do anything? patches can be applied if the hunks have offsets.
 
-```nix
-  (self: super: {
-    todoist-electron = super.todoist-electron.override {
-      electron = super.electron_15;
-    };
-  })
-```
+For the future, I disagree: keeping patches up-to-date reduces the risk of them being unappliable in the future (if the differences around the change become too large).
 
-Electron 16 was made the default quite recently in d421ffb4832b176675aa82e83921e3a41b4f9700.
+@flokli I see this is in systemd-stable, but not yet in a release. Do you think it's sufficient to wait for another stable v249 or should we merge this?
 
-This kind of problem has happened before with todoist-electron, in #116101.
+(@martinetd I *think* this should go to staging btw).
