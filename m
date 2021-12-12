@@ -1,42 +1,19 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/ethminer: fix option types for maxPower, recheckInterval
-Date: Sun, 12 Dec 2021 15:53:44 +0000
-Message-ID: <150446.patch.25daed6ec947@nixpkgs.nixlore.dev>
-In-Reply-To: <150446@nixpkgs.nixlore.dev>
-References: <150446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitui: 0.18.0 -> 0.19.0
+Date: Sun, 12 Dec 2021 15:54:24 +0000
+Message-ID: <150306.r829642683@nixpkgs.nixlore.dev>
+In-Reply-To: <150306@nixpkgs.nixlore.dev>
+References: <150306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150446/commits/25daed6ec9479543f2e2ff4d7b070bf827058f52
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150306#pullrequestreview-829642683
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neither power nor time intervals can be negative, let's use unsigned
-int.
----
- nixos/modules/services/misc/ethminer.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/misc/ethminer.nix b/nixos/modules/services/misc/ethminer.nix
-index 971d6af242b0..a6c52e394996 100644
---- a/nixos/modules/services/misc/ethminer.nix
-+++ b/nixos/modules/services/misc/ethminer.nix
-@@ -22,7 +22,7 @@ in
-       };
- 
-       recheckInterval = mkOption {
--        type = types.int;
-+        type = types.ints.unsigned;
-         default = 2000;
-         description = "Interval in milliseconds between farm rechecks.";
-       };
-@@ -70,7 +70,7 @@ in
-       };
- 
-       maxPower = mkOption {
--        type = types.int;
-+        type = types.ints.unsigned;
-         default = 113;
-         description = "Miner max watt usage.";
-       };
+package compiles and runs on aarch64-darwin
+
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>
