@@ -1,17 +1,27 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [backport release-21.11] unifi6: 6.5.53 -> 6.5.54, nixos/unifi: Apply log4j2 mitigation
-Date: Sun, 12 Dec 2021 15:19:00 +0000
-Message-ID: <150425.r829639180@nixpkgs.nixlore.dev>
-In-Reply-To: <150425@nixpkgs.nixlore.dev>
-References: <150425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astromenace: 1.3.2 -> 1.4.1
+Date: Sun, 12 Dec 2021 15:20:42 +0000
+Message-ID: <150258.rc767288752@nixpkgs.nixlore.dev>
+In-Reply-To: <150258.rc767262941@nixpkgs.nixlore.dev>
+References: <150258@nixpkgs.nixlore.dev> <150258.rc767262941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150425#pullrequestreview-829639180
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150258#discussion_r767288752
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/astromenace/default.nix b/pkgs/games/astromenace/default.nix
+> @@ -12,27 +12,29 @@ stdenv.mkDerivation rec {
+> [...]
+> 
+> -  meta = {
+> +  meta = with lib; {
+>      description = "Hardcore 3D space shooter with spaceship upgrade possibilities";
+>      homepage = "https://www.viewizard.com/";
+> -    license = lib.licenses.gpl3;
+> -    platforms = lib.platforms.linux;
+> +    license = licenses.gpl3;
 
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+It's best to look at the source code (https://github.com/viewizard/astromenace/blob/master/LICENSE.md). The source code itself would then be `gpl3Plus`, as it contains the magic words `either version 3 of the License, or (at your option) any later version.`
