@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Semi-automatic replacement fetchPyPi with fetchFromGitHub
-Date: Sun, 12 Dec 2021 17:27:02 +0000
-Message-ID: <150251.c991937645@nixpkgs.nixlore.dev>
-In-Reply-To: <150251@nixpkgs.nixlore.dev>
-References: <150251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synth: 0.6.1 -> 0.6.2
+Date: Sun, 12 Dec 2021 17:32:37 +0000
+Message-ID: <150094.merged.1639330357@nixpkgs.nixlore.dev>
+In-Reply-To: <150094@nixpkgs.nixlore.dev>
+References: <150094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251#issuecomment-991937645
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150094
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually, I was quite surprised that this idea met any opposition.
-
-This is a no-go for me until we have rev mentioning the version.
-
-And this also doesn't take into account that some packages have more involved processes as part of the sdist, such as doing a node build.
+Merged into master as 5cd364b9f4d6dbaa825f01399f747195fb35eac1.
