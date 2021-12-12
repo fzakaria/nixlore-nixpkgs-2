@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Kernels 2021-12-08
-Date: Sun, 12 Dec 2021 14:21:11 +0000
-Message-ID: <149620.c991906886@nixpkgs.nixlore.dev>
-In-Reply-To: <149620@nixpkgs.nixlore.dev>
-References: <149620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 1.0.11 -> 1.1.0
+Date: Sun, 12 Dec 2021 15:01:21 +0000
+Message-ID: <149720.rc767286274@nixpkgs.nixlore.dev>
+In-Reply-To: <149720.rc767278140@nixpkgs.nixlore.dev>
+References: <149720@nixpkgs.nixlore.dev> <149720.rc767278140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149620#issuecomment-991906886
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149720#discussion_r767286274
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just FYI, I'm having this on my radar, I really hope I'll get to backporting today!
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -930,6 +930,7 @@ mapAliases ({
+>    telnet = inetutils; # added 2018-05-15
+>    terminus = throw "terminus has been removed, it was unmaintained in nixpkgs"; # added 2021-08-21
+>    terraform_1_0_0 = terraform_1_0; # added 2021-06-15
+> +  terraform_1_0 = terraform_1; # added 2021-12-08
+
+would you prefer `terraform_1_x`?
