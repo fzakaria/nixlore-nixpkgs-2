@@ -1,15 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batsignal: 1.2.0 -> 1.3.1
-Date: Sun, 12 Dec 2021 18:15:06 +0000
-Message-ID: <150375.merged.1639332906@nixpkgs.nixlore.dev>
-In-Reply-To: <150375@nixpkgs.nixlore.dev>
-References: <150375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] libsidplayfp: fix tests on x86_64-darwin
+Date: Sun, 12 Dec 2021 18:18:39 +0000
+Message-ID: <150459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150375
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150459
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72073916c5653596255b35560bb9e47eccd89914.
+Bot-based backport to `release-21.11`, triggered by a label in #149929.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150459
+base-commit: 32e954df31da3c6bf5e29b2627f4c2f84fc7a704
