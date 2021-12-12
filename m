@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jakobneufeld" <jakobneufeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tarlz: 0.11 -> 0.21
-Date: Sun, 12 Dec 2021 15:10:37 +0000
-Message-ID: <150438.patch.a5ae24ecaba2@nixpkgs.nixlore.dev>
-In-Reply-To: <150438@nixpkgs.nixlore.dev>
-References: <150438@nixpkgs.nixlore.dev>
+Subject: Audacious
+Date: Sun, 12 Dec 2021 15:10:56 +0000
+Message-ID: <150439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150438/commits/a5ae24ecaba2609e15070e10e7b32ad2b8b07a50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150439
+X-GitHub-Login: jakobneufeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/tarlz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+_describe the project a little_
+Audacium is an active no telemetry audacity fork. I think that this a good idea to package this. 
+**Metadata**
 
-diff --git a/pkgs/tools/archivers/tarlz/default.nix b/pkgs/tools/archivers/tarlz/default.nix
-index d5b53c5eaaaa..1e1842d2907e 100644
---- a/pkgs/tools/archivers/tarlz/default.nix
-+++ b/pkgs/tools/archivers/tarlz/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tarlz";
--  version = "0.11";
-+  version = "0.21";
-   outputs = [ "out" "man" "info" ];
- 
-   nativeBuildInputs = [ lzip texinfo ];
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://savannah/lzip/${pname}/${pname}-${version}.tar.lz";
--    sha256 = "sha256-PalRMerepfYDSaDs4irck+1v5Gy/vlB9CyU6omWUXlk=";
-+    sha256 = "sha256-D5chEt0/Emo5TVoEEHaVzLu55gPnsZM2e9FxRgfgrfQ=";
-   };
- 
-   enableParallelBuilding = true;
+* homepage URL:https://audacium.xyz
+* source URL:https://github.com/SartoxSoftware/audacium
+* license: mit, bsd, gpl2+ , ... gpl2
+* platforms: unix, linux, darwin, ... linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150439
