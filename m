@@ -1,19 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ipfs:_0.10.0_=E2=86=92_0.11.0?=
-Date: Sun, 12 Dec 2021 20:23:56 +0000
-Message-ID: <150072.c991964332@nixpkgs.nixlore.dev>
-In-Reply-To: <150072@nixpkgs.nixlore.dev>
-References: <150072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tixati: 2.86 -> 2.87
+Date: Sun, 12 Dec 2021 20:28:07 +0000
+Message-ID: <150441.c991964923@nixpkgs.nixlore.dev>
+In-Reply-To: <150441@nixpkgs.nixlore.dev>
+References: <150441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150072#issuecomment-991964332
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150441#issuecomment-991964923
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there no updated version of it? We're probably not the only people having this problem...
+Result of `nixpkgs-review pr 150441` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-0.8.0a2 is the latest published version.
+  1 package built:
 
-Seems like the best approach would be to disable the failing pubsub tests.
+- tixati
