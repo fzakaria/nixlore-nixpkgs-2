@@ -1,23 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] home-assistant: 2021.11.4 -> 2021.12.0
-Date: Sun, 12 Dec 2021 17:38:01 +0000
-Message-ID: <150420.rc767305217@nixpkgs.nixlore.dev>
-In-Reply-To: <150420@nixpkgs.nixlore.dev>
-References: <150420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tint2: 17.0.1 -> 17.0.2
+Date: Sun, 12 Dec 2021 17:39:42 +0000
+Message-ID: <150407.c991939652@nixpkgs.nixlore.dev>
+In-Reply-To: <150407@nixpkgs.nixlore.dev>
+References: <150407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150420#discussion_r767305217
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150407#issuecomment-991939652
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-> @@ -12,7 +12,7 @@
->  
->  buildPythonPackage rec {
->    pname = "whirlpool-sixth-sense";
-> -  version = "unstable-2021-08-22";
-> +  version = "unstable-0.15.1";
+Result of `nixpkgs-review pr 150407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This doesn't look correct.
+  1 package built:
+
+- tint2
