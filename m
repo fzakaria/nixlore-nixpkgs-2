@@ -1,20 +1,47 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] libsidplayfp: fix tests on x86_64-darwin
-Date: Sun, 12 Dec 2021 18:18:39 +0000
-Message-ID: <150459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsidplayfp: fix tests on x86_64-darwin
+Date: Sun, 12 Dec 2021 18:18:40 +0000
+Message-ID: <150459.patch.27f6dfc57e4e@nixpkgs.nixlore.dev>
+In-Reply-To: <150459@nixpkgs.nixlore.dev>
+References: <150459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150459/commits/27f6dfc57e4eeb88aa09e3b906ab5fd9833e25c9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #149929.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 875ea5d71bc28581dacd84edf49c71f44ee98a15)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150459
-base-commit: 32e954df31da3c6bf5e29b2627f4c2f84fc7a704
+ pkgs/development/libraries/libsidplayfp/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/libsidplayfp/default.nix b/pkgs/development/libraries/libsidplayfp/default.nix
+index 6e1319dda24f..50e6d8846f23 100644
+--- a/pkgs/development/libraries/libsidplayfp/default.nix
++++ b/pkgs/development/libraries/libsidplayfp/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
++, fetchpatch
+ , nix-update-script
+ , autoreconfHook
+ , pkg-config
+@@ -26,6 +27,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-Cu5mZzsqAO4X4Y8QAn851zIFPVPwxj5pB+jvA62L108=";
+   };
+ 
++  patches = [
++    # Fixes test failure on x86_64-darwin
++    # Drop when fix for https://github.com/libsidplayfp/libsidplayfp/issues/39 in a release (>2.3.1)
++    (fetchpatch {
++      url = "https://github.com/libsidplayfp/libsidplayfp/commit/337020a91caa0113de4f4374e0dc770e4056d2c7.patch";
++      sha256 = "0sd7bqic8k945f05d8sk9mshf5d90ykd7f5p6m0n6v3jjhpwmqlq";
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs .
+   '';
