@@ -1,38 +1,22 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 21.3.0 -> 21.3.1
-Date: Sun, 12 Dec 2021 20:40:33 +0000
-Message-ID: <150474.patch.b8b82870c71f@nixpkgs.nixlore.dev>
-In-Reply-To: <150474@nixpkgs.nixlore.dev>
-References: <150474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Semi-automatic replacement fetchPyPi with fetchFromGitHub
+Date: Sun, 12 Dec 2021 20:49:16 +0000
+Message-ID: <150251.c991967830@nixpkgs.nixlore.dev>
+In-Reply-To: <150251@nixpkgs.nixlore.dev>
+References: <150251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150474/commits/b8b82870c71f726a9992cbc2367fa7d45732ca49
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150251#issuecomment-991967830
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Apart from the comments from @sternenseemann, which I fully agree with and is reason enough to close this PR there was also the comment from @jonringer:
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 156cc7188dcf..653ac79267e5 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dbeaver";
--  version = "21.3.0"; # When updating also update fetchedMavenDeps.sha256
-+  version = "21.3.1"; # When updating also update fetchedMavenDeps.sha256
- 
-   src = fetchFromGitHub {
-     owner = "dbeaver";
-     repo = "dbeaver";
-     rev = version;
--    sha256 = "iKxnuMm5hpreP706N+XxaBrDVVwVFRWKNmiCyXkOUCQ=";
-+    sha256 = "ePy3uS+LpyDzweLocSk3O/G2zFPISKbMbci9fdELrpE=";
-   };
- 
-   fetchedMavenDeps = stdenv.mkDerivation {
+> And this also doesn't take into account that some packages have more involved processes as part of the sdist, such as doing a node build.
+
+Which made me think.. There is _no way_ you actually tested this change.
+While you _might_ have tested the _builds_ you would also need to test the _run time_ behaviour which may not be the same any more if there are missing assets and such.
+
+This change is sweeping and without much regard for the fallout.
