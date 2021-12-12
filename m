@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: 1.18 -> 1.18.1 (CVE-2021-44228)
-Date: Sun, 12 Dec 2021 19:12:13 +0000
-Message-ID: <150210.c991954039@nixpkgs.nixlore.dev>
-In-Reply-To: <150210@nixpkgs.nixlore.dev>
-References: <150210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] grafana: 8.3.1 -> 8.3.2, fix CVE-2021-43813, CVE-2021-43815
+Date: Sun, 12 Dec 2021 19:12:51 +0000
+Message-ID: <150452.merged.1639336371@nixpkgs.nixlore.dev>
+In-Reply-To: <150452@nixpkgs.nixlore.dev>
+References: <150452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150210#issuecomment-991954039
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150452
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-150210-to-release-21.11 origin/release-21.11
-cd .worktree/backport-150210-to-release-21.11
-git checkout -b backport-150210-to-release-21.11
-ancref=$(git merge-base b20158068b96fed847b15d6da4465b297cd8d4be b835bec4d74f47d802031cb129cd0abe6c5f95cc)
-git cherry-pick -x $ancref..b835bec4d74f47d802031cb129cd0abe6c5f95cc
-```
+Merged into release-21.11 as 968685e51f45c7754b59985b7f8d0aa0dbc7181f.
