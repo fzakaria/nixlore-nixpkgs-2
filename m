@@ -1,15 +1,15 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Janet from 1.16.1 -> 1.19.2
-Date: Sun, 12 Dec 2021 14:42:06 +0000
-Message-ID: <150415.c991910479@nixpkgs.nixlore.dev>
-In-Reply-To: <150415@nixpkgs.nixlore.dev>
-References: <150415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugrep: 3.3.10 -> 3.3.12
+Date: Sun, 12 Dec 2021 14:46:27 +0000
+Message-ID: <150430.merged.1639320387@nixpkgs.nixlore.dev>
+In-Reply-To: <150430@nixpkgs.nixlore.dev>
+References: <150430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150415#issuecomment-991910479
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150430
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Janet builds now with that patch but I'm struggling with JPM https://gitter.im/janet-language/community?at=61b60756cdb5c1081a5d9f09
+Merged into master as e6fdc46b57a7452b8a044899c12fdb092be97fa3.
