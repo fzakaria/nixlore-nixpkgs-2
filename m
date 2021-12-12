@@ -1,19 +1,19 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curl unable to establish ssl connections since update to 21.11
-Date: Sun, 12 Dec 2021 13:38:24 +0000
-Message-ID: <148686.c991900157@nixpkgs.nixlore.dev>
-In-Reply-To: <148686@nixpkgs.nixlore.dev>
-References: <148686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-emulators/kitty: Fix ShellCheck lints
+Date: Sun, 12 Dec 2021 14:02:13 +0000
+Message-ID: <148947.c991903833@nixpkgs.nixlore.dev>
+In-Reply-To: <148947@nixpkgs.nixlore.dev>
+References: <148947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148686#issuecomment-991900157
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148947#issuecomment-991903833
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> so it may be worth contacting OpenDNS and Webtoons to correct the issue.
+If we start doing this everywhere, we'll effectively require the Haskell toolchain including GHC (which is btw the largest package in e.g. my system closure with ~1.5G) in the build-closure for each package. Also, I fully agree with @zowoq, this will cause even more rebuilds:
 
-Recently my bot started delivering comic updates for the ones hosted on Webtoons again so it seems they noticed the problem and fixed it (:
+> Adding shellcheck as a dependency everywhere will eventually disrupt that workflow due to to many rebuilds, etc.
 
-p.s. that `/etc/ssl/...` path is fine
+I don't really understand why this shouldn't be part of a review/CI process. In theory, we'll only need to check this once when a PR is filed with the build scripts, right?
