@@ -1,16 +1,43 @@
-From: "nshalman" <nshalman@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboot: Support cmdline variable from netboot.xyz
-Date: Sun, 12 Dec 2021 03:25:45 +0000
-Message-ID: <150360.c991828353@nixpkgs.nixlore.dev>
-In-Reply-To: <150360@nixpkgs.nixlore.dev>
-References: <150360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netboot: Add `netboot_gnome` and `netboot_plasma5`
+Date: Sun, 12 Dec 2021 03:26:31 +0000
+Message-ID: <150363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150360#issuecomment-991828353
-X-GitHub-Login: nshalman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150363
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The idea looks good to me. I'm getting confused by that `''`
-To my eye that looks like it would end the string in the wrong place rather than just adding the raw `${cmdline}` in the right spot. Am I missing something?
+###### Motivation for this change
+
+Adds `netboot_gnome` and `netboot_plasma5` for those who want to netboot with a graphical interface.
+
+Moved most of the code from `installer/cd-dvd/installation-cd-graphical-*.nix` to `profiles/graphical-*.nix` so that it can be reused between the `netboot` and the `installation-cd`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150363
+base-commit: ba32d993811bab54480f342394937be4f0cb32b6
