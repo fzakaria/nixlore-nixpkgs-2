@@ -1,41 +1,38 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zrythm: don't strip
-Date: Sun, 12 Dec 2021 11:04:03 +0000
-Message-ID: <150404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zrythm: don't strip
+Date: Sun, 12 Dec 2021 11:04:04 +0000
+Message-ID: <150404.patch.ad9c4bcf5286@nixpkgs.nixlore.dev>
+In-Reply-To: <150404@nixpkgs.nixlore.dev>
+References: <150404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150404/commits/ad9c4bcf5286c3bcf220afd7fde96b6e4f40ef01
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Requested by upstream: https://github.com/NixOS/nixpkgs/issues/150403
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150404
-base-commit: 8f772770ec9ad1e37b165d09f467a2b6af6cfe53
+ pkgs/applications/audio/zrythm/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
+index 480684525b11..00af572215ee 100644
+--- a/pkgs/applications/audio/zrythm/default.nix
++++ b/pkgs/applications/audio/zrythm/default.nix
+@@ -141,12 +141,15 @@ stdenv.mkDerivation rec {
+     # "-Duser_manual=true" # needs sphinx-intl
+     "-Dlsp_dsp=disabled"
+     "-Db_lto=false"
++    "-Ddebug=true"
+   ];
+ 
+   NIX_LDFLAGS = ''
+     -lfftw3_threads -lfftw3f_threads
+   '';
+ 
++  dontStrip = true;
++
+   postPatch = ''
+     chmod +x scripts/meson-post-install.sh
+     patchShebangs ext/sh-manpage-completions/run.sh scripts/generic_guile_wrap.sh \
