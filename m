@@ -1,21 +1,15 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use pipewire/jack with libvirtd
-Date: Sun, 12 Dec 2021 07:20:42 +0000
-Message-ID: <149862.c991847406@nixpkgs.nixlore.dev>
-In-Reply-To: <149862@nixpkgs.nixlore.dev>
-References: <149862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] thunderbird-unwrapped: 91.3.2 -> 91.4.0
+Date: Sun, 12 Dec 2021 08:43:27 +0000
+Message-ID: <149835.merged.1639298607@nixpkgs.nixlore.dev>
+In-Reply-To: <149835@nixpkgs.nixlore.dev>
+References: <149835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149862#issuecomment-991847406
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149835
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try using LD_LIBRARY_PATH with:
-```xml
-<qemu:commandline>
-   <qemu:env name='MY_VAR' value='my_value'/>
-</qemu:commandline>
-```
-The AUR package just changes `/etc/ld.so.conf` so maybe possible to modify that with an override of some sort.
+Merged into release-21.11 as 32e954df31da3c6bf5e29b2627f4c2f84fc7a704.
