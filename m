@@ -1,55 +1,41 @@
-From: "alex-tee" <alex-tee@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: please don't strip symbols for zrythm
-Date: Sun, 12 Dec 2021 10:54:43 +0000
-Message-ID: <150403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zrythm: don't strip
+Date: Sun, 12 Dec 2021 11:04:03 +0000
+Message-ID: <150404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150403
-X-GitHub-Login: alex-tee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150404
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The package for zrythm strips symbols so bug reports (which are supposed to include backtraces) don't include backtraces and make it impossible to debug/fix most reported bugs
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install zrythm
+Requested by upstream: https://github.com/NixOS/nixpkgs/issues/150403
 
-### Expected behavior
-Have proper backtraces. According to https://nixos.wiki/wiki/Debug_Symbols, `dontStrip = true;` should be added
+###### Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Example offending bug report: https://todo.sr.ht/~alextee/zrythm-bug/759
-
-Example bug report with proper backtrace: https://todo.sr.ht/~alextee/zrythm-bug/575
-
-The content of the bug reports is generated automatically by the software and it looks like it fails to generate a backtrace for NixOS
-
-### Notify maintainers
-@tshaynik  @magnetophon 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
-I don't use nixos so I can't do this sorry
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150403
+GitHub: https://github.com/NixOS/nixpkgs/pull/150404
+base-commit: 8f772770ec9ad1e37b165d09f467a2b6af6cfe53
