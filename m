@@ -1,48 +1,42 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Janet from 1.16.1 -> 1.19.2
-Date: Sun, 12 Dec 2021 12:39:43 +0000
-Message-ID: <150415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cart: init at 1.2.1
+Date: Sun, 12 Dec 2021 12:42:31 +0000
+Message-ID: <150416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150415
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150416
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Janet is pretty outdated in Nixpkgs right now. I tried updating to `1.19.2` but got the below error on my M1 Darwin machine:
-```
-Summary of Failures:
+###### Motivation for this change
+Python module for the CaRT Neutering forma
 
-11/11 test/suite0009.janet TIMEOUT        30.01s   killed by signal 15 SIGTERM
-```
-It passes **on the same machine** when cloning the repo and running `make test` and the derivation can be built on my NixOS machine.
+https://github.com/CybercentreCanada/cart
 
-- `nix-build` M1: 🔴
-- `nix-build` NixOS: 🟢
-- `make test` M1: 🟢
+###### Things done
 
-I asked for some help on Gitter but I thought I'd open an issue in the meantime so we can combine forces. I know absolutely zero whatsoever about Janet the project and Janet the language, yet.
-
-**Janet no longer includes JPM** so we'll have to add it separately. Maybe do it in the same PR so there's no period where users of Nixpkgs are left without `jpm`.
-
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: `janet` or `Janet programming language`
-
-current version: `1.16.1`
-desired version: `1.19.2`
-
-###### Notify maintainers
-maintainers: @peterhoeg @andrewchambers
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150415
+GitHub: https://github.com/NixOS/nixpkgs/pull/150416
+base-commit: 552d420f3ab6f036aca83ef657edfeac43dfe092
