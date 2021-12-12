@@ -1,19 +1,27 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-with-system-extensions: WIP
-Date: Sun, 12 Dec 2021 06:20:00 +0000
-Message-ID: <148235.c991842056@nixpkgs.nixlore.dev>
-In-Reply-To: <148235@nixpkgs.nixlore.dev>
-References: <148235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] blender: 2.93.5 -> 3.0.0, keep old as blender_2_93, refactor, support wayland
+Date: Sun, 12 Dec 2021 06:50:58 +0000
+Message-ID: <148550.rc767231479@nixpkgs.nixlore.dev>
+In-Reply-To: <148550.patch.26f71bc30665@nixpkgs.nixlore.dev>
+References: <148550@nixpkgs.nixlore.dev> <148550.patch.26f71bc30665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148235#issuecomment-991842056
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148550#discussion_r767231479
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pasqui23 / @mohe2015 : Exactly, it allows both and that is the exact reason why I think it would be the best approach if we find a way solve the above mentioned size issue (it might even be deemed quite acceptable without solving this issue given what it brings to the table).
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -1,142 +1,130 @@
+> [...]
+> -  version = "2.93.5";
+> +  version = "3.0.0";
+>  
+> +  # We use fetchurl here instead of fetchzip,
+> +  # so that source is available at the https://tarballs.nixos.org
+>    src = fetchurl {
+>      url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
+>      sha256 = "1fsw8w80h8k5w4zmy659bjlzqyn5i198hi1kbpzfrdn8psxg2bfj";
 
-However, I think I tried too early to attempt fixing this size issue and it just lead to unwarranted complexities. These are apparently getting in the way of showcasing this new approach.
-
-When I have some more spare time, I think I will just open separate cleaner non-draft PR with the simpler  `vscode` derivation `extraBuiltInExtensions` approach described above and go with it as a first step. If this new PR is merged, it will provide people with an opportunity of experimenting with the approach and might just make the point (the remaining size issue) of the current issue more tangible and might lead more people contributing ideas how to fix / workaround it.
+that's not the right hash any more
