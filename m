@@ -1,35 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] activemq: 5.16.2 -> 5.16.3
-Date: Sun, 12 Dec 2021 00:23:43 +0000
-Message-ID: <150338.patch.cffd614637da@nixpkgs.nixlore.dev>
-In-Reply-To: <150338@nixpkgs.nixlore.dev>
-References: <150338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flint: 2.8.0 -> 2.8.4
+Date: Sun, 12 Dec 2021 00:24:14 +0000
+Message-ID: <150195.c991810307@nixpkgs.nixlore.dev>
+In-Reply-To: <150195@nixpkgs.nixlore.dev>
+References: <150195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150338/commits/cffd614637da7fb55f73e6f73feb61c4a13fcc0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150195#issuecomment-991810307
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/apache-activemq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 150195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/apache-activemq/default.nix b/pkgs/development/libraries/apache-activemq/default.nix
-index 13305d312736..bf1e1317d9d3 100644
---- a/pkgs/development/libraries/apache-activemq/default.nix
-+++ b/pkgs/development/libraries/apache-activemq/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "apache-activemq";
--  version = "5.16.2";
-+  version = "5.16.3";
- 
-   src = fetchurl {
--    sha256 = "sha256-IS/soe5Lx1C+/UWnNcv+8AwMmu5FHvURbpkTMMGrEFs=";
-+    sha256 = "sha256-GEbaKYXsZCU+zEGlTxR3cx60dQ/oQKndn9/uiOXJQlI=";
-     url = "mirror://apache/activemq/${version}/${pname}-${version}-bin.tar.gz";
-   };
- 
+  30 packages built:
+
+- arb
+- flint
+- polymake
+- pynac
+- python38Packages.qiskit
+- python38Packages.qiskit-aer
+- python38Packages.qiskit-aqua
+- python38Packages.qiskit-finance
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.qiskit-ignis
+- python38Packages.qiskit-machine-learning
+- python38Packages.qiskit-nature
+- python38Packages.qiskit-optimization
+- python38Packages.qiskit-terra
+- python38Packages.symengine
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-aqua
+- python39Packages.qiskit-finance
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-machine-learning
+- python39Packages.qiskit-nature
+- python39Packages.qiskit-optimization
+- python39Packages.qiskit-terra
+- python39Packages.symengine
+- sage
+- sageWithDoc
+- singular
+- symengine
