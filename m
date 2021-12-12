@@ -1,41 +1,38 @@
-From: "ward" <ward@users.noreply.github.com>
+From: "Ward Muylaert" <ward.muylaert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golden-cheetah: 3.6-DEV2107 -> 3.6-DEV2111
-Date: Sun, 12 Dec 2021 20:14:46 +0000
-Message-ID: <150473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golden-cheetah: 3.6-DEV2107 -> 3.6-DEV2111
+Date: Sun, 12 Dec 2021 20:14:47 +0000
+Message-ID: <150473.patch.1c0155e37089@nixpkgs.nixlore.dev>
+In-Reply-To: <150473@nixpkgs.nixlore.dev>
+References: <150473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150473/commits/1c0155e37089d45cefafe96a1d293264a7e45b4f
 X-GitHub-Login: ward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The version currently in the repository is a few versions/months out of date.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150473
-base-commit: ab725231bd2c31d7fc970642381b2e6a2e1431d3
+ pkgs/applications/misc/golden-cheetah/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/golden-cheetah/default.nix b/pkgs/applications/misc/golden-cheetah/default.nix
+index 53c0a96060e7..4f411f105ce9 100644
+--- a/pkgs/applications/misc/golden-cheetah/default.nix
++++ b/pkgs/applications/misc/golden-cheetah/default.nix
+@@ -16,13 +16,13 @@ let
+   };
+ in mkDerivation rec {
+   pname = "golden-cheetah";
+-  version = "3.6-DEV2107";
++  version = "3.6-DEV2111";
+ 
+   src = fetchFromGitHub {
+     owner = "GoldenCheetah";
+     repo = "GoldenCheetah";
+     rev = "v${version}";
+-    sha256 = "1d54x3pv27w1ys2f5l7gnfhyijhgcgdjnq1c1mj7hvg35dmh054d";
++    sha256 = "17sk89szvaq31bcv6rgfn1bbw132k7w8zlalfb3ayflavdxbk6sa";
+   };
+ 
+   buildInputs = [
