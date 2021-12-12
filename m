@@ -1,25 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cambalache: init at 0.8.0
-Date: Sat, 11 Dec 2021 11:34:09 +0000
-Message-ID: <138940.c991609553@nixpkgs.nixlore.dev>
-In-Reply-To: <138940@nixpkgs.nixlore.dev>
-References: <138940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [DRAFT] onlyoffice-documentserver-bin: init at 7.0.1
+Date: Sun, 12 Dec 2021 00:44:19 +0000
+Message-ID: <138818.c991812268@nixpkgs.nixlore.dev>
+In-Reply-To: <138818@nixpkgs.nixlore.dev>
+References: <138818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138940#issuecomment-991609553
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138818#issuecomment-991812268
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * Why python3.pkgs instead of python3Packages?
-
-It is shorter. And these days, the latter is alias of the former.
- 
-> * Why unstableGitUpdater, nor stable?
-
-I had to switch to git revision because 0.7.4 was broken. Now that 0.8.0 has been released, that probably will no longer be necessary.
-
-> * And why is it still draft? I successfully built v0.8.0 (latest) with similar build file...
-
-See the checkboxes in the OP.
+Thanks you for the work, but is it possible to build from source? For later patches e.g.
