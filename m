@@ -1,42 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] python3Packages.buienradar: 1.0.4 -> 1.05
-Date: Sun, 12 Dec 2021 13:19:18 +0000
-Message-ID: <150420.patch.ecc5da774398@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] python3Packages.google-nest-sdm: 0.4.0 -> 0.4.5
+Date: Sun, 12 Dec 2021 13:19:19 +0000
+Message-ID: <150420.patch.41b6fc717652@nixpkgs.nixlore.dev>
 In-Reply-To: <150420@nixpkgs.nixlore.dev>
 References: <150420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150420/commits/ecc5da7743983b7fbb41d8cee0c9c99823940f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150420/commits/41b6fc7176526eaaf85189c2e1c85831a2a90f79
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/buienradar/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/google-nest-sdm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/buienradar/default.nix b/pkgs/development/python-modules/buienradar/default.nix
-index a366e0cdd3bc..ba288f59b28a 100644
---- a/pkgs/development/python-modules/buienradar/default.nix
-+++ b/pkgs/development/python-modules/buienradar/default.nix
-@@ -13,15 +13,16 @@
+diff --git a/pkgs/development/python-modules/google-nest-sdm/default.nix b/pkgs/development/python-modules/google-nest-sdm/default.nix
+index befc07ca37df..fc0bab0518a9 100644
+--- a/pkgs/development/python-modules/google-nest-sdm/default.nix
++++ b/pkgs/development/python-modules/google-nest-sdm/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "buienradar";
--  version = "1.0.4";
-+  version = "1.0.5";
+   pname = "google-nest-sdm";
+-  version = "0.4.0";
++  version = "0.4.5";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.4";
- 
-   src = fetchFromGitHub {
-     owner = "mjj4791";
-     repo = "python-buienradar";
--    rev = version;
--    sha256 = "1s0m5x7wdvzzsm797lh6531k614ybh7z0cikxjxqw377mivpz4wq";
-+    # https://github.com/mjj4791/python-buienradar/issues/14
-+    rev = "caa66ea855dbcc7cf6ee13291d9b2ed7ac01ef98";
-+    hash = "sha256:0xz03xj5qjayriaah20adh0ycvlvb8jdvgh7w5gm236n64g6krj0";
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "allenporter";
+     repo = "python-google-nest-sdm";
+     rev = version;
+-    sha256 = "sha256-mm1FhR10asxJI8MQfQipqmQbHQfO3z49jpnnrz38Clo=";
++    sha256 = "sha256-R1/PkWyMHrZmLp+6VqAkLVzycdT1uK5SySUqpOolJCY=";
    };
  
    propagatedBuildInputs = [
