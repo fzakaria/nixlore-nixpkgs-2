@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: disable rbac tests
-Date: Sun, 12 Dec 2021 02:18:51 +0000
-Message-ID: <150359.c991822420@nixpkgs.nixlore.dev>
-In-Reply-To: <150359@nixpkgs.nixlore.dev>
-References: <150359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/unifi: add deprecation warning for openPorts
+Date: Sun, 12 Dec 2021 02:19:45 +0000
+Message-ID: <150248.c991822488@nixpkgs.nixlore.dev>
+In-Reply-To: <150248@nixpkgs.nixlore.dev>
+References: <150248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150359#issuecomment-991822420
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150248#issuecomment-991822488
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting `meta.broken` in the test doesn't seem to disable it so I'm just commenting them out.
+changed the name as well now. shouldn't hurt, it having been enabled by default all along anyway.
