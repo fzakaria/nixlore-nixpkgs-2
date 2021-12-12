@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.fastecdsa: 2.2.2 -> 2.2.3
-Date: Sun, 12 Dec 2021 22:21:33 +0000
-Message-ID: <150483.closed.1639347693@nixpkgs.nixlore.dev>
-In-Reply-To: <150483@nixpkgs.nixlore.dev>
-References: <150483@nixpkgs.nixlore.dev>
+Subject: Re: Vulkan disabled in chromium: Couldn't open libvulkan.so.1
+Date: Sun, 12 Dec 2021 22:22:47 +0000
+Message-ID: <150398.c991981612@nixpkgs.nixlore.dev>
+In-Reply-To: <150398@nixpkgs.nixlore.dev>
+References: <150398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150483
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150398#issuecomment-991981612
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue affects also google-chrome.
