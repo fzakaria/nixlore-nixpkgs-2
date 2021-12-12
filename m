@@ -1,22 +1,32 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.0.11 -> 1.1.0
-Date: Sun, 12 Dec 2021 13:55:17 +0000
-Message-ID: <149720.rc767278140@nixpkgs.nixlore.dev>
-In-Reply-To: <149720.patch.3ba43a4d06a1@nixpkgs.nixlore.dev>
-References: <149720@nixpkgs.nixlore.dev> <149720.patch.3ba43a4d06a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mariadb: support multiple versions
+Date: Sun, 12 Dec 2021 14:14:48 +0000
+Message-ID: <149684.rc767280571@nixpkgs.nixlore.dev>
+In-Reply-To: <149684@nixpkgs.nixlore.dev>
+References: <149684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149720#discussion_r767278140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149684#discussion_r767280571
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -930,6 +930,7 @@ mapAliases ({
->    telnet = inetutils; # added 2018-05-15
->    terminus = throw "terminus has been removed, it was unmaintained in nixpkgs"; # added 2021-08-21
->    terraform_1_0_0 = terraform_1_0; # added 2021-06-15
-> +  terraform_1_0 = terraform_1; # added 2021-12-08
+> diff --git a/nixos/tests/nextcloud/default.nix b/nixos/tests/nextcloud/default.nix
+> @@ -1,21 +1,27 @@
+> [...]
+> -      nextcloudVersion = ver;
+> +      inherit (ver) nextcloudVersion mariadbVersion;
+>      };
+> -  })
+> -{ }
+> -  [ 21 22 23 ]
+> +  }) { }
+> +(lib.cartesianProductOfSets { nextcloudVersion = nextcloudVersions; mariadbVersion = mariadbVersions; })
 
-This seems somewhat unintuitive for me now that terraform_1 is actually 1.1 rather than 1.0.
+I'm not sure if we're overcomplicating things here. Yes, it was a mistake from - well - my side to miss the MariaDB incompatibilities with certain Nextcloud versions, but in the end upstream's job to recommend compatible versions and we should follow that as much as possible. So what I'm suggesting is:
+
+* Revert the change here
+* Declare a working mariadb package depending on the Nextcloud version (i.e. Nextcloud 23 and later support 10.6[1], older majors use 10.5) and we only check if this combination from services.nextcloud works fine here.
+
+[1] This is just what I think I recall, I haven't checked that, so no guarantee that this example is 100% correct :)
