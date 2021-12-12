@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unifi6: 6.5.53 -> 6.5.54, nixos/unifi: Apply log4j2 mitigation
-Date: Sun, 12 Dec 2021 13:10:10 +0000
-Message-ID: <150329.merged.1639314610@nixpkgs.nixlore.dev>
-In-Reply-To: <150329@nixpkgs.nixlore.dev>
-References: <150329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Install vk_swiftshader_icd.json
+Date: Sun, 12 Dec 2021 13:10:49 +0000
+Message-ID: <150417.merged.1639314649@nixpkgs.nixlore.dev>
+In-Reply-To: <150417@nixpkgs.nixlore.dev>
+References: <150417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150329
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150417
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37527494b62c50693a24f3c441835b78ad31c358.
+Merged into master as 926abc0db22ed819587e5051b57d1607a6246eb8.
