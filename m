@@ -1,43 +1,47 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/20] nixpart: switch to fetchFromGitHub
-Date: Mon, 13 Dec 2021 14:39:50 +0000
-Message-ID: <150542.patch.ea4c444b85f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/20] lxterminal: switch to fetchFromGitHub
+Date: Mon, 13 Dec 2021 14:39:51 +0000
+Message-ID: <150542.patch.e89e4b38a199@nixpkgs.nixlore.dev>
 In-Reply-To: <150542@nixpkgs.nixlore.dev>
 References: <150542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/ea4c444b85f83c4d9e28b74ce1f20e5a636e8469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/e89e4b38a199c6c919902880728352764d8b46a4
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/nixpart/0.4/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../terminal-emulators/lxterminal/default.nix    | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/nixpart/0.4/default.nix b/pkgs/tools/filesystems/nixpart/0.4/default.nix
-index 7b773a61a5f2..2c024a24ba39 100644
---- a/pkgs/tools/filesystems/nixpart/0.4/default.nix
-+++ b/pkgs/tools/filesystems/nixpart/0.4/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, python, buildPythonApplication
-+{ lib, stdenv, fetchurl, fetchFromGitHub, python, buildPythonApplication
- , libselinux
- # Propagated to blivet
- , useNixUdev ? true
-@@ -58,9 +58,11 @@ in buildPythonApplication rec {
-   version = "0.4.1";
-   disabled = python.isPy3k;
+diff --git a/pkgs/applications/terminal-emulators/lxterminal/default.nix b/pkgs/applications/terminal-emulators/lxterminal/default.nix
+index a62db90c9e01..25495a686834 100644
+--- a/pkgs/applications/terminal-emulators/lxterminal/default.nix
++++ b/pkgs/applications/terminal-emulators/lxterminal/default.nix
+@@ -1,16 +1,16 @@
+-{ lib, stdenv, fetchurl, automake, autoconf, intltool, pkg-config, gtk3, vte, wrapGAppsHook
++{ lib, stdenv, fetchFromGitHub, automake, autoconf, intltool, pkg-config, gtk3, vte, wrapGAppsHook
+ , libxslt, docbook_xml_dtd_412, docbook_xsl, libxml2, findXMLCatalogs
+ }:
+ 
+-let version = "0.3.2"; in
+-
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "lxterminal";
+-  inherit version;
++  version = "0.3.2";
  
 -  src = fetchurl {
--    url = "https://github.com/NixOS/nixpart/archive/v${version}.tar.gz";
--    sha256 = "0avwd8p47xy9cydlbjxk8pj8q75zyl68gw2w6fnkk78dcb1a3swp";
+-    url = "https://github.com/lxde/lxterminal/archive/${version}.tar.gz";
+-    sha256 = "1iafqmccsm3nnzwp6pb2c04iniqqnscj83bq1rvf58ppzk0bvih3";
 +  src = fetchFromGitHub {
-+    owner = "NixOS";
-+    repo = "nixpart";
-+    rev = "v${version}";
-+    sha256 = "sha256-edl3mRg9Bn9Bd6FJl4zf1WS7XRcHTL5ey9LuKhaZG7I=";
++    owner = "lxde";
++    repo = "lxterminal";
++    rev = version;
++    sha256 = "sha256-5J21Xvx43Ie01IxB2usyixDl+WZEeFHn2HXZsRS5imo=";
    };
  
-   propagatedBuildInputs = [ blivet ];
+   configureFlags = [
