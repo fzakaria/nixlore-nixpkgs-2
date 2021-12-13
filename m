@@ -1,15 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyyaml: 5.4.1.1 -> 6.0
-Date: Sat, 11 Dec 2021 19:15:46 +0000
-Message-ID: <145807.c991754574@nixpkgs.nixlore.dev>
-In-Reply-To: <145807@nixpkgs.nixlore.dev>
-References: <145807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts-cjk: add missing serif font
+Date: Mon, 13 Dec 2021 14:10:55 +0000
+Message-ID: <145767.c992518672@nixpkgs.nixlore.dev>
+In-Reply-To: <145767@nixpkgs.nixlore.dev>
+References: <145767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145807#issuecomment-991754574
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145767#issuecomment-992518672
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the current staging-next will take another week at this pace. I already have a lot of python-unstable changes that I would like to do for the next staging-next. Which would push this back to 3 weeks before getting into the next python-unstable; or just merge to staging, and do stabilization then.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
