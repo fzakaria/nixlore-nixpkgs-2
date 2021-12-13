@@ -1,18 +1,44 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: 0.6.0 -> 0.6.1
-Date: Mon, 13 Dec 2021 09:54:40 +0000
-Message-ID: <150514.c992291838@nixpkgs.nixlore.dev>
-In-Reply-To: <150514@nixpkgs.nixlore.dev>
-References: <150514@nixpkgs.nixlore.dev>
+Subject: mousai: Missing icons
+Date: Mon, 13 Dec 2021 10:00:49 +0000
+Message-ID: <150516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150514#issuecomment-992291838
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150516
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes sure, added the passthru.
+### Describe the bug
+The application mousai (v. 0.6.6) is missing various icons and doesn't display them correctly
 
-Thanks!
-It looks like it didn't test it though, perhaps we need to add nixosTests to the file's inputs? I'm not sure why it didn't throw an error instead of not doing anything so not sure if it's required, but I don't have other ideas why it wouldn't run.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix-shell -p mousai --run "mousai"
+
+### Expected behavior
+Icons should be present.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/757752/145790887-03288432-3604-43c9-a20a-bf6ca4b0a711.png)
+
+### Notify maintainers
+@dotlambda
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.81, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `"nixos-21.11.334247.573095944e7, unstable-22.05pre337103.581d2d6c9cd"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150516
