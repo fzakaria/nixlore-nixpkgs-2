@@ -1,41 +1,95 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [21.05] tsm-client: 8.1.8.0 -> 8.1.13.3 (security update)
-Date: Mon, 13 Dec 2021 19:09:39 +0000
-Message-ID: <150591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] tsm-client: update URL structure
+Date: Mon, 13 Dec 2021 19:09:40 +0000
+Message-ID: <150591.patch.02dfeba7080d@nixpkgs.nixlore.dev>
+In-Reply-To: <150591@nixpkgs.nixlore.dev>
+References: <150591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150591/commits/02dfeba7080d0f487659861858435969c272c2ce
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+IBM has changed the URL structures of their support web pages.
+The commit at hand updates most URLs and
+in particular the package update instructions
+so they follow the new structure.
+It also calculates the source download URL from the
+version number, so package updates no longer have to
+update the URL in addition to the version string.
 
-This backports ~~two~~ ~~four~~ five commits from https://github.com/NixOS/nixpkgs/pull/138386, effectively updating `tsm-client` to its latest version.  This appears in order as the update contains security critical fixes.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)  (however, tested with current `nixos-21.05` branch)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+cherry-picked from https://github.com/NixOS/nixpkgs/pull/138386
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150591
-base-commit: 0fd9ee1aa36ce865ad273f4f07fdc093adeb5c00
+ pkgs/tools/backup/tsm-client/default.nix | 32 ++++++++++++++++--------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/backup/tsm-client/default.nix b/pkgs/tools/backup/tsm-client/default.nix
+index c432d47becde..3de018d59b90 100644
+--- a/pkgs/tools/backup/tsm-client/default.nix
++++ b/pkgs/tools/backup/tsm-client/default.nix
+@@ -18,7 +18,7 @@
+ 
+ # For an explanation of optional packages
+ # (features provided by them, version limits), see
+-# https://www-01.ibm.com/support/docview.wss?uid=swg21052223#Version%208.1
++# https://www.ibm.com/support/pages/node/660813#Version%208.1
+ 
+ 
+ # IBM Tivoli Storage Manager Client uses a system-wide
+@@ -40,21 +40,25 @@
+ # point to this derivations `/dsmi_dir` directory symlink.
+ # Other environment variables might be necessary,
+ # depending on local configuration or usage; see:
+-# https://www.ibm.com/support/knowledgecenter/en/SSEQVQ_8.1.8/client/c_cfg_sapiunix.html
++# https://www.ibm.com/docs/en/spectrum-protect/8.1.8?topic=solaris-set-api-environment-variables
+ 
+ 
+-# The newest version of TSM client should be discoverable
+-# by going the the `downloadPage` (see `meta` below),
+-# there to "Client Latest Downloads",
+-# "IBM Spectrum Protect Client Downloads and READMEs",
+-# then to "Linux x86_64 Ubuntu client" (as of 2019-07-15).
++# The newest version of TSM client should be discoverable by
++# going to the `downloadPage` (see `meta` below), then
++# * find section "Client Service Release",
++# * pick the latest version and follow the link
++#   "IBM Spectrum Protect Client .. Downloads and READMEs"
++# * in the table at the page's bottom, follow the
++#   "HTTPS" link of the "Linux x86_64 Ubuntu client"
++# * in the directory listing, pick the big `.tar` file
++# (as of 2021-12-13)
+ 
+ 
+ let
+ 
+   meta = {
+-    homepage = "https://www.ibm.com/us-en/marketplace/data-protection-and-recovery";
+-    downloadPage = "https://www-01.ibm.com/support/docview.wss?uid=swg21239415";
++    homepage = "https://www.ibm.com/products/data-protection-and-recovery";
++    downloadPage = "https://www.ibm.com/support/pages/ibm-spectrum-protect-downloads-latest-fix-packs-and-interim-fixes";
+     platforms = [ "x86_64-linux" ];
+     license = lib.licenses.unfree;
+     maintainers = [ lib.maintainers.yarny ];
+@@ -74,11 +78,19 @@ let
+     '';
+   };
+ 
++  mkSrcUrl = version:
++    let
++      major = lib.versions.major version;
++      minor = lib.versions.minor version;
++      patch = lib.versions.patch version;
++    in
++      "https://public.dhe.ibm.com/storage/tivoli-storage-management/maintenance/client/v${major}r${minor}/Linux/LinuxX86_DEB/BA/v${major}${minor}${patch}/${version}-TIV-TSMBAC-LinuxX86_DEB.tar";
++
+   unwrapped = stdenv.mkDerivation rec {
+     name = "tsm-client-${version}-unwrapped";
+     version = "8.1.8.0";
+     src = fetchurl {
+-      url = "ftp://public.dhe.ibm.com/storage/tivoli-storage-management/maintenance/client/v8r1/Linux/LinuxX86_DEB/BA/v818/${version}-TIV-TSMBAC-LinuxX86_DEB.tar";
++      url = mkSrcUrl version;
+       sha256 = "0c1d0jm0i7qjd314nhj2vj8fs7sncm1x2n4d6dg4049jniyvjhpk";
+     };
+     inherit meta;
