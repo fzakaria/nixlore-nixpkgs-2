@@ -1,17 +1,17 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "theotherjimmy" <theotherjimmy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_openafs:_1.8.8_=E2=86=92_1.8.8.1?=
-Date: Mon, 13 Dec 2021 18:19:11 +0000
-Message-ID: <150513.r830596422@nixpkgs.nixlore.dev>
-In-Reply-To: <150513@nixpkgs.nixlore.dev>
-References: <150513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cura: 4.10.0 -> 4.12.1, cura_stable: fix
+Date: Mon, 13 Dec 2021 18:19:38 +0000
+Message-ID: <150544.r830596895@nixpkgs.nixlore.dev>
+In-Reply-To: <150544@nixpkgs.nixlore.dev>
+References: <150544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150513#pullrequestreview-830596422
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150544#pullrequestreview-830596895
+X-GitHub-Login: theotherjimmy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: spacefrogg <spacefrogg@users.noreply.github.com>
+Reviewed-by: theotherjimmy <theotherjimmy@users.noreply.github.com>
