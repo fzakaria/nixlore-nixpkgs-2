@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-runner: 14.5.0 -> 14.5.2
-Date: Mon, 13 Dec 2021 07:57:04 +0000
-Message-ID: <150201.c992198940@nixpkgs.nixlore.dev>
-In-Reply-To: <150201@nixpkgs.nixlore.dev>
-References: <150201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuid: 20211129 -> 20211210
+Date: Mon, 13 Dec 2021 08:02:56 +0000
+Message-ID: <150485.c992202360@nixpkgs.nixlore.dev>
+In-Reply-To: <150485@nixpkgs.nixlore.dev>
+References: <150485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150201#issuecomment-992198940
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150485#issuecomment-992202360
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+Result of `nixpkgs-review pr 150485` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-150201-to-release-21.11 origin/release-21.11
-cd .worktree/backport-150201-to-release-21.11
-git checkout -b backport-150201-to-release-21.11
-ancref=$(git merge-base 53bead6290c67d753fac82a23a3cb6f16c375b0d bc5fcddcd78d23d753b4261a5322e26d2b784472)
-git cherry-pick -x $ancref..bc5fcddcd78d23d753b4261a5322e26d2b784472
-```
+  1 package built:
+
+- cpuid
