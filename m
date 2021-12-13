@@ -1,39 +1,41 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] potassco: switch to fetchFromGitHub
-Date: Mon, 13 Dec 2021 14:39:52 +0000
-Message-ID: <150542.patch.cb448459d0e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] niftyseg: switch to fetchFromGitHub
+Date: Mon, 13 Dec 2021 14:39:53 +0000
+Message-ID: <150542.patch.e1bd890fb037@nixpkgs.nixlore.dev>
 In-Reply-To: <150542@nixpkgs.nixlore.dev>
 References: <150542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/cb448459d0e48d76ecd57e2facfc910642f332d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/e1bd890fb037d7b6715128a9f38471a9c939cf1f
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/potassco/clingo.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../applications/science/biology/niftyseg/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/potassco/clingo.nix b/pkgs/applications/science/logic/potassco/clingo.nix
-index 3186acf15081..754e12c03eea 100644
---- a/pkgs/applications/science/logic/potassco/clingo.nix
-+++ b/pkgs/applications/science/logic/potassco/clingo.nix
-@@ -1,11 +1,13 @@
--{ lib, stdenv, fetchzip, cmake }:
-+{ lib, stdenv, fetchFromGitHub, cmake }:
+diff --git a/pkgs/applications/science/biology/niftyseg/default.nix b/pkgs/applications/science/biology/niftyseg/default.nix
+index 215ee35d78a4..0fd658b0addc 100644
+--- a/pkgs/applications/science/biology/niftyseg/default.nix
++++ b/pkgs/applications/science/biology/niftyseg/default.nix
+@@ -1,11 +1,14 @@
+-{ lib, stdenv, fetchurl, cmake, eigen, zlib }:
++{ lib, stdenv, fetchFromGitHub, cmake, eigen, zlib }:
  
  stdenv.mkDerivation rec {
-   pname = "clingo";
-   version = "5.5.1";
- 
--  src = fetchzip {
--    url = "https://github.com/potassco/clingo/archive/v${version}.tar.gz";
+   pname   = "niftyseg";
+   version = "1.0";
+-  src = fetchurl {
+-    url    = "https://github.com/KCL-BMEIS/NiftySeg/archive/v${version}.tar.gz";
+-    sha256 = "11q6yldsxp3k6gfp94c0xhcan2y3finzv8lzizmrc79yps3wjkn0";
++
 +  src = fetchFromGitHub {
-+    owner = "potassco";
-+    repo = "clingo";
++    owner = "KCL-BMEIS";
++    repo = "NiftySeg";
 +    rev = "v${version}";
-     sha256 = "sha256-KBCwGNkz5HqbgXbDxPVcqxMXC8B2+wRI8eZVVXMVpLI=";
++    sha256 = "sha256-FDthq1ild9XOw3E3O7Lpfn6hBF1Frhv1NxfEA8500n8=";
    };
  
+   nativeBuildInputs = [ cmake ];
