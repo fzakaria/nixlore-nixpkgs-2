@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ircrobots: 0.3.8 -> 0.4.6
-Date: Mon, 13 Dec 2021 23:29:27 +0000
-Message-ID: <150604.merged.1639438167@nixpkgs.nixlore.dev>
-In-Reply-To: <150604@nixpkgs.nixlore.dev>
-References: <150604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.youtube-transcript-api: 0.4.2 -> 0.4.3
+Date: Mon, 13 Dec 2021 23:30:10 +0000
+Message-ID: <150571.merged.1639438210@nixpkgs.nixlore.dev>
+In-Reply-To: <150571@nixpkgs.nixlore.dev>
+References: <150571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150604
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150571
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdfb8cf9715b7a88a64144bd925772a61c60cfcb.
+Merged into master as 2535b083fde9a218f66c591cc8bfb6c5bf63fb8c.
