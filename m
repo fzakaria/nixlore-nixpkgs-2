@@ -1,17 +1,17 @@
-From: "klntsky" <klntsky@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nicotine-plus: 3.0.6 -> 3.1.1
-Date: Mon, 13 Dec 2021 08:12:12 +0000
-Message-ID: <148638.r829878485@nixpkgs.nixlore.dev>
-In-Reply-To: <148638@nixpkgs.nixlore.dev>
-References: <148638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orjson: 3.6.4 -> 3.6.5
+Date: Mon, 13 Dec 2021 08:38:57 +0000
+Message-ID: <148912.c992229650@nixpkgs.nixlore.dev>
+In-Reply-To: <148912@nixpkgs.nixlore.dev>
+References: <148912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148638#pullrequestreview-829878485
-X-GitHub-Login: klntsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148912#issuecomment-992229650
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: klntsky <klntsky@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/659
