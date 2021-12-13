@@ -1,25 +1,22 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "ezemtsov" <ezemtsov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime4: add libcurl to application library path
-Date: Mon, 13 Dec 2021 16:30:00 +0000
-Message-ID: <150471.rc767921133@nixpkgs.nixlore.dev>
-In-Reply-To: <150471.patch.d7b6075cdc54@nixpkgs.nixlore.dev>
-References: <150471@nixpkgs.nixlore.dev> <150471.patch.d7b6075cdc54@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetModule: add support for local project references
+Date: Mon, 13 Dec 2021 16:30:09 +0000
+Message-ID: <150066.rc767921299@nixpkgs.nixlore.dev>
+In-Reply-To: <150066.rc767756104@nixpkgs.nixlore.dev>
+References: <150066@nixpkgs.nixlore.dev> <150066.rc767756104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150471#discussion_r767921133
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150066#discussion_r767921299
+X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
-> @@ -23,7 +23,7 @@ let
->      "x86_64-linux" = "x64";
->    }.${stdenv.hostPlatform.system};
->  
-> -  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango ];
-> +  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango curl.out ];
+> diff --git a/pkgs/build-support/build-dotnet-module/default.nix b/pkgs/build-support/build-dotnet-module/default.nix
+> @@ -21,11 +21,22 @@
+>  # Unfortunately, dotnet has no method for doing this automatically.
+>  # If unset, all executables in the projects root will get installed. This may cause bloat!
+>  , executables ? null
+> +# Pack module as nupkg and push it to `$out/share`. Disabled by default
 
-```suggestion
-  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango curl ];
-```
+Added in the updated commit
