@@ -1,41 +1,43 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] blink1-tool: switch to fetchFromGitHub
-Date: Mon, 13 Dec 2021 14:39:49 +0000
-Message-ID: <150542.patch.97fd49172dec@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] nixpart: switch to fetchFromGitHub
+Date: Mon, 13 Dec 2021 14:39:50 +0000
+Message-ID: <150542.patch.ea4c444b85f8@nixpkgs.nixlore.dev>
 In-Reply-To: <150542@nixpkgs.nixlore.dev>
 References: <150542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/97fd49172decae7f23b4f98c01546b8a869b5361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/ea4c444b85f83c4d9e28b74ce1f20e5a636e8469
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/blink1-tool/default.nix | 10 ++++++----
+ pkgs/tools/filesystems/nixpart/0.4/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/blink1-tool/default.nix b/pkgs/tools/misc/blink1-tool/default.nix
-index 23096bb2eafc..fc82d8244970 100644
---- a/pkgs/tools/misc/blink1-tool/default.nix
-+++ b/pkgs/tools/misc/blink1-tool/default.nix
-@@ -1,12 +1,14 @@
--{ lib, stdenv, fetchurl, libusb1, pkg-config, ... }:
-+{ lib, stdenv, fetchFromGitHub, libusb1, pkg-config, ... }:
- 
- stdenv.mkDerivation rec {
-   pname = "blink1";
-   version = "1.98a";
+diff --git a/pkgs/tools/filesystems/nixpart/0.4/default.nix b/pkgs/tools/filesystems/nixpart/0.4/default.nix
+index 7b773a61a5f2..2c024a24ba39 100644
+--- a/pkgs/tools/filesystems/nixpart/0.4/default.nix
++++ b/pkgs/tools/filesystems/nixpart/0.4/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, python, buildPythonApplication
++{ lib, stdenv, fetchurl, fetchFromGitHub, python, buildPythonApplication
+ , libselinux
+ # Propagated to blivet
+ , useNixUdev ? true
+@@ -58,9 +58,11 @@ in buildPythonApplication rec {
+   version = "0.4.1";
+   disabled = python.isPy3k;
  
 -  src = fetchurl {
--    url = "https://github.com/todbot/blink1/archive/v${version}.tar.gz";
--    sha256 = "1waci6hccv5i50v5d3z7lx4h224fbkj66ywfynnsgn46w0jm6imv";
+-    url = "https://github.com/NixOS/nixpart/archive/v${version}.tar.gz";
+-    sha256 = "0avwd8p47xy9cydlbjxk8pj8q75zyl68gw2w6fnkk78dcb1a3swp";
 +  src = fetchFromGitHub {
-+    owner = "todbot";
-+    repo = "blink1";
++    owner = "NixOS";
++    repo = "nixpart";
 +    rev = "v${version}";
-+    sha256 = "sha256-o4pOF6Gp70AL63ih6BNOpRTCs7+qzeZrEqaR4hYDTG8=";
++    sha256 = "sha256-edl3mRg9Bn9Bd6FJl4zf1WS7XRcHTL5ey9LuKhaZG7I=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+   propagatedBuildInputs = [ blivet ];
