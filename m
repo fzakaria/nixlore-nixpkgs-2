@@ -1,66 +1,15 @@
-From: "Deniz Alp" <denizalpd@ogr.iu.edu.tr>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.pinch: Fix build by bumping network
-Date: Mon, 13 Dec 2021 23:33:07 +0000
-Message-ID: <150613.patch.3c80a171553d@nixpkgs.nixlore.dev>
-In-Reply-To: <150613@nixpkgs.nixlore.dev>
-References: <150613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] qscintilla: fix build on darwin
+Date: Mon, 13 Dec 2021 23:39:34 +0000
+Message-ID: <150595.c993011828@nixpkgs.nixlore.dev>
+In-Reply-To: <150595@nixpkgs.nixlore.dev>
+References: <150595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150613/commits/3c80a171553d3005f23dfb90751c84ab4ef0bccc
-X-GitHub-Login: dalpd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595#issuecomment-993011828
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix           | 10 ++++++++++
- .../configuration-hackage2nix/broken.yaml              |  1 -
- pkgs/development/haskell-modules/hackage-packages.nix  |  2 --
- 3 files changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4a90f229a60b..421969d23baf 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -54,6 +54,16 @@ self: super: {
-   ghc-datasize = disableLibraryProfiling super.ghc-datasize;
-   ghc-vis = disableLibraryProfiling super.ghc-vis;
- 
-+  # `pinch`s test suite uses a function called `openSocket` that's available
-+  # in `network` versions 3.1.2.0 and bigger.
-+  # There's an open PR updating the lower bound for `network`:
-+  # > https://github.com/abhinav/pinch/pull/46
-+  # With that said version tracked for `network` right now is 3.1.1.1 so we're
-+  # replacing the network pinch uses with `network_3_1_2_5` for now.
-+  pinch = super.pinch.overrideScope (self : super: {
-+    network = self.network_3_1_2_5;
-+  });
-+
-   # We can remove this once fakedata version gets to 1.0.1 as the test suite
-   # works fine there.
-   fakedata = dontCheck super.fakedata;
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index f34c92012e5f..0da3ef5b1680 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3727,7 +3727,6 @@ broken-packages:
-   - pi-forall
-   - pig
-   - pi-hoole
--  - pinch
-   - pinchot
-   - Pipe
-   - pipes-async
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index e5fb26bd20f8..ba4c5943aa95 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -211248,8 +211248,6 @@ self: {
-        testToolDepends = [ hspec-discover ];
-        description = "An alternative implementation of Thrift for Haskell";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "pinch-gen" = callPackage
+Additional googling suggests that this metadata issue means that `sip-install` needs additional flags or configuration to run successfully. Will keep looking into it. The same issue applies even when falling back to build 2.11.5 with the toml, so it’s something with my config and not with the new version.
