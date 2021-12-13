@@ -1,15 +1,20 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] graylog: 3.3.14 -> 3.3.15
-Date: Mon, 13 Dec 2021 21:16:16 +0000
-Message-ID: <150594.merged.1639430176@nixpkgs.nixlore.dev>
-In-Reply-To: <150594@nixpkgs.nixlore.dev>
-References: <150594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] emacs: Add sqlite support introduced in Emacs 29
+Date: Mon, 13 Dec 2021 21:30:52 +0000
+Message-ID: <150599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150594
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150599
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as ada144e74f2d650a35139132db4b8c60717e2dfc.
+Bot-based backport to `release-21.11`, triggered by a label in #150507.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150599
+base-commit: 7d5ec2a2b4e19f584589ed2335b52e3fbf8f1aa1
