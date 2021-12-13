@@ -1,35 +1,25 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mousai: Missing icons
-Date: Mon, 13 Dec 2021 16:08:14 +0000
-Message-ID: <150516.c992629881@nixpkgs.nixlore.dev>
-In-Reply-To: <150516@nixpkgs.nixlore.dev>
-References: <150516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sublime4: add libcurl to application library path
+Date: Mon, 13 Dec 2021 16:11:01 +0000
+Message-ID: <150471.rc767903744@nixpkgs.nixlore.dev>
+In-Reply-To: <150471.rc767732133@nixpkgs.nixlore.dev>
+References: <150471@nixpkgs.nixlore.dev> <150471.rc767732133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150516#issuecomment-992629881
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150471#discussion_r767903744
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be more precise, I'm not using a dark theme setting but a theme called "adwaita-dark". My home-manager configuration looks like this:
+> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+> @@ -23,7 +23,7 @@ let
+>      "x86_64-linux" = "x64";
+>    }.${stdenv.hostPlatform.system};
+>  
+> -  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango ];
+> +  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango curl.out ];
 
-```
-  home-manager = {
-    users.onny = {
-      gtk = {
-        enable = true;
-        iconTheme = {
-          name = "Adwaita-dark";
-          package = pkgs.gnome3.adwaita-icon-theme;
-        };
-        theme = {
-          name = "Adwaita-dark";
-          package = pkgs.gnome3.gnome_themes_standard;
-        };
-      };
-[...]
-```
+`lib.makeLibraryPath` will try `lib` output if not explicitly specified, and fall back on `out` if that fails:
 
-As you can see on the screenshot Gedit (or Nautilus, Gnome-Calculator, etc.) are following it, whereas mousai does not:
-![20211213_17h07m04s_grim](https://user-images.githubusercontent.com/757752/145846749-eb807d39-7b80-4203-89d4-3ae9735db546.png)
+https://github.com/NixOS/nixpkgs/blob/7fd3e067cd2929e1c0b59287b5b799ad7450f59d/lib/attrsets.nix#L490-L491
