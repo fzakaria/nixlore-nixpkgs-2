@@ -1,80 +1,63 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "evrim" <evrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyinstrument: 5.1.3 -> 5.1.4
-Date: Sun, 13 Dec 2026 16:00:55 +0000
-Message-ID: <594728.c7675518994@nixpkgs.nixlore.dev>
-In-Reply-To: <594728@nixpkgs.nixlore.dev>
-References: <594728@nixpkgs.nixlore.dev>
+Subject: openraPackages.engines.bleed fails to compile, install
+Date: Mon, 13 Dec 2021 16:02:02 +0000
+Message-ID: <150556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594728#issuecomment-7675518994
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150556
+X-GitHub-Login: evrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Describe the bug
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Not my computer this time but *me panics* when openra fails elp! =:*
 
-Command: `nixpkgs-review pr 594728 --tests`
-Commit: `59e6ec578499d6592e94c1d064e04ea505ca5b5d`
+```
+$ nix-env -iA nixos.openraPackages.engines.bleed
+installing 'openra-bleed-8ee1102'
+this derivation will be built:
+  /nix/store/wrxywjw3nmifcvv0m5qkdzaax9gbv6g4-openra-bleed-8ee1102.drv
+these 6 paths will be fetched (103.49 MiB download, 374.43 MiB unpacked):
+  /nix/store/1l9hyggdfgdqs2bfn059pqq2fwvl3zjq-StyleCop.MSBuild-4.7.49.0
+  /nix/store/2f3hijxy1h9y5n94414brfd0x2m59gg4-source
+  /nix/store/35saysilknl88pak8777pwr90h479hlb-Newtonsoft.Json-11.0.2
+  /nix/store/dmc4i9yjfz1wpwavw67fyzih7xw02bbv-NUnit.Console-3.0.1
+  /nix/store/s2z1wjy9y839ip2fv9p0vrn4p951r7f0-mono-6.12.0.122
+  /nix/store/xvffhn5z01gkl9gsgh3v9lsaf6ljg1v7-dotnetbuildhelpers
+copying path '/nix/store/2f3hijxy1h9y5n94414brfd0x2m59gg4-source' from 'https://cache.nixos.org'...
+copying path '/nix/store/s2z1wjy9y839ip2fv9p0vrn4p951r7f0-mono-6.12.0.122' from 'https://cache.nixos.org'...
+copying path '/nix/store/dmc4i9yjfz1wpwavw67fyzih7xw02bbv-NUnit.Console-3.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/1l9hyggdfgdqs2bfn059pqq2fwvl3zjq-StyleCop.MSBuild-4.7.49.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/xvffhn5z01gkl9gsgh3v9lsaf6ljg1v7-dotnetbuildhelpers' from 'https://cache.nixos.org'...
+copying path '/nix/store/35saysilknl88pak8777pwr90h479hlb-Newtonsoft.Json-11.0.2' from 'https://cache.nixos.org'...
+building '/nix/store/wrxywjw3nmifcvv0m5qkdzaax9gbv6g4-openra-bleed-8ee1102.drv'...
+unpacking sources
+unpacking source archive /nix/store/2f3hijxy1h9y5n94414brfd0x2m59gg4-source
+source root is source
+patching sources
+sed: can't read ./configure-system-libraries.sh: No such file or directory
+error: builder for '/nix/store/wrxywjw3nmifcvv0m5qkdzaax9gbv6g4-openra-bleed-8ee1102.drv' failed with exit code 2;
+       last 5 log lines:
+       > unpacking sources
+       > unpacking source archive /nix/store/2f3hijxy1h9y5n94414brfd0x2m59gg4-source
+       > source root is source
+       > patching sources
+       > sed: can't read ./configure-system-libraries.sh: No such file or directory
+       For full logs, run 'nix log /nix/store/wrxywjw3nmifcvv0m5qkdzaax9gbv6g4-openra-bleed-8ee1102.drv'.
+```
 
----
-### `x86_64-linux`
+### Notify maintainers
+@nek0 @SFrijters 
 
-  ❌ 1 package failed to build:
-
-- netbox.tests.satisfiesBaseRequirements (netbox_4_7.tests.satisfiesBaseRequirements)
-
-  ✅ 2 tests built:
-
-- glances.tests.service
-- netbox.tests.netbox (netbox_4_7.tests.netbox)
-
-  ✅ 39 packages built:
-
-- glances
-- netbox (netbox_4_7)
-- netboxPlugins.netbox-cable-labels
-- netboxPlugins.netbox-contract
-- netboxPlugins.netbox-custom-objects
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-diode
-- netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-facts
-- netboxPlugins.netbox-floorplan-plugin
-- netboxPlugins.netbox-fms
-- netboxPlugins.netbox-interface-synchronization
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-napalm-plugin
-- netboxPlugins.netbox-notices
-- netboxPlugins.netbox-peering-manager
-- netboxPlugins.netbox-plugin-prometheus-sd
-- netboxPlugins.netbox-qrcode
-- netboxPlugins.netbox-reorder-rack
-- netboxPlugins.netbox-bgp
-- netboxPlugins.netbox-routing
-- netboxPlugins.netbox-rir-manager
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- netboxPlugins.netbox-topology-views
-- netboxPlugins.netbox-sqids
-- netboxPlugins.netbox-wdm
-- netboxPlugins.netbox-documents
-- python313Packages.pyinstrument
-- python313Packages.strawberry-graphql
-- python313Packages.strawberry-graphql-django
-- netboxPlugins.netbox-attachments
-- python314Packages.pyinstrument
-- python314Packages.coffea
-- python314Packages.strawberry-graphql-django
-- python314Packages.strawberry-graphql
-- python313Packages.coffea
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.7, NixOS, 22.05 (Quokka)`
+ - version: `nix-env (Nix) 2.5.0pre20211206_d1aaa7e`
+ - channels(root): `"nixos-22.05pre338075.e675946ecde"`
+```
 
 ---
-
-netbox.tests.satisfiesBaseRequirements
-<pre>  - django-mptt==0.18.0 not satisfied by version 0.21.1
-  - django-prometheus!=2.4.1,&lt;2.5.0,&gt;=2.4.0 not satisfied by version 2.5.0</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/150556
