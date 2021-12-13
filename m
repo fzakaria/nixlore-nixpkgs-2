@@ -1,33 +1,15 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schildichat: 1.9.0-sc.1 -> 1.9.7-sc.1
-Date: Mon, 13 Dec 2021 16:31:58 +0000
-Message-ID: <150562.patch.127a5753d338@nixpkgs.nixlore.dev>
-In-Reply-To: <150562@nixpkgs.nixlore.dev>
-References: <150562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-*: 1.9.6 -> 1.9.7
+Date: Mon, 13 Dec 2021 16:32:24 +0000
+Message-ID: <150558.c992655646@nixpkgs.nixlore.dev>
+In-Reply-To: <150558@nixpkgs.nixlore.dev>
+References: <150558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150562/commits/127a5753d338663f25ec04de7b84fe066d80f57e
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150558#issuecomment-992655646
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/schildichat/pin.json    | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/schildichat/pin.json b/pkgs/applications/networking/instant-messengers/schildichat/pin.json
-index 299598063c01..30ca1e9f475a 100644
---- a/pkgs/applications/networking/instant-messengers/schildichat/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/schildichat/pin.json
-@@ -1,6 +1,6 @@
- {
--  "version": "1.9.0-sc.1",
--  "srcHash": "10swz5gwz1izryzllmjm8mhhd0vqk2cp8qjcmmr5gbzspj7p3xgw",
--  "webYarnHash": "134llyh0197andpnbmfcxnidcgi3xxnb9v10bwfvrqysgnhb5z8v",
--  "desktopYarnHash": "150jc6p9kbdz599bdkinrhbhncpamhz35j6rcc008qxg2d9qfhwr"
-+  "version": "1.9.7-sc.1",
-+  "srcHash": "0qrjjwcxa141phsgdz325rrkfmjqdmxc3h917cs9c9kf6cblkxaq",
-+  "webYarnHash": "19c594pql2yz1z15phfdlkwcvrcbm8k058fcq7p0k6840dhif5fd",
-+  "desktopYarnHash": "058ihkljb1swjzvgf8gqci5ghvwapmpcf2bsab3yr66lhps7fhci"
- }
+Closes https://github.com/NixOS/nixpkgs/issues/150552
