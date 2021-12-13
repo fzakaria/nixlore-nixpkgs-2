@@ -1,36 +1,44 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] perlPackages.CryptPassphraseArgon2: 0.002 -> 0.003
-Date: Mon, 13 Dec 2021 14:12:16 +0000
-Message-ID: <150538.patch.382e05588897@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] perlPackages.CryptPassphraseBcrypt: init at 0.001
+Date: Mon, 13 Dec 2021 14:12:17 +0000
+Message-ID: <150538.patch.0ac9fe175e6c@nixpkgs.nixlore.dev>
 In-Reply-To: <150538@nixpkgs.nixlore.dev>
 References: <150538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150538/commits/382e055888977e58088ad52073b3642080682c72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150538/commits/0ac9fe175e6cef1b8c4522ae3c01524a7dc9280d
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9609c122727a..35b6744f6ccf 100644
+index 35b6744f6ccf..d78a42ab4f61 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4421,10 +4421,10 @@ let
- 
-   CryptPassphraseArgon2 = buildPerlPackage {
-     pname = "Crypt-Passphrase-Argon2";
--    version = "0.002";
-+    version = "0.003";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-Passphrase-Argon2-0.002.tar.gz";
--      sha256 = "3906ff81697d13804ee21bd5ab78ffb1c4408b4822ce020e92ecf4737ba1f3a8";
-+      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-Passphrase-Argon2-0.003.tar.gz";
-+      sha256 = "sha256-cCkLtb3GfBcBKN8+UWexfQS7eTkzqubAWnWGfao/OTg=";
+@@ -4433,6 +4433,21 @@ let
      };
-     propagatedBuildInputs = with perlPackages; [ CryptArgon2 CryptPassphrase ];
-     meta = {
+   };
+ 
++  CryptPassphraseBcrypt = buildPerlPackage {
++    pname = "Crypt-Passphrase-Bcrypt";
++    version = "0.001";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-Passphrase-Bcrypt-0.001.tar.gz";
++      sha256 = "sha256-M44nA4RH/eAjznyaC1dPR+4zeQRKDAgxrJRx8UMNxMU=";
++    };
++    propagatedBuildInputs = [ CryptEksblowfish CryptPassphrase ];
++    meta = {
++      homepage = "https://github.com/Leont/crypt-passphrase-bcrypt";
++      description = "A bcrypt encoder for Crypt::Passphrase";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   CryptPasswdMD5 = buildPerlModule {
+     pname = "Crypt-PasswdMD5";
+     version = "1.40";
