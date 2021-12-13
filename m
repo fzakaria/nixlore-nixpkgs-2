@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Options declared under a freeformType don't have declaration locations
-Date: Wed, 08 Dec 2021 18:25:29 +0000
-Message-ID: <132085.c989070868@nixpkgs.nixlore.dev>
-In-Reply-To: <132085@nixpkgs.nixlore.dev>
-References: <132085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] UHK-agent: Support for Ultimate Hacking Keyboard udev-rules and configuration application
+Date: Mon, 13 Dec 2021 22:44:11 +0000
+Message-ID: <132420.c992979781@nixpkgs.nixlore.dev>
+In-Reply-To: <132420@nixpkgs.nixlore.dev>
+References: <132420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132085#issuecomment-989070868
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132420#issuecomment-992979781
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/149689 fixes this, thanks for the report!
+damnit. now i also packaged it because this is not merged and I did not see this PR :(
