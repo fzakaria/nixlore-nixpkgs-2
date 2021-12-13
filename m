@@ -1,41 +1,41 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] kssd: switch to fetchFromGitHub
-Date: Mon, 13 Dec 2021 14:39:55 +0000
-Message-ID: <150542.patch.865eee2b2667@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/20] diamond: switch to fetchFromGitHub
+Date: Mon, 13 Dec 2021 14:39:56 +0000
+Message-ID: <150542.patch.e578d45c10ff@nixpkgs.nixlore.dev>
 In-Reply-To: <150542@nixpkgs.nixlore.dev>
 References: <150542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/865eee2b266799064fba2fa31163a18107edf9bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/e578d45c10ff88ecf6ef5144e26a0c7ba3242f89
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/kssd/default.nix | 10 ++++++----
+ pkgs/applications/science/biology/diamond/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/biology/kssd/default.nix b/pkgs/applications/science/biology/kssd/default.nix
-index ef853d0cd47c..bcf47e6b6a3d 100644
---- a/pkgs/applications/science/biology/kssd/default.nix
-+++ b/pkgs/applications/science/biology/kssd/default.nix
+diff --git a/pkgs/applications/science/biology/diamond/default.nix b/pkgs/applications/science/biology/diamond/default.nix
+index 4f23f3f9a82c..1221684f15c6 100644
+--- a/pkgs/applications/science/biology/diamond/default.nix
++++ b/pkgs/applications/science/biology/diamond/default.nix
 @@ -1,12 +1,14 @@
--{ lib, stdenv, fetchurl, zlib, automake, autoconf, libtool }:
-+{ lib, stdenv, fetchFromGitHub, zlib, automake, autoconf, libtool }:
+-{ lib, stdenv, fetchurl, cmake, zlib }:
++{ lib, stdenv, fetchFromGitHub, cmake, zlib }:
  
  stdenv.mkDerivation rec {
-   pname = "kssd";
-   version = "1.1";
+   pname = "diamond";
+   version = "0.8.36";
  
 -  src = fetchurl {
--    url = "https://github.com/yhg926/public_${pname}/archive/v${version}.tar.gz";
--    sha256 = "1x3v31cxnww4w5zn15vy0bwk53llsa0f97ma6qbw89h152d2mx5x";
+-    url = "https://github.com/bbuchfink/diamond/archive/v${version}.tar.gz";
+-    sha256 = "092smzzjcg51n3x4h84k52ijpz9m40ri838j9k2i463ribc3c8rh";
 +  src = fetchFromGitHub {
-+    owner = "yhg926";
-+    repo = "public_kssd";
++    owner = "bbuchfink";
++    repo = "diamond";
 +    rev = "v${version}";
-+    sha256 = "sha256-8jzYqo9LXF66pQ1EIusm+gba2VbTYpJz2K3NVlA3QxY=";
++    sha256 = "sha256-7uqOQOzkYN0RNwKBGUZ/Ny5NVZMoGByOk+GUvjdBzck=";
    };
  
-   buildInputs = [ zlib automake autoconf libtool ];
+   patches = [
