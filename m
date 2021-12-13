@@ -1,16 +1,15 @@
-From: "ivanovsaleksejs" <ivanovsaleksejs@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixops package fails to install on 21.11
-Date: Mon, 13 Dec 2021 09:49:28 +0000
-Message-ID: <149836.c992287525@nixpkgs.nixlore.dev>
-In-Reply-To: <149836@nixpkgs.nixlore.dev>
-References: <149836@nixpkgs.nixlore.dev>
+Subject: Re: cctools ld segfaults when linking haskellPackages.Agda (2.6.2 only?)
+Date: Mon, 13 Dec 2021 10:18:40 +0000
+Message-ID: <149692.c992312701@nixpkgs.nixlore.dev>
+In-Reply-To: <149692@nixpkgs.nixlore.dev>
+References: <149692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149836#issuecomment-992287525
-X-GitHub-Login: ivanovsaleksejs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692#issuecomment-992312701
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's still not fixed, same error:
-`error: flake8-4.0.1 not supported for interpreter python2.7`
+Is this maybe fixed since 2.6.2.1 (https://hydra.nixos.org/build/161184182)?
