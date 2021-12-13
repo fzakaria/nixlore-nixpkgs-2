@@ -1,21 +1,25 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ProtonVPN official GUI client
-Date: Mon, 13 Dec 2021 13:55:47 +0000
-Message-ID: <140367.c992498890@nixpkgs.nixlore.dev>
-In-Reply-To: <140367@nixpkgs.nixlore.dev>
-References: <140367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] keycloak: add support for plugins
+Date: Mon, 13 Dec 2021 15:41:46 +0000
+Message-ID: <140406.rc767875654@nixpkgs.nixlore.dev>
+In-Reply-To: <140406.patch.d6f50a5c8ec3@nixpkgs.nixlore.dev>
+References: <140406@nixpkgs.nixlore.dev> <140406.patch.d6f50a5c8ec3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140367#issuecomment-992498890
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140406#discussion_r767875654
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. The scaling of the application doesn't seem to respect HDPI settings (`GTK_SCALE` and `GTK_DPI_SCALE`).
+> diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+> @@ -674,8 +682,20 @@ in
+>  
+>                    umask u=rwx,g=,o=
+>  
+> +                  install -o keycloak -g keycloak -d "/run/keycloak/deployments"
+> +
 
-This one is difficult to troubleshoot because we are already using `wrapGAppsHook` to adapt whatever GTK settings the application uses. I might not be able to go further in knowing what to do, unfortunately.
-
-> 2. It still doesn't work. I get the `Unknown error occurred. If the issue persists, please contact support.`-banner at the top. The only line in the console is this one:
-
-I think for this case you'd rather contact support to see where to get the necessary logs to troubleshoot this. If you can obtain an answer of what is causing it, then we could check it if there is something missing on the packaging method.
+```suggestion
+```
+This shouldn't be needed, since the `deployments` directory is already added to `RuntimeDirectories`.
