@@ -1,15 +1,15 @@
-From: "ezemtsov" <ezemtsov@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildDotnetModule: add support for local project references
-Date: Mon, 13 Dec 2021 11:44:18 +0000
-Message-ID: <150066.c992380843@nixpkgs.nixlore.dev>
-In-Reply-To: <150066@nixpkgs.nixlore.dev>
-References: <150066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: 2.85 -> 2.86
+Date: Mon, 13 Dec 2021 11:59:16 +0000
+Message-ID: <150202.merged.1639396756@nixpkgs.nixlore.dev>
+In-Reply-To: <150202@nixpkgs.nixlore.dev>
+References: <150202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150066#issuecomment-992380843
-X-GitHub-Login: ezemtsov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150202
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tazjin yes, they must have `packNupkg = true` as local references are restored from `nupkg` with `nuget init` command.
+Merged into staging as a3b523e37f1ba458d47f02aa4bcc59a4f4c48fa4.
