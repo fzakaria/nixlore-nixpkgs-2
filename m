@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: update warning for MariaDB >= 10.6
-Date: Mon, 13 Dec 2021 14:21:17 +0000
-Message-ID: <150527.merged.1639405277@nixpkgs.nixlore.dev>
-In-Reply-To: <150527@nixpkgs.nixlore.dev>
-References: <150527@nixpkgs.nixlore.dev>
+Subject: Re: latte-dock crashes systematically on start
+Date: Mon, 13 Dec 2021 14:22:14 +0000
+Message-ID: <150524.c992529725@nixpkgs.nixlore.dev>
+In-Reply-To: <150524@nixpkgs.nixlore.dev>
+References: <150524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150527
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150524#issuecomment-992529725
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bedca751c562675ce1ad6c73db2a2278e974611d.
+Can you try #149946 and see if the upgrade resolves your problem?
