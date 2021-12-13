@@ -1,36 +1,50 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak: 15.0.2 -> 15.1.0
-Date: Mon, 13 Dec 2021 15:25:03 +0000
-Message-ID: <150553.patch.b94a1f842a26@nixpkgs.nixlore.dev>
-In-Reply-To: <150553@nixpkgs.nixlore.dev>
-References: <150553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sublime4: add libcurl to application library path
+Date: Mon, 13 Dec 2021 15:27:14 +0000
+Message-ID: <150471.rc767861975@nixpkgs.nixlore.dev>
+In-Reply-To: <150471.rc767732133@nixpkgs.nixlore.dev>
+References: <150471@nixpkgs.nixlore.dev> <150471.rc767732133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150553/commits/b94a1f842a267892ddbeab454ff9615424074abe
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150471#discussion_r767861975
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/keycloak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+> @@ -23,7 +23,7 @@ let
+>      "x86_64-linux" = "x64";
+>    }.${stdenv.hostPlatform.system};
+>  
+> -  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango ];
+> +  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango curl.out ];
 
-diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-index cd8373f0842b..ef168272fe76 100644
---- a/pkgs/servers/keycloak/default.nix
-+++ b/pkgs/servers/keycloak/default.nix
-@@ -18,11 +18,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname   = "keycloak";
--  version = "15.0.2";
-+  version = "15.1.0";
+I think you must have made some mistake when trying that. I tried it before commenting and retried it now again and it seems to work as expected. if you use just `curl` it works. Either that or perhaps https://github.com/NixOS/nixpkgs/pull/147804 fixed this in some mysterious way.
+
+This is the patch I made to your PR:
+
+```diff
+diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+index 777ee84a39b..81eaa442425 100644
+--- a/pkgs/applications/editors/sublime/4/common.nix
++++ b/pkgs/applications/editors/sublime/4/common.nix
+@@ -23,7 +23,7 @@ let
+     "x86_64-linux" = "x64";
+   }.${stdenv.hostPlatform.system};
  
-   src = fetchzip {
-     url    = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
--    sha256 = "sha256-GlnSsvAYBjRTtabMVrpWUH0EWEdLIe6ud+HIXJqTsqY=";
-+    sha256 = "0s8nvp1ca30569k1a7glbn2zvvchz35s2r8d08fbs5zjngnz3276";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+-  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango curl.out ];
++  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango curl ];
+ in let
+   binaryPackage = stdenv.mkDerivation {
+     pname = "${pname}-bin";
+```
+
+and test
+```
+$ NIXPKGS_ALLOW_UNFREE=1 nix-build -A sublime4
+/nix/store/0jnq3rdl62d69f0vc0d2zq90g1rs7jk6-sublimetext4-4121
+$ ./result/bin/subl  
+```
+
+note that there are no more errors.
