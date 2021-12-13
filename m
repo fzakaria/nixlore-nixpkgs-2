@@ -1,15 +1,15 @@
-From: "peterwilli" <peterwilli@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] nixos/luksroot: Add `askForPin` option
-Date: Mon, 13 Dec 2021 09:40:16 +0000
-Message-ID: <149241.c992279160@nixpkgs.nixlore.dev>
-In-Reply-To: <149241@nixpkgs.nixlore.dev>
-References: <149241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rink: 0.6.1 -> 0.6.2
+Date: Mon, 13 Dec 2021 12:40:57 +0000
+Message-ID: <149167.merged.1639399257@nixpkgs.nixlore.dev>
+In-Reply-To: <149167@nixpkgs.nixlore.dev>
+References: <149167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149241#issuecomment-992279160
-X-GitHub-Login: peterwilli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149167
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's great to hear! I'll close my PR, this is much more consistent
+Merged into master as a400948064a809e738863dc5195eb83049c868ff.
