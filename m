@@ -1,20 +1,21 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sslyze: 4.1.0 -> 5.0.0
-Date: Mon, 13 Dec 2021 17:00:39 +0000
-Message-ID: <150567.c992679775@nixpkgs.nixlore.dev>
-In-Reply-To: <150567@nixpkgs.nixlore.dev>
-References: <150567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schildichat: 1.9.0-sc.1 -> 1.9.7-sc.1
+Date: Mon, 13 Dec 2021 17:01:13 +0000
+Message-ID: <150562.c992680265@nixpkgs.nixlore.dev>
+In-Reply-To: <150562@nixpkgs.nixlore.dev>
+References: <150562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150567#issuecomment-992679775
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150562#issuecomment-992680265
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 150567` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 150562` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  3 packages built:
 
-- python38Packages.sslyze
-- sslyze (python39Packages.sslyze)
+- schildichat-desktop
+- schildichat-desktop-wayland
+- schildichat-web
