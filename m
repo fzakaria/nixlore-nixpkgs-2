@@ -1,15 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zookatron" <zookatron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: Add sqlite support introduced in Emacs 29
-Date: Mon, 13 Dec 2021 21:31:04 +0000
-Message-ID: <150507.c992928999@nixpkgs.nixlore.dev>
-In-Reply-To: <150507@nixpkgs.nixlore.dev>
-References: <150507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sublime4: add libcurl to application library path
+Date: Mon, 13 Dec 2021 21:36:19 +0000
+Message-ID: <150471.rc768140601@nixpkgs.nixlore.dev>
+In-Reply-To: <150471.rc767732133@nixpkgs.nixlore.dev>
+References: <150471@nixpkgs.nixlore.dev> <150471.rc767732133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150507#issuecomment-992928999
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150471#discussion_r768140601
+X-GitHub-Login: zookatron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+> @@ -23,7 +23,7 @@ let
+>      "x86_64-linux" = "x64";
+>    }.${stdenv.hostPlatform.system};
+>  
+> -  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango ];
+> +  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango curl.out ];
+
+@jtojnar Thanks for clarifying that, I had no idea. I new that the default "curl" output did not have the libs and so would not work but I didn't realize makeLibraryPath had some magic inside that made it use curl.out instead. The pull request has been updated.
