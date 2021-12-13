@@ -1,15 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] jackline: use default version of OCaml
-Date: Mon, 13 Dec 2021 12:47:52 +0000
-Message-ID: <150477.merged.1639399672@nixpkgs.nixlore.dev>
-In-Reply-To: <150477@nixpkgs.nixlore.dev>
-References: <150477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sublime4: add libcurl to application library path
+Date: Mon, 13 Dec 2021 12:55:23 +0000
+Message-ID: <150471.rc767732133@nixpkgs.nixlore.dev>
+In-Reply-To: <150471.patch.d7b6075cdc54@nixpkgs.nixlore.dev>
+References: <150471@nixpkgs.nixlore.dev> <150471.patch.d7b6075cdc54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150477
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150471#discussion_r767732133
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as c95b2e99529891b1d52e065c34dd50c136151bcb.
+> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+> @@ -23,7 +23,7 @@ let
+>      "x86_64-linux" = "x64";
+>    }.${stdenv.hostPlatform.system};
+>  
+> -  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango ];
+> +  libPath = lib.makeLibraryPath [ xorg.libX11 xorg.libXtst glib libglvnd openssl gtk3 cairo pango curl.out ];
+
+I wonder why you used `curl.out` instead of just `curl`
