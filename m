@@ -1,45 +1,52 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] perlPackages.TextMarkdownHoedown: init at 1.03
-Date: Mon, 13 Dec 2021 14:12:19 +0000
-Message-ID: <150538.patch.a97957071808@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] convos: 6.26 -> 6.42
+Date: Mon, 13 Dec 2021 14:12:20 +0000
+Message-ID: <150538.patch.e7b7042e424c@nixpkgs.nixlore.dev>
 In-Reply-To: <150538@nixpkgs.nixlore.dev>
 References: <150538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150538/commits/a97957071808bfd643449fb99393571ba48a7f32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150538/commits/e7b7042e424c494ab5434083498bbe67374347d5
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/applications/networking/irc/convos/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 5704bb648034..3d29e41364ac 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -23059,6 +23059,22 @@ let
-     buildInputs = [ ListMoreUtils TestDifferences TestException ];
+diff --git a/pkgs/applications/networking/irc/convos/default.nix b/pkgs/applications/networking/irc/convos/default.nix
+index 762fdf78ce3f..275cf4c726e7 100644
+--- a/pkgs/applications/networking/irc/convos/default.nix
++++ b/pkgs/applications/networking/irc/convos/default.nix
+@@ -6,23 +6,24 @@ with lib;
+ 
+ perlPackages.buildPerlPackage rec {
+   pname = "convos";
+-  version = "6.26";
++  version = "6.42";
+ 
+   src = fetchFromGitHub {
+     owner = "convos-chat";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1wh3ryhd4b7nanh0yp2nycmhky5afw8lpfx34858p6wfimsv9794";
++    sha256 = "sha256-W7ZVZUCNllpFIQpNz2m/8VFOXDZfuppB+g3qibY6wt8=";
    };
  
-+  TextMarkdownHoedown = buildPerlModule {
-+    pname = "Text-Markdown-Hoedown";
-+    version = "1.03";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TO/TOKUHIROM/Text-Markdown-Hoedown-1.03.tar.gz";
-+      sha256 = "sha256-U6cw/29IgrmavYVW8mqRH1gvZ1tZ8OFnJe0ey8CE7lA=";
-+    };
-+    buildInputs = [ Filepushd ];
-+    perlPreHook = lib.optionalString stdenv.isDarwin "export LD=$CC";
-+    meta = {
-+      homepage = "https://github.com/tokuhirom/Text-Markdown-Hoedown";
-+      description = "hoedown for Perl5";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   TestMinimumVersion = buildPerlPackage {
-     pname = "Test-MinimumVersion";
-     version = "0.101082";
+   nativeBuildInputs = [ makeWrapper ]
+     ++ optional stdenv.isDarwin [ shortenPerlShebang ];
+ 
+   buildInputs = with perlPackages; [
+-    CryptEksblowfish FileHomeDir FileReadBackwards HTTPAcceptLanguage
++    CryptPassphrase CryptPassphraseArgon2 CryptPassphraseBcrypt
++    FileHomeDir FileReadBackwards HTTPAcceptLanguage
+     IOSocketSSL IRCUtils JSONValidator LinkEmbedder ModuleInstall
+-    Mojolicious MojoliciousPluginOpenAPI MojoliciousPluginWebpack
+-    ParseIRC TextMarkdown TimePiece UnicodeUTF8
++    Mojolicious MojoliciousPluginOpenAPI MojoliciousPluginSyslog MojoliciousPluginWebpack
++    ParseIRC TextMarkdownHoedown TimePiece UnicodeUTF8
+     CpanelJSONXS EV
+   ];
+ 
