@@ -1,17 +1,19 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sof-firmware: 1.9.2 -> 1.9.3
-Date: Mon, 13 Dec 2021 20:22:11 +0000
-Message-ID: <150512.r830716061@nixpkgs.nixlore.dev>
-In-Reply-To: <150512@nixpkgs.nixlore.dev>
-References: <150512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] zap: 2.11.0 -> 2.11.1
+Date: Mon, 13 Dec 2021 20:25:24 +0000
+Message-ID: <150406.r830718983@nixpkgs.nixlore.dev>
+In-Reply-To: <150406@nixpkgs.nixlore.dev>
+References: <150406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150512#pullrequestreview-830716061
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150406#pullrequestreview-830718983
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: evenbrenden <evenbrenden@users.noreply.github.com>
+`nixpkgs-review` happy, nixos x86_64 & aarch64. `zap` binary runs on both.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
