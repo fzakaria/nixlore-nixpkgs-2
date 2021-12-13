@@ -1,41 +1,40 @@
-From: "nkpart" <nkpart@users.noreply.github.com>
+From: "Nick Partridge" <nkpart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aubio: Fix build on darwin
-Date: Mon, 13 Dec 2021 23:11:43 +0000
-Message-ID: <150609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python39Packages.aubio: fix build on darwin
+Date: Mon, 13 Dec 2021 23:11:44 +0000
+Message-ID: <150609.patch.ef0ff69f9914@nixpkgs.nixlore.dev>
+In-Reply-To: <150609@nixpkgs.nixlore.dev>
+References: <150609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150609/commits/ef0ff69f9914134d486fdaa78b6a2e6fcd7125e9
 X-GitHub-Login: nkpart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes the aubio package on darwin, which requires some apple frameworks.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150609
-base-commit: 29a63934242434e2057a7bb1105fa522f2034d47
+ pkgs/development/python-modules/aubio/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/aubio/default.nix b/pkgs/development/python-modules/aubio/default.nix
+index 4616e1b6ed3f..ad78b6c63fc8 100644
+--- a/pkgs/development/python-modules/aubio/default.nix
++++ b/pkgs/development/python-modules/aubio/default.nix
+@@ -3,6 +3,8 @@
+ , fetchFromGitHub
+ , numpy
+ , pytestCheckHook
++, stdenv
++, darwin
+ }:
+ 
+ buildPythonPackage rec {
+@@ -16,6 +18,8 @@ buildPythonPackage rec {
+     sha256 = "0fhxikvlr010nbh02g455d5y8bq6j5yw180cdh4gsd0hb43y3z26";
+   };
+ 
++  buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ Accelerate AudioToolbox CoreVideo CoreGraphics ]);
++
+   propagatedBuildInputs = [
+     numpy
+   ];
