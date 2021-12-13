@@ -1,67 +1,39 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unfonts-core: init at 1.0.2-080608
-Date: Mon, 13 Dec 2021 13:42:34 +0000
-Message-ID: <150534.patch.ef00d30ebedc@nixpkgs.nixlore.dev>
-In-Reply-To: <150534@nixpkgs.nixlore.dev>
-References: <150534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] s6-man-pages: 2.11.0.0.2 -> 2.11.0.0.5
+Date: Mon, 13 Dec 2021 13:47:21 +0000
+Message-ID: <150535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150534/commits/ef00d30ebedce0dbf6ace5d92b0b8d042c55cd39
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150535
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/unfonts-core/default.nix | 28 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/data/fonts/unfonts-core/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/unfonts-core/default.nix b/pkgs/data/fonts/unfonts-core/default.nix
-new file mode 100644
-index 000000000000..7f01d5531e15
---- /dev/null
-+++ b/pkgs/data/fonts/unfonts-core/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, fetchzip }:
-+
-+let
-+  pname = "unfonts-core";
-+  version = "1.0.2-080608";
-+in fetchzip {
-+  name = "${pname}-${version}";
-+  url = "https://kldp.net/unfonts/release/2607-un-fonts-core-${version}.tar.gz";
-+  hash = "sha256-k9C7d/SbVLWFzRnDWpOIMtY6cAEIcaLcbxQAqjwuWds=";
-+
-+  postFetch = ''
-+    tar -xzf $downloadedFile --strip-components=1
-+    install -m444 -Dt $out/share/fonts/truetype *.ttf
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://kldp.net/unfonts/";
-+    description = "Korean Hangul typeface collection";
-+    longDescription = ''
-+      The Un-fonts come from the HLaTeX as type1 fonts in 1998 by Koaunghi Un, he made type1 fonts to use with Korean TeX (HLaTeX) in the late 1990's and released it under the GPL license.
-+
-+      They were converted to TrueType with the FontForge (PfaEdit) by Won-kyu Park in 2003.
-+          '';
-+    license = licenses.gpl2;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.ehmry ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1421341ac67d..f84efc84c39e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23901,6 +23901,8 @@ with pkgs;
- 
-   undefined-medium = callPackage ../data/fonts/undefined-medium { };
- 
-+  unfonts-core = callPackage ../data/fonts/unfonts-core { };
-+
-   uni-vga = callPackage ../data/fonts/uni-vga
-     { inherit (buildPackages.xorg) fonttosfnt mkfontscale; };
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150535
+base-commit: 3e2ff9dfec5938c02951fe83353806768d7befe4
