@@ -1,27 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "lxea" <lxea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] nixos/shells-pkgs: added environment.shellPkgs option
-Date: Sat, 11 Dec 2021 19:42:30 +0000
-Message-ID: <110762.rc767187289@nixpkgs.nixlore.dev>
-In-Reply-To: <110762.rc752184763@nixpkgs.nixlore.dev>
-References: <110762@nixpkgs.nixlore.dev> <110762.rc752184763@nixpkgs.nixlore.dev>
+Subject: Re: Fishnet
+Date: Mon, 13 Dec 2021 17:18:49 +0000
+Message-ID: <110678.closed.1639415929@nixpkgs.nixlore.dev>
+In-Reply-To: <110678@nixpkgs.nixlore.dev>
+References: <110678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110762#discussion_r767187289
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110678
+X-GitHub-Login: lxea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
-> @@ -16,15 +15,25 @@ buildGoModule rec {
-> [...]
-> +      "${bash}/bin/bash";
->  
->    # replace the build phase to use the GNUMakefile instead
->    buildPhase = ''
->      make BASH_PATH=$BASH_PATH
->    '';
->  
-> +  outputs = [ "out" ] ++ map (sh: "${sh}_interactiveShellInit");
-
-ok now I get it,it was an error
+Closed.
