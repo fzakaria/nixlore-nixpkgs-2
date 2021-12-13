@@ -1,83 +1,68 @@
 From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] qscintilla: update to use Qt5 only
-Date: Mon, 13 Dec 2021 20:44:09 +0000
-Message-ID: <150595.patch.f7a0145a933f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] pythonPackages.qscintilla-qt4: put qscintilla here
+Date: Mon, 13 Dec 2021 20:44:10 +0000
+Message-ID: <150595.patch.fde6436feb1f@nixpkgs.nixlore.dev>
 In-Reply-To: <150595@nixpkgs.nixlore.dev>
 References: <150595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595/commits/f7a0145a933f3e5f55c2c43157f56729083bfa95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595/commits/fde6436feb1fb695913b675add3e79b13bd2ce3a
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qscintilla/default.nix          | 28 ++++++++-----------
- 1 file changed, 12 insertions(+), 16 deletions(-)
+ .../python-modules/qscintilla-qt4/default.nix | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qscintilla-qt4/default.nix
 
-diff --git a/pkgs/development/libraries/qscintilla/default.nix b/pkgs/development/libraries/qscintilla/default.nix
-index fc2ef6c09a63..bebe637be9b5 100644
---- a/pkgs/development/libraries/qscintilla/default.nix
-+++ b/pkgs/development/libraries/qscintilla/default.nix
-@@ -1,33 +1,30 @@
- { stdenv, lib, fetchurl, unzip
--, qt4 ? null, qmake4Hook ? null
--, withQt5 ? false, qtbase ? null, qtmacextras ? null, qmake ? null
-+, withQt5 ? true, qtbase, qtmacextras ? null
-+, qmake
- , fixDarwinDylibNames
- }:
- 
- let
--  pname = "qscintilla-qt${if withQt5 then "5" else "4"}";
--  version = "2.11.6";
-+  pname = "qscintilla-qt5";
-+  version = "2.13.1";
- 
- in stdenv.mkDerivation rec {
-   inherit pname version;
- 
-   src = fetchurl {
--    url = "https://www.riverbankcomputing.com/static/Downloads/QScintilla/${version}/QScintilla-${version}.tar.gz";
--    sha256 = "5zRgV9tH0vs4RGf6/M/LE6oHQTc8XVk7xytVsvDdIKc=";
-+    url = "https://www.riverbankcomputing.com/static/Downloads/QScintilla/${version}/QScintilla_src-${version}.tar.gz";
-+    sha256 = "gA49IHGpa8zNdYE0avDS/ij8MM1oUwy4MCaF0BOv1Uo=";
-   };
- 
--  sourceRoot = "QScintilla-${version}/Qt4Qt5";
-+  sourceRoot = "QScintilla_src-${version}/src";
- 
--  buildInputs = [ (if withQt5 then qtbase else qt4) ];
-+  buildInputs = [ qtbase ];
- 
--  propagatedBuildInputs = lib.optional (withQt5 && stdenv.isDarwin) qtmacextras;
-+  propagatedBuildInputs = lib.optional stdenv.isDarwin qtmacextras;
- 
--  nativeBuildInputs = [ unzip ]
--    ++ (if withQt5 then [ qmake ] else [ qmake4Hook ])
-+  nativeBuildInputs = [ unzip qmake ]
-     ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
- 
--  patches = lib.optional (!withQt5) ./fix-qt4-build.patch;
--
-   # Make sure that libqscintilla2.so is available in $out/lib since it is expected
-   # by some packages such as sqlitebrowser
-   postFixup = ''
-@@ -36,14 +33,13 @@ in stdenv.mkDerivation rec {
- 
-   dontWrapQtApps = true;
- 
--  postPatch = ''
-+  preConfigure = ''
-     substituteInPlace qscintilla.pro \
-       --replace '$$[QT_INSTALL_LIBS]'         $out/lib \
-       --replace '$$[QT_INSTALL_HEADERS]'      $out/include \
-       --replace '$$[QT_INSTALL_TRANSLATIONS]' $out/translations \
-       --replace '$$[QT_HOST_DATA]/mkspecs'    $out/mkspecs \
--      --replace '$$[QT_INSTALL_DATA]/mkspecs' $out/mkspecs \
--      --replace '$$[QT_INSTALL_DATA]'         $out/share${lib.optionalString (! withQt5) "/qt"}
-+      --replace '$$[QT_INSTALL_DATA]'         $out/share
-   '';
- 
-   meta = with lib; {
+diff --git a/pkgs/development/python-modules/qscintilla-qt4/default.nix b/pkgs/development/python-modules/qscintilla-qt4/default.nix
+new file mode 100644
+index 000000000000..24719de779eb
+--- /dev/null
++++ b/pkgs/development/python-modules/qscintilla-qt4/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, disabledIf
++, isPy3k
++, isPyPy
++, pkgs
++, python
++, pyqt4
++}:
++
++disabledIf (isPy3k || isPyPy)
++  (buildPythonPackage {
++    # TODO: Qt5 support
++    pname = "qscintilla";
++    version = pkgs.qscintilla.version;
++    format = "other";
++
++    src = pkgs.qscintilla.src;
++
++    nativeBuildInputs = [ pkgs.xorg.lndir ];
++
++    buildInputs = [ pyqt4.qt pyqt4 ];
++
++    preConfigure = ''
++      mkdir -p $out
++      lndir ${pyqt4} $out
++      rm -rf "$out/nix-support"
++      cd Python
++      ${python.executable} ./configure-old.py \
++          --destdir $out/lib/${python.libPrefix}/site-packages/PyQt4 \
++          --apidir $out/api/${python.libPrefix} \
++          -n ${pkgs.qscintilla}/include \
++          -o ${pkgs.qscintilla}/lib \
++          --sipdir $out/share/sip
++    '';
++
++    meta = with lib; {
++      description = "A Python binding to QScintilla, Qt based text editing control";
++      license = licenses.lgpl21Plus;
++      maintainers = with maintainers; [ danbst ];
++      platforms = platforms.unix;
++    };
++  })
