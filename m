@@ -1,12 +1,12 @@
 From: "ezemtsov" <ezemtsov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildDotnetModule: add support for local project references
-Date: Mon, 13 Dec 2021 16:30:09 +0000
-Message-ID: <150066.rc767921299@nixpkgs.nixlore.dev>
-In-Reply-To: <150066.rc767756104@nixpkgs.nixlore.dev>
-References: <150066@nixpkgs.nixlore.dev> <150066.rc767756104@nixpkgs.nixlore.dev>
+Date: Mon, 13 Dec 2021 16:30:20 +0000
+Message-ID: <150066.rc767921496@nixpkgs.nixlore.dev>
+In-Reply-To: <150066.rc767754922@nixpkgs.nixlore.dev>
+References: <150066@nixpkgs.nixlore.dev> <150066.rc767754922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150066#discussion_r767921299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150066#discussion_r767921496
 X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  , executables ? null
 > +# Pack module as nupkg and push it to `$out/share`. Disabled by default
 
-Added in the updated commit
+Removed in the updated commit
