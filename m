@@ -1,29 +1,35 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nheko: add identicons support
-Date: Mon, 13 Dec 2021 18:24:05 +0000
-Message-ID: <150487.r830599214@nixpkgs.nixlore.dev>
-In-Reply-To: <150487@nixpkgs.nixlore.dev>
-References: <150487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetModule: add support for local project references
+Date: Mon, 13 Dec 2021 18:58:21 +0000
+Message-ID: <150066.r830634844@nixpkgs.nixlore.dev>
+In-Reply-To: <150066@nixpkgs.nixlore.dev>
+References: <150066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150487#pullrequestreview-830599214
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150066#pullrequestreview-830634844
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-And please change the git history into two commits:
+LGTM, thank you for the work! Always nice seeing the dotnet ecosystem with nix improve :)
 
-```
-libsForQt5.qt-jdenticon: init at 0.2.1
-```
+Result of `nixpkgs-review pr 150066` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-And:
+  11 packages built:
 
-```
-nheko: Add support for `jdenticon`
-```
+- ArchiSteamFarm
+- alttpr-opentracker
+- btcpayserver
+- depotdownloader
+- discordchatexporter-cli
+- jackett
+- nbxplorer
+- netcoredbg
+- opentabletdriver
+- python-language-server
+- ryujinx
 
-Or alike.
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
