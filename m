@@ -1,46 +1,41 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] curaengine_stable: switch to fetchFromGitHub
-Date: Mon, 13 Dec 2021 14:40:02 +0000
-Message-ID: <150542.patch.10117b2aaa92@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] scantailor: switch to fetchFromGitHub
+Date: Mon, 13 Dec 2021 14:40:03 +0000
+Message-ID: <150542.patch.cd897b859b86@nixpkgs.nixlore.dev>
 In-Reply-To: <150542@nixpkgs.nixlore.dev>
 References: <150542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/10117b2aaa920fc326f0abc3ff8e9a13fe38ff86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/cd897b859b867aa6d14b77ff0e5c03dcff859e0f
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/curaengine/stable.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/applications/graphics/scantailor/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/curaengine/stable.nix b/pkgs/applications/misc/curaengine/stable.nix
-index 3c74aaaded4a..6bddfabfb5bb 100644
---- a/pkgs/applications/misc/curaengine/stable.nix
-+++ b/pkgs/applications/misc/curaengine/stable.nix
-@@ -1,14 +1,14 @@
--{ lib, stdenv, fetchurl }:
--let
--  version = "15.04.6";
--in
--stdenv.mkDerivation {
-+{ lib, stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-   pname = "curaengine";
--  inherit version;
-+  version = "15.04.6";
+diff --git a/pkgs/applications/graphics/scantailor/default.nix b/pkgs/applications/graphics/scantailor/default.nix
+index a0e52ab5d303..3e2037f6d45d 100644
+--- a/pkgs/applications/graphics/scantailor/default.nix
++++ b/pkgs/applications/graphics/scantailor/default.nix
+@@ -1,12 +1,14 @@
+-{ lib, stdenv, fetchurl, qt4, cmake, libjpeg, libtiff, boost }:
++{ lib, stdenv, fetchFromGitHub, qt4, cmake, libjpeg, libtiff, boost }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "scantailor";
+   version = "0.9.12.1";
  
 -  src = fetchurl {
--    url = "https://github.com/Ultimaker/CuraEngine/archive/${version}.tar.gz";
--    sha256 = "1cd4dikzvqyj5g80rqwymvh4nwm76vsf78clb37kj6q0fig3qbjg";
+-    url = "https://github.com/scantailor/scantailor/archive/RELEASE_${lib.replaceStrings ["."] ["_"] version}.tar.gz";
+-    sha256 = "1pjx3a6hs16az6rki59bchy3biy7jndjx8r125q01aq7lbf5npgg";
 +  src = fetchFromGitHub {
-+    owner = "Ultimaker";
-+    repo = "CuraEngine";
-+    rev = version;
-+    sha256 = "sha256-8V21TRSqCN+hkTlz51d5A5oK5JOwEtx+ROt8cfJBL/0=";
++    owner = "scantailor";
++    repo = "scantailor";
++    rev = "RELEASE_${lib.replaceStrings ["."] ["_"] version}";
++    sha256 = "sha256-Jn8+X737vwaE0ZPYdQv/1SocmWFA74XL90IW8yNiafA=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ cmake ];
