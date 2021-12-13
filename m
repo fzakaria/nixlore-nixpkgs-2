@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cctools ld segfaults when linking haskellPackages.Agda (2.6.2 only?)
-Date: Mon, 13 Dec 2021 10:18:40 +0000
-Message-ID: <149692.c992312701@nixpkgs.nixlore.dev>
-In-Reply-To: <149692@nixpkgs.nixlore.dev>
-References: <149692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.subzerod: init at 1.0
+Date: Mon, 13 Dec 2021 10:56:14 +0000
+Message-ID: <150033.merged.1639392974@nixpkgs.nixlore.dev>
+In-Reply-To: <150033@nixpkgs.nixlore.dev>
+References: <150033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692#issuecomment-992312701
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150033
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this maybe fixed since 2.6.2.1 (https://hydra.nixos.org/build/161184182)?
+Merged into master as 15f8e1e630cb52b8d859954b8671491ac39d475a.
