@@ -1,17 +1,15 @@
-From: "snkgak" <snkgak@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brscan5: 1.2.6-0 -> 1.2.7-0
-Date: Mon, 13 Dec 2021 02:13:24 +0000
-Message-ID: <149497.c992047301@nixpkgs.nixlore.dev>
-In-Reply-To: <149497@nixpkgs.nixlore.dev>
-References: <149497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 0.9.9 -> 0.9.10
+Date: Mon, 13 Dec 2021 02:33:12 +0000
+Message-ID: <149117.merged.1639362792@nixpkgs.nixlore.dev>
+In-Reply-To: <149117@nixpkgs.nixlore.dev>
+References: <149117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149497#issuecomment-992047301
-X-GitHub-Login: snkgak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149117
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @snkgak can you update the commit message too?
-
-Sorry, Matt, I'm new to this - I thought I did update the commit when I changed the title of the pull request - but just now seeing those are separate? I thought it was "bad form" to change a commit msg once pushed to a public repo. What's best practice way to chg my commit message?
+Merged into master as f5ddaa2e6da8569e6fa37eb4bda9851f71d46661.
