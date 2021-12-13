@@ -1,46 +1,58 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/20] qtbitcointrader: switch to fetchFromGitHub
-Date: Mon, 13 Dec 2021 14:39:59 +0000
-Message-ID: <150542.patch.b534bcf08ead@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/20] plover: switch to fetchFromGitHub
+Date: Mon, 13 Dec 2021 14:40:00 +0000
+Message-ID: <150542.patch.87909282b82f@nixpkgs.nixlore.dev>
 In-Reply-To: <150542@nixpkgs.nixlore.dev>
 References: <150542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/b534bcf08ead127bba0cdb604417e1d19ff9ba3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/87909282b82fee12d6aa3e819cdbea5c51c27cb0
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/qtbitcointrader/default.nix            | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/applications/misc/plover/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/misc/qtbitcointrader/default.nix b/pkgs/applications/misc/qtbitcointrader/default.nix
-index 1bdcd6ea8a6f..d158c111c87f 100644
---- a/pkgs/applications/misc/qtbitcointrader/default.nix
-+++ b/pkgs/applications/misc/qtbitcointrader/default.nix
-@@ -1,15 +1,14 @@
--{ lib, fetchzip, qt5, mkDerivation }:
-+{ lib, fetchFromGitHub, qt5, mkDerivation }:
+diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
+index 68721c846f74..8f4bf10b1007 100644
+--- a/pkgs/applications/misc/plover/default.nix
++++ b/pkgs/applications/misc/plover/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, python27Packages, python3Packages, wmctrl,
++{ lib, fetchFromGitHub, python27Packages, python3Packages, wmctrl,
+   qtbase, mkDerivationWith }:
  
--let
--  version = "1.40.43";
--in
--mkDerivation {
-+mkDerivation rec {
-   pname = "qtbitcointrader";
--  inherit version;
-+  version = "1.40.43";
+ {
+@@ -12,9 +12,11 @@
+       license     = licenses.gpl2;
+     };
  
--  src = fetchzip {
--    url = "https://github.com/JulyIGHOR/QtBitcoinTrader/archive/v${version}.tar.gz";
--    sha256 = "07xbsi78cykpyxidp1bw5ahmymdrs2afg7b0lla7dfhagz18lzxv";
-+  src = fetchFromGitHub {
-+    owner = "JulyIGHOR";
-+    repo = "QtBitcoinTrader";
-+    rev = "v${version}";
-+    sha256 = "sha256-u3+Kwn8KunYUpWCd55TQuVVfoSp8hdti93d6hk7Uqx8=";
-   };
+-    src = fetchurl {
+-      url    = "https://github.com/openstenoproject/plover/archive/v${version}.tar.gz";
+-      sha256 = "1hdg5491phx6svrxxsxp8v6n4b25y7y4wxw7x3bxlbyhaskgj53r";
++    src = fetchFromGitHub {
++      owner = "openstenoproject";
++      repo = "plover";
++      rev = "v${version}";
++      sha256 = "sha256-LIhTwHMphg+xTR9NKvjAZ6p0mmqPNcZd9C4cgnenmYQ=";
+     };
  
-   buildInputs = [ qt5.qtbase qt5.qtmultimedia qt5.qtscript ];
+     nativeBuildInputs     = [ setuptools-scm ];
+@@ -34,9 +36,11 @@
+       license     = licenses.gpl2;
+     };
+ 
+-    src = fetchurl {
+-      url    = "https://github.com/openstenoproject/plover/archive/v${version}.tar.gz";
+-      sha256 = "sha256-Eun+ZgmOIjYw6FS/2OGoBvYh52U/Ue0+NtIqrvV2Tqc=";
++    src = fetchFromGitHub {
++      owner = "openstenoproject";
++      repo = "plover";
++      rev = "v${version}";
++      sha256 = "sha256-oJ7+R3ZWhUbNTTAw1AfMg2ur8vW1XEbsa5FgSTam1Ns=";
+     };
+ 
+     # I'm not sure why we don't find PyQt5 here but there's a similar
