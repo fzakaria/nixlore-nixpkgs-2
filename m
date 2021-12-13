@@ -1,23 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "PlumpMath" <PlumpMath@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python2Packages.pyjwt: init at 1.7.1
-Date: Mon, 13 Dec 2021 06:07:18 +0000
-Message-ID: <150503.r829799678@nixpkgs.nixlore.dev>
-In-Reply-To: <150503@nixpkgs.nixlore.dev>
-References: <150503@nixpkgs.nixlore.dev>
+Subject: ifcopenshell out of date
+Date: Mon, 13 Dec 2021 06:10:38 +0000
+Message-ID: <150504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150503#pullrequestreview-829799678
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150504
+X-GitHub-Login: PlumpMath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Checklist
 
-LGTM
+comment.
+  
+Project name: ifcopenshell
 
-Result of nixpkgs-review pr 150503 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+nix search name: nix shell nixpkgs ifcopenshell
 
-- nixops
+current version: 210410
+desired version: 211211
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Notify maintainers
+
+maintainers: 
+
+Note for maintainers
+@xaverdh @SuperSandro2000 @Profpatsch @ju1m @alyssais @wamserma @fehnomenal
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150504
