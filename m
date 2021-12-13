@@ -1,20 +1,25 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: fix mincore filtering
-Date: Mon, 13 Dec 2021 18:28:07 +0000
-Message-ID: <148695.c992751878@nixpkgs.nixlore.dev>
-In-Reply-To: <148695@nixpkgs.nixlore.dev>
-References: <148695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.ncurses: mark as broken
+Date: Mon, 13 Dec 2021 22:58:11 +0000
+Message-ID: <148629.rc768187251@nixpkgs.nixlore.dev>
+In-Reply-To: <148629.rc762507122@nixpkgs.nixlore.dev>
+References: <148629@nixpkgs.nixlore.dev> <148629.rc762507122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148695#issuecomment-992751878
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148629#discussion_r768187251
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had opened https://github.com/NixOS/nixpkgs/issues/148009 to address this issue.
-I'd vote for either removing `mincore` from nginx or adding it to all other services that use negative syscall filters.
-To quote myself:
-@ajs124, what's the reason for prohibiting mincore? nginx is the only NixOS service where this syscall is explicitly excluded.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2086,6 +2086,9 @@ EOT
+>      network = self.network_3_1_2_5;
+>    });
+>  
+> +  # Fixes build failure on ncurses-6.3
+> +  ncurses = appendPatch ./patches/KEY_EVENT-ncurses-6.3.patch super.ncurses;
 
-cc @Izorkin
+I personally don't use `hackage:ncurses` and would prefer not to take over upstream maintenance. Tom (current `hackage:ncurses` maintainer) said he will try to upload fixed version on hackage soon (maybe within weeks).
+
+I'd also prefer not to introduce known regressions into `nixpkgs` to save peoples' time on investigation. Would `meta.broken = true` be a sensible use for known-broken packages?
