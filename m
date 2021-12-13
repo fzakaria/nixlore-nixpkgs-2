@@ -1,35 +1,80 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] systemd: drop unused kill-path option
-Date: Mon, 13 Dec 2021 00:03:30 +0000
-Message-ID: <150491.patch.58641a754c17@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] nixos/timesyncd: initialize clock file with current time
+Date: Mon, 13 Dec 2021 00:03:31 +0000
+Message-ID: <150491.patch.9f4c4acd7e6a@nixpkgs.nixlore.dev>
 In-Reply-To: <150491@nixpkgs.nixlore.dev>
 References: <150491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150491/commits/58641a754c1785ed7152b1d884c66d5378ef030a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150491/commits/9f4c4acd7e6a2b49bc8dd7389c163fda450fbf7f
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of systemd commit add384dd4d2b96db6ace5ad9c52b1dd7553ebec2 that
-option doesn't have any effect anymore. Systemd defaults to calling its
-own systemctl instead. As of systemd commit
-9a85778412fa3e3f8d4561064131ba69f3259b28 that option was finally removed
-from the meson_options.txt.
----
- pkgs/os-specific/linux/systemd/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+When initializing a system (e.g. first boot / livecd) we have no good
+reference source for time. systemd-timesyncd however would revert back
+to its configured fallback time (in our case 01.01.1980). Since we
+probably don't want to hardcode a specific date as fallback we are now
+using the current system time (wherever that might have come from) to
+initialize the reference clock file.
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 8911cc8cf6d5..090672077bfd 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -466,7 +466,6 @@ stdenv.mkDerivation {
-     "-Dsysvinit-path="
-     "-Dsysvrcnd-path="
+The only systems that might be remotely affected by this change are
+machines that have highly unreliable RTCs or those where the battery
+that backs the RTC is running empty.
+
+Historically these systems always had a tough time with anything time
+related and likely required manual intervention.
+
+For stateless systems (those that wipe / between reboots or our
+installer CDs) this has the consequence that time will always be reset
+to whatever the system comes up with on boot. This is likely the correct
+time coming from an RTC. No harm done here the situation is likely
+unchanged for them.
+
+For stateful systems (those that retain the / partition across reboots)
+there shouldn't be a change at all. They'll provide an initial clock
+value once on their lifetime (during first boot / after installation).
+From then onwards systemd-timesyncd will update the file with the newer
+fallback time (that will be picked up on the next boot).
+---
+ nixos/modules/system/boot/timesyncd.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
+index 5f35a1547696..6279957fcd63 100644
+--- a/nixos/modules/system/boot/timesyncd.nix
++++ b/nixos/modules/system/boot/timesyncd.nix
+@@ -60,15 +60,27 @@ with lib;
+     };
+     users.groups.systemd-timesync.gid = config.ids.gids.systemd-timesync;
  
--    "-Dkill-path=${coreutils}/bin/kill"
-     "-Dkmod-path=${kmod}/bin/kmod"
-     "-Dsulogin-path=${util-linux}/bin/sulogin"
-     "-Dmount-path=${util-linux}/bin/mount"
+-    system.activationScripts.systemd-timesyncd-migration = mkIf (versionOlder config.system.stateVersion "19.09") ''
++    system.activationScripts.systemd-timesyncd-migration =
+       # workaround an issue of systemd-timesyncd not starting due to upstream systemd reverting their dynamic users changes
+       #  - https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-492423742
+       #  - https://github.com/systemd/systemd/issues/12131
+-      if [ -L /var/lib/systemd/timesync ]; then
+-        rm /var/lib/systemd/timesync
+-        mv /var/lib/private/systemd/timesync /var/lib/systemd/timesync
++      mkIf (versionOlder config.system.stateVersion "19.09") ''
++        if [ -L /var/lib/systemd/timesync ]; then
++          rm /var/lib/systemd/timesync
++          mv /var/lib/private/systemd/timesync /var/lib/systemd/timesync
++        fi
++      '';
++    system.activationScripts.systemd-timesyncd-init-clock =
++      # Ensure that we have some stored time to prevent systemd-timesyncd to
++      # resort back to the fallback time.
++      # If the file doesn't exist we assume that our current system clock is
++      # good enough to provide an initial value.
++      ''
++      if ! [ -f /var/lib/systemd/timesync/clock ]; then
++        test -d /var/lib/systemd/timesync || mkdir -p /var/lib/systemd/timesync
++        touch /var/lib/systemd/timesync/clock
+       fi
+-    '';
++      '';
+   };
+ 
+ }
