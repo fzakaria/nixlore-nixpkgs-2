@@ -1,81 +1,80 @@
 From: "Jimmy Brisson" <theotherjimmy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pypemicro: init at 0.1.7
-Date: Mon, 13 Dec 2021 18:49:55 +0000
-Message-ID: <150586.patch.6d6b9ab0ae89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pyocd-pemicro: init at 1.0.6
+Date: Mon, 13 Dec 2021 18:49:56 +0000
+Message-ID: <150586.patch.888b302986de@nixpkgs.nixlore.dev>
 In-Reply-To: <150586@nixpkgs.nixlore.dev>
 References: <150586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150586/commits/6d6b9ab0ae8959bfa58955f2d891145fc2365f70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150586/commits/888b302986dec2aa0951f76def912dc2300dd50f
 X-GitHub-Login: theotherjimmy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And add me as a maintainer :)
 ---
- maintainers/maintainer-list.nix               |  6 +++++
- .../python-modules/pypemicro/default.nix      | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/pypemicro/default.nix
+ .../python-modules/pyocd-pemicro/default.nix  | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyocd-pemicro/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bf786373f7e9..f77ca5798d9c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11660,6 +11660,12 @@
-     githubId = 3105057;
-     name = "Jan Beinke";
-   };
-+  theotherjimmy = {
-+    email = "theotherjimmy@gmail.com";
-+    github = "theotherjimmy";
-+    name = "Jimmy Brisson";
-+    githubId = 685409;
-+  };
-   therealansh = {
-     email = "tyagiansh23@gmail.com";
-     github = "therealansh";
-diff --git a/pkgs/development/python-modules/pypemicro/default.nix b/pkgs/development/python-modules/pypemicro/default.nix
+diff --git a/pkgs/development/python-modules/pyocd-pemicro/default.nix b/pkgs/development/python-modules/pyocd-pemicro/default.nix
 new file mode 100644
-index 000000000000..a8da840eeeb6
+index 000000000000..d1c313af250b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pypemicro/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/pyocd-pemicro/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pypemicro
++, setuptools
++, setuptools-scm
++, setuptools-scm-git-archive
++}:
 +buildPythonPackage rec {
-+  version = "0.1.7";
-+  pname = "pypemicro";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-G2RXDhXy7IGcrEMVQrsT14nb2KhC5QQrmF4lhe1iDgU=";
++  version = "1.0.6";
++  pname = "pyocd-pemicro";
++  doCheck = false;
++  src = fetchFromGitHub {
++    owner = "pyocd";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-i/uLE+MYGNKa3V3FudMLYMfBK9r41tu5FvzwFoa1Oag=";
 +  };
++  buildInputs = [
++    setuptools
++    setuptools-scm
++    setuptools-scm-git-archive
++  ];
++  propagatedBuildInputs = [
++    pypemicro
++  ];
 +  meta = {
-+    description = "A Python interface for PEMicro debug probes";
++    description = "PEMicro probe plugin for pyOCD";
 +    longDescription = ''
-+      This is simple package that provides Python interface for PEMicro
-+      debug probes precompiled libraries. The package provides most of
-+      functionality of the PEMicro libraries and their debug probes.
-+
-+      The package is tested only with Multilink/FX and Cyclone/FX probes
-+      on NXP ARM microcontrollers.
++      The simple PyOCD debug probe plugin for PEMicro debug probes -
++      Multilink/FX, Cyclone/FX. The purpose of this plugin is keep separately
++      this support because is using PyPemicro package which is designed for
++      Python 3.x without backward compatibility for Python2.x. The PyOCD use
++      this support only with Python 3.x and higher, for Python 2.x the PeMicro
++      won't be supported.
 +    '';
-+    homepage = "https://github.com/nxpmicro/pypemicro";
++    homepage = "https://github.com/pyocd/pyocd-pemicro";
 +    license = [ lib.licenses.bsd3 ];
 +    maintainers = [ lib.maintainers.theotherjimmy ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1941da85a5f..5960ce5b0329 100644
+index 5960ce5b0329..09bdb2d3b951 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -5873,6 +5873,8 @@ in {
  
    pynx584 = callPackage ../development/python-modules/pynx584 { };
  
-+  pypemicro = callPackage ../development/python-modules/pypemicro { };
++  pyocd-pemicro = callPackage ../development/python-modules/pyocd-pemicro { };
 +
-   pypoint = callPackage ../development/python-modules/pypoint { };
+   pypemicro = callPackage ../development/python-modules/pypemicro { };
  
-   pypoolstation = callPackage ../development/python-modules/pypoolstation { };
+   pypoint = callPackage ../development/python-modules/pypoint { };
