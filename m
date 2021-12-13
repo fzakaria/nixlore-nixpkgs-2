@@ -1,27 +1,15 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireplumber: init, add NixOS module
-Date: Mon, 13 Dec 2021 22:10:50 +0000
-Message-ID: <150548.rc768161301@nixpkgs.nixlore.dev>
-In-Reply-To: <150548.patch.9972c89fd04d@nixpkgs.nixlore.dev>
-References: <150548@nixpkgs.nixlore.dev> <150548.patch.9972c89fd04d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kubernetes: drop tty and stdin for execs in test pods
+Date: Mon, 13 Dec 2021 22:14:50 +0000
+Message-ID: <150545.c992959019@nixpkgs.nixlore.dev>
+In-Reply-To: <150545@nixpkgs.nixlore.dev>
+References: <150545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150548#discussion_r768161301
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150545#issuecomment-992959019
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +      sphinx_rtd_theme
-> +      breathe
-> +      lxml
-> +    ]))
-> +    doxygen
-> +    graphviz
-> +
-> +    gobject-introspection
-
-This likely needs to be optional on `stdenv.hostPlatform == stdenv.buildPlatform` due to [longstanding issues wrt cross-compiling gobject-introspection](https://github.com/NixOS/nixpkgs/pull/88222).
+I disabled the rbac tests as each test was a 10 hour timeout for each hydra eval. 91c6a97243711446471fc8a576cb9d21f516641f needs to be reverted here, I can do it in a few hours.
