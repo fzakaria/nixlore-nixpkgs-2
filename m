@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] convos: 6.26 -> 6.42
-Date: Mon, 13 Dec 2021 22:16:23 +0000
-Message-ID: <150538.r830815248@nixpkgs.nixlore.dev>
-In-Reply-To: <150538@nixpkgs.nixlore.dev>
-References: <150538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireplumber: init, add NixOS module
+Date: Mon, 13 Dec 2021 22:18:33 +0000
+Message-ID: <150548.r830800749@nixpkgs.nixlore.dev>
+In-Reply-To: <150548@nixpkgs.nixlore.dev>
+References: <150548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150538#pullrequestreview-830815248
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150548#pullrequestreview-830800749
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64. `nixosTests.convos` passes on x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Some notes in addition to the inline comments...
+- `pkgs/development/libraries/pipewire/wireplumber.nix` doesn't quite seem like the right place to me, it is still a separate codebase from pipewire. It is however both a daemon and a library...
+- something along the lines of `outputs = [ "bin" "out" "dev" "doc" (and/or "man"?) ]` is probably warranted here
