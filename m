@@ -1,53 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patchelfUnstable: 2021-11-16 -> unstable-2021-12-07
-Date: Mon, 13 Dec 2021 18:54:56 +0000
-Message-ID: <150588.patch.ca4eb68979b7@nixpkgs.nixlore.dev>
-In-Reply-To: <150588@nixpkgs.nixlore.dev>
-References: <150588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] element-*: 1.9.2 -> 1.9.7
+Date: Mon, 13 Dec 2021 18:56:53 +0000
+Message-ID: <150589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150588/commits/ca4eb68979b79a1d13de44d461f2f0f16edf5513
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150589
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest git to gix build on `gcc-12` due to
-missing headers:
+(cherry picked from commit 691111d99ff41e0e1bf70d4199302fe305919b73)
 
-    patchelf.cc:167:10: error: 'optional' in namespace 'std'
-        does not name a template type
-      167 |     std::optional<std::reference_wrapper<Elf_Shdr>> findSection2(const SectionName & sectionName);
-          |          ^~~~~~~~
-    patchelf.cc:42:1: note: 'std::optional' is defined
-      in header '<optional>'; did you forget to '#include <optional>'?
-       41 | #include "elf.h"
-      +++ |+#include <optional>
-       42 |
+###### Motivation for this change
+Backport for https://github.com/NixOS/nixpkgs/pull/150558
 
-While at it switched to more common "unstable-YYYYMMDD" convention.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/misc/patchelf/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/patchelf/unstable.nix b/pkgs/development/tools/misc/patchelf/unstable.nix
-index 740015dbe984..2dadf1cdc5cc 100644
---- a/pkgs/development/tools/misc/patchelf/unstable.nix
-+++ b/pkgs/development/tools/misc/patchelf/unstable.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "patchelf-${version}";
--  version = "2021-11-16";
-+  version = "unstable-2021-12-07";
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "patchelf";
--    rev = "a174cf3006baf31e0e9eaa62bc9adead93af63f7";
--    sha256 = "sha256-cKZ4DE70R5XiIqfnIVAl2s7a1bJxaaPpuCmxs3pxFRU=";
-+    rev = "fbf108f581cb723eff58c1d82aae6bae10820f80";
-+    sha256 = "sha256-wRj/dx27nEau5/8g1n+S5ppqq7+kDmBqdGw97WP2Vo8=";
-   };
- 
-   # Drop test that fails on musl (?)
+GitHub: https://github.com/NixOS/nixpkgs/pull/150589
+base-commit: c5f1ee982246d09ae7f119c13aafcce90286221d
