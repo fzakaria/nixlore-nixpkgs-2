@@ -1,22 +1,19 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ananicy-Cpp workaround doesn't need to be enabled
-Date: Mon, 13 Dec 2021 21:45:16 +0000
-Message-ID: <150060.c992938483@nixpkgs.nixlore.dev>
-In-Reply-To: <150060@nixpkgs.nixlore.dev>
-References: <150060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireplumber: init, add NixOS module
+Date: Mon, 13 Dec 2021 21:58:30 +0000
+Message-ID: <150548.rc768154064@nixpkgs.nixlore.dev>
+In-Reply-To: <150548.patch.9972c89fd04d@nixpkgs.nixlore.dev>
+References: <150548@nixpkgs.nixlore.dev> <150548.patch.9972c89fd04d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150060#issuecomment-992938483
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150548#discussion_r768154064
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin I saw that, thank you very much. You beat me to it 😛 
-I think you should keep `enableUnifiedCgroupHierarchy = false`, or perhaps only enable it if containers are used? (as they can benefit from `cgroup2`).  
-The idea would be that 'containers.enabled = true --> enableUnifiedCgroupHierarchy = true --> workaround = true`, or `containers.enabled = false --> enableUnifiedCgroupHierarchy = false --> workaround = false`.
+> diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
+> @@ -0,0 +1,53 @@
+> +{ pkgs, lib, stdenv, fetchFromGitLab }:
 
-It should also be overridable in case someone needs to change something.
-
-By the way, I found no way to add new `types` or `cgroups` without overriding the package.
-Maybe you could add an `extraTypes` and `extraCgroups` attributes to the module?
+anything `pkgs` is used for should be explicitly added to this argument list instead
