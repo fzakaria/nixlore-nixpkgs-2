@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] arb: 2.20.0 -> 2.21.1
-Date: Mon, 13 Dec 2021 21:05:04 +0000
-Message-ID: <150597.patch.54724599d1a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sage: import arb 2.21.0 test fixes
+Date: Mon, 13 Dec 2021 21:05:05 +0000
+Message-ID: <150597.patch.9b350497703a@nixpkgs.nixlore.dev>
 In-Reply-To: <150597@nixpkgs.nixlore.dev>
 References: <150597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150597/commits/54724599d1a8c4ce98b7d50562af9853225439cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150597/commits/9b350497703afe913b806ed24aaf8d3d3efb2986
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/arb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/math/sage/sage-src.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/arb/default.nix b/pkgs/development/libraries/arb/default.nix
-index 393639ea558b..e47dcd8e0ba2 100644
---- a/pkgs/development/libraries/arb/default.nix
-+++ b/pkgs/development/libraries/arb/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
+index 4a912e002d97..1678567b77fb 100644
+--- a/pkgs/applications/science/math/sage/sage-src.nix
++++ b/pkgs/applications/science/math/sage/sage-src.nix
+@@ -125,6 +125,14 @@ stdenv.mkDerivation rec {
+       sha256 = "sha256-3eJPfWfCrCAQ5filIn7FbzjRQeO9QyTIVl/HyRuqFtE=";
+     })
  
- stdenv.mkDerivation rec {
-   pname = "arb";
--  version = "2.20.0";
-+  version = "2.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "fredrik-johansson";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-HOIbdkVV7NKowIGhDdn/S8unIRV469OnRHiuiCGaWgk=";
-+    sha256 = "sha256-OBY2gKVnvrZLVrv+d6rXQLo026mrGB9eyNV4LESgrNI=";
-   };
- 
-   buildInputs = [ mpir gmp mpfr flint ];
++    # https://trac.sagemath.org/ticket/32567
++    (fetchSageDiff {
++      base = "9.5.beta2";
++      name = "arb-2.21.0-update.patch";
++      rev = "eb3304dd521a3d5a9334e747a08e234bbf16b4eb";
++      sha256 = "sha256-XDkaY4VQGyESXI6zuD7nCNzyQOl/fmBFvAESH9+RRvk=";
++    })
++
+     # https://trac.sagemath.org/ticket/32797
+     (fetchSageDiff {
+       base = "9.5.beta7";
