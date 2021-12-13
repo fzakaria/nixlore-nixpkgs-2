@@ -1,45 +1,41 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] perlPackages.PLS: init at 0.897
-Date: Mon, 13 Dec 2021 20:50:24 +0000
-Message-ID: <150596.patch.61d396e81ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <150596@nixpkgs.nixlore.dev>
-References: <150596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] arb: 2.20.0 -> 2.21.1
+Date: Mon, 13 Dec 2021 21:05:03 +0000
+Message-ID: <150597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150596/commits/61d396e81ecd1aac6ea4bdf46d9144a0ec4c0b60
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150597
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 13ddf6bf9eda..339b237493cf 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -18090,6 +18090,22 @@ let
-     };
-   };
- 
-+  PLS = buildPerlPackage {
-+    pname = "PLS";
-+    version = "0.897";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MR/MREISNER/PLS-0.897.tar.gz";
-+      sha256 = "0278anidj7bgassj32g20cbki2kkqakkr3axyq4k90nj4snw7p6x";
-+    };
-+    propagatedBuildInputs = [ Future IOAsync PPI PPR PathTiny PerlCritic PerlTidy PodMarkdown URI ];
-+    meta = {
-+      homepage = "https://github.com/FractalBoy/perl-language-server";
-+      description = "Perl Language Server";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+      maintainers = [ maintainers.artturin ];
-+    };
-+  };
-+
-   Po4a = callPackage ../development/perl-modules/Po4a { };
- 
-   PodMinimumVersion = buildPerlPackage {
+#150362 together with a Sage patch.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150597
+base-commit: 27dfe1cc77d8d13cc25f3005e7e3967ebae107c6
