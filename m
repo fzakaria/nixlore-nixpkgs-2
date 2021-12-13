@@ -1,118 +1,39 @@
 From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] pythonPackages.qscintilla-qt5: use pyproject
-Date: Mon, 13 Dec 2021 20:44:11 +0000
-Message-ID: <150595.patch.aa44e613ef8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] qscintilla: default to Qt5
+Date: Mon, 13 Dec 2021 20:44:12 +0000
+Message-ID: <150595.patch.7a7a18064ae4@nixpkgs.nixlore.dev>
 In-Reply-To: <150595@nixpkgs.nixlore.dev>
 References: <150595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595/commits/aa44e613ef8b1ace137837ca14f0d74f5c98a98e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595/commits/7a7a18064ae40a75bb09e317d93b5bac83ae12ba
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qscintilla-qt5/default.nix | 71 ++++++++++++-------
- 1 file changed, 44 insertions(+), 27 deletions(-)
+ pkgs/top-level/all-packages.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/qscintilla-qt5/default.nix b/pkgs/development/python-modules/qscintilla-qt5/default.nix
-index 70ee43089134..b3fb0644824e 100644
---- a/pkgs/development/python-modules/qscintilla-qt5/default.nix
-+++ b/pkgs/development/python-modules/qscintilla-qt5/default.nix
-@@ -2,51 +2,68 @@
- , pythonPackages
- , qscintilla
- , qtbase
-+, qmake
-+, qtmacextras ? null
-+, stdenv
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0cfe37021e46..48e1881a6c68 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9092,7 +9092,15 @@ with pkgs;
  
- let
--  inherit (pythonPackages) buildPythonPackage isPy3k python sip_4 pyqt5;
-+  inherit (pythonPackages) buildPythonPackage isPy3k python sip sipbuild pyqt5 pyqt-builder;
- in buildPythonPackage rec {
-   pname = "qscintilla";
-   version = qscintilla.version;
-   src = qscintilla.src;
--  format = "other";
-+  format = "pyproject";
+   qprint = callPackage ../tools/text/qprint { };
  
-   disabled = !isPy3k;
- 
--  nativeBuildInputs = [ sip_4 qtbase ];
--  buildInputs = [ qscintilla ];
--  propagatedBuildInputs = [ pyqt5 ];
-+  nativeBuildInputs = [ sip qmake pyqt-builder ];
-+  buildInputs = [ qtbase qscintilla ];
-+  propagatedBuildInputs = [ pyqt5 pyqt5 ] ++ lib.optional (stdenv.isDarwin) qtmacextras;
- 
-   dontWrapQtApps = true;
- 
--  postPatch = ''
--    substituteInPlace Python/configure.py \
--      --replace \
--      "target_config.py_module_dir" \
--      "'$out/${python.sitePackages}'"
--  '';
-+  # postPatch = ''
-+  #   substituteInPlace Python/configure.py \
-+  #     --replace \
-+  #     "target_config.py_module_dir" \
-+  #     "'$out/${python.sitePackages}'"
-+  # '';
-+  #
- 
--  preConfigure = ''
--    # configure.py will look for this folder
--    mkdir -p $out/share/sip/PyQt5
-+  qsciFeaturesDir = qscintilla + "/mkspecs/features";
-+  qsciIncludeDir = qscintilla + "/include";
-+  qsciLibraryDir = qscintilla + "/lib";
-+  sipIncludeDirs = pyqt5 + "/" + python.sitePackages + "/PyQt5/bindings";
-+  apiDir = qscintilla + "/share";
- 
-+  postPatch = ''
-     cd Python
--    substituteInPlace configure.py \
--      --replace "qmake = {'CONFIG': 'qscintilla2'}" "qmake = {'CONFIG': 'qscintilla2', 'QT': 'widgets printsupport'}"
--    ${python.executable} ./configure.py \
--      --pyqt=PyQt5 \
--      --destdir=$out/${python.sitePackages}/PyQt5 \
--      --stubsdir=$out/${python.sitePackages}/PyQt5 \
--      --apidir=$out/api/${python.libPrefix} \
--      --qsci-incdir=${qscintilla}/include \
--      --qsci-featuresdir=${qscintilla}/mkspecs/features \
--      --qsci-libdir=${qscintilla}/lib \
--      --pyqt-sipdir=${pyqt5}/${python.sitePackages}/PyQt5/bindings \
--      --qsci-sipdir=$out/share/sip/PyQt5 \
--      --sip-incdir=${sip_4}/include
-+    cp pyproject-qt5.toml pyproject.toml
-+    echo '[tool.sip.project]' >> pyproject.toml
-+    echo 'sip-include-dirs = [ "${sipIncludeDirs}" ]' >> pyproject.toml
-   '';
- 
-+  dontConfigure = true;
-+    # substituteInPlace configure.py \
-+    #   --replace "qmake = {'CONFIG': 'qscintilla2'}" "qmake = {'CONFIG': 'qscintilla2', 'QT': 'widgets printsupport'}"
-+    # ${python.executable} ./configure.py \
-+    #   --pyqt=PyQt5 \
-+    #   --destdir=$out/${python.sitePackages}/PyQt5 \
-+    #   --stubsdir=$out/${python.sitePackages}/PyQt5 \
-+    #   --apidir=$out/api/${python.libPrefix} \
-+    #   --qsci-incdir=${qscintilla}/include \
-+    #   --qsci-featuresdir=${qscintilla}/mkspecs/features \
-+    #   --qsci-libdir=${qscintilla}/lib \
-+    #   --pyqt-sipdir=${pyqt5}/${python.sitePackages}/PyQt5/bindings \
-+    #   --qsci-sipdir=$out/share/sip/PyQt5 \
-+    #   --sip-incdir=${sip}/include
-+    #
+-  qscintilla = callPackage ../development/libraries/qscintilla { };
++  qscintilla = if stdenv.isDarwin then
++    callPackage ../development/libraries/qscintilla {
++      inherit (qt5) qmake qtbase qtmacextras;
++  } else
++    callPackage ../development/libraries/qscintilla {
++      inherit (qt5) qmake qtbase;
++  };
 +
-+  build = "sip-install --qsci-features-dir ${qsciFeaturesDir} --qsci-include-dir ${qsciIncludeDir} \
-+           --qsci-library-dir ${qsciLibraryDir} --api-dir ${apiDir}" + lib.optionalString stdenv.isDarwin
-+           " --qmake-setting 'QT += widgets'";
-+
-   postInstall = ''
-     # Needed by pythonImportsCheck to find the module
-     export PYTHONPATH="$out/${python.sitePackages}:$PYTHONPATH"
++  qscintilla-qt4 = callPackage ../development/libraries/qscintilla-qt4 { };
+ 
+   qshowdiff = callPackage ../tools/text/qshowdiff { };
+ 
