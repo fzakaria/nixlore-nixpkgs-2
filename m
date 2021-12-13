@@ -1,15 +1,22 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nheko: add WebP support
-Date: Mon, 13 Dec 2021 18:21:22 +0000
-Message-ID: <150437.merged.1639419682@nixpkgs.nixlore.dev>
-In-Reply-To: <150437@nixpkgs.nixlore.dev>
-References: <150437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nheko: add identicons support
+Date: Mon, 13 Dec 2021 18:22:03 +0000
+Message-ID: <150487.rc768010667@nixpkgs.nixlore.dev>
+In-Reply-To: <150487.r830599214@nixpkgs.nixlore.dev>
+References: <150487@nixpkgs.nixlore.dev> <150487.r830599214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150487#discussion_r768010667
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d67e3016d8a617b30fbedaa0e7c2853df569dae.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -28044,6 +28044,8 @@ with pkgs;
+>  
+>    qxw = callPackage ../applications/editors/qxw {};
+>  
+> +  qt-jdenticon = libsForQt5.callPackage ../development/libraries/qt-jdenticon {};
+
+This is a library hence it should be inside `qt5-packages.nix`.
