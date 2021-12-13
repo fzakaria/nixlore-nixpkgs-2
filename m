@@ -1,41 +1,56 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "Joerie de Gram" <j.de.gram@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apache-jena: 4.2.0 -> 4.3.1; apache-jena-fuseki: 4.2.0 -> 4.3.1
-Date: Mon, 13 Dec 2021 23:16:09 +0000
-Message-ID: <150610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apache-jena: 4.2.0 -> 4.3.1; apache-jena-fuseki: 4.2.0 -> 4.3.1
+Date: Mon, 13 Dec 2021 23:16:10 +0000
+Message-ID: <150610.patch.d2d9d4c862b3@nixpkgs.nixlore.dev>
+In-Reply-To: <150610@nixpkgs.nixlore.dev>
+References: <150610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150610/commits/d2d9d4c862b37eb85358d9bc8c1b869e131cd341
 X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes CVE-2021-44228
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes CVE-2021-44228. See #150288.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150610
-base-commit: cfdb99fe18ac0c01872c5fbebfae6202d7a75ab2
+ pkgs/servers/nosql/apache-jena/binary.nix        | 6 +++---
+ pkgs/servers/nosql/apache-jena/fuseki-binary.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/nosql/apache-jena/binary.nix b/pkgs/servers/nosql/apache-jena/binary.nix
+index 2ceb4afc0cd0..0a86d1438c30 100644
+--- a/pkgs/servers/nosql/apache-jena/binary.nix
++++ b/pkgs/servers/nosql/apache-jena/binary.nix
+@@ -3,10 +3,10 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="apache-jena";
+-    version = "4.2.0";
++    version = "4.3.1";
+     name="${baseName}-${version}";
+-    url="http://archive.apache.org/dist/jena/binaries/apache-jena-${version}.tar.gz";
+-    sha256 = "1yiqlsp1g2fladal8mj164b9s0qsl5csllg54p7x7w63wf7gixnq";
++    url="https://dlcdn.apache.org/jena/binaries/apache-jena-${version}.tar.gz";
++    sha256 = "02asp88smayn68hc019fwp0si9mc79vxn8py7qhx3qzwjk6j9p71";
+   };
+   buildInputs = [
+     makeWrapper
+diff --git a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
+index 9be009f3b1f1..849827c075d7 100644
+--- a/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
++++ b/pkgs/servers/nosql/apache-jena/fuseki-binary.nix
+@@ -3,10 +3,10 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="apache-jena-fuseki";
+-    version = "4.2.0";
++    version = "4.3.1";
+     name="${baseName}-${version}";
+-    url="http://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-${version}.tar.gz";
+-    sha256 = "1x3va4yqmxh55lhr6ms85ks9v0lqkl3y41h0bpjdycp8j96lsy3h";
++    url="https://dlcdn.apache.org/jena/binaries/apache-jena-fuseki-${version}.tar.gz";
++    sha256 = "1r0vfa7d55lzw22yfx46mxxmz8x8pkr666vggqw2m1rzzj52z9nx";
+   };
+   buildInputs = [
+     makeWrapper
