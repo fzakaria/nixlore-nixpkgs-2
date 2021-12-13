@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arsenal: init at 1.0.2
-Date: Mon, 13 Dec 2021 11:07:22 +0000
-Message-ID: <150043.merged.1639393642@nixpkgs.nixlore.dev>
-In-Reply-To: <150043@nixpkgs.nixlore.dev>
-References: <150043@nixpkgs.nixlore.dev>
+Subject: Re: cctools ld segfaults when linking haskellPackages.Agda (2.6.2 only?)
+Date: Mon, 13 Dec 2021 12:11:17 +0000
+Message-ID: <149692.c992416467@nixpkgs.nixlore.dev>
+In-Reply-To: <149692@nixpkgs.nixlore.dev>
+References: <149692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150043
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149692#issuecomment-992416467
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92d83948ee400b255845b5f685ffa109ee657362.
+Interesting, let's keep this open in case it happens in another package
