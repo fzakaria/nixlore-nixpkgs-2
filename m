@@ -1,24 +1,19 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildDotnetModule: add support for local project references
-Date: Mon, 13 Dec 2021 16:44:46 +0000
-Message-ID: <150066.rc767934492@nixpkgs.nixlore.dev>
-In-Reply-To: <150066.patch.06477cccf743@nixpkgs.nixlore.dev>
-References: <150066@nixpkgs.nixlore.dev> <150066.patch.06477cccf743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.21.0 -> 0.22.0
+Date: Mon, 13 Dec 2021 16:44:52 +0000
+Message-ID: <150554.c992666423@nixpkgs.nixlore.dev>
+In-Reply-To: <150554@nixpkgs.nixlore.dev>
+References: <150554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150066#discussion_r767934492
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150554#issuecomment-992666423
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-> @@ -73,6 +73,8 @@ To package Dotnet applications, you can use `buildDotnetModule`. This has simila
->  
->  * `projectFile` has to be used for specifying the dotnet project file relative to the source root. These usually have `.sln` or `.csproj` file extensions. This can be an array of multiple projects as well.
->  * `nugetDeps` has to be used to specify the NuGet dependency file. Unfortunately, these cannot be deterministically fetched without a lockfile. This file should be generated using `nuget-to-nix` tool, which is available in nixpkgs.
-> +* `packNupkg` is used to pack project as a nupkg and save it in `$out/share`
+Result of `nixpkgs-review pr 150554` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Super nitty: Maybe just offhand reference the `projectReferences` feature? I failed to realize for a bit why this was interesting, and it's clear from the description of projectReferences (which is great).
+  1 package built:
 
-There should also be a trailing full stop, just for consistency's sake.
+- zellij
