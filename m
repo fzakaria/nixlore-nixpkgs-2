@@ -1,15 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.circuitbreaker: init at 1.3.2
-Date: Mon, 13 Dec 2021 10:54:00 +0000
-Message-ID: <150454.merged.1639392840@nixpkgs.nixlore.dev>
-In-Reply-To: <150454@nixpkgs.nixlore.dev>
-References: <150454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyskyqremote: 0.2.49 -> 0.2.52
+Date: Mon, 13 Dec 2021 10:54:57 +0000
+Message-ID: <150518.c992341361@nixpkgs.nixlore.dev>
+In-Reply-To: <150518@nixpkgs.nixlore.dev>
+References: <150518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150518#issuecomment-992341361
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0dc82783979e5fc71223c1d2f935720f5b560b8.
+Result of `nixpkgs-review pr 150518` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.pyskyqremote
+- python39Packages.pyskyqremote
