@@ -1,23 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] signald: incorporate log4j update for CVE-2021-44228
-Date: Mon, 13 Dec 2021 20:54:14 +0000
-Message-ID: <150526.r830744541@nixpkgs.nixlore.dev>
-In-Reply-To: <150526@nixpkgs.nixlore.dev>
-References: <150526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] emacsPackages.tree-sitter: fix grammar/native executor
+Date: Mon, 13 Dec 2021 21:12:48 +0000
+Message-ID: <150239.c992914558@nixpkgs.nixlore.dev>
+In-Reply-To: <150239@nixpkgs.nixlore.dev>
+References: <150239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150526#pullrequestreview-830744541
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150239#issuecomment-992914558
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 150526` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- signald
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+Good to know. I still at some point want to get the compilation work here and extend the support for other platforms than Linux/x86, but I think this is already quite useful as-is for Linux users who want to build their Emacs configuration by themselves.
