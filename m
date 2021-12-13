@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 97: spice-vdagent-0.20.0: 4 advisories [6.4]
-Date: Sat, 11 Dec 2021 10:05:07 +0000
-Message-ID: <106238.closed.1639217107@nixpkgs.nixlore.dev>
-In-Reply-To: <106238@nixpkgs.nixlore.dev>
-References: <106238@nixpkgs.nixlore.dev>
+Subject: Re: wireplumber
+Date: Mon, 13 Dec 2021 15:34:44 +0000
+Message-ID: <106128.c992598695@nixpkgs.nixlore.dev>
+In-Reply-To: <106128@nixpkgs.nixlore.dev>
+References: <106128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106238
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106128#issuecomment-992598695
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/pull/150548 would package a bare-bones wireplumber, although the service is a bit lacking in terms of configuration.
