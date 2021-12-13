@@ -1,36 +1,22 @@
-From: "Alesya Huzik" <public@aguzik.net>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ahuzik: update personal details
-Date: Mon, 13 Dec 2021 02:17:33 +0000
-Message-ID: <150497.patch.ebe8277dd237@nixpkgs.nixlore.dev>
-In-Reply-To: <150497@nixpkgs.nixlore.dev>
-References: <150497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [backport release-21.11] unifi6: 6.5.53 -> 6.5.54, nixos/unifi: Apply log4j2 mitigation
+Date: Mon, 13 Dec 2021 02:36:39 +0000
+Message-ID: <150425.rc767378443@nixpkgs.nixlore.dev>
+In-Reply-To: <150425.rc767337000@nixpkgs.nixlore.dev>
+References: <150425@nixpkgs.nixlore.dev> <150425.rc767337000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150497/commits/ebe8277dd23751e3050c9450b7378583e9cff370
-X-GitHub-Login: alesya-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150425#discussion_r767378443
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+> @@ -52,7 +52,7 @@ in rec {
+>    };
+>  
+>    unifi6 = generic {
+> -    version = "6.4.54";
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bf786373f7e9..22dc8578b26f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -357,10 +357,10 @@
-     name = "AmirHossein Roozbahani";
-   };
-   ahuzik = {
--    email = "ales.guzik@gmail.com";
--    github = "alesguzik";
-+    email = "ah1990au@gmail.com";
-+    github = "alesya-h";
-     githubId = 209175;
--    name = "Ales Huzik";
-+    name = "Alesya Huzik";
-   };
-   aij = {
-     email = "aij+git@mrph.org";
+no, forgot to change the commit message.
