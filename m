@@ -1,15 +1,36 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimc: unstable-2021-09-08 -> 0.6.14
-Date: Mon, 13 Dec 2021 04:06:41 +0000
-Message-ID: <150285.c992090197@nixpkgs.nixlore.dev>
-In-Reply-To: <150285@nixpkgs.nixlore.dev>
-References: <150285@nixpkgs.nixlore.dev>
+Subject: fuse: use fuse3 as default.
+Date: Mon, 13 Dec 2021 04:53:32 +0000
+Message-ID: <150502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150285#issuecomment-992090197
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150502
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The multimc debranding is a breaking change. Save files are now located at `~/.local/share/DevLauncher` and the config file is now called `devlauncher.conf` instead of `multimc.conf`, breaking existing installations unless manual steps are taken to migrate the save files. I think this kind of change is _acceptable_ for the unstable branch but I will create a release note entry before publishing this PR.
+### Describe the bug:
+
+fuse3 has a bunch of updates that whitelist various file systems, exfat, bcachefs, etc.
+```
+nix-shell -p '(gocryptfs.override {fuse=fuse3;}).overrideAttrs (attrs: {propagatedBuildInputs = attrs.propagatedBuildInputs ++ [fuse3];})' fuse3
+
+[nix-shell:~]$ gocryptfs ~/danie/Documents/crypt/ ~/crypt
+Password: 
+Decrypting master key
+/run/wrappers/bin/fusermount: mounting over filesystem type 0xca451a4e is forbidden
+fs.Mount failed: fusermount exited with code 256
+```
+fusermount is hardcoded here: https://github.com/hanwen/go-fuse/blob/3ab5d95a30ae25019bf030a2bab076dba61c27da/fuse/mount_linux.go#L219
+
+but nixos packages fuse3 as `fusermount3`
+
+Maybe it's time to make fuse3 the "default" as it's 4 years old, and `fuse2` should explicitly provide `fusermount2`
+
+### Notify maintainers
+
+@primeos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150502
