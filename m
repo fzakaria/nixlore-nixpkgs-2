@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rprije" <rprije@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] psi-plus: 1.5.1576 -> 1.5.1582
-Date: Mon, 13 Dec 2021 08:38:26 +0000
-Message-ID: <149640.c992229225@nixpkgs.nixlore.dev>
-In-Reply-To: <149640@nixpkgs.nixlore.dev>
-References: <149640@nixpkgs.nixlore.dev>
+Subject: Re: Nixops package fails to install on 21.11
+Date: Mon, 13 Dec 2021 09:47:23 +0000
+Message-ID: <149836.c992285583@nixpkgs.nixlore.dev>
+In-Reply-To: <149836@nixpkgs.nixlore.dev>
+References: <149836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149640#issuecomment-992229225
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149836#issuecomment-992285583
+X-GitHub-Login: rprije
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I just tried the release at https://releases.nixos.org/nixos/21.11/nixos-21.11.334247.573095944e7 and it still fails with this error. Is there a fresher place to get the latest release update than https://nixos.org/channels/nixos-21.11 ?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/418
+For avoidance of doubt, this is a different error to #147049 which has left nixops broken for the past few weeks.
