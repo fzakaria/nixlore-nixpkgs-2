@@ -1,33 +1,24 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s6-man-pages: 2.11.0.0.2 -> 2.11.0.0.5
-Date: Mon, 13 Dec 2021 13:47:22 +0000
-Message-ID: <150535.patch.c68820a676d9@nixpkgs.nixlore.dev>
-In-Reply-To: <150535@nixpkgs.nixlore.dev>
-References: <150535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetModule: add support for local project references
+Date: Mon, 13 Dec 2021 13:48:50 +0000
+Message-ID: <150066.rc767772668@nixpkgs.nixlore.dev>
+In-Reply-To: <150066.rc767756104@nixpkgs.nixlore.dev>
+References: <150066@nixpkgs.nixlore.dev> <150066.rc767756104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150535/commits/c68820a676d997cd926e412e940ac0f70661cdfa
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150066#discussion_r767772668
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/documentation/s6-man-pages/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/build-dotnet-module/default.nix b/pkgs/build-support/build-dotnet-module/default.nix
+> @@ -21,11 +21,22 @@
+>  # Unfortunately, dotnet has no method for doing this automatically.
+>  # If unset, all executables in the projects root will get installed. This may cause bloat!
+>  , executables ? null
+> +# Pack module as nupkg and push it to `$out/share`. Disabled by default
 
-diff --git a/pkgs/data/documentation/s6-man-pages/default.nix b/pkgs/data/documentation/s6-man-pages/default.nix
-index d38df8cf0373..db4d05a91b04 100644
---- a/pkgs/data/documentation/s6-man-pages/default.nix
-+++ b/pkgs/data/documentation/s6-man-pages/default.nix
-@@ -2,8 +2,8 @@
- 
- buildManPages {
-   pname = "s6-man-pages";
--  version = "2.11.0.0.2";
--  sha256 = "1ddab4l4wwrg2jdcrdqp1rx8dzbzbdsvx4mzayraxva4q97d1g9r";
-+  version = "2.11.0.0.5";
-+  sha256 = "03gl0vvdaqfb5hs0dfdbs9djxiyq3abcx9vwgkfw22b1rm2fa0r6";
-   description = "Port of the documentation for the s6 supervision suite to mdoc";
-   maintainers = [ lib.maintainers.sternenseemann ];
- }
+Documentation for this and `projectReferences` should get added. For that one, a real world example might be nice.
+
+See https://github.com/NixOS/nixpkgs/blob/0dadd5fabb2a10d39e2641b5b7857ea1131517a6/doc/languages-frameworks/dotnet.section.md#packaging-a-dotnet-application-packaging-a-dotnet-application.
