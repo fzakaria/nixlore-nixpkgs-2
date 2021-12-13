@@ -1,44 +1,38 @@
-From: "robert-elles" <robert-elles@users.noreply.github.com>
+From: "Robert Elles" <elles.robert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] tilt: 0.23.2 -> 0.23.3
-Date: Mon, 13 Dec 2021 13:33:39 +0000
-Message-ID: <150533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] update to latest version
+Date: Mon, 13 Dec 2021 13:33:40 +0000
+Message-ID: <150533.patch.66637a95b28b@nixpkgs.nixlore.dev>
+In-Reply-To: <150533@nixpkgs.nixlore.dev>
+References: <150533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150533/commits/66637a95b28b2c789b766ea15e65236aa85ad221
 X-GitHub-Login: robert-elles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-
-###### Motivation for this change
-Current version is far behind
-
-###### Things done
-
-Tested and confirmed working
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150533
-base-commit: 2de49273701ace46459e32ff6e3c8120a9e3b178
+ pkgs/applications/networking/cluster/tilt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
+index cd8d1f703d2d..9434a2a16918 100644
+--- a/pkgs/applications/networking/cluster/tilt/default.nix
++++ b/pkgs/applications/networking/cluster/tilt/default.nix
+@@ -5,13 +5,13 @@ buildGoModule rec {
+   /* Do not use "dev" as a version. If you do, Tilt will consider itself
+     running in development environment and try to serve assets from the
+     source tree, which is not there once build completes.  */
+-  version = "0.22.15";
++  version = "0.23.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "tilt-dev";
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "sha256-Aim80bg1vGRkiIlVqDa4qOFQ+mwSOL75HOPYQYovYlE=";
++    sha256 = "sha256:1wvq6slgcqmjz379wkxzk13m02g423hnzlwvv5zz1wg1mzfy1522";
+   };
+   vendorSha256 = null;
+ 
