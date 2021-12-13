@@ -1,19 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: new option unsafeDisableVersionCheck
-Date: Mon, 13 Dec 2021 21:45:47 +0000
-Message-ID: <150580.r830789659@nixpkgs.nixlore.dev>
-In-Reply-To: <150580@nixpkgs.nixlore.dev>
-References: <150580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] solo5: 0.6.8 -> 0.6.9
+Date: Mon, 13 Dec 2021 22:04:03 +0000
+Message-ID: <150602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150580#pullrequestreview-830789659
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150602
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #150573.
 
-I wonder how the other rolling distros are handling this
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150602
+base-commit: 7d5ec2a2b4e19f584589ed2335b52e3fbf8f1aa1
