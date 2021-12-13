@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signald: reduce closure size by switching to a custom JRE bundle
-Date: Mon, 13 Dec 2021 00:26:04 +0000
-Message-ID: <150493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signald: reduce closure size by switching to a custom JRE bundle
+Date: Mon, 13 Dec 2021 00:26:05 +0000
+Message-ID: <150493.patch.7863012e6ccf@nixpkgs.nixlore.dev>
+In-Reply-To: <150493@nixpkgs.nixlore.dev>
+References: <150493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150493/commits/7863012e6ccf49b51f48cc6228a89115a7b6a98c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 This effectively reduces the size of the runtime closure by ~79%:
 
@@ -25,29 +24,61 @@ versions don't support a "traditional" JRE anymore, but it's possible to
 create dedicated runtime environments using `jlink`[1].
 
 [1] https://medium.com/azulsystems/using-jlink-to-build-java-runtimes-for-non-modular-applications-9568c5e70ef4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150493
-base-commit: 856672f2ce37f47b69c31c448fb6e30f39761e66
+ .../instant-messengers/signald/default.nix    | 24 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signald/default.nix b/pkgs/applications/networking/instant-messengers/signald/default.nix
+index e75c2357b28b..bca5bf047616 100644
+--- a/pkgs/applications/networking/instant-messengers/signald/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signald/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, fetchFromGitLab, jdk17_headless, coreutils, gradle_6, git, perl
+-, makeWrapper, fetchpatch
++, makeWrapper, fetchpatch, jre_minimal
+ }:
+ 
+ let
+@@ -18,6 +18,24 @@ let
+     sha256 = "sha256-504je6hKciUGelVCGZjxGjHi1qZQaovagXD5PBQP+mM=";
+   };
+ 
++  jre' = jre_minimal.override {
++    jdk = jdk17_headless;
++    modules = [
++      "java.base"
++      "java.management"
++      "java.naming"
++      "java.sql"
++      "java.xml"
++      "jdk.crypto.ec"
++      "jdk.httpserver"
++
++      # for java/beans/PropertyChangeEvent
++      "java.desktop"
++      # for sun/misc/Unsafe
++      "jdk.unsupported"
++    ];
++  };
++
+   buildConfigJar = fetchurl {
+     url = "https://dl.bintray.com/mfuerstenau/maven/gradle/plugin/de/fuerstenau/BuildConfigPlugin/1.1.8/BuildConfigPlugin-1.1.8.jar";
+     sha256 = "0y1f42y7ilm3ykgnm6s3ks54d71n8lsy5649xgd9ahv28lj05x9f";
+@@ -82,7 +100,7 @@ in stdenv.mkDerivation rec {
+     tar xvf ./build/distributions/signald.tar --strip-components=1 --directory $out/
+     wrapProgram $out/bin/signald \
+       --prefix PATH : ${lib.makeBinPath [ coreutils ]} \
+-      --set JAVA_HOME "${jdk17_headless}"
++      --set JAVA_HOME "${jre'}"
+ 
+     runHook postInstall
+   '';
+@@ -100,7 +118,7 @@ in stdenv.mkDerivation rec {
+     '';
+     homepage = "https://signald.org";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ expipiplus1 ];
++    maintainers = with maintainers; [ expipiplus1 ma27 ];
+     platforms = [ "x86_64-linux" "aarch64-linux" ];
+   };
+ }
