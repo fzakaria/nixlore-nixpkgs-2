@@ -1,63 +1,52 @@
-From: "evrim" <evrim@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openraPackages.engines.bleed fails to compile, install
-Date: Mon, 13 Dec 2021 16:02:02 +0000
-Message-ID: <150556@nixpkgs.nixlore.dev>
+Subject: Firefox on wayland fails to render ui popups
+Date: Mon, 13 Dec 2021 16:02:56 +0000
+Message-ID: <150557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150556
-X-GitHub-Login: evrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150557
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
+Permission popups doesn't show up when Firefox is using Wayland backend on Sway
 
-Not my computer this time but *me panics* when openra fails elp! =:*
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. GDK_BACKEND=wayland firefox https://addons.mozilla.org/en-US/firefox/addon/screenshot-go
+2. Click on "Add to Firefox"
+3. Popup does not appear but is requested
 
-```
-$ nix-env -iA nixos.openraPackages.engines.bleed
-installing 'openra-bleed-8ee1102'
-this derivation will be built:
-  /nix/store/wrxywjw3nmifcvv0m5qkdzaax9gbv6g4-openra-bleed-8ee1102.drv
-these 6 paths will be fetched (103.49 MiB download, 374.43 MiB unpacked):
-  /nix/store/1l9hyggdfgdqs2bfn059pqq2fwvl3zjq-StyleCop.MSBuild-4.7.49.0
-  /nix/store/2f3hijxy1h9y5n94414brfd0x2m59gg4-source
-  /nix/store/35saysilknl88pak8777pwr90h479hlb-Newtonsoft.Json-11.0.2
-  /nix/store/dmc4i9yjfz1wpwavw67fyzih7xw02bbv-NUnit.Console-3.0.1
-  /nix/store/s2z1wjy9y839ip2fv9p0vrn4p951r7f0-mono-6.12.0.122
-  /nix/store/xvffhn5z01gkl9gsgh3v9lsaf6ljg1v7-dotnetbuildhelpers
-copying path '/nix/store/2f3hijxy1h9y5n94414brfd0x2m59gg4-source' from 'https://cache.nixos.org'...
-copying path '/nix/store/s2z1wjy9y839ip2fv9p0vrn4p951r7f0-mono-6.12.0.122' from 'https://cache.nixos.org'...
-copying path '/nix/store/dmc4i9yjfz1wpwavw67fyzih7xw02bbv-NUnit.Console-3.0.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/1l9hyggdfgdqs2bfn059pqq2fwvl3zjq-StyleCop.MSBuild-4.7.49.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/xvffhn5z01gkl9gsgh3v9lsaf6ljg1v7-dotnetbuildhelpers' from 'https://cache.nixos.org'...
-copying path '/nix/store/35saysilknl88pak8777pwr90h479hlb-Newtonsoft.Json-11.0.2' from 'https://cache.nixos.org'...
-building '/nix/store/wrxywjw3nmifcvv0m5qkdzaax9gbv6g4-openra-bleed-8ee1102.drv'...
-unpacking sources
-unpacking source archive /nix/store/2f3hijxy1h9y5n94414brfd0x2m59gg4-source
-source root is source
-patching sources
-sed: can't read ./configure-system-libraries.sh: No such file or directory
-error: builder for '/nix/store/wrxywjw3nmifcvv0m5qkdzaax9gbv6g4-openra-bleed-8ee1102.drv' failed with exit code 2;
-       last 5 log lines:
-       > unpacking sources
-       > unpacking source archive /nix/store/2f3hijxy1h9y5n94414brfd0x2m59gg4-source
-       > source root is source
-       > patching sources
-       > sed: can't read ./configure-system-libraries.sh: No such file or directory
-       For full logs, run 'nix log /nix/store/wrxywjw3nmifcvv0m5qkdzaax9gbv6g4-openra-bleed-8ee1102.drv'.
-```
+### Expected behavior
+Popup should appear
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/757752/145845438-94430ea7-9c9e-43d3-9dce-bf3e8344c612.png)
+
+### Additional context
+Popup shows up when runnign Firefox with `GDK_BACKEND=x11 firefox`.
+
+- Firefox v. 95
+- Sway v. 1.6.1
 
 ### Notify maintainers
-@nek0 @SFrijters 
+@eelco @lovesegfault @hexa
 
 ### Metadata
-```
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 5.15.7, NixOS, 22.05 (Quokka)`
- - version: `nix-env (Nix) 2.5.0pre20211206_d1aaa7e`
- - channels(root): `"nixos-22.05pre338075.e675946ecde"`
+ - host os: `Linux 5.10.81, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `"nixos-21.11.334247.573095944e7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150556
+GitHub: https://github.com/NixOS/nixpkgs/issues/150557
