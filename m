@@ -1,19 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nuxeh" <nuxeh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] url-bot-rs: init at 0.3.1; nixos/url-bot-rs: init
-Date: Mon, 13 Dec 2021 18:47:30 +0000
-Message-ID: <105315.c992766434@nixpkgs.nixlore.dev>
+Date: Mon, 13 Dec 2021 19:00:52 +0000
+Message-ID: <105315.c992776133@nixpkgs.nixlore.dev>
 In-Reply-To: <105315@nixpkgs.nixlore.dev>
 References: <105315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105315#issuecomment-992766434
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105315#issuecomment-992776133
+X-GitHub-Login: nuxeh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://github.com/mweinelt/nixpkgs/pull/4#issuecomment-992758565
+@mweinelt i'm sure i have come across it many times, although the only one i can think of off the top of my head is nginx, for example. However I'm sure all of the cases I have seen are "old school" nix modules.
 
-> The key thing it addresses, however, which I do think is essential (at least for my uses), is the facility to specify connections to multiple servers. As a service this is essential for anything more than a simple single irc network deployment.
+Since url-bot-rs natively supports multiple connections with the same binary, it seems wasteful to spawn multiple copies, also in containers, to me.
 
-Is there a good example of a module that supports multiple instances? From what I remember people always just went with NixOS containers to side-step this issue.
+However, another way to sidestep this would be for url-bot-rs to accept a single config containing multiple networks, in a future release. I'd be quite happy to do that, it seems like a simpler option overall, and it would be better to get this merged sooner rather than later!
