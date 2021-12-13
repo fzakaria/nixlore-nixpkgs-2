@@ -1,95 +1,103 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] tsm-client: update URL structure
-Date: Mon, 13 Dec 2021 19:09:40 +0000
-Message-ID: <150591.patch.02dfeba7080d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] tsm-client: 8.1.8.0 -> 8.1.13.0
+Date: Mon, 13 Dec 2021 19:09:41 +0000
+Message-ID: <150591.patch.9a2bdc5c7aa2@nixpkgs.nixlore.dev>
 In-Reply-To: <150591@nixpkgs.nixlore.dev>
 References: <150591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150591/commits/02dfeba7080d0f487659861858435969c272c2ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150591/commits/9a2bdc5c7aa29470b6725a8e6458cb15be729200
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IBM has changed the URL structures of their support web pages.
-The commit at hand updates most URLs and
-in particular the package update instructions
-so they follow the new structure.
-It also calculates the source download URL from the
-version number, so package updates no longer have to
-update the URL in addition to the version string.
+tsm-client now links against openssl;
+patchelf complains without it.
 
-cherry-picked from https://github.com/NixOS/nixpkgs/pull/138386
+Links to IBM's "Authorized Program Analysis Report"s
+(something like release notes),
+to READMEs, and to Security Bulletins,
+for all updates between 8.1.8.0 and 8.1.13.0:
+
+* 8.1.9.x
+  * APARs: https://www.ibm.com/support/pages/node/1077159
+  * READMEs: https://www.ibm.com/support/pages/node/1108473
+  * https://www.ibm.com/support/pages/node/1107261 (CVE-2018-2025)
+  * https://www.ibm.com/support/pages/node/1107777 (CVE-2019-4406)
+
+* 8.1.10.x
+  * APARs: https://www.ibm.com/support/pages/node/6223098
+  * READMEs: https://www.ibm.com/support/pages/node/6223388
+  * https://www.ibm.com/support/pages/node/6221448 (CVE-2020-4494, CVE-2020-4406)
+  * https://www.ibm.com/support/pages/node/6245356 (CVE-2020-2654)
+  * https://www.ibm.com/support/pages/node/6245366 (CVE-2015-4000)
+
+* 8.1.11.x
+  * APARs: https://www.ibm.com/support/pages/node/6367203
+  * READMEs: https://www.ibm.com/support/pages/node/6367205
+  * https://www.ibm.com/support/pages/node/6371646
+  * https://www.ibm.com/support/pages/node/6371650
+  * https://www.ibm.com/support/pages/node/6371652
+
+* 8.1.12.x
+  * APARs: https://www.ibm.com/support/pages/node/6429561
+  * READMEs: https://www.ibm.com/support/pages/node/6443671
+  * https://www.ibm.com/support/pages/node/6445503 (CVE-2021-20532)
+  * https://www.ibm.com/support/pages/node/6445497 (CVE-2021-29672, CVE-2021-20546)
+  * https://www.ibm.com/support/pages/node/6445489 (CVE-2020-1971, CVE-2021-23840, CVE-2021-23841)
+  * https://www.ibm.com/support/pages/node/6445483 (CVE-2020-27221, CVE-2020-14782)
+
+* 8.1.13.x
+  * APARs: https://www.ibm.com/support/pages/node/6524936
+  * READMEs: https://www.ibm.com/support/pages/node/6524938
+  * https://www.ibm.com/support/pages/node/6524706 (CVE-2021-39048)
+  * https://www.ibm.com/support/pages/node/6524712 (CVE-2021-3712, CVE-2021-3711)
+
+cherry-picked/adapted from https://github.com/NixOS/nixpkgs/pull/138386
 ---
- pkgs/tools/backup/tsm-client/default.nix | 32 ++++++++++++++++--------
- 1 file changed, 22 insertions(+), 10 deletions(-)
+ pkgs/tools/backup/tsm-client/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/backup/tsm-client/default.nix b/pkgs/tools/backup/tsm-client/default.nix
-index c432d47becde..3de018d59b90 100644
+index 3de018d59b90..f5dee04c9730 100644
 --- a/pkgs/tools/backup/tsm-client/default.nix
 +++ b/pkgs/tools/backup/tsm-client/default.nix
-@@ -18,7 +18,7 @@
- 
- # For an explanation of optional packages
- # (features provided by them, version limits), see
--# https://www-01.ibm.com/support/docview.wss?uid=swg21052223#Version%208.1
-+# https://www.ibm.com/support/pages/node/660813#Version%208.1
- 
- 
- # IBM Tivoli Storage Manager Client uses a system-wide
-@@ -40,21 +40,25 @@
+@@ -4,6 +4,7 @@
+ , buildEnv
+ , fetchurl
+ , makeWrapper
++, openssl
+ , procps
+ , zlib
+ # optional packages that enable certain features
+@@ -40,7 +41,7 @@
  # point to this derivations `/dsmi_dir` directory symlink.
  # Other environment variables might be necessary,
  # depending on local configuration or usage; see:
--# https://www.ibm.com/support/knowledgecenter/en/SSEQVQ_8.1.8/client/c_cfg_sapiunix.html
-+# https://www.ibm.com/docs/en/spectrum-protect/8.1.8?topic=solaris-set-api-environment-variables
+-# https://www.ibm.com/docs/en/spectrum-protect/8.1.8?topic=solaris-set-api-environment-variables
++# https://www.ibm.com/docs/en/spectrum-protect/8.1.13?topic=solaris-set-api-environment-variables
  
  
--# The newest version of TSM client should be discoverable
--# by going the the `downloadPage` (see `meta` below),
--# there to "Client Latest Downloads",
--# "IBM Spectrum Protect Client Downloads and READMEs",
--# then to "Linux x86_64 Ubuntu client" (as of 2019-07-15).
-+# The newest version of TSM client should be discoverable by
-+# going to the `downloadPage` (see `meta` below), then
-+# * find section "Client Service Release",
-+# * pick the latest version and follow the link
-+#   "IBM Spectrum Protect Client .. Downloads and READMEs"
-+# * in the table at the page's bottom, follow the
-+#   "HTTPS" link of the "Linux x86_64 Ubuntu client"
-+# * in the directory listing, pick the big `.tar` file
-+# (as of 2021-12-13)
+ # The newest version of TSM client should be discoverable by
+@@ -88,10 +89,10 @@ let
  
- 
- let
- 
-   meta = {
--    homepage = "https://www.ibm.com/us-en/marketplace/data-protection-and-recovery";
--    downloadPage = "https://www-01.ibm.com/support/docview.wss?uid=swg21239415";
-+    homepage = "https://www.ibm.com/products/data-protection-and-recovery";
-+    downloadPage = "https://www.ibm.com/support/pages/ibm-spectrum-protect-downloads-latest-fix-packs-and-interim-fixes";
-     platforms = [ "x86_64-linux" ];
-     license = lib.licenses.unfree;
-     maintainers = [ lib.maintainers.yarny ];
-@@ -74,11 +78,19 @@ let
-     '';
-   };
- 
-+  mkSrcUrl = version:
-+    let
-+      major = lib.versions.major version;
-+      minor = lib.versions.minor version;
-+      patch = lib.versions.patch version;
-+    in
-+      "https://public.dhe.ibm.com/storage/tivoli-storage-management/maintenance/client/v${major}r${minor}/Linux/LinuxX86_DEB/BA/v${major}${minor}${patch}/${version}-TIV-TSMBAC-LinuxX86_DEB.tar";
-+
    unwrapped = stdenv.mkDerivation rec {
      name = "tsm-client-${version}-unwrapped";
-     version = "8.1.8.0";
+-    version = "8.1.8.0";
++    version = "8.1.13.0";
      src = fetchurl {
--      url = "ftp://public.dhe.ibm.com/storage/tivoli-storage-management/maintenance/client/v8r1/Linux/LinuxX86_DEB/BA/v818/${version}-TIV-TSMBAC-LinuxX86_DEB.tar";
-+      url = mkSrcUrl version;
-       sha256 = "0c1d0jm0i7qjd314nhj2vj8fs7sncm1x2n4d6dg4049jniyvjhpk";
+       url = mkSrcUrl version;
+-      sha256 = "0c1d0jm0i7qjd314nhj2vj8fs7sncm1x2n4d6dg4049jniyvjhpk";
++      sha256 = "0fy9c224g6rkrgd6ls01vs30bk9j9mlhf2x6akd11r7h8bib19zn";
      };
      inherit meta;
+ 
+@@ -99,6 +100,7 @@ let
+       autoPatchelfHook
+     ];
+     buildInputs = [
++      openssl
+       stdenv.cc.cc
+       zlib
+     ];
