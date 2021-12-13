@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: new option unsafeDisableVersionCheck
-Date: Mon, 13 Dec 2021 19:20:46 +0000
-Message-ID: <150580.c992793044@nixpkgs.nixlore.dev>
-In-Reply-To: <150580@nixpkgs.nixlore.dev>
-References: <150580@nixpkgs.nixlore.dev>
+Subject: Re: emacsPackages.elpy won't build
+Date: Mon, 13 Dec 2021 19:29:28 +0000
+Message-ID: <150568.c992799975@nixpkgs.nixlore.dev>
+In-Reply-To: <150568@nixpkgs.nixlore.dev>
+References: <150568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150580#issuecomment-992793044
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150568#issuecomment-992799975
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, not concerned with zfs at all
+I'll try to update the set,
