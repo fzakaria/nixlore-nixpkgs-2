@@ -1,37 +1,22 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sacc: 1.04 -> 1.05
-Date: Mon, 13 Dec 2021 13:10:51 +0000
-Message-ID: <150531.patch.f13eb927bb50@nixpkgs.nixlore.dev>
-In-Reply-To: <150531@nixpkgs.nixlore.dev>
-References: <150531@nixpkgs.nixlore.dev>
+Subject: aarch64 build blocking release-channel for x86 users
+Date: Mon, 13 Dec 2021 13:17:11 +0000
+Message-ID: <150532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150531/commits/f13eb927bb50488a3214391408319545e517ce3c
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150532
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/gopher/sacc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/networking/gopher/sacc/default.nix b/pkgs/applications/networking/gopher/sacc/default.nix
-index 64f58daec765..5252fe59c098 100644
---- a/pkgs/applications/networking/gopher/sacc/default.nix
-+++ b/pkgs/applications/networking/gopher/sacc/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sacc";
--  version = "1.04";
-+  version = "1.05";
- 
-   src = fetchurl {
--    url = "ftp://bitreich.org/releases/sacc/sacc-${version}.tgz";
--    sha512 = "1rjxs77a5k2mgpwr2ln1czn64fmss9yw59g0k60r25c2ny2la6ddfcl5zclawcikk346na6m96jrfwssmka0axr2spwpl61wm0lijnk";
-+    url = "ftp://bitreich.org/releases/sacc/sacc-${version}.tar.gz";
-+    sha512 = "080vpacipdis396lrw3fxc1z7h2d0njm2zi63kvlk0n2m1disv97c968zx8dp76kfw1s03nvvr6v3vnpfkkywiz1idjc92s5rgcbsk1";
-   };
- 
-   inherit patches;
+As can be seen on https://status.nixos.org/ the channel `release-21.11` has been blocked by build failures for quite a few days now.
+The culprit is (most of the time) firefox for aarch64.
+While it is reasonable to have single release-channel that keeps aarch64 and x86 in sync, this channel currently also serves as the x86-only channel and thus x86 users are affected by failing aarch64 builds.
+This is especially unfortunate with some important security updates pending (*cough* log4j).
+Given that we have `nixos-21.11-aarch64` we should probably also add `nixos-21.11-x86` and update documentation to advise for usage of the platform specific channel unless one has an heterogeneous system landscape and requires both channels to be in sync (as delivered by `nixos-21.11`).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150532
