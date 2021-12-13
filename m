@@ -1,48 +1,31 @@
 From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] sqliteman: specify use of qscintilla-qt4
-Date: Mon, 13 Dec 2021 20:44:17 +0000
-Message-ID: <150595.patch.693a0e84b213@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] qgis: update QSCI_SIP_DIR location
+Date: Mon, 13 Dec 2021 20:44:18 +0000
+Message-ID: <150595.patch.2cdbb565adbe@nixpkgs.nixlore.dev>
 In-Reply-To: <150595@nixpkgs.nixlore.dev>
 References: <150595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595/commits/693a0e84b2135cd55f760da9c5da68941b40732b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595/commits/2cdbb565adbed90914eb2ea417b834837af10378
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/sqliteman/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/gis/qgis/unwrapped.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/sqliteman/default.nix b/pkgs/applications/misc/sqliteman/default.nix
-index a0ddf8db053e..556c635e60b4 100644
---- a/pkgs/applications/misc/sqliteman/default.nix
-+++ b/pkgs/applications/misc/sqliteman/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, qt4, qscintilla }:
-+{ lib, stdenv, fetchFromGitHub, cmake, qt4, qscintilla-qt4 }:
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 0ec81c785b4b..14bafb6c51bc 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -114,7 +114,7 @@ in mkDerivation rec {
+   cmakeFlags = [
+     "-DCMAKE_SKIP_BUILD_RPATH=OFF"
+     "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/${python3Packages.python.sitePackages}/PyQt5/bindings"
+-    "-DQSCI_SIP_DIR=${python3Packages.qscintilla-qt5}/share/sip/PyQt5"
++    "-DQSCI_SIP_DIR=${python3Packages.qscintilla-qt5}/${python3Packages.python.sitePackages}/PyQt5/bindings"
+   ] ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
+     ++ lib.optional withGrass "-DGRASS_PREFIX7=${grass}/${grass.name}";
  
- stdenv.mkDerivation rec {
-   pname = "sqliteman";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ qt4 qscintilla ];
-+  buildInputs = [ qt4 qscintilla-qt4 ];
- 
-   prePatch = ''
-     sed -i 's,m_file(0),m_file(QString()),' Sqliteman/sqliteman/main.cpp
-@@ -20,8 +20,8 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = ''
-     cd Sqliteman
--    sed -i 's,/usr/include/Qsci,${qscintilla}/include/Qsci,' cmake/modules/FindQScintilla.cmake
--    sed -i 's,PATHS ''${QT_LIBRARY_DIR},PATHS ${qscintilla}/libs,' cmake/modules/FindQScintilla.cmake
-+    sed -i 's,/usr/include/Qsci,${qscintilla-qt4}/include/Qsci,' cmake/modules/FindQScintilla.cmake
-+    sed -i 's,PATHS ''${QT_LIBRARY_DIR},PATHS ${qscintilla-qt4}/libs,' cmake/modules/FindQScintilla.cmake
-   '';
- 
-   meta = with lib; {
