@@ -1,41 +1,46 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] xkblayout-state: switch to fetchFromGitHub
-Date: Mon, 13 Dec 2021 14:39:58 +0000
-Message-ID: <150542.patch.479626a218a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] qtbitcointrader: switch to fetchFromGitHub
+Date: Mon, 13 Dec 2021 14:39:59 +0000
+Message-ID: <150542.patch.b534bcf08ead@nixpkgs.nixlore.dev>
 In-Reply-To: <150542@nixpkgs.nixlore.dev>
 References: <150542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/479626a218a17eb17335dece50706bfde9899b60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150542/commits/b534bcf08ead127bba0cdb604417e1d19ff9ba3d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/xkblayout-state/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../misc/qtbitcointrader/default.nix            | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/misc/xkblayout-state/default.nix b/pkgs/applications/misc/xkblayout-state/default.nix
-index 4d1dd54bba6c..70543b5fa186 100644
---- a/pkgs/applications/misc/xkblayout-state/default.nix
-+++ b/pkgs/applications/misc/xkblayout-state/default.nix
-@@ -1,12 +1,14 @@
--{ lib, stdenv, fetchurl, qt4 }:
-+{ lib, stdenv, fetchFromGitHub, qt4 }:
+diff --git a/pkgs/applications/misc/qtbitcointrader/default.nix b/pkgs/applications/misc/qtbitcointrader/default.nix
+index 1bdcd6ea8a6f..d158c111c87f 100644
+--- a/pkgs/applications/misc/qtbitcointrader/default.nix
++++ b/pkgs/applications/misc/qtbitcointrader/default.nix
+@@ -1,15 +1,14 @@
+-{ lib, fetchzip, qt5, mkDerivation }:
++{ lib, fetchFromGitHub, qt5, mkDerivation }:
  
- stdenv.mkDerivation rec {
-   pname = "xkblayout-state";
-   version = "1b";
+-let
+-  version = "1.40.43";
+-in
+-mkDerivation {
++mkDerivation rec {
+   pname = "qtbitcointrader";
+-  inherit version;
++  version = "1.40.43";
  
--  src = fetchurl {
--    url = "https://github.com/nonpop/${pname}/archive/v${version}.tar.gz";
--    sha256 = "1m1nnplrdb2mclhj0881wf78ckvdnyk24g4k4p5s5gpd96cxxwnx";
+-  src = fetchzip {
+-    url = "https://github.com/JulyIGHOR/QtBitcoinTrader/archive/v${version}.tar.gz";
+-    sha256 = "07xbsi78cykpyxidp1bw5ahmymdrs2afg7b0lla7dfhagz18lzxv";
 +  src = fetchFromGitHub {
-+    owner = "nonpop";
-+    repo = "xkblayout-state";
++    owner = "JulyIGHOR";
++    repo = "QtBitcoinTrader";
 +    rev = "v${version}";
-+    sha256 = "sha256-diorqwDEBdzcBteKvhRisQaY3bx5seaOaWSaPwBkWDo=";
++    sha256 = "sha256-u3+Kwn8KunYUpWCd55TQuVVfoSp8hdti93d6hk7Uqx8=";
    };
  
-   buildInputs = [ qt4 ];
+   buildInputs = [ qt5.qtbase qt5.qtmultimedia qt5.qtscript ];
