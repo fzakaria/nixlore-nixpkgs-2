@@ -1,19 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nginxMainline: enable ktls support
-Date: Sat, 11 Dec 2021 11:20:28 +0000
-Message-ID: <147027.r829523875@nixpkgs.nixlore.dev>
-In-Reply-To: <147027@nixpkgs.nixlore.dev>
-References: <147027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python.pkgs.protobuf: Fix cpp backend
+Date: Mon, 13 Dec 2021 20:46:22 +0000
+Message-ID: <147016.rc768108671@nixpkgs.nixlore.dev>
+In-Reply-To: <147016.rc764443105@nixpkgs.nixlore.dev>
+References: <147016@nixpkgs.nixlore.dev> <147016.rc764443105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147027#pullrequestreview-829523875
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147016#discussion_r768108671
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
+> @@ -42,27 +40,12 @@ buildPythonPackage {
+> [...]
+> -    cp -v $(find build -name "_message*") $out/${python.sitePackages}/google/protobuf/pyext
+> -  '';
+> +  pythonImportsCheck = lib.optionals (lib.versionAtLeast protobuf.version "2.6.0") [
+> +    "google.protobuf.internal._api_implementation" # Verify that --cpp_implementation worked
+> +  ];
+>  
+>    meta = with lib; {
+>      description = "Protocol Buffers are Google's data interchange format";
 
-The diff LGTM, but I haven't done any real testing, so I'll not merge this right now. If anyone else does that testing, feel free to merge.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+Done
