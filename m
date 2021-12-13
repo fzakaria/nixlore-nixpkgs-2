@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RealityAnomaly" <RealityAnomaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.orjson: 3.6.4 -> 3.6.5
-Date: Mon, 13 Dec 2021 08:38:57 +0000
-Message-ID: <148912.c992229650@nixpkgs.nixlore.dev>
-In-Reply-To: <148912@nixpkgs.nixlore.dev>
-References: <148912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sgx-psw: init package and module
+Date: Mon, 13 Dec 2021 11:08:00 +0000
+Message-ID: <148593.r830093314@nixpkgs.nixlore.dev>
+In-Reply-To: <148593@nixpkgs.nixlore.dev>
+References: <148593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148912#issuecomment-992229650
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148593#pullrequestreview-830093314
+X-GitHub-Login: RealityAnomaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/659
+Reviewed-by: RealityAnomaly <RealityAnomaly@users.noreply.github.com>
