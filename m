@@ -1,39 +1,23 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sssd: link NixOS module tests
-Date: Mon, 13 Dec 2021 08:12:32 +0000
-Message-ID: <150508.patch.434985c90bbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sssd: 2.6.0 -> 2.6.1, fix broken build
+Date: Mon, 13 Dec 2021 08:17:54 +0000
+Message-ID: <150508.c992213857@nixpkgs.nixlore.dev>
 In-Reply-To: <150508@nixpkgs.nixlore.dev>
 References: <150508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150508/commits/434985c90bbf68fe2c1a4e52734e08802a63a148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150508#issuecomment-992213857
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/sssd/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/150508
 
-diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-index add04a86f2a4..d0ff53fb96b9 100644
---- a/pkgs/os-specific/linux/sssd/default.nix
-+++ b/pkgs/os-specific/linux/sssd/default.nix
-@@ -5,6 +5,7 @@
-   libuuid, systemd, nspr, check, cmocka, uid_wrapper, p11-kit,
-   nss_wrapper, ncurses, Po4a, http-parser, jansson,
-   docbook_xsl, docbook_xml_dtd_44,
-+  nixosTests,
-   withSudo ? false }:
- 
- let
-@@ -87,6 +88,8 @@ stdenv.mkDerivation rec {
-     find "$out" -depth -type d -exec rmdir --ignore-fail-on-non-empty {} \;
-   '';
- 
-+  passthru.tests = { inherit (nixosTests) sssd sssd-ldap; };
-+
-   meta = with lib; {
-     description = "System Security Services Daemon";
-     homepage = "https://sssd.io/";
+2 packages built:
+autofs5 sssd
+```
+
+Also relevant to the removal of python2: https://github.com/NixOS/nixpkgs/issues/148779
