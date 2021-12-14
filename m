@@ -1,15 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cura: 4.10.0 -> 4.12.1, cura_stable: fix
-Date: Tue, 14 Dec 2021 15:25:22 +0000
-Message-ID: <150544.c993655565@nixpkgs.nixlore.dev>
-In-Reply-To: <150544@nixpkgs.nixlore.dev>
-References: <150544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sssd: 2.6.0 -> 2.6.1, fix broken build
+Date: Tue, 14 Dec 2021 15:30:48 +0000
+Message-ID: <150508.r831667106@nixpkgs.nixlore.dev>
+In-Reply-To: <150508@nixpkgs.nixlore.dev>
+References: <150508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150544#issuecomment-993655565
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150508#pullrequestreview-831667106
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gebner thanks for noting. Should be fixed now.
+Approved.
+
+LGTM. Thanks!
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
