@@ -1,45 +1,37 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "Ulli Kehrle" <ulli@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/snapserver: fix listenAddress configuration flags
-Date: Tue, 14 Dec 2021 18:11:46 +0000
-Message-ID: <150743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/snapserver: fix listenAddress configuration flags
+Date: Tue, 14 Dec 2021 18:11:47 +0000
+Message-ID: <150743.patch.ba44174efb26@nixpkgs.nixlore.dev>
+In-Reply-To: <150743@nixpkgs.nixlore.dev>
+References: <150743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150743/commits/ba44174efb263244a456bbb7084cb223efc366cb
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The command line arguments the nixos module uses were incorrect and hence the configuration options `services.snapserver.http.listenAddress` and `services.snapserver.tcp.listenAddress` had no effect. The upstream default "0.0.0.0" was always used.
-
-See https://github.com/badaix/snapcast/blob/master/server/snapserver.cpp#L84 for the implementation of the command line flags, they are not documented.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-**Maintainer Highlight**: @tobim
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150743
-base-commit: fc58c3761e9b9b3aee635bb2894bab97aa1b6ff6
+ nixos/modules/services/audio/snapserver.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
+index d3e97719f357..b82aca3976f0 100644
+--- a/nixos/modules/services/audio/snapserver.nix
++++ b/nixos/modules/services/audio/snapserver.nix
+@@ -54,12 +54,12 @@ let
+     # tcp json rpc
+     ++ [ "--tcp.enabled ${toString cfg.tcp.enable}" ]
+     ++ optionals cfg.tcp.enable [
+-      "--tcp.address ${cfg.tcp.listenAddress}"
++      "--tcp.bind_to_address ${cfg.tcp.listenAddress}"
+       "--tcp.port ${toString cfg.tcp.port}" ]
+      # http json rpc
+     ++ [ "--http.enabled ${toString cfg.http.enable}" ]
+     ++ optionals cfg.http.enable [
+-      "--http.address ${cfg.http.listenAddress}"
++      "--http.bind_to_address ${cfg.http.listenAddress}"
+       "--http.port ${toString cfg.http.port}"
+     ] ++ optional (cfg.http.docRoot != null) "--http.doc_root \"${toString cfg.http.docRoot}\"");
+ 
