@@ -1,30 +1,39 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 109: calibre-5.31.1: 1 advisory [7.5]
-Date: Tue, 14 Dec 2021 13:53:30 +0000
-Message-ID: <150679@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 109: discourse-2.7.9: 3 advisories [5.3]
+Date: Tue, 14 Dec 2021 13:53:33 +0000
+Message-ID: <150680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150680
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=calibre&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=calibre+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=discourse&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=discourse+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-44686](https://nvd.nist.gov/vuln/detail/CVE-2021-44686) CVSSv3=7.5 (nixos-21.11)
+* [ ] [CVE-2021-43794](https://nvd.nist.gov/vuln/detail/CVE-2021-43794) CVSSv3=5.3 (nixos-21.05)
+* [ ] [CVE-2021-43792](https://nvd.nist.gov/vuln/detail/CVE-2021-43792) CVSSv3=4.3 (nixos-21.05)
+* [ ] [CVE-2021-43793](https://nvd.nist.gov/vuln/detail/CVE-2021-43793) CVSSv3=4.3 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-44686
+### CVE-2021-43794
 
-calibre before 5.32.0 contains a regular expression that is vulnerable to ReDoS (Regular Expression Denial of Service) in html_preprocess_rules in ebooks/conversion/preprocess.py.
+Discourse is an open source discussion platform. In affected versions an attacker can poison the cache for anonymous (i.e. not logged in) users, such that the users are shown a JSON blob instead of the HTML page. This can lead to a partial denial-of-service. This issue is patched in the latest stable, beta and tests-passed versions of Discourse.
+
+### CVE-2021-43792
+
+Discourse is an open source discussion platform. In affected versions a vulnerability affects users of tag groups who use the "Tags are visible only to the following groups" feature. A tag group may only allow a certain group (e.g. staff) to view certain tags. Users who were tracking or watching the tags via /preferences/tags, then have their staff status revoked will still see notifications related to the tag, but will not see the tag on each topic. This issue has been patched in stable version 2.7.11. Users are advised to upgrade as soon as possible.
+
+### CVE-2021-43793
+
+Discourse is an open source discussion platform. In affected versions a vulnerability in the Polls feature allowed users to vote multiple times in a single-option poll. The problem is patched in the latest tests-passed, beta and stable versions of Discourse
 
 -----
-Scanned versions: nixos-21.11: 573095944e7.
+Scanned versions: nixos-21.05: 3b422991781.
 
-Cc @AndersonTorres
-Cc @pSub
+Cc @talyz
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150679
+GitHub: https://github.com/NixOS/nixpkgs/issues/150680
