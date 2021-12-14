@@ -1,19 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] element-*: 1.9.2 -> 1.9.7
-Date: Tue, 14 Dec 2021 21:05:39 +0000
-Message-ID: <150589.c994008269@nixpkgs.nixlore.dev>
-In-Reply-To: <150589@nixpkgs.nixlore.dev>
-References: <150589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] emacsPackages.orgPackages: deprecated
+Date: Tue, 14 Dec 2021 21:05:52 +0000
+Message-ID: <150608.merged.1639515952@nixpkgs.nixlore.dev>
+In-Reply-To: <150608@nixpkgs.nixlore.dev>
+References: <150608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150589#issuecomment-994008269
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150608
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 150589` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- element-desktop
+Merged into release-21.11 as 1eee62bbdaf2ed1212c9d49d42b07acd06714672.
