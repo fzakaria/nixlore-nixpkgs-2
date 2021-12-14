@@ -1,76 +1,42 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] ocamlPackages.tls*: 0.14.1 -> 0.15.2
-Date: Tue, 14 Dec 2021 14:07:42 +0000
-Message-ID: <150712.patch.315a631fe5ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] jackline: unstable-2021-08-10 -> unstable-2021-12-28
+Date: Tue, 14 Dec 2021 14:07:43 +0000
+Message-ID: <150712.patch.520efa4e254e@nixpkgs.nixlore.dev>
 In-Reply-To: <150712@nixpkgs.nixlore.dev>
 References: <150712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150712/commits/315a631fe5eabe1053978fe50c8eb3bd44ecb7b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150712/commits/520efa4e254e17276937918d6394033739c79702
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mirleft/ocaml-tls/releases/tag/v0.15.0
-https://github.com/mirleft/ocaml-tls/releases/tag/v0.15.1
-https://github.com/mirleft/ocaml-tls/releases/tag/v0.15.2
 ---
- pkgs/development/ocaml-modules/tls/async.nix   |  3 +--
- pkgs/development/ocaml-modules/tls/default.nix | 10 ++++++----
- 2 files changed, 7 insertions(+), 6 deletions(-)
+ .../networking/instant-messengers/jackline/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/tls/async.nix b/pkgs/development/ocaml-modules/tls/async.nix
-index 0215ac180882..ceac7a7c0749 100644
---- a/pkgs/development/ocaml-modules/tls/async.nix
-+++ b/pkgs/development/ocaml-modules/tls/async.nix
-@@ -1,4 +1,4 @@
--{ lib, buildDunePackage, tls, async, cstruct-async, core, cstruct, mirage-crypto-rng-async, async_find }:
-+{ lib, buildDunePackage, tls, async, cstruct-async, core, cstruct, mirage-crypto-rng-async }:
+diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
+index 3bd1564af2a7..3c43d715c01f 100644
+--- a/pkgs/applications/networking/instant-messengers/jackline/default.nix
++++ b/pkgs/applications/networking/instant-messengers/jackline/default.nix
+@@ -4,7 +4,7 @@ with ocamlPackages;
  
  buildDunePackage rec {
-   pname = "tls-async";
-@@ -12,7 +12,6 @@ buildDunePackage rec {
- 
-   propagatedBuildInputs = [
-     async
--    async_find
-     core
-     cstruct
-     cstruct-async
-diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
-index e5c9b7b54b1c..81f0a176bfc9 100644
---- a/pkgs/development/ocaml-modules/tls/default.nix
-+++ b/pkgs/development/ocaml-modules/tls/default.nix
-@@ -1,15 +1,16 @@
- { lib, fetchurl, buildDunePackage
--, cstruct, cstruct-sexp, domain-name, fmt, ppx_cstruct, ppx_sexp_conv, logs, hkdf, mirage-crypto, mirage-crypto-ec, mirage-crypto-pk, mirage-crypto-rng, ocaml_lwt, ptime, rresult, sexplib, x509
-+, cstruct, cstruct-sexp, domain-name, fmt, ppx_cstruct, ppx_sexp_conv, logs, hkdf, mirage-crypto, mirage-crypto-ec, mirage-crypto-pk, mirage-crypto-rng, ocaml_lwt, ptime, sexplib, x509
-+, ipaddr, ipaddr-sexp
- , alcotest, cstruct-unix, ounit2, randomconv
- }:
- 
- buildDunePackage rec {
-   pname = "tls";
--  version = "0.14.1";
-+  version = "0.15.2";
- 
-   src = fetchurl {
-     url = "https://github.com/mirleft/ocaml-tls/releases/download/v${version}/tls-v${version}.tbz";
--    sha256 = "58cf2d517d6eac5b1ccc5eeb656da690aef2125a19c1eca3fbececd858046216";
-+    sha256 = "b76371757249bbeabb12c333de4ea2a09c095767bdbbc83322538c0da1fc1e36";
-   };
+   pname = "jackline";
+-  version = "unstable-2021-08-10";
++  version = "unstable-2021-12-28";
  
    minimumOCamlVersion = "4.08";
-@@ -30,9 +31,10 @@ buildDunePackage rec {
-     mirage-crypto-rng
-     ocaml_lwt
-     ptime
--    rresult
-     sexplib
-     x509
-+    ipaddr
-+    ipaddr-sexp
-   ];
  
-   doCheck = true;
+@@ -13,8 +13,8 @@ buildDunePackage rec {
+   src = fetchFromGitHub {
+     owner  = "hannesm";
+     repo   = "jackline";
+-    rev    = "73d87e9a62d534566bb0fbe64990d32d75487f11";
+-    sha256 = "0wk574rqfg2vqz27nasxzwf67x51pj5fgl4vkc27r741dg4q6c5a";
++    rev    = "ca1012098d123c555e9fa5244466d2e009521700";
++    sha256 = "1j1azskcdrp4g44rv3a4zylkzbzpcs23zzzrx94llbgssw6cd9ih";
+   };
+ 
+   nativeBuildInpts = [
