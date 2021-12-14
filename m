@@ -1,34 +1,65 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/26] Revert "nixos/pantheon: mention latest appcenter changes in manual"
-Date: Tue, 14 Dec 2021 03:39:29 +0000
-Message-ID: <150634.patch.bd92e4cb6952@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/26] pantheon.elementary-wallpapers: 6.0.0 -> 6.1.0
+Date: Tue, 14 Dec 2021 03:39:30 +0000
+Message-ID: <150634.patch.bbc8e08b6a0e@nixpkgs.nixlore.dev>
 In-Reply-To: <150634@nixpkgs.nixlore.dev>
 References: <150634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150634/commits/bd92e4cb69525dbcf0b0c94a123267e1ea6808fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150634/commits/bbc8e08b6a0eee68b852e6380abc446713867608
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit d49d9a24b7b5b0ddfe349c355e79aa992c108a74.
-
-(cherry picked from commit c65f6852e4f5b28e12406b1876956763ef1eb8cd)
+(cherry picked from commit cddd16a0a8c715d160d82427f8b3f34e86edb563)
 ---
- nixos/modules/services/x11/desktop-managers/pantheon.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../artwork/elementary-wallpapers/default.nix   | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.xml b/nixos/modules/services/x11/desktop-managers/pantheon.xml
-index 70cd7410c1e0..fe0a1c496223 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.xml
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.xml
-@@ -105,7 +105,7 @@ switchboard-with-plugs.override {
-     </term>
-     <listitem>
-      <para>
--      AppCenter has been available since 20.03, but it is of little use. This is because there is no functioning PackageKit backend for Nix 2.0. The Flatpak backend will not work before <link xlink:href="https://github.com/elementary/appcenter/issues/1076">flag for Flatpak-only</link> is provided. See this <link xlink:href="https://github.com/NixOS/nixpkgs/issues/70214">issue</link>.
-+      AppCenter has been available since 20.03, but it is of little use. This is because there is no functioning PackageKit backend for Nix 2.0. Starting from 21.11, the Flatpak backend should work so you can install some Flatpak applications using it. See this <link xlink:href="https://github.com/NixOS/nixpkgs/issues/70214">issue</link>.
-      </para>
-      <para>
-       To use AppCenter on NixOS, add <literal>pantheon.appcenter</literal> to <xref linkend="opt-environment.systemPackages" />, <link linkend="module-services-flatpak">enable Flatpak support</link> and optionally add the <literal>appcenter</literal> Flatpak remote:
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-wallpapers/default.nix b/pkgs/desktops/pantheon/artwork/elementary-wallpapers/default.nix
+index 1ae25be5dcaf..debf7f0201a1 100644
+--- a/pkgs/desktops/pantheon/artwork/elementary-wallpapers/default.nix
++++ b/pkgs/desktops/pantheon/artwork/elementary-wallpapers/default.nix
+@@ -2,30 +2,35 @@
+ , stdenv
+ , fetchFromGitHub
+ , nix-update-script
++, gettext
+ , meson
+ , ninja
+-, gettext
++, python3
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-wallpapers";
+-  version = "6.0.0";
+-
+-  repoName = "wallpapers";
++  version = "6.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+-    repo = repoName;
++    repo = "wallpapers";
+     rev = version;
+-    sha256 = "1qpf8w7x9sp3sd4zpsrlj5ywpwqkq4ywbagm4sf25cwwn82dl59b";
++    sha256 = "sha256-E/cUxa/GNt/01EjuuvurHxJu3qV9e+jcdcCi2+NxVDA=";
+   };
+ 
+   nativeBuildInputs = [
+     gettext
+     meson
+     ninja
++    python3
+   ];
+ 
++  postPatch = ''
++    chmod +x meson/symlink.py
++    patchShebangs meson/symlink.py
++  '';
++
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = "pantheon.${pname}";
