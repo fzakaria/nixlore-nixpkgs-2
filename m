@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix bootstrap tools on aarch64 64k page size system
-Date: Tue, 14 Dec 2021 13:09:52 +0000
-Message-ID: <150659.c993523365@nixpkgs.nixlore.dev>
-In-Reply-To: <150659@nixpkgs.nixlore.dev>
-References: <150659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] apache-jena: 4.2.0 -> 4.3.1; apache-jena-fuseki: 4.2.0 -> 4.3.1
+Date: Tue, 14 Dec 2021 13:33:10 +0000
+Message-ID: <150650.merged.1639488790@nixpkgs.nixlore.dev>
+In-Reply-To: <150650@nixpkgs.nixlore.dev>
+References: <150650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150659#issuecomment-993523365
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150650
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Getting the tarball.  We already have them, I think: https://hydra.nixos.org/job/nixpkgs/trunk/stdenvBootstrapTools.aarch64-linux.dist
-2. Preparing a nixpkgs commit to use some particular version (relatively easy) + do some testing
-3. Convincing someone with permissions to upload it (may be hard)
-
-You can watch a similar case in real time 🍿  https://github.com/NixOS/nixpkgs/pull/147942
+Merged into release-21.11 as ce635e9dca8f7e2bfab19a3667d7e697c019c68b.
