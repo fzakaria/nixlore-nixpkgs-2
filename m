@@ -1,40 +1,96 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] ocamlPackages.conduit*: 4.0.1 -> 4.0.2
-Date: Tue, 14 Dec 2021 14:07:45 +0000
-Message-ID: <150712.patch.6a4151cba3f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] ocamlPackages.letsencrypt*: 0.3.0 -> 0.4.1
+Date: Tue, 14 Dec 2021 14:07:46 +0000
+Message-ID: <150712.patch.7201a4bd1ba9@nixpkgs.nixlore.dev>
 In-Reply-To: <150712@nixpkgs.nixlore.dev>
 References: <150712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150712/commits/6a4151cba3f3027d8b1bca19b464dbe4a15f98e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150712/commits/7201a4bd1ba9a9f365e961f519e370521613fe37
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mirage/ocaml-conduit/releases/tag/v4.0.2
+https://github.com/mmaker/ocaml-letsencrypt/releases/tag/v0.4.0
+https://github.com/mmaker/ocaml-letsencrypt/releases/tag/v0.4.1
 ---
- pkgs/development/ocaml-modules/conduit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/letsencrypt/app.nix   |  2 ++
+ .../ocaml-modules/letsencrypt/default.nix            | 12 ++++++------
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/conduit/default.nix b/pkgs/development/ocaml-modules/conduit/default.nix
-index 077180124e42..1dc28b2b5f79 100644
---- a/pkgs/development/ocaml-modules/conduit/default.nix
-+++ b/pkgs/development/ocaml-modules/conduit/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/development/ocaml-modules/letsencrypt/app.nix b/pkgs/development/ocaml-modules/letsencrypt/app.nix
+index dc9006d6d16b..de1dbbb8c849 100644
+--- a/pkgs/development/ocaml-modules/letsencrypt/app.nix
++++ b/pkgs/development/ocaml-modules/letsencrypt/app.nix
+@@ -12,6 +12,7 @@
+ , bos
+ , fpath
+ , randomconv
++, cstruct
+ }:
+ 
+ buildDunePackage {
+@@ -37,6 +38,7 @@ buildDunePackage {
+     bos
+     fpath
+     randomconv
++    cstruct
+   ];
+ 
+   meta = letsencrypt.meta // {
+diff --git a/pkgs/development/ocaml-modules/letsencrypt/default.nix b/pkgs/development/ocaml-modules/letsencrypt/default.nix
+index 623fba942f2f..a0646517b1bc 100644
+--- a/pkgs/development/ocaml-modules/letsencrypt/default.nix
++++ b/pkgs/development/ocaml-modules/letsencrypt/default.nix
+@@ -1,15 +1,14 @@
+ { buildDunePackage
+ , lib
+ , fetchurl
+-, astring
+ , asn1-combinators
+ , uri
+-, rresult
+ , base64
+ , logs
+ , fmt
+ , lwt
+ , mirage-crypto
++, mirage-crypto-ec
+ , mirage-crypto-pk
+ , mirage-crypto-rng
+ , x509
+@@ -17,15 +16,16 @@
+ , ounit
+ , ptime
+ , domain-name
++, cstruct
+ }:
  
  buildDunePackage rec {
-   pname = "conduit";
--  version = "4.0.1";
-+  version = "4.0.2";
-   useDune2 = true;
- 
-   minimumOCamlVersion = "4.03";
+   pname = "letsencrypt";
+-  version = "0.3.0";
++  version = "0.4.1";
  
    src = fetchurl {
-     url = "https://github.com/mirage/ocaml-conduit/releases/download/v${version}/conduit-v${version}.tbz";
--    sha256 = "500d95bf2a524f4851e94373e32d26b6e99ee04e5134db69fe6e151c3aad9b1f";
-+    sha256 = "2a37ffaa352a1e145ef3d80ac28661213c69a741b238623e59f29e3d5a12c537";
+     url = "https://github.com/mmaker/ocaml-letsencrypt/releases/download/v${version}/letsencrypt-v${version}.tbz";
+-    sha256 = "8772b7e6dbda0559a03a7b23b75c1431d42ae09a154eefd64b4c7e23b8d92deb";
++    sha256 = "f90875f5c9bdcab4c8be5ec7ebe9ea763030fa708e02857300996bb16e7c2070";
    };
  
-   buildInputs = [ ppx_sexp_conv ];
+   minimumOCamlVersion = "4.08";
+@@ -43,12 +43,12 @@ buildDunePackage rec {
+     lwt
+     base64
+     mirage-crypto
++    mirage-crypto-ec
+     mirage-crypto-pk
+     asn1-combinators
+     x509
+     uri
+-    rresult
+-    astring
++    cstruct
+   ];
+ 
+   doCheck = true;
