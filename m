@@ -1,44 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] log4shell-detector: init at unstable-2021-12-14
-Date: Tue, 14 Dec 2021 16:24:29 +0000
-Message-ID: <150731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] log4shell-detector: init at unstable-2021-12-14
+Date: Tue, 14 Dec 2021 16:24:30 +0000
+Message-ID: <150731.patch.c7e48917ad4b@nixpkgs.nixlore.dev>
+In-Reply-To: <150731@nixpkgs.nixlore.dev>
+References: <150731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150731/commits/c7e48917ad4b319406d6d1c2d463bef3ec3bef85
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Detector for Log4Shell exploitation attempts
-
-https://github.com/Neo23x0/log4shell-detector
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150731
-base-commit: 526d8657b44eaa9ebe565ce867c43a97ce40ccae
+ .../security/log4shell-detector/default.nix   | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/security/log4shell-detector/default.nix
+
+diff --git a/pkgs/tools/security/log4shell-detector/default.nix b/pkgs/tools/security/log4shell-detector/default.nix
+new file mode 100644
+index 000000000000..27a0eb41ad5c
+--- /dev/null
++++ b/pkgs/tools/security/log4shell-detector/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "log4shell-detector";
++  version = "unstable-2021-12-14";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "Neo23x0";
++    repo = pname;
++    rev = "7bc368f376b8d95282193eac6ea3970c363577d5";
++    sha256 = "sha256-MLKd2moMLwAZXqZ5I/pIYzV0PqVwSpze3gNM0IioI1E=";
++  };
++
++  checkInputs = with python3.pkgs; [
++    pytestCheckHook
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -vD ${pname}.py $out/bin/${pname}
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Detector for Log4Shell exploitation attempts";
++    homepage = "https://github.com/Neo23x0/log4shell-detector";
++    # https://github.com/Neo23x0/log4shell-detector/issues/24
++    license = licenses.unfree;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cd1ec6c48f7..507a1c73daed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7467,6 +7467,8 @@ with pkgs;
+ 
+   log4jcheck = callPackage ../tools/security/log4jcheck { };
+ 
++  log4shell-detector = callPackage ../tools/security/log4shell-detector { };
++
+   logcheck = callPackage ../tools/system/logcheck { };
+ 
+   logmein-hamachi = callPackage ../tools/networking/logmein-hamachi { };
