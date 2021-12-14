@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] gping: add NixOS support patch
-Date: Tue, 14 Dec 2021 17:51:07 +0000
-Message-ID: <150740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gping: add NixOS support patch
+Date: Tue, 14 Dec 2021 17:51:08 +0000
+Message-ID: <150736.c993830272@nixpkgs.nixlore.dev>
+In-Reply-To: <150736@nixpkgs.nixlore.dev>
+References: <150736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150736#issuecomment-993830272
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #150736.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/150740
-base-commit: ce635e9dca8f7e2bfab19a3667d7e697c019c68b
+Successfully created backport PR #150740 for `release-21.11`.
