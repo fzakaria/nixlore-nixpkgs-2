@@ -1,23 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghcHEAD: refine enableDwarf platform condition for darwin
-Date: Tue, 14 Dec 2021 11:52:39 +0000
-Message-ID: <150177.rc768589600@nixpkgs.nixlore.dev>
-In-Reply-To: <150177.rc767717659@nixpkgs.nixlore.dev>
-References: <150177@nixpkgs.nixlore.dev> <150177.rc767717659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] team-list: add bazel team
+Date: Tue, 14 Dec 2021 12:03:42 +0000
+Message-ID: <150529.c993472396@nixpkgs.nixlore.dev>
+In-Reply-To: <150529@nixpkgs.nixlore.dev>
+References: <150529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150177#discussion_r768589600
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150529#issuecomment-993472396
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-> @@ -14,6 +14,7 @@
->    # Libdw.c only supports x86_64, i686 and s390x
->  , enableDwarf ? stdenv.targetPlatform.isx86 &&
->                  !stdenv.targetPlatform.isDarwin &&
-> +                !stdenv.hostPlatform.isDarwin &&
->                  !stdenv.targetPlatform.isWindows
+Okay, I added everybody who said ok so far in an extra commit.
 
-as the comment states above dwarf should also be supported on s390x: <https://gitlab.haskell.org/ghc/ghc/-/blob/master/rts/Libdw.c#L339>
+@marsam @olebedev @groodt I invited you to the @NixOS/bazel team as well.
+
+@timothyklim I noticed that you didn’t yet have an entry in https://github.com/NixOS/nixpkgs//blob/master/maintainers/maintainer-list.nix so if you want to add yourself there, I can add you to the team-list.nix `bazel` entry afterwards.
