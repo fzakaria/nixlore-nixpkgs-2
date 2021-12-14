@@ -1,15 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/miniflux: allow overriding CREATE_ADMIN
-Date: Tue, 14 Dec 2021 11:44:01 +0000
-Message-ID: <150546.c993458486@nixpkgs.nixlore.dev>
-In-Reply-To: <150546@nixpkgs.nixlore.dev>
-References: <150546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghcHEAD: refine enableDwarf platform condition for darwin
+Date: Tue, 14 Dec 2021 11:52:39 +0000
+Message-ID: <150177.rc768589600@nixpkgs.nixlore.dev>
+In-Reply-To: <150177.rc767717659@nixpkgs.nixlore.dev>
+References: <150177@nixpkgs.nixlore.dev> <150177.rc767717659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150546#issuecomment-993458486
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150177#discussion_r768589600
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use this software so have no opinion on this PR but what's wrong with using `lib.mkForce` in your configuration?
+> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+> @@ -14,6 +14,7 @@
+>    # Libdw.c only supports x86_64, i686 and s390x
+>  , enableDwarf ? stdenv.targetPlatform.isx86 &&
+>                  !stdenv.targetPlatform.isDarwin &&
+> +                !stdenv.hostPlatform.isDarwin &&
+>                  !stdenv.targetPlatform.isWindows
+
+as the comment states above dwarf should also be supported on s390x: <https://gitlab.haskell.org/ghc/ghc/-/blob/master/rts/Libdw.c#L339>
