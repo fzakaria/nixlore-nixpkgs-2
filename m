@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vpk: init at 1.3.3
-Date: Tue, 14 Dec 2021 16:50:55 +0000
-Message-ID: <150607.merged.1639500655@nixpkgs.nixlore.dev>
-In-Reply-To: <150607@nixpkgs.nixlore.dev>
-References: <150607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] edk2: 202102 -> 202108
+Date: Tue, 14 Dec 2021 16:55:12 +0000
+Message-ID: <150716.merged.1639500912@nixpkgs.nixlore.dev>
+In-Reply-To: <150716@nixpkgs.nixlore.dev>
+References: <150716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150607
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150716
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7c1bcec091b0ae7b755ad9b5421c5aa8f018ff1.
+Merged into release-21.05 as 0f54876e569d7231aadd11a69ae4aca1e93ad6a7.
