@@ -1,42 +1,68 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] jackline: unstable-2021-08-10 -> unstable-2021-12-28
-Date: Tue, 14 Dec 2021 14:07:43 +0000
-Message-ID: <150712.patch.520efa4e254e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] ocamlPackages.ca-certs-nss: 3.66 -> 3.71.0.1
+Date: Tue, 14 Dec 2021 14:07:44 +0000
+Message-ID: <150712.patch.08497cba6dbc@nixpkgs.nixlore.dev>
 In-Reply-To: <150712@nixpkgs.nixlore.dev>
 References: <150712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150712/commits/520efa4e254e17276937918d6394033739c79702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150712/commits/08497cba6dbc64efcb89209b24bd14bf22cb5f92
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/mirage/ca-certs-nss/releases/tag/v3.71
+https://github.com/mirage/ca-certs-nss/releases/tag/v3.71.0.1
 ---
- .../networking/instant-messengers/jackline/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/ca-certs-nss/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
-index 3bd1564af2a7..3c43d715c01f 100644
---- a/pkgs/applications/networking/instant-messengers/jackline/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jackline/default.nix
-@@ -4,7 +4,7 @@ with ocamlPackages;
+diff --git a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
+index 31dea9201bbb..2835852d6708 100644
+--- a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
++++ b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
+@@ -1,13 +1,11 @@
+ { lib
+ , buildDunePackage
+ , fetchurl
+-, rresult
+ , mirage-crypto
+ , mirage-clock
+ , x509
+ , logs
+ , fmt
+-, hex
+ , bos
+ , astring
+ , cmdliner
+@@ -16,19 +14,18 @@
  
  buildDunePackage rec {
-   pname = "jackline";
--  version = "unstable-2021-08-10";
-+  version = "unstable-2021-12-28";
+   pname = "ca-certs-nss";
+-  version = "3.66";
++  version = "3.71.0.1";
  
    minimumOCamlVersion = "4.08";
  
-@@ -13,8 +13,8 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner  = "hannesm";
-     repo   = "jackline";
--    rev    = "73d87e9a62d534566bb0fbe64990d32d75487f11";
--    sha256 = "0wk574rqfg2vqz27nasxzwf67x51pj5fgl4vkc27r741dg4q6c5a";
-+    rev    = "ca1012098d123c555e9fa5244466d2e009521700";
-+    sha256 = "1j1azskcdrp4g44rv3a4zylkzbzpcs23zzzrx94llbgssw6cd9ih";
+   src = fetchurl {
+     url = "https://github.com/mirage/ca-certs-nss/releases/download/v${version}/ca-certs-nss-v${version}.tbz";
+-    sha256 = "f0f8035b470f2a48360b92d0e6287f41f98e4ba71576a1cd4c9246c468932f09";
++    sha256 = "b83749d983781631745079dccb7345d9ee1b52c1844ce865e97a25349289a124";
    };
  
-   nativeBuildInpts = [
+   useDune2 = true;
+ 
+   propagatedBuildInputs = [
+-    rresult
+     mirage-crypto
+     mirage-clock
+     x509
+@@ -37,7 +34,6 @@ buildDunePackage rec {
+   buildInputs = [
+     logs
+     fmt
+-    hex
+     bos
+     astring
+     cmdliner
