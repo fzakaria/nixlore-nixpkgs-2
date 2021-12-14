@@ -1,49 +1,32 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 109: mediawiki-1.36.2: 5 advisories [7.5]
-Date: Tue, 14 Dec 2021 13:53:55 +0000
-Message-ID: <150689@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 109: nomad-1.0.12: 1 advisory [8.8]
+Date: Tue, 14 Dec 2021 13:53:57 +0000
+Message-ID: <150690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150690
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=mediawiki&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mediawiki+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=nomad&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=nomad+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-42040](https://nvd.nist.gov/vuln/detail/CVE-2021-42040) CVSSv3=7.5 (nixos-21.11)
-* [ ] [CVE-2021-42041](https://nvd.nist.gov/vuln/detail/CVE-2021-42041) CVSSv3=6.1 (nixos-21.11)
-* [ ] [CVE-2021-42043](https://nvd.nist.gov/vuln/detail/CVE-2021-42043) CVSSv3=6.1 (nixos-21.11)
-* [ ] [CVE-2021-42042](https://nvd.nist.gov/vuln/detail/CVE-2021-42042) CVSSv3=4.8 (nixos-21.11)
-* [ ] [CVE-2021-42044](https://nvd.nist.gov/vuln/detail/CVE-2021-42044) CVSSv3=4.8 (nixos-21.11)
+* [ ] [CVE-2021-43415](https://nvd.nist.gov/vuln/detail/CVE-2021-43415) CVSSv3=8.8 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-42040
+### CVE-2021-43415
 
-An issue was discovered in MediaWiki through 1.36.2. A parser function related to loop control allowed for an infinite loop (and php-fpm hang) within the Loops extension because egLoopsCountLimit is mishandled. This could lead to memory exhaustion.
-
-### CVE-2021-42041
-
-An issue was discovered in CentralAuth in MediaWiki through 1.36.2. The rightsnone MediaWiki message was not being properly sanitized and allowed for the injection and execution of HTML and JavaScript via the setchange log.
-
-### CVE-2021-42043
-
-An issue was discovered in Special:MediaSearch in the MediaSearch extension in MediaWiki through 1.36.2. The suggestion text (a parameter to mediasearch-did-you-mean) was not being properly sanitized and allowed for the injection and execution of HTML and JavaScript via the intitle: search operator within the query.
-
-### CVE-2021-42042
-
-An issue was discovered in SpecialEditGrowthConfig in the GrowthExperiments extension in MediaWiki through 1.36.2. The growthexperiments-edit-config-error-invalid-title MediaWiki message was not being properly sanitized and allowed for the injection and execution of HTML and JavaScript.
-
-### CVE-2021-42044
-
-An issue was discovered in the Mentor dashboard in the GrowthExperiments extension in MediaWiki through 1.36.2. The Growthexperiments-mentor-dashboard-mentee-overview-add-filter-total-edits-headline, growthexperiments-mentor-dashboard-mentee-overview-add-filter-starred-headline, growthexperiments-mentor-dashboard-mentee-overview-info-text, growthexperiments-mentor-dashboard-mentee-overview-info-legend-headline, and growthexperiments-mentor-dashboard-mentee-overview-active-ago MediaWiki messages were not being properly sanitized and allowed for the injection and execution of HTML and JavaScript.
+HashiCorp Nomad and Nomad Enterprise up to 1.0.13, 1.1.7, and 1.2.0, with the QEMU task driver enabled, allowed authenticated users with job submission capabilities to bypass the configured allowed image paths. Fixed in 1.0.14, 1.1.8, and 1.2.1.
 
 -----
-Scanned versions: nixos-21.11: 573095944e7.
+Scanned versions: nixos-21.11: 573095944e7; nixos-unstable: b0bf5f888d3.
 
-Cc @redvers
+Cc @endocrimes
+Cc @maxeaubrey
+Cc @pradeepchhetri
+Cc @rushmorem
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150689
+GitHub: https://github.com/NixOS/nixpkgs/issues/150690
