@@ -1,34 +1,40 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 109: vault-1.8.4: 1 advisory [9.1]
-Date: Tue, 14 Dec 2021 14:04:39 +0000
-Message-ID: <150708@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 109: vim-8.2.3451: 3 advisories [7.8]
+Date: Tue, 14 Dec 2021 14:04:41 +0000
+Message-ID: <150709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150709
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=vault&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vault+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=vim&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vim+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-43998](https://nvd.nist.gov/vuln/detail/CVE-2021-43998) CVSSv3=9.1 (nixos-21.11)
+* [ ] [CVE-2021-3984](https://nvd.nist.gov/vuln/detail/CVE-2021-3984) CVSSv3=7.8 (nixos-21.05, nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-4019](https://nvd.nist.gov/vuln/detail/CVE-2021-4019) CVSSv3=7.8 (nixos-21.05, nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-4069](https://nvd.nist.gov/vuln/detail/CVE-2021-4069) CVSSv3=7.8 (nixos-21.05, nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-43998
+### CVE-2021-3984
 
-HashiCorp Vault and Vault Enterprise 0.11.0 up to 1.7.5 and 1.8.4 templated ACL policies would always match the first-created entity alias if multiple entity aliases exist for a specified entity and mount combination, potentially resulting in incorrect policy enforcement. Fixed in Vault and Vault Enterprise 1.7.6, 1.8.5, and 1.9.0.
+vim is vulnerable to Heap-based Buffer Overflow
+
+### CVE-2021-4019
+
+vim is vulnerable to Heap-based Buffer Overflow
+
+### CVE-2021-4069
+
+vim is vulnerable to Use After Free
 
 -----
-Scanned versions: nixos-21.11: 573095944e7.
+Scanned versions: nixos-21.05: 3b422991781; nixos-21.11: 573095944e7; nixos-unstable: b0bf5f888d3.
 
-Cc @Chili-Man
-Cc @kalbasit
-Cc @lnl7
-Cc @offlinehacker
-Cc @pradeepchhetri
-Cc @rushmorem
+Cc @equirosa
+Cc @lovek323
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150708
+GitHub: https://github.com/NixOS/nixpkgs/issues/150709
