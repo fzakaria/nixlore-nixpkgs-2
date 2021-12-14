@@ -1,36 +1,44 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [21.11] calibre: fix CVE-2021-44686 (security)
-Date: Tue, 14 Dec 2021 20:45:53 +0000
-Message-ID: <150758.patch.bb15985b4ff8@nixpkgs.nixlore.dev>
-In-Reply-To: <150758@nixpkgs.nixlore.dev>
-References: <150758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] log4j-detect: init at unstable-2021-12-14
+Date: Tue, 14 Dec 2021 20:47:41 +0000
+Message-ID: <150759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150758/commits/bb15985b4ff86f583954d240c4fac8ad7fb7d401
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150759
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calibre/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
+Tool to detect the log4j vulnerability
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index a991d7c0d13d..3fe954336ca0 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -42,6 +42,13 @@ mkDerivation rec {
-       url = "https://raw.githubusercontent.com/debian-calibre/calibre/debian/${version}%2Bdfsg-1/debian/patches/0001-only-plugin-update.patch";
-       sha256 = "sha256-dLzO1TWP7Q4nw2a3oN7qlhGCmcA0NKJrZidUnD6hUMA=";
-     })
-+
-+    # fix for CVE-2021-44686
-+    (fetchpatch {
-+      name = "0002-CVE-2021-44686.patch";
-+      url = "https://github.com/kovidgoyal/calibre/commit/235b7e38c197ba4a3c17531e516610af8795e348.patch";
-+      sha256 = "07ncv6r2v05m8rnv4syjfalkpksqpjag6icf1z57nv7k9dkkfmfw";
-+    })
-   ]
-   ++ lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
- 
+https://github.com/takito1812/log4j-detect
+
+Related to #81418
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150759
+base-commit: a1b519b496ab586f13ee0ea7ab383cbfed0e5454
