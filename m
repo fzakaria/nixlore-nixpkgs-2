@@ -1,232 +1,143 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/26] pantheon-tweaks: move to pkgs/desktops/pantheon/third-party
-Date: Tue, 14 Dec 2021 03:39:43 +0000
-Message-ID: <150634.patch.56155f459d93@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/26] wingpanel-indicator-ayatana: init at unstable-2021-12-01
+Date: Tue, 14 Dec 2021 03:39:44 +0000
+Message-ID: <150634.patch.60ec6f845aed@nixpkgs.nixlore.dev>
 In-Reply-To: <150634@nixpkgs.nixlore.dev>
 References: <150634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150634/commits/56155f459d9345330da7e3eda1bc958ec8cdfd59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150634/commits/60ec6f845aed8b4a95cc8955c5592fe34334b64e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5afe0ddcf38d57365eb42a791373594c5004c7be)
+(cherry picked from commit 7cc11f76aff82d8ecfa300353e3d16711ded2843)
 ---
- .../system/pantheon-tweaks/default.nix        | 71 -------------------
- .../system/pantheon-tweaks/fix-paths.patch    | 13 ----
- .../third-party/pantheon-tweaks/default.nix   | 71 +++++++++++++++++++
- .../pantheon-tweaks/fix-paths.patch           | 13 ++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 5 files changed, 85 insertions(+), 85 deletions(-)
- delete mode 100644 pkgs/applications/system/pantheon-tweaks/default.nix
- delete mode 100644 pkgs/applications/system/pantheon-tweaks/fix-paths.patch
- create mode 100644 pkgs/desktops/pantheon/third-party/pantheon-tweaks/default.nix
- create mode 100644 pkgs/desktops/pantheon/third-party/pantheon-tweaks/fix-paths.patch
+ .../wingpanel-indicator-ayatana/default.nix   | 58 +++++++++++++++++++
+ .../fix-indicator-dir.patch                   | 16 +++++
+ .../fix-libapplication-dir.patch              | 13 +++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 4 files changed, 89 insertions(+)
+ create mode 100644 pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/default.nix
+ create mode 100644 pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-indicator-dir.patch
+ create mode 100644 pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-libapplication-dir.patch
 
-diff --git a/pkgs/applications/system/pantheon-tweaks/default.nix b/pkgs/applications/system/pantheon-tweaks/default.nix
-deleted file mode 100644
-index af6bf54fd715..000000000000
---- a/pkgs/applications/system/pantheon-tweaks/default.nix
-+++ /dev/null
-@@ -1,71 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, nix-update-script
--, meson
--, ninja
--, pkg-config
--, python3
--, vala
--, gtk3
--, libgee
--, pantheon
--}:
--
--stdenv.mkDerivation rec {
--  pname = "pantheon-tweaks";
--  version = "1.0.3";
--
--  src = fetchFromGitHub {
--    owner = "pantheon-tweaks";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-Pn/MIJ/WS/TY5bemM77B37E0KFRlDUfrOl1XS2yJlGk=";
--  };
--
--  patches = [
--    ./fix-paths.patch
--  ];
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--    python3
--    vala
--  ];
--
--  buildInputs = [
--    gtk3
--    libgee
--  ] ++ (with pantheon; [
--    elementary-files # settings schemas
--    elementary-terminal # settings schemas
--    granite
--    switchboard
--  ]);
--
--  postPatch = ''
--    chmod +x meson/post_install.py
--    patchShebangs meson/post_install.py
--  '';
--
--  passthru = {
--    updateScript = nix-update-script {
--      attrPath = pname;
--    };
--  };
--
--  meta = with lib; {
--    description = "Unofficial system settings panel for Pantheon";
--    longDescription = ''
--      Unofficial system settings panel for Pantheon
--      that lets you easily and safely customise your desktop's appearance.
--      Use programs.pantheon-tweaks.enable to add this to your switchboard.
--    '';
--    homepage = "https://github.com/pantheon-tweaks/pantheon-tweaks";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--    maintainers = teams.pantheon.members;
--  };
--}
-diff --git a/pkgs/applications/system/pantheon-tweaks/fix-paths.patch b/pkgs/applications/system/pantheon-tweaks/fix-paths.patch
-deleted file mode 100644
-index b2e0e0a7b4c8..000000000000
---- a/pkgs/applications/system/pantheon-tweaks/fix-paths.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/Settings/ThemeSettings.vala b/src/Settings/ThemeSettings.vala
--index 589121b..8e9c81e 100644
----- a/src/Settings/ThemeSettings.vala
--+++ b/src/Settings/ThemeSettings.vala
--@@ -29,7 +29,7 @@ public class PantheonTweaks.ThemeSettings {
--         var themes = new Gee.ArrayList<string> ();
-- 
--         string[] dirs = {
---            "/usr/share/" + path + "/",
--+            "/run/current-system/sw/share/" + path + "/",
--             Environment.get_home_dir () + "/." + path + "/",
--             Environment.get_home_dir () + "/.local/share/" + path + "/"};
-- 
-diff --git a/pkgs/desktops/pantheon/third-party/pantheon-tweaks/default.nix b/pkgs/desktops/pantheon/third-party/pantheon-tweaks/default.nix
+diff --git a/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/default.nix b/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/default.nix
 new file mode 100644
-index 000000000000..af6bf54fd715
+index 000000000000..6acb1fe36f44
 --- /dev/null
-+++ b/pkgs/desktops/pantheon/third-party/pantheon-tweaks/default.nix
-@@ -0,0 +1,71 @@
++++ b/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, nix-update-script
++, substituteAll
 +, meson
 +, ninja
 +, pkg-config
-+, python3
 +, vala
 +, gtk3
-+, libgee
++, libindicator-gtk3
 +, pantheon
++, indicator-application-gtk3
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "pantheon-tweaks";
-+  version = "1.0.3";
++  pname = "wingpanel-indicator-ayatana";
++  version = "unstable-2021-12-01";
 +
 +  src = fetchFromGitHub {
-+    owner = "pantheon-tweaks";
++    owner = "Lafydev";
 +    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-Pn/MIJ/WS/TY5bemM77B37E0KFRlDUfrOl1XS2yJlGk=";
++    rev = "53dc05919cdba772c787620a4bee5821e38c53cd";
++    sha256 = "sha256-T0OHzqENyeAr0pvXUaRMwF1RpwKVyDAF5P5G9S28COU=";
 +  };
 +
 +  patches = [
-+    ./fix-paths.patch
++    # Fixes install path for wingpanel indicator
++    # https://github.com/Lafydev/wingpanel-indicator-ayatana/pull/30
++    ./fix-indicator-dir.patch
++    # Tells the indicator the path for libapplication.so
++    (substituteAll {
++      src = ./fix-libapplication-dir.patch;
++      indicator_application = indicator-application-gtk3;
++    })
 +  ];
 +
 +  nativeBuildInputs = [
 +    meson
 +    ninja
 +    pkg-config
-+    python3
 +    vala
 +  ];
 +
 +  buildInputs = [
 +    gtk3
-+    libgee
-+  ] ++ (with pantheon; [
-+    elementary-files # settings schemas
-+    elementary-terminal # settings schemas
-+    granite
-+    switchboard
-+  ]);
-+
-+  postPatch = ''
-+    chmod +x meson/post_install.py
-+    patchShebangs meson/post_install.py
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = pname;
-+    };
-+  };
++    libindicator-gtk3
++    pantheon.granite
++    pantheon.wingpanel
++  ];
 +
 +  meta = with lib; {
-+    description = "Unofficial system settings panel for Pantheon";
-+    longDescription = ''
-+      Unofficial system settings panel for Pantheon
-+      that lets you easily and safely customise your desktop's appearance.
-+      Use programs.pantheon-tweaks.enable to add this to your switchboard.
-+    '';
-+    homepage = "https://github.com/pantheon-tweaks/pantheon-tweaks";
-+    license = licenses.gpl3Plus;
++    description = "Ayatana Compatibility Indicator for Wingpanel";
++    homepage = "https://github.com/Lafydev/wingpanel-indicator-ayatana";
++    license = licenses.lgpl21Plus;
 +    platforms = platforms.linux;
 +    maintainers = teams.pantheon.members;
 +  };
 +}
-diff --git a/pkgs/desktops/pantheon/third-party/pantheon-tweaks/fix-paths.patch b/pkgs/desktops/pantheon/third-party/pantheon-tweaks/fix-paths.patch
+diff --git a/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-indicator-dir.patch b/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-indicator-dir.patch
 new file mode 100644
-index 000000000000..b2e0e0a7b4c8
+index 000000000000..e6f71558e3e4
 --- /dev/null
-+++ b/pkgs/desktops/pantheon/third-party/pantheon-tweaks/fix-paths.patch
++++ b/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-indicator-dir.patch
+@@ -0,0 +1,16 @@
++diff --git a/meson.build b/meson.build
++index 4aeab2b..dc44e6c 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -25,8 +25,10 @@ dependencies = {
++     'wingpanel': wingpanel
++ }
++ 
+++libdir = join_paths(get_option('prefix'), get_option('libdir'))
+++
++ indicator_name = 'ayatana'
++-indicator_dir  = dependencies['wingpanel'].get_pkgconfig_variable('indicatorsdir')
+++indicator_dir  = dependencies['wingpanel'].get_pkgconfig_variable('indicatorsdir', define_variable: ['libdir', libdir])
++ 
++ # ----------------------------------------------------------------------------------------------------------------------
++ # Bindings:
+diff --git a/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-libapplication-dir.patch b/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-libapplication-dir.patch
+new file mode 100644
+index 000000000000..2d9a510b751e
+--- /dev/null
++++ b/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-libapplication-dir.patch
 @@ -0,0 +1,13 @@
-+diff --git a/src/Settings/ThemeSettings.vala b/src/Settings/ThemeSettings.vala
-+index 589121b..8e9c81e 100644
-+--- a/src/Settings/ThemeSettings.vala
-++++ b/src/Settings/ThemeSettings.vala
-+@@ -29,7 +29,7 @@ public class PantheonTweaks.ThemeSettings {
-+         var themes = new Gee.ArrayList<string> ();
++diff --git a/src/IndicatorFactory.vala b/src/IndicatorFactory.vala
++index 9411de0..632d83b 100644
++--- a/src/IndicatorFactory.vala
+++++ b/src/IndicatorFactory.vala
++@@ -24,7 +24,7 @@ public class AyatanaCompatibility.IndicatorFactory : Object, IndicatorLoader {
++     public Gee.Collection<IndicatorIface> get_indicators () {
++         if (indicators == null) {
++             indicators = new Gee.LinkedList<IndicatorIface> ();
++-            load_indicator (File.new_for_path (Constants.AYATANA_INDICATOR_DIR), "libapplication.so");
+++            load_indicator (File.new_for_path ("@indicator_application@/lib/indicators3/7/"), "libapplication.so");
++         }
 + 
-+         string[] dirs = {
-+-            "/usr/share/" + path + "/",
-++            "/run/current-system/sw/share/" + path + "/",
-+             Environment.get_home_dir () + "/." + path + "/",
-+             Environment.get_home_dir () + "/.local/share/" + path + "/"};
-+ 
++         return indicators.read_only_view;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 01f9bdcef9fa..699d9639abbf 100644
+index 699d9639abbf..3698676ad083 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8385,7 +8385,7 @@ with pkgs;
+@@ -10848,6 +10848,8 @@ with pkgs;
  
-   pamtester = callPackage ../tools/security/pamtester { };
+   chase = callPackage ../tools/system/chase { };
  
--  pantheon-tweaks = callPackage ../applications/system/pantheon-tweaks { };
-+  pantheon-tweaks = callPackage ../desktops/pantheon/third-party/pantheon-tweaks { };
++  wingpanel-indicator-ayatana = callPackage ../desktops/pantheon/third-party/wingpanel-indicator-ayatana { };
++
+   wimlib = callPackage ../tools/archivers/wimlib { };
  
-   paperless-ng = callPackage ../applications/office/paperless-ng { };
- 
+   wipe = callPackage ../tools/security/wipe { };
