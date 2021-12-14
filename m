@@ -1,15 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 109: vim-8.2.3451: 3 advisories [7.8]
-Date: Tue, 14 Dec 2021 14:04:42 +0000
-Message-ID: <150709.c993574655@nixpkgs.nixlore.dev>
-In-Reply-To: <150709@nixpkgs.nixlore.dev>
-References: <150709@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 109: wordpress-5.7.4: 1 advisory [9.8]
+Date: Tue, 14 Dec 2021 14:04:44 +0000
+Message-ID: <150710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150709#issuecomment-993574655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150710
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #147910
+[search](https://search.nix.gsc.io/?q=wordpress&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=wordpress+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-44223](https://nvd.nist.gov/vuln/detail/CVE-2021-44223) CVSSv3=9.8 (nixos-21.05)
+
+## CVE details
+
+### CVE-2021-44223
+
+WordPress before 5.8 lacks support for the Update URI plugin header. This makes it easier for remote attackers to execute arbitrary code via a supply-chain attack against WordPress installations that use any plugin for which the slug satisfies the naming constraints of the WordPress.org Plugin Directory but is not yet present in that directory.
+
+-----
+Scanned versions: nixos-21.05: 3b422991781.
+
+Cc @basvandijk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150710
