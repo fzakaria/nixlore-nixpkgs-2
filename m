@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 109: thunderbird-91.3.2: 10 advisories [8.8]
-Date: Tue, 14 Dec 2021 14:38:53 +0000
-Message-ID: <150703.closed.1639492733@nixpkgs.nixlore.dev>
-In-Reply-To: <150703@nixpkgs.nixlore.dev>
-References: <150703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] runc: 1.0.2 -> 1.0.3
+Date: Tue, 14 Dec 2021 14:42:10 +0000
+Message-ID: <150720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150703
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150720
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-21.11`, triggered by a label in #148860.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150720
+base-commit: ce635e9dca8f7e2bfab19a3667d7e697c019c68b
