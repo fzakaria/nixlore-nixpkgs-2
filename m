@@ -1,23 +1,31 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpd, game-music-emu: fix aarch64-darwin build
-Date: Tue, 14 Dec 2021 02:05:06 +0000
-Message-ID: <147646.rc768261431@nixpkgs.nixlore.dev>
-In-Reply-To: <147646.patch.c544e709d125@nixpkgs.nixlore.dev>
-References: <147646@nixpkgs.nixlore.dev> <147646.patch.c544e709d125@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_passerine:_0.9.2_=E2=86=92_0.9.3?=
+Date: Tue, 14 Dec 2021 08:17:44 +0000
+Message-ID: <147821.rc768410222@nixpkgs.nixlore.dev>
+In-Reply-To: <147821.patch.7a065b79f2c4@nixpkgs.nixlore.dev>
+References: <147821@nixpkgs.nixlore.dev> <147821.patch.7a065b79f2c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147646#discussion_r768261431
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147821#discussion_r768410222
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20971,7 +20971,7 @@ with pkgs;
->    mod_timestamp = apacheHttpdPackages.mod_timestamp;
+> diff --git a/pkgs/development/compilers/passerine/default.nix b/pkgs/development/compilers/passerine/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+> +  version = "0.9.3";
 >  
->    inherit (callPackages ../servers/mpd {
-> -    stdenv = if stdenv.cc.isClang then llvmPackages_8.stdenv else stdenv;
-> +    stdenv = if (with stdenv; cc.isClang && isx86_64) then llvmPackages_8.stdenv else stdenv;
+>    src = fetchFromGitHub {
+>      owner = "vrtbl";
+>      repo = "passerine";
+> -    rev = "dd8a6f5efc5dcb03d45b102f61cc8a50d46e8e98";
+> -    sha256 = "sha256-/QzqKLkxAVqvTY4Uft1qk7nJat6nozykB/4X1YGqu/I=";
+> +    rev = "30757a528c1656c15ed3403d355d2b9dee028991";
 
-This line can be dropped completely, since #148396 will upgrade clang to 11 on all darwin platforms.
+Maybe we can reuse version again?
+
+```suggestion
+    rev = "v${version}";
+```
