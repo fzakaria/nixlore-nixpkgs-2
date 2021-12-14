@@ -1,54 +1,20 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xorgserver: apply CVE patches
-Date: Tue, 14 Dec 2021 22:08:30 +0000
-Message-ID: <150772.patch.bcb7a87e8363@nixpkgs.nixlore.dev>
-In-Reply-To: <150772@nixpkgs.nixlore.dev>
-References: <150772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] xorg.xorgserver: apply CVE patches
+Date: Tue, 14 Dec 2021 22:08:38 +0000
+Message-ID: <150773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150772/commits/bcb7a87e836324b15efcf532c08602fae9495def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150773
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7101e3e5806329e8fbb511bd25e9bdce091b095b)
----
- pkgs/servers/x11/xorg/overrides.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+Bot-based backport to `release-21.11`, triggered by a label in #150742.
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index f50d00094e99..2c46eb74a6ed 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -627,11 +627,30 @@ self: super:
-         ];
-         postInstall = ":"; # prevent infinite recursion
-       });
-+
-+      fpgit = commit: sha256: name: fetchpatch (
-+        {
-+          url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/${commit}.diff";
-+          inherit sha256;
-+        } // lib.optionalAttrs (name != null) {
-+            name = name + ".patch";
-+          }
-+      );
-     in
-       if (!isDarwin)
-       then {
-         outputs = [ "out" "dev" ];
-         patches = [
-+          # https://lists.x.org/archives/xorg-announce/2021-December/003122.html
-+          (fpgit "ebce7e2d80e7c80e1dda60f2f0bc886f1106ba60"
-+            "sNi16FqN4rS4s8j5+PUVeOQBasccCkB5KvywP7xl28M=" "CVE-2021-4008")
-+          (fpgit "b5196750099ae6ae582e1f46bd0a6dad29550e02"
-+            "5hgzQXBBaJfhSTa9hs8K2N1fQ6+Vp8TTkertmQhkw8Y=" "CVE-2021-4009")
-+          (fpgit "6c4c53010772e3cb4cb8acd54950c8eec9c00d21"
-+            "1gGG9RpjLMi7Emwh13/z5CN1+ISLsPL3hJXP5gQcNkE=" "CVE-2021-4010")
-+          (fpgit "e56f61c79fc3cee26d83cda0f84ae56d5979f768"
-+            "e1KgSXGwwI3GgcYeWaF3KHPmkE4tf9VTqvfTYqRpysY=" "CVE-2021-4011")
-+
-           # The build process tries to create the specified logdir when building.
-           #
-           # We set it to /var/log which can't be touched from inside the sandbox causing the build to hard-fail
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150773
+base-commit: 2a9ed54bae7e321cdcc2d0a9490c5112fd444b27
