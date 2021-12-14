@@ -1,45 +1,30 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php: skip performance sensitive tests
-Date: Tue, 14 Dec 2021 21:52:45 +0000
-Message-ID: <150770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php: skip performance sensitive tests
+Date: Tue, 14 Dec 2021 21:52:46 +0000
+Message-ID: <150770.patch.e0d9f1bb03e4@nixpkgs.nixlore.dev>
+In-Reply-To: <150770@nixpkgs.nixlore.dev>
+References: <150770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150770/commits/e0d9f1bb03e4e84f8f00368bc318788fa687e72e
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some tests in PHP assume that they will run within 1.5 seconds. This isn't a valid assumption on Hydra when overloaded. Setting an environment variable makes PHP skip those tests.
-
-Fixes flaky builds, such as https://hydra.nixos.org/build/161350639/nixlog/17.
-
-I don't know if that's a reasonable way to set an environment variable for check phase.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150770
-base-commit: 3a69a7eaaa100fd042cd678e0d22266543b028b7
+ pkgs/development/interpreters/php/generic.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
+index 7a1ee2a2ebaf..bf2ff11158ec 100644
+--- a/pkgs/development/interpreters/php/generic.nix
++++ b/pkgs/development/interpreters/php/generic.nix
+@@ -212,6 +212,7 @@ let
+           ;
+ 
+           CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++11";
++          SKIP_PERF_SENSITIVE = 1;
+ 
+           configureFlags =
+             # Disable all extensions
