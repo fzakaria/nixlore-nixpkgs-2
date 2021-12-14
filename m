@@ -1,132 +1,42 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openafs: run nixpkgs-fmt
-Date: Tue, 14 Dec 2021 19:07:07 +0000
-Message-ID: <150747.patch.348ba9ec8012@nixpkgs.nixlore.dev>
-In-Reply-To: <150747@nixpkgs.nixlore.dev>
-References: <150747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse-tools.rust-synapse-compress-state: 0.1.0 -> 0.1.2
+Date: Tue, 14 Dec 2021 19:09:35 +0000
+Message-ID: <150748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150747/commits/348ba9ec8012279479bc5f1b584cfe5504793940
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150748
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 1a3b084c63132d11eece4ea7d109723429ff2a71)
----
- pkgs/servers/openafs/1.8/default.nix | 39 +++++++++++++++++++++++-----
- pkgs/servers/openafs/1.8/module.nix  | 19 +++++++++++---
- pkgs/servers/openafs/1.8/srcs.nix    |  6 +++--
- 3 files changed, 52 insertions(+), 12 deletions(-)
+###### Motivation for this change
+https://github.com/matrix-org/rust-synapse-compress-state/releases/tag/v0.1.2
 
-diff --git a/pkgs/servers/openafs/1.8/default.nix b/pkgs/servers/openafs/1.8/default.nix
-index 918a20ce5a32..e84cac380ab3 100644
---- a/pkgs/servers/openafs/1.8/default.nix
-+++ b/pkgs/servers/openafs/1.8/default.nix
-@@ -1,7 +1,23 @@
--{ lib, stdenv, buildPackages, fetchurl, which, autoconf, automake, flex
--, bison , glibc, perl, libkrb5, libxslt, docbook_xsl, file
--, docbook_xml_dtd_43, libtool_2
--, withDevdoc ? false, doxygen, dblatex # Extra developer documentation
-+{ lib
-+, stdenv
-+, buildPackages
-+, fetchurl
-+, which
-+, autoconf
-+, automake
-+, flex
-+, bison
-+, glibc
-+, perl
-+, libkrb5
-+, libxslt
-+, docbook_xsl
-+, file
-+, docbook_xml_dtd_43
-+, libtool_2
-+, withDevdoc ? false
-+, doxygen
-+, dblatex # Extra developer documentation
- , ncurses # Extra ncurses utilities. Needed for debugging and monitoring.
- , tsmbac ? null # Tivoli Storage Manager Backup Client from IBM
- }:
-@@ -10,13 +26,22 @@ with (import ./srcs.nix { inherit fetchurl; });
- let
-   inherit (lib) optional optionalString optionals;
- 
--in stdenv.mkDerivation {
-+in
-+stdenv.mkDerivation {
-   pname = "openafs";
-   inherit version srcs;
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
--  nativeBuildInputs = [ autoconf automake flex libxslt libtool_2 perl
--    which bison ] ++ optionals withDevdoc [ doxygen dblatex ];
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    flex
-+    libxslt
-+    libtool_2
-+    perl
-+    which
-+    bison
-+  ] ++ optionals withDevdoc [ doxygen dblatex ];
- 
-   buildInputs = [ libkrb5 ncurses ];
- 
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index 4f1404b62820..f8b2d222af17 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -1,5 +1,17 @@
--{ lib, stdenv, fetchurl, which, autoconf, automake, flex, bison
--, kernel, glibc, perl, libtool_2, libkrb5 }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, which
-+, autoconf
-+, automake
-+, flex
-+, bison
-+, kernel
-+, glibc
-+, perl
-+, libtool_2
-+, libkrb5
-+}:
- 
- with (import ./srcs.nix {
-   inherit fetchurl;
-@@ -9,7 +21,8 @@ let
-   modDestDir = "$out/lib/modules/${kernel.modDirVersion}/extra/openafs";
-   kernelBuildDir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
- 
--in stdenv.mkDerivation {
-+in
-+stdenv.mkDerivation {
-   name = "openafs-${version}-${kernel.modDirVersion}";
-   inherit version src;
- 
-diff --git a/pkgs/servers/openafs/1.8/srcs.nix b/pkgs/servers/openafs/1.8/srcs.nix
-index 75194ed61ada..b8ea522fe4fe 100644
---- a/pkgs/servers/openafs/1.8/srcs.nix
-+++ b/pkgs/servers/openafs/1.8/srcs.nix
-@@ -6,9 +6,11 @@ rec {
-     sha256 = "sha256-58S+1wdbzWQC4/DC1bnb52rS7jxf1d3DlzozVsoj70Q=";
-   };
- 
--  srcs = [ src
-+  srcs = [
-+    src
-     (fetchurl {
-       url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-doc.tar.bz2";
-       sha256 = "sha256-y17O3C4WS+o7SMayydbxw2v96R0GikxiqciF30j+jms=";
--    })];
-+    })
-+  ];
- }
+Automatic compressor release!
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150748
+base-commit: dc6a5c46c0d04635938599d11dfa50c4cfd9379e
