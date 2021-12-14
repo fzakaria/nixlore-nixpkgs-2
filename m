@@ -1,41 +1,66 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.{github,nix-thunk}: Fix
-Date: Tue, 14 Dec 2021 04:30:37 +0000
-Message-ID: <150635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.{github,nix-thunk}: Fix
+Date: Tue, 14 Dec 2021 04:30:38 +0000
+Message-ID: <150635.patch.eef30d9132c9@nixpkgs.nixlore.dev>
+In-Reply-To: <150635@nixpkgs.nixlore.dev>
+References: <150635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150635/commits/eef30d9132c9dbd68d88999264b3e4bcdd42ae4d
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`hackage-packages.nix` should be regenerated instead of hand-updated, but I don't know the proper way to do that.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150635
-base-commit: 90a8618c03970d3ee190c7c8da9b19a0a1b05e44
+ .../haskell-modules/configuration-common.nix     | 16 ++++++++++------
+ .../configuration-hackage2nix/broken.yaml        |  2 --
+ 2 files changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index b99e50a934de..bb93acf52e34 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1695,12 +1695,16 @@ self: super: {
+   # Issue reported upstream, no bug tracker url yet.
+   darcs = doJailbreak super.darcs;
+ 
+-  # Too strict version bounds on base16-bytestring and http-link-header.
+-  # This patch will be merged when next release comes.
+-  github = appendPatch (pkgs.fetchpatch {
+-    url = "https://github.com/phadej/github/commit/514b175851dd7c4a9722ff203dd6f652a15d33e8.patch";
+-    sha256 = "0pmx54xd7ah85y9mfi5366wbnwrp918j0wbx8yw8hrdac92qi4gh";
+-  }) super.github;
++  nix-thunk = appendPatches [
++    (pkgs.fetchpatch {
++      url = "https://github.com/obsidiansystems/nix-thunk/commit/49d27a85dd39cd9413c99958c67e596756a502b5.patch";
++      sha256 = "1p1n0123yrbdqyfk4kx3gq6bdv65l1bxgbsg51ckcwclg54xp2p5";
++    })
++    (pkgs.fetchpatch {
++      url = "https://github.com/obsidiansystems/nix-thunk/commit/512867c651977265d5d8f456b538f7a364ec8a8b.patch";
++      sha256 = "121yg26y4g28k8xv7y1j6c3pxm17vsjn3vi62kkc8g928c47yd02";
++    })
++  ] super.nix-thunk;
+ 
+   # list `modbus` in librarySystemDepends, correct to `libmodbus`
+   libmodbus = overrideCabal (drv: {
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index fc9a0d3e3f42..d4b6732c15b9 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1688,7 +1688,6 @@ broken-packages:
+   - git-cuk
+   - git-date
+   - gitdo
+-  - github
+   - github-backup
+   - github-data
+   - github-tools
+@@ -3386,7 +3385,6 @@ broken-packages:
+   - nix-freeze-tree
+   - nixfromnpm
+   - nixpkgs-update
+-  - nix-thunk
+   - nix-tools
+   - nkjp
+   - nlp-scores
