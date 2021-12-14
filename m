@@ -1,53 +1,45 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xorgserver: apply CVE patches
+Subject: [PATCH 0/1] nixos/snapserver: fix listenAddress configuration flags
 Date: Tue, 14 Dec 2021 18:11:46 +0000
-Message-ID: <150742.patch.7101e3e58063@nixpkgs.nixlore.dev>
-In-Reply-To: <150742@nixpkgs.nixlore.dev>
-References: <150742@nixpkgs.nixlore.dev>
+Message-ID: <150743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150742/commits/7101e3e5806329e8fbb511bd25e9bdce091b095b
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150743
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 8a415c57a61f..27a4da9622bf 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -649,11 +649,30 @@ self: super:
-         ];
-         postInstall = ":"; # prevent infinite recursion
-       });
-+
-+      fpgit = commit: sha256: name: fetchpatch (
-+        {
-+          url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/${commit}.diff";
-+          inherit sha256;
-+        } // lib.optionalAttrs (name != null) {
-+            name = name + ".patch";
-+          }
-+      );
-     in
-       if (!isDarwin)
-       then {
-         outputs = [ "out" "dev" ];
-         patches = [
-+          # https://lists.x.org/archives/xorg-announce/2021-December/003122.html
-+          (fpgit "ebce7e2d80e7c80e1dda60f2f0bc886f1106ba60"
-+            "sNi16FqN4rS4s8j5+PUVeOQBasccCkB5KvywP7xl28M=" "CVE-2021-4008")
-+          (fpgit "b5196750099ae6ae582e1f46bd0a6dad29550e02"
-+            "5hgzQXBBaJfhSTa9hs8K2N1fQ6+Vp8TTkertmQhkw8Y=" "CVE-2021-4009")
-+          (fpgit "6c4c53010772e3cb4cb8acd54950c8eec9c00d21"
-+            "1gGG9RpjLMi7Emwh13/z5CN1+ISLsPL3hJXP5gQcNkE=" "CVE-2021-4010")
-+          (fpgit "e56f61c79fc3cee26d83cda0f84ae56d5979f768"
-+            "e1KgSXGwwI3GgcYeWaF3KHPmkE4tf9VTqvfTYqRpysY=" "CVE-2021-4011")
-+
-           # The build process tries to create the specified logdir when building.
-           #
-           # We set it to /var/log which can't be touched from inside the sandbox causing the build to hard-fail
+The command line arguments the nixos module uses were incorrect and hence the configuration options `services.snapserver.http.listenAddress` and `services.snapserver.tcp.listenAddress` had no effect. The upstream default "0.0.0.0" was always used.
+
+See https://github.com/badaix/snapcast/blob/master/server/snapserver.cpp#L84 for the implementation of the command line flags, they are not documented.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+**Maintainer Highlight**: @tobim
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150743
+base-commit: fc58c3761e9b9b3aee635bb2894bab97aa1b6ff6
