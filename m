@@ -1,17 +1,21 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flannel: 0.13.0 -> 0.15.1
-Date: Tue, 14 Dec 2021 14:11:37 +0000
-Message-ID: <149437.c993580979@nixpkgs.nixlore.dev>
-In-Reply-To: <149437@nixpkgs.nixlore.dev>
-References: <149437@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: tailwindcss cli
+Date: Tue, 14 Dec 2021 14:46:29 +0000
+Message-ID: <149333.c993615319@nixpkgs.nixlore.dev>
+In-Reply-To: <149333@nixpkgs.nixlore.dev>
+References: <149333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149437#issuecomment-993580979
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149333#issuecomment-993615319
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased once more to be on top of the K8s tests fix.
+> Are you sure about this? If I take for example `leetcode-cli`, it does not exist in `all-packages.nix` while it appears in [search.nixos.org](https://search.nixos.org).
+> 
+> And there are many other examples of packages that I can find in [search.nixos.org](https://search.nixos.org) belonging to `pkgs/development/node-packages/node-packages.json` and not to `all-packages.nix`.
 
-@ofborg test kubernetes
+looks like the import in nixos-search is broken: https://github.com/NixOS/nixos-search/runs/4521001235?check_suite_focus=true
+
+Tracked here: https://github.com/NixOS/nixos-search/issues/389
