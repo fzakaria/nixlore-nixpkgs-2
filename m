@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-vision: 2.6.2 -> 2.6.3
-Date: Tue, 14 Dec 2021 10:03:18 +0000
-Message-ID: <150547.merged.1639476198@nixpkgs.nixlore.dev>
-In-Reply-To: <150547@nixpkgs.nixlore.dev>
-References: <150547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sssd: 2.6.0 -> 2.6.1, fix broken build
+Date: Tue, 14 Dec 2021 10:07:31 +0000
+Message-ID: <150508.rc768502298@nixpkgs.nixlore.dev>
+In-Reply-To: <150508.patch.580952d78734@nixpkgs.nixlore.dev>
+References: <150508@nixpkgs.nixlore.dev> <150508.patch.580952d78734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150508#discussion_r768502298
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d86f51477a6c0b49e27986ebd7064daef78a39b.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10594,7 +10594,7 @@ with pkgs;
+>  
+>    sssd = callPackage ../os-specific/linux/sssd {
+>      inherit (perlPackages) Po4a;
+> -    inherit (python27Packages) ldap;
+> +    inherit (python3Packages) ldap python;
+
+Why not use python3 and python3.pkgs.ldap?
