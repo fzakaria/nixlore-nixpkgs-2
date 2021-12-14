@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Meson: init at 0.60.2
-Date: Tue, 14 Dec 2021 05:29:14 +0000
-Message-ID: <150486.rc768327710@nixpkgs.nixlore.dev>
+Date: Tue, 14 Dec 2021 05:58:53 +0000
+Message-ID: <150486.rc768338699@nixpkgs.nixlore.dev>
 In-Reply-To: <150486.rc768266265@nixpkgs.nixlore.dev>
 References: <150486@nixpkgs.nixlore.dev> <150486.rc768266265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150486#discussion_r768327710
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150486#discussion_r768338699
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-        ([var_name + '_FOR_BUILD'] if is_cross else [var_name]),
 > ++        [var_name + '_FOR_BUILD'] ++ ([] if is_cross else [var_name]),
 
-What is the problem? I like Python but I am not a guru...
+Python does not have `++` operator.
