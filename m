@@ -1,39 +1,59 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vault-bin: 1.9.0 -> 1.9.1
-Date: Tue, 14 Dec 2021 02:51:35 +0000
-Message-ID: <150632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vault-bin: 1.9.0 -> 1.9.1
+Date: Tue, 14 Dec 2021 02:51:36 +0000
+Message-ID: <150632.patch.2d1875095a0c@nixpkgs.nixlore.dev>
+In-Reply-To: <150632@nixpkgs.nixlore.dev>
+References: <150632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150632/commits/2d1875095a0c2c171045edfd495332f0151511a1
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150632
-base-commit: 69958994ab2c4c41f82db658ae6333b91079bcf6
+ pkgs/tools/security/vault/vault-bin.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
+index 0fab9041a63d..1ffd793be8b2 100644
+--- a/pkgs/tools/security/vault/vault-bin.nix
++++ b/pkgs/tools/security/vault/vault-bin.nix
+@@ -1,30 +1,30 @@
+ { lib, stdenv, fetchurl, unzip, makeWrapper, gawk, glibc }:
+ 
+ let
+-  version = "1.9.0";
++  version = "1.9.1";
+ 
+   sources = let
+     base = "https://releases.hashicorp.com/vault/${version}";
+   in {
+     x86_64-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_amd64.zip";
+-      sha256 = "sha256-atiwnKcNXCgiyHG3vSDs3vto6dpMS5qmBiAAqb/xn3o=";
++      sha256 = "sha256-kP1wLbkktVCTZopVaT0h/WKqAG3Pd9g7qeruk4MIWJM=";
+     };
+     i686-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_386.zip";
+-      sha256 = "sha256-ZqsWWyaZ7b7RjR999mvHe+f68w3+x5xwPB+EXseYaKk=";
++      sha256 = "sha256-cTZ/hek8wQo9FxIRQ/cc23h7Nqjfonvprf492/lSzLw=";
+     };
+     x86_64-darwin = fetchurl {
+       url = "${base}/vault_${version}_darwin_amd64.zip";
+-      sha256 = "sha256-PXK72di2SNAgyAqu1SimZNN3YLqWwMw9E2cagpN3b4Y=";
++      sha256 = "sha256-uKW9Yl4PjxWJ886OVAHl1sbPhgYWoL6IJK44vczLQsY=";
+     };
+     aarch64-darwin = fetchurl {
+       url = "${base}/vault_${version}_darwin_arm64.zip";
+-      sha256 = "sha256-7OxGz3jqzvfC/y2vkTdhQ+IjmMSQ4XmSHecbJ/oM2EI=";
++      sha256 = "sha256-J0qwUBcnZRZU5TTQB3K8wNE6rdQC1Boy/gKNQRvUYEI=";
+     };
+     aarch64-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_arm64.zip";
+-      sha256 = "sha256-Yy7mdXXdEBl1u/KB95/bWaDdej9SSIOMQsk3KCEeR5s=";
++      sha256 = "sha256-eU5s15tBuZFThJGNtnjOV07tiBoVjSSHMS9sY2WqO1o=";
+     };
+   };
+ 
