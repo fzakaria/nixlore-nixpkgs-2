@@ -1,15 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] calibre: fix CVE-2021-44686 (security)
-Date: Tue, 14 Dec 2021 21:06:18 +0000
-Message-ID: <150758.merged.1639515978@nixpkgs.nixlore.dev>
-In-Reply-To: <150758@nixpkgs.nixlore.dev>
-References: <150758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nanosaur: init at unstable-2021-12-03
+Date: Tue, 14 Dec 2021 21:07:57 +0000
+Message-ID: <150746.rc769046162@nixpkgs.nixlore.dev>
+In-Reply-To: <150746.patch.98f026b5d12c@nixpkgs.nixlore.dev>
+References: <150746@nixpkgs.nixlore.dev> <150746.patch.98f026b5d12c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150758
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150746#discussion_r769046162
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 2a9ed54bae7e321cdcc2d0a9490c5112fd444b27.
+> diff --git a/pkgs/games/nanosaur/default.nix b/pkgs/games/nanosaur/default.nix
+> @@ -0,0 +1,48 @@
+> +{ lib, stdenv, fetchFromGithub, SDL2, cmake, makeWrapper }:
+
+```suggestion
+{ lib, stdenv, fetchFromGitHub, SDL2, cmake, makeWrapper }:
+```
+my bad
