@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xorgserver: apply CVE patches
-Date: Tue, 14 Dec 2021 19:31:52 +0000
-Message-ID: <150742.c993910642@nixpkgs.nixlore.dev>
-In-Reply-To: <150742@nixpkgs.nixlore.dev>
-References: <150742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.valentjn.vscode-ltex: 13.0.0 -> 13.1.0
+Date: Tue, 14 Dec 2021 19:34:26 +0000
+Message-ID: <150738.r831951786@nixpkgs.nixlore.dev>
+In-Reply-To: <150738@nixpkgs.nixlore.dev>
+References: <150738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150742#issuecomment-993910642
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150738#pullrequestreview-831951786
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't realize that the two darwin platforms are using such an old version (1.18.4).  I don't feel like backporting these fixes, so I assume I'll change this PR to be linux-only (no `commonPatches`).  There are probably more vulnerabilities in the old version already anyway, but certainly feel free to fix them (in a separate PR).
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 150738 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- vscode-extensions.valentjn.vscode-ltex
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
