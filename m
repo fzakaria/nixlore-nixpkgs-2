@@ -1,13 +1,13 @@
-From: "nuxeh" <nuxeh@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] url-bot-rs: init at 0.3.1; nixos/url-bot-rs: init
-Date: Mon, 13 Dec 2021 19:18:08 +0000
-Message-ID: <105315.rc768049412@nixpkgs.nixlore.dev>
+Date: Tue, 14 Dec 2021 19:11:57 +0000
+Message-ID: <105315.rc768967509@nixpkgs.nixlore.dev>
 In-Reply-To: <105315.rc768041319@nixpkgs.nixlore.dev>
 References: <105315@nixpkgs.nixlore.dev> <105315.rc768041319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105315#discussion_r768049412
-X-GitHub-Login: nuxeh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105315#discussion_r768967509
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    update-source-version ${pname} "''${version#v}"
 > +  '';
 
-Cheeky :D
+Right back at you!
+
+https://github.com/nuxeh/url-bot-rs/releases/tag/v0.3.2
