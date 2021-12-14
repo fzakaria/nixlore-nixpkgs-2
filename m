@@ -1,54 +1,58 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] ocamlPackages.x509: 0.14.1 -> 0.15.2
-Date: Tue, 14 Dec 2021 14:07:40 +0000
-Message-ID: <150712.patch.4f4f8c06a8ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] ocamlPackages.awa*: 0.0.4 -> 0.0.5
+Date: Tue, 14 Dec 2021 14:07:41 +0000
+Message-ID: <150712.patch.d58643a13c9f@nixpkgs.nixlore.dev>
 In-Reply-To: <150712@nixpkgs.nixlore.dev>
 References: <150712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150712/commits/4f4f8c06a8ca42adfa93a2375693337fe553029e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150712/commits/d58643a13c9f491b23764d6d08d7d6ebba0e2579
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mirleft/ocaml-x509/releases/tag/v0.15.0
-https://github.com/mirleft/ocaml-x509/releases/tag/v0.15.1
-https://github.com/mirleft/ocaml-x509/releases/tag/v0.15.2
+https://github.com/mirage/awa-ssh/releases/tag/v0.0.5
 ---
- pkgs/development/ocaml-modules/x509/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/awa/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
-index 8330eb279651..116772e78193 100644
---- a/pkgs/development/ocaml-modules/x509/default.nix
-+++ b/pkgs/development/ocaml-modules/x509/default.nix
-@@ -1,6 +1,6 @@
- { lib, fetchurl, buildDunePackage
- , alcotest, cstruct-unix
--, asn1-combinators, domain-name, fmt, gmap, pbkdf, rresult, mirage-crypto, mirage-crypto-ec, mirage-crypto-pk
-+, asn1-combinators, domain-name, fmt, gmap, pbkdf, mirage-crypto, mirage-crypto-ec, mirage-crypto-pk, ipaddr
- , logs, base64
+diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
+index 4316d06d9351..d870ab865053 100644
+--- a/pkgs/development/ocaml-modules/awa/default.nix
++++ b/pkgs/development/ocaml-modules/awa/default.nix
+@@ -1,21 +1,21 @@
+ { lib, buildDunePackage, fetchurl
+ , ppx_sexp_conv, ppx_cstruct
+ , mirage-crypto, mirage-crypto-rng, mirage-crypto-pk
+-, x509, cstruct, cstruct-unix, cstruct-sexp, sexplib
++, x509, cstruct, cstruct-unix, cstruct-sexp, sexplib, eqaf
+ , rresult, mtime, logs, fmt, cmdliner, base64, hacl_x25519
+ , zarith
  }:
  
-@@ -8,17 +8,17 @@ buildDunePackage rec {
+ buildDunePackage rec {
+   pname = "awa";
+-  version = "0.0.4";
++  version = "0.0.5";
+ 
    minimumOCamlVersion = "4.07";
- 
-   pname = "x509";
--  version = "0.14.1";
-+  version = "0.15.2";
- 
-   src = fetchurl {
-     url = "https://github.com/mirleft/ocaml-x509/releases/download/v${version}/x509-v${version}.tbz";
--    sha256 = "d91eb4f2790f9d098713c71cc4b5d12706aedb1795666b5e6d667fe5c262f9c3";
-+    sha256 = "4034afdd83a0cb8291b1f809403015da9139bd772813d59d6093e42ec31ba643";
-   };
- 
    useDune2 = true;
  
-   buildInputs = [ alcotest cstruct-unix ];
--  propagatedBuildInputs = [ asn1-combinators domain-name fmt gmap mirage-crypto mirage-crypto-pk mirage-crypto-ec pbkdf rresult logs base64 ];
-+  propagatedBuildInputs = [ asn1-combinators domain-name fmt gmap mirage-crypto mirage-crypto-pk mirage-crypto-ec pbkdf logs base64 ipaddr ];
+   src = fetchurl {
+-    url = "https://github.com/mirage/awa-ssh/releases/download/v${version}/awa-v${version}.tbz";
+-    sha256 = "1l7nsd8jifxjq78xyzcc0z9igc02m2qlvv4cxzsgdim6n1jfzxj2";
++    url = "https://github.com/mirage/awa-ssh/releases/download/v${version}/awa-${version}.tbz";
++    sha256 = "14hqzmikp3hlynhs0wnwj2491106if183swsl7ldk4215a0b7ms4";
+   };
+ 
+   nativeBuildInputs = [ ppx_cstruct ];
+@@ -24,7 +24,7 @@ buildDunePackage rec {
+     mirage-crypto mirage-crypto-rng mirage-crypto-pk x509
+     cstruct cstruct-sexp sexplib mtime
+     logs base64 hacl_x25519 zarith
+-    ppx_sexp_conv
++    ppx_sexp_conv eqaf
+   ];
  
    doCheck = true;
- 
