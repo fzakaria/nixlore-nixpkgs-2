@@ -1,39 +1,61 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/26] pantheon.switchboard-plug-onlineaccounts: 6.2.2 -> 6.3.0
-Date: Tue, 14 Dec 2021 03:39:34 +0000
-Message-ID: <150634.patch.b6ee09b5f5c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/26] pantheon.elementary-tasks: 6.0.4 -> 6.1.0
+Date: Tue, 14 Dec 2021 03:39:35 +0000
+Message-ID: <150634.patch.1ea2e9ad91f4@nixpkgs.nixlore.dev>
 In-Reply-To: <150634@nixpkgs.nixlore.dev>
 References: <150634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150634/commits/b6ee09b5f5c498c558b096c951bc2dfbb7585770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150634/commits/1ea2e9ad91f40607ca5291ce9483e550039035f4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2ce09af75c2e73f64f34b5e979b91ec23a1e1541)
+(cherry picked from commit 7cd7809839cf39b5d0d7f189a99153fab203a9c9)
 ---
- .../apps/switchboard-plugs/onlineaccounts/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../apps/elementary-tasks/default.nix         | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
-index 409679407d81..46703b349e67 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+index 52bda92ceb0d..7ef0efaa49f1 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+@@ -26,21 +26,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-onlineaccounts";
--  version = "6.2.2";
-+  version = "6.3.0";
+   pname = "elementary-tasks";
+-  version = "6.0.4";
+-
+-  repoName = "tasks";
++  version = "6.1.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = pname;
+-    repo = repoName;
++    repo = "tasks";
      rev = version;
--    sha256 = "sha256-L1SL8YbsYKdE+mvRW/fxjNoiyXRXTyV2ru7/tZzgTfM=";
-+    sha256 = "sha256-aRh2zbKqcGOH4Qw5gdJw07hod8a/QGWUcJo/2R9erQs=";
+-    sha256 = "1gb51gm8qgd8yzhqb7v69p2f1fgm3qf534if4lc85jrjsb8hgmhl";
+-  };
+-
+-  passthru = {
+-    updateScript = nix-update-script {
+-      attrPath = "pantheon.${pname}";
+-    };
++    sha256 = "sha256-Gt9Hp9m28QdAFnKIT1xcbiSM5cn6kW7wEXmi/iFfu8k=";
    };
  
    nativeBuildInputs = [
+@@ -74,6 +66,12 @@ stdenv.mkDerivation rec {
+     patchShebangs meson/post_install.py
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = "pantheon.${pname}";
++    };
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/elementary/tasks";
+     description = "Synced tasks and reminders on elementary OS";
