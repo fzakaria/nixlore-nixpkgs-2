@@ -1,40 +1,35 @@
-From: "luxzeitlos" <luxzeitlos@users.noreply.github.com>
+From: "Lux" <lux@lux.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nanosaur: init at unstable-2021-12-03
-Date: Tue, 14 Dec 2021 19:06:44 +0000
-Message-ID: <150746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add lux
+Date: Tue, 14 Dec 2021 19:06:45 +0000
+Message-ID: <150746.patch.5ca3d755e171@nixpkgs.nixlore.dev>
+In-Reply-To: <150746@nixpkgs.nixlore.dev>
+References: <150746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150746/commits/5ca3d755e171a11c8bced8f3721bca949dc27885
 X-GitHub-Login: luxzeitlos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add [nanosaur](https://github.com/jorio/Nanosaur) package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150746
-base-commit: 7948aed6ec917c9bcffd218deb0a6cc53e3eca97
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 22dc8578b26f..08b38c67ba93 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7054,6 +7054,12 @@
+       fingerprint = "BA3A 5886 AE6D 526E 20B4  57D6 6A37 DF94 8318 8492";
+     }];
+   };
++  lux = {
++    email = "lux@lux.name";
++    githubId = 1208273;
++    matrix = "@lux:ontheblueplanet.com";
++    name = "Lux";
++  };
+   luz = {
+     email = "luz666@daum.net";
+     github = "Luz";
