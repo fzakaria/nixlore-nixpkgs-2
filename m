@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Meson: init at 0.60.2
-Date: Tue, 14 Dec 2021 15:46:12 +0000
-Message-ID: <150486.rc768797736@nixpkgs.nixlore.dev>
+Date: Tue, 14 Dec 2021 16:38:22 +0000
+Message-ID: <150486.rc768847831@nixpkgs.nixlore.dev>
 In-Reply-To: <150486.rc768266824@nixpkgs.nixlore.dev>
 References: <150486@nixpkgs.nixlore.dev> <150486.rc768266824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150486#discussion_r768797736
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150486#discussion_r768847831
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  meson = meson_0_57;
 > +  meson_0_57 = callPackage ../development/tools/build-managers/meson/0.57 { };
 
-I think it smooths the transition.
-
-When we start some sprintable in the near future, we will find some packages that depend on the older Meson; so, maintaining a `meson_0_57` attribute can be used on these cases as a safe fallback in this transition.
+Looking at other similar packages, it will likely just cause the old Meson to remain in tree forever. And maintaining the old Meson is precisely what I do not want to do. It is already hard to review the changes (need to checkout the branch and compare with meld).
