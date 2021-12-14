@@ -1,15 +1,15 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtoxcore: 0.2.12 -> 0.2.13
-Date: Tue, 14 Dec 2021 04:41:13 +0000
-Message-ID: <150639.closed.1639456873@nixpkgs.nixlore.dev>
-In-Reply-To: <150639@nixpkgs.nixlore.dev>
-References: <150639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: remove dashboard
+Date: Tue, 14 Dec 2021 04:46:41 +0000
+Message-ID: <150622.c993154732@nixpkgs.nixlore.dev>
+In-Reply-To: <150622@nixpkgs.nixlore.dev>
+References: <150622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150639
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150622#issuecomment-993154732
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Should we also remove `addons/dns` or maybe the entire `addons` module?
