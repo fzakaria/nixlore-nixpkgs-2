@@ -1,24 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Meson: init at 0.60.2
-Date: Tue, 14 Dec 2021 19:38:20 +0000
-Message-ID: <150486.rc768985628@nixpkgs.nixlore.dev>
-In-Reply-To: <150486.rc768266824@nixpkgs.nixlore.dev>
-References: <150486@nixpkgs.nixlore.dev> <150486.rc768266824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog: 3.3.14 -> 3.3.15
+Date: Tue, 14 Dec 2021 20:17:00 +0000
+Message-ID: <150511.c993946008@nixpkgs.nixlore.dev>
+In-Reply-To: <150511@nixpkgs.nixlore.dev>
+References: <150511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150486#discussion_r768985628
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150511#issuecomment-993946008
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3366,7 +3366,9 @@ with pkgs;
->  
->    merriweather-sans = callPackage ../data/fonts/merriweather-sans { };
->  
-> -  meson = callPackage ../development/tools/build-managers/meson { };
-> +  meson = meson_0_57;
-> +  meson_0_57 = callPackage ../development/tools/build-managers/meson/0.57 { };
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-Solved
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-150511-to-release-21.05 origin/release-21.05
+cd .worktree/backport-150511-to-release-21.05
+git checkout -b backport-150511-to-release-21.05
+ancref=$(git merge-base 5a32f24cd8c23594aa941f4dce1a5616fc624e0c 6dd67c31d2828ec8483c60fe54d8fc10af225fc8)
+git cherry-pick -x $ancref..6dd67c31d2828ec8483c60fe54d8fc10af225fc8
+```
