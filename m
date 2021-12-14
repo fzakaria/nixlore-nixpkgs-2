@@ -1,23 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghcHEAD: refine enableDwarf platform condition for darwin
-Date: Tue, 14 Dec 2021 10:19:04 +0000
-Message-ID: <150177.rc768513601@nixpkgs.nixlore.dev>
-In-Reply-To: <150177.rc767717659@nixpkgs.nixlore.dev>
-References: <150177@nixpkgs.nixlore.dev> <150177.rc767717659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaview: 5.0.4 -> 5.0.5
+Date: Tue, 14 Dec 2021 10:38:56 +0000
+Message-ID: <150447.merged.1639478336@nixpkgs.nixlore.dev>
+In-Reply-To: <150447@nixpkgs.nixlore.dev>
+References: <150447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150177#discussion_r768513601
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150447
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-> @@ -14,6 +14,7 @@
->    # Libdw.c only supports x86_64, i686 and s390x
->  , enableDwarf ? stdenv.targetPlatform.isx86 &&
->                  !stdenv.targetPlatform.isDarwin &&
-> +                !stdenv.hostPlatform.isDarwin &&
->                  !stdenv.targetPlatform.isWindows
-
-Good idea, I like how this is self-documenting. Why the s390 though?
+Merged into master as e5a6bba62bd25d968536e88bfb91cd201ba986ec.
