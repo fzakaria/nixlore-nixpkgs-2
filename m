@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python unstable 2021-12-07
-Date: Tue, 14 Dec 2021 20:07:36 +0000
-Message-ID: <149301.c993938807@nixpkgs.nixlore.dev>
-In-Reply-To: <149301@nixpkgs.nixlore.dev>
-References: <149301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.48.0 -> 1.49.0
+Date: Tue, 14 Dec 2021 21:38:34 +0000
+Message-ID: <149387.r832069658@nixpkgs.nixlore.dev>
+In-Reply-To: <149387@nixpkgs.nixlore.dev>
+References: <149387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149301#issuecomment-993938807
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149387#pullrequestreview-832069658
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build failures are relatively minor. Going to finish fixing in staging
+Approved.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
