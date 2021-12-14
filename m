@@ -1,66 +1,40 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.shellFor creates invalid NIX_GHC_DOCDIR
-Date: Tue, 14 Dec 2021 12:26:50 +0000
-Message-ID: <150666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plasma5: 5.23.3 -> 5.23.4
+Date: Tue, 14 Dec 2021 12:35:07 +0000
+Message-ID: <150667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150666
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150667
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
+Simple version bump for KDE Plasma5 desktop.
 
-haskellPackages.shellFor function creates environment with `NIX_GHC_DOCDIR`
-variable set to non-existent path.
+###### Things done
 
-### Steps To Reproduce
-````
-$ cat bad.nix
-let
-  pkgs = import ./. {};
-in pkgs.haskellPackages.shellFor {
-  packages = p: [ p.lens ];
-}
-$ nix-shell bad.nix --run 'ls -al $NIX_GHC_DOCDIR'
-ls: cannot access '/nix/store/5hjpspgqm47hqwdjrryrqglp0zfz0b0a-ghc-8.10.7-with-packages/share/doc/ghc/html': No such file or directory
-````
-
-### Expected behavior
-
-`$NIX_GHC_DOCDIR` points to directory with html documentation of all
-dependencies.
-
-### Notify maintainers
-
-@peti
-@cdepillabout
-@expipiplus1
-@maralorn
-@sternenseemann
-@cstrahan
-
-### Metadata
-````
-$ git show
-commit 290ab1ac45f92825613c5f24cc4896dd6524b748
-Merge: d77cd852ab1 e06f742bebd
-Author: Maciej Krüger <mkg20001@gmail.com>
-Date:   Sun Dec 12 08:56:08 2021 +0100
-
-    Merge pull request #150379 from r-ryantm/auto-update/xviewer
-````
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5pre20211007_844dd90`
- - channels(kaction): `"nixpkgs-21.11pre332093.7fad01d9d5a"`
- - nixpkgs: `/home/kaction/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150666
+GitHub: https://github.com/NixOS/nixpkgs/pull/150667
+base-commit: d995f2abb98b92b26cc4b8044e3a3251a067757b
