@@ -1,40 +1,47 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teleport: 7.3.2 -> 8.0.6
-Date: Tue, 14 Dec 2021 14:32:24 +0000
-Message-ID: <150717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teleport: 7.3.2 -> 8.0.6
+Date: Tue, 14 Dec 2021 14:32:25 +0000
+Message-ID: <150717.patch.89933928fa08@nixpkgs.nixlore.dev>
+In-Reply-To: <150717@nixpkgs.nixlore.dev>
+References: <150717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150717/commits/89933928fa08e7234ad45d33d23177090aada436
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-version bump
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150717
-base-commit: a1b519b496ab586f13ee0ea7ab383cbfed0e5454
+ pkgs/servers/teleport/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
+index c2711bcc613b..96342002eed6 100644
+--- a/pkgs/servers/teleport/default.nix
++++ b/pkgs/servers/teleport/default.nix
+@@ -3,20 +3,20 @@ let
+   webassets = fetchFromGitHub {
+     owner = "gravitational";
+     repo = "webassets";
+-    rev = "07493a5e78677de448b0e35bd72bf1dc6498b5ea";
+-    sha256 = "sha256-V1vGGC8Q257iQMhxCBEBkZntt0ckppCJMCEr2Nqxo/M=";
++    rev = "240464d54ac498281592eb0b30c871dc3c7ce09b";
++    sha256 = "sha256-8gt8x2fNh8mA1KCop5dEZmpBWBu7HsrTY5zVUlmKDgs=";
+   };
+ in
+ buildGoModule rec {
+   pname = "teleport";
+-  version = "7.3.2";
++  version = "8.0.6";
+ 
+   # This repo has a private submodule "e" which fetchgit cannot handle without failing.
+   src = fetchFromGitHub {
+     owner = "gravitational";
+     repo = "teleport";
+     rev = "v${version}";
+-    sha256 = "sha256-ZigVfz4P5bVn+5qApmLGlNmzU52ncFjkSbwbPOKI4MA=";
++    sha256 = "sha256-02Wsj2V7RNjKlkgAqj7IqyRGCxml8pw5h0vflqcGAB8=";
+   };
+ 
+   vendorSha256 = null;
