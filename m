@@ -1,41 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 96.0.4664.93 -> 96.0.4664.110
-Date: Tue, 14 Dec 2021 14:26:41 +0000
-Message-ID: <150715.patch.9528f0d87e31@nixpkgs.nixlore.dev>
-In-Reply-To: <150715@nixpkgs.nixlore.dev>
-References: <150715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update bqn
+Date: Tue, 14 Dec 2021 14:26:58 +0000
+Message-ID: <150711.merged.1639492018@nixpkgs.nixlore.dev>
+In-Reply-To: <150711@nixpkgs.nixlore.dev>
+References: <150711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150715/commits/9528f0d87e3134b8ce272161a9315c0569149e1b
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150711
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/12/stable-channel-update-for-desktop_13.html
-
-This update includes 5 security fixes. Google is aware of reports that
-an exploit for CVE-2021-4102 exists in the wild.
-
-CVEs:
-CVE-2021-4098 CVE-2021-4099 CVE-2021-4100 CVE-2021-4101 CVE-2021-4102
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 193f1d3e268c..c3a62b4fd2f7 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "96.0.4664.93",
--    "sha256": "14rlm91pzpdll6x2r1sxdswiv19h1ykxcq0csi9k9g0a9s71yyvw",
--    "sha256bin64": "15233njj6ln7q3c112ssfh9s4m3shhp920zw8648z9dr7k8512qb",
-+    "version": "96.0.4664.110",
-+    "sha256": "1s3ilq0ik36qgqp7l88gfd1yx97zscn8yr2kprsrjfp9q8lrva9n",
-+    "sha256bin64": "17cyj1jx47fz6y26f196xhlngrw5gnjgcvapvgkgswlwd7y67jcb",
-     "deps": {
-       "gn": {
-         "version": "2021-09-24",
+Merged into master as db2588598caa0f1f96f188b1223a449519a6c1d8.
