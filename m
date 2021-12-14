@@ -1,77 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 109: thunderbird-91.3.2: 10 advisories [8.8]
-Date: Tue, 14 Dec 2021 13:59:27 +0000
-Message-ID: <150703@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 109: tightvnc-1.3.10: 1 advisory [9.8]
+Date: Tue, 14 Dec 2021 13:59:29 +0000
+Message-ID: <150704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150704
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=thunderbird&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=thunderbird+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=tightvnc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=tightvnc+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-43537](https://nvd.nist.gov/vuln/detail/CVE-2021-43537) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2021-43539](https://nvd.nist.gov/vuln/detail/CVE-2021-43539) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2021-43528](https://nvd.nist.gov/vuln/detail/CVE-2021-43528) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2021-43536](https://nvd.nist.gov/vuln/detail/CVE-2021-43536) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2021-43541](https://nvd.nist.gov/vuln/detail/CVE-2021-43541) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2021-43542](https://nvd.nist.gov/vuln/detail/CVE-2021-43542) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2021-43545](https://nvd.nist.gov/vuln/detail/CVE-2021-43545) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2021-43543](https://nvd.nist.gov/vuln/detail/CVE-2021-43543) CVSSv3=6.1 (nixos-21.11)
-* [ ] [CVE-2021-43538](https://nvd.nist.gov/vuln/detail/CVE-2021-43538) CVSSv3=4.3 (nixos-21.11)
-* [ ] [CVE-2021-43546](https://nvd.nist.gov/vuln/detail/CVE-2021-43546) CVSSv3=4.3 (nixos-21.11)
+* [ ] [CVE-2021-42785](https://nvd.nist.gov/vuln/detail/CVE-2021-42785) CVSSv3=9.8 (nixos-21.05, nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-43537
+### CVE-2021-42785
 
-An incorrect type conversion of sizes from 64bit to 32bit integers allowed an attacker to corrupt memory leading to a potentially exploitable crash. This vulnerability affects Thunderbird < 91.4.0, Firefox ESR < 91.4.0, and Firefox < 95.
-
-### CVE-2021-43539
-
-Failure to correctly record the location of live pointers across wasm instance calls resulted in a GC occurring within the call not tracing those live pointers. This could have led to a use-after-free causing a potentially exploitable crash. This vulnerability affects Thunderbird < 91.4.0, Firefox ESR < 91.4.0, and Firefox < 95.
-
-### CVE-2021-43528
-
-Thunderbird unexpectedly enabled JavaScript in the composition area. The JavaScript execution context was limited to this area and did not receive chrome-level privileges, but could be used as a stepping stone to further an attack with other vulnerabilities. This vulnerability affects Thunderbird < 91.4.0.
-
-### CVE-2021-43536
-
-Under certain circumstances, asynchronous functions could have caused a navigation to fail but expose the target URL. This vulnerability affects Thunderbird < 91.4.0, Firefox ESR < 91.4.0, and Firefox < 95.
-
-### CVE-2021-43541
-
-When invoking protocol handlers for external protocols, a supplied parameter URL containing spaces was not properly escaped. This vulnerability affects Thunderbird < 91.4.0, Firefox ESR < 91.4.0, and Firefox < 95.
-
-### CVE-2021-43542
-
-Using XMLHttpRequest, an attacker could have identified installed applications by probing error messages for loading external protocols. This vulnerability affects Thunderbird < 91.4.0, Firefox ESR < 91.4.0, and Firefox < 95.
-
-### CVE-2021-43545
-
-Using the Location API in a loop could have caused severe application hangs and crashes. This vulnerability affects Thunderbird < 91.4.0, Firefox ESR < 91.4.0, and Firefox < 95.
-
-### CVE-2021-43543
-
-Documents loaded with the CSP sandbox directive could have escaped the sandbox's script restriction by embedding additional content. This vulnerability affects Thunderbird < 91.4.0, Firefox ESR < 91.4.0, and Firefox < 95.
-
-### CVE-2021-43538
-
-By misusing a race in our notification code, an attacker could have forcefully hidden the notification for pages that had received full screen and pointer lock access, which could have been used for spoofing attacks. This vulnerability affects Thunderbird < 91.4.0, Firefox ESR < 91.4.0, and Firefox < 95.
-
-### CVE-2021-43546
-
-It was possible to recreate previous cursor spoofing attacks against users with a zoomed native cursor. This vulnerability affects Thunderbird < 91.4.0, Firefox ESR < 91.4.0, and Firefox < 95.
+Buffer Overflow vulnerability in tvnviewer.exe of TightVNC Viewer allows a remote attacker to execute arbitrary instructions via a crafted FramebufferUpdate packet from a VNC server.
 
 -----
-Scanned versions: nixos-21.11: 573095944e7.
-
-Cc @edolstra
-Cc @lovesegfault
-Cc @nbp
-Cc @vcunat
+Scanned versions: nixos-21.05: 3b422991781; nixos-21.11: 573095944e7; nixos-unstable: b0bf5f888d3.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150703
+GitHub: https://github.com/NixOS/nixpkgs/issues/150704
