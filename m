@@ -1,45 +1,57 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fix bootstrap tools on aarch64 64k page size system
-Date: Tue, 14 Dec 2021 10:35:44 +0000
-Message-ID: <150659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bootstrap-tools: set page-size on aarch64 to support 64k pages systems
+Date: Tue, 14 Dec 2021 10:35:45 +0000
+Message-ID: <150659.patch.f846337ff4e9@nixpkgs.nixlore.dev>
+In-Reply-To: <150659@nixpkgs.nixlore.dev>
+References: <150659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150659/commits/f846337ff4e9e0877ce2e916e9192e639f5dfbd4
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This solves https://github.com/NixOS/nixpkgs/issues/112086 mentioned in https://discourse.nixos.org/t/failed-to-build-bootstrap-stage0-stdenv-linux-drv-due-to-signal-11-segmentation-fault/16485
-
-In patchelf, the page size on aarch64 is alredy set to 64k, here
-https://github.com/NixOS/patchelf/blob/38b475f7c99ae9d0fe621c838e4c032891f9f9a3/src/patchelf.cc#L470
-But the patchelf binary inside the boostrap-toos archive does not seem to be compliant, maybe a cross compilation issue?
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150659
-base-commit: 1bcec98652850942bed72160149433d08dfcd0ac
+ .../bootstrap-tools/scripts/unpack-bootstrap-tools.sh    | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
+index f394869ea915..35b3b79086e3 100644
+--- a/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
++++ b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
+@@ -5,6 +5,7 @@ $builder mkdir $out
+ 
+ # Set the ELF interpreter / RPATH in the bootstrap binaries.
+ echo Patching the bootstrap tools...
++patchelf_options=""
+ 
+ if test -f $out/lib/ld.so.?; then
+    # MIPS case
+@@ -12,6 +13,10 @@ if test -f $out/lib/ld.so.?; then
+ elif test -f $out/lib/ld64.so.?; then
+    # ppc64(le)
+    LD_BINARY=$out/lib/ld64.so.?
++elif test -f $out/lib/ld-linux-aarch64.so.?; then
++   # aarch64
++   LD_BINARY=$out/lib/ld-*so.?
++   patchelf_options="$patchelf_options --page-size 65536"
+ else
+    # i686, x86_64 and armv5tel
+    LD_BINARY=$out/lib/ld-*so.?
+@@ -26,13 +31,13 @@ for i in $out/bin/* $out/libexec/gcc/*/*/*; do
+     if [ -z "${i##*/liblto*}" ]; then continue; fi
+     echo patching "$i"
+     LD_LIBRARY_PATH=$out/lib $LD_BINARY \
+-        ./patchelf --set-interpreter $LD_BINARY --set-rpath $out/lib --force-rpath "$i"
++        ./patchelf $patchelf_options --set-interpreter $LD_BINARY --set-rpath $out/lib --force-rpath "$i"
+ done
+ 
+ for i in $out/lib/librt-*.so $out/lib/libpcre*; do
+     if [ -L "$i" ]; then continue; fi
+     echo patching "$i"
+-    $out/bin/patchelf --set-rpath $out/lib --force-rpath "$i"
++    $out/bin/patchelf $patchelf_options --set-rpath $out/lib --force-rpath "$i"
+ done
+ 
+ export PATH=$out/bin
