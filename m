@@ -1,64 +1,63 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.pa_bench: remove at 113.00.00
-Date: Tue, 14 Dec 2021 08:41:38 +0000
-Message-ID: <150649.patch.352cdadc8440@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.pa_ounit: remove at 113.00.00
+Date: Tue, 14 Dec 2021 08:41:39 +0000
+Message-ID: <150649.patch.f299e06d0d08@nixpkgs.nixlore.dev>
 In-Reply-To: <150649@nixpkgs.nixlore.dev>
 References: <150649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150649/commits/352cdadc84402fc82098ccad8d7355d87f58da68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150649/commits/f299e06d0d08c412cc8ad5b840508dfc0b81af73
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a legacy package for OCaml ≤ 4.02
-
-(cherry picked from commit 0a63a4bb878759f928a4495a26fc5eebedeb8790)
+(cherry picked from commit 0f503310e4d6529fb82e29f5c5eaa669120dab61)
 ---
- .../ocaml-modules/pa_bench/default.nix        | 23 -------------------
+ .../ocaml-modules/pa_ounit/default.nix        | 24 -------------------
  pkgs/top-level/ocaml-packages.nix             |  2 --
- 2 files changed, 25 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/pa_bench/default.nix
+ 2 files changed, 26 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/pa_ounit/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/pa_bench/default.nix b/pkgs/development/ocaml-modules/pa_bench/default.nix
+diff --git a/pkgs/development/ocaml-modules/pa_ounit/default.nix b/pkgs/development/ocaml-modules/pa_ounit/default.nix
 deleted file mode 100644
-index a2de553961a4..000000000000
---- a/pkgs/development/ocaml-modules/pa_bench/default.nix
+index a9e49bab34a1..000000000000
+--- a/pkgs/development/ocaml-modules/pa_ounit/default.nix
 +++ /dev/null
-@@ -1,23 +0,0 @@
--{lib, buildOcaml, fetchurl, type_conv, pa_ounit}:
+@@ -1,24 +0,0 @@
+-{ lib, buildOcaml, ocaml, fetchurl, ounit }:
+-
+-if lib.versionAtLeast ocaml.version "4.06"
+-then throw "pa_ounit is not available for OCaml ${ocaml.version}"
+-else
 -
 -buildOcaml rec {
--  pname = "pa_bench";
+-  pname = "pa_ounit";
 -  version = "113.00.00";
 -
--  minimumSupportedOcamlVersion = "4.00";
--
 -  src = fetchurl {
--    url = "https://github.com/janestreet/pa_bench/archive/${version}.tar.gz";
--    sha256 = "1cd6291gdnk6h8ziclg6x3if8z5xy67nfz9gx8sx4k2cwv0j29k5";
+-    url = "https://github.com/janestreet/pa_ounit/archive/${version}.tar.gz";
+-    sha256 = "0vi0p2hxcrdsl0319c9s8mh9hmk2i4ir6c6vrj8axkc37zkgc437";
 -  };
 -
--  buildInputs = [ pa_ounit ];
--  propagatedBuildInputs = [ type_conv ];
+-  propagatedBuildInputs = [ ounit ];
 -
 -  meta = with lib; {
--    homepage = "https://github.com/janestreet/pa_bench";
--    description = "Syntax extension for inline benchmarks";
+-    homepage = "https://github.com/janestreet/pa_ounit";
+-    description = "OCaml inline testing";
 -    license = licenses.asl20;
 -    maintainers = [ maintainers.ericbmerritt ];
 -  };
 -}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5e89d1d03ecd..4821a18d6eee 100644
+index 4821a18d6eee..6f44922032b0 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1132,8 +1132,6 @@ let
+@@ -1130,8 +1130,6 @@ let
  
-     pa_ounit = callPackage ../development/ocaml-modules/pa_ounit { };
+     ocurl = callPackage ../development/ocaml-modules/ocurl { };
  
--    pa_bench = callPackage ../development/ocaml-modules/pa_bench { };
+-    pa_ounit = callPackage ../development/ocaml-modules/pa_ounit { };
 -
      parany = callPackage ../development/ocaml-modules/parany { };
  
