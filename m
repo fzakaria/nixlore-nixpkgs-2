@@ -1,73 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] log4jcheck: init at unstable-2021-12-14
-Date: Tue, 14 Dec 2021 18:28:52 +0000
-Message-ID: <150745.patch.f172eba7ae72@nixpkgs.nixlore.dev>
-In-Reply-To: <150745@nixpkgs.nixlore.dev>
-References: <150745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] qscintilla: fix build on darwin
+Date: Tue, 14 Dec 2021 18:31:36 +0000
+Message-ID: <150595.c993864280@nixpkgs.nixlore.dev>
+In-Reply-To: <150595@nixpkgs.nixlore.dev>
+References: <150595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150745/commits/f172eba7ae725f6a0f5e8735c751fa9ab5a7373d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595#issuecomment-993864280
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/log4jcheck/default.nix | 34 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/security/log4jcheck/default.nix
-
-diff --git a/pkgs/tools/security/log4jcheck/default.nix b/pkgs/tools/security/log4jcheck/default.nix
-new file mode 100644
-index 000000000000..291bf1ff96b4
---- /dev/null
-+++ b/pkgs/tools/security/log4jcheck/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "log4jcheck";
-+  version = "unstable-2021-12-14";
-+  format = "other";
-+
-+  src = fetchFromGitHub {
-+    owner = "NorthwaveSecurity";
-+    repo = pname;
-+    rev = "736f1f4044e8a9b7bf5db515e2d1b819253f0f6d";
-+    sha256 = "sha256-1al7EMYbE/hFXKV4mYZlkEWTUIKYxgXYU3qBLlczYvs=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    requests
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -vD nw_log4jcheck.py $out/bin/${pname}
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Tool to check for vulnerable Log4j (CVE-2021-44228) systems";
-+    homepage = "https://github.com/NorthwaveSecurity/log4jcheck";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fa04903087f7..7bd7e17d2fa0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7465,6 +7465,8 @@ with pkgs;
- 
-   log4j-scan = callPackage ../tools/security/log4j-scan { };
- 
-+  log4jcheck = callPackage ../tools/security/log4jcheck { };
-+
-   logcheck = callPackage ../tools/system/logcheck { };
- 
-   logmein-hamachi = callPackage ../tools/networking/logmein-hamachi { };
+With 6706e4c (and a slightly brittle substituteInPlace inspired by #72249), PR now completes the make step on darwin for `qscintilla-qt5`, though it still fails the python imports check:
+```
+...
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: PyQt5.Qsci
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<string>", line 1, in <lambda>
+  File "/nix/store/w8lqcsrwlwrvmchj46ph9880w9h4m50a-python3-3.9.6/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 986, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 666, in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 565, in module_from_spec
+  File "<frozen importlib._bootstrap_external>", line 1173, in create_module
+  File "<frozen importlib._bootstrap>", line 228, in _call_with_frames_removed
+ImportError: dlopen(/nix/store/wrc59by9az0lglzcm9lm6lbawsjgxy65-python3.9-qscintilla-2.13.1/lib/python3.9/site-packages/PyQt5/Qsci.abi3.so, 0x0002): symbol not found in flat namespace '__ZN10QsciLexerD16staticMetaObjectE'
+```
