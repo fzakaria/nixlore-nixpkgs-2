@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woeusb-ng: init at 0.2.10
-Date: Tue, 14 Dec 2021 15:45:29 +0000
-Message-ID: <149382.c993674287@nixpkgs.nixlore.dev>
-In-Reply-To: <149382@nixpkgs.nixlore.dev>
-References: <149382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 7.3.2 -> 8.0.1
+Date: Tue, 14 Dec 2021 19:41:25 +0000
+Message-ID: <149080.c993919211@nixpkgs.nixlore.dev>
+In-Reply-To: <149080@nixpkgs.nixlore.dev>
+References: <149080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149382#issuecomment-993674287
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149080#issuecomment-993919211
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since the parameters are different i suggest to add it as a new package.
+#150717
