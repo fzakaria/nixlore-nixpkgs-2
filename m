@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4jcheck: init at unstable-2021-12-14
-Date: Tue, 14 Dec 2021 19:31:49 +0000
-Message-ID: <150745.c993910604@nixpkgs.nixlore.dev>
-In-Reply-To: <150745@nixpkgs.nixlore.dev>
-References: <150745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xorgserver: apply CVE patches
+Date: Tue, 14 Dec 2021 19:31:52 +0000
+Message-ID: <150742.c993910642@nixpkgs.nixlore.dev>
+In-Reply-To: <150742@nixpkgs.nixlore.dev>
+References: <150742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150745#issuecomment-993910604
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150742#issuecomment-993910642
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 150745` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- log4jcheck
+I didn't realize that the two darwin platforms are using such an old version (1.18.4).  I don't feel like backporting these fixes, so I assume I'll change this PR to be linux-only (no `commonPatches`).  There are probably more vulnerabilities in the old version already anyway, but certainly feel free to fix them (in a separate PR).
