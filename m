@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/guix: init at 1.3.0
-Date: Tue, 14 Dec 2021 20:27:55 +0000
-Message-ID: <150130.closed.1639513675@nixpkgs.nixlore.dev>
-In-Reply-To: <150130@nixpkgs.nixlore.dev>
-References: <150130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] geant4: 10.7.1 -> 11.0.0
+Date: Tue, 14 Dec 2021 20:44:20 +0000
+Message-ID: <150129.c993973969@nixpkgs.nixlore.dev>
+In-Reply-To: <150129@nixpkgs.nixlore.dev>
+References: <150129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150130
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150129#issuecomment-993973969
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@OmnipotentEntity Your `PYTHON_VERSION_*` were expanded inside double quotes to empty strings, which is what bash does silently by default.
