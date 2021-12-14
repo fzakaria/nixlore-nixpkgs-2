@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_kotlin{-native}:_1.6.0_=E2=86=92_1.6.10?=
-Date: Tue, 14 Dec 2021 14:36:25 +0000
-Message-ID: <150660.c993604346@nixpkgs.nixlore.dev>
-In-Reply-To: <150660@nixpkgs.nixlore.dev>
-References: <150660@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 109: mediawiki-1.36.2: 5 advisories [7.5]
+Date: Tue, 14 Dec 2021 14:36:43 +0000
+Message-ID: <150689.c993604620@nixpkgs.nixlore.dev>
+In-Reply-To: <150689@nixpkgs.nixlore.dev>
+References: <150689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150660#issuecomment-993604346
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150689#issuecomment-993604620
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing
+1.36.3 will be released on wednesday.
