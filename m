@@ -1,24 +1,27 @@
-From: "sofia-m-a" <sofia-m-a@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: O3DE
-Date: Tue, 14 Dec 2021 01:04:04 +0000
-Message-ID: <150621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] qscintilla: fix build on darwin
+Date: Tue, 14 Dec 2021 01:05:03 +0000
+Message-ID: <150595.rc768239209@nixpkgs.nixlore.dev>
+In-Reply-To: <150595.patch.b8504e9b84e2@nixpkgs.nixlore.dev>
+References: <150595@nixpkgs.nixlore.dev> <150595.patch.b8504e9b84e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150621
-X-GitHub-Login: sofia-m-a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595#discussion_r768239209
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-An open-source, real-time 3D development engine
+> diff --git a/pkgs/development/python-modules/qscintilla-qt5/default.nix b/pkgs/development/python-modules/qscintilla-qt5/default.nix
+> @@ -5,47 +5,51 @@
+> [...]
+> +  format = "pyproject";
+>  
+>    disabled = !isPy3k;
+>  
+> -  nativeBuildInputs = [ sip_4 qtbase ];
+> -  buildInputs = [ qscintilla ];
+> -  propagatedBuildInputs = [ pyqt5 ];
+> +  nativeBuildInputs = [ sip ];
 
-**Metadata**
-
-* homepage URL: o3de.org
-* source URL: https://github.com/o3de/o3de
-* license: apache (or mit)
-* platforms: cross-platform
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/150621
+Would `pyqt5_sip` work better here?
