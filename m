@@ -1,23 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/podman: refactor tests
-Date: Tue, 14 Dec 2021 12:14:10 +0000
-Message-ID: <150498.rc768604961@nixpkgs.nixlore.dev>
-In-Reply-To: <150498.rc768550483@nixpkgs.nixlore.dev>
-References: <150498@nixpkgs.nixlore.dev> <150498.rc768550483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umockdev: 0.16.3 -> 0.17.0
+Date: Tue, 14 Dec 2021 12:48:11 +0000
+Message-ID: <150432.merged.1639486091@nixpkgs.nixlore.dev>
+In-Reply-To: <150432@nixpkgs.nixlore.dev>
+References: <150432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150498#discussion_r768604961
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150432
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/podman/base.nix b/nixos/tests/podman/base.nix
-> @@ -0,0 +1,7 @@
-> +{ system ? builtins.currentSystem, pkgs ? import ../../.. { inherit system; } }:
-> +
-> +{
-
-Seems it half works, `ofborg` must handle build and test differently.
-
-I'll dig around in the code tomorrow.
+Merged into master as a9001249657ee9dd10ca48ebc94a7cfcabb1cbd3.
