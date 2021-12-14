@@ -1,53 +1,134 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rust-analyzer: 2021-11-29 -> 2021-12-13
-Date: Tue, 14 Dec 2021 22:25:08 +0000
-Message-ID: <150775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.matklad.rust-analyzer: split from rust-analyzer
+Date: Tue, 14 Dec 2021 22:25:09 +0000
+Message-ID: <150775.patch.d8c8e3f6d1df@nixpkgs.nixlore.dev>
+In-Reply-To: <150775@nixpkgs.nixlore.dev>
+References: <150775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150775/commits/d8c8e3f6d1df88d4b8c211d19e1ba4773085a7f7
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Bump `rust-analyzer`.
-- Split out `vscode-extensions.matklad.rust-analyzer` to make it use independent src. Usually the extension don't need to update as fast as `rust-analyzer.
-- Remove myself from maintainers of `vscode-extensions.matklad.rust-analyzer`, since I no longer use `vscode`. And `node-packages/generate.sh`'s single-thread network fetching usually costs me more than 3 hours to complete on my high-latency high-bandwidth network.
-
-`rust-analyzer` is tested via neovim's LSP.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.matklad.rust-analyzer
-
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also remove oxalica from maintainers.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150775
-base-commit: e55d12da43e6375941e557060a16f58dfcc07a22
+ .../tools/rust/rust-analyzer/update.sh        | 42 -------------------
+ .../rust-analyzer/default.nix                 | 23 ++++++----
+ 2 files changed, 16 insertions(+), 49 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/rust-analyzer/update.sh b/pkgs/development/tools/rust/rust-analyzer/update.sh
+index add400e4d0e8..920b36a5131e 100755
+--- a/pkgs/development/tools/rust/rust-analyzer/update.sh
++++ b/pkgs/development/tools/rust/rust-analyzer/update.sh
+@@ -28,50 +28,8 @@ sed -e "s#version = \".*\"#version = \"$ver\"#" \
+     -e "/fetchFromGitHub/,/}/ s#sha256 = \".*\"#sha256 = \"$sha256\"#" \
+     -e "s#cargoSha256 = \".*\"#cargoSha256 = \"sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"#" \
+     --in-place ./default.nix
+-node_src="$(nix-build "$nixpkgs" -A rust-analyzer.src --no-out-link)/editors/code"
+-
+-# Check vscode compatibility
+-req_vscode_ver="$(jq '.engines.vscode' "$node_src/package.json" --raw-output)"
+-req_vscode_ver="${req_vscode_ver#^}"
+-cur_vscode_ver="$(nix-instantiate --eval --strict "$nixpkgs" -A vscode.version | tr -d '"')"
+-if [[ "$(nix-instantiate --eval --strict -E "(builtins.compareVersions \"$req_vscode_ver\" \"$cur_vscode_ver\")")" -gt 0 ]]; then
+-    echo "vscode $cur_vscode_ver is incompatible with the extension requiring ^$req_vscode_ver"
+-    exit 1
+-fi
+ 
+ echo "Prebuilding for cargoSha256"
+ cargo_sha256=$(nix-prefetch "{ sha256 }: (import $nixpkgs {}).rust-analyzer-unwrapped.cargoDeps.overrideAttrs (_: { outputHash = sha256; })")
+ sed "s#cargoSha256 = \".*\"#cargoSha256 = \"$cargo_sha256\"#" \
+     --in-place ./default.nix
+-
+-# Update vscode extension
+-
+-extension_ver=$(curl "https://github.com/rust-analyzer/rust-analyzer/releases/download/$ver/rust-analyzer.vsix" -L |
+-    bsdtar -xf - --to-stdout extension/package.json | # Use bsdtar to extract vsix(zip).
+-    jq --raw-output '.version')
+-echo "Extension version: $extension_ver"
+-
+-build_deps="../../../../misc/vscode-extensions/rust-analyzer/build-deps"
+-# We need devDependencies to build vsix.
+-# `esbuild` is a binary package an is already in nixpkgs so we omit it here.
+-jq '{ name, version: $ver, dependencies: (.dependencies + .devDependencies | del(.esbuild)) }' "$node_src/package.json" \
+-    --arg ver "$extension_ver" \
+-    >"$build_deps/package.json.new"
+-
+-old_deps="$(jq '.dependencies' "$build_deps"/package.json)"
+-new_deps="$(jq '.dependencies' "$build_deps"/package.json.new)"
+-if [[ "$old_deps" == "$new_deps" ]]; then
+-    echo "package.json dependencies not changed, do simple version change"
+-
+-    sed -E '/^  "rust-analyzer-build-deps/,+3 s/version = ".*"/version = "'"$extension_ver"'"/' \
+-        --in-place ../../../node-packages/node-packages.nix
+-    mv "$build_deps"/package.json{.new,}
+-
+-else
+-    echo "package.json dependencies changed, updating nodePackages"
+-    mv "$build_deps"/package.json{.new,}
+-
+-    pushd "../../../node-packages"
+-    ./generate.sh
+-    popd
+-fi
+diff --git a/pkgs/misc/vscode-extensions/rust-analyzer/default.nix b/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
+index 668d87767803..0580fc7d56ae 100644
+--- a/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
++++ b/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
+@@ -1,5 +1,5 @@
+-# Update script: pkgs/development/tools/rust/rust-analyzer/update.sh
+ { lib
++, fetchFromGitHub
+ , vscode-utils
+ , jq
+ , rust-analyzer
+@@ -15,14 +15,26 @@ let
+   pname = "rust-analyzer";
+   publisher = "matklad";
+ 
++  # Use the plugin version as in vscode marketplace, updated by update script.
++  inherit (vsix) version;
++
++  releaseTag = "2021-11-29";
++
++  src = fetchFromGitHub {
++    owner = "rust-analyzer";
++    repo = "rust-analyzer";
++    rev = releaseTag;
++    sha256 = "sha256-vh7z8jupVxXPOko3sWUsOB7eji/7lKfwJ/CE3iw97Sw=";
++  };
++
+   build-deps = nodePackages."rust-analyzer-build-deps-../../misc/vscode-extensions/rust-analyzer/build-deps";
+   # FIXME: Making a new derivation to link `node_modules` and run `npm run package`
+   # will cause a build failure.
+   vsix = build-deps.override {
+-    src = "${rust-analyzer.src}/editors/code";
++    src = "${src}/editors/code";
+     outputs = [ "vsix" "out" ];
+ 
+-    releaseTag = rust-analyzer.version;
++    inherit releaseTag;
+ 
+     nativeBuildInputs = [
+       jq moreutils esbuild
+@@ -46,9 +58,6 @@ let
+     '';
+   };
+ 
+-  # Use the plugin version as in vscode marketplace, updated by update script.
+-  inherit (vsix) version;
+-
+ in
+ vscode-utils.buildVscodeExtension {
+   inherit version vsix;
+@@ -68,7 +77,7 @@ vscode-utils.buildVscodeExtension {
+     description = "An alternative rust language server to the RLS";
+     homepage = "https://github.com/rust-analyzer/rust-analyzer";
+     license = with licenses; [ mit asl20 ];
+-    maintainers = with maintainers; [ oxalica ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.all;
+   };
+ }
