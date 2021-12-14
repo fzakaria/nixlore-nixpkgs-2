@@ -1,29 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 109: lapack-3: 1 advisory [9.1]
-Date: Tue, 14 Dec 2021 13:53:44 +0000
-Message-ID: <150685@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 109: mattermost-5.32.1: 1 advisory [7.5]
+Date: Tue, 14 Dec 2021 13:53:47 +0000
+Message-ID: <150686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150686
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=lapack&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=lapack+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=mattermost&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mattermost+in%3Apath&type=Code)
 
-* [x] [CVE-2021-4048](https://nvd.nist.gov/vuln/detail/CVE-2021-4048) CVSSv3=9.1 (nixos-21.05, nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-37861](https://nvd.nist.gov/vuln/detail/CVE-2021-37861) CVSSv3=7.5 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-4048
+### CVE-2021-37861
 
-An out-of-bounds read flaw was found in the CLARRV, DLARRV, SLARRV, and ZLARRV functions in lapack through version 3.10.0, as also used in OpenBLAS before version 0.3.18. Specially crafted inputs passed to these functions could cause an application using lapack to crash or possibly disclose portions of its memory.
+Mattermost 6.0.2 and earlier fails to sufficiently sanitize user's password in audit logs when user creation fails.
 
 -----
-Scanned versions: nixos-21.05: 3b422991781; nixos-21.11: 573095944e7; nixos-unstable: b0bf5f888d3.
+Scanned versions: nixos-21.05: 3b422991781.
 
-Cc @ttuegel
+Cc @fpletz
+Cc @ryantm
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150685
+GitHub: https://github.com/NixOS/nixpkgs/issues/150686
