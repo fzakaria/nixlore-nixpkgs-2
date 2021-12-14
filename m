@@ -1,78 +1,132 @@
 From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_openafs:_1.8.8_=E2=86=92_1.8.8.1?=
-Date: Tue, 14 Dec 2021 19:07:06 +0000
-Message-ID: <150747.patch.0fdcf6418ac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openafs: run nixpkgs-fmt
+Date: Tue, 14 Dec 2021 19:07:07 +0000
+Message-ID: <150747.patch.348ba9ec8012@nixpkgs.nixlore.dev>
 In-Reply-To: <150747@nixpkgs.nixlore.dev>
 References: <150747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150747/commits/0fdcf6418ac831172a761786ba909cd22d7681ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150747/commits/348ba9ec8012279479bc5f1b584cfe5504793940
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 43c93f6131ec33bb6859249f6328df0eddd8564f)
+(cherry picked from commit 1a3b084c63132d11eece4ea7d109723429ff2a71)
 ---
- pkgs/servers/openafs/1.8/module.nix | 19 +------------------
- pkgs/servers/openafs/1.8/srcs.nix   |  6 +++---
- 2 files changed, 4 insertions(+), 21 deletions(-)
+ pkgs/servers/openafs/1.8/default.nix | 39 +++++++++++++++++++++++-----
+ pkgs/servers/openafs/1.8/module.nix  | 19 +++++++++++---
+ pkgs/servers/openafs/1.8/srcs.nix    |  6 +++--
+ 3 files changed, 52 insertions(+), 12 deletions(-)
 
+diff --git a/pkgs/servers/openafs/1.8/default.nix b/pkgs/servers/openafs/1.8/default.nix
+index 918a20ce5a32..e84cac380ab3 100644
+--- a/pkgs/servers/openafs/1.8/default.nix
++++ b/pkgs/servers/openafs/1.8/default.nix
+@@ -1,7 +1,23 @@
+-{ lib, stdenv, buildPackages, fetchurl, which, autoconf, automake, flex
+-, bison , glibc, perl, libkrb5, libxslt, docbook_xsl, file
+-, docbook_xml_dtd_43, libtool_2
+-, withDevdoc ? false, doxygen, dblatex # Extra developer documentation
++{ lib
++, stdenv
++, buildPackages
++, fetchurl
++, which
++, autoconf
++, automake
++, flex
++, bison
++, glibc
++, perl
++, libkrb5
++, libxslt
++, docbook_xsl
++, file
++, docbook_xml_dtd_43
++, libtool_2
++, withDevdoc ? false
++, doxygen
++, dblatex # Extra developer documentation
+ , ncurses # Extra ncurses utilities. Needed for debugging and monitoring.
+ , tsmbac ? null # Tivoli Storage Manager Backup Client from IBM
+ }:
+@@ -10,13 +26,22 @@ with (import ./srcs.nix { inherit fetchurl; });
+ let
+   inherit (lib) optional optionalString optionals;
+ 
+-in stdenv.mkDerivation {
++in
++stdenv.mkDerivation {
+   pname = "openafs";
+   inherit version srcs;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ autoconf automake flex libxslt libtool_2 perl
+-    which bison ] ++ optionals withDevdoc [ doxygen dblatex ];
++  nativeBuildInputs = [
++    autoconf
++    automake
++    flex
++    libxslt
++    libtool_2
++    perl
++    which
++    bison
++  ] ++ optionals withDevdoc [ doxygen dblatex ];
+ 
+   buildInputs = [ libkrb5 ncurses ];
+ 
 diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index 2543aef37690..4f1404b62820 100644
+index 4f1404b62820..f8b2d222af17 100644
 --- a/pkgs/servers/openafs/1.8/module.nix
 +++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, which, autoconf, automake, flex, bison
--, kernel, glibc, perl, libtool_2, libkrb5, fetchpatch }:
-+, kernel, glibc, perl, libtool_2, libkrb5 }:
+@@ -1,5 +1,17 @@
+-{ lib, stdenv, fetchurl, which, autoconf, automake, flex, bison
+-, kernel, glibc, perl, libtool_2, libkrb5 }:
++{ lib
++, stdenv
++, fetchurl
++, which
++, autoconf
++, automake
++, flex
++, bison
++, kernel
++, glibc
++, perl
++, libtool_2
++, libkrb5
++}:
  
  with (import ./srcs.nix {
    inherit fetchurl;
-@@ -18,23 +18,6 @@ in stdenv.mkDerivation {
+@@ -9,7 +21,8 @@ let
+   modDestDir = "$out/lib/modules/${kernel.modDirVersion}/extra/openafs";
+   kernelBuildDir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
  
-   buildInputs = [ libkrb5 ];
+-in stdenv.mkDerivation {
++in
++stdenv.mkDerivation {
+   name = "openafs-${version}-${kernel.modDirVersion}";
+   inherit version src;
  
--  patches = [
--    # LINUX 5.14: explicitly set set_page_dirty to default
--    ((fetchpatch {
--      url = "https://gerrit.openafs.org/changes/14830/revisions/20b8a37950b3718b85a4a3d21b23469a5176eb6a/patch";
--      sha256 = "1mkfwq0pbwvfjspsy2lxhi0f09hljgc6xyn3y97sai0dyivn05jp";
--    }).overrideAttrs (o: {
--      postFetch = "mv $out p; base64 -d p > $out; " + o.postFetch;
--    }))
--    # Linux 5.15: Convert osi_Msg macro to a function
--    ((fetchpatch {
--      url = "https://gerrit.openafs.org/changes/14831/revisions/6cfa9046229d90c0625687e3fddb7877f21fbcff/patch";
--      sha256 = "18rip9a1krxf47fizf3f12ddq55apzb2w3wjj5qs7n3sh2nwks7g";
--    }).overrideAttrs (o: {
--      postFetch = "mv $out p; base64 -d p > $out; " + o.postFetch;
--    }))
--  ];
--
-   hardeningDisable = [ "pic" ];
- 
-   configureFlags = [
 diff --git a/pkgs/servers/openafs/1.8/srcs.nix b/pkgs/servers/openafs/1.8/srcs.nix
-index f35903e50916..75194ed61ada 100644
+index 75194ed61ada..b8ea522fe4fe 100644
 --- a/pkgs/servers/openafs/1.8/srcs.nix
 +++ b/pkgs/servers/openafs/1.8/srcs.nix
-@@ -1,14 +1,14 @@
- { fetchurl }:
- rec {
--  version = "1.8.8";
-+  version = "1.8.8.1";
-   src = fetchurl {
-     url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-src.tar.bz2";
--    sha256 = "sha256-2qjvhqdyf6z83jvJemrRQxKcHCXuNfM0cIDsfp0oTaA=";
-+    sha256 = "sha256-58S+1wdbzWQC4/DC1bnb52rS7jxf1d3DlzozVsoj70Q=";
+@@ -6,9 +6,11 @@ rec {
+     sha256 = "sha256-58S+1wdbzWQC4/DC1bnb52rS7jxf1d3DlzozVsoj70Q=";
    };
  
-   srcs = [ src
+-  srcs = [ src
++  srcs = [
++    src
      (fetchurl {
        url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-doc.tar.bz2";
--      sha256 = "sha256-3cxODH1KvOTxrGB+acEudxGCX1iBPjZcTfjpfraOm+U=";
-+      sha256 = "sha256-y17O3C4WS+o7SMayydbxw2v96R0GikxiqciF30j+jms=";
-     })];
+       sha256 = "sha256-y17O3C4WS+o7SMayydbxw2v96R0GikxiqciF30j+jms=";
+-    })];
++    })
++  ];
  }
