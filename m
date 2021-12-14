@@ -1,29 +1,33 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 109: udisks-2.8.4: 1 advisory [4.2]
-Date: Tue, 14 Dec 2021 13:59:34 +0000
-Message-ID: <150706@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 109: vault-1.7.4: 1 advisory [9.1]
+Date: Tue, 14 Dec 2021 14:04:36 +0000
+Message-ID: <150707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150707
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=udisks&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=udisks+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=vault&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vault+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-3802](https://nvd.nist.gov/vuln/detail/CVE-2021-3802) CVSSv3=4.2 (nixos-21.05, nixos-21.11)
+* [ ] [CVE-2021-43998](https://nvd.nist.gov/vuln/detail/CVE-2021-43998) CVSSv3=9.1 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-3802
+### CVE-2021-43998
 
-A vulnerability found in udisks2. This flaw allows an attacker to input a specially crafted image file/USB leading to kernel panic. The highest threat from this vulnerability is to system availability.
+HashiCorp Vault and Vault Enterprise 0.11.0 up to 1.7.5 and 1.8.4 templated ACL policies would always match the first-created entity alias if multiple entity aliases exist for a specified entity and mount combination, potentially resulting in incorrect policy enforcement. Fixed in Vault and Vault Enterprise 1.7.6, 1.8.5, and 1.9.0.
 
 -----
-Scanned versions: nixos-21.05: 3b422991781; nixos-21.11: 573095944e7.
+Scanned versions: nixos-21.05: 3b422991781.
 
-Cc @johnazoidberg
+Cc @Chili-Man
+Cc @lnl7
+Cc @offlinehacker
+Cc @pradeepchhetri
+Cc @rushmorem
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150706
+GitHub: https://github.com/NixOS/nixpkgs/issues/150707
