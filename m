@@ -1,17 +1,20 @@
-From: "lobre" <lobre@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Packaging request: tailwindcss cli
-Date: Tue, 14 Dec 2021 12:41:09 +0000
-Message-ID: <149333.c993500820@nixpkgs.nixlore.dev>
+Date: Tue, 14 Dec 2021 12:47:11 +0000
+Message-ID: <149333.c993505058@nixpkgs.nixlore.dev>
 In-Reply-To: <149333@nixpkgs.nixlore.dev>
 References: <149333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149333#issuecomment-993500820
-X-GitHub-Login: lobre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149333#issuecomment-993505058
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure about this? If I take for example `leetcode-cli`, it does not exist in `all-packages.nix` while it appears in [search.nixos.org](https://search.nixos.org).
+```nix
+# pkgs/top-level/all-packages.nix
+  nodePackages = dontRecurseIntoAttrs nodejs.pkgs;
+```
 
-And there are many other examples of packages that I can find in [search.nixos.org](https://search.nixos.org) belonging to `pkgs/development/node-packages/node-packages.json` and not to `all-packages.nix`.
+I believe `dontRecurseIntoAttrs` means something along the lines of only evaluate the values you need. The packages that do show up have been evaluated because they have been aliased elsewhere or because they may be a dependency of another package that has been evaluated.
