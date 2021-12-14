@@ -1,15 +1,15 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: failed to build bootstrap-stage0-stdenv-linux.drv due to signal 11 (Segmentation fault)
-Date: Tue, 14 Dec 2021 09:31:05 +0000
-Message-ID: <149358.c993346120@nixpkgs.nixlore.dev>
-In-Reply-To: <149358@nixpkgs.nixlore.dev>
-References: <149358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebengine: fix duplicated version
+Date: Tue, 14 Dec 2021 10:08:24 +0000
+Message-ID: <149461.merged.1639476504@nixpkgs.nixlore.dev>
+In-Reply-To: <149461@nixpkgs.nixlore.dev>
+References: <149461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149358#issuecomment-993346120
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149461
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be related to, or a duplicate of, #112086.
+Merged into master as 2c2a09678ce2ce4125591ac4fe2f7dfaec7a609c.
