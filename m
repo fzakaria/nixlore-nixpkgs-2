@@ -1,41 +1,74 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "Yevhen Shymotiuk" <yevhenshymotiuk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wluma: init at 2.0.1
-Date: Tue, 14 Dec 2021 15:13:27 +0000
-Message-ID: <150725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wluma: init at 2.0.1
+Date: Tue, 14 Dec 2021 15:13:28 +0000
+Message-ID: <150725.patch.a94f0afd3f28@nixpkgs.nixlore.dev>
+In-Reply-To: <150725@nixpkgs.nixlore.dev>
+References: <150725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150725/commits/a94f0afd3f28408402fde5db3dc9ad028390177c
 X-GitHub-Login: yshym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[wluma](https://github.com/maximbaz/wluma) is a tool for wlroots-based compositors that automatically adjusts screen brightness based on the screen contents and amount of ambient light around you.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150725
-base-commit: 9027a59f7a8b776377c2020bd1444fc9c6ac3627
+ pkgs/tools/wayland/wluma/default.nix | 35 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/wayland/wluma/default.nix
+
+diff --git a/pkgs/tools/wayland/wluma/default.nix b/pkgs/tools/wayland/wluma/default.nix
+new file mode 100644
+index 000000000000..2921e3858b41
+--- /dev/null
++++ b/pkgs/tools/wayland/wluma/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, fetchFromGitHub
++, makeWrapper
++, rustPlatform
++, vulkan-loader
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "wluma";
++  version = "2.0.1";
++
++  src = fetchFromGitHub {
++    owner = "maximbaz";
++    repo = "wluma";
++    rev = version;
++    sha256 = "sha256-fqBEJS+SQoPNNEw6jyoiZjq/chY73bQ+cM21F8RdNPE=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/wluma \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ vulkan-loader ]}"
++  '';
++
++  cargoSha256 = "sha256-dZBA6VeJRHmqpazRwjLP1kYcYYN5LCFWkIaXqp4/RkQ=";
++
++  meta = with lib; {
++    description = "Automatic brightness adjustment based on screen contents and ALS";
++    homepage = "https://github.com/maximbaz/wluma";
++    license = licenses.isc;
++    maintainers = with maintainers; [ yevhenshymotiuk ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ad90577a7e54..23660cf4d120 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2601,6 +2601,8 @@ with pkgs;
+ 
+   wlsunset = callPackage ../tools/wayland/wlsunset { };
+ 
++  wluma = callPackage ../tools/wayland/wluma {  };
++
+   wob = callPackage ../tools/wayland/wob { };
+ 
+   wshowkeys = callPackage ../tools/wayland/wshowkeys { };
