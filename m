@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libpulsar: init at 2.9.1
-Date: Tue, 14 Dec 2021 06:49:49 +0000
-Message-ID: <149751.c993212025@nixpkgs.nixlore.dev>
-In-Reply-To: <149751@nixpkgs.nixlore.dev>
-References: <149751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: 126.1 -> 126.2
+Date: Tue, 14 Dec 2021 06:56:14 +0000
+Message-ID: <149639.merged.1639464974@nixpkgs.nixlore.dev>
+In-Reply-To: <149639@nixpkgs.nixlore.dev>
+References: <149639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149751#issuecomment-993212025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149639
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you also add yourself to the package you wish to maintain in this PR?
+Merged into master as b0073b24ad3d6fdaf7d408d1550c8decd0c5a3c7.
