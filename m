@@ -1,19 +1,19 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Backport 149282 to release 21.11
-Date: Tue, 14 Dec 2021 10:52:26 +0000
-Message-ID: <150649.r831328744@nixpkgs.nixlore.dev>
-In-Reply-To: <150649@nixpkgs.nixlore.dev>
-References: <150649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-options-doc: fix with nix 2.3
+Date: Tue, 14 Dec 2021 10:58:34 +0000
+Message-ID: <150631.r831335476@nixpkgs.nixlore.dev>
+In-Reply-To: <150631@nixpkgs.nixlore.dev>
+References: <150631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150649#pullrequestreview-831328744
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150631#pullrequestreview-831335476
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-looks removed to me
+Looking good!
 
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
