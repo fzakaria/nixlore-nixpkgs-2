@@ -1,27 +1,15 @@
 From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/zfs: new option unsafeDisableVersionCheck
-Date: Tue, 14 Dec 2021 08:10:02 +0000
-Message-ID: <150580.rc768404859@nixpkgs.nixlore.dev>
-In-Reply-To: <150580.rc768146164@nixpkgs.nixlore.dev>
-References: <150580@nixpkgs.nixlore.dev> <150580.rc768146164@nixpkgs.nixlore.dev>
+Date: Tue, 14 Dec 2021 08:11:02 +0000
+Message-ID: <150580.c993262105@nixpkgs.nixlore.dev>
+In-Reply-To: <150580@nixpkgs.nixlore.dev>
+References: <150580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150580#discussion_r768404859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150580#issuecomment-993262105
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -115,6 +115,21 @@ in
-> [...]
-> +          This will disable the kernel version compatibility check of the ZFS
-> +          kernel module that is normally in place. Hence this allows the user to
-> +          compile (or at least attempt to compile) the ZFS kernel module against
-> +          kernel versions that are not officially supported by upstream.
-> +
-> +          <emphasis>Caution</emphasis>: You are entering UNSUPPORTED
-> +          territory. Here be dragons, pool corruption and data loss! You have
-> +          been warned.
-
-Okay, should I remove it?
+I don't think there is any other rolling release distribution that has ZFS in the official repos. In fact, the only other distro I know that supports ZFS out-of-the-box is Ubuntu.
