@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.5.3 -> 0.5.4
-Date: Tue, 14 Dec 2021 14:26:02 +0000
-Message-ID: <150651.merged.1639491962@nixpkgs.nixlore.dev>
-In-Reply-To: <150651@nixpkgs.nixlore.dev>
-References: <150651@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 109: keepalived-2.2.4: 1 advisory [5.4]
+Date: Tue, 14 Dec 2021 14:26:32 +0000
+Message-ID: <150684.c993595214@nixpkgs.nixlore.dev>
+In-Reply-To: <150684@nixpkgs.nixlore.dev>
+References: <150684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150651
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150684#issuecomment-993595214
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 841f0557bd7f2714ba67dc5963bd69b3e4867774.
+So far there is no upstream release with [the fix](https://github.com/acassen/keepalived/commit/7977fec0be89ae6fe87405b3f8da2f0b5e415e3d) included.
