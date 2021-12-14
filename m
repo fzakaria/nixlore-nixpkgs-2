@@ -1,17 +1,18 @@
-From: "nuxeh" <nuxeh@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] url-bot-rs: init at 0.3.1; nixos/url-bot-rs: init
-Date: Tue, 14 Dec 2021 20:21:40 +0000
-Message-ID: <105315.c993949571@nixpkgs.nixlore.dev>
+Date: Tue, 14 Dec 2021 21:12:11 +0000
+Message-ID: <105315.c994014613@nixpkgs.nixlore.dev>
 In-Reply-To: <105315@nixpkgs.nixlore.dev>
 References: <105315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105315#issuecomment-993949571
-X-GitHub-Login: nuxeh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105315#issuecomment-994014613
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt 0.3.2 hasn't changed, it's just outstanding stuff that hasn't had a release yet. But indeed, have noticed this too, I think it is intermittent. Perhaps something about the port it uses in the test.
+https://github.com/nuxeh/url-bot-rs/blob/1ccfadcf79b75ec186b7052fb06f028fc38edc3e/src/plugins/vimeo.rs#L119-L124
+https://github.com/nuxeh/url-bot-rs/blob/bade0f41fc976be4e370d53b5247824b88b64a63/src/http.rs#L619-L627
 
-I have multi configs in nuxeh/url-bot-rs#420 (!) which appears to work, just having a final look over it, and still some tests to sort out, but I think this could be the basis of a new version.
+These two want to bind to the same port, maybe that is the problem?
