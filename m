@@ -1,15 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_openafs:_1.8.8_=E2=86=92_1.8.8.1?=
-Date: Tue, 14 Dec 2021 19:07:37 +0000
-Message-ID: <150513.c993891621@nixpkgs.nixlore.dev>
-In-Reply-To: <150513@nixpkgs.nixlore.dev>
-References: <150513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Meson: init at 0.60.2
+Date: Tue, 14 Dec 2021 19:38:20 +0000
+Message-ID: <150486.rc768985628@nixpkgs.nixlore.dev>
+In-Reply-To: <150486.rc768266824@nixpkgs.nixlore.dev>
+References: <150486@nixpkgs.nixlore.dev> <150486.rc768266824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150513#issuecomment-993891621
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150486#discussion_r768985628
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3366,7 +3366,9 @@ with pkgs;
+>  
+>    merriweather-sans = callPackage ../data/fonts/merriweather-sans { };
+>  
+> -  meson = callPackage ../development/tools/build-managers/meson { };
+> +  meson = meson_0_57;
+> +  meson_0_57 = callPackage ../development/tools/build-managers/meson/0.57 { };
+
+Solved
