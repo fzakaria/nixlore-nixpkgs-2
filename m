@@ -1,43 +1,36 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hslua: disable tests when building with musl
-Date: Tue, 14 Dec 2021 05:04:50 +0000
-Message-ID: <150640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hslua: disable tests when building with musl
+Date: Tue, 14 Dec 2021 05:04:51 +0000
+Message-ID: <150640.patch.3c07b65b860b@nixpkgs.nixlore.dev>
+In-Reply-To: <150640@nixpkgs.nixlore.dev>
+References: <150640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150640/commits/3c07b65b860bfa95dcad085d80d40eb6cb36900d
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`hslua` doesn't build in `pkgsMusl`.
-
-With this PR, `pkgsMusl.haskellPackages.hslua` now builds.  Without this PR, one of the tests fails: https://github.com/hslua/hslua/issues/106.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150640
-base-commit: 7e9d55f0c4fbbf73f885d55035ed6bad1361f091
+ pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 421969d23baf..1b9778ee8adb 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -977,6 +977,13 @@ self: super: {
+   # dontCheck: use of non-standard strptime "%s" which musl doesn't support; only used in test
+   unix-time = if pkgs.stdenv.hostPlatform.isMusl then dontCheck super.unix-time else super.unix-time;
+ 
++  # hslua has tests that appear to break when using musl.
++  # https://github.com/hslua/hslua/issues/106
++  # Note that hslua is currently version 1.3.  However, in the latest version
++  # (>= 2.0), hslua has been split into multiple packages and this override
++  # will likely need to be moved to the hslua-core package.
++  hslua = if pkgs.stdenv.hostPlatform.isMusl then dontCheck super.hslua else super.hslua;
++
+   # The test suite runs for 20+ minutes on a very fast machine, which feels kinda disproportionate.
+   prettyprinter = dontCheck super.prettyprinter;
+   brittany = doJailbreak (dontCheck super.brittany);  # Outdated upperbound on ghc-exactprint: https://github.com/lspitzner/brittany/issues/342
