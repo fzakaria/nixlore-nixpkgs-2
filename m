@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Meson: init at 0.60.2
-Date: Tue, 14 Dec 2021 05:58:53 +0000
-Message-ID: <150486.rc768338699@nixpkgs.nixlore.dev>
-In-Reply-To: <150486.rc768266265@nixpkgs.nixlore.dev>
-References: <150486@nixpkgs.nixlore.dev> <150486.rc768266265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireplumber: init, add NixOS module
+Date: Tue, 14 Dec 2021 06:42:29 +0000
+Message-ID: <150548.c993208442@nixpkgs.nixlore.dev>
+In-Reply-To: <150548@nixpkgs.nixlore.dev>
+References: <150548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150486#discussion_r768338699
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150548#issuecomment-993208442
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/0.60/more-env-vars.patch b/pkgs/development/tools/build-managers/meson/0.60/more-env-vars.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +--- meson-0.60.2-old/mesonbuild/environment.py	2021-11-02 16:58:13.000000000 -0300
-> ++++ meson-0.60.2-new/mesonbuild/environment.py	2021-12-12 17:44:00.350499307 -0300
-> +@@ -68,7 +68,7 @@
-> +         # compiling we fall back on the unprefixed host version. This
-> +         # allows native builds to never need to worry about the 'BUILD_*'
-> +         # ones.
-> +-        ([var_name + '_FOR_BUILD'] if is_cross else [var_name]),
-> ++        [var_name + '_FOR_BUILD'] ++ ([] if is_cross else [var_name]),
+> Agreed, just dropping the upstream default config in place should be a relatively safe starting point. If you don't mind, could you also change the pipewire module to have an enum for enabling one of the two session managers instead of separate enables for both? Ideally we wouldn't even have publicly visible enable options for the session managers.
 
-Python does not have `++` operator.
+The upstream config is like 2000 lines of Lua, and it's not really intended to be _modified_, it's more likely you're going to write your own scripts on top of it.
