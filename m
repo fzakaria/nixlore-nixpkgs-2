@@ -1,12 +1,12 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_android-studio:_2020.3.1.25_=E2=86=92_2020.3.1.26?=
-Date: Tue, 14 Dec 2021 14:58:46 +0000
-Message-ID: <150723.patch.ace508f8e2af@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/3]_android-studio-beta:_2021.1.1.17_=E2=86=92_2021.1.1?= =?utf-8?q?.18?=
+Date: Tue, 14 Dec 2021 14:58:47 +0000
+Message-ID: <150723.patch.0eacc3e1274b@nixpkgs.nixlore.dev>
 In-Reply-To: <150723@nixpkgs.nixlore.dev>
 References: <150723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150723/commits/ace508f8e2afa14fd8c22e1b5365dff4f2540981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150723/commits/0eacc3e1274bbe5a4694d6fad30bc60419e82050
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index e6b9a1680722..587754c118da 100644
+index 587754c118da..d289821a1d6b 100644
 --- a/pkgs/applications/editors/android-studio/default.nix
 +++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -9,8 +9,8 @@ let
-     inherit buildFHSUserEnv;
-   };
-   stableVersion = {
--    version = "2020.3.1.25"; # "Android Studio Arctic Fox (2020.3.1)"
--    sha256Hash = "10gpwb130bzp6a9g958cjqcb2gsm0vdgm08nm5xy45xdh54nxjfg";
-+    version = "2020.3.1.26"; # "Android Studio Arctic Fox (2020.3.1)"
-+    sha256Hash = "NE2FgjXtXTCVrCWRakqPhzAGn3blpf0OugJSKviPVBs=";
+@@ -13,8 +13,8 @@ let
+     sha256Hash = "NE2FgjXtXTCVrCWRakqPhzAGn3blpf0OugJSKviPVBs=";
    };
    betaVersion = {
-     version = "2021.1.1.17"; # "Android Studio Bumblebee (2021.1.1) Beta 4"
+-    version = "2021.1.1.17"; # "Android Studio Bumblebee (2021.1.1) Beta 4"
+-    sha256Hash = "5WLUgCmdrK0PArc4eQQTNbEokq4DReKRwsZOWKb+Td4=";
++    version = "2021.1.1.18"; # "Android Studio Bumblebee (2021.1.1) Beta 5"
++    sha256Hash = "gWG8h3wTQDH84vSKlfTm3soUqLkwFYfSymJuAAFPDuQ=";
+   };
+   latestVersion = { # canary & dev
+     version = "2021.2.1.3"; # "Android Studio Chipmunk (2021.2.1) Canary 3"
