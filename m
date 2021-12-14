@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.elasticsearch: 7.16.0 -> 7.16.1
-Date: Tue, 14 Dec 2021 01:41:36 +0000
-Message-ID: <150625.patch.702852c8def2@nixpkgs.nixlore.dev>
-In-Reply-To: <150625@nixpkgs.nixlore.dev>
-References: <150625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.systems.supported: remove aarch64-darwin from Tier 3 list
+Date: Tue, 14 Dec 2021 01:46:01 +0000
+Message-ID: <150626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150625/commits/702852c8def22b89e5b59cc4dd4df90a44345ef4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150626
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elasticsearch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+While it is a fact of life that aarch64-darwin is built on Hydra, it has
+never formally been elevated from the Tier 7 state it was originally
+assigned in RFC 0046. Since platform Tier status is not only
+descriptive, but also normative, a consensus to commit to supporting
+aarch64-darwin would need to be reached.
 
-diff --git a/pkgs/development/python-modules/elasticsearch/default.nix b/pkgs/development/python-modules/elasticsearch/default.nix
-index 678c2ce6329e..81bc807a1347 100644
---- a/pkgs/development/python-modules/elasticsearch/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch/default.nix
-@@ -12,11 +12,11 @@ buildPythonPackage (rec {
-   # there's a clear path forward. See
-   # https://github.com/elastic/elasticsearch-py/issues/1639 for more
-   # info.
--  version = "7.16.0";
-+  version = "7.16.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d7f8665715ad80e3e99e42388bcc49c1b06162f72acfa1f8febe2baf5570b0ed";
-+    sha256 = "c024ee2e7e2509c842c4e3c5e2b99a92ceecfde06d6dac2d32a19bf566c3e175";
-   };
- 
-   # Check is disabled because running them destroy the content of the local cluster!
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150626
+base-commit: 69958994ab2c4c41f82db658ae6333b91079bcf6
