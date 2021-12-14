@@ -1,17 +1,17 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_openafs:_1.8.8_=E2=86=92_1.8.8.1?=
-Date: Tue, 14 Dec 2021 07:05:54 +0000
-Message-ID: <150513.r831084520@nixpkgs.nixlore.dev>
-In-Reply-To: <150513@nixpkgs.nixlore.dev>
-References: <150513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireplumber: init, add NixOS module
+Date: Tue, 14 Dec 2021 07:06:15 +0000
+Message-ID: <150548.c993221233@nixpkgs.nixlore.dev>
+In-Reply-To: <150548@nixpkgs.nixlore.dev>
+References: <150548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150513#pullrequestreview-831084520
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150548#issuecomment-993221233
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> despite being some 500 lines of lua is indeed very much intended to be modified by the user
 
-Reviewed-by: spacefrogg <spacefrogg@users.noreply.github.com>
+I think the intent of that is that you write your own scripts that you drop in `whatever.lua.d` and just call the same stuff upstream does, or, if you really need to override something, replace it with an empty file, systemd-style.
