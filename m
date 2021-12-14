@@ -1,34 +1,185 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 109: runc-1.0.2: 1 advisory [5.0]
-Date: Tue, 14 Dec 2021 13:59:19 +0000
-Message-ID: <150700@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 109: tensorflow-2.4.2: 32 advisories [7.8]
+Date: Tue, 14 Dec 2021 13:59:21 +0000
+Message-ID: <150701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150701
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=runc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=runc+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=tensorflow&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=tensorflow+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-43784](https://nvd.nist.gov/vuln/detail/CVE-2021-43784) CVSSv3=5.0 (nixos-21.11)
+* [ ] [CVE-2021-41201](https://nvd.nist.gov/vuln/detail/CVE-2021-41201) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2021-41203](https://nvd.nist.gov/vuln/detail/CVE-2021-41203) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2021-41206](https://nvd.nist.gov/vuln/detail/CVE-2021-41206) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2021-41208](https://nvd.nist.gov/vuln/detail/CVE-2021-41208) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2021-41214](https://nvd.nist.gov/vuln/detail/CVE-2021-41214) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2021-41216](https://nvd.nist.gov/vuln/detail/CVE-2021-41216) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2021-41219](https://nvd.nist.gov/vuln/detail/CVE-2021-41219) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2021-41221](https://nvd.nist.gov/vuln/detail/CVE-2021-41221) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2021-41225](https://nvd.nist.gov/vuln/detail/CVE-2021-41225) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2021-41228](https://nvd.nist.gov/vuln/detail/CVE-2021-41228) CVSSv3=7.8 (nixos-21.11)
+* [ ] [CVE-2021-41205](https://nvd.nist.gov/vuln/detail/CVE-2021-41205) CVSSv3=7.1 (nixos-21.11)
+* [ ] [CVE-2021-41210](https://nvd.nist.gov/vuln/detail/CVE-2021-41210) CVSSv3=7.1 (nixos-21.11)
+* [ ] [CVE-2021-41212](https://nvd.nist.gov/vuln/detail/CVE-2021-41212) CVSSv3=7.1 (nixos-21.11)
+* [ ] [CVE-2021-41223](https://nvd.nist.gov/vuln/detail/CVE-2021-41223) CVSSv3=7.1 (nixos-21.11)
+* [ ] [CVE-2021-41224](https://nvd.nist.gov/vuln/detail/CVE-2021-41224) CVSSv3=7.1 (nixos-21.11)
+* [ ] [CVE-2021-41226](https://nvd.nist.gov/vuln/detail/CVE-2021-41226) CVSSv3=7.1 (nixos-21.11)
+* [ ] [CVE-2021-41195](https://nvd.nist.gov/vuln/detail/CVE-2021-41195) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41196](https://nvd.nist.gov/vuln/detail/CVE-2021-41196) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41197](https://nvd.nist.gov/vuln/detail/CVE-2021-41197) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41198](https://nvd.nist.gov/vuln/detail/CVE-2021-41198) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41199](https://nvd.nist.gov/vuln/detail/CVE-2021-41199) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41200](https://nvd.nist.gov/vuln/detail/CVE-2021-41200) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41202](https://nvd.nist.gov/vuln/detail/CVE-2021-41202) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41204](https://nvd.nist.gov/vuln/detail/CVE-2021-41204) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41207](https://nvd.nist.gov/vuln/detail/CVE-2021-41207) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41209](https://nvd.nist.gov/vuln/detail/CVE-2021-41209) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41213](https://nvd.nist.gov/vuln/detail/CVE-2021-41213) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41215](https://nvd.nist.gov/vuln/detail/CVE-2021-41215) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41217](https://nvd.nist.gov/vuln/detail/CVE-2021-41217) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41218](https://nvd.nist.gov/vuln/detail/CVE-2021-41218) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41222](https://nvd.nist.gov/vuln/detail/CVE-2021-41222) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-41227](https://nvd.nist.gov/vuln/detail/CVE-2021-41227) CVSSv3=5.5 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2021-43784
+### CVE-2021-41201
 
-runc is a CLI tool for spawning and running containers on Linux according to the OCI specification. In runc, netlink is used internally as a serialization system for specifying the relevant container configuration to the `C` portion of the code (responsible for the based namespace setup of containers). In all versions of runc prior to 1.0.3, the encoder did not handle the possibility of an integer overflow in the 16-bit length field for the byte array attribute type, meaning that a large enough malicious byte array attribute could result in the length overflowing and the attribute contents being parsed as netlink messages for container configuration. This vulnerability requires the attacker to have some control over the configuration of the container and would allow the attacker to bypass the namespace restrictions of the container by simply adding their own netlink payload which disables all namespaces. The main users impacted are those who allow untrusted images with untrusted configurations to run on their machines (such as with shared cloud infrastructure). runc version 1.0.3 contains a fix for this bug. As a workaround, one may try disallowing untrusted namespace paths from your container. It should be noted that untrusted namespace paths would allow the attacker to disable namespace protections entirely even in the absence of this bug.
+TensorFlow is an open source platform for machine learning. In affeced versions during execution, `EinsumHelper::ParseEquation()` is supposed to set the flags in `input_has_ellipsis` vector and `*output_has_ellipsis` boolean to indicate whether there is ellipsis in the corresponding inputs and output. However, the code only changes these flags to `true` and never assigns `false`. This results in unitialized variable access if callers assume that `EinsumHelper::ParseEquation()` always sets these flags. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41203
+
+TensorFlow is an open source platform for machine learning. In affected versions an attacker can trigger undefined behavior, integer overflows, segfaults and `CHECK`-fail crashes if they can change saved checkpoints from outside of TensorFlow. This is because the checkpoints loading infrastructure is missing validation for invalid file formats. The fixes will be included in TensorFlow 2.7.0. We will also cherrypick these commits on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41206
+
+TensorFlow is an open source platform for machine learning. In affected versions several TensorFlow operations are missing validation for the shapes of the tensor arguments involved in the call. Depending on the API, this can result in undefined behavior and segfault or `CHECK`-fail related crashes but in some scenarios writes and reads from heap populated arrays are also possible. We have discovered these issues internally via tooling while working on improving/testing GPU op determinism. As such, we don't have reproducers and there will be multiple fixes for these issues. These fixes will be included in TensorFlow 2.7.0. We will also cherrypick these commits on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41208
+
+TensorFlow is an open source platform for machine learning. In affected versions the code for boosted trees in TensorFlow is still missing validation. As a result, attackers can trigger denial of service (via dereferencing `nullptr`s or via `CHECK`-failures) as well as abuse undefined behavior (binding references to `nullptr`s). An attacker can also read and write from heap buffers, depending on the API that gets used and the arguments that are passed to the call. Given that the boosted trees implementation in TensorFlow is unmaintained, it is recommend to no longer use these APIs. We will deprecate TensorFlow's boosted trees APIs in subsequent releases. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41214
+
+TensorFlow is an open source platform for machine learning. In affected versions the shape inference code for `tf.ragged.cross` has an undefined behavior due to binding a reference to `nullptr`. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41216
+
+TensorFlow is an open source platform for machine learning. In affected versions the shape inference function for `Transpose` is vulnerable to a heap buffer overflow. This occurs whenever `perm` contains negative elements. The shape inference function does not validate that the indices in `perm` are all valid. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41219
+
+TensorFlow is an open source platform for machine learning. In affected versions the code for sparse matrix multiplication is vulnerable to undefined behavior via binding a reference to `nullptr`. This occurs whenever the dimensions of `a` or `b` are 0 or less. In the case on one of these is 0, an empty output tensor should be allocated (to conserve the invariant that output tensors are always allocated when the operation is successful) but nothing should be written to it (that is, we should return early from the kernel implementation). Otherwise, attempts to write to this empty tensor would result in heap OOB access. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41221
+
+TensorFlow is an open source platform for machine learning. In affected versions the shape inference code for the `Cudnn*` operations in TensorFlow can be tricked into accessing invalid memory, via a heap buffer overflow. This occurs because the ranks of the `input`, `input_h` and `input_c` parameters are not validated, but code assumes they have certain values. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41225
+
+TensorFlow is an open source platform for machine learning. In affected versions TensorFlow's Grappler optimizer has a use of unitialized variable. If the `train_nodes` vector (obtained from the saved model that gets optimized) does not contain a `Dequeue` node, then `dequeue_node` is left unitialized. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41228
+
+TensorFlow is an open source platform for machine learning. In affected versions TensorFlow's `saved_model_cli` tool is vulnerable to a code injection as it calls `eval` on user supplied strings. This can be used by attackers to run arbitrary code on the plaform where the CLI tool runs. However, given that the tool is always run manually, the impact of this is not severe. We have patched this by adding a `safe` flag which defaults to `True` and an explicit warning for users. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41205
+
+TensorFlow is an open source platform for machine learning. In affected versions the shape inference functions for the `QuantizeAndDequantizeV*` operations can trigger a read outside of bounds of heap allocated array. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41210
+
+TensorFlow is an open source platform for machine learning. In affected versions the shape inference functions for `SparseCountSparseOutput` can trigger a read outside of bounds of heap allocated array. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41212
+
+TensorFlow is an open source platform for machine learning. In affected versions the shape inference code for `tf.ragged.cross` can trigger a read outside of bounds of heap allocated array. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41223
+
+TensorFlow is an open source platform for machine learning. In affected versions the implementation of `FusedBatchNorm` kernels is vulnerable to a heap OOB access. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41224
+
+TensorFlow is an open source platform for machine learning. In affected versions the implementation of `SparseFillEmptyRows` can be made to trigger a heap OOB access. This occurs whenever the size of `indices` does not match the size of `values`. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41226
+
+TensorFlow is an open source platform for machine learning. In affected versions the implementation of `SparseBinCount` is vulnerable to a heap OOB access. This is because of missing validation between the elements of the `values` argument and the shape of the sparse output. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41195
+
+TensorFlow is an open source platform for machine learning. In affected versions the implementation of `tf.math.segment_*` operations results in a `CHECK`-fail related abort (and denial of service) if a segment id in `segment_ids` is large. This is similar to CVE-2021-29584 (and similar other reported vulnerabilities in TensorFlow, localized to specific APIs): the implementation (both on CPU and GPU) computes the output shape using `AddDim`. However, if the number of elements in the tensor overflows an `int64_t` value, `AddDim` results in a `CHECK` failure which provokes a `std::abort`. Instead, code should use `AddDimWithStatus`. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41196
+
+TensorFlow is an open source platform for machine learning. In affected versions the Keras pooling layers can trigger a segfault if the size of the pool is 0 or if a dimension is negative. This is due to the TensorFlow's implementation of pooling operations where the values in the sliding window are not checked to be strictly positive. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41197
+
+TensorFlow is an open source platform for machine learning. In affected versions TensorFlow allows tensor to have a large number of dimensions and each dimension can be as large as desired. However, the total number of elements in a tensor must fit within an `int64_t`. If an overflow occurs, `MultiplyWithoutOverflow` would return a negative result. In the majority of TensorFlow codebase this then results in a `CHECK`-failure. Newer constructs exist which return a `Status` instead of crashing the binary. This is similar to CVE-2021-29584. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41198
+
+TensorFlow is an open source platform for machine learning. In affected versions if `tf.tile` is called with a large input argument then the TensorFlow process will crash due to a `CHECK`-failure caused by an overflow. The number of elements in the output tensor is too much for the `int64_t` type and the overflow is detected via a `CHECK` statement. This aborts the process. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41199
+
+TensorFlow is an open source platform for machine learning. In affected versions if `tf.image.resize` is called with a large input argument then the TensorFlow process will crash due to a `CHECK`-failure caused by an overflow. The number of elements in the output tensor is too much for the `int64_t` type and the overflow is detected via a `CHECK` statement. This aborts the process. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41200
+
+TensorFlow is an open source platform for machine learning. In affected versions if `tf.summary.create_file_writer` is called with non-scalar arguments code crashes due to a `CHECK`-fail. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41202
+
+TensorFlow is an open source platform for machine learning. In affected versions while calculating the size of the output within the `tf.range` kernel, there is a conditional statement of type `int64 = condition ? int64 : double`. Due to C++ implicit conversion rules, both branches of the condition will be cast to `double` and the result would be truncated before the assignment. This result in overflows. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41204
+
+TensorFlow is an open source platform for machine learning. In affected versions during TensorFlow's Grappler optimizer phase, constant folding might attempt to deep copy a resource tensor. This results in a segfault, as these tensors are supposed to not change. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41207
+
+TensorFlow is an open source platform for machine learning. In affected versions the implementation of `ParallelConcat` misses some input validation and can produce a division by 0. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41209
+
+TensorFlow is an open source platform for machine learning. In affected versions the implementations for convolution operators trigger a division by 0 if passed empty filter tensor arguments. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41213
+
+TensorFlow is an open source platform for machine learning. In affected versions the code behind `tf.function` API can be made to deadlock when two `tf.function` decorated Python functions are mutually recursive. This occurs due to using a non-reentrant `Lock` Python object. Loading any model which contains mutually recursive functions is vulnerable. An attacker can cause denial of service by causing users to load such models and calling a recursive `tf.function`, although this is not a frequent scenario. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41215
+
+TensorFlow is an open source platform for machine learning. In affected versions the shape inference code for `DeserializeSparse` can trigger a null pointer dereference. This is because the shape inference function assumes that the `serialize_sparse` tensor is a tensor with positive rank (and having `3` as the last dimension). The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41217
+
+TensorFlow is an open source platform for machine learning. In affected versions the process of building the control flow graph for a TensorFlow model is vulnerable to a null pointer exception when nodes that should be paired are not. This occurs because the code assumes that the first node in the pairing (e.g., an `Enter` node) always exists when encountering the second node (e.g., an `Exit` node). When this is not the case, `parent` is `nullptr` so dereferencing it causes a crash. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41218
+
+TensorFlow is an open source platform for machine learning. In affected versions the shape inference code for `AllToAll` can be made to execute a division by 0. This occurs whenever the `split_count` argument is 0. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41222
+
+TensorFlow is an open source platform for machine learning. In affected versions the implementation of `SplitV` can trigger a segfault is an attacker supplies negative arguments. This occurs whenever `size_splits` contains more than one value and at least one value is negative. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
+
+### CVE-2021-41227
+
+TensorFlow is an open source platform for machine learning. In affected versions the `ImmutableConst` operation in TensorFlow can be tricked into reading arbitrary memory contents. This is because the `tstring` TensorFlow string class has a special case for memory mapped strings but the operation itself does not offer any support for this datatype. The fix will be included in TensorFlow 2.7.0. We will also cherrypick this commit on TensorFlow 2.6.1, TensorFlow 2.5.2, and TensorFlow 2.4.4, as these are also affected and still in supported range.
 
 -----
 Scanned versions: nixos-21.11: 573095944e7.
 
-Cc @adisbladis
-Cc @kalbasit
-Cc @offlinehacker
-Cc @saschagrunert
-Cc @vdemeester
-Cc @zowoq
+Cc @abbradar
+Cc @jyp
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150700
+GitHub: https://github.com/NixOS/nixpkgs/issues/150701
