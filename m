@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add flutter support to nixpkgs
-Date: Tue, 14 Dec 2021 06:43:59 +0000
-Message-ID: <147107.c993209265@nixpkgs.nixlore.dev>
-In-Reply-To: <147107@nixpkgs.nixlore.dev>
-References: <147107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.openai: init at 0.11.4
+Date: Tue, 14 Dec 2021 19:06:18 +0000
+Message-ID: <147185.c993890554@nixpkgs.nixlore.dev>
+In-Reply-To: <147185@nixpkgs.nixlore.dev>
+References: <147185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147107#issuecomment-993209265
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147185#issuecomment-993890554
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That slipped out a bit randomly, optimistically. My first thoughts were, wow, thank you for doing this. I can't wait.
+@SuperSandro2000, I think everything should be good to go with this PR now. Let me know if you'd like any other changes.
