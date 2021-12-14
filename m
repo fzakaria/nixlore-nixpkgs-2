@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] meson: 0.57.1 -> 0.60.3, gst-plugins-base 1.18.4 -> 1.18.5
-Date: Tue, 14 Dec 2021 01:31:30 +0000
-Message-ID: <144779.c993071307@nixpkgs.nixlore.dev>
-In-Reply-To: <144779@nixpkgs.nixlore.dev>
-References: <144779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_17: enable on x86_64-darwin
+Date: Tue, 14 Dec 2021 02:01:33 +0000
+Message-ID: <144644.c993084485@nixpkgs.nixlore.dev>
+In-Reply-To: <144644@nixpkgs.nixlore.dev>
+References: <144644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144779#issuecomment-993071307
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144644#issuecomment-993084485
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If no one object, can I update Meson tomorrow?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/missing-go-1-17-on-x86-64-darwin/15032/3
