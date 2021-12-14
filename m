@@ -1,23 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.valentjn.vscode-ltex: 13.0.0 -> 13.1.0
-Date: Tue, 14 Dec 2021 19:34:26 +0000
-Message-ID: <150738.r831951786@nixpkgs.nixlore.dev>
-In-Reply-To: <150738@nixpkgs.nixlore.dev>
-References: <150738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-12-11 -> 2021-12-14
+Date: Tue, 14 Dec 2021 19:34:34 +0000
+Message-ID: <150737.c993914446@nixpkgs.nixlore.dev>
+In-Reply-To: <150737@nixpkgs.nixlore.dev>
+References: <150737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150738#pullrequestreview-831951786
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150737#issuecomment-993914446
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 150737` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Result of nixpkgs-review pr 150738 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- vscode-extensions.valentjn.vscode-ltex
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- exploitdb
