@@ -1,17 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OctoPrint: Restoring from backup not working
-Date: Wed, 01 Dec 2021 11:33:04 +0000
-Message-ID: <116473.c983551609@nixpkgs.nixlore.dev>
-In-Reply-To: <116473@nixpkgs.nixlore.dev>
-References: <116473@nixpkgs.nixlore.dev>
+Subject: Re: Status of macOS
+Date: Tue, 14 Dec 2021 02:01:32 +0000
+Message-ID: <116341.c993084480@nixpkgs.nixlore.dev>
+In-Reply-To: <116341@nixpkgs.nixlore.dev>
+References: <116341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116473#issuecomment-983551609
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116341#issuecomment-993084480
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the same error. The user `octoprint` isn't allowed to create a new folder under `/var/lib`.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I don't have a nix way arround this error, but resolved to manually restore the octoprint backup to `/var/lib/octoprint` and fixed the hardcoded paths in config.yaml.
+https://discourse.nixos.org/t/missing-go-1-17-on-x86-64-darwin/15032/3
