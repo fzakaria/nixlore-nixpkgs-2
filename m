@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Consistent PATH between ctx.actions.run and ctx.actions.run_shell
-Date: Tue, 14 Dec 2021 03:45:44 +0000
-Message-ID: <146389.c993129299@nixpkgs.nixlore.dev>
-In-Reply-To: <146389@nixpkgs.nixlore.dev>
-References: <146389@nixpkgs.nixlore.dev>
+Subject: Re: Skype background blur no longer works
+Date: Tue, 14 Dec 2021 23:58:02 +0000
+Message-ID: <146487.c994150312@nixpkgs.nixlore.dev>
+In-Reply-To: <146487@nixpkgs.nixlore.dev>
+References: <146487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146389#issuecomment-993129299
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146487#issuecomment-994150312
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll let you apply the patch to your branch.
+@foolnotion : Please try latest 8.79.0.92. Background blur worked fine for me with this version.
