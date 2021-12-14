@@ -1,40 +1,25 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sssd: 2.6.0 -> 2.6.1, fix broken build
-Date: Tue, 14 Dec 2021 10:54:26 +0000
-Message-ID: <150508.rc768546993@nixpkgs.nixlore.dev>
-In-Reply-To: <150508.rc768502298@nixpkgs.nixlore.dev>
-References: <150508@nixpkgs.nixlore.dev> <150508.rc768502298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/podman: refactor tests
+Date: Tue, 14 Dec 2021 10:58:55 +0000
+Message-ID: <150498.rc768550483@nixpkgs.nixlore.dev>
+In-Reply-To: <150498.patch.3e340f2b2f68@nixpkgs.nixlore.dev>
+References: <150498@nixpkgs.nixlore.dev> <150498.patch.3e340f2b2f68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150508#discussion_r768546993
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150498#discussion_r768550483
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10594,7 +10594,7 @@ with pkgs;
->  
->    sssd = callPackage ../os-specific/linux/sssd {
->      inherit (perlPackages) Po4a;
-> -    inherit (python27Packages) ldap;
-> +    inherit (python3Packages) ldap python;
+> diff --git a/nixos/tests/podman/base.nix b/nixos/tests/podman/base.nix
+> @@ -0,0 +1,7 @@
+> +{ system ? builtins.currentSystem, pkgs ? import ../../.. { inherit system; } }:
+> +
+> +{
 
-This way you can modify the python version with one change instead of two.
-For example, pinning this to python 3.9 might look like
-```diff
-- inherit (python3Packages) ldap python;
-+ inherit (python39Packages) ldap python;
+A `recurseIntoAttrs` here has a good chance of fixing the behavior in ofborg.
+
+```suggestion
+pkgs.lib.recurseIntoAttrs {
 ```
-instead of
-```diff
-- inherit (python3Packages) ldap;
-- inherit python3
-+ inherit (python39Packages) ldap;
-+ inherit python39
-```
-
----
-
-EDIT
-I see what you mean by `python3.pkgs.ldap`. I misread that as python3Packages. I'll update the PR.
