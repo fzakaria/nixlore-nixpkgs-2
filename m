@@ -1,15 +1,15 @@
-From: "ursi" <ursi@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages: add node packages
-Date: Mon, 13 Dec 2021 07:01:04 +0000
-Message-ID: <101484.c992164718@nixpkgs.nixlore.dev>
-In-Reply-To: <101484@nixpkgs.nixlore.dev>
-References: <101484@nixpkgs.nixlore.dev>
+Subject: Re: kubernetes: Remove or update the dashboard
+Date: Tue, 14 Dec 2021 02:59:31 +0000
+Message-ID: <101072.c993109334@nixpkgs.nixlore.dev>
+In-Reply-To: <101072@nixpkgs.nixlore.dev>
+References: <101072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101484#issuecomment-992164718
-X-GitHub-Login: ursi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101072#issuecomment-993109334
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turboMaCk thanks!
+Opened a PR to remove it: https://github.com/NixOS/nixpkgs/pull/150622
