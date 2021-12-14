@@ -1,15 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 109: uclibc-ng-1.0.38: 1 advisory [9.6]
-Date: Tue, 14 Dec 2021 13:59:32 +0000
-Message-ID: <150705.c993569800@nixpkgs.nixlore.dev>
-In-Reply-To: <150705@nixpkgs.nixlore.dev>
-References: <150705@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 109: udisks-2.8.4: 1 advisory [4.2]
+Date: Tue, 14 Dec 2021 13:59:34 +0000
+Message-ID: <150706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150705#issuecomment-993569800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150706
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #147909
+[search](https://search.nix.gsc.io/?q=udisks&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=udisks+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-3802](https://nvd.nist.gov/vuln/detail/CVE-2021-3802) CVSSv3=4.2 (nixos-21.05, nixos-21.11)
+
+## CVE details
+
+### CVE-2021-3802
+
+A vulnerability found in udisks2. This flaw allows an attacker to input a specially crafted image file/USB leading to kernel panic. The highest threat from this vulnerability is to system availability.
+
+-----
+Scanned versions: nixos-21.05: 3b422991781; nixos-21.11: 573095944e7.
+
+Cc @johnazoidberg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150706
