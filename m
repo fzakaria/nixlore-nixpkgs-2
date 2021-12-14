@@ -1,47 +1,49 @@
-From: "jshholland" <jshholland@users.noreply.github.com>
+From: "Josh Holland" <josh@inv.alid.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update bqn
-Date: Tue, 14 Dec 2021 14:06:49 +0000
-Message-ID: <150711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cbqn: 0.pre+date=2021-11-06 -> 0.pre+date=2021-12-13
+Date: Tue, 14 Dec 2021 14:06:50 +0000
+Message-ID: <150711.patch.144de6a15ee8@nixpkgs.nixlore.dev>
+In-Reply-To: <150711@nixpkgs.nixlore.dev>
+References: <150711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150711/commits/144de6a15ee8e590ae99a1ee77889f7a97329e6f
 X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Highlights from the updates:
-
-- many cbqn native inverse implementations
-- •math inverses in cbqn
-- inverse headers
-- /⁼ extended to non-sorted lists
-- assignment to Nothing to ignore in destructuring
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150711
-base-commit: 8b4ef37d967d91bf15d1fb971d89cd0e1f03eee3
+ pkgs/development/interpreters/bqn/cbqn/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
+index 4d872f0084e4..992caf200a74 100644
+--- a/pkgs/development/interpreters/bqn/cbqn/default.nix
++++ b/pkgs/development/interpreters/bqn/cbqn/default.nix
+@@ -11,21 +11,21 @@ let
+     name = "cbqn-bytecode-files";
+     owner = "dzaima";
+     repo = "CBQN";
+-    rev = "db686e89d4d2e9bfac3dddf306dff890135b2de1";
+-    hash = "sha256-RJ751jCsAGjqQx3V5S5Uc611n+/TBs6G2o0q26x98NM=";
++    rev = "b000b951aa8f3590b196b4c09056604c0b32a168";
++    hash = "sha256-znW0xOXogP4TfifUmk3cs4aN/9mMSpSD2WJppmeI1Fg=";
+   };
+ in
+ assert genBytecode -> ((bqn-path != null) && (mbqn-source != null));
+ 
+ stdenv.mkDerivation rec {
+   pname = "cbqn" + lib.optionalString (!genBytecode) "-standalone";
+-  version = "0.pre+date=2021-11-06";
++  version = "0.pre+date=2021-12-13";
+ 
+   src = fetchFromGitHub {
+     owner = "dzaima";
+     repo = "CBQN";
+-    rev = "cd866e1e45ce0f22bfacd25565ab912c06cb040f";
+-    hash = "sha256-XuowrGDgrttRL/SY5si0nqHMKEidSNrQuquxNdBCW8o=";
++    rev = "e7662b0f6a44add0749fba2a6d7309a5c1eb2601";
++    hash = "sha256-2nfkTZBIGHX5cok6Ea3KSewakZy8Ey8nSO2Fe4xGgvg=";
+   };
+ 
+   dontConfigure = true;
