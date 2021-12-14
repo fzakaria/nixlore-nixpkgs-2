@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 109: thunderbird-91.3.1: 10 advisories [8.8]
-Date: Tue, 14 Dec 2021 13:59:24 +0000
-Message-ID: <150702@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 109: thunderbird-91.3.2: 10 advisories [8.8]
+Date: Tue, 14 Dec 2021 13:59:27 +0000
+Message-ID: <150703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150703
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,16 +12,16 @@ Content-Transfer-Encoding: 8bit
 
 [search](https://search.nix.gsc.io/?q=thunderbird&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=thunderbird+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-43537](https://nvd.nist.gov/vuln/detail/CVE-2021-43537) CVSSv3=8.8 (nixos-21.05)
-* [ ] [CVE-2021-43539](https://nvd.nist.gov/vuln/detail/CVE-2021-43539) CVSSv3=8.8 (nixos-21.05)
-* [ ] [CVE-2021-43528](https://nvd.nist.gov/vuln/detail/CVE-2021-43528) CVSSv3=6.5 (nixos-21.05)
-* [ ] [CVE-2021-43536](https://nvd.nist.gov/vuln/detail/CVE-2021-43536) CVSSv3=6.5 (nixos-21.05)
-* [ ] [CVE-2021-43541](https://nvd.nist.gov/vuln/detail/CVE-2021-43541) CVSSv3=6.5 (nixos-21.05)
-* [ ] [CVE-2021-43542](https://nvd.nist.gov/vuln/detail/CVE-2021-43542) CVSSv3=6.5 (nixos-21.05)
-* [ ] [CVE-2021-43545](https://nvd.nist.gov/vuln/detail/CVE-2021-43545) CVSSv3=6.5 (nixos-21.05)
-* [ ] [CVE-2021-43543](https://nvd.nist.gov/vuln/detail/CVE-2021-43543) CVSSv3=6.1 (nixos-21.05)
-* [ ] [CVE-2021-43538](https://nvd.nist.gov/vuln/detail/CVE-2021-43538) CVSSv3=4.3 (nixos-21.05)
-* [ ] [CVE-2021-43546](https://nvd.nist.gov/vuln/detail/CVE-2021-43546) CVSSv3=4.3 (nixos-21.05)
+* [ ] [CVE-2021-43537](https://nvd.nist.gov/vuln/detail/CVE-2021-43537) CVSSv3=8.8 (nixos-21.11)
+* [ ] [CVE-2021-43539](https://nvd.nist.gov/vuln/detail/CVE-2021-43539) CVSSv3=8.8 (nixos-21.11)
+* [ ] [CVE-2021-43528](https://nvd.nist.gov/vuln/detail/CVE-2021-43528) CVSSv3=6.5 (nixos-21.11)
+* [ ] [CVE-2021-43536](https://nvd.nist.gov/vuln/detail/CVE-2021-43536) CVSSv3=6.5 (nixos-21.11)
+* [ ] [CVE-2021-43541](https://nvd.nist.gov/vuln/detail/CVE-2021-43541) CVSSv3=6.5 (nixos-21.11)
+* [ ] [CVE-2021-43542](https://nvd.nist.gov/vuln/detail/CVE-2021-43542) CVSSv3=6.5 (nixos-21.11)
+* [ ] [CVE-2021-43545](https://nvd.nist.gov/vuln/detail/CVE-2021-43545) CVSSv3=6.5 (nixos-21.11)
+* [ ] [CVE-2021-43543](https://nvd.nist.gov/vuln/detail/CVE-2021-43543) CVSSv3=6.1 (nixos-21.11)
+* [ ] [CVE-2021-43538](https://nvd.nist.gov/vuln/detail/CVE-2021-43538) CVSSv3=4.3 (nixos-21.11)
+* [ ] [CVE-2021-43546](https://nvd.nist.gov/vuln/detail/CVE-2021-43546) CVSSv3=4.3 (nixos-21.11)
 
 ## CVE details
 
@@ -66,7 +66,7 @@ By misusing a race in our notification code, an attacker could have forcefully h
 It was possible to recreate previous cursor spoofing attacks against users with a zoomed native cursor. This vulnerability affects Thunderbird < 91.4.0, Firefox ESR < 91.4.0, and Firefox < 95.
 
 -----
-Scanned versions: nixos-21.05: 3b422991781.
+Scanned versions: nixos-21.11: 573095944e7.
 
 Cc @edolstra
 Cc @lovesegfault
@@ -74,4 +74,4 @@ Cc @nbp
 Cc @vcunat
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150702
+GitHub: https://github.com/NixOS/nixpkgs/issues/150703
