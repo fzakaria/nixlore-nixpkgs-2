@@ -1,41 +1,15 @@
-From: "figsoda" <figsoda@pm.me>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httplz: 1.12.1 -> 1.12.2
-Date: Tue, 14 Dec 2021 23:29:34 +0000
-Message-ID: <150783.patch.864beccfb610@nixpkgs.nixlore.dev>
-In-Reply-To: <150783@nixpkgs.nixlore.dev>
-References: <150783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] emacs: Use string replacement for gvfs tramp detection rather than a patch
+Date: Tue, 14 Dec 2021 23:38:41 +0000
+Message-ID: <150780.merged.1639525121@nixpkgs.nixlore.dev>
+In-Reply-To: <150780@nixpkgs.nixlore.dev>
+References: <150780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150783/commits/864beccfb610a7ac8dda4bbf09ad13f9706831d6
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150780
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/httplz/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/httplz/default.nix b/pkgs/tools/networking/httplz/default.nix
-index 52654a49d65f..1d482f2bebf1 100644
---- a/pkgs/tools/networking/httplz/default.nix
-+++ b/pkgs/tools/networking/httplz/default.nix
-@@ -13,15 +13,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "httplz";
--  version = "1.12.1";
-+  version = "1.12.2";
- 
-   src = fetchCrate {
-     inherit version;
-     pname = "https";
--    sha256 = "sha256-vMhQHWzsZlqMVkEQHCZTB8T4ETTaf8iAS9QhgYdfcx0=";
-+    sha256 = "sha256-FhxNYss6n0AJEszpJ7+6CAJE2sdsflWQkvSLakTnFdY=";
-   };
- 
--  cargoSha256 = "sha256-9gnKVZ3HQs3kNj4i1cgC+Jl3dhjx7QRaHSih1HOB3nI=";
-+  cargoSha256 = "sha256-wyksA3RYpGkD6nhllNv8WkUwEdml4TiPM2a4GzfBD1o=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Merged into release-21.11 as b3c227557b000ecd8482406ea39ef66fba189c7a.
