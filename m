@@ -1,17 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.48.0 -> 1.49.0
-Date: Tue, 14 Dec 2021 21:38:34 +0000
-Message-ID: <149387.r832069658@nixpkgs.nixlore.dev>
-In-Reply-To: <149387@nixpkgs.nixlore.dev>
-References: <149387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: 15.22.3 -> 15.24.5
+Date: Tue, 14 Dec 2021 23:47:38 +0000
+Message-ID: <149088.r832159287@nixpkgs.nixlore.dev>
+In-Reply-To: <149088@nixpkgs.nixlore.dev>
+References: <149088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149387#pullrequestreview-832069658
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149088#pullrequestreview-832159287
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+LGTM. Was able to launch both the daemon foreground via sudo and the client via my user. Was able to connect to a remote instance without any problems.
+
+Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
