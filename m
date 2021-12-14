@@ -1,17 +1,15 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildDotnetModule: add support for local project references
-Date: Tue, 14 Dec 2021 08:20:31 +0000
-Message-ID: <150066.r831145896@nixpkgs.nixlore.dev>
-In-Reply-To: <150066@nixpkgs.nixlore.dev>
-References: <150066@nixpkgs.nixlore.dev>
+Subject: Re: aarch64 build blocking release-channel for x86 users
+Date: Tue, 14 Dec 2021 08:21:06 +0000
+Message-ID: <150532.c993269796@nixpkgs.nixlore.dev>
+In-Reply-To: <150532@nixpkgs.nixlore.dev>
+References: <150532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150066#pullrequestreview-831145896
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150532#issuecomment-993269796
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tazjin <tazjin@users.noreply.github.com>
+@vcunat Yes, but this is also about the general problem that aarch64 blocks updates for x86 user (but no the other way round).
