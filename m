@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyyaml: 5.4.1.1 -> 6.0
-Date: Mon, 13 Dec 2021 22:54:02 +0000
-Message-ID: <145807.c992985028@nixpkgs.nixlore.dev>
-In-Reply-To: <145807@nixpkgs.nixlore.dev>
-References: <145807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts-cjk: add missing serif font
+Date: Tue, 14 Dec 2021 06:50:01 +0000
+Message-ID: <145767.c993212103@nixpkgs.nixlore.dev>
+In-Reply-To: <145767@nixpkgs.nixlore.dev>
+References: <145767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145807#issuecomment-992985028
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145767#issuecomment-993212103
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bisected another failure down to this bump on `staging`: `lirc`
-
-We could apply https://sourceforge.net/p/lirc/git/merge-requests/39/
+Thinking about this a bit, I think it is the wrong approach. Sans and serif are on separate release schedules (https://github.com/googlefonts/noto-cjk/issues/179) so they should be two packages.
