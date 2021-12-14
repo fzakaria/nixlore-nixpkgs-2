@@ -1,49 +1,15 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 5.37.2 -> 5.37.5
-Date: Tue, 14 Dec 2021 19:38:25 +0000
-Message-ID: <150750.patch.2c1902f6aa40@nixpkgs.nixlore.dev>
-In-Reply-To: <150750@nixpkgs.nixlore.dev>
-References: <150750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-tools.rust-synapse-compress-state: 0.1.0 -> 0.1.2
+Date: Tue, 14 Dec 2021 19:38:32 +0000
+Message-ID: <150748.c993917231@nixpkgs.nixlore.dev>
+In-Reply-To: <150748@nixpkgs.nixlore.dev>
+References: <150748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150750/commits/2c1902f6aa4013338f9753772e96cd40870952be
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150748#issuecomment-993917231
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mattermost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index 4bf4a41234c8..889eff17a733 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, fetchFromGitHub, buildGoModule, buildEnv }:
- 
- let
--  version = "5.37.2";
-+  version = "5.37.5";
- 
-   mattermost-server = buildGoModule rec {
-     pname = "mattermost-server";
-@@ -11,7 +11,7 @@ let
-       owner = "mattermost";
-       repo = pname;
-       rev = "v${version}";
--      sha256 = "sha256-kO5wSj/ApPhS2k9a9VjS3Qk55azNZeiFmevAxSkdGe0=";
-+      sha256 = "sha256-ddK7gxWl1arCtW2vqmon28AAeyZQPYlbGj3QtOlqtiU=";
-     };
- 
-     vendorSha256 = null;
-@@ -29,7 +29,7 @@ let
- 
-     src = fetchurl {
-       url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--      sha256 = "sha256-BzQVkOPo/f6O2ncQ0taS3cZkglOL+D+zBcfNYrpMgTM=";
-+      sha256 = "sha256-G6L8Ct6PtARg2LKxcoFyg9vrDJXIKGByxovquMc6p00=";
-     };
- 
-     installPhase = ''
+Doesn't build the auto compressor binary yet.
