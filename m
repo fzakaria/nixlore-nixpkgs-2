@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 105: glances-3.1.7: 1 advisory [9.8]
-Date: Thu, 09 Dec 2021 16:14:47 +0000
-Message-ID: <133955.closed.1639066487@nixpkgs.nixlore.dev>
-In-Reply-To: <133955@nixpkgs.nixlore.dev>
-References: <133955@nixpkgs.nixlore.dev>
+Subject: Re: libfprint-2-tod1-vfs0090 won't build
+Date: Tue, 14 Dec 2021 00:25:59 +0000
+Message-ID: <133912.c993035538@nixpkgs.nixlore.dev>
+In-Reply-To: <133912@nixpkgs.nixlore.dev>
+References: <133912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133955
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133912#issuecomment-993035538
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`libfprint-2-tod1-goodix` seems to have stopped working as well.
