@@ -1,51 +1,51 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] pantheon.elementary-screenshot: 6.0.1 -> 6.0.2
-Date: Tue, 14 Dec 2021 01:50:05 +0000
-Message-ID: <150627.patch.2eafe1f46865@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] pantheon.elementary-calculator: 1.7.1 -> 1.7.2
+Date: Tue, 14 Dec 2021 01:50:06 +0000
+Message-ID: <150627.patch.80747a50f125@nixpkgs.nixlore.dev>
 In-Reply-To: <150627@nixpkgs.nixlore.dev>
 References: <150627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150627/commits/2eafe1f468653428824174379a38b3c4410c1ef7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150627/commits/80747a50f12553e8b988e9965c71feea0515bad7
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../apps/elementary-screenshot/default.nix    | 20 +++++++++----------
+ .../apps/elementary-calculator/default.nix    | 20 +++++++++----------
  1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
-index f2f4360aa59e..176c2919be04 100644
---- a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
-@@ -19,21 +19,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
+index 2878d750db8b..115622e81435 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
+@@ -21,21 +21,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-screenshot";
--  version = "6.0.1";
+   pname = "elementary-calculator";
+-  version = "1.7.1";
 -
--  repoName = "screenshot";
-+  version = "6.0.2";
+-  repoName = "calculator";
++  version = "1.7.2";
  
    src = fetchFromGitHub {
      owner = "elementary";
 -    repo = repoName;
-+    repo = "screenshot";
++    repo = "calculator";
      rev = version;
--    sha256 = "sha256-MDmk+0IUCe6PSV5QOjjDRedv7X3lcBJ04jn9cE9DP3M=";
+-    sha256 = "sha256-GoQFWhEhUBVLYL1vsIIBMT8pKc0dK/ploiGfUtJAJQU=";
 -  };
 -
 -  passthru = {
 -    updateScript = nix-update-script {
 -      attrPath = "pantheon.${pname}";
 -    };
-+    sha256 = "sha256-n+L08C/W5YnHZ5P3F1NGUYE2SH94sc4+kr1x+wXZ+cw=";
++    sha256 = "sha256-U0wXrw9ZJwkqZAtTTHmTzqYhwF9V2JZEZZdDak3kPIc=";
    };
  
    nativeBuildInputs = [
-@@ -60,6 +52,12 @@ stdenv.mkDerivation rec {
+@@ -63,6 +55,12 @@ stdenv.mkDerivation rec {
      patchShebangs meson/post_install.py
    '';
  
@@ -56,5 +56,5 @@ index f2f4360aa59e..176c2919be04 100644
 +  };
 +
    meta = with lib; {
-     description = "Screenshot tool designed for elementary OS";
-     homepage = "https://github.com/elementary/screenshot";
+     homepage = "https://github.com/elementary/calculator";
+     description = "Calculator app designed for elementary OS";
