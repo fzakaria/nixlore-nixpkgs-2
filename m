@@ -1,41 +1,60 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Rootless Docker service
-Date: Tue, 14 Dec 2021 22:17:29 +0000
-Message-ID: <150774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] docker: add rootless daemon script
+Date: Tue, 14 Dec 2021 22:17:30 +0000
+Message-ID: <150774.patch.721fde93ffcc@nixpkgs.nixlore.dev>
+In-Reply-To: <150774@nixpkgs.nixlore.dev>
+References: <150774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150774/commits/721fde93ffcc941b7486e3ec77121d9a8ddbd64f
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Docker with less security risks.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150774
-base-commit: 5f42bb01bb1c9cb849c9573e8a14db4a1e3da1c2
+ pkgs/applications/virtualization/docker/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 8345b2b42d76..3bea9f447668 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -15,7 +15,7 @@ rec {
+       , go-md2man, go, containerd_1_4, runc, docker-proxy, tini, libtool
+       , sqlite, iproute2, lvm2, systemd, docker-buildx, docker-compose_2
+       , btrfs-progs, iptables, e2fsprogs, xz, util-linux, xfsprogs, git
+-      , procps, libseccomp
++      , procps, libseccomp, rootlesskit, slirp4netns, fuse-overlayfs
+       , nixosTests
+       , clientOnly ? !stdenv.isLinux, symlinkJoin
+     }:
+@@ -77,6 +77,8 @@ rec {
+ 
+       extraPath = optionals (stdenv.isLinux) (makeBinPath [ iproute2 iptables e2fsprogs xz xfsprogs procps util-linux git ]);
+ 
++      extraUserPath = optionals (stdenv.isLinux) (makeBinPath [ rootlesskit slirp4netns fuse-overlayfs ]);
++
+       postPatch = ''
+         patchShebangs hack/make.sh hack/make/
+       '';
+@@ -109,6 +111,11 @@ rec {
+         install -Dm644 ./contrib/init/systemd/docker.service $out/etc/systemd/system/docker.service
+         substituteInPlace $out/etc/systemd/system/docker.service --replace /usr/bin/dockerd $out/bin/dockerd
+         install -Dm644 ./contrib/init/systemd/docker.socket $out/etc/systemd/system/docker.socket
++
++        # rootless Docker
++        install -Dm755 ./contrib/dockerd-rootless.sh $out/libexec/docker/dockerd-rootless.sh
++        makeWrapper $out/libexec/docker/dockerd-rootless.sh $out/bin/dockerd-rootless \
++          --prefix PATH : "$out/libexec/docker:$extraPath:$extraUserPath"
+       '';
+ 
+       DOCKER_BUILDTAGS = []
+@@ -184,6 +191,7 @@ rec {
+     '' + optionalString (!clientOnly) ''
+       # symlink docker daemon to docker cli derivation
+       ln -s ${moby}/bin/dockerd $out/bin/dockerd
++      ln -s ${moby}/bin/dockerd-rootless $out/bin/dockerd-rootless
+ 
+       # systemd
+       mkdir -p $out/etc/systemd/system
