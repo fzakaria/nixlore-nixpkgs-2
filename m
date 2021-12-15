@@ -1,13 +1,13 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "portothree" <portothree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] llama: init at 1.0.1
-Date: Wed, 15 Dec 2021 13:41:33 +0000
-Message-ID: <150472.rc769635760@nixpkgs.nixlore.dev>
+Date: Wed, 15 Dec 2021 13:49:56 +0000
+Message-ID: <150472.rc769642830@nixpkgs.nixlore.dev>
 In-Reply-To: <150472.rc769621003@nixpkgs.nixlore.dev>
 References: <150472@nixpkgs.nixlore.dev> <150472.rc769621003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150472#discussion_r769635760
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150472#discussion_r769642830
+X-GitHub-Login: portothree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    githubId = 141232;
 > +  };
 
-Ah no, only the maintainer of the nix code should be added. 
-
-A different commit is fine.
+Ok, updated
