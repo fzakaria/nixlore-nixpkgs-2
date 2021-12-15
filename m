@@ -1,15 +1,15 @@
-From: "bernadinm" <bernadinm@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ddclient.service no longer accepts configFile
-Date: Wed, 15 Dec 2021 06:31:50 +0000
-Message-ID: <149519.closed.1639549910@nixpkgs.nixlore.dev>
-In-Reply-To: <149519@nixpkgs.nixlore.dev>
-References: <149519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 7.3.2 -> 8.0.6
+Date: Wed, 15 Dec 2021 08:41:21 +0000
+Message-ID: <149085.c994498670@nixpkgs.nixlore.dev>
+In-Reply-To: <149085@nixpkgs.nixlore.dev>
+References: <149085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149519
-X-GitHub-Login: bernadinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149085#issuecomment-994498670
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+JFYI #150717
