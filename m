@@ -1,69 +1,48 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/step-ca: create a step-ca user
-Date: Wed, 15 Dec 2021 19:58:20 +0000
-Message-ID: <150886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/step-ca: create a step-ca user
+Date: Wed, 15 Dec 2021 19:58:21 +0000
+Message-ID: <150886.patch.116ae00e73d7@nixpkgs.nixlore.dev>
+In-Reply-To: <150886@nixpkgs.nixlore.dev>
+References: <150886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150886/commits/116ae00e73d78e723b813b8872553c68cbcb1dac
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This allows you to create the certificate files owned by that user so the service can read them.
-
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/150719
-@Izorkin I think this works e.g. with the following config:
-```nix
-services.step-ca = {
-    enable = true;
-    address = "0.0.0.0";
-    port = 8443;
-    openFirewall = true;
-    intermediatePasswordFile = "/var/data/step-ca/secrets/password";
-    settings = {
-      dnsNames = [ "caserver" ];
-      root = "/var/data/step-ca/certs/root_ca.crt";
-      crt = "/var/data/step-ca/certs/intermediate_ca.crt";
-      key = "/var/data/step-ca/secrets/intermediate_ca.key";
-      db = {
-        type = "badger";
-        dataSource = "/var/lib/step-ca/db";
-      };
-      authority = {
-        provisioners = [
-          {
-            type = "ACME";
-            name = "acme";
-          }
-        ];
-      };
-    };
-  };
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150886
-base-commit: dc9b2267e3e5fd7684b15ff6dc501002d4dd8b12
+ nixos/modules/services/security/step-ca.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
+index 27b2ceed1a43..bfb29fbc6c15 100644
+--- a/nixos/modules/services/security/step-ca.nix
++++ b/nixos/modules/services/security/step-ca.nix
+@@ -108,6 +108,9 @@ in
+           ConditionFileNotEmpty = ""; # override upstream
+         };
+         serviceConfig = {
++          User = "step-ca";
++          Group = "step-ca";
++          UMask = "0077";
+           Environment = "HOME=%S/step-ca";
+           WorkingDirectory = ""; # override upstream
+           ReadWriteDirectories = ""; # override upstream
+@@ -129,6 +132,14 @@ in
+         };
+       };
+ 
++      users.users.step-ca = {
++        home = "/var/lib/step-ca";
++        group = "step-ca";
++        isSystemUser = true;
++      };
++
++      users.groups.step-ca = {};
++
+       networking.firewall = lib.mkIf cfg.openFirewall {
+         allowedTCPPorts = [ cfg.port ];
+       };
