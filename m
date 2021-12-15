@@ -1,16 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lirc: fix build against pyyaml-6.0
-Date: Wed, 15 Dec 2021 22:13:38 +0000
-Message-ID: <150902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lirc: fix build against pyyaml-6.0
+Date: Wed, 15 Dec 2021 22:13:39 +0000
+Message-ID: <150902.patch.13cbc9db3ce8@nixpkgs.nixlore.dev>
+In-Reply-To: <150902@nixpkgs.nixlore.dev>
+References: <150902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150902/commits/13cbc9db3ce8dd6f413958c700fbb42485344dbd
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Without the change `lirc` build fails as:
+
 ```
 $ nix build -f. -L lirc
 ...
@@ -27,7 +30,22 @@ Traceback (most recent call last):
 TypeError: load() missing 1 required positional argument: 'Loader'
 make[2]: *** [Makefile:1263: lirc.hwdb] Error 1
 ```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150902
-base-commit: 2ddda439248897bf11e7d6d7fa5fb1b69dbe4704
+ pkgs/development/libraries/lirc/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/lirc/default.nix b/pkgs/development/libraries/lirc/default.nix
+index 6ba5517c028f..d5f84455f836 100644
+--- a/pkgs/development/libraries/lirc/default.nix
++++ b/pkgs/development/libraries/lirc/default.nix
+@@ -24,6 +24,10 @@ stdenv.mkDerivation rec {
+       Makefile.in
+     sed -i 's,PYTHONPATH=,PYTHONPATH=$(PYTHONPATH):,' \
+       doc/Makefile.in
++
++    # Pull fix for new pyyaml pending upstream inclusion
++    #   https://sourceforge.net/p/lirc/git/merge-requests/39/
++    substituteInPlace python-pkg/lirc/database.py --replace 'yaml.load(' 'yaml.safe_load('
+   '';
+ 
+   preConfigure = ''
