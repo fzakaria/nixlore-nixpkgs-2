@@ -1,13 +1,13 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wireplumber: init, add NixOS module
-Date: Wed, 15 Dec 2021 16:19:23 +0000
-Message-ID: <150548.rc769781718@nixpkgs.nixlore.dev>
-In-Reply-To: <150548.patch.9972c89fd04d@nixpkgs.nixlore.dev>
-References: <150548@nixpkgs.nixlore.dev> <150548.patch.9972c89fd04d@nixpkgs.nixlore.dev>
+Date: Wed, 15 Dec 2021 16:50:27 +0000
+Message-ID: <150548.rc769808741@nixpkgs.nixlore.dev>
+In-Reply-To: <150548.rc769781718@nixpkgs.nixlore.dev>
+References: <150548@nixpkgs.nixlore.dev> <150548.rc769781718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150548#discussion_r769781718
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150548#discussion_r769808741
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 > +{
 > +  lib, stdenv, fetchFromGitLab,
 
-Oh right, I believe the nixpkgs policy is to write the parameters one per line. Helps keep diffs a bit cleaner when adding / removing stuff in the future.
+Seems to be all over the place, but it makes sense. Added some newlines.
