@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy: 1.4.27 -> 1.4.28
-Date: Wed, 15 Dec 2021 16:39:14 +0000
-Message-ID: <149918.merged.1639586354@nixpkgs.nixlore.dev>
-In-Reply-To: <149918@nixpkgs.nixlore.dev>
-References: <149918@nixpkgs.nixlore.dev>
+Subject: Re: NIX_PATH not set after upgrade to 21.11 / 2.4 (single-user installation on ArchLinux)
+Date: Wed, 15 Dec 2021 16:58:44 +0000
+Message-ID: <149791.c994981716@nixpkgs.nixlore.dev>
+In-Reply-To: <149791@nixpkgs.nixlore.dev>
+References: <149791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149918
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149791#issuecomment-994981716
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 816a5f1c62eb44d8ca7490a719b05487a575e5df.
+My fix would solve another issue. With his fix you are telling nix to take a look at system-level installed channels not only user-level ones. So if that is your setup and this works for you than keep it like that :)
