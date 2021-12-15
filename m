@@ -1,15 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2021-12-13 -> 2021-12-13
-Date: Wed, 15 Dec 2021 10:31:59 +0000
-Message-ID: <150809.merged.1639564319@nixpkgs.nixlore.dev>
-In-Reply-To: <150809@nixpkgs.nixlore.dev>
-References: <150809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: fix createdump
+Date: Wed, 15 Dec 2021 10:33:45 +0000
+Message-ID: <150800.rc769496077@nixpkgs.nixlore.dev>
+In-Reply-To: <150800.patch.59a6898da56b@nixpkgs.nixlore.dev>
+References: <150800@nixpkgs.nixlore.dev> <150800.patch.59a6898da56b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150800#discussion_r769496077
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af5162851e578a7ea8d54e1b0d6a369ddfdedc9b.
+> diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+> @@ -73,7 +73,7 @@ in stdenv.mkDerivation rec {
+>      patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" $out/dotnet
+>      patchelf --set-rpath "${rpath}" $out/dotnet
+>      find $out -type f -name "*.so" -exec patchelf --set-rpath '$ORIGIN:${rpath}' {} \;
+> -    find $out -type f -name "apphost" -exec patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" --set-rpath '$ORIGIN:${rpath}' {} \;
+> +    find $out -type f \( -name "apphost" -or -name "createdump" \) -exec patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" --set-rpath '$ORIGIN:${rpath}' {} \;
+
+Has someone tried to use `autoPatchelfHook` here? This might avoid future regressions.
