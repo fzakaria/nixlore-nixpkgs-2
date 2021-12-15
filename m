@@ -1,26 +1,36 @@
-From: "ebbertd" <ebbertd@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sequoia-octopus-librnp
-Date: Wed, 15 Dec 2021 08:57:46 +0000
-Message-ID: <150808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sentry-sdk: 1.5.0 -> 1.5.1
+Date: Wed, 15 Dec 2021 09:06:39 +0000
+Message-ID: <150803.r832516724@nixpkgs.nixlore.dev>
+In-Reply-To: <150803@nixpkgs.nixlore.dev>
+References: <150803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150808
-X-GitHub-Login: ebbertd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150803#pullrequestreview-832516724
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A Sequoia-based OpenPGP Backend for Thunderbird
+Approved.
 
-Packaging this would not only require the packaging but also to somehow enable that it is used by thunderbird.
+Result of `nixpkgs-review pr 150803` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  1 package marked as broken and skipped:
 
-* homepage URL: https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp
-* source URL: https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp
-* license: LPGL 2.0
-* platforms: unix, linux
+- octoprint
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/150808
+  1 package failed to build:
+
+- moz-phab
+
+  6 packages built:
+
+- alerta-server
+- moodle-dl
+- python38Packages.django-rq
+- python38Packages.sentry-sdk
+- python39Packages.django-rq
+- python39Packages.sentry-sdk
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
