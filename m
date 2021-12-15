@@ -1,35 +1,20 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox: re-enable jemalloc
-Date: Wed, 15 Dec 2021 13:50:02 +0000
-Message-ID: <150844.patch.c7b69587024d@nixpkgs.nixlore.dev>
-In-Reply-To: <150844@nixpkgs.nixlore.dev>
-References: <150844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] palemoon: 29.4.2.1 -> 29.4.3
+Date: Wed, 15 Dec 2021 13:53:42 +0000
+Message-ID: <150845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150844/commits/c7b69587024dd597fe3dd5d8c8af08bd907367aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150845
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd44576bff17680e248e32e1cc36f21fde5268c3)
----
- pkgs/applications/networking/browsers/firefox/common.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #150816.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 041082484571..32ef919dde9f 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -27,9 +27,8 @@
- , ltoSupport ? (stdenv.isLinux && stdenv.is64bit), overrideCC, buildPackages
- , gssSupport ? true, libkrb5
- , pipewireSupport ? waylandSupport && webrtcSupport, pipewire
--# Workaround: disabled since currently jemalloc causes crashes with LLVM 13.
--# https://bugzilla.mozilla.org/show_bug.cgi?id=1741454
--, jemallocSupport ? false, jemalloc
-+# Jemalloc could reduce memory consumption.
-+, jemallocSupport ? true, jemalloc
- 
- ## privacy-related options
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150845
+base-commit: 61aeb6703f5fcf5970472b302e289d239dc79e90
