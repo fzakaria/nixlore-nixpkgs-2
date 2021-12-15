@@ -1,38 +1,15 @@
-From: "tommy4st" <tommy4st@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: calls: 0.3.1 -> 41.1
-Date: Wed, 15 Dec 2021 12:26:39 +0000
-Message-ID: <150838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.blspy: 1.0.6 -> 1.0.8
+Date: Wed, 15 Dec 2021 12:31:17 +0000
+Message-ID: <150789.c994747453@nixpkgs.nixlore.dev>
+In-Reply-To: <150789@nixpkgs.nixlore.dev>
+References: <150789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150838
-X-GitHub-Login: tommy4st
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150789#issuecomment-994747453
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a change of the repository from [Purism](https://source.puri.sm/Librem5/calls) to official [GNOME GitLab](https://gitlab.gnome.org/GNOME/calls).
-
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: calls
-
-current version: 0.3.1
-desired version: 41.1
-
-###### Notify maintainers
-
-maintainers:
-@craigem
-@lheckemann
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/150838
+doesn't break chia afaict
