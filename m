@@ -1,17 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] perlPackages.PLS: init at 0.897
-Date: Wed, 15 Dec 2021 13:13:28 +0000
-Message-ID: <150596.c994779131@nixpkgs.nixlore.dev>
-In-Reply-To: <150596@nixpkgs.nixlore.dev>
-References: <150596@nixpkgs.nixlore.dev>
+Subject: Re: Firefox high memory usage
+Date: Wed, 15 Dec 2021 13:15:28 +0000
+Message-ID: <150674.c994780716@nixpkgs.nixlore.dev>
+In-Reply-To: <150674@nixpkgs.nixlore.dev>
+References: <150674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150596#issuecomment-994779131
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150674#issuecomment-994780716
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @stigtsp i used your script to generate the PPR and PLS entries smile https://github.com/stigtsp/nix-update-cpan
-
-Nice! It needs some more work but happy to hear that it was useful.
+Resolved by #148107, currently on staging-next.
