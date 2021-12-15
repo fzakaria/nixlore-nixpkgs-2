@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmp: init at 1.0
-Date: Wed, 15 Dec 2021 10:53:56 +0000
-Message-ID: <150820.merged.1639565636@nixpkgs.nixlore.dev>
-In-Reply-To: <150820@nixpkgs.nixlore.dev>
-References: <150820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc921.hlint: 3.3.4 -> unstable-2021-12-12
+Date: Wed, 15 Dec 2021 10:55:51 +0000
+Message-ID: <150812.r832657920@nixpkgs.nixlore.dev>
+In-Reply-To: <150812@nixpkgs.nixlore.dev>
+References: <150812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150820
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150812#pullrequestreview-832657920
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 317b245bcffa2e2e8c7abd1bc2093c0e21e2b088.
+Approved.
+
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>
