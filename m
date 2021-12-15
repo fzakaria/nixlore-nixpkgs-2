@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 7.3.1 -> 7.3.2
-Date: Wed, 15 Dec 2021 17:38:12 +0000
-Message-ID: <150866.c995015047@nixpkgs.nixlore.dev>
-In-Reply-To: <150866@nixpkgs.nixlore.dev>
-References: <150866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] vault{,bin}: 1.8.4 -> 1.8.6
+Date: Wed, 15 Dec 2021 17:43:52 +0000
+Message-ID: <150865.c995019520@nixpkgs.nixlore.dev>
+In-Reply-To: <150865@nixpkgs.nixlore.dev>
+References: <150865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150866#issuecomment-995015047
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150865#issuecomment-995019520
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+@ofborg build vault nixosTests.vault-postgresql
