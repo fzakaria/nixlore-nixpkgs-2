@@ -1,17 +1,15 @@
-From: "penguwin" <penguwin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skate: 0.1.0 -> 0.1.2
-Date: Wed, 15 Dec 2021 21:17:42 +0000
-Message-ID: <150870.r833413501@nixpkgs.nixlore.dev>
-In-Reply-To: <150870@nixpkgs.nixlore.dev>
-References: <150870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorflow: switched to Nix-provided protobuf.
+Date: Wed, 15 Dec 2021 21:18:41 +0000
+Message-ID: <150887.c995221273@nixpkgs.nixlore.dev>
+In-Reply-To: <150887@nixpkgs.nixlore.dev>
+References: <150887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150870#pullrequestreview-833413501
-X-GitHub-Login: penguwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150887#issuecomment-995221273
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: penguwin <penguwin@users.noreply.github.com>
+@GrahamcOfBorg build python3Packages.tensorflow
