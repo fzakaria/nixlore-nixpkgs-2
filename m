@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] php: skip performance sensitive tests
-Date: Wed, 15 Dec 2021 19:21:32 +0000
-Message-ID: <150882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: skip performance sensitive tests
+Date: Wed, 15 Dec 2021 19:21:33 +0000
+Message-ID: <150770.c995114916@nixpkgs.nixlore.dev>
+In-Reply-To: <150770@nixpkgs.nixlore.dev>
+References: <150770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150770#issuecomment-995114916
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #150770.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/150882
-base-commit: 9367ef512d32a3c8b9e1d2b75ba5134de48d86ed
+Successfully created backport PR #150882 for `release-21.11`.
