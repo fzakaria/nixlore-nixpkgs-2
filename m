@@ -1,160 +1,164 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] google-guest-configs: init at 20211116.00
-Date: Wed, 15 Dec 2021 12:15:00 +0000
-Message-ID: <150837.patch.c3f278bfba45@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] google-compute-engine-oslogin: 20210429.00 -> 20211213.00
+Date: Wed, 15 Dec 2021 12:15:01 +0000
+Message-ID: <150837.patch.077d0524ccfe@nixpkgs.nixlore.dev>
 In-Reply-To: <150837@nixpkgs.nixlore.dev>
 References: <150837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150837/commits/c3f278bfba45fb496b5cb136f6be0eeb4c0b6696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150837/commits/077d0524ccfec44c00b469833ad7b5d8a984e7f6
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* Rename to google-guest-oslogin;
+* Fix systemd service;
+* Small cleanup.
 ---
- .../google-guest-configs/default.nix          | 52 ++++++++++++++++
- .../google-guest-configs/fix-paths.patch      | 61 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 115 insertions(+)
- create mode 100644 pkgs/tools/virtualization/google-guest-configs/default.nix
- create mode 100644 pkgs/tools/virtualization/google-guest-configs/fix-paths.patch
+ .../google-compute-engine-oslogin/default.nix | 56 ------------------
+ .../google-guest-oslogin/default.nix          | 58 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 59 insertions(+), 57 deletions(-)
+ delete mode 100644 pkgs/tools/virtualization/google-compute-engine-oslogin/default.nix
+ create mode 100644 pkgs/tools/virtualization/google-guest-oslogin/default.nix
 
-diff --git a/pkgs/tools/virtualization/google-guest-configs/default.nix b/pkgs/tools/virtualization/google-guest-configs/default.nix
+diff --git a/pkgs/tools/virtualization/google-compute-engine-oslogin/default.nix b/pkgs/tools/virtualization/google-compute-engine-oslogin/default.nix
+deleted file mode 100644
+index 0718e437b06b..000000000000
+--- a/pkgs/tools/virtualization/google-compute-engine-oslogin/default.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{ stdenv
+-, lib
+-, bashInteractive
+-, curl
+-, fetchFromGitHub
+-, json_c
+-, nixosTests
+-, pam
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "google-compute-engine-oslogin";
+-  version = "20210429.00";
+-
+-  src = fetchFromGitHub {
+-    owner = "GoogleCloudPlatform";
+-    repo = "guest-oslogin";
+-    rev = version;
+-    sha256 = "eHAg9K5oxcygEzqaac81jSFHF+zsW6uB7q2Kfo9hSrA=";
+-  };
+-
+-  postPatch = ''
+-    # change sudoers dir from /var/google-sudoers.d to /run/google-sudoers.d (managed through systemd-tmpfiles)
+-    substituteInPlace src/pam/pam_oslogin_admin.cc --replace /var/google-sudoers.d /run/google-sudoers.d
+-    # fix "User foo not allowed because shell /bin/bash does not exist"
+-    substituteInPlace src/include/compat.h --replace /bin/bash ${bashInteractive}/bin/bash
+-  '';
+-
+-  buildInputs = [ curl.dev pam ];
+-
+-  NIX_CFLAGS_COMPILE = "-I${json_c.dev}/include/json-c";
+-  NIX_CFLAGS_LINK = "-L${json_c}/lib";
+-
+-  makeFlags = [
+-    "VERSION=${version}"
+-    "DESTDIR=${placeholder "out"}"
+-    "PREFIX=/"
+-    "BINDIR=/bin"
+-    "LIBDIR=/lib"
+-    "PAMDIR=/lib"
+-    "MANDIR=/share/man"
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  passthru.tests = {
+-    inherit (nixosTests) google-oslogin;
+-  };
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/GoogleCloudPlatform/compute-image-packages";
+-    description = "OS Login Guest Environment for Google Compute Engine";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ flokli ];
+-  };
+-}
+diff --git a/pkgs/tools/virtualization/google-guest-oslogin/default.nix b/pkgs/tools/virtualization/google-guest-oslogin/default.nix
 new file mode 100644
-index 000000000000..dd3c01c6229a
+index 000000000000..6dceeecfd6e9
 --- /dev/null
-+++ b/pkgs/tools/virtualization/google-guest-configs/default.nix
-@@ -0,0 +1,52 @@
-+{ stdenv, lib, fetchFromGitHub, makeWrapper, substituteAll
-+, ipcalc, iproute2, util-linux, coreutils, ethtool, gnugrep, gnused, nvme-cli }:
++++ b/pkgs/tools/virtualization/google-guest-oslogin/default.nix
+@@ -0,0 +1,58 @@
++{ stdenv
++, lib
++, bashInteractive
++, curl
++, fetchFromGitHub
++, json_c
++, nixosTests
++, pam
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "google-guest-configs";
-+  version = "20211116.00";
++  pname = "google-guest-oslogin";
++  version = "20211213.00";
 +
 +  src = fetchFromGitHub {
 +    owner = "GoogleCloudPlatform";
-+    repo = "guest-configs";
++    repo = "guest-oslogin";
 +    rev = version;
-+    sha256 = "sha256-0SRu6p/DsHNNI20mkXJitt/Ee5S2ooiy5hNmD+ndecM=";
++    sha256 = "sha256-8RuLYdWfk8zPfoF06r5E/6eHQ7tziZbgGhZlLCUW600=";
 +  };
-+
-+  binDeps = lib.makeBinPath [ coreutils util-linux gnugrep gnused ethtool ipcalc iproute2 ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
 +
 +  postPatch = ''
-+    substitute ${./fix-paths.patch} fix-paths.patch \
-+      --subst-var out \
-+      --subst-var-by nvme "${nvme-cli}/bin/nvme" \
-+      --subst-var-by sh "${stdenv.shell}" \
-+      --subst-var-by umount "${util-linux}/bin/umount" \
-+      --subst-var-by logger "${util-linux}/bin/logger"
-+    patch -p1 < ./fix-paths.patch
++    # change sudoers dir from /var/google-sudoers.d to /run/google-sudoers.d (managed through systemd-tmpfiles)
++    substituteInPlace src/pam/pam_oslogin_admin.cc --replace /var/google-sudoers.d /run/google-sudoers.d
++    # fix "User foo not allowed because shell /bin/bash does not exist"
++    substituteInPlace src/include/compat.h --replace /bin/bash /run/current-system/sw/bin/bash
 +  '';
 +
-+  installPhase = ''
-+    mkdir -p $out/{bin,etc,lib}
-+    cp -r src/etc/{modprobe.d,sysctl.d} $out/etc
-+    cp -r src/lib/udev $out/lib
-+    cp -r src/sbin/* $out/bin
-+    cp -r src/usr/bin/* $out/bin
++  buildInputs = [ curl.dev pam json_c ];
 +
-+    for i in $out/bin/* $out/lib/udev/google_nvme_id; do
-+      wrapProgram "$i" \
-+        --prefix "PATH" ":" "$binDeps"
-+    done
++  NIX_CFLAGS_COMPILE = [ "-I${json_c.dev}/include/json-c" ];
++
++  makeFlags = [
++    "VERSION=${version}"
++    "PREFIX=$(out)"
++    "MANDIR=$(out)/share/man"
++    "SYSTEMDDIR=$(out)/etc/systemd/system"
++    "PRESETDIR=$(out)/etc/systemd/system-preset"
++  ];
++
++  postInstall = ''
++    sed -i "s,/usr/bin/,$out/bin/,g" $out/etc/systemd/system/google-oslogin-cache.service
 +  '';
++
++  enableParallelBuilding = true;
++
++  passthru.tests = {
++    inherit (nixosTests) google-oslogin;
++  };
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/GoogleCloudPlatform/guest-configs";
-+    description = "Linux Guest Environment for Google Compute Engine";
++    homepage = "https://github.com/GoogleCloudPlatform/compute-image-packages";
++    description = "OS Login Guest Environment for Google Compute Engine";
 +    license = licenses.asl20;
 +    platforms = platforms.linux;
-+    maintainers = with maintainers; [ abbradar ];
++    maintainers = with maintainers; [ flokli ];
 +  };
 +}
-diff --git a/pkgs/tools/virtualization/google-guest-configs/fix-paths.patch b/pkgs/tools/virtualization/google-guest-configs/fix-paths.patch
-new file mode 100644
-index 000000000000..7c9a86f10601
---- /dev/null
-+++ b/pkgs/tools/virtualization/google-guest-configs/fix-paths.patch
-@@ -0,0 +1,61 @@
-+diff -ru3 source.old/src/lib/udev/google_nvme_id source.new/src/lib/udev/google_nvme_id
-+--- source.old/src/lib/udev/google_nvme_id	1970-01-01 03:00:01.000000000 +0300
-++++ source.new/src/lib/udev/google_nvme_id	2022-02-05 13:30:00.986242869 +0300
-+@@ -17,7 +17,7 @@
-+ # the metadata server
-+ 
-+ # Locations of the script's dependencies
-+-readonly nvme_cli_bin=/usr/sbin/nvme
-++readonly nvme_cli_bin=@nvme@
-+ 
-+ # Bash regex to parse device paths and controller identification
-+ readonly NAMESPACE_NUMBER_REGEX="/dev/nvme[[:digit:]]+n([[:digit:]]+).*"
-+diff -ru3 source.old/src/lib/udev/rules.d/64-gce-disk-removal.rules source.new/src/lib/udev/rules.d/64-gce-disk-removal.rules
-+--- source.old/src/lib/udev/rules.d/64-gce-disk-removal.rules	1970-01-01 03:00:01.000000000 +0300
-++++ source.new/src/lib/udev/rules.d/64-gce-disk-removal.rules	2022-02-05 13:27:42.635300567 +0300
-+@@ -14,4 +14,4 @@
-+ #
-+ # When a disk is removed, unmount any remaining attached volumes.
-+ 
-+-ACTION=="remove", SUBSYSTEM=="block", KERNEL=="sd*|vd*|nvme*", RUN+="/bin/sh -c '/bin/umount -fl /dev/$name && /usr/bin/logger -p daemon.warn -s WARNING: hot-removed /dev/$name that was still mounted, data may have been corrupted'"
-++ACTION=="remove", SUBSYSTEM=="block", KERNEL=="sd*|vd*|nvme*", RUN+="@sh@ -c '@umount@ -fl /dev/$name && @logger@ -p daemon.warn -s WARNING: hot-removed /dev/$name that was still mounted, data may have been corrupted'"
-+diff -ru3 source.old/src/lib/udev/rules.d/65-gce-disk-naming.rules source.new/src/lib/udev/rules.d/65-gce-disk-naming.rules
-+--- source.old/src/lib/udev/rules.d/65-gce-disk-naming.rules	1970-01-01 03:00:01.000000000 +0300
-++++ source.new/src/lib/udev/rules.d/65-gce-disk-naming.rules	2022-02-05 13:27:05.053107964 +0300
-+@@ -21,11 +21,11 @@
-+ KERNEL=="sd*|vd*", IMPORT{program}="scsi_id --export --whitelisted -d $tempnode"
-+ 
-+ # NVME Local SSD naming
-+-KERNEL=="nvme*n*", ATTRS{model}=="nvme_card", PROGRAM="/bin/sh -c 'nsid=$$(echo %k|sed -re s/nvme[0-9]+n\([0-9]+\).\*/\\1/); echo $$((nsid-1))'", ENV{ID_SERIAL_SHORT}="local-nvme-ssd-%c"
-++KERNEL=="nvme*n*", ATTRS{model}=="nvme_card", PROGRAM="@sh@ -c 'nsid=$$(echo %k|sed -re s/nvme[0-9]+n\([0-9]+\).\*/\\1/); echo $$((nsid-1))'", ENV{ID_SERIAL_SHORT}="local-nvme-ssd-%c"
-+ KERNEL=="nvme*", ATTRS{model}=="nvme_card", ENV{ID_SERIAL}="Google_EphemeralDisk_$env{ID_SERIAL_SHORT}"
-+ 
-+ # NVME Persistent Disk Naming
-+-KERNEL=="nvme*n*", ATTRS{model}=="nvme_card-pd", IMPORT{program}="google_nvme_id -d $tempnode"
-++KERNEL=="nvme*n*", ATTRS{model}=="nvme_card-pd", IMPORT{program}="@out@/lib/udev/google_nvme_id -d $tempnode"
-+ 
-+ # Symlinks
-+ KERNEL=="sd*|vd*|nvme*", ENV{DEVTYPE}=="disk", SYMLINK+="disk/by-id/google-$env{ID_SERIAL_SHORT}"
-+diff -ru3 source.old/src/sbin/google-dhclient-script source.new/src/sbin/google-dhclient-script
-+--- source.old/src/sbin/google-dhclient-script	1970-01-01 03:00:01.000000000 +0300
-++++ source.new/src/sbin/google-dhclient-script	2022-02-05 13:29:37.430058984 +0300
-+@@ -31,7 +31,6 @@
-+ # This script is found in EL 7 and used to fix local routing in EL 6.
-+ # ----------
-+ 
-+-PATH=/bin:/usr/bin:/sbin
-+ # scripts in dhclient.d/ use $SAVEDIR (#833054)
-+ SAVEDIR=/var/lib/dhclient
-+ 
-+@@ -58,9 +57,9 @@
-+     if need_hostname; then
-+         status=1
-+         if [ -n "${new_ip_address}" ]; then
-+-            eval $(/bin/ipcalc --silent --hostname ${new_ip_address} ; echo "status=$?")
-++            eval $(ipcalc --silent --hostname ${new_ip_address} ; echo "status=$?")
-+         elif [ -n "${new_ip6_address}" ]; then
-+-            eval $(/bin/ipcalc --silent --hostname ${new_ip6_address} ; echo "status=$?")
-++            eval $(ipcalc --silent --hostname ${new_ip6_address} ; echo "status=$?")
-+         fi
-+ 
-+         if [ ${status} -eq 0 ]; then
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 254978860704..3a8b4dc554de 100644
+index 3a8b4dc554de..4c32b9b76a27 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6111,6 +6111,8 @@ with pkgs;
+@@ -6103,7 +6103,7 @@ with pkgs;
  
-   google-guest-agent = callPackage ../tools/virtualization/google-guest-agent { };
+   google-compute-engine = with python38.pkgs; toPythonApplication google-compute-engine;
  
-+  google-guest-configs = callPackage ../tools/virtualization/google-guest-configs { };
-+
-   gdown = with python3Packages; toPythonApplication gdown;
+-  google-compute-engine-oslogin = callPackage ../tools/virtualization/google-compute-engine-oslogin { };
++  google-guest-oslogin = callPackage ../tools/virtualization/google-guest-oslogin { };
  
-   gopro = callPackage ../tools/video/gopro { };
+   google-cloud-cpp = callPackage ../development/libraries/google-cloud-cpp { };
+ 
