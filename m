@@ -1,17 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-ares: 1.17.2 -> 1.18.1
-Date: Wed, 15 Dec 2021 01:52:44 +0000
-Message-ID: <150303.c994214254@nixpkgs.nixlore.dev>
-In-Reply-To: <150303@nixpkgs.nixlore.dev>
-References: <150303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] minecraft-server: package major versions
+Date: Wed, 15 Dec 2021 03:44:41 +0000
+Message-ID: <150197.rc769219395@nixpkgs.nixlore.dev>
+In-Reply-To: <150197.rc767785272@nixpkgs.nixlore.dev>
+References: <150197@nixpkgs.nixlore.dev> <150197.rc767785272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150303#issuecomment-994214254
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150197#discussion_r769219395
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have built `aria2`, `grpc`, `mosquitto`, `wireshark` on nixos x86_64 (and of course all their many affected dependencies) and `aria2` `grpc`, `mosquitto` on macos 10.15 (still building more...) all looks good so far.
+> diff --git a/pkgs/games/minecraft-server/derivation.nix b/pkgs/games/minecraft-server/derivation.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin $out/lib/minecraft
+> +    cp -v $src $out/lib/minecraft/server.jar
+> +
+> +    cat > $out/bin/minecraft-server << EOF
+> +    #!/bin/sh
+> +    exec ${jre_headless}/bin/java \$@ -jar $out/lib/minecraft/server.jar nogui
 
-Package itself builds on aarch64-linux.
+Yep, the API does provide some info on this:
+```json
+  "id": "1.16.5",
+  "javaVersion": {
+    "component": "jre-legacy",
+    "majorVersion": 8
+  }
+```
+I'll fix this now.
