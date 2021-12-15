@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php fileinfo extension: avoid tests on aarch64-linux
-Date: Wed, 15 Dec 2021 11:42:55 +0000
-Message-ID: <150805.c994710958@nixpkgs.nixlore.dev>
-In-Reply-To: <150805@nixpkgs.nixlore.dev>
-References: <150805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: fix createdump
+Date: Wed, 15 Dec 2021 11:45:53 +0000
+Message-ID: <150800.rc769550450@nixpkgs.nixlore.dev>
+In-Reply-To: <150800.rc769496077@nixpkgs.nixlore.dev>
+References: <150800@nixpkgs.nixlore.dev> <150800.rc769496077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150805#issuecomment-994710958
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150800#discussion_r769550450
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The other PR sounds better to me, assuming it works on what we see on Hydra.
+> diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+> @@ -73,7 +73,7 @@ in stdenv.mkDerivation rec {
+>      patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" $out/dotnet
+>      patchelf --set-rpath "${rpath}" $out/dotnet
+>      find $out -type f -name "*.so" -exec patchelf --set-rpath '$ORIGIN:${rpath}' {} \;
+> -    find $out -type f -name "apphost" -exec patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" --set-rpath '$ORIGIN:${rpath}' {} \;
+> +    find $out -type f \( -name "apphost" -or -name "createdump" \) -exec patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" --set-rpath '$ORIGIN:${rpath}' {} \;
+
+Ah, so the issue is that `runtimeDependencies` is not applied to shared objects?
