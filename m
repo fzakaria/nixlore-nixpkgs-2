@@ -1,15 +1,17 @@
-From: "maydayv7" <maydayv7@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Printer is not recognized when SANE is enabled
-Date: Wed, 15 Dec 2021 12:37:31 +0000
-Message-ID: <147217.c994752020@nixpkgs.nixlore.dev>
-In-Reply-To: <147217@nixpkgs.nixlore.dev>
-References: <147217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xxh: init at 0.8.8
+Date: Wed, 15 Dec 2021 14:50:50 +0000
+Message-ID: <147189.c994864725@nixpkgs.nixlore.dev>
+In-Reply-To: <147189@nixpkgs.nixlore.dev>
+References: <147189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147217#issuecomment-994752020
-X-GitHub-Login: maydayv7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147189#issuecomment-994864725
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried it again today, same results
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/661
