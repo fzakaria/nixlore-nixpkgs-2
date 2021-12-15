@@ -1,40 +1,100 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] platformio: 5.2.3 -> 5.2.4
-Date: Wed, 15 Dec 2021 16:52:31 +0000
-Message-ID: <150863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platformio: 5.2.3 -> 5.2.4
+Date: Wed, 15 Dec 2021 16:52:32 +0000
+Message-ID: <150863.patch.a7c72bdc912a@nixpkgs.nixlore.dev>
+In-Reply-To: <150863@nixpkgs.nixlore.dev>
+References: <150863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150863/commits/a7c72bdc912a16cbdda2d5fa3d730526c8771796
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump platformio to its latest release.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150863
-base-commit: 3253c2c9636d4213df47e94fd19b259fba43f323
+ pkgs/development/embedded/platformio/core.nix | 24 +++++++++----------
+ .../embedded/platformio/default.nix           |  4 ++--
+ .../use-local-spdx-license-list.patch         |  2 +-
+ 3 files changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
+index 7d586760548e..711d31be3650 100644
+--- a/pkgs/development/embedded/platformio/core.nix
++++ b/pkgs/development/embedded/platformio/core.nix
+@@ -9,6 +9,16 @@
+ let
+   python = python3.override {
+     packageOverrides = self: super: {
++      aiofiles = super.aiofiles.overridePythonAttrs (oldAttrs: rec {
++        version = "0.8.0";
++        src = fetchFromGitHub {
++          owner = "Tinche";
++          repo = "aiofiles";
++          rev = "v${version}";
++          sha256 = "0mr9pzji4vqyf2yzh8yxz5q7fm8mgmkimx1xh49wh625m72pxcap";
++        };
++      });
++
+       asgiref = super.asgiref.overridePythonAttrs (oldAttrs: rec {
+         version = "3.4.1";
+         src = fetchFromGitHub {
+@@ -41,22 +51,12 @@ let
+       });
+ 
+       uvicorn = super.uvicorn.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.15.0";
++        version = "0.16.0";
+         src = fetchFromGitHub {
+           owner = "encode";
+           repo = "uvicorn";
+           rev = version;
+-          sha256 = "074smp3448wcazlhc7sb8r54l4kfavr6yks3w5x60zl1qpijf52r";
+-        };
+-      });
+-
+-      zeroconf = super.zeroconf.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.36.13";
+-        src = fetchFromGitHub {
+-          owner = "jstasiak";
+-          repo = "python-zeroconf";
+-          rev = version;
+-          sha256 = "aYNb67ESyz2Q2CKLhG+/Z8Xtt0Js8uf+xrVSEpY0X8c=";
++          sha256 = "14jih6j4q2qp5c9rgl798i5p51b4y6zkkj434q2l1naw0csphk4s";
+         };
+       });
+     };
+diff --git a/pkgs/development/embedded/platformio/default.nix b/pkgs/development/embedded/platformio/default.nix
+index ab2b989696c1..5bbc54916369 100644
+--- a/pkgs/development/embedded/platformio/default.nix
++++ b/pkgs/development/embedded/platformio/default.nix
+@@ -4,14 +4,14 @@
+ let
+   callPackage = newScope self;
+ 
+-  version = "5.2.3";
++  version = "5.2.4";
+ 
+   # pypi tarballs don't contain tests - https://github.com/platformio/platformio-core/issues/1964
+   src = fetchFromGitHub {
+     owner = "platformio";
+     repo = "platformio-core";
+     rev = "v${version}";
+-    sha256 = "0wbmwawn25srkyrd6hwrgli1himzsj08vbm76fgnpqdc84n78ckl";
++    sha256 = "1dhyxrdxrca669qm6alxxn2jmvcwlpqrx9kfwh4iqy9za5717ag9";
+   };
+ 
+   self = {
+diff --git a/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch b/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch
+index e8239150f380..b56018902858 100644
+--- a/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch
++++ b/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch
+@@ -6,7 +6,7 @@ index 416dccfd..896c3649 100644
+      @staticmethod
+      @memoized(expire="1h")
+      def load_spdx_licenses():
+--        version = "3.14"
++-        version = "3.15"
+ -        spdx_data_url = (
+ -            "https://raw.githubusercontent.com/spdx/license-list-data/"
+ -            "v%s/json/licenses.json" % version
