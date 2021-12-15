@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soft-serve: 0.1.0 -> 0.1.2
-Date: Wed, 15 Dec 2021 17:17:50 +0000
-Message-ID: <150445.merged.1639588670@nixpkgs.nixlore.dev>
-In-Reply-To: <150445@nixpkgs.nixlore.dev>
-References: <150445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starsector: 0.95a-RC15 -> 0.95.1a-RC5
+Date: Wed, 15 Dec 2021 18:14:39 +0000
+Message-ID: <150381.merged.1639592079@nixpkgs.nixlore.dev>
+In-Reply-To: <150381@nixpkgs.nixlore.dev>
+References: <150381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150445
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150381
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66246ca3561fbee0c3f28e8adcef8aa79a7d6399.
+Merged into master as 63f0cc1bc15bf36401b4dd33fa751112a5f0d8e4.
