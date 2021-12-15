@@ -1,29 +1,27 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mp3fs: add Luflosi as maintainer
-Date: Wed, 15 Dec 2021 02:13:23 +0000
-Message-ID: <150793.patch.5cf147123283@nixpkgs.nixlore.dev>
-In-Reply-To: <150793@nixpkgs.nixlore.dev>
-References: <150793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-dock: unstable-2021-11-08 -> unstable-2021-12-08
+Date: Wed, 15 Dec 2021 02:14:45 +0000
+Message-ID: <150792.c994225369@nixpkgs.nixlore.dev>
+In-Reply-To: <150792@nixpkgs.nixlore.dev>
+References: <150792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150793/commits/5cf147123283790ee4fa07d488f0da67e3e6b10d
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150792#issuecomment-994225369
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/mp3fs/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 150792` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/filesystems/mp3fs/default.nix b/pkgs/tools/filesystems/mp3fs/default.nix
-index 292030ce398a..6f872500e6b1 100644
---- a/pkgs/tools/filesystems/mp3fs/default.nix
-+++ b/pkgs/tools/filesystems/mp3fs/default.nix
-@@ -45,5 +45,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://khenriks.github.io/mp3fs/";
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-+    maintainers = with maintainers; [ Luflosi ];
-   };
- }
+  9 packages built:
+
+- pantheon-tweaks
+- pantheon.elementary-dock
+- pantheon.elementary-files
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
