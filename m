@@ -1,15 +1,16 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] python38Packages.cpyparsing: 2.4.7.1.0.0 -> 2.4.7.1.1.0
-Date: Wed, 15 Dec 2021 16:01:40 +0000
-Message-ID: <150781.merged.1639584100@nixpkgs.nixlore.dev>
-In-Reply-To: <150781@nixpkgs.nixlore.dev>
-References: <150781@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/10]_rocm_and_hip:_4.3.1_=E2=86=92_4.5.2?=
+Date: Wed, 15 Dec 2021 16:15:39 +0000
+Message-ID: <150767.c994943359@nixpkgs.nixlore.dev>
+In-Reply-To: <150767@nixpkgs.nixlore.dev>
+References: <150767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150781
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150767#issuecomment-994943359
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 9367ef512d32a3c8b9e1d2b75ba5134de48d86ed.
+Thanks for the comment!
+I updated the patches to include more of the overlay changes ([diff](https://github.com/NixOS/nixpkgs/compare/fb17e1bff01547aa3ab30590eac88f753e6767b4..e8f1f60f23edb7c13cae1db3cc77aa94ff8d27f0)).
