@@ -1,23 +1,28 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.63.0 -> 1.63.1
-Date: Wed, 15 Dec 2021 04:31:15 +0000
-Message-ID: <150796.c994282960@nixpkgs.nixlore.dev>
-In-Reply-To: <150796@nixpkgs.nixlore.dev>
-References: <150796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kde-frameworks: 5.87 -> 5.89
+Date: Wed, 15 Dec 2021 04:42:39 +0000
+Message-ID: <150669.rc769236571@nixpkgs.nixlore.dev>
+In-Reply-To: <150669.patch.e8d85c6c8c99@nixpkgs.nixlore.dev>
+References: <150669@nixpkgs.nixlore.dev> <150669.patch.e8d85c6c8c99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150796#issuecomment-994282960
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150669#discussion_r769236571
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This launches for me on x86_64-linux, LGTM.
+> diff --git a/pkgs/development/libraries/kde-frameworks/kinit/default.nix b/pkgs/development/libraries/kde-frameworks/kinit/default.nix
+> @@ -14,7 +14,6 @@ mkDerivation {
+>      kconfig kcrash ki18n kio kservice kwindowsystem
+>    ];
+>    patches = [
+> -    ./0001-kinit-libpath.patch
 
-https://github.com/NixOS/nixpkgs/runs/4529710226 I guess this is not the first time I saw a timeout on the wayland test of aarch64-linux?
+Is it okay to drop the patch?
 
-And... just a super newbie question, this the following expected?
+I'd want the patch's author (@ttuegel) to review. Things relied on `NIX_PROFILES` for a while, not sure if it still does, or can. And not sure how this can or would break with `nix-env` installed or `nix-shell` ran KDE apps.
 
-![](https://user-images.githubusercontent.com/20080233/146123308-c8116893-c2f4-4d73-a5dd-81262ed256b4.jpg)
+~~By the way, I believe the relevant equivalent code lives now in [`static QString findSharedLib(const QString &lib)`](https://invent.kde.org/frameworks/kinit/-/blob/v5.89.0/src/kdeinit/kinit.cpp#L1398).~~
 
-https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.vscodium.wayland.aarch64-linux
+Uh, ignore that specific hint, it's removed in patch `0003`. Though I'm unsure if the behaviour wasn't moved elsewhere, I still need to check.
