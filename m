@@ -1,46 +1,34 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.63.0 -> 1.63.1
-Date: Wed, 15 Dec 2021 00:08:21 +0000
-Message-ID: <150784.patch.e21ca17af22c@nixpkgs.nixlore.dev>
-In-Reply-To: <150784@nixpkgs.nixlore.dev>
-References: <150784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] qscintilla: fix build on darwin
+Date: Wed, 15 Dec 2021 00:09:55 +0000
+Message-ID: <150595.c994157029@nixpkgs.nixlore.dev>
+In-Reply-To: <150595@nixpkgs.nixlore.dev>
+References: <150595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150784/commits/e21ca17af22c625b15eb23d973c0ece879d60731
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150595#issuecomment-994157029
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+On linux, qgis-unwrapped currently fails with:
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index fd56434e7b04..0cf3ba1bd2c8 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -14,17 +14,17 @@ let
-   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "1w28rmb9fi45s85rrlzzh6r826dnyisd6lh3j8ir4hx6d34cawsf";
--    x86_64-darwin = "1fyg3ygqk0z3jcj5bskgprlq8k9j134y75xq06z4xbv1dhgwhswj";
--    aarch64-linux = "0hha9ksbj51zmq0p3d1fwni4jd0yp0wab0w19carmbhnydhrgh22";
--    aarch64-darwin = "1cmrh621z7ddl4qh95hm0nwzazshl71a43c6113jf4w6b1kvy5m5";
--    armv7l-linux = "1kipvqc5hrpgsfw7x2ab5jydf7zksdd3q8qr2mg20kjsdi4skwy4";
-+    x86_64-linux = "0xn2gcvqjbj2adfwq2s0pz1n4yxg6spq4hifhvwavb34pn9yc9p9";
-+    x86_64-darwin = "13kgsxhjdfcdgz8xbhzpd7x1xh6am255dwxpbr03cg4p8iwfd3ig";
-+    aarch64-linux = "166ag0k0j8wixm3arl1ld4a4qi92ff1zvb6whhqshzdv0s39pys3";
-+    aarch64-darwin = "08g8qjbvlp27i37z7jcsvzgg6vm0grppnlh0jyji6lz31ksib6pz";
-+    armv7l-linux = "15l9kr01f0jxfi0a9dnldsjrwzv9x60ljgvmlh0zhx4h0q1x0n7l";
-   }.${system};
- in
-   callPackage ./generic.nix rec {
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.63.0";
-+    version = "1.63.1";
-     pname = "vscode";
- 
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
+```
+error: builder for '/nix/store/gk8mdaw5h55k4yagcjp8arrb5q95xbrj-qgis-unwrapped-3.16.14.drv' failed with exit code 1;
+       last 10 log lines:
+       > [2780/5436] Generating gui/sip_guipart0.cpp, gui/sip_guipart1.cpp, gui/sip_guipart2.cpp, gui/sip_guipart3.cpp, gui/sip_guipart4.cpp, gui/sip_guipart5.cpp, gui/sip_guipart6.cpp, gui/sip_guipart7.cpp, gui/sip_guipart8.cpp, gui/sip_guipart9.cpp, gui/sip_guipart10.cpp/sip_corepart10.cppip_analysispart8.cpp, analysis/sip_analysispart9.cpp, analysis/sip_analysispart10.cpp
+       > FAILED: python/gui/sip_guipart0.cpp python/gui/sip_guipart1.cpp python/gui/sip_guipart2.cpp python/gui/sip_guipart3.cpp python/gui/sip_guipart4.cpp python/gui/sip_guipart5.cpp python/gui/sip_guipart6.cpp python/gui/sip_guipart7.cpp python/gui/sip_guipart8.cpp python/gui/sip_guipart9.cpp python/gui/sip_guipart10.cpp /build/source/build/python/gui/sip_guipart0.cpp /build/source/build/python/gui/sip_guipart1.cpp /build/source/build/python/gui/sip_guipart2.cpp /build/source/build/python/gui/sip_guipart3.cpp /build/source/build/python/gui/sip_guipart4.cpp /build/source/build/python/gui/sip_guipart5.cpp /build/source/build/python/gui/sip_guipart6.cpp /build/source/build/python/gui/sip_guipart7.cpp /build/source/build/python/gui/sip_guipart8.cpp /build/source/build/python/gui/sip_guipart9.cpp /build/source/build/python/gui/sip_guipart10.cpp
+       > cd /build/source/build/python && /nix/store/q2lj6pxd6sn75fa9pjx9x3jpgxnr6zld-cmake-3.21.2/bin/cmake -E echo && /nix/store/q2lj6pxd6sn75fa9pjx9x3jpgxnr6zld-cmake-3.21.2/bin/cmake -E touch /build/source/build/python/gui/sip_guipart0.cpp /build/source/build/python/gui/sip_guipart1.cpp /build/source/build/python/gui/sip_guipart2.cpp /build/source/build/python/gui/sip_guipart3.cpp /build/source/build/python/gui/sip_guipart4.cpp /build/source/build/python/gui/sip_guipart5.cpp /build/source/build/python/gui/sip_guipart6.cpp /build/source/build/python/gui/sip_guipart7.cpp /build/source/build/python/gui/sip_guipart8.cpp /build/source/build/python/gui/sip_guipart9.cpp /build/source/build/python/gui/sip_guipart10.cpp && /nix/store/kp9dpdpgf1gd3r9z33r7zfy49qjdxwmw-python3.9-sip-4.19.25/bin/sip -w -e -x ANDROID -x ARM -x MOBILITY_LOCATION -x VECTOR_MAPPED_TYPE -n PyQt5.sip -t Qt_5_15_0 -t WS_X11 -g -o -a /build/source/build/python/qgis.gui.api -n PyQt5.sip -y /build/source/build/output/python/qgis/_gui.pyi -I /nix/store/1dz6hmnlx15qwcqd4bvwa71qzalagzxg-python3.9-qscintilla-2.13.1/share/sip/PyQt5 -j 11 -c /build/source/build/python/gui -I /build/source/build/python/gui -I /nix/store/knynibwmvj63w0ak6w307dwd4nhcd1d7-python3.9-PyQt5-5.15.4/lib/python3.9/site-packages/PyQt5/bindings -I /build/source/python /build/source/build/python/gui/gui.sip
+       >
+       > sip: Unable to find file "Qsci/qscimod5.sip"
+       > [2782/5436] Generating analysis/sip_analysispart0.cpp, analysis/sip_analysispart1.cpp, analysis/sip_analysispart2.cpp, analysis/sip_analysispart3.cpp, analysis/sip_analysispart4.cpp, analysis/sip_analysispart5.cpp, analysis/sip_analysispart6.cpp, analysis/sip_analysispart7.cpp, analysis/sip_analysispart8.cpp, analysis/sip_analysispart9.cpp, analysis/sip_analysispart10.cpp
+       >
+       > [2783/5436] Generating core/sip_corepart0.cpp, core/sip_corepart1.cpp, core/sip_corepart2.cpp, core/sip_corepart3.cpp, core/sip_corepart4.cpp, core/sip_corepart5.cpp, core/sip_corepart6.cpp, core/sip_corepart7.cpp, core/sip_corepart8.cpp, core/sip_corepart9.cpp, core/sip_corepart10.cpp
+       >
+       > ninja: build stopped: subcommand failed.
+       For full logs, run 'nix log /nix/store/gk8mdaw5h55k4yagcjp8arrb5q95xbrj-qgis-unwrapped-3.16.14.drv'.
+error: 1 dependencies of derivation '/nix/store/9z141mkxg1wdi84arxdd2yxmz474phf7-qgis-3.16.14.drv' failed to build
+```
+
+Revisions to address the QGIS package should probably be done alongside #150286
