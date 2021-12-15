@@ -1,17 +1,19 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox high memory usage
-Date: Wed, 15 Dec 2021 07:43:05 +0000
-Message-ID: <150674.c994439692@nixpkgs.nixlore.dev>
-In-Reply-To: <150674@nixpkgs.nixlore.dev>
-References: <150674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.casbin: 1.15.0 -> 1.15.1
+Date: Wed, 15 Dec 2021 07:43:11 +0000
+Message-ID: <150645.r832420317@nixpkgs.nixlore.dev>
+In-Reply-To: <150645@nixpkgs.nixlore.dev>
+References: <150645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150674#issuecomment-994439692
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150645#pullrequestreview-832420317
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for reporting this. I assume this is related to our source builds having disabled jemalloc quite recently. I submitted a PR to rectify that. PTAL.
+Approved.
 
-memory consumption went back down for me.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
