@@ -1,24 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vlc: fix headphones mode; libspatialaudio: init at 0.3.0
-Date: Wed, 15 Dec 2021 23:35:30 +0000
-Message-ID: <150864.rc770117689@nixpkgs.nixlore.dev>
-In-Reply-To: <150864.patch.8c0b67f6c11f@nixpkgs.nixlore.dev>
-References: <150864@nixpkgs.nixlore.dev> <150864.patch.8c0b67f6c11f@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.shellFor creates invalid NIX_GHC_DOCDIR
+Date: Wed, 15 Dec 2021 23:36:03 +0000
+Message-ID: <150666.c995299603@nixpkgs.nixlore.dev>
+In-Reply-To: <150666@nixpkgs.nixlore.dev>
+References: <150666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150864#discussion_r770117689
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150666#issuecomment-995299603
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libspatialaudio/default.nix b/pkgs/development/libraries/libspatialaudio/default.nix
-> @@ -0,0 +1,21 @@
-> +{ lib, stdenv, fetchFromGitHub, cmake, libmysofa, zlib }:
-
-Sorry about this, but this looks really strange. Like a giraffe without neck or something.
-
-```suggestion
-{ lib, stdenv, fetchFromGitHub, cmake, libmysofa, zlib }:
-
-```
+As the most straightforward solution we may set this variable only if withHoogle is set, and change its value. Not sure that it is safe, since its value is inspected by GHC itself.
