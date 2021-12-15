@@ -1,204 +1,159 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] google-guest-agent: init at 20220104.00
-Date: Wed, 15 Dec 2021 12:14:59 +0000
-Message-ID: <150837.patch.6c3dd634ef79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] google-guest-configs: init at 20211116.00
+Date: Wed, 15 Dec 2021 12:15:00 +0000
+Message-ID: <150837.patch.c3f278bfba45@nixpkgs.nixlore.dev>
 In-Reply-To: <150837@nixpkgs.nixlore.dev>
 References: <150837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150837/commits/6c3dd634ef79eea8309f6c894500bd9359e9a5e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150837/commits/c3f278bfba45fb496b5cb136f6be0eeb4c0b6696
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-guest-agent/default.nix            | 53 ++++++++++++++++++
- .../disable-etc-mutation.patch                | 54 +++++++++++++++++++
- .../google-guest-agent/fix-paths.patch        | 43 +++++++++++++++
+ .../google-guest-configs/default.nix          | 52 ++++++++++++++++
+ .../google-guest-configs/fix-paths.patch      | 61 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 4 files changed, 152 insertions(+)
- create mode 100644 pkgs/tools/virtualization/google-guest-agent/default.nix
- create mode 100644 pkgs/tools/virtualization/google-guest-agent/disable-etc-mutation.patch
- create mode 100644 pkgs/tools/virtualization/google-guest-agent/fix-paths.patch
+ 3 files changed, 115 insertions(+)
+ create mode 100644 pkgs/tools/virtualization/google-guest-configs/default.nix
+ create mode 100644 pkgs/tools/virtualization/google-guest-configs/fix-paths.patch
 
-diff --git a/pkgs/tools/virtualization/google-guest-agent/default.nix b/pkgs/tools/virtualization/google-guest-agent/default.nix
+diff --git a/pkgs/tools/virtualization/google-guest-configs/default.nix b/pkgs/tools/virtualization/google-guest-configs/default.nix
 new file mode 100644
-index 000000000000..a4ebd2db8f54
+index 000000000000..dd3c01c6229a
 --- /dev/null
-+++ b/pkgs/tools/virtualization/google-guest-agent/default.nix
-@@ -0,0 +1,53 @@
-+{ buildGoModule, fetchFromGitHub, fetchpatch, lib, coreutils, makeWrapper
-+, google-guest-configs, google-guest-oslogin, iproute2, dhcp, procps
-+}:
++++ b/pkgs/tools/virtualization/google-guest-configs/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv, lib, fetchFromGitHub, makeWrapper, substituteAll
++, ipcalc, iproute2, util-linux, coreutils, ethtool, gnugrep, gnused, nvme-cli }:
 +
-+buildGoModule rec {
-+  pname = "guest-agent";
-+  version = "20220104.00";
++stdenv.mkDerivation rec {
++  pname = "google-guest-configs";
++  version = "20211116.00";
 +
 +  src = fetchFromGitHub {
 +    owner = "GoogleCloudPlatform";
-+    repo = pname;
++    repo = "guest-configs";
 +    rev = version;
-+    sha256 = "sha256-BC2qpnGJU/D0z8jlmAEwvmFwBk1n0ZvqPBB6Zon9N/U=";
++    sha256 = "sha256-0SRu6p/DsHNNI20mkXJitt/Ee5S2ooiy5hNmD+ndecM=";
 +  };
 +
-+  vendorSha256 = "sha256-YcWKSiN715Z9lmNAQx+sHEgxWnhFhenCNXBS7gdMV4M=";
-+
-+  patches = [ ./disable-etc-mutation.patch ];
++  binDeps = lib.makeBinPath [ coreutils util-linux gnugrep gnused ethtool ipcalc iproute2 ];
 +
 +  nativeBuildInputs = [ makeWrapper ];
++
++  dontConfigure = true;
++  dontBuild = true;
 +
 +  postPatch = ''
 +    substitute ${./fix-paths.patch} fix-paths.patch \
 +      --subst-var out \
-+      --subst-var-by true "${coreutils}/bin/true"
++      --subst-var-by nvme "${nvme-cli}/bin/nvme" \
++      --subst-var-by sh "${stdenv.shell}" \
++      --subst-var-by umount "${util-linux}/bin/umount" \
++      --subst-var-by logger "${util-linux}/bin/logger"
 +    patch -p1 < ./fix-paths.patch
 +  '';
 +
-+  # We don't add `shadow` here; it's added to PATH if `mutableUsers` is enabled.
-+  binPath = lib.makeBinPath [ google-guest-configs google-guest-oslogin iproute2 dhcp procps ];
++  installPhase = ''
++    mkdir -p $out/{bin,etc,lib}
++    cp -r src/etc/{modprobe.d,sysctl.d} $out/etc
++    cp -r src/lib/udev $out/lib
++    cp -r src/sbin/* $out/bin
++    cp -r src/usr/bin/* $out/bin
 +
-+  # Skip tests which require networking.
-+  preCheck = ''
-+    rm google_guest_agent/wsfc_test.go
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p $out/etc/systemd/system
-+    cp *.service $out/etc/systemd/system
-+    install -Dm644 instance_configs.cfg $out/etc/default/instance_configs.cfg
-+
-+    wrapProgram $out/bin/google_guest_agent \
-+      --prefix PATH ":" "$binPath"
++    for i in $out/bin/* $out/lib/udev/google_nvme_id; do
++      wrapProgram "$i" \
++        --prefix "PATH" ":" "$binDeps"
++    done
 +  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/GoogleCloudPlatform/guest-agent";
-+    description = "Guest Agent for Google Compute Engine";
++    homepage = "https://github.com/GoogleCloudPlatform/guest-configs";
++    description = "Linux Guest Environment for Google Compute Engine";
 +    license = licenses.asl20;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ abbradar ];
 +  };
 +}
-diff --git a/pkgs/tools/virtualization/google-guest-agent/disable-etc-mutation.patch b/pkgs/tools/virtualization/google-guest-agent/disable-etc-mutation.patch
+diff --git a/pkgs/tools/virtualization/google-guest-configs/fix-paths.patch b/pkgs/tools/virtualization/google-guest-configs/fix-paths.patch
 new file mode 100644
-index 000000000000..fe076baacd20
+index 000000000000..7c9a86f10601
 --- /dev/null
-+++ b/pkgs/tools/virtualization/google-guest-agent/disable-etc-mutation.patch
-@@ -0,0 +1,54 @@
-+From 2e8060f9ade13ba18ae5930c0781227bfcce11a5 Mon Sep 17 00:00:00 2001
-+From: Nikolay Amiantov <ab@fmap.me>
-+Date: Mon, 10 Jan 2022 22:16:38 +0300
-+Subject: [PATCH] Disable accounts setup phase and oslogin
-+
-+On NixOS we set up necessary groups and sudoers rules declaratively,
-+and have most of `/etc` directory read-only. This creates (harmless)
-+error messages when trying to create google-sudoers file.
-+
-+"oslogin" daemon sets up configuration necessary for OS Login to
-+work, including PAM, NSS and sudoers. On NixOS we perform all this
-+configuration declaratively and have most of /etc mounted read-only.
-+This creates (harmless) error messages when running the daemon.
-+---
-+ google_guest_agent/non_windows_accounts.go | 9 ---------
-+ google_guest_agent/oslogin.go              | 2 +-
-+ 2 files changed, 1 insertion(+), 10 deletions(-)
-+
-+diff --git a/google_guest_agent/non_windows_accounts.go b/google_guest_agent/non_windows_accounts.go
-+index 81013e3..05b830f 100644
-+--- a/google_guest_agent/non_windows_accounts.go
-++++ b/google_guest_agent/non_windows_accounts.go
-+@@ -104,15 +104,6 @@ func (a *accountsMgr) set() error {
-+ 		sshKeys = make(map[string][]string)
-+ 	}
++++ b/pkgs/tools/virtualization/google-guest-configs/fix-paths.patch
+@@ -0,0 +1,61 @@
++diff -ru3 source.old/src/lib/udev/google_nvme_id source.new/src/lib/udev/google_nvme_id
++--- source.old/src/lib/udev/google_nvme_id	1970-01-01 03:00:01.000000000 +0300
+++++ source.new/src/lib/udev/google_nvme_id	2022-02-05 13:30:00.986242869 +0300
++@@ -17,7 +17,7 @@
++ # the metadata server
 + 
-+-	logger.Debugf("create sudoers file if needed")
-+-	if err := createSudoersFile(); err != nil {
-+-		logger.Errorf("Error creating google-sudoers file: %v.", err)
-+-	}
-+-	logger.Debugf("create sudoers group if needed")
-+-	if err := createSudoersGroup(); err != nil {
-+-		logger.Errorf("Error creating google-sudoers group: %v.", err)
-+-	}
-+-
-+ 	mdkeys := newMetadata.Instance.Attributes.SSHKeys
-+ 	if !newMetadata.Instance.Attributes.BlockProjectKeys {
-+ 		mdkeys = append(mdkeys, newMetadata.Project.Attributes.SSHKeys...)
-+diff --git a/google_guest_agent/oslogin.go b/google_guest_agent/oslogin.go
-+index d05f733..980e84c 100644
-+--- a/google_guest_agent/oslogin.go
-++++ b/google_guest_agent/oslogin.go
-+@@ -76,7 +76,7 @@ func (o *osloginMgr) timeout() bool {
-+ }
++ # Locations of the script's dependencies
++-readonly nvme_cli_bin=/usr/sbin/nvme
+++readonly nvme_cli_bin=@nvme@
 + 
-+ func (o *osloginMgr) disabled(os string) bool {
-+-	return os == "windows"
-++	return true
-+ }
++ # Bash regex to parse device paths and controller identification
++ readonly NAMESPACE_NUMBER_REGEX="/dev/nvme[[:digit:]]+n([[:digit:]]+).*"
++diff -ru3 source.old/src/lib/udev/rules.d/64-gce-disk-removal.rules source.new/src/lib/udev/rules.d/64-gce-disk-removal.rules
++--- source.old/src/lib/udev/rules.d/64-gce-disk-removal.rules	1970-01-01 03:00:01.000000000 +0300
+++++ source.new/src/lib/udev/rules.d/64-gce-disk-removal.rules	2022-02-05 13:27:42.635300567 +0300
++@@ -14,4 +14,4 @@
++ #
++ # When a disk is removed, unmount any remaining attached volumes.
 + 
-+ func (o *osloginMgr) set() error {
-+-- 
-+2.34.1
-+
-diff --git a/pkgs/tools/virtualization/google-guest-agent/fix-paths.patch b/pkgs/tools/virtualization/google-guest-agent/fix-paths.patch
-new file mode 100644
-index 000000000000..07bb112ae289
---- /dev/null
-+++ b/pkgs/tools/virtualization/google-guest-agent/fix-paths.patch
-@@ -0,0 +1,43 @@
-+diff --git a/google-guest-agent.service b/google-guest-agent.service
-+index 79b8e39..a39097b 100644
-+--- a/google-guest-agent.service
-++++ b/google-guest-agent.service
-+@@ -14,7 +14,7 @@ PartOf=network.service networking.service NetworkManager.service systemd-network
++-ACTION=="remove", SUBSYSTEM=="block", KERNEL=="sd*|vd*|nvme*", RUN+="/bin/sh -c '/bin/umount -fl /dev/$name && /usr/bin/logger -p daemon.warn -s WARNING: hot-removed /dev/$name that was still mounted, data may have been corrupted'"
+++ACTION=="remove", SUBSYSTEM=="block", KERNEL=="sd*|vd*|nvme*", RUN+="@sh@ -c '@umount@ -fl /dev/$name && @logger@ -p daemon.warn -s WARNING: hot-removed /dev/$name that was still mounted, data may have been corrupted'"
++diff -ru3 source.old/src/lib/udev/rules.d/65-gce-disk-naming.rules source.new/src/lib/udev/rules.d/65-gce-disk-naming.rules
++--- source.old/src/lib/udev/rules.d/65-gce-disk-naming.rules	1970-01-01 03:00:01.000000000 +0300
+++++ source.new/src/lib/udev/rules.d/65-gce-disk-naming.rules	2022-02-05 13:27:05.053107964 +0300
++@@ -21,11 +21,11 @@
++ KERNEL=="sd*|vd*", IMPORT{program}="scsi_id --export --whitelisted -d $tempnode"
 + 
-+ [Service]
-+ Type=notify
-+-ExecStart=/usr/bin/google_guest_agent
-++ExecStart=@out@/bin/google_guest_agent
-+ OOMScoreAdjust=-999
-+ Restart=always
++ # NVME Local SSD naming
++-KERNEL=="nvme*n*", ATTRS{model}=="nvme_card", PROGRAM="/bin/sh -c 'nsid=$$(echo %k|sed -re s/nvme[0-9]+n\([0-9]+\).\*/\\1/); echo $$((nsid-1))'", ENV{ID_SERIAL_SHORT}="local-nvme-ssd-%c"
+++KERNEL=="nvme*n*", ATTRS{model}=="nvme_card", PROGRAM="@sh@ -c 'nsid=$$(echo %k|sed -re s/nvme[0-9]+n\([0-9]+\).\*/\\1/); echo $$((nsid-1))'", ENV{ID_SERIAL_SHORT}="local-nvme-ssd-%c"
++ KERNEL=="nvme*", ATTRS{model}=="nvme_card", ENV{ID_SERIAL}="Google_EphemeralDisk_$env{ID_SERIAL_SHORT}"
 + 
-+diff --git a/google-shutdown-scripts.service b/google-shutdown-scripts.service
-+index 16bb9c2..ae02067 100644
-+--- a/google-shutdown-scripts.service
-++++ b/google-shutdown-scripts.service
-+@@ -5,10 +5,10 @@ After=network-online.target rsyslog.service
++ # NVME Persistent Disk Naming
++-KERNEL=="nvme*n*", ATTRS{model}=="nvme_card-pd", IMPORT{program}="google_nvme_id -d $tempnode"
+++KERNEL=="nvme*n*", ATTRS{model}=="nvme_card-pd", IMPORT{program}="@out@/lib/udev/google_nvme_id -d $tempnode"
 + 
-+ [Service]
-+ Type=oneshot
-+-ExecStart=/bin/true
-++ExecStart=@true@
-+ RemainAfterExit=true
-+ # This service does nothing on start, and runs shutdown scripts on stop.
-+-ExecStop=/usr/bin/google_metadata_script_runner shutdown
-++ExecStop=@out@/bin/google_metadata_script_runner shutdown
-+ TimeoutStopSec=0
-+ KillMode=process
++ # Symlinks
++ KERNEL=="sd*|vd*|nvme*", ENV{DEVTYPE}=="disk", SYMLINK+="disk/by-id/google-$env{ID_SERIAL_SHORT}"
++diff -ru3 source.old/src/sbin/google-dhclient-script source.new/src/sbin/google-dhclient-script
++--- source.old/src/sbin/google-dhclient-script	1970-01-01 03:00:01.000000000 +0300
+++++ source.new/src/sbin/google-dhclient-script	2022-02-05 13:29:37.430058984 +0300
++@@ -31,7 +31,6 @@
++ # This script is found in EL 7 and used to fix local routing in EL 6.
++ # ----------
 + 
-+diff --git a/google-startup-scripts.service b/google-startup-scripts.service
-+index dfc9838..2465265 100644
-+--- a/google-startup-scripts.service
-++++ b/google-startup-scripts.service
-+@@ -6,7 +6,7 @@ Before=apt-daily.service
++-PATH=/bin:/usr/bin:/sbin
++ # scripts in dhclient.d/ use $SAVEDIR (#833054)
++ SAVEDIR=/var/lib/dhclient
 + 
-+ [Service]
-+ Type=oneshot
-+-ExecStart=/usr/bin/google_metadata_script_runner startup
-++ExecStart=@out@/bin/google_metadata_script_runner startup
-+ #TimeoutStartSec is ignored for Type=oneshot service units.
-+ KillMode=process
++@@ -58,9 +57,9 @@
++     if need_hostname; then
++         status=1
++         if [ -n "${new_ip_address}" ]; then
++-            eval $(/bin/ipcalc --silent --hostname ${new_ip_address} ; echo "status=$?")
+++            eval $(ipcalc --silent --hostname ${new_ip_address} ; echo "status=$?")
++         elif [ -n "${new_ip6_address}" ]; then
++-            eval $(/bin/ipcalc --silent --hostname ${new_ip6_address} ; echo "status=$?")
+++            eval $(ipcalc --silent --hostname ${new_ip6_address} ; echo "status=$?")
++         fi
 + 
++         if [ ${status} -eq 0 ]; then
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 266a2c92a542..254978860704 100644
+index 254978860704..3a8b4dc554de 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6109,6 +6109,8 @@ with pkgs;
+@@ -6111,6 +6111,8 @@ with pkgs;
  
-   google-java-format = callPackage ../development/tools/google-java-format { };
+   google-guest-agent = callPackage ../tools/virtualization/google-guest-agent { };
  
-+  google-guest-agent = callPackage ../tools/virtualization/google-guest-agent { };
++  google-guest-configs = callPackage ../tools/virtualization/google-guest-configs { };
 +
    gdown = with python3Packages; toPythonApplication gdown;
  
