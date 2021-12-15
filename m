@@ -1,37 +1,35 @@
 From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] invidious: mark as broken on aarch64-darwin
-Date: Wed, 15 Dec 2021 21:59:05 +0000
-Message-ID: <150898.patch.268c01cef1d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] invidious: unstable-2022-02-25 -> unstable-2022-03-16
+Date: Wed, 15 Dec 2021 21:59:06 +0000
+Message-ID: <150898.patch.c418d051908a@nixpkgs.nixlore.dev>
 In-Reply-To: <150898@nixpkgs.nixlore.dev>
 References: <150898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150898/commits/268c01cef1d57b445cf587ae17fb111778e402e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150898/commits/c418d051908a692ec69960fc09c2cb70e6c570e3
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails with
-    Failed to spawn codesign_allocate: No such file or directory
 ---
- pkgs/servers/invidious/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/invidious/versions.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
-index 6e09678450a4..adcd694bad94 100644
---- a/pkgs/servers/invidious/default.nix
-+++ b/pkgs/servers/invidious/default.nix
-@@ -1,4 +1,4 @@
--{ lib, crystal, fetchFromGitHub, librsvg, pkg-config, libxml2, openssl, shards, sqlite, lsquic, videojs, nixosTests }:
-+{ lib, stdenv, crystal, fetchFromGitHub, librsvg, pkg-config, libxml2, openssl, shards, sqlite, lsquic, videojs, nixosTests }:
- let
-   # All versions, revisions, and checksums are stored in ./versions.json.
-   # The update process is the following:
-@@ -107,5 +107,6 @@ crystal.buildCrystalPackage rec {
-     homepage = "https://invidious.io/";
-     license = licenses.agpl3;
-     maintainers = with maintainers; [ infinisil sbruder ];
-+    broken = stdenv.isDarwin && stdenv.isAarch64;
-   };
- }
+diff --git a/pkgs/servers/invidious/versions.json b/pkgs/servers/invidious/versions.json
+index 46d3c1740783..cec068a09bf1 100644
+--- a/pkgs/servers/invidious/versions.json
++++ b/pkgs/servers/invidious/versions.json
+@@ -4,9 +4,9 @@
+     "sha256": "sha256-EU6T9yQCdOLx98Io8o01rEsgxDFF/Xoy42LgPopD2/A="
+   },
+   "invidious": {
+-    "rev": "081fd541afc9b2f9b821e0f8f4c66dda0839295c",
+-    "sha256": "12m1fd8yfs6fqchvf9masr837dcghsg5x2nb8vcpzakzia5qc2kf",
+-    "version": "unstable-2022-02-25"
++    "rev": "ed265cfdcd131b9df5398d899cc5d7036a5b7846",
++    "sha256": "0hhnq4s0slwbgxra7gxapl7dcz60a7k71cndi4crqcikmazzac3b",
++    "version": "unstable-2022-03-16"
+   },
+   "lsquic": {
+     "sha256": "sha256-hG8cUvhbCNeMOsKkaJlgGpzUrIx47E/WhmPIdI5F3qM=",
