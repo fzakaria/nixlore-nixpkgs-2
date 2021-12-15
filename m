@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "penguwin" <penguwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] phpExtensions: skip performance sensitive tests
-Date: Wed, 15 Dec 2021 21:17:20 +0000
-Message-ID: <150890.merged.1639603040@nixpkgs.nixlore.dev>
-In-Reply-To: <150890@nixpkgs.nixlore.dev>
-References: <150890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skate: 0.1.0 -> 0.1.2
+Date: Wed, 15 Dec 2021 21:17:42 +0000
+Message-ID: <150870.r833413501@nixpkgs.nixlore.dev>
+In-Reply-To: <150870@nixpkgs.nixlore.dev>
+References: <150870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150890
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150870#pullrequestreview-833413501
+X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 982457a29a0ba35d0a6d3647c0f53ce130a12866.
+Approved.
+
+Reviewed-by: penguwin <penguwin@users.noreply.github.com>
