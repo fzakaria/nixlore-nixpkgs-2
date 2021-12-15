@@ -1,15 +1,27 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.openai: init at 0.11.4
-Date: Tue, 14 Dec 2021 19:06:18 +0000
-Message-ID: <147185.c993890554@nixpkgs.nixlore.dev>
-In-Reply-To: <147185@nixpkgs.nixlore.dev>
-References: <147185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add flutter support to nixpkgs
+Date: Wed, 15 Dec 2021 01:34:58 +0000
+Message-ID: <147107.rc769176456@nixpkgs.nixlore.dev>
+In-Reply-To: <147107.rc762509977@nixpkgs.nixlore.dev>
+References: <147107@nixpkgs.nixlore.dev> <147107.rc762509977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147185#issuecomment-993890554
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147107#discussion_r769176456
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, I think everything should be good to go with this PR now. Let me know if you'd like any other changes.
+> diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +, fetchFromGitLab
+> +, flutter
+> +, olm
+> +}:
+> +
+> +flutter.mkFlutterApp rec {
+> +  pname = "fluffychat";
+> +  # 42.3 is latest
+
+Hrm I should try the latest version then
