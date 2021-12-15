@@ -1,104 +1,148 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] epsxe: drop
-Date: Wed, 15 Dec 2021 19:17:33 +0000
-Message-ID: <150880.patch.32e1d67cc691@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] gpshell, globalplatform, gppcscconnectionplugin: drop
+Date: Wed, 15 Dec 2021 19:17:34 +0000
+Message-ID: <150880.patch.ac93d53e9fc3@nixpkgs.nixlore.dev>
 In-Reply-To: <150880@nixpkgs.nixlore.dev>
 References: <150880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150880/commits/32e1d67cc691756bce2e407baab58ced7c9874b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150880/commits/ac93d53e9fc3bac5ffb29c005c1bc899838c8c7e
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/epsxe/default.nix | 52 -------------------
+ .../libraries/globalplatform/default.nix      | 21 ---------------
+ .../globalplatform/gppcscconnectionplugin.nix | 21 ---------------
+ .../tools/misc/gpshell/default.nix            | 27 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 54 deletions(-)
- delete mode 100644 pkgs/applications/emulators/epsxe/default.nix
+ pkgs/top-level/all-packages.nix               |  6 -----
+ 5 files changed, 1 insertion(+), 75 deletions(-)
+ delete mode 100644 pkgs/development/libraries/globalplatform/default.nix
+ delete mode 100644 pkgs/development/libraries/globalplatform/gppcscconnectionplugin.nix
+ delete mode 100644 pkgs/development/tools/misc/gpshell/default.nix
 
-diff --git a/pkgs/applications/emulators/epsxe/default.nix b/pkgs/applications/emulators/epsxe/default.nix
+diff --git a/pkgs/development/libraries/globalplatform/default.nix b/pkgs/development/libraries/globalplatform/default.nix
 deleted file mode 100644
-index f39c2ae74ac4..000000000000
---- a/pkgs/applications/emulators/epsxe/default.nix
+index a8dfa430f599..000000000000
+--- a/pkgs/development/libraries/globalplatform/default.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
--{ lib, stdenv, fetchurl, alsa-lib, curl, gdk-pixbuf, glib, gtk3, libGLU, libGL,
--  libX11, openssl_1_0_2, ncurses5, SDL, SDL_ttf, unzip, zlib, wrapGAppsHook, autoPatchelfHook }:
--
--with lib;
+@@ -1,21 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, zlib, openssl_1_0_2, pcsclite }:
 -
 -stdenv.mkDerivation rec {
--  pname = "epsxe";
--  version = "2.0.5";
+-  pname = "globalplatform";
+-  version  = "6.0.0";
 -
--  src = let
--    version2 = replaceStrings ["."] [""] version;
--    platform = "linux" + (optionalString stdenv.is64bit "_x64");
--  in fetchurl {
--    url = "https://www.epsxe.com/files/ePSXe${version2}${platform}.zip";
--    sha256 = if stdenv.is64bit
--             then "16fa9qc2xhaz1f6294m0b56s5l86cbmclwm9w3mqnch0yjsrvab0"
--             else "1677lclam557kp8jwvchdrk27zfj50fqx2q9i3bcx26d9k61q3kl";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/globalplatform/${pname}-${version}.tar.gz";
+-    sha256 = "191s9005xbc7i90bzjk4rlw15licd6m0rls9fxli8jyymz2021zy";
 -  };
 -
--  nativeBuildInputs = [ unzip wrapGAppsHook autoPatchelfHook ];
--  sourceRoot = ".";
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ zlib openssl_1_0_2 pcsclite ];
 -
--  buildInputs = [
--    alsa-lib
--    curl
--    gdk-pixbuf
--    glib
--    gtk3
--    libX11
--    libGLU libGL
--    openssl_1_0_2
--    ncurses5
--    SDL
--    SDL_ttf
--    stdenv.cc.cc.lib
--    zlib
--  ];
+-  meta = with lib; {
+-    homepage = "https://sourceforge.net/p/globalplatform/wiki/Home/";
+-    description = "Library for interacting with smart card devices";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/development/libraries/globalplatform/gppcscconnectionplugin.nix b/pkgs/development/libraries/globalplatform/gppcscconnectionplugin.nix
+deleted file mode 100644
+index a3ea4305bea7..000000000000
+--- a/pkgs/development/libraries/globalplatform/gppcscconnectionplugin.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, globalplatform, openssl_1_0_2, pcsclite }:
 -
--  dontStrip = true;
+-stdenv.mkDerivation rec {
+-  pname = "gppcscconnectionplugin";
+-  version  = "1.1.0";
 -
--  installPhase = ''
--    install -D ${if stdenv.is64bit then "epsxe_x64" else "ePSXe"} $out/bin/epsxe
+-  src = fetchurl {
+-    url = "mirror://sourceforge/globalplatform/${pname}-${version}.tar.gz";
+-    sha256 = "0d3vcrh9z55rbal0dchmj661pqqrav9c400bx1c46grcl1q022ad";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ globalplatform openssl_1_0_2 pcsclite ];
+-
+-  meta = with lib; {
+-    homepage = "https://sourceforge.net/p/globalplatform/wiki/Home/";
+-    description = "GlobalPlatform pcsc connection plugin";
+-    license = [ licenses.lgpl3 licenses.gpl3 ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/development/tools/misc/gpshell/default.nix b/pkgs/development/tools/misc/gpshell/default.nix
+deleted file mode 100644
+index f5298d685eba..000000000000
+--- a/pkgs/development/tools/misc/gpshell/default.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, globalplatform, pcsclite, gppcscconnectionplugin
+-, makeWrapper
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "gpshell";
+-  version = "1.4.4";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/globalplatform/gpshell-${version}.tar.gz";
+-    sha256 = "19a77zvyf2vazbv17185s4pynhylk2ky8vhl4i8pg9zww29sicqi";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config makeWrapper ];
+-  buildInputs = [ globalplatform pcsclite ];
+-
+-  postFixup = ''
+-    wrapProgram "$out/bin/gpshell" --prefix LD_LIBRARY_PATH : "${gppcscconnectionplugin}/lib"
 -  '';
 -
--  meta = {
--    homepage = "http://epsxe.com/";
--    description = "Enhanced PSX (PlayStation 1) emulator";
--    license = licenses.unfree;
--    maintainers = with maintainers; [ yana ];
--    platforms = [ "i686-linux" "x86_64-linux" ];
+-  meta = with lib; {
+-    homepage = "https://sourceforge.net/p/globalplatform/wiki/Home/";
+-    description = "Smartcard management application";
+-    license = licenses.gpl3;
+-    platforms = platforms.all;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 191344cbd989..54a278d58d41 100644
+index 54a278d58d41..d12c09c93e90 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -309,6 +309,7 @@ mapAliases ({
-   encryptr = throw "encryptr was removed because it reached end of life"; # Added 2022-02-06
-   envelope = throw "envelope has been removed from nixpkgs, as it was unmaintained"; # Added 2021-08-05
-   epoxy = libepoxy; # Added 2021-11-11
-+  epsxe = throw "epsxe has been removed from nixpkgs, as it was unmaintained."; # added 2021-12-15
-   esniper = throw "esniper has been removed because upstream no longer maintains it (and it no longer works)"; # Added 2021-04-12
-   etcdctl = throw "'etcdctl' has been renamed to/replaced by 'etcd'"; # Converted to throw 2022-02-22
-   eteroj.lv2 = throw "'eteroj.lv2' has been renamed to/replaced by 'open-music-kontrollers.eteroj'"; # Added 2022-03-09
+@@ -439,6 +439,7 @@ mapAliases ({
+   google-music-scripts = throw "google-music-scripts has been removed because Google Play Music was discontinued"; # Added 2021-03-07
+   go-pup = throw "'go-pup' has been renamed to/replaced by 'pup'"; # Converted to throw 2022-02-22
+   gpgstats = throw "gpgstats has been removed: upstream is gone"; # Added 2022-02-06
++  gpshell = throw "gpshell has been removed, because it was unmaintained in nixpkgs"; # added 2021-12-17
+ 
+   graalvm11 = graalvm11-ce;
+   graalvm8-ce = throw "graalvm8-ce has been removed by upstream"; # Added 2021-10-19
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0cf4ba89639b..370b6a9a7f92 100644
+index 370b6a9a7f92..d72dcc8d7566 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5316,8 +5316,6 @@ with pkgs;
+@@ -17106,10 +17106,6 @@ with pkgs;
  
-   epstool = callPackage ../tools/graphics/epstool { };
+   glm = callPackage ../development/libraries/glm { };
  
--  epsxe = callPackage ../applications/emulators/epsxe { };
+-  globalplatform = callPackage ../development/libraries/globalplatform { };
+-  gppcscconnectionplugin =
+-    callPackage ../development/libraries/globalplatform/gppcscconnectionplugin.nix { };
 -
-   escrotum = callPackage ../tools/graphics/escrotum { };
+   glog = callPackage ../development/libraries/glog { };
  
-   etcher = callPackage ../tools/misc/etcher {
+   gloox = callPackage ../development/libraries/gloox { };
+@@ -17228,8 +17224,6 @@ with pkgs;
+ 
+   pgweb = callPackage ../development/tools/database/pgweb { };
+ 
+-  gpshell = callPackage ../development/tools/misc/gpshell { };
+-
+   grantlee = callPackage ../development/libraries/grantlee { };
+ 
+   gsasl = callPackage ../development/libraries/gsasl { };
