@@ -1,15 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Improvements to qgis and grass packaging, introduce qgis-ltr derivation
-Date: Wed, 15 Dec 2021 00:12:18 +0000
-Message-ID: <150286.c994158329@nixpkgs.nixlore.dev>
-In-Reply-To: <150286@nixpkgs.nixlore.dev>
-References: <150286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-ares: 1.17.2 -> 1.18.1
+Date: Wed, 15 Dec 2021 01:52:44 +0000
+Message-ID: <150303.c994214254@nixpkgs.nixlore.dev>
+In-Reply-To: <150303@nixpkgs.nixlore.dev>
+References: <150303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150286#issuecomment-994158329
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150303#issuecomment-994214254
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a quick note, I've been working on fixing qscintilla on darwin (#150595) -- the one thing that the PR currently regresses is qgis on linux. I still need to test how it works with this new expression for QGIS and what other changes it might need!
+Have built `aria2`, `grpc`, `mosquitto`, `wireshark` on nixos x86_64 (and of course all their many affected dependencies) and `aria2` `grpc`, `mosquitto` on macos 10.15 (still building more...) all looks good so far.
+
+Package itself builds on aarch64-linux.
