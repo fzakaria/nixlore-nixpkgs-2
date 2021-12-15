@@ -1,24 +1,15 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Appflowy
-Date: Wed, 15 Dec 2021 18:47:35 +0000
-Message-ID: <150877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spglib: 1.16.2 -> 1.16.3
+Date: Wed, 15 Dec 2021 19:00:49 +0000
+Message-ID: <150871.merged.1639594849@nixpkgs.nixlore.dev>
+In-Reply-To: <150871@nixpkgs.nixlore.dev>
+References: <150871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150877
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150871
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Appflowy**
-_AppFlowy is an open-source alternative to Notion (a note-taking app)_
-
-**Metadata**
-
-* homepage URL: https://www.appflowy.io/
-* source URL: https://github.com/AppFlowy-IO/appflowy
-* license:  AGPL-3.0
-* platforms: linux (x86 et aarch64), darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/150877
+Merged into master as 2a34f30a2f1b446839e297953310634a3aaa3674.
