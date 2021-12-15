@@ -1,41 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openblas: 0.3.17 -> 0.3.18
-Date: Wed, 15 Dec 2021 09:36:29 +0000
-Message-ID: <150814.patch.065d1fad7a53@nixpkgs.nixlore.dev>
-In-Reply-To: <150814@nixpkgs.nixlore.dev>
-References: <150814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] influxdb2: 2.0.8 -> 2.1.1, split influx-cli
+Date: Wed, 15 Dec 2021 09:42:26 +0000
+Message-ID: <150815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150814/commits/065d1fad7a538e178260137b2c042d3348821798
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150815
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 39f9fd70e44ee4e99035852fdc7fc825a67bed0f)
----
- pkgs/development/libraries/science/math/openblas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update, split influx-cli into a separate package.
 
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index bf7eb3d0d38c..0fc00efcff0a 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -129,7 +129,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "openblas";
--  version = "0.3.17";
-+  version = "0.3.18";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -137,7 +137,7 @@ stdenv.mkDerivation rec {
-     owner = "xianyi";
-     repo = "OpenBLAS";
-     rev = "v${version}";
--    sha256 = "11j103s851mml6kns781kha0asxjz6b6s1vbv80aq3b6g7p05pms";
-+    sha256 = "sha256-b5i52rjsH65qAIlYGXQrzVxChi8/fwbD4eJTrxVq7Z8=";
-   };
- 
-   inherit blas64;
+Because prebuilt `influx-ui` is used now by upstream, there is no need to build the Yarn package.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Running in production.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150815
+base-commit: f59d62e407fc8d6c99a1c5a4f9e3ee71c5336f7c
