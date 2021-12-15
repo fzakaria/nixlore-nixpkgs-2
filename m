@@ -1,15 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_iosevka:_11.0.1_=E2=86=92_11.2.0?=
-Date: Wed, 15 Dec 2021 13:50:12 +0000
-Message-ID: <148615.closed.1639576212@nixpkgs.nixlore.dev>
-In-Reply-To: <148615@nixpkgs.nixlore.dev>
-References: <148615@nixpkgs.nixlore.dev>
+Subject: Re: Missing secrets handling in asterisk
+Date: Wed, 15 Dec 2021 16:49:29 +0000
+Message-ID: <149042.c994973793@nixpkgs.nixlore.dev>
+In-Reply-To: <149042@nixpkgs.nixlore.dev>
+References: <149042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148615
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149042#issuecomment-994973793
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Oh, thanks for the hint! I'll leave the refactoring PR open for discussion.
