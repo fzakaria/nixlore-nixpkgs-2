@@ -1,15 +1,20 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi6: 6.5.54 -> 6.5.55
-Date: Wed, 15 Dec 2021 22:02:57 +0000
-Message-ID: <150893.merged.1639605777@nixpkgs.nixlore.dev>
-In-Reply-To: <150893@nixpkgs.nixlore.dev>
-References: <150893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.11] Remove myself from maintainers
+Date: Wed, 15 Dec 2021 22:03:28 +0000
+Message-ID: <150900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150893
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150900
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62f6b04a8419aa4e5641b189243be5cd3a684bfa.
+Too much noise.
+
+Done with `sed -i -E '/^\s+jtojnar\s*$/d;s/ @?jtojnar//g' $(rg ' @?jtojnar|^\s+jtojnar\s*$' -l -g '!maintainers/maintainer-list.nix')`.
+(Always check the `rg` result beforehand to avoid corruption.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150900
+base-commit: 982457a29a0ba35d0a6d3647c0f53ce130a12866
