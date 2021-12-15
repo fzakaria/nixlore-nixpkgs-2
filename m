@@ -1,27 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "rrix" <rrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbmark: init at 0.3
-Date: Wed, 15 Dec 2021 00:51:51 +0000
-Message-ID: <150584.rc769160467@nixpkgs.nixlore.dev>
-In-Reply-To: <150584.rc768071917@nixpkgs.nixlore.dev>
-References: <150584@nixpkgs.nixlore.dev> <150584.rc768071917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: new option unsafeDisableVersionCheck
+Date: Wed, 15 Dec 2021 00:58:55 +0000
+Message-ID: <150580.rc769163090@nixpkgs.nixlore.dev>
+In-Reply-To: <150580.rc768146164@nixpkgs.nixlore.dev>
+References: <150580@nixpkgs.nixlore.dev> <150580.rc768146164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150584#discussion_r769160467
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150580#discussion_r769163090
+X-GitHub-Login: rrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fbmark/default.nix b/pkgs/tools/misc/fbmark/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -115,6 +115,21 @@ in
 > [...]
-> +  };
+> +          This will disable the kernel version compatibility check of the ZFS
+> +          kernel module that is normally in place. Hence this allows the user to
+> +          compile (or at least attempt to compile) the ZFS kernel module against
+> +          kernel versions that are not officially supported by upstream.
 > +
-> +  makeFlags = [ "PREFIX=$(out)" ];
-> +
-> +  meta = with lib; {
-> +    description = "Linux Framebuffer Benchmark";
-> +    homepage = "https://github.com/caramelli/fbmark";
-> +    license = licenses.gpl3Only;
+> +          <emphasis>Caution</emphasis>: You are entering UNSUPPORTED
+> +          territory. Here be dragons, pool corruption and data loss! You have
+> +          been warned.
 
-Thank you! Didn't look there.
+I read the auto-generated option manpages *all the time*.
