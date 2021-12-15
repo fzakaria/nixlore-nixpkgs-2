@@ -1,38 +1,19 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "theotherjimmy" <theotherjimmy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] graylog: 3.3.14 -> 3.3.15
-Date: Wed, 15 Dec 2021 22:29:30 +0000
-Message-ID: <150904.patch.0f0982c5294c@nixpkgs.nixlore.dev>
-In-Reply-To: <150904@nixpkgs.nixlore.dev>
-References: <150904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lirc: fix build against pyyaml-6.0
+Date: Wed, 15 Dec 2021 22:29:42 +0000
+Message-ID: <150902.r833471096@nixpkgs.nixlore.dev>
+In-Reply-To: <150902@nixpkgs.nixlore.dev>
+References: <150902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150904/commits/0f0982c5294c032b64b14e348679d5606258afc1
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150902#pullrequestreview-833471096
+X-GitHub-Login: theotherjimmy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release included a fix for the Log4j vulnerability.
-https://www.graylog.org/post/graylog-update-for-log4j
----
- pkgs/tools/misc/graylog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index 729cfbc283f9..3fd00a5e411d 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "graylog";
--  version = "3.3.14";
-+  version = "3.3.15";
- 
-   src = fetchurl {
-     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
--    sha256 = "04dslbvgrraacsw7wydbiv8jc753as2g54wn9sgh3lsryvzrfqfa";
-+    sha256 = "sha256-/ECHhgLhmLoZ9fjpwGQrGuOW5PBtkB3JUCC9Bgvxr30=";
-   };
- 
-   dontBuild = true;
+:partying_face:
+
+Reviewed-by: theotherjimmy <theotherjimmy@users.noreply.github.com>
