@@ -1,19 +1,19 @@
-From: "ndl" <ndl@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyarrow and tensorflow results segfault when used together
-Date: Wed, 15 Dec 2021 20:19:52 +0000
-Message-ID: <150765.c995183090@nixpkgs.nixlore.dev>
-In-Reply-To: <150765@nixpkgs.nixlore.dev>
-References: <150765@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.shellFor creates invalid NIX_GHC_DOCDIR
+Date: Wed, 15 Dec 2021 20:20:05 +0000
+Message-ID: <150666.c995183223@nixpkgs.nixlore.dev>
+In-Reply-To: <150666@nixpkgs.nixlore.dev>
+References: <150666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150765#issuecomment-995183090
-X-GitHub-Login: ndl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150666#issuecomment-995183223
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In tensorflow the using of the bundled protobuf was introduced when it was updated to 2.4.0 in the commit 69d1e62.
+@maralorn
 
-Small clarification: that's not what that commit has done :-) Before that commit TF was using **none** of system dependencies from the `TF_SYSTEM_LIBS` list because that variable was reset during configuration. In that commit `TF_SYSTEM_LIBS` usage was fixed to actually start influencing the build - and it turned out that some of the dependencies provided by the system are not compatible with TF, protobuf being one of them - hence I had to comment it out, but the net effect was that we went from "no system libs are used" to "some system libs are used".
+Well, I started new Haskell project with template from here: https://github.com/utdemir/hs-nix-template, and it happened to generate default.nix which called `shellFor`. I did nix-env and it provided with cool environment -- hoogle, repl and other nice things. I wanted to read documentation of my dependencies, so I looked around with `env|grep -E 'GHC|NIX'` and discovered variable in question.
 
-Having said that - looks like switching to system protobuf is not as difficult as it appeared at first, I've created the corresponding pull request. When TF is built with that pull request, your `example.py` runs successfully.
+Actually, if you provide `withHoogle = true`, you will get documentation, but in another directory.
