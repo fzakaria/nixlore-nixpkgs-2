@@ -1,40 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] log4j-vuln-scanner: 0.6 -> 0.7.1
-Date: Wed, 15 Dec 2021 09:22:01 +0000
-Message-ID: <150810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] log4j-vuln-scanner: 0.6 -> 0.7.1
+Date: Wed, 15 Dec 2021 09:22:02 +0000
+Message-ID: <150810.patch.788c11592816@nixpkgs.nixlore.dev>
+In-Reply-To: <150810@nixpkgs.nixlore.dev>
+References: <150810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150810/commits/788c11592816d8455e722895eaa80c6ef8551f00
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.7.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150810
-base-commit: 236bdc513ba5c80d38fbd7bc98d61a3c98b3e446
+ pkgs/tools/security/log4j-vuln-scanner/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/log4j-vuln-scanner/default.nix b/pkgs/tools/security/log4j-vuln-scanner/default.nix
+index f15a439a3822..ae51ecef192f 100644
+--- a/pkgs/tools/security/log4j-vuln-scanner/default.nix
++++ b/pkgs/tools/security/log4j-vuln-scanner/default.nix
+@@ -5,17 +5,22 @@
+ 
+ buildGoModule rec {
+   pname = "log4j-vuln-scanner";
+-  version = "0.6";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hillu";
+     repo = "local-log4j-vuln-scanner";
+     rev = "v${version}";
+-    sha256 = "sha256-6LbKwDu3YZFRaIUOcepbLVZC9OYnqb0Tl0ElGDIzW48=";
++    sha256 = "sha256-YEXYZtjcZTl+9IgRuSRK/pvnISuW6Jbwuv+dqr4pork=";
+   };
+ 
+   vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
+ 
++  postInstall = ''
++    mv $out/bin/scanner $out/bin/$pname
++    mv $out/bin/patcher $out/bin/log4j-vuln-patcher
++  '';
++
+   meta = with lib; {
+     description = "Local log4j vulnerability scanner";
+     homepage = "https://github.com/hillu/local-log4j-vuln-scanner";
