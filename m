@@ -1,27 +1,15 @@
-From: "portothree" <portothree@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] llama: init at 1.0.1
-Date: Wed, 15 Dec 2021 13:49:56 +0000
-Message-ID: <150472.rc769642830@nixpkgs.nixlore.dev>
-In-Reply-To: <150472.rc769621003@nixpkgs.nixlore.dev>
-References: <150472@nixpkgs.nixlore.dev> <150472.rc769621003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Improvements to qgis and grass packaging, introduce qgis-ltr derivation
+Date: Wed, 15 Dec 2021 14:06:28 +0000
+Message-ID: <150286.c994823565@nixpkgs.nixlore.dev>
+In-Reply-To: <150286@nixpkgs.nixlore.dev>
+References: <150286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150472#discussion_r769642830
-X-GitHub-Login: portothree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150286#issuecomment-994823565
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -13402,4 +13402,16 @@
-> [...]
-> +    githubId = 3718120;
-> +  };
-> +  antonmedv = {
-> +    name = "Anton Medvedev";
-> +    email = "anton+github@medv.io";
-> +    github = "antonmedv";
-> +    githubId = 141232;
-> +  };
-
-Ok, updated
+To follow up: qgis on master only needs an updated `QSCI_SIP_DIR` to work with #150595. Were it to land first, the same change would work here. If this lands first, it’s an easy rebase there.
