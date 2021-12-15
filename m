@@ -1,270 +1,128 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] Revert "ovftool: init at 4.4.1"
-Date: Wed, 15 Dec 2021 19:17:31 +0000
-Message-ID: <150880.patch.9dca986a47d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] pbis-open: drop
+Date: Wed, 15 Dec 2021 19:17:32 +0000
+Message-ID: <150880.patch.dac6f134316f@nixpkgs.nixlore.dev>
 In-Reply-To: <150880@nixpkgs.nixlore.dev>
 References: <150880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150880/commits/9dca986a47d8dd7fd02b3244fcf0f8892d931676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150880/commits/dac6f134316f1859f4f75a593309ecd00fc779ec
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0418760037f2aef5e67beccbb1fe58b0fe4d7370.
 ---
- pkgs/tools/virtualization/ovftool/default.nix | 230 ------------------
- pkgs/top-level/all-packages.nix               |   2 -
- 2 files changed, 232 deletions(-)
- delete mode 100644 pkgs/tools/virtualization/ovftool/default.nix
+ pkgs/tools/security/pbis/default.nix | 70 ----------------------------
+ pkgs/top-level/aliases.nix           |  5 +-
+ pkgs/top-level/all-packages.nix      |  2 -
+ 3 files changed, 3 insertions(+), 74 deletions(-)
+ delete mode 100644 pkgs/tools/security/pbis/default.nix
 
-diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
+diff --git a/pkgs/tools/security/pbis/default.nix b/pkgs/tools/security/pbis/default.nix
 deleted file mode 100644
-index cc4af17b47d0..000000000000
---- a/pkgs/tools/virtualization/ovftool/default.nix
+index acd1fc5607bc..000000000000
+--- a/pkgs/tools/security/pbis/default.nix
 +++ /dev/null
-@@ -1,230 +0,0 @@
--{ lib, stdenv, system ? builtins.currentSystem, ovftoolBundles ? {}
--, requireFile, buildFHSUserEnv, patchelf, autoPatchelfHook, makeWrapper, nix, unzip
--, glibc, c-ares, openssl_1_0_2, curl, expat, icu60, xercesc, zlib
--}:
+@@ -1,70 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, perl, flex, bison, curl,
+-  pam, popt, libiconv, libuuid, openssl_1_0_2, cyrus_sasl, sqlite, tdb, libxml2 }:
 -
--let
--  version = "4.4.1-16812187";
--
--  # FHS environment required to unpack ovftool on x86.
--  ovftoolX86Unpacker = buildFHSUserEnv rec {
--    name = "ovftool-unpacker";
--    targetPkgs = pkgs: [ pkgs.bash ];
--    multiPkgs = targetPkgs;
--    runScript = "bash";
--  };
--
--  # unpackPhase for i686 and x86_64 ovftool self-extracting bundles.
--  ovftoolX86UnpackPhase = ''
--    runHook preUnpack
--
--    # This is a self-extracting shell script and needs a FHS environment to run.
--    # In reality, it could be doing anything, which is bad for reproducibility.
--    # Our postUnpack uses nix-hash to verify the hash to prevent problems.
--    #
--    # Note that the Arch PKGBUILD at
--    # https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=vmware-ovftool
--    # appears to use xvfb-run - this hasn't been proven necessary so far.
--    #
--    cp ${ovftoolSource} ./ovftool.bundle
--    chmod +x ./ovftool.bundle
--    ${ovftoolX86Unpacker}/bin/ovftool-unpacker ./ovftool.bundle -x ovftool
--    rm ovftool.bundle
--
--    local extracted=ovftool/vmware-ovftool/
--    if [ -d "$extracted" ]; then
--      # Move the directory we care about to ovftool/
--      mv "$extracted" .
--      rm -r ovftool
--      mv "$(basename -- "$extracted")" ovftool
--      echo "ovftool extracted successfully" >&2
--    else
--      echo "Could not find $extracted - are you sure this is ovftool?" >&2
--      rm -r ovftool
--      exit 1
--    fi
--
--    runHook postUnpack
--  '';
--
--  # unpackPhase for aarch64 .zip.
--  ovftoolAarch64UnpackPhase = ''
--    runHook preUnpack
--
--    unzip ${ovftoolSource}
--
--    local extracted=ovftool/
--    if [ -d "$extracted" ]; then
--      echo "ovftool extracted successfully" >&2
--    else
--      echo "Could not find $extracted - are you sure this is ovftool?" >&2
--      exit 1
--    fi
--
--    runHook postUnpack
--  '';
--
--  # When the version is bumped, postUnpackHash will change
--  # for all these supported systems. Update it from the printed error on build.
--  #
--  # This is just a sanity check, since ovftool is a self-extracting bundle
--  # that could be doing absolutely anything on 2/3 of the supported platforms.
--  ovftoolSystems = {
--    "i686-linux" = {
--      filename = "VMware-ovftool-${version}-lin.i386.bundle";
--      sha256 = "0gx78g3s77mmpir7jbiskna10i6262ihal1ywivlb6xxxxbhqzwj";
--      unpackPhase = ovftoolX86UnpackPhase;
--      postUnpackHash = "1k8rp8ywhs0cl9aad37v1p0493bdvkxrsvwg5pgv2bhvjs4hqk7n";
--    };
--    "x86_64-linux" = {
--      filename = "VMware-ovftool-${version}-lin.x86_64.bundle";
--      sha256 = "1kp2bp4d9i8y7q25yqff2bn62mh292lws7b66lyn8ka9b35kvnzc";
--      unpackPhase = ovftoolX86UnpackPhase;
--      postUnpackHash = "0zvyakwi4iishqxxisihgh91bmdsfvj5vchm2c192hia03a143py";
--    };
--    "aarch64-linux" = {
--      filename = "VMware-ovftool-${version}-lin.aarch64.zip";
--      sha256 = "0all8bwv5p5adnzqvrly6nzmxmfpywvlbfr0finr4n100yv0v1xy";
--      unpackPhase = ovftoolAarch64UnpackPhase;
--      postUnpackHash = "16vyyzrmryi8b7mrd6nxnhywvvj2pw0ban4qfiqfahw763fn6971";
--    };
--  };
--
--  ovftoolSystem = if builtins.hasAttr system ovftoolSystems then
--                    ovftoolSystems.${system}
--                  else throw "System '${system}' is unsupported by ovftool";
--
--  ovftoolSource = if builtins.hasAttr system ovftoolBundles then
--                    ovftoolBundles.${system}
--                  else
--                    requireFile {
--                      name = ovftoolSystem.filename;
--                      url = "https://my.vmware.com/group/vmware/downloads/get-download?downloadGroup=OVFTOOL441";
--                      sha256 = ovftoolSystem.sha256;
--                    };
--in
 -stdenv.mkDerivation rec {
--  pname = "ovftool";
--  inherit version;
+-  pname = "pbis-open";
+-  version = "9.1.0";
 -
--  src = ovftoolSource;
+-  src = fetchFromGitHub {
+-    owner = "BeyondTrust";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "081jm34sf488nwz5wzs55d6rxx3sv566x6p4h1yqcjaw36174m8v";
+-  };
 -
--  buildInputs = [
--    glibc
--
--    # This is insecure, but we don't really have a way around it
--    # since ovftool depends on it. In theory we could ship their OpenSSL
--    # build... but that makes the reliance on an insecure library less obvious.
--    openssl_1_0_2
--
--    c-ares
--    (curl.override { openssl = openssl_1_0_2; })
--    expat
--    icu60
--    xercesc
--    zlib
+-  nativeBuildInputs = [
+-    autoconf automake libtool perl flex bison
 -  ];
 -
--  nativeBuildInputs = [ nix patchelf autoPatchelfHook makeWrapper unzip ];
+-  # curl must be placed after openssl_1_0_2, because it pulls openssl 1.1 dependency.
+-  buildInputs = [
+-    pam popt libiconv libuuid openssl_1_0_2 cyrus_sasl
+-    curl sqlite popt tdb libxml2
+-  ];
 -
--  sourceRoot = ".";
--
--  unpackPhase = ovftoolSystem.unpackPhase;
--
--  postUnpackHash = ovftoolSystem.postUnpackHash;
--
--  # Expects a directory named 'ovftool'. Validates the postUnpackHash in
--  # ovftoolSystem.
--  postUnpack = ''
--    if [ -d ovftool ]; then
--      # Ensure we're in the staging directory
--      cd ovftool
--    fi
--
--    # Verify the hash with nix-hash before proceeding to ensure reproducibility.
--    local ovftool_hash
--    ovftool_hash="$(nix-hash --type sha256 --base32 .)"
--    if [ "$ovftool_hash" != "$postUnpackHash" ]; then
--      echo "Expected hash: $postUnpackHash" >&2
--      echo "Actual hash:   $ovftool_hash" >&2
--      echo "Could not verify post-unpack hash!" >&2
--      exit 1
--    fi
+-  postPatch = ''
+-    patchShebangs .
+-    sed -i -e 's/legacy//g' lwupgrade/MakeKitBuild # disable /opt/ symlinks
+-    sed -i -e 's/tdb.h//g' samba-interop/MakeKitBuild #include <tdb.h> fails but it won't affect the build
 -  '';
--
--  # Expects a directory named 'ovftool' containing the ovftool install.
--  # Based on https://aur.archlinux.org/packages/vmware-ovftool/
--  # with the addition of a libexec directory and a Nix-style binary wrapper.
+-  preConfigure = ''
+-    mkdir release
+-    cd release
+-    if [ $CC = gcc ]; then
+-            NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -Wno-error=format-overflow -Wno-error=address-of-packed-member"
+-    fi
+-    NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getDev libxml2}/include/libxml2 -Wno-error=array-bounds -Wno-error=pointer-sign -Wno-error=deprecated-declarations -Wno-error=unused-variable"
+-  '';
+-  configureScript = "../configure";
+-  configureFlags = [
+-    "CFLAGS=-O"
+-    "--docdir=${placeholder "prefix"}/share/doc"
+-    "--mandir=${placeholder "prefix"}/share/doc/man"
+-    "--datadir=${placeholder "prefix"}/share"
+-    "--lw-initdir=${placeholder "prefix"}/etc/init.d"
+-    "--selinux=no" # NixOS does not support SELinux
+-    "--build-isas=x86_64" # [lwbase] endianness (host/x86_32): [lwbase] ERROR: could not determine endianness
+-    "--fail-on-warn=no"
+-    # "--debug=yes"
+-  ]; # ^ See https://github.com/BeyondTrust/pbis-open/issues/124
+-  configureFlagsArray = [ "--lw-bundled-libs=linenoise-mob tomlc99 opensoap krb5 cyrus-sasl curl openldap ${ if libuuid == null then "libuuid" else "" }" ];
+-  # ^ it depends on old krb5 version 1.9 (issue #228)
+-  # linenoise-mod, tomlc99, opensoap is not in nixpkgs.
+-  # krb5 must be old one, and cyrus-sasl and openldap have dependency to newer libkrb5 that cause runtime error
+-  enableParallelBuilding = true;
+-  makeFlags = "SHELL=";
+-  hardeningDisable = [ "format" ]; # -Werror=format-security
 -  installPhase = ''
--    runHook preInstall
--
--    if [ -d ovftool ]; then
--      # Ensure we're in the staging directory
--      cd ovftool
--    fi
--
--    # libraries
--    install -m 755 -d "$out/lib/$pname"
--
--    # These all appear to be VMWare proprietary except for libgoogleurl.
--    # The rest of the libraries that the installer extracts are omitted here,
--    # and provided in buildInputs.
--    #
--    # FIXME: can we replace libgoogleurl? Possibly from Chromium?
--    #
--    install -m 644 -t "$out/lib/$pname" \
--      libgoogleurl.so.59 \
--      libssoclient.so \
--      libvim-types.so libvmacore.so libvmomi.so
--
--    # ovftool specifically wants 1.0.2 but our libcrypto is named 1.0.0
--    ln -s "${openssl_1_0_2.out}/lib/libcrypto.so" \
--      "$out/lib/$pname/libcrypto.so.1.0.2"
--    ln -s "${openssl_1_0_2.out}/lib/libssl.so" \
--      "$out/lib/$pname/libssl.so.1.0.2"
--
--    # libexec
--    install -m 755 -d "$out/libexec/$pname"
--    install -m 755 -t "$out/libexec/$pname" ovftool.bin
--    install -m 644 -t "$out/libexec/$pname" icudt44l.dat
--
--    # libexec resources
--    for subdir in "certs" "env" "env/en" "schemas/DMTF" "schemas/vmware"; do
--      install -m 755 -d "$out/libexec/$pname/$subdir"
--      install -m 644 -t "$out/libexec/$pname/$subdir" "$subdir"/*.*
--    done
--
--    # EULA/OSS files
--    install -m 755 -d "$out/share/licenses/$pname"
--    install -m 644 -t "$out/share/licenses/$pname" \
--      "vmware.eula" "vmware-eula.rtf" "open_source_licenses.txt"
--
--    # documentation files
--    install -m 755 -d "$out/share/doc/$pname"
--    install -m 644 -t "$out/share/doc/$pname" "README.txt"
--
--    # binary wrapper; note that LC_CTYPE is defaulted to en_US.UTF-8 by
--    # VMWare's wrapper script. We use C.UTF-8 instead.
--    install -m 755 -d "$out/bin"
--    makeWrapper "$out/libexec/$pname/ovftool.bin" "$out/bin/ovftool" \
--      --set-default LC_CTYPE C.UTF-8 \
--      --prefix LD_LIBRARY_PATH : "$out/lib"
--
--    runHook postInstall
+-    mkdir $sys
+-    mv stage/{lib,var} $sys
+-    mv stage$out $out
 -  '';
--
--  preFixup = ''
--    addAutoPatchelfSearchPath "$out/lib"
--  '';
--
--  dontBuild = true;
--  dontPatch = true;
--  dontConfigure = true;
+-  outputs = [ "out" "sys" ];
 -
 -  meta = with lib; {
--    description = "VMWare tools for working with OVF, OVA, and VMX images";
--    license = licenses.unfree;
--    maintainers = with maintainers; [ numinit ];
--    platforms = builtins.attrNames ovftoolSystems;
+-    description = "BeyondTrust AD Bridge Open simplifies the process of joining non-Microsoft hosts to Active Directory domains";
+-    homepage = "https://github.com/BeyondTrust/pbis-open";
+-    license = with licenses; [ gpl2 lgpl21 ];
+-    platforms = [ "x86_64-linux" ];
 -  };
 -}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 78067c42334b..191344cbd989 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -848,10 +848,11 @@ mapAliases ({
+   parquet-cpp = throw "'parquet-cpp' has been renamed to/replaced by 'arrow-cpp'"; # Converted to throw 2022-02-22
+   patchmatrix = throw "'patchmatrix' has been renamed to/replaced by 'open-music-kontrollers.patchmatrix'"; # Added 2022-03-09
+   pass-otp = throw "'pass-otp' has been renamed to/replaced by 'pass.withExtensions'"; # Converted to throw 2022-02-22
+-  pdfmod = throw "pdfmod has been removed"; # Added 2022-01-15
+-  pdfread = throw "pdfread has been remove because it is unmaintained for years and the sources are no longer available"; # Added 2021-07-22
++  pbis-open = throw "pbis-open has been removed, because it is no longer maintained upstream"; # added 2021-12-15
+   pdf-redact-tools = throw "pdf-redact-tools has been removed from nixpkgs because the upstream has abandoned the project"; # Added 2022-01-01
+   pdf2htmlEx = throw "pdf2htmlEx has been removed from nixpkgs, as it was unmaintained"; # Added 2020-11-03
++  pdfmod = throw "pdfmod has been removed"; # Added 2022-01-15
++  pdfread = throw "pdfread has been remove because it is unmaintained for years and the sources are no longer available"; # Added 2021-07-22
+   perlXMLParser = throw "'perlXMLParser' has been renamed to/replaced by 'perlPackages.XMLParser'"; # Converted to throw 2022-02-22
+   perlArchiveCpio = throw "'perlArchiveCpio' has been renamed to/replaced by 'perlPackages.ArchiveCpio'"; # Converted to throw 2022-02-22
+   pgadmin = pgadmin4;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 042fa0dff1a1..042bfc4a6d76 100644
+index 042bfc4a6d76..0cf4ba89639b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8779,8 +8779,6 @@ with pkgs;
+@@ -27940,8 +27940,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) IOKit;
+   };
  
-   otpw = callPackage ../os-specific/linux/otpw { };
- 
--  ovftool = callPackage ../tools/virtualization/ovftool { };
+-  pbis-open = callPackage ../tools/security/pbis { };
 -
-   overcommit = callPackage ../development/tools/overcommit { };
+   pcmanfm = callPackage ../applications/misc/pcmanfm { };
  
-   overmind = callPackage ../applications/misc/overmind { };
+   pcmanfm-qt = lxqt.pcmanfm-qt;
