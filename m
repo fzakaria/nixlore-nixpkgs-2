@@ -1,20 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireplumber: init, add NixOS module
-Date: Wed, 15 Dec 2021 16:50:27 +0000
-Message-ID: <150548.rc769808741@nixpkgs.nixlore.dev>
-In-Reply-To: <150548.rc769781718@nixpkgs.nixlore.dev>
-References: <150548@nixpkgs.nixlore.dev> <150548.rc769781718@nixpkgs.nixlore.dev>
+Subject: Re: Audacious
+Date: Wed, 15 Dec 2021 17:11:16 +0000
+Message-ID: <150439.c994992860@nixpkgs.nixlore.dev>
+In-Reply-To: <150439@nixpkgs.nixlore.dev>
+References: <150439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150548#discussion_r769808741
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150439#issuecomment-994992860
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
-> @@ -0,0 +1,66 @@
-> +{
-> +  lib, stdenv, fetchFromGitLab,
-
-Seems to be all over the place, but it makes sense. Added some newlines.
+If you want, you can still leave this open just in case someone gets interested in building it. I mean, it will be just an extra alternative to Audacity on Nixpkgs, so it wouldn't hurt to have this :).
