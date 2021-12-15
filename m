@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_3_0: 3.0.0 -> 3.0.1
-Date: Wed, 15 Dec 2021 09:58:36 +0000
-Message-ID: <150817.c994603806@nixpkgs.nixlore.dev>
-In-Reply-To: <150817@nixpkgs.nixlore.dev>
-References: <150817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] log4j-vuln-scanner: 0.6 -> 0.7.1
+Date: Wed, 15 Dec 2021 10:00:59 +0000
+Message-ID: <150810.merged.1639562459@nixpkgs.nixlore.dev>
+In-Reply-To: <150810@nixpkgs.nixlore.dev>
+References: <150810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150817#issuecomment-994603806
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150810
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofBorg test nginx nginx-variants
+Merged into master as 5fef1e5bfe1ecdeff70d02d36a2a46cc99af7820.
