@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aaronchall" <aaronchall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xxh: init at 0.8.8
-Date: Wed, 15 Dec 2021 14:50:50 +0000
-Message-ID: <147189.c994864725@nixpkgs.nixlore.dev>
-In-Reply-To: <147189@nixpkgs.nixlore.dev>
-References: <147189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmware-horizon-client: enable audio redirection
+Date: Wed, 15 Dec 2021 19:19:35 +0000
+Message-ID: <147193.c995113487@nixpkgs.nixlore.dev>
+In-Reply-To: <147193@nixpkgs.nixlore.dev>
+References: <147193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147189#issuecomment-994864725
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147193#issuecomment-995113487
+X-GitHub-Login: aaronchall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've been looking at how to enable my microphone to connect to my remote desktop myself on weekends, wondering if there's some kind of config change I needed to do on my own machine or if this was something that required revision in nixpkgs.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/661
+I got to page 9 of https://www.vmware.com/pdf/horizon-view/horizon-view-client-linux-document.pdf where I see that certain .so files are required as well as Video4Linux2 and libv4l - and I'm not entirely sure how to detect if those libs are there or not. I decided to open a ticket but it looks like this is attempting to get there, so I'm looking for the next issue on this. Thank you buckley310 for your contributions here.
+
+(or see here: 
+https://docs.vmware.com/en/VMware-Horizon-Client-for-Linux/2111/horizon-client-linux-installation/GUID-0F38262E-9265-4273-9641-206FAF401CA4.html )
