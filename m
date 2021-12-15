@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gqrx:_2.14.6_=E2=86=92_2.15?=
-Date: Wed, 15 Dec 2021 21:45:28 +0000
-Message-ID: <150894.merged.1639604728@nixpkgs.nixlore.dev>
-In-Reply-To: <150894@nixpkgs.nixlore.dev>
-References: <150894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.{github,nix-thunk}: Fix
+Date: Wed, 15 Dec 2021 21:45:29 +0000
+Message-ID: <150635.c995238067@nixpkgs.nixlore.dev>
+In-Reply-To: <150635@nixpkgs.nixlore.dev>
+References: <150635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150894
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150635#issuecomment-995238067
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01d5310c192e32d3b9244f9d69873f78d7f16780.
+How should I backport this to 21.11? I cherry-picked the first commit and went to regenerate, but some other things got downgraded. I guess the 21.11 packages are out of sync with the yaml :/
