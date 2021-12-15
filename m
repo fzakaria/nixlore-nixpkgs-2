@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault{,bin}: 1.8.4 -> 1.9.0
-Date: Wed, 15 Dec 2021 09:33:53 +0000
-Message-ID: <147588.c994573610@nixpkgs.nixlore.dev>
-In-Reply-To: <147588@nixpkgs.nixlore.dev>
-References: <147588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postman: 9.1.4 -> 9.2.0
+Date: Wed, 15 Dec 2021 14:19:07 +0000
+Message-ID: <147845.c994834635@nixpkgs.nixlore.dev>
+In-Reply-To: <147845@nixpkgs.nixlore.dev>
+References: <147845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147588#issuecomment-994573610
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147845#issuecomment-994834635
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #150813 for `release-21.11`.
+#149518 supersedes this .
