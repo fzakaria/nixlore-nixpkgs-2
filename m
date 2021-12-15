@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleirc, nixos/teleirc: init
-Date: Wed, 15 Dec 2021 08:01:18 +0000
-Message-ID: <150771.c994469039@nixpkgs.nixlore.dev>
-In-Reply-To: <150771@nixpkgs.nixlore.dev>
-References: <150771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fortune: 3.6.1 -> 3.8.0
+Date: Wed, 15 Dec 2021 08:02:50 +0000
+Message-ID: <150785.merged.1639555370@nixpkgs.nixlore.dev>
+In-Reply-To: <150785@nixpkgs.nixlore.dev>
+References: <150785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150771#issuecomment-994469039
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150785
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to backport this too. Should I move the release note item in 2111 even in this pr or only in the backport pr?
+Merged into master as 362334ad63dd9111131cd992965594683cb2eb44.
