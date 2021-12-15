@@ -1,37 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogox" <diogox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.ipympl: 0.8.2 -> 0.8.4
-Date: Wed, 15 Dec 2021 21:36:03 +0000
-Message-ID: <150895.patch.7c7239ec9f58@nixpkgs.nixlore.dev>
-In-Reply-To: <150895@nixpkgs.nixlore.dev>
-References: <150895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains.goland: Fix debugging
+Date: Wed, 15 Dec 2021 21:36:35 +0000
+Message-ID: <150896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150895/commits/7c7239ec9f584cbcefdff5ff11889fac16322e4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150896
+X-GitHub-Login: diogox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ipympl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/ipympl/default.nix b/pkgs/development/python-modules/ipympl/default.nix
-index ff4880e49f9e..f04b876f0487 100644
---- a/pkgs/development/python-modules/ipympl/default.nix
-+++ b/pkgs/development/python-modules/ipympl/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "ipympl";
--  version = "0.8.2";
-+  version = "0.8.4";
-   format = "wheel";
- 
-   src = fetchPypi {
-     inherit pname version format;
--    sha256 = "0509gzm5557lyxx8k3qqgp14ifnmfx796cfc8f592mv97pxkyibl";
-+    sha256 = "2f955c1c04d8e6df883d57866450657040bfc568edeabcace801cbdbaf4d0295";
-   };
- 
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+For context, Goland's Debugger - delve - needs these lines to compile properly. They are present in the [delve](https://github.com/NixOS/nixpkgs/blob/09143f27a40096c82af5525cb79368b428787c94/pkgs/development/tools/delve/default.nix#L23) file in nixpkgs, but Goland seems to use a different one, hence why debugging fails.
+
+I was not able to test this locally. I don't know how to do it without importing from nixpkgs, and I don't have a lot of time to figure it out. If someone can test this, I would really appreciate it :pray:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150896
+base-commit: 4f742d3e82521133762ffd6ba990e6e9b4a3e0c0
