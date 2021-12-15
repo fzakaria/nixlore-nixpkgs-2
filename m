@@ -1,94 +1,53 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pgadmin: can't install, depends on outdated openssl version
-Date: Wed, 15 Dec 2021 13:38:34 +0000
-Message-ID: <150842@nixpkgs.nixlore.dev>
+Subject: youtube-dl: some YouTube videos fail w/ `AttributeError: 'NoneType' object has no attribute 'group'`
+Date: Wed, 15 Dec 2021 13:40:20 +0000
+Message-ID: <150843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150842
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150843
+X-GitHub-Login: YoshiRulz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-pgadmin is refusing to install on my NixOS 21.11 system due to dependency on ‘openssl-1.0.2u’ which is outdated and insecure.
+Attempting to download seemingly any video with music fails with `AttributeError: 'NoneType' object has no attribute 'group'`. This is probably caused by YouTube changing the pages it serves; I checked my shell history and videos which were playable yesterday are now broken.
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. Run `nix-shell -p pgadmin`
+1. `nix-env -f https://github.com/NixOS/nixpkgs/archive/nixos-21.11.tar.gz -iA youtube-dl`
+2. `youtube-dl https://www.youtube.com/watch?v=mgsayvglv5o`
 
-Error message
-```
-error: Package ‘openssl-1.0.2u’ in /nix/store/ypcjvz8scljnkk1h0lvrfgmyj22mcvd8-nixos-21.11.334139.1bd4bbd49be/nixos/pkgs/development/libraries/openssl/default.nix:171 is marked as insecure, refusing to evaluate.
+Examples of videos which cause the error: mgsayvglv5o EFEmTsfFL5A
+Example of a working video: WLIfbiTUMiU
 
-
-Known issues:
- - Support for OpenSSL 1.0.2 ended with 2019.
-
-You can install it anyway by allowing this package, using the
-following methods:
-
-a) To temporarily allow all insecure packages, you can use an environment
-   variable for a single invocation of the nix tools:
-
-     $ export NIXPKGS_ALLOW_INSECURE=1
-
-b) for `nixos-rebuild` you can add ‘openssl-1.0.2u’ to
-   `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-   like so:
-
-     {
-       nixpkgs.config.permittedInsecurePackages = [
-         "openssl-1.0.2u"
-       ];
-     }
-
-c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-   ‘openssl-1.0.2u’ to `permittedInsecurePackages` in
-   ~/.config/nixpkgs/config.nix, like so:
-
-     {
-       permittedInsecurePackages = [
-         "openssl-1.0.2u"
-       ];
-     }
-
-
-(use '--show-trace' to show detailed location information)
-
-```
 ### Expected behavior
-I expect software to be installed in my nix-shell environment using secure and up-to-date openssl version.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
+Video downloads in best format (w/o flags) / a list of formats is printed (w/ `-F`).
 
 ### Notify maintainers
+@bluescreen303 @phreedom @AndersonTorres @fpletz @ma27
 
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-
  - system: `"x86_64-linux"`
- - host os: `Linux 5.10.81, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
+ - host os: `Linux 5.12.0-1-MANJARO, Manjaro Linux, noversion`
+ - multi-user?: `no`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.334139.1bd4bbd49be, nixos-hardware"`
- - channels(imincik): `"home-manager-21.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ - version: `nix-env (Nix) 2.4`
+ - channels(yoshi): `"nixpkgs-21.11.333823.96b4157790f"`
+ - nixpkgs: `/home/yoshi/.nix-defexpr/channels/nixpkgs`
 ```
+
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
-attribute:
+attribute: youtube-dl
 # a list of nixos modules affected by the problem
 module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/150842
+GitHub: https://github.com/NixOS/nixpkgs/issues/150843
