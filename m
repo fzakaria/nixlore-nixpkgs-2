@@ -1,54 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.readme_renderer: 30.0 -> 32.0
-Date: Wed, 15 Dec 2021 08:08:33 +0000
-Message-ID: <150804.patch.b681bf22a035@nixpkgs.nixlore.dev>
-In-Reply-To: <150804@nixpkgs.nixlore.dev>
-References: <150804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php fileinfo extension: avoid tests on aarch64-linux
+Date: Wed, 15 Dec 2021 08:29:58 +0000
+Message-ID: <150805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150804/commits/b681bf22a035a1818f1cd396ec03788e610824fc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150805
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/readme_renderer/default.nix    | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+We ran into this broken test quite often on Hydra, e.g.
+https://hydra.nixos.org/job/nixpkgs/trunk/php.aarch64-linux
+https://hydra.nixos.org/job/nixos/release-21.05-aarch64/nixpkgs.php.aarch64-linux
+and it can end up blocking even the `nixos-21.11` channel.
 
-diff --git a/pkgs/development/python-modules/readme_renderer/default.nix b/pkgs/development/python-modules/readme_renderer/default.nix
-index 43d1494a58b0..ee2599a8fb75 100644
---- a/pkgs/development/python-modules/readme_renderer/default.nix
-+++ b/pkgs/development/python-modules/readme_renderer/default.nix
-@@ -12,13 +12,16 @@
- }:
- 
- buildPythonPackage rec {
--  pname = "readme_renderer";
--  version = "30.0";
-+  pname = "readme-renderer";
-+  version = "32.0";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-gplwDXqRDDBAcqdgHq+tpnEqWwEaIBOUF+Gx6fBGRdg=";
-+    pname = "readme_renderer";
-+    inherit version;
-+    sha256 = "sha256-tRK+r6Z5gmDH1a8+Gx8Jfli/zZpXXafE3dXgN0kKW4U=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -34,7 +37,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "readme_renderer" ];
-+  pythonImportsCheck = [
-+    "readme_renderer"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library for rendering readme descriptions";
+###### Motivation for this change
+#150532
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150805
+base-commit: 362334ad63dd9111131cd992965594683cb2eb44
