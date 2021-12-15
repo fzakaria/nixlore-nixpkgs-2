@@ -1,15 +1,19 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gojsontoyaml: unstable-2020-12-16 -> 0.1.0
-Date: Wed, 15 Dec 2021 15:01:49 +0000
-Message-ID: <150854.merged.1639580509@nixpkgs.nixlore.dev>
-In-Reply-To: <150854@nixpkgs.nixlore.dev>
-References: <150854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rancher-cli: 2.4.13 -> 2.6.0
+Date: Wed, 15 Dec 2021 15:02:14 +0000
+Message-ID: <150853.c994877261@nixpkgs.nixlore.dev>
+In-Reply-To: <150853@nixpkgs.nixlore.dev>
+References: <150853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150853#issuecomment-994877261
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb501de310080320e11246ca26fd437dd7b11362.
+Result of `nixpkgs-review pr 150853` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rancher
