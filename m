@@ -1,19 +1,24 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins: remove ensime-vim (404)
-Date: Wed, 15 Dec 2021 18:47:33 +0000
-Message-ID: <150823.c995072778@nixpkgs.nixlore.dev>
-In-Reply-To: <150823@nixpkgs.nixlore.dev>
-References: <150823@nixpkgs.nixlore.dev>
+Subject: Appflowy
+Date: Wed, 15 Dec 2021 18:47:35 +0000
+Message-ID: <150877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150823#issuecomment-995072778
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150877
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 150823` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 1 package failed to build:
-> 84 packages built:
+**Appflowy**
+_AppFlowy is an open-source alternative to Notion (a note-taking app)_
 
-Works fine for me on x86_64-linux and x86_64-darwin
+**Metadata**
+
+* homepage URL: https://www.appflowy.io/
+* source URL: https://github.com/AppFlowy-IO/appflowy
+* license:  AGPL-3.0
+* platforms: linux (x86 et aarch64), darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/150877
