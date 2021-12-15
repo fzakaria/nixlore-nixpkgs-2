@@ -1,17 +1,17 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: 0.10.1 -> 0.11.0
-Date: Tue, 14 Dec 2021 21:59:17 +0000
-Message-ID: <147624.c994081200@nixpkgs.nixlore.dev>
-In-Reply-To: <147624@nixpkgs.nixlore.dev>
-References: <147624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: bootstrap riscv64 (Step 2)
+Date: Wed, 15 Dec 2021 08:44:37 +0000
+Message-ID: <147942.c994502897@nixpkgs.nixlore.dev>
+In-Reply-To: <147942@nixpkgs.nixlore.dev>
+References: <147942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147624#issuecomment-994081200
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147942#issuecomment-994502897
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do we get this into nixos-21.11? It fixes a few rather annoying issues including [pytest not working when run from xonsh](https://github.com/xonsh/xonsh/issues/4592).
+@lovesegfault: so can you upload these two files?  I think the PR text describes this well.
 
-Edit: Nevermind, I found: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
+(Perhaps you thought I was just confirming the ability to do so.)
