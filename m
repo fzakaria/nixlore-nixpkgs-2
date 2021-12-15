@@ -1,41 +1,44 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-dock: unstable-2021-11-08 -> unstable-2021-12-08
-Date: Wed, 15 Dec 2021 01:48:53 +0000
-Message-ID: <150792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-dock: unstable-2021-11-08 -> unstable-2021-12-08
+Date: Wed, 15 Dec 2021 01:48:54 +0000
+Message-ID: <150792.patch.29a064842df5@nixpkgs.nixlore.dev>
+In-Reply-To: <150792@nixpkgs.nixlore.dev>
+References: <150792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150792/commits/29a064842df5f4ff5ff9df4e1b7c939b0a5e23cd
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Part of Pantheon 6.1 Jólnir updates (previous one at #150627).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/150792
-base-commit: b650f134be7ac6d7ae6ece3955af6913208d06d1
+ .../desktops/pantheon/apps/elementary-dock/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
+index f23120c0b6dd..5aa61062a8f6 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
+@@ -28,17 +28,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-dock";
+-  version = "unstable-2021-11-08";
++  version = "unstable-2021-12-08";
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  repoName = "dock";
+-
+   src = fetchFromGitHub {
+     owner = "elementary";
+-    repo = repoName;
+-    rev = "51e8d3ddfbed0dfce3158d80f997ab183e92567b";
+-    sha256 = "sha256-w6HGxEAXNod/uMEEfSz9nRNTRrCbcEqJCP9EFkVbX1U=";
++    repo = "dock";
++    rev = "5e4b5ba2eec3b522e107ad834a59c0f1271d4699";
++    sha256 = "sha256-/Ul21t9VFxhmlQbfx4eY86UKU33hiRfXF9OPHBzPe5o=";
+   };
+ 
+   nativeBuildInputs = [
