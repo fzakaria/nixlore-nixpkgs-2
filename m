@@ -1,15 +1,17 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses: 2021-09 -> 2021-12
-Date: Wed, 15 Dec 2021 13:53:56 +0000
-Message-ID: <150757.c994812790@nixpkgs.nixlore.dev>
-In-Reply-To: <150757@nixpkgs.nixlore.dev>
-References: <150757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.blspy: 1.0.6 -> 1.0.8
+Date: Wed, 15 Dec 2021 13:55:46 +0000
+Message-ID: <150789.r832848864@nixpkgs.nixlore.dev>
+In-Reply-To: <150789@nixpkgs.nixlore.dev>
+References: <150789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150757#issuecomment-994812790
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150789#pullrequestreview-832848864
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bugs.eclipse.org/bugs/show_bug.cgi?id=577718 is the upstream bug for the bad data in `.eclipseproduct`, FWIW.
+Approved.
+
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
