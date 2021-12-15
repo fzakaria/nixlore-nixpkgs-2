@@ -1,105 +1,19 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Finally handle wrappers correctly to make them invisible to applications
-Date: Wed, 15 Dec 2021 12:58:54 +0000
-Message-ID: <150841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: skip performance sensitive tests
+Date: Wed, 15 Dec 2021 13:03:15 +0000
+Message-ID: <150770.c994771069@nixpkgs.nixlore.dev>
+In-Reply-To: <150770@nixpkgs.nixlore.dev>
+References: <150770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150841
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150770#issuecomment-994771069
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the problem
+5 packages marked as broken and skipped:
+hhvm libsForQt512.kcachegrind libsForQt514.kcachegrind php80Extensions.apcu_bc php80Extensions.php_excel
 
-In Nix, wrappers are required to properly configure paths and can cause dirty issues https://github.com/NixOS/nixpkgs/issues/60260. In this thread, I focus on one issue of wrappers.
-
-So far, wrapping is done using `exec -a "$0" application-unwrapped`. When wrapping an executable (i.e. not a script), I think it works nicely as the program cannot really detect that it is inside a wrapper (if the `-a` is forgotten, it can indeed cause troubles as I just experimented it https://github.com/NixOS/nixpkgs/issues/60260). However, for scripts the `$0` variable is not propagated (this seems to be a quite fundamental issue due to the fact that the interpreter of the scripts does not care about `$0`): as a consequence, the program thinks that it's name is `program-unwrapped`. Most of the time it is not a great problem (except that help page may sounds funny with unwrapped paths), but sometimes it can cause more troubles. This is the case notably when the program tries to use `$0` to start a new instance of himself (at runtime, or to respawn later, why not in a cron or as a new application...). This is done in carla https://github.com/NixOS/nixpkgs/issues/117781 but also in chromium https://github.com/NixOS/nixpkgs/issues/150826 (chromium is a binary, so it's not too much of an issue...) or in Awesome window manager https://github.com/NixOS/nixpkgs/issues/60229. It requires additional patches, from inside Nixpkgs that may be hard to maintain later and cause additional debugging time from the maintainer.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-Create a file `myscript.sh`:
-```
-#!/usr/bin/env bash
-echo "My name is $0, and MYENV is $MYENV"
-```
-the file `derivation.nix`:
-```
-{ stdenv, makeWrapper }:
-stdenv.mkDerivation rec {
-  name = "-${version}";
-  version = "";
-
-  src = ./.;
-
-  nativeBuildInputs = [ makeWrapper ];
-
-  installPhase = ''
-    mkdir -p $out/bin
-    cp myscript.sh $out/bin
-    chmod +x $out/bin/myscript.sh
-    patchShebangs $out/bin/myscript.sh
-    wrapProgram $out/bin/myscript.sh --set MYENV "WIN :)"
-  '';
-}
-```
-the file `default.nix`:
-```
-{ pkgs ? import <nixpkgs> {} }:
-pkgs.callPackage ./derivation.nix {}
-```
-and run:
-```
-$ nix-build
-$ ./result/bin/myscript.sh 
-My name is /nix/store/yc5nf2cdbjzn35n6vqlsmbbi0f5vhymf--/bin/.myscript.sh-wrapped, and MYENV is WIN :)
-```
-### Expected behavior
-
-I'd expect to see:
-```
-My name is ./result/myscript.sh, and MYENV is WIN :)
-```
-### Proposed solution
-
-A solution would be not to add a wrapper replacing the script, but to put the wrapper code directly in the interpreter of the script as I proposed it [here](https://github.com/NixOS/nixpkgs/issues/60260#issuecomment-810944154):
-```
-{ stdenv, runtimeShell, makeWrapper, writeShellScriptBin }:
-let
-  # TODO: A maybe cleaner solution would be directly copy the first line of the file, remove the #! and take it as interpreter.
-  # In case a patchshebang is required, we can maybe do the patchshebang before the wrapping so that the new interpreter.
-  # directly takes the appropriate patchshebang.
-  # For this example we know we are running a bash shell, so we just use runtimeShell directly.
-  # (for python scripts, replace runtimeShell with something like ${python3}/bin/python3 instead)
-  myWrapper = writeShellScriptBin "myWrapper" ''
-    # Setup environment variables...
-    export MYENV="WIN :-)"
-    # Call the original wrapper, and forward all arguments.
-    exec ${runtimeShell} "$@"
-  '';
-in
-stdenv.mkDerivation rec {
-  name = "-${version}";
-  version = "";
-
-  src = ./.;
-
-  nativeBuildInputs = [ makeWrapper ];
-
-  installPhase = ''
-    mkdir -p $out/bin
-    cp myscript.sh $out/bin
-    chmod +x $out/bin/myscript.sh
-    # TODO: find a more elegant solution to replace the shebang. (see discussion above comment)
-    substituteInPlace $out/bin/myscript.sh --replace '#!/usr/bin/env bash' '#!${myWrapper}/bin/myWrapper'
-  '';
-}
-```
-Result:
-```
-My name is ./result/myscript.sh, and MYENV is WIN :-)
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/150841
+216 packages built:
+adminer php arcanist bookstack drush easyeffects engelsystem icingaweb2 libsForQt5.kcachegrind lsp-plugins matomo matomo-beta nagios nextcloud-news-updater phoronix-test-suite php74 php74Extensions.amqp php74Extensions.apcu php74Extensions.apcu_bc php74Extensions.ast php74Extensions.bcmath php74Extensions.bz2 php74Extensions.calendar php74Extensions.couchbase php74Extensions.ctype php74Extensions.curl php74Extensions.dba php74Extensions.dom php74Extensions.enchant php74Extensions.event php74Extensions.exif php74Extensions.ffi php74Extensions.fileinfo php74Extensions.filter php74Extensions.ftp php74Extensions.gd php74Extensions.gettext php74Extensions.gmp php74Extensions.gnupg php74Extensions.iconv php74Extensions.igbinary php74Extensions.imagick php74Extensions.imap php74Extensions.intl php74Extensions.json php74Extensions.ldap php74Extensions.mailparse php74Extensions.maxminddb php74Extensions.mbstring php74Extensions.memcached php74Extensions.mongodb php74Extensions.mysqli php74Extensions.mysqlnd php74Extensions.oci8 php74Extensions.opcache php74Extensions.openssl php74Extensions.pcntl php74Extensions.pcov php74Extensions.pdlib php74Extensions.pdo php74Extensions.pdo_dblib php74Extensions.pdo_mysql php74Extensions.pdo_oci php74Extensions.pdo_odbc php74Extensions.pdo_pgsql php74Extensions.pdo_sqlite php74Extensions.pdo_sqlsrv php74Extensions.pgsql php74Extensions.php_excel php74Extensions.pinba php74Extensions.posix php74Extensions.protobuf php74Extensions.pspell php74Extensions.rdkafka php74Extensions.readline php74Extensions.redis php74Extensions.session php74Extensions.shmop php74Extensions.simplexml php74Extensions.smbclient php74Extensions.snmp php74Extensions.snuffleupagus php74Extensions.soap php74Extensions.sockets php74Extensions.sodium php74Extensions.sqlite3 php74Extensions.sqlsrv php74Extensions.swoole php74Extensions.sysvmsg php74Extensions.sysvsem php74Extensions.sysvshm php74Extensions.tidy php74Extensions.tokenizer php74Extensions.xdebug php74Extensions.xml php74Extensions.xmlreader php74Extensions.xmlrpc php74Extensions.xmlwriter php74Extensions.xsl php74Extensions.yaml php74Extensions.zend_test php74Extensions.zip php74Extensions.zlib php74Packages.box php74Packages.composer php74Packages.deployer php74Packages.php-cs-fixer php74Packages.php-parallel-lint php74Packages.phpcbf php74Packages.phpcs php74Packages.phpmd php74Packages.phpstan php74Packages.psalm php74Packages.psysh php80Extensions.amqp php80Extensions.apcu php80Extensions.ast php80Extensions.bcmath php80Extensions.bz2 php80Extensions.calendar php80Extensions.couchbase php80Extensions.ctype php80Extensions.curl php80Extensions.dba php80Extensions.dom php80Extensions.enchant php80Extensions.event php80Extensions.exif php80Extensions.ffi php80Extensions.fileinfo php80Extensions.filter php80Extensions.ftp php80Extensions.gd php80Extensions.gettext php80Extensions.gmp php80Extensions.gnupg php80Extensions.iconv php80Extensions.igbinary php80Extensions.imagick php80Extensions.imap php80Extensions.intl php80Extensions.ldap php80Extensions.mailparse php80Extensions.maxminddb php80Extensions.mbstring php80Extensions.memcached php80Extensions.mongodb php80Extensions.mysqli php80Extensions.mysqlnd php80Extensions.oci8 php80Extensions.opcache php80Extensions.openssl php80Extensions.pcntl php80Extensions.pcov php80Extensions.pdlib php80Extensions.pdo php80Extensions.pdo_dblib php80Extensions.pdo_mysql php80Extensions.pdo_oci php80Extensions.pdo_odbc php80Extensions.pdo_pgsql php80Extensions.pdo_sqlite php80Extensions.pdo_sqlsrv php80Extensions.pgsql php80Extensions.pinba php80Extensions.posix php80Extensions.protobuf php80Extensions.pspell php80Extensions.rdkafka php80Extensions.readline php80Extensions.redis php80Extensions.session php80Extensions.shmop php80Extensions.simplexml php80Extensions.smbclient php80Extensions.snmp php80Extensions.snuffleupagus php80Extensions.soap php80Extensions.sockets php80Extensions.sodium php80Extensions.sqlite3 php80Extensions.sqlsrv php80Extensions.swoole php80Extensions.sysvmsg php80Extensions.sysvsem php80Extensions.sysvshm php80Extensions.tidy php80Extensions.tokenizer php80Extensions.xdebug php80Extensions.xml php80Extensions.xmlreader php80Extensions.xmlwriter php80Extensions.xsl php80Extensions.yaml php80Extensions.zend_test php80Extensions.zip php80Extensions.zlib php80Packages.box php80Packages.composer php80Packages.deployer php80Packages.php-cs-fixer php80Packages.php-parallel-lint php80Packages.phpcbf php80Packages.phpcs php80Packages.phpmd php80Packages.phpstan php80Packages.psalm php80Packages.psysh pulseeffects-legacy qcachegrind rss-bridge-cli tests.php.overrideAttrs-preserves-enabled-extensions tests.php.withExtensions-enables-previously-disabled-extensions unit wp-cli yle-dl
