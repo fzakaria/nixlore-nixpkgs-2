@@ -1,27 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghdorker: init at 0.3.2
-Date: Wed, 15 Dec 2021 11:41:45 +0000
-Message-ID: <150277.rc769547685@nixpkgs.nixlore.dev>
-In-Reply-To: <150277.rc767182645@nixpkgs.nixlore.dev>
-References: <150277@nixpkgs.nixlore.dev> <150277.rc767182645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.7.9 -> 1.7.10
+Date: Wed, 15 Dec 2021 13:04:05 +0000
+Message-ID: <150385.c994771678@nixpkgs.nixlore.dev>
+In-Reply-To: <150385@nixpkgs.nixlore.dev>
+References: <150385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150277#discussion_r769547685
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150385#issuecomment-994771678
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghdorker/default.nix b/pkgs/tools/security/ghdorker/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  format = "setuptools";
-> +
-> +  src = python3.pkgs.fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-wF4QoXxH55SpdYgKLHf4sCwUk1rkCpSdnIX5FvFi/BU=";
-> +  };
-> +
-> +
+Result of nixpkgs-review pr 150385
 
-Thanks, removed.
+  1 package built:
+- tdlib
