@@ -1,17 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] python38Packages.cpyparsing: 2.4.7.1.0.0 -> 2.4.7.1.1.0
-Date: Wed, 15 Dec 2021 06:03:14 +0000
-Message-ID: <150781.r832331677@nixpkgs.nixlore.dev>
-In-Reply-To: <150781@nixpkgs.nixlore.dev>
-References: <150781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.{github,nix-thunk}: Fix
+Date: Wed, 15 Dec 2021 06:34:36 +0000
+Message-ID: <150635.c994368976@nixpkgs.nixlore.dev>
+In-Reply-To: <150635@nixpkgs.nixlore.dev>
+References: <150635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150781#pullrequestreview-832331677
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150635#issuecomment-994368976
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This should go to haskell-updates
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+hackage-packages.nix can be regenerated with `./maintainers/scripts/haskell/regenerate-hackage-packages.sh --do-commit`
+
+Thanks!
