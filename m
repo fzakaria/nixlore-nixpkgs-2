@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.32.115 -> 1.33.106
-Date: Wed, 15 Dec 2021 07:51:31 +0000
-Message-ID: <150797.merged.1639554691@nixpkgs.nixlore.dev>
-In-Reply-To: <150797@nixpkgs.nixlore.dev>
-References: <150797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] log4j-detect: init at unstable-2021-12-14
+Date: Wed, 15 Dec 2021 07:53:25 +0000
+Message-ID: <150759.merged.1639554805@nixpkgs.nixlore.dev>
+In-Reply-To: <150759@nixpkgs.nixlore.dev>
+References: <150759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150797
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150759
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67ffa42e7aa9bd91cb6ad60314bb3fcd0cbfc57b.
+Merged into master as 0693909b29152868ef00b420532a71c7b2d46a0e.
