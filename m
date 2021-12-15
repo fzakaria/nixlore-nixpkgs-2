@@ -1,17 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.blspy: 1.0.6 -> 1.0.8
-Date: Wed, 15 Dec 2021 13:55:46 +0000
-Message-ID: <150789.r832848864@nixpkgs.nixlore.dev>
-In-Reply-To: <150789@nixpkgs.nixlore.dev>
-References: <150789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] llvmPackages_13.clang: revert D100879 and re-enable jemalloc for firefox
+Date: Wed, 15 Dec 2021 13:57:25 +0000
+Message-ID: <150844.c994815737@nixpkgs.nixlore.dev>
+In-Reply-To: <150844@nixpkgs.nixlore.dev>
+References: <150844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150789#pullrequestreview-832848864
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150844#issuecomment-994815737
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+I assume this PR will wait for some time, so that we get more testing on nixpkgs master.
