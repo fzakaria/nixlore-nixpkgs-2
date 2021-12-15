@@ -1,29 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: wxwidgets: fix build on darwin
-Date: Wed, 15 Dec 2021 22:59:32 +0000
-Message-ID: <150908.rc770102306@nixpkgs.nixlore.dev>
-In-Reply-To: <150908.patch.c81e01e9b9ce@nixpkgs.nixlore.dev>
-References: <150908@nixpkgs.nixlore.dev> <150908.patch.c81e01e9b9ce@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 109: tightvnc-1.3.10: 1 advisory [9.8]
+Date: Wed, 15 Dec 2021 23:00:11 +0000
+Message-ID: <150704.c995280371@nixpkgs.nixlore.dev>
+In-Reply-To: <150704@nixpkgs.nixlore.dev>
+References: <150704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150908#discussion_r770102306
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150704#issuecomment-995280371
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wxwidgets/3.0/default.nix b/pkgs/development/libraries/wxwidgets/3.0/default.nix
-> @@ -33,8 +33,8 @@ stdenv.mkDerivation rec {
->    ] ++ optional withGtk2 gtk2
->      ++ optional (!withGtk2) gtk3
->      ++ optional withMesa libGLU
-> -    ++ optional withWebKit webkitgtk
-> -    ++ optionals stdenv.isDarwin [ setfile Carbon Cocoa Kernel QTKit ];
-> +    ++ optional (withWebKit && !stdenv.isDarwin) webkitgtk # Disable webkitgtk on darwin pending #126101
-
-```suggestion
-    ++ optional withWebKit webkitgtk
-```
-```suggestion
-    ++ optional (withWebKit && !stdenv.isDarwin) webkitgtk # Disable webkitgtk on darwin pending #126101
-```
+I'm thinking we're going to have to just mark this as vulnerable - upstream don't maintain the open source 1.3 branch anymore, instead there's a windows-only proprietary 2.x version.
