@@ -1,31 +1,42 @@
-From: "bandithedoge" <bandithedoge@protonmail.com>
+From: "ylecornec" <ylecornec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vimPlugins: fix vim-clap hash
-Date: Wed, 15 Dec 2021 10:30:34 +0000
-Message-ID: <150823.patch.f02f3cd412a9@nixpkgs.nixlore.dev>
-In-Reply-To: <150823@nixpkgs.nixlore.dev>
-References: <150823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add ylecornec
+Date: Wed, 15 Dec 2021 10:30:55 +0000
+Message-ID: <150824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150823/commits/f02f3cd412a9bdff2660547db2dd607ae004381e
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150824
+X-GitHub-Login: ylecornec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This PR adds my account to the `maintainers/maintainer-list.nix` file.
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index c2b8c186e559..7188186e7e5b 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -743,7 +743,7 @@ self: super: {
-             libiconv
-           ];
- 
--          cargoSha256 = "sha256-zYm+7qAvhVGa/afddHhI2aQxmiLOkus5PHZBDP9S/Qg=";
-+          cargoSha256 = "sha256-iE0L4pSKPf8lf76DuSTnU7LfNUgy1O06IgxracsLpFA=";
-         };
-       in
-       ''
+###### Motivation for this change
+
+To be added to the list of bazel maintainers (https://github.com/NixOS/nixpkgs/pull/150529)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/150824
+base-commit: 8a8ab455d06d6e770aa17955fa854552344e8064
